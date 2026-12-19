@@ -61,6 +61,10 @@ async function route() {
     root.append(h('p', { class: 'note' }, `This view could not be drawn: ${e.message}`));
   }
   if (subNav && !subNav.isConnected) root.prepend(subNav);
+  if (subNav) { // on a phone the row scrolls sideways: bring the current sub-tab into view
+    const cur = subNav.querySelector('[aria-current]');
+    if (cur && subNav.scrollWidth > subNav.clientWidth) subNav.scrollLeft = cur.offsetLeft - subNav.clientWidth / 2 + cur.offsetWidth / 2;
+  }
   const subLabel = subs ? subs.find(([id]) => id === sub)[1] : '';
   document.title = `${root.querySelector('h1')?.textContent || 'Overview'}${subLabel ? `: ${subLabel}` : ''} | US Macro Mindmap`;
   if (!params.get('keep')) window.scrollTo(0, 0);
@@ -90,7 +94,8 @@ function themeButton() {
   const btn = document.getElementById('theme-btn');
   const sync = () => {
     const dark = document.documentElement.dataset.theme === 'dark';
-    btn.textContent = dark ? 'Light mode' : 'Dark mode';
+    btn.replaceChildren(dark ? 'Light' : 'Dark', h('span', { class: 'wide-only' }, '\u00a0mode'));
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     btn.setAttribute('aria-pressed', String(dark));
   };
   btn.addEventListener('click', () => {

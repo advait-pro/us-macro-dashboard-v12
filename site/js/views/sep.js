@@ -64,7 +64,10 @@ function dotPlot(container, cur, cmp, v) {
       el('line', { class: 'grid', x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t) }, svg);
       el('text', { class: 'tick', x: m.l - 6, y: Y(t) + 4, 'text-anchor': 'end' }, svg).textContent = `${t.toFixed(tick < 0.5 ? 2 : 1)}%`;
     }
-    const r = Math.max(2.4, Math.min(4.2, ((H - m.t - m.b) / ((hi - lo) / step)) / 2.4));
+    // dots shrink so the widest row stays inside its column on narrow screens
+    const maxN = Math.max(1, ...[a, b].filter(Boolean).flatMap((d) => Object.values(d).flat().map(([, n]) => n)));
+    const fitR = ((b ? cw / 2 : cw) * 0.94) / (2.3 * maxN);
+    const r = Math.max(1.2, Math.min(4.2, fitR, Math.max(2.4, ((H - m.t - m.b) / ((hi - lo) / step)) / 2.4)));
     years.forEach((y, i) => {
       const x0 = m.l + i * cw;
       if (i) el('line', { class: 'col-rule', x1: x0, x2: x0, y1: m.t, y2: H - m.b }, svg);
