@@ -1,0 +1,128 @@
+import { h } from './charts.js';
+import { load } from './data.js';
+import { GOATCOUNTER_CODE, LIVE_POLL_MINUTES } from './config.js';
+import * as overview from './views/overview.js';
+import * as economy from './views/economy.js';
+import * as fiscal from './views/fiscal.js';
+import * as states from './views/states.js';
+import * as energy from './views/energy.js';
+import * as rates from './views/rates.js';
+import * as liquidity from './views/liquidity.js';
+import * as external from './views/external.js';
+import * as sources from './views/sources.js';
+
+const VIEWS = { overview, economy, fiscal, states, energy, rates, liquidity, external, sources };
+const main = document.getElementById('main');
+
+// ---- URL state: #view?key=value&key=value ----
+export function getState() {
+  const [view, q] = location.hash.slice(1).split('?');
+  return { view: VIEWS[view] ? view : 'overview', params: new URLSearchParams(q || '') };
+}
+
+export function setParam(key, value) {
+  const { view, params } = getState();
+  if (value === null || value === undefined || value === '') params.delete(key); else params.set(key, value);
+  const q = params.toString();
+  history.replaceState(null, '', `#${view}${q ? `?${q}` : ''}`);
+}
+
+let renderToken = 0;
+async function route() {
+  const { view, params } = getState();
+  const token = ++renderToken;
+  document.querySelectorAll('.sidebar a').forEach((a) => {
+    if (a.getAttribute('href') === `#${view}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  document.getElementById('sidebar').dataset.open = 'false';
+  document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
+  const root = h('div', { class: 'view' });
+  main.replaceChildren(root);
+  try {
+    await VIEWS[view].render(root, params, { setParam, isCurrent: () => token === renderToken });
+  } catch (e) {
+    console.error(e);
+    root.append(h('p', { class: 'note' }, `This view could not be drawn: ${e.message}`));
+  }
+  document.title = `${root.querySelector('h1')?.textContent || 'Overview'} | US Macro Monitor`;
+}
+
+// ---- status in the top bar ----
+function ago(iso) {
+  if (!iso) return 'not yet';
+  const min = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (min < 1) return 'just now';
+  if (min < 60) return `${min} min ago`;
+  if (min < 48 * 60) return `${Math.round(min / 60)} h ago`;
+  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+async function status() {
+  const box = document.getElementById('status');
+  const [live, st] = await Promise.all([load('live.json', { fresh: true }).catch(() => null), load('status.json').catch(() => null)]);
+  box.replaceChildren(
+    h('span', {}, h('b', {}, 'Quotes '), h('span', { class: 'measured' }, live ? ago(live.generated) : 'unavailable')),
+    h('span', {}, h('b', {}, 'Full update '), h('span', { class: 'measured' }, st ? ago(st.fullUpdate) : 'unavailable')));
+  return live;
+}
+
+// ---- theme toggle ----
+function themeButton() {
+  const btn = document.getElementById('theme-btn');
+  const sync = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    btn.textContent = dark ? 'Light mode' : 'Dark mode';
+    btn.setAttribute('aria-pressed', String(dark));
+  };
+  btn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) { /* private mode */ }
+    sync();
+  });
+  sync();
+}
+
+// ---- footer with the visitor counter ----
+async function footer() {
+  const foot = document.getElementById('foot');
+  const left = h('span', {}, 'Public data from FRED, US Treasury, BEA, Census, EIA and NYMEX via Yahoo Finance. Not investment advice.');
+  const right = h('span', { id: 'visits' });
+  foot.replaceChildren(left, right);
+  if (!GOATCOUNTER_CODE) return;
+  const base = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = `${base}/count`;
+  document.body.append(s);
+  try {
+    const r = await fetch(`${base}/counter/TOTAL.json`);
+    if (r.ok) {
+      const js = await r.json();
+      right.replaceChildren('Visits ', h('span', { class: 'measured' }, js.count));
+    }
+  } catch (e) { /* counter is optional */ }
+}
+
+// ---- menu on small screens ----
+function menu() {
+  const btn = document.getElementById('menu-btn'), side = document.getElementById('sidebar');
+  btn.addEventListener('click', () => {
+    const open = side.dataset.open !== 'true';
+    side.dataset.open = String(open);
+    btn.setAttribute('aria-expanded', String(open));
+  });
+}
+
+themeButton();
+menu();
+footer();
+status();
+window.addEventListener('hashchange', route);
+route();
+
+// Fresh quotes while the page is open: re-read live.json and redraw views that show it.
+setInterval(async () => {
+  if (document.hidden) return;
+  const live = await status();
+  if (live) window.dispatchEvent(new CustomEvent('live', { detail: live }));
+}, LIVE_POLL_MINUTES * 60000);

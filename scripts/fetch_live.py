@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""
+US Macro Dashboard v12: the intraday update (GitHub Actions runs it every 15 minutes in US trading hours).
+
+Writes site/data/live.json: the latest quotes (Yahoo Finance, about 10 minutes delayed) for crude, gas,
+Treasury yields, the dollar and equities, today's intraday path for each, and today's futures curves.
+"""
+import datetime as dt
+import os
+import sys
+import time
+import urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as C  # noqa: E402
+from common import log, get_json  # noqa: E402
+
+QUOTES = {
+    'CL=F': ('wti', 'WTI crude, front month', '$/bbl'),
+    'BZ=F': ('brent', 'Brent crude, front month', '$/bbl'),
+    'NG=F': ('ng', 'Henry Hub gas, front month', '$/MMBtu'),
+    'RB=F': ('rbob', 'RBOB gasoline, front month', '$/gal'),
+    '^IRX': ('ust13w', '13-week Treasury bill', '%'),
+    '^FVX': ('ust5y', '5-year Treasury yield', '%'),
+    '^TNX': ('ust10y', '10-year Treasury yield', '%'),
+    '^TYX': ('ust30y', '30-year Treasury yield', '%'),
+    'DX-Y.NYB': ('dxy', 'US dollar index', 'index'),
+    '^GSPC': ('spx', 'S&P 500', 'index'),
+    '^VIX': ('vix', 'VIX', 'index'),
+}
+CURVES = {'wti': 'CL', 'brent': 'BZ', 'ng': 'NG'}
+MONTH_CODES = 'FGHJKMNQUVXZ'
+MONTHS_AHEAD = 36
+
+
+def spark(symbols, rng='1d', interval='5m'):
+    out = {}
+    for i in range(0, len(symbols), 20):
+        chunk = symbols[i:i + 20]
+        url = 'https://query1.finance.yahoo.com/v7/finance/spark?' + urllib.parse.urlencode(
+            {'symbols': ','.join(chunk), 'range': rng, 'interval': interval})
+        js = get_json(url, tries=3, timeout=25)
+        for r in (js.get('spark') or {}).get('result') or []:
+            resp = (r.get('response') or [None])[0]
+            if resp:
+                out[r['symbol']] = resp
+        time.sleep(0.5)
+    return out
+
+
+def tz_time(ts, gmt):
+    return dt.datetime.fromtimestamp(ts + gmt, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M')
+
+
+def main():
+    C.QUIET = '--quiet' in sys.argv
+    live = {'generated': C.now_utc().isoformat(timespec='seconds'), 'quotes': {}, 'curves': {}}
+    try:
+        data = spark(list(QUOTES))
+        for sym, (key, name, unit) in QUOTES.items():
+            r = data.get(sym)
+            if not r:
+                continue
+            m = r.get('meta') or {}
+            price = m.get('regularMarketPrice')
+            prev = m.get('chartPreviousClose') or m.get('previousClose')
+            ts = r.get('timestamp') or []
+            closes = ((r.get('indicators') or {}).get('quote') or [{}])[0].get('close') or []
+            gmt = m.get('gmtoffset', -18000)
+            path = [[tz_time(t, gmt)[11:], C.clean(c, 4)] for t, c in zip(ts, closes) if c is not None]
+            live['quotes'][key] = {'name': name, 'unit': unit, 'symbol': sym, 'price': C.clean(price, 4), 'prev': C.clean(prev, 4),
+                                   'time': tz_time(m['regularMarketTime'], gmt) if m.get('regularMarketTime') else None,
+                                   'tz': m.get('exchangeTimezoneName'), 'path': path}
+        log('Live', 'quotes', 'ok', f'{len(live["quotes"])} of {len(QUOTES)}')
+    except Exception as e:
+        log('Live', 'quotes', 'FAILED', f'{type(e).__name__}: {e}')
+
+    today = dt.date.today()
+    from fetch_data import front_month  # noqa: E402
+    for mkt, root in CURVES.items():
+        first = '%04d-%02d' % front_month(mkt, today) if mkt in ('wti', 'ng') else ''
+        syms, labels = [], {}
+        y, m = today.year, today.month
+        for _ in range(MONTHS_AHEAD):
+            s = f'{root}{MONTH_CODES[m - 1]}{str(y)[2:]}.NYM'
+            syms.append(s)
+            labels[s] = f'{y:04d}-{m:02d}'
+            m += 1
+            if m > 12:
+                y, m = y + 1, 1
+        try:
+            data = spark(syms, rng='1d', interval='1d')
+            pts, latest = [], None
+            for s in syms:
+                r = data.get(s)
+                if not r:
+                    continue
+                meta = r.get('meta') or {}
+                p = meta.get('regularMarketPrice')
+                t = meta.get('regularMarketTime')
+                if p is None or not t:
+                    continue
+                if (time.time() - t) > 10 * 86400 or labels[s] < first:
+                    continue  # expired, or past its last trading day
+                pts.append([labels[s], C.clean(p, 3), C.clean(meta.get('chartPreviousClose'), 3)])
+                latest = max(latest or 0, t)
+            live['curves'][mkt] = {'points': pts, 'time': dt.datetime.fromtimestamp(latest, dt.timezone.utc).isoformat(timespec='minutes') if latest else None}
+            log('Live', f'curve {mkt}', 'ok' if pts else 'FAILED', f'{len(pts)} contracts')
+        except Exception as e:
+            log('Live', f'curve {mkt}', 'FAILED', f'{type(e).__name__}: {e}')
+
+    if not live['quotes'] and not any(c.get('points') for c in live['curves'].values()):
+        print('Nothing downloaded; keeping the previous live.json')
+        sys.exit(0)
+    C.write_json('live.json', live)
+    print(f'live.json written: {len(live["quotes"])} quotes, ' + ', '.join(f'{k} {len(v["points"])}' for k, v in live['curves'].items()))
+
+
+if __name__ == '__main__':
+    main()

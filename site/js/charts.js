@@ -1,0 +1,353 @@
+// Small SVG chart kit: time lines and bars, category lines, horizontal bars, and a Sankey.
+// Colours come from CSS variables, so the light and dark themes restyle every chart.
+
+const NS = 'http://www.w3.org/2000/svg';
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+export function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return e;
+}
+
+export function niceTicks(lo, hi, n = 5) {
+  if (!isFinite(lo) || !isFinite(hi)) return [0];
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const span = hi - lo;
+  const step0 = span / n;
+  const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= n) || 10 * mag;
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+
+function timeTicks(t0, t1) {
+  const years = (t1 - t0) / (365.25 * 864e5);
+  const d0 = new Date(t0), d1 = new Date(t1);
+  const out = [];
+  if (years > 2.5) {
+    const stepY = years > 12 ? 3 : years > 6 ? 2 : 1;
+    for (let y = d0.getUTCFullYear(); y <= d1.getUTCFullYear(); y++) {
+      if (y % stepY) continue;
+      const t = Date.UTC(y, 0, 1);
+      if (t >= t0 && t <= t1) out.push([t, String(y)]);
+    }
+  } else {
+    const stepM = years > 1.2 ? 3 : years > 0.4 ? 2 : 1;
+    let y = d0.getUTCFullYear(), m = d0.getUTCMonth() + 1;
+    while (Date.UTC(y, m, 1) <= t1) {
+      if (m > 11) { y++; m = 0; }
+      const t = Date.UTC(y, m, 1);
+      if (t >= t0 && t <= t1 && m % stepM === 0) out.push([t, m === 0 ? String(y) : `${MON[m]} ${String(y).slice(2)}`]);
+      m++;
+    }
+  }
+  return out;
+}
+
+const fmtDefault = (v) => (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2));
+
+export function fmtDate(t, freq) {
+  const d = new Date(t);
+  if (freq === 'q') return `Q${Math.floor(d.getUTCMonth() / 3) + 1} ${d.getUTCFullYear()}`;
+  if (freq === 'm') return `${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  if (freq === 'y') return String(d.getUTCFullYear());
+  return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+}
+
+function observe(container, draw) {
+  let w = 0;
+  const ro = new ResizeObserver(() => {
+    const nw = container.clientWidth;
+    if (Math.abs(nw - w) > 2) { w = nw; draw(); }
+  });
+  ro.observe(container);
+  draw();
+}
+
+export function legend(items) {
+  return h('ul', { class: 'legend' }, items.map((s) => h('li', {},
+    h('span', { class: `sw${s.box ? ' box' : ''}${s.dash ? ' dash' : ''}`, style: s.dash ? `color:${s.color}` : `background:${s.color}` }),
+    s.name)));
+}
+
+function tooltip(container) {
+  let tip = container.querySelector('.tooltip');
+  if (!tip) { tip = h('div', { class: 'tooltip', hidden: true }); container.append(tip); }
+  return tip;
+}
+
+function placeTip(container, tip, x, y) {
+  const w = container.clientWidth;
+  tip.hidden = false;
+  const tw = tip.offsetWidth;
+  tip.style.left = `${Math.min(Math.max(0, x + 14), w - tw)}px`;
+  tip.style.top = `${Math.max(0, y - 10)}px`;
+  if (x + 14 + tw > w) tip.style.left = `${Math.max(0, x - tw - 14)}px`;
+}
+
+// ---------------------------------------------------------------------------
+// Time chart: series of {name, color, points: [[t, v], ...], type: 'line'|'bar', dash, stack}
+// ---------------------------------------------------------------------------
+export function timeChart(container, cfg) {
+  const { series, yFmt = fmtDefault, tipFmt, freq, x0, x1, zero = false, yMin, yMax, markers = [], label } = cfg;
+  container.replaceChildren();
+  container.setAttribute('role', 'img');
+  if (label) container.setAttribute('aria-label', label);
+  const all = series.flatMap((s) => s.points);
+  if (!all.length) { container.append(empty('No data in this range yet.')); return; }
+  const draw = () => {
+    [...container.querySelectorAll('svg')].forEach((s) => s.remove());
+    const W = container.clientWidth || 600, H = container.clientHeight || 260;
+    const m = { l: 44, r: 12, t: 10, b: 24 };
+    const t0 = x0 ?? Math.min(...all.map((p) => p[0])), t1 = x1 ?? Math.max(...all.map((p) => p[0]));
+    const vis = series.map((s) => ({ ...s, pts: s.points.filter((p) => p[0] >= t0 && p[0] <= t1 && p[1] !== null) }));
+    // stacked bars: sum positives and negatives per date
+    const stacks = {};
+    for (const s of vis) if (s.type === 'bar' && s.stack) for (const [t, v] of s.pts) {
+      const k = stacks[t] || (stacks[t] = { pos: 0, neg: 0 });
+      if (v >= 0) k.pos += v; else k.neg += v;
+    }
+    let vals = vis.flatMap((s) => (s.type === 'bar' && s.stack ? [] : s.pts.map((p) => p[1])));
+    for (const k of Object.values(stacks)) vals.push(k.pos, k.neg);
+    if (vis.some((s) => s.type === 'bar') || zero) vals.push(0);
+    if (!vals.length) vals = [0, 1];
+    let lo = yMin ?? Math.min(...vals), hi = yMax ?? Math.max(...vals);
+    const pad = (hi - lo) * 0.06 || 1;
+    if (yMin === undefined && lo !== 0) lo -= pad;
+    if (yMax === undefined) hi += pad;
+    const ticks = niceTicks(lo, hi, Math.max(3, Math.round(H / 60)));
+    lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
+    m.l = Math.max(36, 10 + 6.5 * Math.max(...ticks.map((v) => yFmt(v).length)));
+    const X = (t) => m.l + ((t - t0) / Math.max(1, t1 - t0)) * (W - m.l - m.r);
+    const Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    const g = el('g', { class: 'grid' }, svg);
+    const ax = el('g', { class: 'axis' }, svg);
+    for (const v of ticks) {
+      el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g);
+      el('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end' }, ax).textContent = yFmt(v);
+    }
+    for (const [t, lab] of timeTicks(t0, t1)) el('text', { x: X(t), y: H - 6, 'text-anchor': 'middle' }, ax).textContent = lab;
+    if (lo < 0 && hi > 0) el('line', { class: 'zero', x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0) }, svg);
+    for (const mk of markers) {
+      if (mk.t < t0 || mk.t > t1) continue;
+      el('line', { x1: X(mk.t), x2: X(mk.t), y1: m.t, y2: H - m.b, style: 'stroke:var(--color-accent);stroke-width:1' }, svg);
+      if (mk.label) el('text', { class: 'mark-label', x: X(mk.t) + 4, y: m.t + 10 }, svg).textContent = mk.label;
+    }
+    // bars
+    const barSeries = vis.filter((s) => s.type === 'bar');
+    if (barSeries.length) {
+      const times = [...new Set(barSeries.flatMap((s) => s.pts.map((p) => p[0])))].sort((a, b) => a - b);
+      const gap = times.length > 1 ? Math.min(...times.slice(1).map((t, i) => X(t) - X(times[i]))) : 40;
+      const stacked = barSeries.some((s) => s.stack);
+      const groups = stacked ? 1 : barSeries.length;
+      const bw = Math.max(1, Math.min(24, (gap * 0.72) / groups));
+      const base = {};
+      barSeries.forEach((s, si) => {
+        for (const [t, v] of s.pts) {
+          let y0 = 0;
+          if (stacked) {
+            const b = base[t] || (base[t] = { pos: 0, neg: 0 });
+            if (v >= 0) { y0 = b.pos; b.pos += v; } else { y0 = b.neg; b.neg += v; }
+          }
+          const x = X(t) - (bw * groups) / 2 + (stacked ? 0 : si * bw);
+          const ya = Y(y0), yb = Y(y0 + v);
+          el('rect', { x, y: Math.min(ya, yb), width: Math.max(1, bw - (groups > 1 ? 1 : 0)), height: Math.max(0.5, Math.abs(yb - ya)), style: `fill:${s.color}` }, svg);
+        }
+      });
+    }
+    // lines
+    for (const s of vis.filter((s) => s.type !== 'bar')) {
+      if (!s.pts.length) continue;
+      let d = '', pen = false, prevT = null;
+      const maxGap = s.maxGap || Infinity;
+      for (const [t, v] of s.pts) {
+        const brk = prevT !== null && t - prevT > maxGap;
+        d += `${!pen || brk ? 'M' : 'L'}${X(t).toFixed(1)},${Y(v).toFixed(1)}`;
+        pen = true; prevT = t;
+      }
+      el('path', { class: `line${s.thin ? ' thin' : ''}`, d, style: `stroke:${s.color}${s.dash ? ';stroke-dasharray:5 4' : ''}` }, svg);
+    }
+    // hover
+    const hl = el('line', { class: 'hover-line', y1: m.t, y2: H - m.b, visibility: 'hidden' }, svg);
+    const dots = vis.map((s) => el('circle', { class: 'hover-dot', r: 4, visibility: 'hidden', style: `fill:${s.color}` }, svg));
+    const hit = el('rect', { x: m.l, y: m.t, width: Math.max(0, W - m.l - m.r), height: Math.max(0, H - m.t - m.b), fill: 'transparent' }, svg);
+    const tip = tooltip(container);
+    const move = (ev) => {
+      const r = svg.getBoundingClientRect();
+      const px = ((ev.clientX - r.left) / r.width) * W;
+      const t = t0 + ((px - m.l) / (W - m.l - m.r)) * (t1 - t0);
+      let best = null;
+      const rows = [];
+      vis.forEach((s, i) => {
+        if (!s.pts.length) { dots[i].setAttribute('visibility', 'hidden'); return; }
+        let lo_ = 0, hi_ = s.pts.length - 1;
+        while (hi_ - lo_ > 1) { const mid = (lo_ + hi_) >> 1; if (s.pts[mid][0] < t) lo_ = mid; else hi_ = mid; }
+        const p = Math.abs(s.pts[lo_][0] - t) < Math.abs(s.pts[hi_][0] - t) ? s.pts[lo_] : s.pts[hi_];
+        if (!best || Math.abs(p[0] - t) < Math.abs(best - t)) best = p[0];
+        rows.push([s, p]);
+        dots[i].setAttribute('cx', X(p[0])); dots[i].setAttribute('cy', Y(p[1]));
+        dots[i].setAttribute('visibility', s.type === 'bar' ? 'hidden' : 'visible');
+      });
+      if (best === null) return;
+      hl.setAttribute('x1', X(best)); hl.setAttribute('x2', X(best)); hl.setAttribute('visibility', 'visible');
+      tip.replaceChildren(h('div', { class: 't' }, fmtDate(best, freq)),
+        ...rows.filter(([, p]) => Math.abs(p[0] - best) < 40 * 864e5 || freq === 'd').map(([s, p]) => h('div', { class: 'row' },
+          h('span', {}, h('i', { class: 'sw', style: `background:${s.color}` }), s.name), h('span', {}, (tipFmt || yFmt)(p[1])))));
+      placeTip(container, tip, (X(best) / W) * r.width, ((ev.clientY - r.top)));
+    };
+    hit.addEventListener('pointermove', move);
+    hit.addEventListener('pointerleave', () => { tip.hidden = true; hl.setAttribute('visibility', 'hidden'); dots.forEach((d) => d.setAttribute('visibility', 'hidden')); });
+    container.prepend(svg);
+  };
+  observe(container, draw);
+}
+
+// ---------------------------------------------------------------------------
+// Category chart: x is an ordered list of labels (tenors, contract months)
+// series: {name, color, values: {label: v}, dash, thin, emphasis}
+// ---------------------------------------------------------------------------
+export function categoryChart(container, cfg) {
+  const { cats, series, yFmt = fmtDefault, catFmt = (c) => c, label, xLabelEvery } = cfg;
+  container.replaceChildren();
+  container.setAttribute('role', 'img');
+  if (label) container.setAttribute('aria-label', label);
+  const vals = series.flatMap((s) => cats.map((c) => s.values[c]).filter((v) => v !== undefined && v !== null));
+  if (!vals.length) { container.append(empty('No curve for this date.')); return; }
+  const draw = () => {
+    [...container.querySelectorAll('svg')].forEach((s) => s.remove());
+    const W = container.clientWidth || 600, H = container.clientHeight || 260;
+    const m = { l: 44, r: 12, t: 10, b: 24 };
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo) * 0.08 || 0.5; lo -= pad; hi += pad;
+    const ticks = niceTicks(lo, hi, Math.max(3, Math.round(H / 60)));
+    lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
+    m.l = Math.max(36, 10 + 6.5 * Math.max(...ticks.map((v) => yFmt(v).length)));
+    const X = (i) => m.l + (cats.length > 1 ? (i / (cats.length - 1)) : 0.5) * (W - m.l - m.r);
+    const Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    const g = el('g', { class: 'grid' }, svg), ax = el('g', { class: 'axis' }, svg);
+    for (const v of ticks) {
+      el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g);
+      el('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end' }, ax).textContent = yFmt(v);
+    }
+    const every = xLabelEvery || Math.max(1, Math.ceil(cats.length / Math.max(2, Math.floor(W / 64))));
+    cats.forEach((c, i) => { if (i % every === 0) el('text', { x: X(i), y: H - 6, 'text-anchor': 'middle' }, ax).textContent = catFmt(c); });
+    for (const s of series) {
+      let d = '', pen = false;
+      cats.forEach((c, i) => {
+        const v = s.values[c];
+        if (v === undefined || v === null) { pen = false; return; }
+        d += `${pen ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; pen = true;
+      });
+      el('path', { class: `line${s.thin ? ' thin' : ''}`, d, style: `stroke:${s.color}${s.dash ? ';stroke-dasharray:5 4' : ''}` }, svg);
+      if (s.dots) cats.forEach((c, i) => { const v = s.values[c]; if (v != null) el('circle', { cx: X(i), cy: Y(v), r: 2.5, style: `fill:${s.color}` }, svg); });
+    }
+    const hl = el('line', { class: 'hover-line', y1: m.t, y2: H - m.b, visibility: 'hidden' }, svg);
+    const hit = el('rect', { x: m.l - 8, y: m.t, width: Math.max(0, W - m.l - m.r + 16), height: Math.max(0, H - m.t - m.b), fill: 'transparent' }, svg);
+    const tip = tooltip(container);
+    hit.addEventListener('pointermove', (ev) => {
+      const r = svg.getBoundingClientRect();
+      const px = ((ev.clientX - r.left) / r.width) * W;
+      const i = Math.max(0, Math.min(cats.length - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (cats.length - 1))));
+      hl.setAttribute('x1', X(i)); hl.setAttribute('x2', X(i)); hl.setAttribute('visibility', 'visible');
+      tip.replaceChildren(h('div', { class: 't' }, catFmt(cats[i], true)),
+        ...series.filter((s) => s.values[cats[i]] != null).map((s) => h('div', { class: 'row' },
+          h('span', {}, h('i', { class: 'sw', style: `background:${s.color}` }), s.name), h('span', {}, yFmt(s.values[cats[i]])))));
+      placeTip(container, tip, (X(i) / W) * r.width, ev.clientY - r.top);
+    });
+    hit.addEventListener('pointerleave', () => { tip.hidden = true; hl.setAttribute('visibility', 'hidden'); });
+    container.prepend(svg);
+  };
+  observe(container, draw);
+}
+
+// Inline sparkline (no axes, no grid)
+export function sparkline(container, values, color = 'var(--color-cool)') {
+  container.replaceChildren();
+  const pts = values.filter((v) => v !== null && v !== undefined);
+  if (pts.length < 2) return;
+  const W = 200, H = 32;
+  const lo = Math.min(...pts), hi = Math.max(...pts);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' }, container);
+  const d = pts.map((v, i) => `${i ? 'L' : 'M'}${((i / (pts.length - 1)) * W).toFixed(1)},${(H - 2 - ((v - lo) / (hi - lo || 1)) * (H - 4)).toFixed(1)}`).join('');
+  el('path', { d, fill: 'none', style: `stroke:${color};stroke-width:1.5`, 'vector-effect': 'non-scaling-stroke' }, svg);
+}
+
+export function empty(msg, detail) {
+  return h('div', { class: 'state-msg' }, h('strong', {}, msg), detail ? h('span', {}, detail) : null);
+}
+
+// ---------------------------------------------------------------------------
+// Sankey: nodes [{id, name, col, cls}], links [{source, target, value, cls}]
+// ---------------------------------------------------------------------------
+export function sankey(container, cfg) {
+  const { nodes, links, fmt = fmtDefault, height = 520, label } = cfg;
+  container.replaceChildren();
+  container.setAttribute('role', 'img');
+  if (label) container.setAttribute('aria-label', label);
+  const draw = () => {
+    [...container.querySelectorAll('svg')].forEach((s) => s.remove());
+    const W = Math.max(560, container.clientWidth || 900), H = height;
+    const cols = Math.max(...nodes.map((n) => n.col)) + 1;
+    const nodeW = 12, padY = 10, labelW = 150;
+    const byId = Object.fromEntries(nodes.map((n) => [n.id, { ...n, in: 0, out: 0 }]));
+    for (const l of links) { byId[l.source].out += l.value; byId[l.target].in += l.value; }
+    for (const n of Object.values(byId)) n.v = Math.max(n.in, n.out);
+    const colNodes = Array.from({ length: cols }, (_, c) => Object.values(byId).filter((n) => n.col === c && n.v > 0));
+    const k = Math.min(...colNodes.map((ns) => (H - padY * (ns.length - 1) - 20) / (ns.reduce((a, n) => a + n.v, 0) || 1)));
+    const xOf = (c) => labelW + (c / (cols - 1)) * (W - 2 * labelW - nodeW);
+    colNodes.forEach((ns, c) => {
+      const tot = ns.reduce((a, n) => a + n.v * k, 0) + padY * (ns.length - 1);
+      let y = (H - tot) / 2;
+      for (const n of ns) { n.x = xOf(c); n.y = y; n.h = Math.max(1, n.v * k); y += n.h + padY; n.oy = n.y; n.iy = n.y; }
+    });
+    const svg = el('svg', { class: 'sankey', viewBox: `0 0 ${W} ${H}`, width: '100%', height: H });
+    const lg = el('g', {}, svg);
+    const tip = tooltip(container);
+    const sorted = [...links].sort((a, b) => byId[a.source].col - byId[b.source].col || byId[a.target].y - byId[b.target].y);
+    for (const l of sorted) {
+      const s = byId[l.source], t = byId[l.target];
+      if (!s.h || !t.h || l.value <= 0) continue;
+      const w = l.value * k;
+      const y0 = s.oy + w / 2, y1 = t.iy + w / 2;
+      s.oy += w; t.iy += w;
+      const x0 = s.x + nodeW, x1 = t.x, xm = (x0 + x1) / 2;
+      const p = el('path', { class: `link ${l.cls || 'mix'}`, d: `M${x0},${y0}C${xm},${y0} ${xm},${y1} ${x1},${y1}`, 'stroke-width': Math.max(1, w) }, lg);
+      p.addEventListener('pointermove', (ev) => {
+        const r = container.getBoundingClientRect();
+        tip.replaceChildren(h('div', { class: 't' }, `${s.name} to ${t.name}`), h('div', { class: 'row' }, h('span', {}, 'Flow'), h('span', {}, fmt(l.value))));
+        placeTip(container, tip, ev.clientX - r.left, ev.clientY - r.top);
+      });
+      p.addEventListener('pointerleave', () => { tip.hidden = true; });
+    }
+    const ng = el('g', {}, svg);
+    for (const n of Object.values(byId)) {
+      if (!n.h) continue;
+      const g = el('g', { class: `node ${n.cls || ''}` }, ng);
+      el('rect', { x: n.x, y: n.y, width: nodeW, height: n.h, rx: 2 }, g);
+      const left = n.col === 0;
+      const tx = el('text', { x: left ? n.x - 8 : n.x + nodeW + 8, y: n.y + n.h / 2 + 4, 'text-anchor': left ? 'end' : 'start' }, g);
+      el('tspan', {}, tx).textContent = n.name + ' ';
+      el('tspan', { class: 'v' }, tx).textContent = fmt(n.v);
+    }
+    container.prepend(svg);
+  };
+  observe(container, draw);
+}

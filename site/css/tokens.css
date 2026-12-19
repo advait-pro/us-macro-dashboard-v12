@@ -1,0 +1,46 @@
+/* A custom blend of Hallmark's Coral (warm off-white paper), Furrow (Red Hat faces, tangerine) and Dusk (slate night, periwinkle)
+ * paper: oklch(97% 0.006 60) · accent: oklch(63% 0.17 38) · display: Red Hat Display · body: Red Hat Text */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --color-paper: oklch(97% 0.006 60); --color-paper-2: oklch(99.4% 0.004 80); --color-paper-3: oklch(93.5% 0.009 60);
+  --color-ink: oklch(20% 0.01 45); --color-ink-2: oklch(30% 0.012 45); --color-muted: oklch(47% 0.013 45);
+  --color-rule: oklch(89% 0.009 60); --color-rule-2: oklch(80% 0.011 60);
+  /* the one signal: what you selected */
+  --color-accent: oklch(63% 0.17 38); --color-accent-ink: oklch(99% 0.004 80); --color-accent-soft: oklch(93% 0.045 45); --color-focus: oklch(55% 0.17 38);
+  /* data: periwinkle, as measured */
+  --color-cool: oklch(52% 0.14 274); --color-cool-soft: oklch(93% 0.03 274);
+  --color-ok: oklch(50% 0.11 150); --color-ok-soft: oklch(93% 0.04 150); --color-bad: oklch(53% 0.17 28); --color-bad-soft: oklch(93% 0.04 28);
+  --series-1: oklch(52% 0.14 274); --series-2: oklch(72% 0.09 274); --series-3: oklch(38% 0.11 274); --series-4: oklch(62% 0.05 230);
+  --series-ref: oklch(66% 0.012 60);
+  --heat-0: oklch(95% 0.015 274); --heat-1: oklch(86% 0.045 274); --heat-2: oklch(74% 0.085 274); --heat-3: oklch(60% 0.12 274); --heat-4: oklch(46% 0.14 274);
+  --heat-text-dark: oklch(99% 0.004 80);
+  --shadow-card: 0 1px 2px oklch(20% 0.01 45 / 0.05);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(17.5% 0.014 268); --color-paper-2: oklch(21% 0.016 268); --color-paper-3: oklch(14.5% 0.013 268);
+  --color-ink: oklch(96% 0.006 75); --color-ink-2: oklch(85% 0.010 262); --color-muted: oklch(70% 0.016 262);
+  --color-rule: oklch(30% 0.016 266); --color-rule-2: oklch(40% 0.018 266);
+  --color-accent: oklch(83% 0.095 62); --color-accent-ink: oklch(19% 0.035 60); --color-accent-soft: oklch(30% 0.05 62); --color-focus: oklch(83% 0.095 62);
+  --color-cool: oklch(77% 0.10 274); --color-cool-soft: oklch(30% 0.05 274);
+  --color-ok: oklch(76% 0.13 150); --color-ok-soft: oklch(26% 0.04 150); --color-bad: oklch(72% 0.15 28); --color-bad-soft: oklch(27% 0.05 28);
+  --series-1: oklch(77% 0.10 274); --series-2: oklch(89% 0.05 274); --series-3: oklch(62% 0.12 274); --series-4: oklch(74% 0.06 220);
+  --series-ref: oklch(52% 0.016 262);
+  --heat-0: oklch(24% 0.03 274); --heat-1: oklch(34% 0.06 274); --heat-2: oklch(46% 0.09 274); --heat-3: oklch(60% 0.11 274); --heat-4: oklch(76% 0.10 274);
+  --heat-text-dark: oklch(15% 0.02 268);
+  --shadow-card: none;
+}
+:root {
+  --font-display: "Red Hat Display", ui-sans-serif, system-ui, sans-serif; --font-body: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Red Hat Mono", ui-monospace, monospace;
+  --radius-card: 10px; --radius-pill: 999px; --radius-input: 6px; --rule-hair: 1px;
+  --tracking-display: -0.03em; --display-weight: 600;
+
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 32px; --gap-columns: 24px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+}

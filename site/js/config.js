@@ -1,0 +1,9 @@
+// Site settings you may edit.
+
+// Visitor counter: GoatCounter (free, no cookies). Create a site at https://www.goatcounter.com/signup,
+// put its code here (for https://usmacro.goatcounter.com the code is 'usmacro'), and in GoatCounter's
+// Settings tick "Allow adding visitor counts on your website". Leave empty to hide the counter.
+export const GOATCOUNTER_CODE = '';
+
+// How often an open page checks for fresh quotes (the data itself updates every 15 minutes).
+export const LIVE_POLL_MINUTES = 5;

@@ -1,0 +1,898 @@
+#!/usr/bin/env python3
+"""
+US Macro Dashboard v12: the full data update (run once each weekday evening by GitHub Actions).
+
+Downloads, archives in ./archive and writes the files the page reads in ./site/data:
+
+  macro.json     FRED series (inflation, labor, housing, GDP, rates, credit, liquidity, debt, balance of payments)
+  fiscal.json    Treasury: monthly receipts / outlays / deficit, Debt to the Penny, daily cash balance (TGA)
+  futures-<m>.json  daily settlement curves for WTI, Brent and Henry Hub gas, one curve per trading day
+  states.json    state budget balance and debt as % of state GDP, own taxes as % of general revenue
+  trade.json     goods trade with the top 20 partners and by product (HS chapter)
+  energy.json    US energy flows: production and imports by fuel, use by sector (EIA Monthly Energy Review)
+  status.json    when each source last updated, for the Data sources panel
+
+Keys (GitHub: Settings > Secrets and variables > Actions):
+  FRED_API_KEY    required for FRED
+  CENSUS_API_KEY  trade by partner and product
+  EIA_API_KEY     energy flows and the 10-year history of front-month futures
+
+Usage:
+  python scripts/fetch_data.py               everything
+  python scripts/fetch_data.py --only fred,states   just some sections
+  python scripts/fetch_data.py --offline     rebuild site/data from the archive without downloading
+  python scripts/fetch_data.py --backfill-curves   also pull ~2 years of daily closes per live futures contract
+"""
+import argparse
+import csv
+import datetime as dt
+import io
+import json
+import os
+import sys
+import time
+import urllib.parse
+import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as C  # noqa: E402
+from common import log, http_get, get_json, clean  # noqa: E402
+
+TODAY = dt.date.today()
+EXPORT_START = dt.date(TODAY.year - 11, 1, 1)  # 10 years on screen, plus a year so YoY rates start on time
+
+FRED_API_KEY = os.environ.get('FRED_API_KEY', '').strip()
+CENSUS_API_KEY = os.environ.get('CENSUS_API_KEY', '').strip()
+EIA_API_KEY = os.environ.get('EIA_API_KEY', '').strip()
+
+# ---------------------------------------------------------------------------
+# FRED catalogue: id -> (title, units shown, source agency)
+# ---------------------------------------------------------------------------
+FRED = {
+    # Inflation
+    'CPIAUCSL': ('CPI, all items', 'index', 'BLS'),
+    'CPILFESL': ('Core CPI', 'index', 'BLS'),
+    'PCEPI': ('PCE price index', 'index', 'BEA'),
+    'PCEPILFE': ('Core PCE price index', 'index', 'BEA'),
+    # Labor
+    'UNRATE': ('Unemployment rate', '%', 'BLS'),
+    'PAYEMS': ('Nonfarm payrolls', 'thousands', 'BLS'),
+    'ICSA': ('Initial jobless claims', 'claims', 'DOL'),
+    'JTSJOL': ('Job openings (JOLTS)', 'thousands', 'BLS'),
+    'CES0500000003': ('Average hourly earnings', '$', 'BLS'),
+    # Housing and consumer
+    'EXHOSLUSM495S': ('Existing home sales', 'units, SAAR', 'NAR'),
+    'HSN1F': ('New home sales', 'thousands, SAAR', 'Census'),
+    'MSPNHSUS': ('Median new home price', '$', 'Census'),
+    'TOTALSA': ('Light vehicle sales', 'millions, SAAR', 'BEA'),
+    'PSAVERT': ('Personal saving rate', '%', 'BEA'),
+    'DRCCLACBS': ('Credit card delinquency rate', '%', 'Federal Reserve'),
+    'RSAFS': ('Retail sales', '$ millions', 'Census'),
+    'UMCSENT': ('Consumer sentiment (Michigan)', 'index', 'University of Michigan'),
+    # Output
+    'A191RL1Q225SBEA': ('Real GDP growth', '% SAAR', 'BEA'),
+    'GDP': ('Nominal GDP', '$ billions, SAAR', 'BEA'),
+    'INDPRO': ('Industrial production', 'index', 'Federal Reserve'),
+    # Energy spot
+    'DCOILWTICO': ('WTI crude, Cushing spot', '$/bbl', 'EIA'),
+    'DCOILBRENTEU': ('Brent crude, Europe spot', '$/bbl', 'EIA'),
+    'DHHNGSP': ('Henry Hub natural gas spot', '$/MMBtu', 'EIA'),
+    'GASREGW': ('Regular gasoline, retail', '$/gal', 'EIA'),
+    # Policy rate and Treasury curve
+    'DFEDTARU': ('Fed funds target, upper', '%', 'Federal Reserve'),
+    'DFEDTARL': ('Fed funds target, lower', '%', 'Federal Reserve'),
+    'SOFR': ('SOFR', '%', 'New York Fed'),
+    'DGS1MO': ('Treasury 1-month', '%', 'Treasury'),
+    'DGS3MO': ('Treasury 3-month', '%', 'Treasury'),
+    'DGS6MO': ('Treasury 6-month', '%', 'Treasury'),
+    'DGS1': ('Treasury 1-year', '%', 'Treasury'),
+    'DGS2': ('Treasury 2-year', '%', 'Treasury'),
+    'DGS3': ('Treasury 3-year', '%', 'Treasury'),
+    'DGS5': ('Treasury 5-year', '%', 'Treasury'),
+    'DGS7': ('Treasury 7-year', '%', 'Treasury'),
+    'DGS10': ('Treasury 10-year', '%', 'Treasury'),
+    'DGS20': ('Treasury 20-year', '%', 'Treasury'),
+    'DGS30': ('Treasury 30-year', '%', 'Treasury'),
+    'MORTGAGE30US': ('30-year mortgage rate', '%', 'Freddie Mac'),
+    'DFII10': ('10-year real yield (TIPS)', '%', 'Treasury'),
+    'T10YIE': ('10-year breakeven inflation', '%', 'Federal Reserve Bank of St. Louis'),
+    # Credit
+    'BAMLH0A0HYM2': ('High-yield OAS', '%', 'ICE BofA'),
+    'BAMLC0A0CM': ('Investment-grade OAS', '%', 'ICE BofA'),
+    'BAMLC0A1CAAA': ('AAA OAS', '%', 'ICE BofA'),
+    'BAMLC0A4CBBB': ('BBB OAS', '%', 'ICE BofA'),
+    # Liquidity and conditions
+    'WALCL': ('Fed balance sheet, total assets', '$ millions', 'Federal Reserve'),
+    'WTREGEN': ('Treasury General Account (weekly)', '$ millions', 'Federal Reserve'),
+    'RRPONTSYD': ('Overnight reverse repo', '$ billions', 'New York Fed'),
+    'WRESBAL': ('Bank reserves at the Fed', '$ millions', 'Federal Reserve'),
+    'M2SL': ('M2 money supply', '$ billions', 'Federal Reserve'),
+    'NFCI': ('Chicago Fed financial conditions', 'index', 'Chicago Fed'),
+    'DTWEXBGS': ('Trade-weighted dollar (broad)', 'index', 'Federal Reserve'),
+    # Debt and valuation
+    'CMDEBT': ('Household debt', '$ millions', 'Federal Reserve Z.1'),
+    'BCNSDODNS': ('Nonfinancial corporate debt', '$ millions', 'Federal Reserve Z.1'),
+    'FGSDODNS': ('Federal government debt securities', '$ millions', 'Federal Reserve Z.1'),
+    'NCBEILQ027S': ('Market value of corporate equities', '$ millions', 'Federal Reserve Z.1'),
+    'GFDEBTN': ('Federal debt, total public', '$ millions', 'Treasury'),
+    'GFDEGDQ188S': ('Federal debt to GDP', '%', 'OMB / Federal Reserve Bank of St. Louis'),
+    'FYFSD': ('Federal surplus or deficit, fiscal year', '$ millions', 'OMB'),
+    'FYFSGDA188S': ('Federal surplus or deficit to GDP', '%', 'OMB'),
+    # Balance of payments (BEA international transactions, quarterly, $ millions, seasonally adjusted)
+    'IEABC': ('Current account balance', '$ millions', 'BEA'),
+    'IEABCG': ('Balance on goods', '$ millions', 'BEA'),
+    'IEABCS': ('Balance on services', '$ millions', 'BEA'),
+    'IEABCPI': ('Balance on primary income', '$ millions', 'BEA'),
+    'IEABCSI': ('Balance on secondary income', '$ millions', 'BEA'),
+    'IEABCP': ('Capital account balance', '$ millions', 'BEA'),
+    'IEANLF': ('Financial account, net lending (+) or borrowing (-)', '$ millions', 'BEA'),
+    'IEAFD': ('Financial derivatives, net', '$ millions', 'BEA'),
+    'IEAADI': ('Direct investment assets acquired', '$ millions', 'BEA'),
+    'IEAIDI': ('Direct investment liabilities incurred', '$ millions', 'BEA'),
+    'IEAAPI': ('Portfolio investment assets acquired', '$ millions', 'BEA'),
+    'IEAIPI': ('Portfolio investment liabilities incurred', '$ millions', 'BEA'),
+    'IEAAOI': ('Other investment assets acquired', '$ millions', 'BEA'),
+    'IEAIOI': ('Other investment liabilities incurred', '$ millions', 'BEA'),
+    'IEAAR': ('Reserve assets acquired (change in reserves)', '$ millions', 'BEA'),
+    'IEASD': ('Statistical discrepancy', '$ millions', 'BEA'),
+    'TRESEGUSM052N': ('US official reserves excluding gold', '$ millions', 'IMF'),
+}
+
+STATES = {
+    'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California', 'CO': 'Colorado',
+    'CT': 'Connecticut', 'DE': 'Delaware', 'DC': 'District of Columbia', 'FL': 'Florida', 'GA': 'Georgia',
+    'HI': 'Hawaii', 'ID': 'Idaho', 'IL': 'Illinois', 'IN': 'Indiana', 'IA': 'Iowa', 'KS': 'Kansas',
+    'KY': 'Kentucky', 'LA': 'Louisiana', 'ME': 'Maine', 'MD': 'Maryland', 'MA': 'Massachusetts',
+    'MI': 'Michigan', 'MN': 'Minnesota', 'MS': 'Mississippi', 'MO': 'Missouri', 'MT': 'Montana',
+    'NE': 'Nebraska', 'NV': 'Nevada', 'NH': 'New Hampshire', 'NJ': 'New Jersey', 'NM': 'New Mexico',
+    'NY': 'New York', 'NC': 'North Carolina', 'ND': 'North Dakota', 'OH': 'Ohio', 'OK': 'Oklahoma',
+    'OR': 'Oregon', 'PA': 'Pennsylvania', 'RI': 'Rhode Island', 'SC': 'South Carolina', 'SD': 'South Dakota',
+    'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VT': 'Vermont', 'VA': 'Virginia', 'WA': 'Washington',
+    'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming',
+}
+STATE_BY_NAME = {v: k for k, v in STATES.items()}
+
+
+# ---------------------------------------------------------------------------
+# FRED
+# ---------------------------------------------------------------------------
+def fred_download(sid, start='1990-01-01'):
+    if FRED_API_KEY:
+        url = 'https://api.stlouisfed.org/fred/series/observations?' + urllib.parse.urlencode(
+            {'series_id': sid, 'observation_start': start, 'file_type': 'json', 'api_key': FRED_API_KEY})
+        obs = json.loads(http_get(url, timeout=40)).get('observations') or []
+        out = {}
+        for o in obs:
+            try:
+                d = dt.date.fromisoformat(o['date'][:10])
+            except (KeyError, ValueError):
+                continue
+            v = str(o.get('value', '')).strip()
+            out[d] = None if v in ('.', '', 'NA') else float(v)
+    else:
+        url = 'https://fred.stlouisfed.org/graph/fredgraph.csv?' + urllib.parse.urlencode({'id': sid, 'cosd': start})
+        rows = list(csv.reader(io.StringIO(http_get(url).decode('utf-8-sig'))))
+        out = {}
+        for r in rows[1:]:
+            try:
+                out[dt.date.fromisoformat(r[0][:10])] = None if r[1].strip() in ('.', '', 'NA') else float(r[1])
+            except (ValueError, IndexError):
+                continue
+    if not out:
+        raise ValueError('no observations')
+    return out
+
+
+def update_fred_ids(ids, offline, kind='FRED'):
+    data = {}
+    for sid in ids:
+        if offline:
+            data[sid] = C.read_series(sid)
+            continue
+        try:
+            new = fred_download(sid)
+            data[sid] = C.merge_series(sid, new)
+            last = max(d for d, v in new.items() if v is not None)
+            log(kind, sid, 'ok', f'{len(new)} obs, latest {last}')
+        except Exception as e:
+            data[sid] = C.read_series(sid)
+            log(kind, sid, 'FAILED', f'{type(e).__name__}: {e}; using archive ({len(data[sid])} obs)')
+        time.sleep(0.55 if FRED_API_KEY else 0.3)  # the API allows 120 requests a minute
+    return data
+
+
+def series_points(ser, start=EXPORT_START, nd=4):
+    return [[d.isoformat(), clean(v, nd)] for d, v in sorted(ser.items()) if d >= start and v is not None]
+
+
+def build_macro(F):
+    out = {'generated': C.now_utc().isoformat(timespec='minutes'), 'series': {}, 'meta': {}}
+    for sid, (title, units, src) in FRED.items():
+        pts = series_points(F.get(sid, {}))
+        if not pts:
+            continue
+        out['series'][sid] = pts
+        out['meta'][sid] = {'t': title, 'u': units, 's': src}
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Treasury Fiscal Data (keyless)
+# ---------------------------------------------------------------------------
+TREASURY = 'https://api.fiscaldata.treasury.gov/services/api/fiscal_service'
+
+
+def fiscal_pages(endpoint, params):
+    rows, page = [], 1
+    while True:
+        q = dict(params)
+        q['page[size]'] = '10000'
+        q['page[number]'] = str(page)
+        js = get_json(TREASURY + endpoint + '?' + urllib.parse.urlencode(q, safe='[]:,-'))
+        rows.extend(js.get('data', []))
+        if page >= int((js.get('meta') or {}).get('total-pages', 1) or 1):
+            return rows
+        page += 1
+
+
+def read_rows(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8') as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def write_rows(path, rows):
+    with open(path, 'w', encoding='utf-8') as f:
+        for r_ in rows:
+            f.write(json.dumps(r_, sort_keys=True) + '\n')
+
+
+def update_treasury(offline):
+    tdir = C.ensure(os.path.join(C.ARCH, 'treasury'))
+    start = f'{TODAY.year - 12}-01-01'
+    jobs = {
+        'mts_table_1': ('/v1/accounting/mts/mts_table_1', {'filter': f'record_date:gte:{start}', 'sort': '-record_date'},
+                        ('record_date', 'src_line_nbr')),
+        'debt_to_penny': ('/v2/accounting/od/debt_to_penny', {'filter': f'record_date:gte:{start}', 'sort': '-record_date'},
+                          ('record_date',)),
+        'dts_cash': ('/v1/accounting/dts/operating_cash_balance',
+                     {'filter': f'record_date:gte:{TODAY.year - 5}-01-01', 'sort': '-record_date',
+                      'fields': 'record_date,account_type,open_today_bal,close_today_bal'},
+                     ('record_date', 'account_type')),
+    }
+    out = {}
+    for name, (ep, params, key) in jobs.items():
+        path = os.path.join(tdir, name + '.jsonl')
+        old = read_rows(path)
+        if offline:
+            out[name] = old
+            continue
+        try:
+            rows = fiscal_pages(ep, params)
+            if not rows:
+                raise ValueError('empty response')
+            merged = {tuple(r.get(k) for k in key): r for r in old}
+            merged.update({tuple(r.get(k) for k in key): r for r in rows})
+            allrows = sorted(merged.values(), key=lambda r: tuple(str(r.get(k)) for k in key), reverse=True)
+            write_rows(path, allrows)
+            out[name] = allrows
+            log('Treasury', name, 'ok', f'{len(rows)} rows, latest {rows[0].get("record_date")}')
+        except Exception as e:
+            out[name] = old
+            log('Treasury', name, 'FAILED', f'{type(e).__name__}: {e}; using archive ({len(old)} rows)')
+    return out
+
+
+def num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def build_fiscal(T):
+    out = {'generated': C.now_utc().isoformat(timespec='minutes')}
+    # Monthly totals: MTS table 1 rows for each month (record_type_cd MTH), latest vintage per month
+    months = {}
+    rows = T.get('mts_table_1', [])
+    # Each report lists the months of the prior and the current fiscal year under 'FY 2026'-style parent rows
+    fy_of = {}
+    for r in rows:
+        desc = (r.get('classification_desc') or '').strip()
+        if desc.startswith('FY ') and desc[3:].isdigit():
+            fy_of[(r.get('record_date'), r.get('classification_id'))] = int(desc[3:])
+    for r in rows:
+        if r.get('record_type_cd') != 'MTH' or r.get('sequence_level_nbr') not in ('2', 2):
+            continue
+        desc = (r.get('classification_desc') or '').strip()
+        fy = fy_of.get((r.get('record_date'), r.get('parent_id')), 0)
+        mi = {m: i for i, m in enumerate(['October', 'November', 'December', 'January', 'February', 'March', 'April',
+                                          'May', 'June', 'July', 'August', 'September'])}.get(desc)
+        if mi is None or not fy:
+            continue
+        cy = fy - 1 if mi < 3 else fy
+        cm = (mi + 9) % 12 + 1
+        k = f'{cy}-{cm:02d}'
+        rd = r.get('record_date', '')
+        if k in months and months[k]['rd'] >= rd:
+            continue
+        rc, ou, df = num(r.get('current_month_gross_rcpt_amt')), num(r.get('current_month_gross_outly_amt')), num(r.get('current_month_dfct_sur_amt'))
+        if rc is None or ou is None:
+            continue
+        months[k] = {'rd': rd, 'fy': fy, 'r': rc / 1e9, 'o': ou / 1e9, 'd': (df if df is not None else ou - rc) / 1e9}
+    ks = sorted(months)
+    out['monthly'] = [[k, months[k]['fy'], round(months[k]['r'], 1), round(months[k]['o'], 1), round(months[k]['d'], 1)] for k in ks]
+    # Debt to the penny (daily)
+    debt = sorted(((r['record_date'], num(r.get('tot_pub_debt_out_amt')), num(r.get('debt_held_public_amt')))
+                   for r in T.get('debt_to_penny', []) if r.get('record_date')), key=lambda x: x[0])
+    out['debt'] = [[d, round(t / 1e12, 4), round(p / 1e12, 4) if p else None] for d, t, p in debt if t]
+    # Treasury General Account closing balance, daily ($ billions)
+    tga = {}
+    for r in T.get('dts_cash', []):
+        at = (r.get('account_type') or '')
+        d = r.get('record_date')
+        if 'Closing Balance' in at and 'Treasury General Account' in at:
+            v = num(r.get('open_today_bal'))  # DTS reports the TGA closing balance in this column
+        elif at.startswith('Total Operating Balance'):
+            v = num(r.get('close_today_bal'))
+        else:
+            continue
+        if v is not None and d:
+            tga[d] = v / 1000  # $ millions -> $ billions
+    out['tga'] = [[d, round(v, 1)] for d, v in sorted(tga.items())]
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Futures curves: Yahoo daily closes per contract, and EIA's front four contracts for older dates
+# ---------------------------------------------------------------------------
+MONTH_CODES = 'FGHJKMNQUVXZ'
+MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+FUT = {'wti': ('CL', 'Light sweet crude (WTI), NYMEX'), 'brent': ('BZ', 'Brent crude, NYMEX'), 'ng': ('NG', 'Henry Hub natural gas, NYMEX')}
+FUT_MONTHS_AHEAD = 36
+
+
+def fut_path():
+    return os.path.join(C.ensure(os.path.join(C.ARCH, 'futures')), 'futures_daily.csv')
+
+
+def read_futures():
+    rows = {}
+    if os.path.exists(fut_path()):
+        with open(fut_path(), newline='') as f:
+            for r in csv.DictReader(f):
+                rows[(r['date'], r['market'], r['contract'])] = r
+    return rows
+
+
+def write_futures(rows):
+    with open(fut_path(), 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=['date', 'market', 'contract', 'ticker', 'close', 'source'])
+        w.writeheader()
+        for k in sorted(rows):
+            w.writerow(rows[k])
+
+
+def contract_months(start, n):
+    y, m = start.year, start.month
+    for _ in range(n):
+        yield y, m
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+
+
+def contract_label(y, m):
+    return f'{y:04d}-{m:02d}'
+
+
+def update_futures(offline, backfill):
+    rows = read_futures()
+    if offline:
+        return rows
+    rng = '2y' if backfill else '1mo'
+    for mkt, (root, _) in FUT.items():
+        okm = 0
+        for (y, m) in contract_months(TODAY, FUT_MONTHS_AHEAD):
+            ticker = f'{root}{MONTH_CODES[m - 1]}{str(y)[2:]}.NYM'
+            url = f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}?range={rng}&interval=1d'
+            try:
+                res = (get_json(url, tries=2, timeout=20).get('chart') or {}).get('result') or []
+                if not res:
+                    continue
+                r0 = res[0]
+                ts = r0.get('timestamp') or []
+                closes = ((r0.get('indicators') or {}).get('quote') or [{}])[0].get('close') or []
+                gmt = (r0.get('meta') or {}).get('gmtoffset', -18000)
+                for t_, c in zip(ts, closes):
+                    if c is None:
+                        continue
+                    d = dt.datetime.fromtimestamp(t_ + gmt, dt.timezone.utc).date().isoformat()
+                    lab = contract_label(y, m)
+                    rows[(d, mkt, lab)] = {'date': d, 'market': mkt, 'contract': lab, 'ticker': ticker,
+                                           'close': round(float(c), 4), 'source': 'yahoo'}
+                okm += 1
+            except Exception:
+                pass  # not listed yet, or briefly unavailable
+            time.sleep(0.35)
+        log('Futures', mkt, 'ok' if okm else 'FAILED', f'{okm} contracts read' if okm else 'no contracts returned')
+    write_futures(rows)
+    return rows
+
+
+def migrate_futures_labels(rows):
+    """v11 stored contracts as 'Jan 27'; v12 uses '2027-01'."""
+    out = {}
+    for (d, mkt, lab), r in rows.items():
+        if len(lab) == 6 and lab[:3] in MON:
+            y = 2000 + int(lab[-2:])
+            lab = contract_label(y, MON.index(lab[:3]) + 1)
+            r = dict(r, contract=lab)
+        out[(d, mkt, lab)] = r
+    return out
+
+
+def business_days_before(d, n):
+    while n > 0:
+        d -= dt.timedelta(days=1)
+        if d.weekday() < 5:
+            n -= 1
+    return d
+
+
+def front_month(mkt, d):
+    """The contract month that is front month on date d (exchange holidays ignored, so rarely off by a day)."""
+    y, m = d.year, d.month
+    for _ in range(3):
+        ny, nm = (y, m + 1) if m < 12 else (y + 1, 1)  # delivery month candidate
+        if mkt == 'wti':
+            # trading ends 3 business days before the 25th of the month before delivery
+            t25 = dt.date(y, m, 25)
+            while t25.weekday() >= 5:
+                t25 -= dt.timedelta(days=1)
+            last = business_days_before(t25, 3)
+        else:
+            # Henry Hub: 3 business days before the first calendar day of the delivery month
+            last = business_days_before(dt.date(ny, nm, 1), 3)
+        if d <= last:
+            return ny, nm
+        y, m = ny, nm
+    return y, m
+
+
+def add_months(y, m, k):
+    t = y * 12 + (m - 1) + k
+    return t // 12, t % 12 + 1
+
+
+EIA_FRONT = {'wti': ('petroleum/pri/fut', ['RCLC1', 'RCLC2', 'RCLC3', 'RCLC4']),
+             'ng': ('natural-gas/pri/fut', ['RNGC1', 'RNGC2', 'RNGC3', 'RNGC4'])}
+
+
+def update_eia_front(rows, offline):
+    """Daily NYMEX contracts 1-4 from EIA, mapped to contract months, to give older dates a front curve."""
+    if offline or not EIA_API_KEY:
+        if not EIA_API_KEY and not offline:
+            log('EIA', 'front contracts', 'SKIPPED', 'no EIA_API_KEY')
+        return rows
+    start = f'{TODAY.year - 11}-01-01'
+    for mkt, (route, series) in EIA_FRONT.items():
+        got = 0
+        for k, sid in enumerate(series):
+            try:
+                pts = eia_route(route, {'frequency': 'daily', 'data[0]': 'value', 'facets[series][]': sid, 'start': start})
+                for p in pts:
+                    d = dt.date.fromisoformat(p['period'][:10])
+                    v = num(p.get('value'))
+                    if v is None:
+                        continue
+                    fy, fm = front_month(mkt, d)
+                    cy, cm = add_months(fy, fm, k)
+                    lab = contract_label(cy, cm)
+                    key = (d.isoformat(), mkt, lab)
+                    if key in rows and rows[key].get('source') == 'yahoo':
+                        continue  # keep Yahoo's value where both exist
+                    rows[key] = {'date': d.isoformat(), 'market': mkt, 'contract': lab, 'ticker': sid, 'close': v, 'source': 'eia'}
+                    got += 1
+            except Exception as e:
+                log('EIA', f'{mkt} {sid}', 'FAILED', f'{type(e).__name__}: {e}')
+        log('EIA', f'{mkt} front contracts', 'ok' if got else 'FAILED', f'{got} daily points')
+    write_futures(rows)
+    return rows
+
+
+def build_futures(rows):
+    for mkt, (root, name) in FUT.items():
+        bydate = {}
+        for (d, m_, lab), r in rows.items():
+            if m_ != mkt:
+                continue
+            v = num(r.get('close'))
+            if v is None or v <= 0 and mkt != 'wti':
+                continue
+            if lab < d[:7]:
+                continue  # a contract that had already expired on that date (bad mapping)
+            bydate.setdefault(d, {})[lab] = (round(v, 3), r.get('source'))
+        dates = sorted(x for x in bydate if x >= EXPORT_START.isoformat())
+        out = {'market': mkt, 'name': name, 'generated': C.now_utc().isoformat(timespec='minutes'), 'curves': {}}
+        for d in dates:
+            items = sorted(bydate[d].items())
+            out['curves'][d] = [[lab, v, 1 if src == 'eia' else 0] for lab, (v, src) in items]
+        C.write_json(f'futures-{mkt}.json', out)
+        log('Build', f'futures-{mkt}', 'ok', f'{len(dates)} dates')
+
+
+# ---------------------------------------------------------------------------
+# EIA API v2
+# ---------------------------------------------------------------------------
+def eia_route(route, params):
+    q = dict(params)
+    q['api_key'] = EIA_API_KEY
+    q.setdefault('length', '5000')
+    out, offset = [], 0
+    while True:
+        q['offset'] = str(offset)
+        url = f'https://api.eia.gov/v2/{route}/data/?' + urllib.parse.urlencode(q, safe='[]')
+        js = get_json(url, timeout=60)
+        resp = js.get('response') or {}
+        data = resp.get('data') or []
+        out.extend(data)
+        total = int(resp.get('total') or 0)
+        offset += len(data)
+        if not data or offset >= total:
+            return out
+
+
+# Monthly Energy Review codes (quadrillion Btu, annual)
+MER = {
+    # production
+    'CLPRBUS': 'prod coal', 'NGPRBUS': 'prod gas', 'PAPRBUS': 'prod crude', 'NLPRBUS': 'prod ngpl',
+    'NUETBUS': 'nuclear', 'REPRBUS': 'prod renewables', 'TEPRBUS': 'prod total',
+    # imports and exports
+    'CLIMBUS': 'imp coal', 'NGIMBUS': 'imp gas', 'PAIMBUS': 'imp petroleum', 'TEIMBUS': 'imp total',
+    'CLEXBUS': 'exp coal', 'NGEXBUS': 'exp gas', 'PAEXBUS': 'exp petroleum', 'TEEXBUS': 'exp total',
+    # consumption by fuel and sector
+    'CLRCBUS': 'coal res', 'CLCCBUS': 'coal com', 'CLICBUS': 'coal ind', 'CLEIBUS': 'coal elec',
+    'NNRCBUS': 'gas res', 'NNCCBUS': 'gas com', 'NNICBUS': 'gas ind', 'NNACBUS': 'gas tra', 'NNEIBUS': 'gas elec',
+    'PARCBUS': 'pet res', 'PACCBUS': 'pet com', 'PAICBUS': 'pet ind', 'PAACBUS': 'pet tra', 'PAEIBUS': 'pet elec',
+    'RERCBUS': 'ren res', 'RECCBUS': 'ren com', 'REICBUS': 'ren ind', 'REACBUS': 'ren tra', 'REEIBUS': 'ren elec',
+    'CLTCBUS': 'coal total', 'NNTCBUS': 'gas total', 'PMTCBUS': 'pet total', 'RETCBUS': 'ren total', 'TETCBUS': 'cons total',
+    # electricity retail sales by sector, and losses
+    'ESRCBUS': 'elec res', 'ESCCBUS': 'elec com', 'ESICBUS': 'elec ind', 'ESACBUS': 'elec tra', 'LOTCBUS': 'elec losses',
+}
+
+
+def update_energy(offline):
+    path = os.path.join(C.ensure(os.path.join(C.ARCH, 'eia')), 'mer_annual.json')
+    old = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            old = json.load(f)
+    if offline:
+        return old
+    if not EIA_API_KEY:
+        log('EIA', 'energy flows', 'SKIPPED', 'no EIA_API_KEY')
+        return old
+    data = dict(old)
+    try:
+        # EIA reads repeated facets[msn][] keys; build the query by hand
+        q = {'frequency': 'annual', 'data[0]': 'value', 'start': str(TODAY.year - 12), 'api_key': EIA_API_KEY, 'length': '5000'}
+        url = 'https://api.eia.gov/v2/total-energy/data/?' + urllib.parse.urlencode(q, safe='[]') + ''.join(
+            '&facets[msn][]=' + c for c in MER)
+        js = get_json(url, timeout=60)
+        rows = (js.get('response') or {}).get('data') or []
+        for r in rows:
+            v = num(r.get('value'))
+            if v is None:
+                continue
+            data.setdefault(r['msn'], {})[str(r['period'])[:4]] = v
+        missing = [c for c in MER if c not in data]
+        with open(path, 'w') as f:
+            json.dump(data, f, sort_keys=True, indent=0)
+        log('EIA', 'energy flows', 'ok', f'{len(rows)} values' + (f'; missing {",".join(missing)}' if missing else ''))
+    except Exception as e:
+        log('EIA', 'energy flows', 'FAILED', f'{type(e).__name__}: {e}')
+    return data
+
+
+def build_energy(D):
+    if not D:
+        return None
+    years = sorted({y for c in D.values() for y in c})
+    full = [y for y in years if all(y in D.get(c, {}) for c in ('TEPRBUS', 'TEIMBUS', 'TETCBUS'))]
+    if not full:
+        return None
+    out = {'generated': C.now_utc().isoformat(timespec='minutes'), 'units': 'quadrillion Btu', 'years': {}}
+    for y in full[-11:]:
+        g = lambda c: D.get(c, {}).get(y)  # noqa: E731
+        out['years'][y] = {code: g(code) for code in MER if g(code) is not None}
+    return out
+
+
+# ---------------------------------------------------------------------------
+# States: Census Annual Survey of State Government Finances + BEA state GDP (via FRED)
+# ---------------------------------------------------------------------------
+CENSUS_STATE_TS = 'https://www2.census.gov/programs-surveys/state/data/api_dataset/GOVSSTATEFINTIMESERIES.zip'
+STATE_ITEMS = {'SF0001': 'rev', 'SF0002': 'genRev', 'SF0003': 'intergov', 'SF0036': 'taxes', 'SF0133': 'genExp',
+               'SF0132': 'exp', 'SF0455': 'debt'}
+
+
+def update_states(offline):
+    path = os.path.join(C.ensure(os.path.join(C.ARCH, 'states')), 'state_finances.json')
+    old = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            old = json.load(f)
+    fin = old
+    if not offline:
+        try:
+            z = zipfile.ZipFile(io.BytesIO(http_get(CENSUS_STATE_TS, timeout=120)))
+            name = next(n for n in z.namelist() if n.endswith('.dat'))
+            fin = {}
+            with z.open(name) as f:
+                header = f.readline().decode().lstrip('#').strip().split('|')
+                ix = {h: i for i, h in enumerate(header)}
+                for line in f:
+                    p = line.decode('utf-8', 'replace').rstrip('\n').split('|')
+                    if p[ix['GEOTYPE']] not in ('01', '02'):
+                        continue
+                    item = STATE_ITEMS.get(p[ix['AGG_DESC']])
+                    if not item:
+                        continue
+                    st = 'US' if p[ix['GEOTYPE']] == '01' else STATE_BY_NAME.get(p[ix['GEO_LABEL']].strip())
+                    v = num(p[ix['AMOUNT']])
+                    if not st or v is None:
+                        continue
+                    fin.setdefault(st, {}).setdefault(p[ix['YEAR']], {})[item] = v  # $ thousands
+            with open(path, 'w') as f:
+                json.dump(fin, f, sort_keys=True)
+            yrs = sorted({y for s in fin.values() for y in s})
+            log('Census', 'state finances', 'ok', f'{len(fin)} areas, {yrs[0]}-{yrs[-1]}')
+        except Exception as e:
+            log('Census', 'state finances', 'FAILED', f'{type(e).__name__}: {e}; using archive')
+    ids = [f'{s}NGSP' for s in STATES]
+    gsp = update_fred_ids(ids, offline, kind='FRED GSP')
+    return fin, gsp
+
+
+def build_states(fin, gsp):
+    if not fin:
+        return None
+    out = {'generated': C.now_utc().isoformat(timespec='minutes'), 'names': STATES, 'years': [], 'rows': {}}
+    years = sorted({y for s in fin.values() for y in s})
+    out['years'] = years[-11:]
+    for st in list(STATES) + ['US']:
+        g = {}
+        if st == 'US':
+            for s in STATES:
+                for d, v in gsp.get(f'{s}NGSP', {}).items():
+                    if v is not None:
+                        g[str(d.year)] = g.get(str(d.year), 0) + v
+        else:
+            g = {str(d.year): v for d, v in gsp.get(f'{st}NGSP', {}).items() if v is not None}
+        rec = {}
+        for y in out['years']:
+            f = fin.get(st, {}).get(y)
+            if not f:
+                continue
+            gdp = g.get(y)  # $ millions
+            row = {}
+            if gdp:
+                gk = gdp * 1000  # to $ thousands, the unit Census uses
+                if 'genRev' in f and 'genExp' in f:
+                    row['bal'] = round((f['genRev'] - f['genExp']) / gk * 100, 2)
+                if 'debt' in f:
+                    row['debt'] = round(f['debt'] / gk * 100, 2)
+                row['gsp'] = round(gdp / 1000, 1)  # $ billions
+            if 'taxes' in f and f.get('genRev'):
+                row['tax'] = round(f['taxes'] / f['genRev'] * 100, 1)
+            if 'intergov' in f and f.get('genRev'):
+                row['fed'] = round(f['intergov'] / f['genRev'] * 100, 1)
+            for k in ('genRev', 'genExp', 'debt', 'taxes'):
+                if k in f:
+                    row[k + 'B'] = round(f[k] / 1e6, 2)  # $ billions
+            rec[y] = row
+        out['rows'][st] = rec
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Trade: Census international trade API
+# ---------------------------------------------------------------------------
+CENSUS_TRADE = 'https://api.census.gov/data/timeseries/intltrade'
+
+
+def census(flow, params):
+    q = dict(params)
+    if CENSUS_API_KEY:
+        q['key'] = CENSUS_API_KEY
+    url = f'{CENSUS_TRADE}/{flow}/hs?' + urllib.parse.urlencode(q, safe=',')
+    raw = http_get(url, timeout=60, tries=2)
+    if not raw.strip():
+        return []
+    js = json.loads(raw)
+    head, rows = js[0], js[1:]
+    return [dict(zip(head, r)) for r in rows]
+
+
+def is_country(code):
+    return code.isdigit() and len(code) == 4 and int(code) >= 1000
+
+
+def latest_trade_month():
+    """Find the newest month the API has (about 5 to 6 weeks behind)."""
+    y, m = TODAY.year, TODAY.month
+    for _ in range(6):
+        y, m = add_months(y, m, -1)
+        try:
+            if census('exports', {'get': 'ALL_VAL_MO', 'time': f'{y}-{m:02d}'}):
+                return y, m
+        except Exception:
+            pass
+        time.sleep(0.3)
+    raise ValueError('no recent month found')
+
+
+def update_trade(offline):
+    path = os.path.join(C.ensure(os.path.join(C.ARCH, 'trade')), 'trade.json')
+    old = None
+    if os.path.exists(path):
+        with open(path) as f:
+            old = json.load(f)
+    if offline:
+        return old
+    if not CENSUS_API_KEY:
+        log('Census', 'trade', 'SKIPPED', 'no CENSUS_API_KEY')
+        return old
+    try:
+        ly, lm = latest_trade_month()
+        full_year = ly if lm == 12 else ly - 1
+        out = {'generated': C.now_utc().isoformat(timespec='minutes'), 'latest': f'{ly}-{lm:02d}', 'fullYear': full_year,
+               'partners': {}, 'products': {}, 'history': {}}
+
+        def by_country(time_):
+            ex = census('exports', {'get': 'CTY_CODE,CTY_NAME,ALL_VAL_YR', 'time': time_})
+            im = census('imports', {'get': 'CTY_CODE,CTY_NAME,GEN_VAL_YR', 'time': time_})
+            c = {}
+            for r in ex:
+                if is_country(r['CTY_CODE']):
+                    c.setdefault(r['CTY_CODE'], {'name': r['CTY_NAME'].title(), 'x': 0, 'm': 0})['x'] = num(r['ALL_VAL_YR']) or 0
+            for r in im:
+                if is_country(r['CTY_CODE']):
+                    c.setdefault(r['CTY_CODE'], {'name': r['CTY_NAME'].title(), 'x': 0, 'm': 0})['m'] = num(r['GEN_VAL_YR']) or 0
+            return c
+
+        def by_product(time_, cty=None):
+            pe = {'get': 'E_COMMODITY,E_COMMODITY_SDESC,ALL_VAL_YR', 'time': time_, 'COMM_LVL': 'HS2'}
+            pi = {'get': 'I_COMMODITY,I_COMMODITY_SDESC,GEN_VAL_YR', 'time': time_, 'COMM_LVL': 'HS2'}
+            if cty:
+                pe['CTY_CODE'] = pi['CTY_CODE'] = cty
+            p = {}
+            for r in census('exports', pe):
+                p.setdefault(r['E_COMMODITY'], {'name': r['E_COMMODITY_SDESC'], 'x': 0, 'm': 0})['x'] = num(r['ALL_VAL_YR']) or 0
+            for r in census('imports', pi):
+                p.setdefault(r['I_COMMODITY'], {'name': r['I_COMMODITY_SDESC'], 'x': 0, 'm': 0})['m'] = num(r['GEN_VAL_YR']) or 0
+            return p
+
+        def pack_products(p, n=15):
+            items = sorted(p.items(), key=lambda kv: -(kv[1]['x'] + kv[1]['m']))
+            return [[k, v['name'], round(v['x'] / 1e9, 2), round(v['m'] / 1e9, 2)] for k, v in items[:n]] + (
+                [['other', 'All other products', round(sum(v['x'] for _, v in items[n:]) / 1e9, 2),
+                  round(sum(v['m'] for _, v in items[n:]) / 1e9, 2)]] if len(items) > n else [])
+
+        # Partners: the latest full year and the latest year to date
+        for label, time_ in (('full', f'{full_year}-12'), ('ytd', f'{ly}-{lm:02d}')):
+            if label == 'ytd' and lm == 12:
+                continue
+            c = by_country(time_)
+            top = sorted(c.items(), key=lambda kv: -(kv[1]['x'] + kv[1]['m']))[:20]
+            out['partners'][label] = {'period': time_, 'rows': [[k, v['name'], round(v['x'] / 1e9, 2), round(v['m'] / 1e9, 2)] for k, v in top],
+                                      'totalX': round(sum(v['x'] for v in c.values()) / 1e9, 1),
+                                      'totalM': round(sum(v['m'] for v in c.values()) / 1e9, 1)}
+            out['products'][label] = pack_products(by_product(time_))
+            time.sleep(0.3)
+        # Product mix for each top-20 partner (latest full year)
+        out['partnerProducts'] = {}
+        for k, _, _, _ in out['partners']['full']['rows']:
+            try:
+                out['partnerProducts'][k] = pack_products(by_product(f'{full_year}-12', k), 8)
+            except Exception as e:
+                log('Census', f'trade products {k}', 'FAILED', f'{type(e).__name__}: {e}')
+            time.sleep(0.3)
+        # Ten years of yearly totals for the top 20
+        keys = [k for k, *_ in out['partners']['full']['rows']]
+        for y in range(full_year - 9, full_year + 1):
+            try:
+                c = by_country(f'{y}-12')
+                out['history'][str(y)] = {k: [round(c[k]['x'] / 1e9, 2), round(c[k]['m'] / 1e9, 2)] for k in keys if k in c}
+                out['history'][str(y)]['_total'] = [round(sum(v['x'] for v in c.values()) / 1e9, 1),
+                                                    round(sum(v['m'] for v in c.values()) / 1e9, 1)]
+            except Exception as e:
+                log('Census', f'trade {y}', 'FAILED', f'{type(e).__name__}: {e}')
+            time.sleep(0.3)
+        with open(path, 'w') as f:
+            json.dump(out, f)
+        log('Census', 'trade', 'ok', f'latest {out["latest"]}, {len(keys)} partners')
+        return out
+    except Exception as e:
+        log('Census', 'trade', 'FAILED', f'{type(e).__name__}: {e}; using archive')
+        return old
+
+
+# ---------------------------------------------------------------------------
+# Status for the Data sources panel
+# ---------------------------------------------------------------------------
+SOURCES = [
+    ('FRED', 'Federal Reserve Bank of St. Louis (FRED): BLS, BEA, Census, Federal Reserve, Treasury, EIA, ICE BofA and Freddie Mac series', 'https://fred.stlouisfed.org'),
+    ('Treasury', 'US Treasury Fiscal Data: Monthly Treasury Statement, Debt to the Penny, Daily Treasury Statement', 'https://fiscaldata.treasury.gov'),
+    ('Futures', 'NYMEX futures via Yahoo Finance (daily closes and 15-minute quotes; unofficial)', 'https://finance.yahoo.com'),
+    ('EIA', 'US Energy Information Administration: Monthly Energy Review and NYMEX front-month history', 'https://www.eia.gov/opendata/'),
+    ('Census', 'US Census Bureau: Annual Survey of State Government Finances and international trade', 'https://www.census.gov'),
+]
+
+
+def build_status():
+    st = C.read_json('status.json', {}) or {}
+    latest = {}
+    for t, kind, name, status, note in C.LOG:
+        k = kind.split()[0]
+        if k in ('Build',):
+            continue
+        rec = latest.setdefault(k, {'ok': 0, 'failed': 0, 'skipped': 0})
+        rec['ok' if status == 'ok' else 'failed' if status == 'FAILED' else 'skipped'] += 1
+        if status == 'ok':
+            rec['last'] = t
+    prev = st.get('sources', {})
+    for k, rec in latest.items():
+        if 'last' not in rec and prev.get(k, {}).get('last'):
+            rec['last'] = prev[k]['last']
+    st['sources'] = {**prev, **latest}
+    st['catalogue'] = [{'key': k, 'text': t, 'url': u} for k, t, u in SOURCES]
+    st['fullUpdate'] = C.now_utc().isoformat(timespec='minutes')
+    C.write_json('status.json', st)
+
+
+# ---------------------------------------------------------------------------
+def main():
+    ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
+    ap.add_argument('--offline', action='store_true')
+    ap.add_argument('--only', default='', help='comma-separated: fred,treasury,futures,states,trade,energy')
+    ap.add_argument('--backfill-curves', action='store_true')
+    ap.add_argument('--quiet', action='store_true')
+    a = ap.parse_args()
+    C.QUIET = a.quiet
+    only = set(x.strip() for x in a.only.split(',') if x.strip())
+    run = lambda k: not only or k in only  # noqa: E731
+
+    if run('fred'):
+        F = update_fred_ids(list(FRED), a.offline)
+        C.write_json('macro.json', build_macro(F))
+    if run('treasury'):
+        C.write_json('fiscal.json', build_fiscal(update_treasury(a.offline)))
+    if run('futures'):
+        rows = migrate_futures_labels(read_futures())
+        write_futures(rows)
+        rows = update_futures(a.offline, a.backfill_curves)
+        rows = update_eia_front(rows, a.offline)
+        build_futures(rows)
+    if run('states'):
+        s = build_states(*update_states(a.offline))
+        if s:
+            C.write_json('states.json', s)
+    if run('trade'):
+        t = update_trade(a.offline)
+        if t:
+            C.write_json('trade.json', t)
+    if run('energy'):
+        e = build_energy(update_energy(a.offline))
+        if e:
+            C.write_json('energy.json', e)
+    build_status()
+    C.write_log()
+    failed = [f'{k} {n}' for _, k, n, s, _ in C.LOG if s == 'FAILED']
+    print(f'Done. {len(C.LOG)} steps, {len(failed)} failed.' + (' Failed: ' + ', '.join(failed[:20]) if failed else ''))
+
+
+if __name__ == '__main__':
+    main()
