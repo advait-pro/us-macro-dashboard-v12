@@ -14,6 +14,7 @@ ARCH = os.path.join(ROOT, 'archive')
 SITE_DATA = os.path.join(ROOT, 'site', 'data')
 
 # Yahoo Finance refuses requests without a browser-like user agent; the other sources accept any.
+PLAIN_UA = 'us-macro-dashboard/12 (+https://github.com/advait-pro/us-macro-dashboard-v12) python-urllib'
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 
 LOG = []
@@ -60,7 +61,9 @@ def http_get(url, tries=3, timeout=30, headers=None):
     last = None
     for k in range(tries):
         try:
-            h = {'User-Agent': UA, 'Accept': '*/*'}
+            # EIA's firewall refuses browser-like agents from cloud hosts
+            ua = PLAIN_UA if host.endswith('eia.gov') else UA
+            h = {'User-Agent': ua, 'Accept': 'application/json, */*'}
             h.update(headers or {})
             req = urllib.request.Request(url, headers=h)
             with urllib.request.urlopen(req, timeout=timeout) as r:
