@@ -93,16 +93,79 @@ export function legend(items) {
 
 function tooltip(container) {
   let tip = container.querySelector('.tooltip');
-  if (!tip) { tip = h('div', { class: 'tooltip', hidden: true }); container.append(tip); }
+  if (!tip) { tip = h('div', { class: 'tooltip', hidden: true }); container.append(tip); container.classList.add('has-tip'); }
   return tip;
 }
+
+// Hover for mouse and finger alike. A finger pressed on a chart and slid sideways keeps showing
+// the value under it (the pointer is captured, so it does not drop when the finger leaves the plot);
+// an up-or-down swipe still scrolls the page. After the finger lifts, the reading stays until the next
+// tap somewhere else.
+export function scrub(target, move, hide) {
+  target.style.touchAction = 'pan-y';
+  target.style.webkitTapHighlightColor = 'transparent';
+  let touch = false;
+  target.addEventListener('pointerdown', (ev) => {
+    touch = ev.pointerType !== 'mouse';
+    if (touch) { try { target.setPointerCapture(ev.pointerId); } catch (e) { /* older browsers */ } move(ev); }
+  });
+  target.addEventListener('pointermove', (ev) => move(ev));
+  target.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') hide(); });
+  target.addEventListener('pointercancel', () => hide()); // the browser took the gesture as a scroll
+  const away = (ev) => { if (touch && !target.contains(ev.target)) { touch = false; hide(); } };
+  document.addEventListener('pointerdown', away, { passive: true });
+}
+
+// keep the tooltip clear of a fingertip: above the touch point, not under it
+let lastTouch = false;
+addEventListener('pointerdown', (e) => { lastTouch = e.pointerType !== 'mouse'; }, { capture: true, passive: true });
+addEventListener('pointermove', (e) => { lastTouch = e.pointerType !== 'mouse'; }, { capture: true, passive: true });
+
+// Touch screens never show SVG <title> hover text, so a tap (or a slide) on a bar, dot or tile that
+// carries one shows it in a small floating label instead.
+(() => {
+  let box = null;
+  const hide = () => { if (box) box.hidden = true; };
+  const show = (e) => {
+    if (e.pointerType === 'mouse') return;
+    const at = document.elementFromPoint(e.clientX, e.clientY);
+    let host = at && at.closest ? at.closest('svg *, .tile, .heat td') : null, t = '';
+    while (host && !t) {
+      t = host.querySelector?.(':scope > title')?.textContent || host.getAttribute?.('title') || '';
+      if (t || host.tagName === 'svg' || host.matches?.('.tile, .heat td')) break;
+      host = host.parentNode;
+    }
+    const svg = at && at.closest ? at.closest('svg') : null;
+    if (!t && svg && !svg.closest('.has-tip')) { // a fingertip is wide: take the nearest marked shape within 22px
+      let best = 22 * 22;
+      for (const ti of svg.querySelectorAll('title')) {
+        const shapes = ti.parentNode.tagName === 'g' ? ti.parentNode.querySelectorAll('rect,circle,path') : [ti.parentNode];
+        for (const sh of shapes) {
+          const r = sh.getBoundingClientRect();
+          const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+          if (dx * dx + dy * dy < best) { best = dx * dx + dy * dy; t = ti.textContent; host = sh; }
+        }
+      }
+    }
+    if (!t || host.closest('.has-tip')) { hide(); return; }
+    if (!box) { box = document.createElement('div'); box.className = 'touch-tip'; document.body.append(box); }
+    box.textContent = t;
+    box.hidden = false;
+    const w = box.offsetWidth, hgt = box.offsetHeight;
+    box.style.left = `${Math.min(Math.max(8, e.clientX - w / 2), innerWidth - w - 8)}px`;
+    box.style.top = `${Math.max(8, e.clientY - hgt - 24)}px`;
+  };
+  addEventListener('pointerdown', show, { passive: true });
+  addEventListener('pointermove', (e) => { if (box && !box.hidden) show(e); }, { passive: true });
+  addEventListener('scroll', hide, { passive: true });
+})();
 
 function placeTip(container, tip, x, y) {
   const w = container.clientWidth;
   tip.hidden = false;
   const tw = tip.offsetWidth;
   tip.style.left = `${Math.min(Math.max(0, x + 14), w - tw)}px`;
-  tip.style.top = `${Math.max(0, y - 10)}px`;
+  tip.style.top = `${Math.max(0, lastTouch ? y - tip.offsetHeight - 28 : y - 10)}px`;
   if (x + 14 + tw > w) tip.style.left = `${Math.max(0, x - tw - 14)}px`;
 }
 
@@ -240,8 +303,7 @@ export function timeChart(container, cfg) {
           h('span', {}, h('i', { class: 'sw', style: `background:${s.color}` }), s.name), h('span', {}, (s.fmt || (s.right ? y2Fmt : (tipFmt || yFmt)))(p[1])))));
       placeTip(container, tip, (X(best) / W) * r.width, ((ev.clientY - r.top)));
     };
-    hit.addEventListener('pointermove', move);
-    hit.addEventListener('pointerleave', () => { tip.hidden = true; hl.setAttribute('visibility', 'hidden'); dots.forEach((d) => d.setAttribute('visibility', 'hidden')); });
+    scrub(hit, move, () => { tip.hidden = true; hl.setAttribute('visibility', 'hidden'); dots.forEach((d) => d.setAttribute('visibility', 'hidden')); });
     container.prepend(svg);
   };
   observe(container, draw);
@@ -290,7 +352,7 @@ export function categoryChart(container, cfg) {
     const hl = el('line', { class: 'hover-line', y1: m.t, y2: H - m.b, visibility: 'hidden' }, svg);
     const hit = el('rect', { x: m.l - 8, y: m.t, width: Math.max(0, W - m.l - m.r + 16), height: Math.max(0, H - m.t - m.b), fill: 'transparent' }, svg);
     const tip = tooltip(container);
-    hit.addEventListener('pointermove', (ev) => {
+    scrub(hit, (ev) => {
       const r = svg.getBoundingClientRect();
       const px = ((ev.clientX - r.left) / r.width) * W;
       const i = Math.max(0, Math.min(cats.length - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (cats.length - 1))));
@@ -299,8 +361,7 @@ export function categoryChart(container, cfg) {
         ...series.filter((s) => s.values[cats[i]] != null).map((s) => h('div', { class: 'row' },
           h('span', {}, h('i', { class: 'sw', style: `background:${s.color}` }), s.name), h('span', {}, yFmt(s.values[cats[i]])))));
       placeTip(container, tip, (X(i) / W) * r.width, ev.clientY - r.top);
-    });
-    hit.addEventListener('pointerleave', () => { tip.hidden = true; hl.setAttribute('visibility', 'hidden'); });
+    }, () => { tip.hidden = true; hl.setAttribute('visibility', 'hidden'); });
     container.prepend(svg);
   };
   observe(container, draw);
@@ -358,6 +419,7 @@ export function sankey(container, cfg) {
       s.oy += w; t.iy += w;
       const x0 = s.x + nodeW, x1 = t.x, xm = (x0 + x1) / 2;
       const p = el('path', { class: `link ${l.cls || 'mix'}`, d: `M${x0},${y0}C${xm},${y0} ${xm},${y1} ${x1},${y1}`, 'stroke-width': Math.max(1, w) }, lg);
+      p.addEventListener('pointerdown', (ev) => p.dispatchEvent(new PointerEvent('pointermove', ev)));
       p.addEventListener('pointermove', (ev) => {
         const r = container.getBoundingClientRect();
         tip.replaceChildren(h('div', { class: 't' }, `${s.name} to ${t.name}`), h('div', { class: 'row' }, h('span', {}, 'Flow'), h('span', {}, fmt(l.value))));

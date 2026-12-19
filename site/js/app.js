@@ -5,6 +5,7 @@ import * as overview from './views/overview.js';
 import * as economy from './views/economy.js';
 import * as fiscal from './views/fiscal.js';
 import * as states from './views/states.js';
+import * as demographics from './views/demographics.js';
 import * as energy from './views/energy.js';
 import * as rates from './views/rates.js';
 import * as liquidity from './views/liquidity.js';
@@ -14,7 +15,7 @@ import * as outlook from './views/outlook.js';
 import * as overlay from './views/overlay.js';
 import * as guide from './views/guide.js';
 
-const VIEWS = { overview, outlook, economy, fiscal, states, energy, rates, liquidity, external, overlay, guide, sources };
+const VIEWS = { overview, outlook, economy, fiscal, states, demographics, energy, rates, liquidity, external, overlay, guide, sources };
 const main = document.getElementById('main');
 
 // ---- URL state: #view?key=value&key=value ----

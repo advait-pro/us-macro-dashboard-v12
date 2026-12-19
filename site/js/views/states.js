@@ -14,7 +14,7 @@ const METRICS = {
   fed: { label: 'Federal transfers, % of general revenue', short: 'Federal transfers', f: (v) => v.toFixed(0), about: 'Money from the federal government (Medicaid, highways, education) as a share of general revenue.' },
 };
 
-const GRID = {
+export const GRID = {
   ME: [10, 0], WI: [5, 1], VT: [9, 1], NH: [10, 1],
   WA: [0, 2], ID: [1, 2], MT: [2, 2], ND: [3, 2], MN: [4, 2], IL: [5, 2], MI: [6, 2], NY: [8, 2], MA: [9, 2],
   OR: [0, 3], NV: [1, 3], WY: [2, 3], SD: [3, 3], IA: [4, 3], IN: [5, 3], OH: [6, 3], PA: [7, 3], NJ: [8, 3], CT: [9, 3], RI: [10, 3],

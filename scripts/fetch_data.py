@@ -37,6 +37,7 @@ import zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import sep as SEP  # noqa: E402
+import demo as DEMO  # noqa: E402
 from common import log, http_get, get_json, clean  # noqa: E402
 
 TODAY = dt.date.today()
@@ -998,6 +999,7 @@ SOURCES = [
     ('Futures', 'NYMEX futures curves via Yahoo Finance, daily closes (unofficial)', 'https://finance.yahoo.com'),
     ('EIA', 'US Energy Information Administration: Monthly Energy Review and NYMEX front-month history', 'https://www.eia.gov/opendata/'),
     ('Census', 'US Census Bureau: Annual Survey of State Government Finances and international trade', 'https://www.census.gov'),
+    ('Demographics', 'Census Bureau population estimates (state totals, births, migration, single-year age, 2000 onwards), 2020 gazetteer land area and 2010/2020 urban counts; via FRED: Census CPS median household income, SAIPE poverty, ACS educational attainment, BLS LAUS participation and BLS CES jobs by supersector', 'https://www.census.gov/programs-surveys/popest.html'),
     ('Outlook', 'Bank 2027 outlooks: compiled by hand from public summaries and press coverage of each bank\'s published outlook; links on the 2027 outlook tab', 'https://advait-pro.github.io/us-macro-mindmap/#outlook?s=houses'),
 ]
 
@@ -1027,7 +1029,7 @@ def build_status():
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
-    ap.add_argument('--only', default='', help='comma-separated: fred,treasury,sep,futures,states,trade,energy')
+    ap.add_argument('--only', default='', help='comma-separated: fred,treasury,sep,futures,states,trade,energy,demo')
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
@@ -1065,6 +1067,10 @@ def main():
         e = build_energy(update_energy(a.offline))
         if e:
             C.write_json('energy.json', e)
+    if run('demo'):
+        d = DEMO.build(a.offline, FRED_API_KEY)
+        if d and d.get('metrics'):
+            C.write_json('demo.json', d)
     build_status()
     C.write_log()
     failed = [f'{k} {n}' for _, k, n, s, _ in C.LOG if s == 'FAILED']
