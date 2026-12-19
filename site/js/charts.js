@@ -182,7 +182,8 @@ export function timeChart(container, cfg) {
         d += `${!pen || brk ? 'M' : 'L'}${X(t).toFixed(1)},${Y(v).toFixed(1)}`;
         pen = true; prevT = t;
       }
-      el('path', { class: `line${s.thin ? ' thin' : ''}`, d, style: `stroke:${s.color}${s.dash ? ';stroke-dasharray:5 4' : ''}` }, svg);
+      el('path', { class: `line${s.thin ? ' thin' : ''}`, d, style: `stroke:${s.color}${s.dash ? ';stroke-dasharray:5 4' : ''}${s.opacity ? `;opacity:${s.opacity}` : ''}` }, svg);
+      if (s.dots) for (const [t, v] of s.pts) el('circle', { cx: X(t), cy: Y(v), r: s.dots === true ? 3 : s.dots, style: `fill:${s.color}${s.opacity ? `;opacity:${s.opacity}` : ''}` }, svg);
     }
     // hover
     const hl = el('line', { class: 'hover-line', y1: m.t, y2: H - m.b, visibility: 'hidden' }, svg);

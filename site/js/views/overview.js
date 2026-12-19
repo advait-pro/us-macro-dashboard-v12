@@ -1,11 +1,13 @@
-import { h, sparkline } from '../charts.js';
-import { load, S, last, yoy, change, at, fmt, T } from '../data.js';
-import { viewHead, section, readingCell, table, failed, loading, note } from '../ui.js';
+// Overview: the state of the US economy told as a story that moves on as you scroll, written from the latest data.
+import { h, el, sparkline, timeChart, legend } from '../charts.js';
+import { load, S, last, yoy, change, at, fmt, T, percentile } from '../data.js';
+import { section, readingCell, table, failed, loading, note } from '../ui.js';
+import { netLiquidity } from './liquidity.js';
 
 const LIVE = [
-  ['wti', 'WTI crude', (v) => fmt.usd(v)], ['brent', 'Brent crude', (v) => fmt.usd(v)], ['ng', 'Henry Hub gas', (v) => fmt.usd(v, 3)],
-  ['ust10y', '10-year Treasury', (v) => fmt.pct(v, 3)], ['ust5y', '5-year Treasury', (v) => fmt.pct(v, 3)], ['ust30y', '30-year Treasury', (v) => fmt.pct(v, 3)],
-  ['dxy', 'Dollar index', (v) => fmt.num(v, 2)], ['spx', 'S&P 500', (v) => fmt.num(v, 0)],
+  ['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['ust10y', '10-year Treasury', (v) => fmt.pct(v, 3)], ['wti', 'WTI crude', (v) => fmt.usd(v)],
+  ['brent', 'Brent crude', (v) => fmt.usd(v)], ['ng', 'Henry Hub gas', (v) => fmt.usd(v, 3)], ['ust5y', '5-year Treasury', (v) => fmt.pct(v, 3)],
+  ['dxy', 'Dollar index', (v) => fmt.num(v, 2)], ['vix', 'VIX', (v) => fmt.num(v, 2)],
 ];
 
 export function liveCells(live, keys = LIVE) {
@@ -23,45 +25,243 @@ export function liveCells(live, keys = LIVE) {
   });
 }
 
+// ---- the hero: ten years of Treasury yield curves, one faint line a month, today's in orange ----
+const TID = ['DGS3MO', 'DGS6MO', 'DGS1', 'DGS2', 'DGS3', 'DGS5', 'DGS7', 'DGS10', 'DGS20', 'DGS30'];
+const TLAB = ['3M', '6M', '1Y', '2Y', '3Y', '5Y', '7Y', '10Y', '20Y', '30Y'];
+function curveFan(container, m) {
+  const series = TID.map((id) => S(m, id));
+  if (!series[7].length) return;
+  const end = series[7][series[7].length - 1][0];
+  const curves = [];
+  for (let k = 120; k >= 0; k--) {
+    const d = new Date(end); d.setUTCMonth(d.getUTCMonth() - k);
+    const t = k === 0 ? end : d.getTime();
+    const vals = series.map((s) => at(s, t)?.[1] ?? null);
+    if (vals.every((v) => v != null)) curves.push({ k, vals });
+  }
+  const draw = () => {
+    container.querySelectorAll('svg').forEach((s) => s.remove());
+    const W = container.clientWidth || 900, H = container.clientHeight || 360;
+    const all = curves.flatMap((c) => c.vals);
+    const lo = Math.min(0, ...all), hi = Math.max(...all) + 0.4;
+    const X = (i) => 20 + (i / (TID.length - 1)) * (W - 40);
+    const Y = (v) => H - 28 - ((v - lo) / (hi - lo)) * (H - 48);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'fan', 'aria-hidden': 'true' });
+    const path = (vals) => vals.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+    curves.forEach((c, n) => {
+      const last_ = c.k === 0;
+      el('path', { d: path(c.vals), class: last_ ? 'now' : 'old', style: last_ ? '' : `opacity:${(0.08 + 0.5 * (n / curves.length)).toFixed(2)};animation-delay:${(n * 12)}ms` }, svg);
+    });
+    TLAB.forEach((l, i) => { el('text', { x: X(i), y: H - 8, 'text-anchor': 'middle', class: 'fan-lab' }, svg).textContent = l; });
+    container.prepend(svg);
+  };
+  draw();
+  let w = container.clientWidth;
+  new ResizeObserver(() => { if (container.clientWidth !== w) { w = container.clientWidth; draw(); } }).observe(container);
+}
+
+const arrow = (d, eps = 0) => (d > eps ? 'up' : d < -eps ? 'down' : 'flat');
+const word = { up: 'higher', down: 'lower', flat: 'about the same' };
+
+// ---- the chapters: text written from the data, plus the chart that goes with it ----
+function chapters(m, f, live, sep, outlook) {
+  const L = (id) => last(S(m, id));
+  const out = [];
+  const x5 = Date.UTC(new Date().getUTCFullYear() - 5, 0, 1);
+
+  // growth
+  const g = S(m, 'GDPC1');
+  const g4 = g.length > 4 ? (g[g.length - 1][1] / g[g.length - 5][1] - 1) * 100 : null;
+  const gq = L('A191RL1Q225SBEA'), now = L('GDPNOW');
+  out.push({ kicker: 'Growth', title: g4 == null ? 'Growth' : g4 > 2.5 ? 'The economy is running hot' : g4 > 1.5 ? 'The economy keeps growing at a steady clip' : g4 > 0 ? 'Growth has slowed to a crawl' : 'The economy is shrinking',
+    body: [`Real GDP grew ${fmt.pct(g4)} over the last four quarters, and at a ${fmt.pct(gq?.[1])} annual rate in the latest quarter.`,
+      now ? `The Atlanta Fed's GDPNow model puts the current quarter at ${fmt.pct(now[1])}.` : ''],
+    link: ['#economy?s=growth', 'Growth'],
+    chart: { series: [{ name: 'Real GDP, % annualized', color: 'var(--series-1)', type: 'bar', points: S(m, 'A191RL1Q225SBEA') }, { name: 'GDPNow', color: 'var(--color-accent)', points: S(m, 'GDPNOW'), dots: true }], freq: 'q', yFmt: (v) => `${v.toFixed(0)}%`, x0: x5 } });
+
+  // jobs
+  const u = S(m, 'UNRATE'), u12 = u.length > 12 ? u[u.length - 13][1] : null, ul = last(u);
+  const pay = change(S(m, 'PAYEMS')); const p3 = pay.slice(-3).reduce((a, [, v]) => a + v, 0) / 3;
+  out.push({ kicker: 'Jobs', title: ul && u12 != null ? (ul[1] - u12 > 0.3 ? 'The job market is cooling' : ul[1] - u12 < -0.3 ? 'The job market is tightening' : 'The job market is holding up') : 'Jobs',
+    body: [`Unemployment is ${fmt.pct(ul?.[1])}, ${word[arrow(ul?.[1] - u12, 0.05)]} than a year ago (${fmt.pct(u12)}).`,
+      `Employers added ${fmt.num(p3)}K jobs a month on average over the last three months.`],
+    link: ['#economy?s=labour', 'Labour'],
+    chart: { series: [{ name: 'Unemployment rate', color: 'var(--series-1)', points: u }, { name: 'Underemployment (U-6)', color: 'var(--series-3)', points: S(m, 'U6RATE') }], freq: 'm', yFmt: (v) => `${v.toFixed(0)}%`, x0: x5 } });
+
+  // inflation
+  const cp = yoy(S(m, 'PCEPILFE')), cpl = last(cp), cpy = cp.length > 12 ? cp[cp.length - 13][1] : null;
+  out.push({ kicker: 'Inflation', title: cpl ? (cpl[1] > 3 ? 'Inflation is stuck well above target' : cpl[1] > 2.4 ? 'Inflation is still above target' : 'Inflation is close to the Fed\'s goal') : 'Inflation',
+    body: [`Core PCE prices, the Fed's preferred gauge, rose ${fmt.pct(cpl?.[1])} over the past year, against a 2% target. A year ago the rate was ${fmt.pct(cpy)}.`,
+      `Markets price inflation over five to ten years at ${fmt.pct(L('T5YIFR')?.[1], 2)}.`],
+    link: ['#economy?s=inflation', 'Inflation and the dot plots'],
+    chart: { series: [{ name: 'Core PCE', color: 'var(--color-accent)', points: cp }, { name: 'CPI', color: 'var(--series-1)', points: yoy(S(m, 'CPIAUCSL')) }, { name: '2% target', color: 'var(--series-ref)', dash: true, points: cp.map(([t]) => [t, 2]) }], freq: 'm', yFmt: (v) => `${v.toFixed(0)}%`, x0: x5 } });
+
+  // the Fed
+  const tu = S(m, 'DFEDTARU'), tl = L('DFEDTARL'), tul = last(tu);
+  const tu1 = tul ? at(tu, tul[0] - 365 * 864e5) : null;
+  const latestSep = sep?.meetings?.[sep.meetings.length - 1];
+  const ny = String(new Date().getUTCFullYear() + 1);
+  const ffrMed = latestSep?.table?.ffr ? latestSep.table.ffr.median[latestSep.table.ffr.years.indexOf(ny)] : null;
+  out.push({ kicker: 'The Fed', title: tul && tu1 ? (tul[1] > tu1[1] ? 'The Fed is raising rates again' : tul[1] < tu1[1] ? 'The Fed has been cutting' : 'The Fed is on hold') : 'The Fed',
+    body: [`The policy rate is ${fmt.num(tl?.[1], 2)}% to ${fmt.num(tul?.[1], 2)}%${tu1 ? `, against ${fmt.num(tu1[1] - 0.25, 2)}% to ${fmt.num(tu1[1], 2)}% a year ago` : ''}.`,
+      ffrMed != null ? `At their latest meeting, the median policymaker saw the rate at ${ffrMed.toFixed(2)}% by the end of ${ny}.` : ''],
+    link: ['#economy?s=inflation', 'Dot plots'],
+    chart: { series: [{ name: 'Fed funds, upper bound', color: 'var(--color-accent)', points: tu }, { name: '2-year Treasury', color: 'var(--series-1)', points: S(m, 'DGS2') }], freq: 'd', yFmt: (v) => `${v.toFixed(0)}%`, x0: x5 } });
+
+  // bonds
+  const y10 = live?.quotes?.ust10y?.price ?? L('DGS10')?.[1];
+  const sp = (L('DGS10')?.[1] ?? 0) - (L('DGS2')?.[1] ?? 0);
+  out.push({ kicker: 'Bonds', title: y10 > 4.75 ? 'Long-term borrowing costs are high' : y10 > 3.5 ? 'Long-term rates are elevated' : 'Long-term rates are low',
+    body: [`The 10-year Treasury yields ${fmt.pct(y10, 2)}, and a 30-year mortgage costs ${fmt.pct(L('MORTGAGE30US')?.[1], 2)}.`,
+      `The 10-year is ${Math.abs(sp * 100).toFixed(0)} basis points ${sp >= 0 ? 'above' : 'below'} the 2-year, so the curve is ${sp >= 0 ? 'upward sloping' : 'inverted'}.`],
+    link: ['#rates?s=yields', 'Rates'],
+    chart: { series: [{ name: '10-year', color: 'var(--series-1)', points: S(m, 'DGS10') }, { name: '30-year mortgage', color: 'var(--color-accent)', points: S(m, 'MORTGAGE30US') }, { name: 'Real 10-year', color: 'var(--series-3)', points: S(m, 'DFII10') }], freq: 'd', yFmt: (v) => `${v.toFixed(0)}%`, x0: x5 } });
+
+  // energy
+  const wti = live?.quotes?.wti?.price ?? L('DCOILWTICO')?.[1];
+  const c = live?.curves?.wti?.points;
+  const back = c && c.length > 12 ? c[0][1] - c[12][1] : null;
+  out.push({ kicker: 'Energy', title: back == null ? 'Oil' : back > 2 ? 'Oil markets are tight' : back < -2 ? 'Oil is plentiful' : 'Oil is balanced',
+    body: [`WTI crude trades at ${fmt.usd(wti)} a barrel and Brent at ${fmt.usd(live?.quotes?.brent?.price ?? L('DCOILBRENTEU')?.[1])}.`,
+      back != null ? `Oil for delivery now costs ${fmt.usd(Math.abs(back))} ${back >= 0 ? 'more' : 'less'} than oil a year out, ${back >= 0 ? 'a sign buyers want barrels today' : 'a sign of ample supply'}.` : '',
+      `Regular gasoline averages ${fmt.usd(L('GASREGW')?.[1])} a gallon.`],
+    link: ['#energy?s=curves', 'Energy'],
+    chart: { series: [{ name: 'Brent', color: 'var(--series-3)', points: S(m, 'DCOILBRENTEU') }, { name: 'WTI', color: 'var(--color-accent)', points: S(m, 'DCOILWTICO') }], freq: 'd', yFmt: (v) => `$${v.toFixed(0)}`, x0: x5 } });
+
+  // liquidity
+  const nl = netLiquidity(m, f).nl;
+  const nlast = last(nl);
+  const four = nl.filter(([t]) => t >= (nlast?.[0] ?? 0) - 4 * 365 * 864e5).map((p) => p[1]);
+  const pr = nlast ? percentile(four, nlast[1]) : null;
+  out.push({ kicker: 'Money', title: pr == null ? 'Liquidity' : pr < 25 ? 'Money is scarce' : pr > 75 ? 'Money is plentiful' : 'Liquidity is middling',
+    body: [`Net liquidity, the Fed's balance sheet less cash parked by the Treasury and money funds, is ${fmt.tn(nlast?.[1])}.`,
+      pr != null ? `That is higher than on ${pr.toFixed(0)}% of days in the last four years.` : ''],
+    link: ['#liquidity', 'Liquidity'],
+    chart: { series: [{ name: 'Net liquidity, $T', color: 'var(--series-1)', points: nl }], freq: 'd', yFmt: (v) => `$${v.toFixed(1)}T`, x0: Date.UTC(new Date().getUTCFullYear() - 4, new Date().getUTCMonth(), 1) } });
+
+  // the government
+  if (f?.monthly?.length) {
+    const mon = f.monthly;
+    const fy = mon[mon.length - 1][1];
+    const fytd = mon.filter((r) => r[1] === fy), prior = mon.filter((r) => r[1] === fy - 1).slice(0, fytd.length);
+    const s1 = fytd.reduce((a, r) => a + r[4], 0), s0 = prior.reduce((a, r) => a + r[4], 0);
+    const debt = f.debt?.length ? f.debt[f.debt.length - 1][1] : null;
+    out.push({ kicker: 'Washington', title: s1 > s0 ? 'The deficit is widening' : 'The deficit is narrowing',
+      body: [`The federal government has borrowed ${fmt.bn(s1)} so far in fiscal ${fy}, against ${fmt.bn(s0)} in the same months a year earlier.`,
+        debt ? `Total debt stands at ${fmt.tn(debt, 2)}.` : ''],
+      link: ['#fiscal?s=budget', 'Fiscal'],
+      chart: { series: [{ name: 'Federal debt to GDP', color: 'var(--color-accent)', points: S(m, 'GFDEGDQ188S') }], freq: 'q', yFmt: (v) => `${v.toFixed(0)}%`, x0: Date.UTC(new Date().getUTCFullYear() - 10, 0, 1) } });
+  }
+
+  // what comes next
+  if (outlook) {
+    const spx = outlook.houses.map((x) => x.f.spx).filter((s) => s && (s.v != null || s.lo != null)).map((s) => s.v ?? (s.lo + s.hi) / 2).sort((a, b) => a - b);
+    const med = spx.length ? spx[spx.length >> 1] : null;
+    const now_ = live?.quotes?.spx?.price;
+    out.push({ kicker: 'Next year', title: 'What Wall Street expects for 2027',
+      body: [med && now_ ? `The middle of the big banks' S&P 500 targets is ${fmt.num(med)}, ${((med / now_ - 1) * 100).toFixed(0)}% above today's ${fmt.num(now_)}. The range runs from ${fmt.num(spx[0])} to ${fmt.num(spx[spx.length - 1])}.` : '',
+        'Most expect one or two more Fed hikes early in the year, inflation easing slowly and growth a little above 2%.'],
+      link: ['#outlook', '2027 outlook'],
+      chart: null, spx, now: now_ });
+  }
+  return out;
+}
+
 export async function render(root, params, ctx) {
-  root.append(viewHead('Overview', 'Market prices refresh every 15 minutes in US trading hours (Yahoo Finance, about 10 minutes delayed). Economic releases update each weekday evening.'));
-  const liveBox = h('div', { class: 'panels readings' }, loading());
+  const [m, f, sep, outlook] = await Promise.all([load('macro.json'), load('fiscal.json').catch(() => null), load('sep.json').catch(() => null), load('outlook.json').catch(() => null)]);
+  let live = null;
+  try { live = await load('live.json', { fresh: true }); } catch (e) { /* quotes optional */ }
+
+  // hero
+  const day = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const fan = h('div', { class: 'hero-art' });
+  const hero = h('header', { class: 'hero view-head' },
+    fan,
+    h('div', { class: 'hero-text' },
+      h('p', { class: 'hero-kicker' }, day),
+      h('h1', {}, 'The US economy, ', h('em', {}, 'right now')),
+      h('p', { class: 'hero-sub' }, 'Scroll for the story, written fresh from the latest data. Behind this text: every month of Treasury yield curves for ten years, with today\'s in orange.'),
+      h('a', { class: 'hero-cue', href: '#story', onclick: (e) => { e.preventDefault(); document.getElementById('story').scrollIntoView({ behavior: 'smooth' }); } }, 'Start the story')));
+  root.append(hero);
+  curveFan(fan, m);
+
+  const liveBox = h('div', { class: 'panels readings ticker' }, loading());
   root.append(liveBox);
-  const drawLive = (live) => liveBox.replaceChildren(...liveCells(live));
-  load('live.json', { fresh: true }).then(drawLive).catch((e) => liveBox.replaceChildren(failed('Live quotes', e)));
+  const drawLive = (l) => liveBox.replaceChildren(...liveCells(l));
+  if (live) drawLive(live); else liveBox.replaceChildren(failed('Live quotes', new Error('not available')));
   const onLive = (e) => { if (ctx.isCurrent()) drawLive(e.detail); else window.removeEventListener('live', onLive); };
   window.addEventListener('live', onLive);
 
-  const box = h('div', {}, loading());
-  root.append(...section('Latest releases', 'The newest print of each indicator, the one before it, and the date it covers.', box));
+  // story: steps on the left, a sticky chart on the right
+  const chs = chapters(m, f, live, sep, outlook);
+  const graphic = h('div', { class: 'chart story-chart' });
+  const gTitle = h('p', { class: 'story-chart-title' });
+  const gLegend = h('div');
+  const stage = h('div', { class: 'story-graphic' }, h('div', { class: 'story-card' }, gTitle, gLegend, graphic));
+  const steps = chs.map((c, i) => h('section', { class: 'step', 'data-i': i },
+    h('p', { class: 'step-kicker' }, `${String(i + 1).padStart(2, '0')}  ${c.kicker}`),
+    h('h2', {}, c.title),
+    ...c.body.filter(Boolean).map((p) => h('p', {}, p)),
+    h('a', { class: 'step-link', href: c.link[0] }, `Explore: ${c.link[1]}`)));
+  root.append(h('div', { class: 'story', id: 'story' }, h('div', { class: 'story-steps' }, steps), stage));
+
+  let active = -1;
+  const show = (i) => {
+    if (i === active) return;
+    active = i;
+    steps.forEach((s, k) => s.classList.toggle('active', k === i));
+    const c = chs[i];
+    stage.classList.remove('in'); void stage.offsetWidth; stage.classList.add('in');
+    gTitle.textContent = c.kicker;
+    if (c.chart) {
+      gLegend.replaceChildren(legend(c.chart.series.map((s) => ({ name: s.name, color: s.color, dash: s.dash, box: s.type === 'bar' }))));
+      timeChart(graphic, { ...c.chart, x1: Date.now(), label: c.title });
+    } else if (c.spx?.length) {
+      gLegend.replaceChildren(legend([{ name: 'Bank targets for end-2027', color: 'var(--series-1)' }, { name: 'S&P 500 today', color: 'var(--color-accent)' }]));
+      graphic.replaceChildren(h('div', { class: 'target-strip' }, ...c.spx.map((v) => {
+        const lo = Math.min(c.now || v, c.spx[0]) * 0.97, hi = c.spx[c.spx.length - 1] * 1.02;
+        return h('span', { class: 'tgt', style: `left:${((v - lo) / (hi - lo)) * 100}%`, title: fmt.num(v) });
+      }), c.now ? h('span', { class: 'tgt now', style: `left:${((c.now - Math.min(c.now, c.spx[0]) * 0.97) / (c.spx[c.spx.length - 1] * 1.02 - Math.min(c.now, c.spx[0]) * 0.97)) * 100}%` }, h('b', {}, fmt.num(c.now))) : null));
+    }
+  };
+  const io = new IntersectionObserver((ents) => {
+    const vis = ents.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (vis) show(+vis.target.dataset.i);
+  }, { rootMargin: '-35% 0px -45% 0px', threshold: [0, 0.25, 0.5, 1] });
+  steps.forEach((s) => io.observe(s));
+  show(0);
+
+  // all the latest numbers
+  const box = h('div', {});
+  root.append(...section('All the latest numbers', 'The newest print of each indicator, the one before it, and the date it covers.', box));
   try {
-    const [m, f] = await Promise.all([load('macro.json'), load('fiscal.json').catch(() => null)]);
     const rows = [];
     const add = (name, pts, f_, view, freq = 'm') => {
       if (pts.length < 2) return;
       const [t, v] = last(pts), [, p] = pts[pts.length - 2];
       rows.push({ name, v: f_(v), p: f_(p), d: v - p, t, freq, view });
     };
-    add('CPI inflation, year over year', yoy(S(m, 'CPIAUCSL')), (v) => fmt.pct(v), 'economy');
-    add('Core CPI, year over year', yoy(S(m, 'CPILFESL')), (v) => fmt.pct(v), 'economy');
-    add('Core PCE, year over year', yoy(S(m, 'PCEPILFE')), (v) => fmt.pct(v), 'economy');
-    add('Unemployment rate', S(m, 'UNRATE'), (v) => fmt.pct(v), 'economy');
-    add('Payrolls, monthly change', change(S(m, 'PAYEMS')), (v) => `${fmt.signed(v, 0)}K`, 'economy');
-    add('Real GDP growth, annualized', S(m, 'A191RL1Q225SBEA'), (v) => fmt.pct(v), 'economy', 'q');
-    add('Fed funds target, upper', S(m, 'DFEDTARU'), (v) => fmt.pct(v, 2), 'rates', 'd');
-    add('10-year Treasury (close)', S(m, 'DGS10'), (v) => fmt.pct(v, 2), 'rates', 'd');
-    add('High-yield spread', S(m, 'BAMLH0A0HYM2', 100), (v) => `${fmt.num(v)} bp`, 'rates', 'd');
-    add('30-year mortgage rate', S(m, 'MORTGAGE30US'), (v) => fmt.pct(v, 2), 'rates', 'd');
+    add('CPI inflation, year over year', yoy(S(m, 'CPIAUCSL')), (v) => fmt.pct(v), 'economy?s=inflation');
+    add('Core PCE, year over year', yoy(S(m, 'PCEPILFE')), (v) => fmt.pct(v), 'economy?s=inflation');
+    add('Unemployment rate', S(m, 'UNRATE'), (v) => fmt.pct(v), 'economy?s=labour');
+    add('Payrolls, monthly change', change(S(m, 'PAYEMS')), (v) => `${fmt.signed(v, 0)}K`, 'economy?s=labour');
+    add('Real GDP growth, annualized', S(m, 'A191RL1Q225SBEA'), (v) => fmt.pct(v), 'economy?s=growth', 'q');
+    add('Retail sales, year over year', yoy(S(m, 'RSAFS')), (v) => fmt.pct(v), 'economy?s=consumer');
+    add('Housing starts', S(m, 'HOUST'), (v) => `${fmt.num(v)}K`, 'economy?s=housing');
+    add('Fed funds target, upper', S(m, 'DFEDTARU'), (v) => fmt.pct(v, 2), 'rates?s=history', 'd');
+    add('10-year Treasury (close)', S(m, 'DGS10'), (v) => fmt.pct(v, 2), 'rates?s=yields', 'd');
+    add('High-yield spread', S(m, 'BAMLH0A0HYM2', 100), (v) => `${fmt.num(v)} bp`, 'rates?s=history', 'd');
+    add('30-year mortgage rate', S(m, 'MORTGAGE30US'), (v) => fmt.pct(v, 2), 'economy?s=housing', 'd');
     add('Fed balance sheet', S(m, 'WALCL', 1e-6), (v) => fmt.tn(v), 'liquidity', 'd');
     add('Current account, quarter', S(m, 'IEABC', 1e-3), (v) => fmt.bn(v, 1), 'external', 'q');
-    if (f?.debt?.length > 1) add('Federal debt outstanding', f.debt.map(([d, t]) => [T(d), t]), (v) => fmt.tn(v, 3), 'fiscal', 'd');
+    if (f?.debt?.length > 1) add('Federal debt outstanding', f.debt.map(([d, t]) => [T(d), t]), (v) => fmt.tn(v, 3), 'fiscal?s=debt', 'd');
     const when = (r) => (r.freq === 'q' ? fmt.quarter(r.t) : r.freq === 'm' ? fmt.month(r.t) : fmt.date(r.t));
     box.replaceChildren(table([
       { label: 'Indicator', get: (r) => h('a', { href: `#${r.view}` }, r.name) },
       { label: 'Latest', num: true, get: (r) => r.v },
       { label: 'Previous', num: true, get: (r) => r.p },
       { label: 'Covers', num: true, get: when },
-    ], rows), note('Previous is the release before the latest one: the prior month, quarter or trading day.'));
+    ], rows), note('Market prices refresh every 15 minutes in US trading hours (Yahoo Finance, about 10 minutes delayed). Economic releases update each weekday evening.'));
   } catch (e) {
     box.replaceChildren(failed('Economic data', e));
   }

@@ -5,7 +5,11 @@ import { rangeControl, controls, C } from './common.js';
 
 const CA = [['IEABCG', 'Goods', C.s1], ['IEABCS', 'Services', C.s2], ['IEABCPI', 'Primary income', C.s3], ['IEABCSI', 'Secondary income', C.s4]];
 
-export async function render(root, params, { setParam }) {
+export const SUBS = [['bop', 'Balance of payments'], ['trade', 'Trade in goods']];
+
+export async function render(root, params, { setParam, sub }) {
+  const sink = document.createElement('div');
+  const R = (id) => (sub === id ? root : sink);
   root.append(viewHead('Balance of payments and trade', 'The current, capital and financial accounts and the change in reserves, then goods trade with the top 20 partners and what is traded.'));
   let m;
   try { m = await load('macro.json'); } catch (e) { root.append(failed('Balance of payments', e)); return; }
@@ -14,7 +18,7 @@ export async function render(root, params, { setParam }) {
   let unit = params.get('u') === 'gdp' ? 'gdp' : 'usd';
   const rc = rangeControl(params, setParam, (x0) => { x0_ = x0; draw(); });
   let x0_ = rc.x0;
-  root.append(controls(rc.node,
+  R('bop').append(controls(rc.node,
     control('Frequency', seg([['q', 'Quarterly'], ['a', 'Yearly']], freq, (v) => { freq = v; setParam('f', v === 'q' ? null : v); draw(); }, 'Frequency')),
     control('Units', seg([['usd', '$ billions'], ['gdp', '% of GDP']], unit, (v) => { unit = v; setParam('u', v === 'usd' ? null : v); draw(); }, 'Units'))));
 
@@ -51,7 +55,7 @@ export async function render(root, params, { setParam }) {
   const pR = panel('Reserves: change and level', 'BEA, IMF');
   pR.head.after(legend([{ name: 'Change in reserve assets (BEA)', color: C.s1, box: true }, { name: 'Reserves excluding gold, level ($B, IMF)', color: C.accent }]));
   const tbl = h('div', {});
-  root.append(...section('Balance of payments', 'Seasonally adjusted. The current account plus the capital account roughly equals the financial account; the gap is the statistical discrepancy.',
+  R('bop').append(...section('Balance of payments', 'Seasonally adjusted. The current account plus the capital account roughly equals the financial account; the gap is the statistical discrepancy.',
     panels(2, pCA.node, pFA.node, pK.node, pR.node), tbl));
 
   function draw() {
@@ -85,7 +89,8 @@ export async function render(root, params, { setParam }) {
         { label: 'Current account, % GDP', num: true, get: (y) => (gy[y]?.length === 4 ? `${((cols.ca[y] / (gy[y].reduce((a, c) => a + c, 0) / 4)) * 100).toFixed(1)}%` : 'n/a') },
       ], years))));
   }
-  draw();
+  if (sub === 'bop') draw();
+  if (sub !== 'trade') return;
 
   // ---------------- trade ----------------
   const tBox = h('div', {});

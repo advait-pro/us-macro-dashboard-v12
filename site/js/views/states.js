@@ -2,6 +2,10 @@ import { h, timeChart, legend } from '../charts.js';
 import { load, fmt } from '../data.js';
 import { viewHead, section, failed, panel, panels, seg, control, select, note } from '../ui.js';
 import { C } from './common.js';
+import { dotRows } from '../bars.js';
+import { table } from '../ui.js';
+
+export const SUBS = [['finances', 'State finances'], ['gdp', 'Share of US GDP']];
 
 const METRICS = {
   bal: { label: 'Budget balance, % of state GDP', short: 'Balance', diverging: true, f: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}`, about: 'General revenue minus general spending, divided by state GDP. Negative means the state spent more than it took in that fiscal year; states cover gaps from reserves or borrowing, so this is not a legal deficit.' },
@@ -36,7 +40,8 @@ function scaleFor(metric, values) {
   return { fill: (v) => fills[idx(v)], strong: (v) => idx(v) >= 3, legend: fills.map((c, i) => [c, i === 0 ? `under ${f(cuts[0])}` : i === 4 ? `over ${f(cuts[3])}` : `${f(cuts[i - 1])} to ${f(cuts[i])}`]) };
 }
 
-export async function render(root, params, { setParam }) {
+export async function render(root, params, { setParam, sub }) {
+  if (sub === 'gdp') return gdpView(root, params, setParam);
   root.append(viewHead('States', 'State government finances against the size of each state\'s economy: the budget balance and debt as a share of state GDP, and how much of their revenue states raise in their own taxes.'));
   let s;
   try { s = await load('states.json'); } catch (e) { root.append(failed('State finances', e)); return; }
@@ -101,6 +106,73 @@ export async function render(root, params, { setParam }) {
       h('div', { class: 'table-wrap' }, h('table', { class: 'heat' },
         h('thead', {}, h('tr', {}, h('th', {}, 'State'), years.map((y) => h('th', { class: 'year', scope: 'col' }, y)))),
         h('tbody', {}, row('US', 'us'), order.map((c) => row(c))))));
+  }
+  draw();
+}
+
+
+// ---- each state's share of US GDP, and how it moved ----
+async function gdpView(root, params, setParam) {
+  root.append(viewHead('States', 'How US output is spread across the states: each state\'s share of the sum of state GDP, and how the shares moved over ten years. Nominal GDP from BEA.'));
+  let s;
+  try { s = await load('states.json'); } catch (e) { root.append(failed('State GDP', e)); return; }
+  const codes = Object.keys(s.names);
+  const years = s.years.filter((y) => codes.filter((c) => s.rows[c]?.[y]?.gsp).length > 45);
+  let year = years.includes(params.get('y')) ? params.get('y') : years[years.length - 1];
+  let base = years.includes(params.get('b')) ? params.get('b') : years[0];
+  const share = (c, y) => {
+    const tot = codes.reduce((a, k) => a + (s.rows[k]?.[y]?.gsp || 0), 0);
+    const v = s.rows[c]?.[y]?.gsp;
+    return v && tot ? (v / tot) * 100 : null;
+  };
+  const opts = years.slice().reverse().map((y) => [y, y]);
+  const mapPanel = h('section', { class: 'panel' });
+  const rankPanel = panel('', 'BEA via FRED');
+  const movePanel = panel('', 'Change in share, percentage points');
+  const topBox = h('div', { class: 'panels readings' });
+  root.append(h('div', { class: 'controls' },
+    control('Year', select(opts, year, (v) => { year = v; setParam('y', v); draw(); }, 'Year')),
+    control('Compare with', select(opts, base, (v) => { base = v; setParam('b', v); draw(); }, 'Compare with'))),
+    topBox, panels(2, mapPanel, rankPanel.node), panels(1, movePanel.node),
+    note('Shares are of the sum of state GDP (the 50 states and DC). GDP is nominal, so a state can lose share while still growing.'));
+
+  function draw() {
+    const rows = codes.map((c) => ({ c, now: share(c, year), then: share(c, base), gsp: s.rows[c]?.[year]?.gsp })).filter((r) => r.now != null);
+    rows.sort((a, b) => b.now - a.now);
+    const top = (n) => rows.slice(0, n).reduce((a, r) => a + r.now, 0);
+    const totNow = rows.reduce((a, r) => a + (r.gsp || 0), 0);
+    topBox.replaceChildren(
+      h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, `US output, ${year}`), h('span', { class: 'reading' }, fmt.tn(totNow / 1000, 1)), h('span', { class: 'when' }, 'sum of state GDP')),
+      h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, 'Largest state'), h('span', { class: 'reading' }, `${rows[0].now.toFixed(1)}%`), h('span', { class: 'when' }, `${s.names[rows[0].c]}, $${fmt.num(rows[0].gsp)}B`)),
+      h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, 'Top five states'), h('span', { class: 'reading' }, `${top(5).toFixed(1)}%`), h('span', { class: 'when' }, rows.slice(0, 5).map((r) => r.c).join(', '))),
+      h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, 'Top ten states'), h('span', { class: 'reading' }, `${top(10).toFixed(1)}%`), h('span', { class: 'when' }, 'of US output')));
+    // tile map coloured by share
+    const vals = rows.map((r) => r.now).sort((a, b) => a - b);
+    const q = (p) => vals[Math.min(vals.length - 1, Math.floor(p * vals.length))];
+    const cuts = [q(0.2), q(0.4), q(0.6), q(0.8)];
+    const idx = (v) => cuts.filter((c) => v > c).length;
+    const byC = Object.fromEntries(rows.map((r) => [r.c, r]));
+    mapPanel.replaceChildren(h('div', { class: 'panel-head' }, h('h3', {}, `Share of US GDP, ${year}`), h('span', { class: 'src' }, 'percent')),
+      h('div', { class: 'tilemap', style: 'grid-template-columns:repeat(11,minmax(0,1fr))' }, Object.entries(GRID).filter(([c]) => byC[c]).map(([c, [x, y]]) => {
+        const r = byC[c];
+        return h('div', { class: `tile${idx(r.now) >= 3 ? ' dark-text' : ''}`, style: `grid-column:${x + 1};grid-row:${y + 1};background:var(--heat-${idx(r.now)})`, title: `${s.names[c]}: ${r.now.toFixed(2)}% of US GDP in ${year}, ${r.then != null ? `${(r.now - r.then >= 0 ? '+' : '')}${(r.now - r.then).toFixed(2)} pts since ${base}` : ''}` },
+          c, h('small', {}, r.now.toFixed(1)));
+      })));
+    rankPanel.head.querySelector('h3').textContent = `The 20 largest state economies: share in ${year} (dot) and in ${base} (end of bar)`;
+    dotRows(rankPanel.body, { rows: rows.slice(0, 20).map((r) => ({ label: s.names[r.c], v: r.now, lo: Math.min(r.now, r.then ?? r.now), hi: Math.max(r.now, r.then ?? r.now), emphasis: r.then != null && r.now > r.then,
+      note: r.then != null ? `${r.now - r.then >= 0 ? 'up' : 'down'} ${Math.abs(r.now - r.then).toFixed(2)} pts since ${base}` : '' })), fmt: (v) => `${v.toFixed(1)}%`, label: 'State shares of US GDP' });
+    // movers
+    const moved = rows.filter((r) => r.then != null).map((r) => ({ ...r, d: r.now - r.then })).sort((a, b) => b.d - a.d);
+    movePanel.head.querySelector('h3').textContent = `Biggest gains and losses in share, ${base} to ${year}`;
+    const pick = [...moved.slice(0, 8), ...moved.slice(-8).reverse()];
+    movePanel.body.replaceChildren(table([
+      { label: 'State', get: (r) => s.names[r.c] },
+      { label: `Share ${base}`, num: true, get: (r) => `${r.then.toFixed(2)}%` },
+      { label: `Share ${year}`, num: true, get: (r) => `${r.now.toFixed(2)}%` },
+      { label: 'Change', num: true, get: (r) => `${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)} pts`, tone: (r) => (r.d >= 0 ? 'up' : 'down') },
+      { label: `GDP ${year}`, num: true, get: (r) => `$${fmt.num(r.gsp)}B` },
+    ], pick));
+    movePanel.body.classList.remove('chart');
   }
   draw();
 }

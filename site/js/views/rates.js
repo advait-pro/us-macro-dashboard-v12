@@ -9,14 +9,18 @@ import { liveCells } from './overview.js';
 const TENORS = [['DGS1MO', '1M', 1 / 12], ['DGS3MO', '3M', 0.25], ['DGS6MO', '6M', 0.5], ['DGS1', '1Y', 1], ['DGS2', '2Y', 2], ['DGS3', '3Y', 3],
   ['DGS5', '5Y', 5], ['DGS7', '7Y', 7], ['DGS10', '10Y', 10], ['DGS20', '20Y', 20], ['DGS30', '30Y', 30]];
 
+export const SUBS = [['yields', 'Live yields and the curve'], ['history', 'Policy, spreads and credit']];
+
 export async function render(root, params, ctx) {
-  const { setParam } = ctx;
+  const { setParam, sub } = ctx;
+  const sink = document.createElement('div');
+  const R = (id) => (sub === id ? root : sink);
   root.append(viewHead('Rates and credit', 'The policy rate, the Treasury curve on any day since 2015, term spreads, real yields and corporate credit spreads.'));
   let m;
   try { m = await load('macro.json'); } catch (e) { root.append(failed('Rates data', e)); return; }
 
   const liveBox = h('div', { class: 'panels readings' });
-  root.append(liveBox);
+  R('yields').append(liveBox);
   const keys = [['ust13w', '13-week bill', (v) => fmt.pct(v, 3)], ['ust5y', '5-year Treasury', (v) => fmt.pct(v, 3)], ['ust10y', '10-year Treasury', (v) => fmt.pct(v, 3)], ['ust30y', '30-year Treasury', (v) => fmt.pct(v, 3)]];
   load('live.json', { fresh: true }).then((l) => liveBox.replaceChildren(...liveCells(l, keys))).catch(() => liveBox.remove());
   const onLive = (e) => { if (ctx.isCurrent()) liveBox.replaceChildren(...liveCells(e.detail, keys)); else window.removeEventListener('live', onLive); };
@@ -31,10 +35,11 @@ export async function render(root, params, ctx) {
     dates, curveOn, catsOf: () => TENORS.map((t) => t[1]), catFmt: Object.assign((c) => c, { header: 'Maturity' }),
     yFmt: (v) => `${v.toFixed(2)}%`, diffFmt: (v) => `${v > 0 ? '+' : '−'}${Math.abs(v * 100).toFixed(0)} bp`, params, setParam,
   });
-  root.append(...section('Yield curve', 'Pick any date. The orange line is that day; the others are the same curve 1, 3, 6 and 12 months before it.', panels(1, ex.node)));
+  R('yields').append(...section('Yield curve', 'Pick any date. The orange line is that day; the others are the same curve 1, 3, 6 and 12 months before it.', panels(1, ex.node)));
 
   const grids = [];
   const rc = rangeControl(params, setParam, (x0) => grids.forEach((g) => g.draw(x0)));
+  if (sub !== 'history') return;
   root.append(controls(rc.node));
   const d10 = S(m, 'DGS10'), d2 = S(m, 'DGS2'), d3m = S(m, 'DGS3MO');
   const bp = (v) => `${v.toFixed(0)} bp`;

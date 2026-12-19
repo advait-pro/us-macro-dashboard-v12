@@ -1,0 +1,12 @@
+{
+  "note": "Carried over from v11. Budgeted, revised and actual federal totals by fiscal year, in $ billions. Budgeted is the plan at the start of the year; revised is the estimate made during the year; actual is the Treasury's final figure.",
+  "years": ["FY 2023", "FY 2024", "FY 2025", "FY 2026", "FY 2027"],
+  "rev": {"bud": [4638.2, 5036.4, 5484.9, 5593, 5885], "revd": [4802.5, 5081.5, 5200, 5596, null], "act": [4439.3, 4918.7, 5235, 5403.3, null]},
+  "out": {"bud": [5792.1, 6882.7, 7266.0, 7029, 7772], "revd": [6371.8, 6940.9, 7000, 7449, null], "act": [6134.7, 6752.0, 7010, 7391.7, null]},
+  "def": {"bud": [1154.0, 1846.3, 1781.0, 1436, 1887], "revd": [1569.3, 1859.4, 1870, 1853, null], "act": [1695.2, 1833.0, 1775, 1988.3, null]},
+  "vintage": {
+    "bud": ["President's Budget FY2023 (OMB, Mar 2022)", "President's Budget FY2024 (OMB, Mar 2023)", "President's Budget FY2025 (OMB, Mar 2024)", "FY2026 Congressional Budget Resolution (May 2025 'skinny' budget had no totals)", "CBO baseline, Feb 2026 (the Apr 2026 President's Budget published no revenue or deficit totals)"],
+    "revd": ["Current-year estimate, President's Budget FY2024 (OMB, Mar 2023)", "Current-year estimate, President's Budget FY2025 (OMB, Mar 2024)", "CBO Budget and Economic Outlook, Jan 2025 (published rounded)", "CBO baseline, Feb 2026", "Pending: next CBO baseline or Mid-Session Review"],
+    "act": ["Final Monthly Treasury Statement, Sep 2023", "Final Monthly Treasury Statement, Sep 2024", "Final Monthly Treasury Statement, Sep 2025", "Monthly Treasury Statement, latest revision", "Fiscal year in progress"]
+  }
+}

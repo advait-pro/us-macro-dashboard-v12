@@ -1,0 +1,118 @@
+{
+  "asOf": "2026-12-19",
+  "title": "Wall Street's 2027 outlooks",
+  "note": "Compiled by hand from the banks' published 2027 outlooks and press coverage of them, November to December 2026. Most figures come from public summaries rather than the full client reports, which are not public. Year-end values unless marked as an average. A blank cell means no figure was found in public sources; it does not mean the bank has no view. Ranges are shown as published; the charts use their midpoints.",
+  "metrics": {
+    "gdp":   {"label": "Real GDP growth, 2027", "unit": "%", "dec": 1, "lowerIs": "weaker growth"},
+    "infl":  {"label": "Inflation, end-2027", "unit": "%", "dec": 1, "lowerIs": "cooler prices"},
+    "unemp": {"label": "Unemployment rate, end-2027", "unit": "%", "dec": 1},
+    "ffr":   {"label": "Fed funds rate, end-2027", "unit": "%", "dec": 2},
+    "ust10": {"label": "10-year Treasury yield, end-2027", "unit": "%", "dec": 2},
+    "spx":   {"label": "S&P 500, end-2027", "unit": "", "dec": 0},
+    "gold":  {"label": "Gold, end-2027", "unit": "$/oz", "dec": 0},
+    "brent": {"label": "Brent crude, 2027", "unit": "$/bbl", "dec": 0},
+    "wti":   {"label": "WTI crude, 2027", "unit": "$/bbl", "dec": 0}
+  },
+  "houses": [
+    {"id": "gs", "name": "Goldman Sachs", "date": "2026-11-16", "headline": "The end of the inflation shocks: growth above consensus, Fed done hiking early in 2027, no recession in the base case (20% risk).",
+     "f": {
+       "gdp": {"v": 2.4, "note": "Q4 over Q4; consensus 2.2%"},
+       "infl": {"v": 2.4, "note": "Core PCE by end-2027"},
+       "ffr": {"note": "One or two more 25 bp hikes in early 2027 (reports differ on timing), then gradual cuts late in the year"},
+       "ust10": {"v": 4.6},
+       "spx": {"v": 8700, "bull": 9400, "bear": 5600, "note": "EPS growth slowing to about 11%, forward P/E near 18x"},
+       "brent": {"note": "Expected to ease in 2027 as suppliers adapt to the Hormuz disruption; no level found"}
+     },
+     "src": [["Goldman Sachs: 2027 Outlooks", "https://www.goldmansachs.com/insights/outlooks/2027-outlooks"],
+             ["Goldman Sachs: global economy forecast to grow 2.8% in 2027", "https://www.goldmansachs.com/insights/articles/the-global-economy-is-forecast-to-grow-2-point-8-percent-in-2027-as-oil-prices-decline"],
+             ["Investing.com: Goldman sees US GDP at 2.4% in 2027", "https://ca.investing.com/news/stock-market-news/goldman-sachs-sees-us-gdp-at-24-in-2027-with-lower-inflation-93CH-4983237"]]},
+    {"id": "jpm", "name": "J.P. Morgan", "date": "2026-12-15", "headline": "Three more Fed hikes, yields peak early in the year, oil lower. Cut its S&P target to the Street's lowest on 15 December, warning that tighter money could hit wealth and earnings.",
+     "f": {
+       "gdp": {"v": 2.0, "note": "Global Research. J.P. Morgan Asset Management sees about 1.6%"},
+       "infl": {"v": 2.5, "note": "Core PCE, second half of 2027"},
+       "ffr": {"lo": 4.5, "hi": 4.75, "note": "Hikes in December, January and March"},
+       "ust10": {"v": 4.95, "note": "Peaks near 5.10% in Q1"},
+       "spx": {"v": 7700, "note": "Cut from 8,200 on 15 Dec; EPS $415 (was $430)"},
+       "gold": {"v": 4500, "note": "About $4,500 by Q4"},
+       "brent": {"v": 66, "note": "Year-end; 2027 average $72"}
+     },
+     "src": [["J.P. Morgan Global Research: 2027 market outlook", "https://www.jpmorgan.com/insights/global-research/outlook/market-outlook"],
+             ["J.P. Morgan Asset Management: 2027 Year-Ahead Investment Outlook", "https://am.jpmorgan.com/wr/en/asset-management/institutional/insights/market-insights/investment-outlook-us/"],
+             ["Yahoo Finance: JPMorgan sets Wall Street's lowest 2027 S&P 500 target", "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-sets-wall-street-lowest-191329871.html"]]},
+    {"id": "ms", "name": "Morgan Stanley", "date": "2026-11-18", "headline": "Constructive on stocks, with gold its top commodity pick and a firm dollar.",
+     "f": {
+       "gdp": {"v": 2.5, "note": "2.7% in 2028"},
+       "ffr": {"v": 4.375, "note": "Midpoint reached by March, then on hold"},
+       "ust10": {"v": 5.0},
+       "spx": {"v": 8700, "note": "19x forward EPS of $458; raised from 8,000"},
+       "gold": {"v": 5250},
+       "brent": {"v": 75, "note": "Late 2027"}
+     },
+     "extra": "DXY 105 and USD/JPY 162 by late 2027.",
+     "src": [["Morgan Stanley: 2027 stock market outlook", "https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/2027-stock-market-outlook-sp-500-equities-mike-wilson"],
+             ["CNBC: Morgan Stanley S&P 500 target 8,700 for 2027", "https://www.cnbc.com/2026/11/16/morgan-stanley-sp-500-target-2027.html"],
+             ["investingLive: 8,700 S&P target and $5,250 gold", "https://investinglive.com/stock-market-update/more-from-morgan-stanley-8-700-s-p-target-and-5-250-gold-lead-its-2027-outlook/"]]},
+    {"id": "citi", "name": "Citi", "date": "2026-12-03", "headline": "A tricky path to higher stocks: Fed hikes peak in the first half, then an easing bias; cyclicals to lead.",
+     "f": {
+       "ffr": {"note": "Hikes peak in the first half of 2027, easing bias in the second half"},
+       "spx": {"v": 8300, "bull": 8800, "bear": 6900, "note": "EPS $415 in 2027, $450 in 2028"}
+     },
+     "extra": "Citi's last full macro forecast set is from its midyear 2026 outlook and predates the Fed's hikes, so it is left out.",
+     "src": [["TheStreet: Citi resets 2027 S&P 500 target, predicts second-half Fed pivot", "https://www.thestreet.com/investing/stocks/citigroup-2027-sp-500-target-fed-pivot"],
+             ["Yahoo Finance: Citi warns of a tricky road ahead for the S&P 500 in 2027", "https://finance.yahoo.com/markets/stocks/articles/citi-warns-tricky-road-ahead-133723195.html"]]},
+    {"id": "bofa", "name": "Bank of America", "date": "2026-12-08", "headline": "Steady growth on AI capex, sticky inflation and a Fed that hikes to 4.50-4.75% and holds through 2028.",
+     "f": {
+       "gdp": {"v": 2.2, "note": "Some coverage cites 2.3%"},
+       "infl": {"v": 2.6, "note": "Core PCE at end-2027; 2.9% average"},
+       "unemp": {"v": 4.1},
+       "ffr": {"lo": 4.5, "hi": 4.75, "note": "Hikes in December, January and March, then on hold through 2028"},
+       "spx": {"v": 7800, "bull": 8888, "bear": 6666, "note": "EPS +14%. Bull and bear are Michael Hartnett's scenarios"},
+       "gold": {"v": 5000},
+       "brent": {"v": 80, "note": "2027 average; another report cites $76"},
+       "wti": {"v": 74, "note": "2027 average"}
+     },
+     "src": [["BofA newsroom: steady global growth in 2027, boosted by AI capex", "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/12/bofa-global-research-sees-steady-global-economic-growth-in-2027-"],
+             ["Investing.com: BofA's 2027 outlook for the US economy", "https://uk.investing.com/news/economy-news/here-is-bofas-2027-outlook-for-the-us-economy-5007277"],
+             ["TheStreet: Bank of America's verdict on the 2027 economy", "https://www.thestreet.com/economy/bank-of-america-2027-us-economy-forecast"]]},
+    {"id": "wf", "name": "Wells Fargo", "date": "2026-12-07", "headline": "A market that makes you earn it: higher rates for longer, selective rather than bearish.",
+     "f": {
+       "gdp": {"v": 2.2},
+       "infl": {"v": 3.0, "note": "CPI, 12 months to year-end"},
+       "ffr": {"lo": 4.75, "hi": 5.0},
+       "ust10": {"lo": 5.0, "hi": 5.5},
+       "spx": {"lo": 8200, "hi": 8400},
+       "gold": {"lo": 4300, "hi": 4500, "note": "Cut on higher real yields and a firm dollar"},
+       "wti": {"lo": 75, "hi": 85}
+     },
+     "src": [["Wells Fargo newsroom: the 2027 market will make investors earn it", "https://newsroom.wf.com/news-releases/news-details/2026/Wells-Fargo-Investment-Institute-The-2027-Market-Will-Make-Investors-Earn-It/default.aspx"],
+             ["Wells Fargo Investment Institute: 2027 Outlook (PDF)", "https://www.wellsfargomedia.com/im/ps/research/wfii/wfii_reports/investment_strategy/outlook_report.pdf"]]},
+    {"id": "barc", "name": "Barclays", "date": "2026-11-16", "headline": "Growth slows a little, inflation stays well above target as companies plan price rises, the Fed hikes a couple more times and holds.",
+     "f": {
+       "gdp": {"v": 2.1, "note": "2.4% in 2026"},
+       "ffr": {"note": "A couple more hikes around the new year, then on hold"},
+       "spx": {"v": 8700, "note": "Trimmed from 8,800; EPS $434"}
+     },
+     "src": [["Barclays: themes set to dominate 2027", "https://www.barclays.co.uk/investments/insights/outlook-2027/economic-outlook-2027/"],
+             ["Barclays Private Bank: Outlook 2027 (PDF)", "https://privatebank.barclays.com/content/dam/privatebank-barclays-com/en-gb/private-bank/documents/insights/2026/outlook-2027/Barclays_Private_Bank_Outlook_2027.pdf"]]},
+    {"id": "ubs", "name": "UBS", "date": "2026-12-16", "headline": "Four scenarios around a base case of modest gains; gold is the hedge if the AI investment boom stalls.",
+     "f": {
+       "gdp": {"v": 2.3},
+       "ffr": {"v": 4.5},
+       "ust10": {"v": 4.75},
+       "spx": {"v": 8200, "bull": 9500, "bear": 5500, "note": "Bear case is an AI capex stall"},
+       "gold": {"v": 5000, "note": "$5,500 in the AI-bust scenario"},
+       "brent": {"v": 80, "note": "From a comparison table; not confirmed in UBS's own text"},
+       "wti": {"v": 76, "note": "From a comparison table; not confirmed in UBS's own text"}
+     },
+     "src": [["Kitco: UBS sees gold back above $5,500 in 2027 if the AI bet fails", "https://www.kitco.com/news/article/2026-12-16/ubs-forecast-sees-gold-back-above-5500oz-2027-if-ai-bet-fails-and-economy"],
+             ["Global Brands: UBS Year Ahead 2027", "https://www.globalbrandsmagazine.com/ubs-year-ahead-2027-outlook/"]]}
+  ],
+  "anchors": [
+    {"id": "fed", "name": "Fed (median, Dec 2026 SEP)", "date": "2026-12-09", "f": {"gdp": {"v": 2.5}, "infl": {"v": 2.7, "note": "Core PCE; headline 2.4%"}, "unemp": {"v": 4.2}, "ffr": {"v": 4.6}},
+     "src": [["Federal Reserve: Summary of Economic Projections, December 2026", "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"]]},
+    {"id": "cbo", "name": "CBO", "date": "2026-12", "f": {"gdp": {"v": 2.2}, "infl": {"v": 2.4, "note": "PCE"}, "ffr": {"v": 4.5}},
+     "src": [["Yahoo Finance: CBO sees higher inflation, more rate hikes in 2027", "https://finance.yahoo.com/economy/articles/cbo-sees-higher-inflation-more-210706069.html"]]},
+    {"id": "street", "name": "Street median (16 brokerages)", "date": "2026-12", "f": {"spx": {"v": 8350, "note": "Reuters poll of 16 brokerages"}},
+     "src": [["Investing.com: major Wall St banks set 2027 S&P 500 targets", "https://www.investing.com/news/stock-market-news/no-bear-in-sight-major-wall-st-banks-set-2027-sp-500-targets-5041570"]]}
+  ]
+}

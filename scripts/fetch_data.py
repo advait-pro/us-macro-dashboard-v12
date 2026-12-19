@@ -35,7 +35,8 @@ import urllib.parse
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common as C  # noqa: E402
+import common as C
+import sep as SEP  # noqa: E402
 from common import log, http_get, get_json, clean  # noqa: E402
 
 TODAY = dt.date.today()
@@ -136,6 +137,34 @@ FRED = {
     'IEAAR': ('Reserve assets acquired (change in reserves)', '$ millions', 'BEA'),
     'IEASD': ('Statistical discrepancy', '$ millions', 'BEA'),
     'TRESEGUSM052N': ('US official reserves excluding gold', '$ millions', 'IMF'),
+    # Added for the sub-tabs
+    'GDPC1': ('Real GDP', '$ billions, 2017 dollars', 'BEA'),
+    'GDPNOW': ('GDPNow estimate of current-quarter real GDP growth', '% annualized', 'Federal Reserve Bank of Atlanta'),
+    'CFNAI': ('Chicago Fed National Activity Index', 'index', 'Federal Reserve Bank of Chicago'),
+    'GACDFSA066MSFRBPHI': ('Philadelphia Fed manufacturing activity', 'diffusion index', 'Federal Reserve Bank of Philadelphia'),
+    'GACDISA066MSFRBNY': ('Empire State manufacturing conditions', 'diffusion index', 'Federal Reserve Bank of New York'),
+    'CIVPART': ('Labor force participation rate', '%', 'BLS'),
+    'LNS12300060': ('Prime-age (25-54) employment to population', '%', 'BLS'),
+    'JTSQUR': ('Quits rate', '%', 'BLS'),
+    'U6RATE': ('U-6 underemployment rate', '%', 'BLS'),
+    'CCSA': ('Continuing jobless claims', 'people', 'Department of Labor'),
+    'CORESTICKM159SFRBATL': ('Sticky-price core CPI', '% year over year', 'Federal Reserve Bank of Atlanta'),
+    'T5YIFR': ('5-year, 5-year forward inflation expectation', '%', 'Federal Reserve Bank of St. Louis'),
+    'MICH': ('Michigan 1-year inflation expectation', '%', 'University of Michigan'),
+    'HOUST': ('Housing starts', 'thousands, SAAR', 'Census'),
+    'PERMIT': ('Building permits', 'thousands, SAAR', 'Census'),
+    'CSUSHPINSA': ('Case-Shiller national home price index', 'index', 'S&P Cotality'),
+    'MSACSR': ('Months supply of new houses', 'months', 'Census'),
+    'CUSR0000SETA01': ('CPI new vehicles', 'index', 'BLS'),
+    'CUSR0000SETA02': ('CPI used cars and trucks', 'index', 'BLS'),
+    'TERMCBAUTO48NS': ('48-month new car loan rate', '%', 'Federal Reserve'),
+    'IPG3361T3S': ('Motor vehicle and parts production', 'index', 'Federal Reserve'),
+    'PCEC96': ('Real personal consumption', '$ billions, 2017 dollars', 'BEA'),
+    'DSPIC96': ('Real disposable personal income', '$ billions, 2017 dollars', 'BEA'),
+    'TOTALSL': ('Consumer credit outstanding', '$ billions', 'Federal Reserve'),
+    'TCU': ('Capacity utilization', '%', 'Federal Reserve'),
+    'DGORDER': ('Durable goods orders', '$ millions', 'Census'),
+    'NEWORDER': ('Core capital goods orders', '$ millions', 'Census'),
 }
 
 STATES = {
@@ -289,6 +318,84 @@ def num(x):
         return float(x)
     except (TypeError, ValueError):
         return None
+
+
+# ---------------------------------------------------------------------------
+# Fiscal mix: MTS Table 9, receipts by source and outlays by function
+# ---------------------------------------------------------------------------
+REV_GROUPS = [('Individual income tax', ['Individual Income Taxes']),
+              ('Payroll (social insurance)', ['Employment and General Retirement', 'Unemployment Insurance', 'Other Retirement']),
+              ('Corporate income tax', ['Corporation Income Taxes']),
+              ('Customs duties (tariffs)', ['Customs Duties']),
+              ('Excise, estate and other', ['Excise Taxes', 'Estate and Gift Taxes', 'Miscellaneous Receipts'])]
+OUT_GROUPS = [('Social Security', ['Social Security']), ('Medicare', ['Medicare']),
+              ('Health incl. Medicaid', ['Health']), ('Net interest', ['Net Interest']),
+              ('Defense', ['National Defense']), ('Income security', ['Income Security']),
+              ('Veterans', ['Veterans Benefits and Services'])]
+
+
+def update_mts9(offline):
+    path = os.path.join(C.ensure(os.path.join(C.ARCH, 'treasury')), 'mts_table_9.json')
+    old = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            old = json.load(f)
+    if offline:
+        return old
+    try:
+        start = f'{TODAY.year - 12}-09-01'
+        url = (f'{TREASURY}/v1/accounting/mts/mts_table_9?filter=record_date:gte:{start}'
+               '&fields=record_date,classification_desc,parent_id,classification_id,current_fytd_rcpt_outly_amt,sequence_level_nbr,record_fiscal_year'
+               '&page[size]=10000&sort=record_date')
+        rows = get_json(url, timeout=90).get('data') or []
+        data = {}
+        outlay_ids = {x['classification_id'] for x in rows if x['classification_desc'] == 'Net Outlays'}
+        for r in rows:
+            v = num(r.get('current_fytd_rcpt_outly_amt'))
+            if v is None:
+                continue
+            data.setdefault(r['record_date'], {})
+            side = 'out' if r.get('parent_id') in outlay_ids else 'rev'
+            data[r['record_date']][f"{side}|{r['classification_desc']}"] = round(v / 1e9, 2)
+        if data:
+            old = data
+            with open(path, 'w') as f:
+                json.dump(old, f, separators=(',', ':'))
+        log('Treasury', 'MTS table 9', 'ok', f'{len(data)} months')
+    except Exception as e:
+        log('Treasury', 'MTS table 9', 'FAILED', f'{type(e).__name__}: {e}; using archive')
+    return old
+
+
+def build_mix(D):
+    if not D:
+        return None
+    dates = sorted(D)
+    ends = [d for d in dates if d[5:7] == '09']
+    latest = dates[-1]
+    cols = ends[-10:] + ([latest] if latest not in ends else [])
+
+    def grp(d, side, groups, total_key):
+        row = D[d]
+        vals = [sum(row.get(f'{side}|{n}', 0) for n in names) for _, names in groups]
+        tot = row.get(total_key)
+        if side == 'out' and tot is not None:
+            vals.append(round(tot - sum(vals), 2))
+        return [round(v, 1) for v in vals], tot
+
+    out = {'cols': [], 'rev': {'labels': [g for g, _ in REV_GROUPS], 'vals': [], 'total': []},
+           'out': {'labels': [g for g, _ in OUT_GROUPS] + ['All other'], 'vals': [], 'total': []}}
+    for d in cols:
+        fy = int(d[:4]) + (1 if int(d[5:7]) >= 10 else 0)
+        partial = d[5:7] != '09'
+        out['cols'].append({'date': d, 'fy': fy, 'partial': partial})
+        rv, rt = grp(d, 'rev', REV_GROUPS, 'rev|Total')
+        ov, ot = grp(d, 'out', OUT_GROUPS, 'out|Total')
+        out['rev']['vals'].append(rv)
+        out['rev']['total'].append(rt)
+        out['out']['vals'].append(ov)
+        out['out']['total'].append(ot)
+    return out
 
 
 def build_fiscal(T):
@@ -708,8 +815,10 @@ def build_states(fin, gsp):
     if not fin:
         return None
     out = {'generated': C.now_utc().isoformat(timespec='minutes'), 'names': STATES, 'years': [], 'rows': {}}
-    years = sorted({y for s in fin.values() for y in s})
-    out['years'] = years[-11:]
+    years = {y for s in fin.values() for y in s}
+    # state GDP often comes out a year before the finances; keep those years for the GDP mix
+    years |= {str(d.year) for k, v in gsp.items() if k.endswith('NGSP') for d, x in v.items() if x is not None}
+    out['years'] = sorted(years)[-11:]
     for st in list(STATES) + ['US']:
         g = {}
         if st == 'US':
@@ -721,10 +830,10 @@ def build_states(fin, gsp):
             g = {str(d.year): v for d, v in gsp.get(f'{st}NGSP', {}).items() if v is not None}
         rec = {}
         for y in out['years']:
-            f = fin.get(st, {}).get(y)
-            if not f:
-                continue
+            f = fin.get(st, {}).get(y) or {}
             gdp = g.get(y)  # $ millions
+            if not f and not gdp:
+                continue
             row = {}
             if gdp:
                 gk = gdp * 1000  # to $ thousands, the unit Census uses
@@ -909,7 +1018,7 @@ def build_status():
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
-    ap.add_argument('--only', default='', help='comma-separated: fred,treasury,futures,states,trade,energy')
+    ap.add_argument('--only', default='', help='comma-separated: fred,treasury,sep,futures,states,trade,energy')
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
@@ -921,7 +1030,14 @@ def main():
         F = update_fred_ids(list(FRED), a.offline)
         C.write_json('macro.json', build_macro(F))
     if run('treasury'):
-        C.write_json('fiscal.json', build_fiscal(update_treasury(a.offline)))
+        fis = build_fiscal(update_treasury(a.offline))
+        fis['mix'] = build_mix(update_mts9(a.offline))
+        C.write_json('fiscal.json', fis)
+    if run('sep'):
+        meets = SEP.update(a.offline, TODAY.year - 4)
+        if meets:
+            C.write_json('sep.json', {'generated': C.now_utc().isoformat(timespec='minutes'),
+                                      'meetings': [dict(date=k, **v) for k, v in sorted(meets.items())]})
     if run('futures'):
         rows = migrate_futures_labels(read_futures())
         write_futures(rows)

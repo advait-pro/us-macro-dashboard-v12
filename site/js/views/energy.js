@@ -8,11 +8,15 @@ import { liveCells } from './overview.js';
 
 const MARKETS = [['wti', 'WTI crude'], ['brent', 'Brent crude'], ['ng', 'Henry Hub gas']];
 
+export const SUBS = [['prices', 'Live and spot prices'], ['curves', 'Futures curves'], ['flows', 'Energy flows']];
+
 export async function render(root, params, ctx) {
-  const { setParam } = ctx;
+  const { setParam, sub } = ctx;
+  const sink = document.createElement('div');
+  const R = (id) => (sub === id ? root : sink);
   root.append(viewHead('Energy', 'Crude and gas prices through the day, the futures curve on any date, ten years of spot prices, and where US energy comes from and goes.'));
   const liveBox = h('div', { class: 'panels readings' }, loading());
-  root.append(liveBox);
+  R('prices').append(liveBox);
   const keys = [['wti', 'WTI crude, front month', (v) => fmt.usd(v)], ['brent', 'Brent crude, front month', (v) => fmt.usd(v)], ['ng', 'Henry Hub gas, front month', (v) => fmt.usd(v, 3)], ['rbob', 'RBOB gasoline, front month', (v) => fmt.usd(v, 4)]];
   let live = null;
   try { live = await load('live.json', { fresh: true }); liveBox.replaceChildren(...liveCells(live, keys)); } catch (e) { liveBox.replaceChildren(failed('Live quotes', e)); }
@@ -21,7 +25,7 @@ export async function render(root, params, ctx) {
   let mkt = params.get('mkt') || 'wti';
   if (!MARKETS.some(([k]) => k === mkt)) mkt = 'wti';
   const exBox = h('div', {}, loading());
-  root.append(...section('Futures curves', 'Pick a market and any date. The orange curve is that day; the others show how the curve sat 1, 3, 6 and 12 months earlier.', exBox));
+  R('curves').append(...section('Futures curves', 'Pick a market and any date. The orange curve is that day; the others show how the curve sat 1, 3, 6 and 12 months earlier.', exBox));
 
   async function drawExplorer() {
     exBox.replaceChildren(loading());
@@ -55,10 +59,11 @@ export async function render(root, params, ctx) {
     });
     exBox.replaceChildren(panels(1, ex.node));
   }
-  await drawExplorer();
+  if (sub === 'curves') await drawExplorer();
 
   // ---------------- spot history ----------------
   let m;
+  if (sub !== 'prices' && sub !== 'flows') return;
   try { m = await load('macro.json'); } catch (e) { root.append(failed('Spot prices', e)); return; }
   const rc = rangeControl(params, setParam, (x0) => g.draw(x0));
   const g = chartGrid([
@@ -67,9 +72,10 @@ export async function render(root, params, ctx) {
     { title: 'Henry Hub natural gas spot', src: 'EIA', freq: 'd', yFmt: (v) => `$${v.toFixed(1)}`, tipFmt: (v) => `$${v.toFixed(2)}`, series: [{ name: '$/MMBtu', color: C.s1, points: S(m, 'DHHNGSP') }] },
     { title: 'Retail gasoline', src: 'EIA, weekly', freq: 'd', yFmt: (v) => `$${v.toFixed(2)}`, series: [{ name: 'Regular, $/gal', color: C.s1, points: S(m, 'GASREGW') }] },
   ], rc.x0);
-  root.append(...section('Spot prices', 'Official daily spot assessments, published with a one-day lag. The live prices above are front-month futures.', controls(rc.node), g.node));
+  R('prices').append(...section('Spot prices', 'Official daily spot assessments, published with a one-day lag. The live prices above are front-month futures.', controls(rc.node), g.node));
 
   // ---------------- Sankey ----------------
+  if (sub !== 'flows') return;
   const sBox = h('div', {});
   root.append(...section('US energy flow', 'Primary energy by source, split into domestic production and imports, flowing to the sectors that use it. Quadrillion Btu a year.', sBox));
   let en;

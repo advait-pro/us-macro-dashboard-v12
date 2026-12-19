@@ -1,6 +1,6 @@
 import { h } from './charts.js';
 import { load } from './data.js';
-import { GOATCOUNTER_CODE, LIVE_POLL_MINUTES } from './config.js';
+import { GOATCOUNTER_CODE, LIVE_POLL_MINUTES, AUTHOR, AUTHOR_LINK, AUTHOR_LINK_TEXT } from './config.js';
 import * as overview from './views/overview.js';
 import * as economy from './views/economy.js';
 import * as fiscal from './views/fiscal.js';
@@ -10,8 +10,11 @@ import * as rates from './views/rates.js';
 import * as liquidity from './views/liquidity.js';
 import * as external from './views/external.js';
 import * as sources from './views/sources.js';
+import * as outlook from './views/outlook.js';
+import * as overlay from './views/overlay.js';
+import * as guide from './views/guide.js';
 
-const VIEWS = { overview, economy, fiscal, states, energy, rates, liquidity, external, sources };
+const VIEWS = { overview, outlook, economy, fiscal, states, energy, rates, liquidity, external, overlay, guide, sources };
 const main = document.getElementById('main');
 
 // ---- URL state: #view?key=value&key=value ----
@@ -36,15 +39,31 @@ async function route() {
   });
   document.getElementById('sidebar').dataset.open = 'false';
   document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
-  const root = h('div', { class: 'view' });
+  const mod = VIEWS[view];
+  const subs = mod.SUBS || null;
+  let sub = subs ? params.get('s') : null;
+  if (subs && !subs.some(([id]) => id === sub)) sub = subs[0][0];
+  const root = h('div', { class: 'view', 'data-view': view, 'data-sub': sub || '' });
   main.replaceChildren(root);
+  // sub-tabs sit directly under the view heading
+  const subNav = subs ? h('nav', { class: 'subtabs', 'aria-label': 'Sections' }, subs.map(([id, label]) =>
+    h('a', { href: `#${view}?s=${id}`, 'aria-current': id === sub ? 'page' : null }, label))) : null;
+  if (subNav) {
+    new MutationObserver((_, obs) => {
+      const head = root.querySelector('.view-head');
+      if (head) { head.after(subNav); obs.disconnect(); }
+    }).observe(root, { childList: true });
+  }
   try {
-    await VIEWS[view].render(root, params, { setParam, isCurrent: () => token === renderToken });
+    await mod.render(root, params, { setParam, sub, isCurrent: () => token === renderToken });
   } catch (e) {
     console.error(e);
     root.append(h('p', { class: 'note' }, `This view could not be drawn: ${e.message}`));
   }
-  document.title = `${root.querySelector('h1')?.textContent || 'Overview'} | US Macro Monitor`;
+  if (subNav && !subNav.isConnected) root.prepend(subNav);
+  const subLabel = subs ? subs.find(([id]) => id === sub)[1] : '';
+  document.title = `${root.querySelector('h1')?.textContent || 'Overview'}${subLabel ? `: ${subLabel}` : ''} | US Macro Mindmap`;
+  if (!params.get('keep')) window.scrollTo(0, 0);
 }
 
 // ---- status in the top bar ----
@@ -86,9 +105,12 @@ function themeButton() {
 // ---- footer with the visitor counter ----
 async function footer() {
   const foot = document.getElementById('foot');
-  const left = h('span', {}, 'Public data from FRED, US Treasury, BEA, Census, EIA and NYMEX via Yahoo Finance. Not investment advice.');
+  const left = h('div', { class: 'foot-credit' },
+    h('span', { class: 'foot-name' }, AUTHOR),
+    h('a', { href: AUTHOR_LINK, target: '_blank', rel: 'noopener' }, AUTHOR_LINK_TEXT));
+  const mid = h('span', { class: 'foot-src' }, 'Public data from FRED, US Treasury, the Federal Reserve, BEA, Census, EIA and NYMEX via Yahoo Finance. Not investment advice.');
   const right = h('span', { id: 'visits' });
-  foot.replaceChildren(left, right);
+  foot.replaceChildren(left, mid, right);
   if (!GOATCOUNTER_CODE) return;
   const base = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
   const s = document.createElement('script');
