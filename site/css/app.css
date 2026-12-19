@@ -13,7 +13,7 @@
 .status { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin-left: auto; font-size: var(--text-sm); color: var(--color-muted); }
 .status b { font-weight: 500; color: var(--color-ink-2); }
 .status .measured { color: var(--color-cool); }
-.menu-btn { display: none; }
+.btn.menu-btn { display: none; }
 .sidebar { border-right: var(--rule-hair) solid var(--color-rule); padding: var(--space-lg) var(--space-sm); position: sticky; top: 57px; align-self: start; height: calc(100vh - 57px); overflow-y: auto; }
 .sidebar ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3xs); }
 .sidebar a { display: flex; align-items: center; min-height: 40px; padding: 0 var(--space-sm); border-radius: var(--radius-pill); color: var(--color-muted); text-decoration: none; font-weight: 500; font-size: var(--text-sm); transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
@@ -24,7 +24,7 @@
 
 @media (max-width: 60rem) {
   .shell { grid-template-columns: minmax(0, 1fr); }
-  .menu-btn { display: inline-flex; }
+  .btn.menu-btn { display: inline-flex; }
   .sidebar { position: fixed; top: 57px; left: 0; z-index: var(--z-dropdown); width: min(18rem, 85vw); background: var(--color-paper); transform: translateX(-100%); transition: transform var(--dur-short) var(--ease-out); }
   .sidebar[data-open="true"] { transform: none; }
   .status { display: none; }
@@ -58,7 +58,9 @@
 @media (max-width: 48rem) { .panel.span-2 { grid-column: auto; } }
 
 /* ---------- readings ---------- */
-.readings { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.readings { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); background: var(--color-paper-2); }
+.readings > * { box-shadow: 1px 0 0 var(--color-rule), 0 1px 0 var(--color-rule); }
+.panels.readings { gap: 0; }
 .reading-cell { padding: var(--space-md) var(--space-lg); display: grid; gap: var(--space-2xs); align-content: start; }
 .reading-cell .label { font-size: var(--text-sm); color: var(--color-muted); font-weight: 500; }
 .reading { font-family: var(--font-outlier); font-size: var(--text-3xl); font-weight: 400; letter-spacing: -0.04em; line-height: 1; color: var(--color-ink); font-variant-numeric: tabular-nums slashed-zero; }

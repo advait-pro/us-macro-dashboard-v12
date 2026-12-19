@@ -21,7 +21,7 @@ export async function render(root, params, ctx) {
   let mkt = params.get('mkt') || 'wti';
   if (!MARKETS.some(([k]) => k === mkt)) mkt = 'wti';
   const exBox = h('div', {}, loading());
-  root.append(...section('Futures curves', 'Pick a market and any date. The amber curve is that day; the others show how the curve sat 1, 3, 6 and 12 months earlier.', exBox));
+  root.append(...section('Futures curves', 'Pick a market and any date. The orange curve is that day; the others show how the curve sat 1, 3, 6 and 12 months earlier.', exBox));
 
   async function drawExplorer() {
     exBox.replaceChildren(loading());

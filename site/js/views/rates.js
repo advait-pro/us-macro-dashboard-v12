@@ -31,7 +31,7 @@ export async function render(root, params, ctx) {
     dates, curveOn, catsOf: () => TENORS.map((t) => t[1]), catFmt: Object.assign((c) => c, { header: 'Maturity' }),
     yFmt: (v) => `${v.toFixed(2)}%`, diffFmt: (v) => `${v > 0 ? '+' : '−'}${Math.abs(v * 100).toFixed(0)} bp`, params, setParam,
   });
-  root.append(...section('Yield curve', 'Pick any date. The amber line is that day; the others are the same curve 1, 3, 6 and 12 months before it.', panels(1, ex.node)));
+  root.append(...section('Yield curve', 'Pick any date. The orange line is that day; the others are the same curve 1, 3, 6 and 12 months before it.', panels(1, ex.node)));
 
   const grids = [];
   const rc = rangeControl(params, setParam, (x0) => grids.forEach((g) => g.draw(x0)));

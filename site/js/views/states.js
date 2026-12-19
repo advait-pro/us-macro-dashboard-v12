@@ -44,7 +44,7 @@ export async function render(root, params, { setParam }) {
   let metric = METRICS[params.get('m')] ? params.get('m') : 'bal';
   let year = years.includes(params.get('y')) ? params.get('y') : years[years.length - 1];
   let state = s.names[params.get('st')] ? params.get('st') : 'CA';
-  const codes = Object.keys(s.names);
+  const codes = Object.keys(s.names).filter((c) => years.some((y) => s.rows[c]?.[y]?.tax !== undefined));
 
   const ctl = h('div', { class: 'controls' },
     control('Measure', seg(Object.entries(METRICS).map(([k, v]) => [k, v.short]), metric, (v) => { metric = v; setParam('m', v === 'bal' ? null : v); draw(); }, 'Measure')),
