@@ -140,6 +140,14 @@ def totals():
             st = 'US' if r['SUMLEV'] in ('010', '10') else st
             if not st:
                 continue
+            # growth from two estimates of the same series, so a re-basing between series
+            # (the 2020 census) does not show up as a jump in growth
+            for k, v in r.items():
+                if k.startswith('POPESTIMATE') and k[11:].isdigit() and r.get(f'POPESTIMATE{int(k[11:]) - 1}'):
+                    try:
+                        out.setdefault(st, {}).setdefault(k[11:], {})['g'] = (float(v) / float(r[f'POPESTIMATE{int(k[11:]) - 1}']) - 1) * 100
+                    except ValueError:
+                        pass
             for k, v in r.items():
                 for pre, name in (('POPESTIMATE', 'pop'), ('BIRTHS', 'births'), ('DEATHS', 'deaths'),
                                   ('DOMESTICMIG', 'dom'), ('INTERNATIONALMIG', 'intl'), ('RDOMESTICMIG', 'rdom'),
@@ -301,11 +309,15 @@ def build(offline=False, key=''):
         if all(v is not None for v in vals):
             put('pop', 'US', y, sum(vals), 0)
     P = metrics.get('pop', {})
+    FP = {st: dict(ys) for st, ys in (F.get('pop') or {}).items()}
+    FP['US'] = {y: sum(FP[st][y] for st in ABBR) for y in (FP.get('CA') or {}) if all(y in FP.get(st, {}) for st in ABBR)}
     for st, ys in P.items():
         for y, v in ys.items():
-            prev = ys.get(str(int(y) - 1))
-            if prev:
-                put('growth', st, y, (v / prev - 1) * 100, 2)
+            g = T.get(st, {}).get(y, {}).get('g')
+            if g is not None:
+                put('growth', st, y, g, 2)
+            elif int(y) <= 2010 and FP.get(st, {}).get(y) and FP[st].get(str(int(y) - 1)):  # 2001-2010: FRED's intercensal series
+                put('growth', st, y, (FP[st][y] / FP[st][str(int(y) - 1)] - 1) * 100, 2)
             if L.get(st):
                 put('density', st, y, v / L[st], 1)
     # components of change, per 1,000 residents

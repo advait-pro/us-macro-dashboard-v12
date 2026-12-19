@@ -10,23 +10,23 @@ export const SUBS = [['population', 'Population'], ['age', 'Age and births'], ['
 
 const pc = (d) => (v) => `${v.toFixed(d)}%`;
 const signed = (d, unit = '') => (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}${unit}`;
-const usd = (v) => `$${Math.round(v / 100) / 10}K`;
+const usd = (v) => `$${(v / 1000).toFixed(1)}K`;
 
 // change: 'pts' (difference) or 'pct' (percent change)
 const METRICS = {
-  pop: { label: 'Population', short: 'Population', f: (v) => (v >= 1e6 ? `${(v / 1e6).toFixed(v >= 1e7 ? 1 : 2)}M` : `${Math.round(v / 1000)}K`), change: 'pct', src: 'Census Bureau population estimates', about: 'Resident population on July 1 of each year.' },
+  pop: { label: 'Population', short: 'Population', words: ['larger', 'smaller', 'rise'], f: (v) => (v >= 1e6 ? `${(v / 1e6).toFixed(v >= 1e7 ? 1 : 2)}M` : `${Math.round(v / 1000)}K`), change: 'pct', src: 'Census Bureau population estimates', about: 'Resident population on July 1 of each year.' },
   share: { label: 'Share of the US population', short: 'Share of US', f: pc(2), change: 'pts', src: 'Census Bureau population estimates', about: 'The state\'s residents as a share of the 50 states and DC.' },
-  growth: { label: 'Population growth, % a year', short: 'Growth', f: signed(2, '%'), diverging: [-0.5, 0, 0.5, 1.2], change: 'pts', src: 'Census Bureau population estimates', about: 'Change in population from July 1 of the previous year.' },
+  growth: { label: 'Population growth, % a year', short: 'Growth', f: signed(2, '%'), diverging: [-0.5, 0, 0.5, 1.2], change: 'pts', cd: 2, words: ['faster', 'slower', 'speed-up'], src: 'Census Bureau population estimates', about: 'How fast the population grew in that one year (July 1 to July 1). The change view compares two years\' growth rates: a state that grew 1.0% in one year and 0.4% in the other grew 0.6 percentage points slower, though it still grew. To see how much a state grew over the whole period, pick Population and then Change. Growth for 2020 is measured within one Census series, so the re-basing on the 2020 census does not show up as a jump.' },
   density: { label: 'People per square mile', short: 'Density', f: (v) => (v >= 100 ? v.toFixed(0) : v.toFixed(1)), change: 'pct', src: 'Census Bureau population estimates and 2020 land area', about: 'Population divided by land area (water excluded). DC is a city, so its density is off the scale of the states.' },
-  dommig: { label: 'Net domestic migration per 1,000 residents', short: 'Domestic migration', f: signed(1), diverging: [-4, -1, 1, 4], change: 'pts', src: 'Census Bureau population estimates (components of change)', about: 'People moving in from other states minus people moving out to other states, in the year to July 1, per 1,000 residents. Published from 2011.' },
-  intlmig: { label: 'Net international migration per 1,000 residents', short: 'International migration', f: signed(1), change: 'pts', src: 'Census Bureau population estimates (components of change)', about: 'Arrivals from abroad minus departures, in the year to July 1, per 1,000 residents. Published from 2011.' },
-  medage: { label: 'Median age, years', short: 'Median age', f: (v) => v.toFixed(1), change: 'pts', src: 'Census Bureau population estimates by age', about: 'Half the population is older than this and half younger. Civilian population.' },
+  dommig: { label: 'Net domestic migration per 1,000 residents', short: 'Domestic migration', f: signed(1), diverging: [-4, -1, 1, 4], change: 'pts', cu: ' per 1,000', src: 'Census Bureau population estimates (components of change)', about: 'People moving in from other states minus people moving out to other states, in the year to July 1, per 1,000 residents. Published from 2011.' },
+  intlmig: { label: 'Net international migration per 1,000 residents', short: 'International migration', f: signed(1), change: 'pts', cu: ' per 1,000', src: 'Census Bureau population estimates (components of change)', about: 'Arrivals from abroad minus departures, in the year to July 1, per 1,000 residents. Published from 2011.' },
+  medage: { label: 'Median age, years', short: 'Median age', words: ['older', 'younger', 'rise'], f: (v) => v.toFixed(1), change: 'pts', cu: ' years', src: 'Census Bureau population estimates by age', about: 'Half the population is older than this and half younger. Civilian population.' },
   working: { label: 'Working-age share (15 to 64), %', short: 'Working age', f: pc(1), change: 'pts', src: 'Census Bureau population estimates by age', about: 'People aged 15 to 64 as a share of all residents, the usual international definition of working age.' },
   old: { label: 'Aged 65 and over, % of residents', short: '65 and over', f: pc(1), change: 'pts', src: 'Census Bureau population estimates by age', about: 'People aged 65 and over as a share of all residents.' },
   young: { label: 'Children under 15, % of residents', short: 'Under 15', f: pc(1), change: 'pts', src: 'Census Bureau population estimates by age', about: 'Children under 15 as a share of all residents.' },
   oadr: { label: 'People 65+ per 100 of working age', short: 'Old-age ratio', f: (v) => v.toFixed(1), change: 'pts', src: 'Census Bureau population estimates by age', about: 'Residents aged 65 and over for every 100 aged 15 to 64. A rough gauge of how many retirees each worker supports.' },
-  gfr: { label: 'Births per 1,000 women aged 15 to 44', short: 'Fertility', f: (v) => v.toFixed(1), change: 'pts', src: 'Census Bureau estimates of births and of women by age', about: 'The general fertility rate: births in the year to July 1, per 1,000 women aged 15 to 44 the July before. It moves with the total fertility rate (children per woman over a lifetime) but is not the same measure; a level near 60 is roughly 1.8 children per woman. Published from 2011.' },
-  birthrate: { label: 'Births per 1,000 residents', short: 'Birth rate', f: (v) => v.toFixed(1), change: 'pts', src: 'Census Bureau population estimates (components of change)', about: 'Births in the year to July 1 per 1,000 residents. Published from 2011.' },
+  gfr: { label: 'Births per 1,000 women aged 15 to 44', short: 'Fertility', f: (v) => v.toFixed(1), change: 'pts', cu: ' per 1,000 women', src: 'Census Bureau estimates of births and of women by age', about: 'The general fertility rate: births in the year to July 1, per 1,000 women aged 15 to 44 the July before. It moves with the total fertility rate (children per woman over a lifetime) but is not the same measure; a level near 60 is roughly 1.8 children per woman. Published from 2011.' },
+  birthrate: { label: 'Births per 1,000 residents', short: 'Birth rate', f: (v) => v.toFixed(1), change: 'pts', cu: ' per 1,000', src: 'Census Bureau population estimates (components of change)', about: 'Births in the year to July 1 per 1,000 residents. Published from 2011.' },
   incR: { label: 'Median household income, today\'s dollars', short: 'Income (real)', f: usd, change: 'pct', src: 'Census Bureau, Current Population Survey, via FRED', about: 'Half of households earn more and half less, adjusted for inflation to the prices of the latest year. State figures come from a survey and move around from year to year; read the trend, not one year.' },
   inc: { label: 'Median household income, current dollars', short: 'Income (nominal)', f: usd, change: 'pct', src: 'Census Bureau, Current Population Survey, via FRED', about: 'Half of households earn more and half less, in the dollars of each year (not adjusted for inflation).' },
   pov: { label: 'Poverty rate, % of people', short: 'Poverty', f: pc(1), change: 'pts', src: 'Census Bureau, Small Area Income and Poverty Estimates, via FRED', about: 'People living in households with income below the official poverty line.' },
@@ -129,31 +129,41 @@ function explorer(root, d, names, page, params, setParam) {
       if (a == null || b == null) return null;
       return M.change === 'pct' ? (a / b - 1) * 100 : a - b;
     };
-    const cf = M.change === 'pct' ? signed(1, '%') : signed(metric === 'share' ? 2 : 1, M.f(1).includes('%') ? ' pts' : '');
+    const pctUnit = M.f(1).includes('%');
+    const cf = M.change === 'pct' ? signed(1, '%') : signed(M.cd ?? (metric === 'share' ? 2 : 1), M.cu ?? (pctUnit ? ' pts' : ''));
+    const [upW, downW, riseW] = M.words || ['higher', 'lower', 'rise'];
+    // a change in words: "0.58 pts slower" / "6.0% larger"
+    const say = (ch) => (Math.abs(ch) < 1e-9 ? 'no change' : `${cf(Math.abs(ch)).replace(/^\+/, '')} ${ch > 0 ? upW : downW}`);
+    const fromTo = (b, a) => `${M.f(b)} in ${base} to ${M.f(a)} in ${year}`;
     aboutBox.textContent = `${M.about} Source: ${M.src}.`;
     const rows = codes.map((c) => ({ c, v: val(c, year), b: val(c, base), ch: chg(c) })).filter((r) => r.v != null);
     rows.sort((a, b) => b.v - a.v);
     const us = metric === 'share' ? null : val('US', year), usB = metric === 'share' ? null : val('US', base);
     const byCh = rows.filter((r) => r.ch != null).sort((a, b) => b.ch - a.ch);
+    const first = us != null ? ['United States', us, usB] : [names[state], val(state, year), val(state, base)];
+    const firstCh = first[1] != null && first[2] != null ? (M.change === 'pct' ? (first[1] / first[2] - 1) * 100 : first[1] - first[2]) : null;
     readBox.replaceChildren(
-      h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, us != null ? `United States, ${year}` : `${names[state]}, ${year}`), h('span', { class: 'reading' }, us != null ? M.f(us) : (val(state, year) != null ? M.f(val(state, year)) : 'n/a')),
-        h('span', { class: 'when' }, us != null && usB != null ? `${cf(M.change === 'pct' ? (us / usB - 1) * 100 : us - usB)} since ${base}` : `${base}: ${val(state, base) != null ? M.f(val(state, base)) : 'n/a'}`)),
-      h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, 'Highest'), h('span', { class: 'reading' }, M.f(rows[0].v)), h('span', { class: 'when' }, names[rows[0].c])),
-      h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, 'Lowest'), h('span', { class: 'reading' }, M.f(rows[rows.length - 1].v)), h('span', { class: 'when' }, names[rows[rows.length - 1].c])),
-      byCh.length ? h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, `Biggest rise since ${base}`), h('span', { class: 'reading' }, cf(byCh[0].ch)), h('span', { class: 'when' }, names[byCh[0].c])) : null);
+      h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, `${first[0]}, ${year}`), h('span', { class: 'reading' }, first[1] != null ? M.f(first[1]) : 'n/a'),
+        h('span', { class: 'when' }, firstCh != null ? `${M.f(first[2])} in ${base}: ${say(firstCh)}` : `no figure for ${base}`)),
+      h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, `Highest, ${year}`), h('span', { class: 'reading' }, M.f(rows[0].v)), h('span', { class: 'when' }, names[rows[0].c])),
+      h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, `Lowest, ${year}`), h('span', { class: 'reading' }, M.f(rows[rows.length - 1].v)), h('span', { class: 'when' }, names[rows[rows.length - 1].c])),
+      byCh.length ? h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, `Biggest ${riseW}, ${base} to ${year}`), h('span', { class: 'reading' }, cf(byCh[0].ch)),
+        h('span', { class: 'when' }, `${names[byCh[0].c]}: ${fromTo(byCh[0].b, byCh[0].v)}`)) : null);
     // map
     const all = codes.flatMap((c) => years.map((y) => val(c, y)));
     const lvl = scale(all, M.diverging, M.f);
     const chVals = byCh.map((r) => r.ch);
-    const m = Math.max(...chVals.map(Math.abs), 1e-9);
-    const chScale = scale(chVals, chVals.some((v) => v < 0) && chVals.some((v) => v > 0) ? [-m * 0.5, -m * 0.1, m * 0.1, m * 0.5] : null, cf);
+    // change colours: two-sided around zero when states moved both ways, otherwise plain fifths
+    const neg = chVals.filter((v) => v < 0).length, pos = chVals.filter((v) => v > 0).length;
+    const absQ = (p) => { const xs = chVals.map(Math.abs).sort((a, b) => a - b); return xs[Math.min(xs.length - 1, Math.floor(p * xs.length))] || 1e-9; };
+    const chScale = scale(chVals, Math.min(neg, pos) >= chVals.length * 0.15 ? [-absQ(0.7), -absQ(0.25), absQ(0.25), absQ(0.7)] : null, cf);
     const sc = show === 'chg' ? chScale : lvl;
     const v2 = (c) => (show === 'chg' ? chg(c) : val(c, year));
     mapPanel.replaceChildren(
-      h('div', { class: 'panel-head' }, h('h3', {}, show === 'chg' ? `${M.short}: change, ${base} to ${year}` : `${M.label}, ${year}`), h('span', { class: 'src' }, 'select a state')),
+      h('div', { class: 'panel-head' }, h('h3', {}, show === 'chg' ? (M.change === 'pct' ? `${M.short}: % change, ${base} to ${year}` : `${M.short}: ${year} minus ${base}${pctUnit ? ', percentage points' : ''}`) : `${M.label}, ${year}`), h('span', { class: 'src' }, 'select a state')),
       tileMap(codes, { value: (c) => { const v = v2(c); return v == null ? null : { n: v, text: show === 'chg' ? cf(v) : M.f(v) }; },
         fill: (o) => sc.fill(o.n), strong: (o) => sc.strong(o.n), selected: state,
-        label: (c) => `${names[c]}: ${val(c, year) == null ? 'no data' : M.f(val(c, year))} in ${year}${chg(c) != null ? `, ${cf(chg(c))} since ${base}` : ''}`,
+        label: (c) => (val(c, year) == null ? `${names[c]}: no data` : chg(c) != null ? `${names[c]}: ${fromTo(val(c, base), val(c, year))} (${say(chg(c))})` : `${names[c]}: ${M.f(val(c, year))} in ${year}`),
         onPick: (c) => { state = c; setParam('st', c); draw(); } }),
       h('div', { class: 'scale', style: 'margin-top:var(--space-sm);flex-wrap:wrap' }, sc.legend.map(([c, l]) => h('span', { style: 'display:inline-flex;align-items:center;gap:4px' }, h('i', { style: `background:${c}` }), l))));
     // one state against the US
@@ -185,7 +195,7 @@ function explorer(root, d, names, page, params, setParam) {
       { label: 'State', get: (r) => names[r.c] },
       { label: base, num: true, get: (r) => (r.b == null ? 'n/a' : M.f(r.b)) },
       { label: year, num: true, get: (r) => M.f(r.v) },
-      { label: 'Change', num: true, get: (r) => (r.ch == null ? 'n/a' : cf(r.ch)), tone: (r) => (r.ch == null ? '' : r.ch > 0 ? 'up' : r.ch < 0 ? 'down' : '') },
+      { label: M.change === 'pct' ? 'Change, %' : pctUnit ? 'Change, pts' : 'Change', num: true, get: (r) => (r.ch == null ? 'n/a' : cf(r.ch)), tone: (r) => (r.ch == null ? '' : r.ch > 0 ? 'up' : r.ch < 0 ? 'down' : '') },
     ], rows, { onRow: (r) => { state = r.c; setParam('st', r.c); draw(); }, selected: rows.findIndex((r) => r.c === state) })));
     // heat table: every state and year
     const ys = years.length > 14 ? years.filter((y, i) => (years.length - 1 - i) % 2 === 0 || y === base) : years;
