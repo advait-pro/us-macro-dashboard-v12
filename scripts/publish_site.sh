@@ -13,6 +13,11 @@ fi
 out=$(mktemp -d)
 cp -r site/. "$out"
 touch "$out/.nojekyll"   # serve files as they are
+cat > "$out/README.md" <<'MD'
+# US Macro Dashboard
+
+The published site. It is rebuilt automatically from a private repository, so changes made here are overwritten.
+MD
 cd "$out"
 git init -q -b main
 git config user.name "github-actions[bot]"
