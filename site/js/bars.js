@@ -95,17 +95,19 @@ export function dotRows(container, cfg) {
     const m = { l: Math.min(longest * 6.6 + 22, W * 0.42), r: 22, t: 8, b: 28 };
     const vmin = Math.min(...vals), vmax = Math.max(...vals);
     const pad = (vmax - vmin || Math.abs(vmax) || 1) * 0.04;
-    let ticks = niceTicks(vmin - pad, vmax + pad, 5);
+    let ticks = niceTicks(vmin - pad, vmax + pad, 8); // generous grid; labels are thinned below if they would touch
     const lo = Math.min(ticks[0], vmin - pad), hi = Math.max(ticks[ticks.length - 1], vmax + pad);
     ticks = ticks.filter((t) => t >= lo && t <= hi);
     const seen = new Set();
     ticks = ticks.filter((t) => { const k = fmt(t); if (seen.has(k)) return false; seen.add(k); return true; });
     const X = (v) => m.l + ((v - lo) / (hi - lo || 1)) * (W - m.l - m.r);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'dotrows' });
-    for (const t of ticks) {
+    const gap = ticks.length > 1 ? X(ticks[1]) - X(ticks[0]) : 1e9;
+    const every = Math.max(1, Math.ceil((Math.max(...ticks.map((t) => fmt(t).length)) * 7 + 10) / gap)); // label every n-th tick so labels never touch
+    ticks.forEach((t, i) => {
       el('line', { class: 'grid', x1: X(t), x2: X(t), y1: m.t, y2: H - m.b }, svg);
-      el('text', { class: 'tick', x: X(t), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = fmt(t);
-    }
+      if (i % every === 0) el('text', { class: 'tick', x: X(t), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = fmt(t);
+    });
     for (const r of refs) {
       el('line', { class: 'refline', x1: X(r.v), x2: X(r.v), y1: m.t, y2: H - m.b }, svg);
       el('text', { class: 'reflabel', x: X(r.v) + 4, y: m.t + 10 }, svg).textContent = r.label;
@@ -117,7 +119,17 @@ export function dotRows(container, cfg) {
     rows.forEach((r, i) => {
       const y = m.t + i * rowH + rowH / 2;
       const g = el('g', { class: `drow${r.emphasis ? ' em' : ''}${r.anchor ? ' anchor' : ''}` }, svg);
-      el('text', { class: 'rlabel', x: m.l - 10, y: y + 4, 'text-anchor': 'end' }, g).textContent = r.label;
+      // a label wider than the gutter goes on two lines (split before a bracket, else at a space near the middle)
+      const lab = String(r.label), room = Math.floor((m.l - 14) / 6.4);
+      const tl = el('text', { class: 'rlabel', x: m.l - 10, y: y + 4, 'text-anchor': 'end' }, g);
+      if (lab.length <= room) tl.textContent = lab;
+      else {
+        let cut = lab.indexOf(' (');
+        if (cut < 1 || cut > room) { const sp = [...lab.matchAll(/ /g)].map((x) => x.index).filter((i) => i <= room); cut = sp.length ? sp[sp.length - 1] : room; }
+        const a = lab.slice(0, cut).trim(), b = lab.slice(cut).trim();
+        el('tspan', { x: m.l - 10, dy: '-0.35em' }, tl).textContent = a;
+        el('tspan', { x: m.l - 10, dy: '1.15em', class: 'rlabel-2' }, tl).textContent = b.length > room ? `${b.slice(0, room - 1)}…` : b;
+      }
       if (r.bear != null && r.bull != null) el('line', { class: 'span', x1: X(r.bear), x2: X(r.bull), y1: y, y2: y }, g);
       if (r.lo != null && r.hi != null) el('rect', { class: 'range', x: X(r.lo), y: y - 6, width: Math.max(4, X(r.hi) - X(r.lo)), height: 12, rx: 6 }, g);
       const v = r.v ?? (r.lo != null && r.hi != null ? (r.lo + r.hi) / 2 : null);

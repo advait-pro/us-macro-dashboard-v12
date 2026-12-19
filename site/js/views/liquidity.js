@@ -38,7 +38,7 @@ export async function render(root, params, { setParam }) {
 
   const lead = panel('Net liquidity, last four years', 'Federal Reserve H.4.1, Treasury Daily Statement, New York Fed', { chartCls: 'tall' });
   const reading = readingCell({ label: 'Net liquidity today', value: fmt.tn(v1, 2), big: true,
-    delta: m1 ? v1 - m1[1] : null, deltaText: m1 ? `${fmt.signed((v1 - m1[1]) * 1000, 0)}B in a month` : null, when: fmt.date(t1) });
+    delta: m1 ? v1 - m1[1] : null, deltaText: m1 ? `${v1 < m1[1] ? "−" : "+"}$${Math.abs((v1 - m1[1]) * 1000).toFixed(0)}B in a month` : null, when: fmt.date(t1) });
   reading.append(
     h('p', { class: 'context' }, `Higher than ${pctl}% of days in the last four years. The four-year range is ${fmt.tn(lo, 2)} to ${fmt.tn(hi, 2)}.`));
   const leadWrap = h('div', { class: 'panels lead-reading' }, reading, lead.node);

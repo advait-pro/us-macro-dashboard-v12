@@ -3,6 +3,7 @@ import { h, categoryChart, timeChart, legend } from '../charts.js';
 import { load, S, yoy, last, at, fmt } from '../data.js';
 import { viewHead, panel, panels, seg, readingCell, note, table } from '../ui.js';
 import { curveMove } from './overview.js';
+import { netLiquidity } from './liquidity.js';
 
 export const SUBS = [['curve', 'Yield curve'], ['moves', 'Curve moves'], ['bonds', 'Bond maths'], ['real', 'Real yields'], ['credit', 'Credit spreads'], ['taylor', 'Taylor rule'], ['inflation', 'Inflation maths'], ['recession', 'Recession signals'], ['futures', 'Futures curves'], ['debt', 'Debt dynamics'], ['liquidity', 'Liquidity']];
 
@@ -31,6 +32,8 @@ export async function render(root, params, { sub }) {
   let m, live = null;
   try { m = await load('macro.json'); } catch (e) { m = { series: {}, meta: {} }; }
   try { live = await load('live.json', { fresh: true }); } catch (e) { /* optional */ }
+  let fis = null;
+  try { fis = await load('fiscal.json'); } catch (e) { /* optional: weekly Treasury cash is used instead */ }
   const L = (id) => last(S(m, id));
 
   if (sub === 'curve') {
@@ -89,8 +92,8 @@ export async function render(root, params, { sub }) {
       const rp = panel('WTI futures curve now', 'NYMEX via Yahoo Finance');
       const cc = c.slice(0, 18).map((x) => x[0]);
       setTimeout(() => categoryChart(rp.body, { cats: cc, series: [{ name: 'WTI', color: 'var(--color-accent)', values: Object.fromEntries(c.slice(0, 18).map((x) => [x[0], x[1]])), dots: true }], catFmt: (l) => l.slice(2), yFmt: (v) => `$${v.toFixed(0)}`, label: 'WTI curve' }), 0);
-      const spread = c[0][1] - c[Math.min(11, c.length - 1)][1];
-      real.push(panels(1, rp.node), panels(2, readingCell({ label: 'Front month minus 12th month', value: fmt.usd(spread), deltaText: spread > 0 ? 'backwardation' : 'contango', when: 'live' }), readingCell({ label: 'Compare any date', value: h('a', { href: '#energy?s=curves' }, 'Energy tab'), when: 'futures explorer' })));
+      const spread = c[0][1] - c[Math.min(12, c.length - 1)][1]; // the contract a year after the front month, as in the overview story
+      real.push(panels(1, rp.node), panels(2, readingCell({ label: 'Front month minus a year later', value: fmt.usd(spread), deltaText: spread > 0 ? 'backwardation' : 'contango', when: 'live' }), readingCell({ label: 'Compare any date', value: h('a', { href: '#energy?s=curves' }, 'Energy tab'), when: 'futures explorer' })));
     }
     lesson(root, {
       title: 'Contango and backwardation',
@@ -120,7 +123,11 @@ export async function render(root, params, { sub }) {
         'Rising real yields mean money is getting tighter. Rising breakevens mean markets fear inflation.'],
       read: 'Keep the nominal yield fixed and raise expected inflation: the real yield, the true cost of borrowing, falls.',
       play: [h('div', { class: 'sliders' }, slider('Nominal 10-year yield', 0, 8, 0.05, nom, '%', (v) => { nom = v; draw(); }).node, slider('Expected inflation', 0, 5, 0.05, be, '%', (v) => { be = v; draw(); }).node), out],
-      real: [panels(3, readingCell({ label: 'Nominal 10-year', value: fmt.pct(L('DGS10')?.[1] ?? NaN, 2), when: fmt.date(L('DGS10')?.[0]) }), readingCell({ label: 'Real yield', value: fmt.pct(L('DFII10')?.[1] ?? NaN, 2), when: 'TIPS' }), readingCell({ label: 'Breakeven inflation', value: fmt.pct(L('T10YIE')?.[1] ?? NaN, 2), when: 'market expectation' })), panels(1, rp.node)],
+      real: (() => { // all three on the same day, so nominal = real + breakeven holds on screen
+        const day = Math.min(...['DGS10', 'DFII10', 'T10YIE'].map((k) => L(k)?.[0] ?? 0));
+        const on = (k) => at(S(m, k), day)?.[1] ?? NaN;
+        return [panels(3, readingCell({ label: 'Nominal 10-year', value: fmt.pct(on('DGS10'), 2), when: fmt.date(day) }), readingCell({ label: 'Real yield', value: fmt.pct(on('DFII10'), 2), when: `TIPS, ${fmt.date(day)}` }), readingCell({ label: 'Breakeven inflation', value: fmt.pct(on('T10YIE'), 2), when: `nominal minus real, ${fmt.date(day)}` })), panels(1, rp.node)];
+      })(),
     });
     draw();
   }
@@ -182,7 +189,7 @@ export async function render(root, params, { sub }) {
         slider('Average interest rate on the debt', 0, 8, 0.1, r, '%', (v) => { r = v; draw(); }).node,
         slider('Nominal GDP growth', 0, 8, 0.1, g, '%', (v) => { g = v; draw(); }).node,
         slider('Primary deficit, % of GDP', -3, 8, 0.1, pd, '%', (v) => { pd = v; draw(); }).node), tag, panels(1, p.node)],
-      real: [panels(3, readingCell({ label: 'Federal debt to GDP', value: `${gdpY.toFixed(0)}%`, when: fmt.date(last(S(m, 'GFDEGDQ188S'))?.[0]) }), readingCell({ label: 'Nominal GDP, $ trillions', value: ni ? fmt.tn(ni / 1000, 1) : 'n/a', deltaText: `growth ${fmt.pct(last(yoy(S(m, 'GDP')))?.[1] ?? NaN, 1)} a year`, when: 'annual rate' }), readingCell({ label: 'See the budget', value: h('a', { href: '#fiscal?s=budget' }, 'Fiscal tab'), when: 'deficits and debt' }))],
+      real: [panels(3, readingCell({ label: 'Federal debt to GDP', value: `${gdpY.toFixed(0)}%`, when: fmt.quarter(last(S(m, 'GFDEGDQ188S'))?.[0]) }), readingCell({ label: 'Nominal GDP, $ trillions', value: ni ? fmt.tn(ni / 1000, 1) : 'n/a', deltaText: `growth ${fmt.pct(last(yoy(S(m, 'GDP')))?.[1] ?? NaN, 1)} a year`, when: 'annual rate' }), readingCell({ label: 'See the budget', value: h('a', { href: '#fiscal?s=budget' }, 'Fiscal tab'), when: 'deficits and debt' }))],
     });
     setTimeout(draw, 0);
   }
@@ -204,7 +211,7 @@ export async function render(root, params, { sub }) {
         slider('Treasury cash at the Fed, $T', 0, 1.5, 0.01, t, '', (v) => { t = v; draw(); }).node,
         slider('Reverse repo, $T', 0, 2.5, 0.01, rp, '', (v) => { rp = v; draw(); }).node), out,
         h('p', { class: 'note' }, 'Sliders start at the latest real values.')],
-      real: [panels(2, readingCell({ label: 'Net liquidity now', value: `$${(w - tga - rrp).toFixed(2)}T`, when: 'latest weekly and daily data' }), readingCell({ label: 'In the context of four years', value: h('a', { href: '#liquidity' }, 'Liquidity tab'), when: 'with percentile ranking' }))],
+      real: [panels(2, (() => { const nl = last(netLiquidity(m, fis).nl); return readingCell({ label: 'Net liquidity now', value: nl ? `$${nl[1].toFixed(2)}T` : `$${(w - tga - rrp).toFixed(2)}T`, when: nl ? `${fmt.date(nl[0])}, same as the Liquidity tab` : 'latest weekly and daily data' }); })(), readingCell({ label: 'In the context of four years', value: h('a', { href: '#liquidity' }, 'Liquidity tab'), when: 'with percentile ranking' }))],
     });
     draw();
   }
