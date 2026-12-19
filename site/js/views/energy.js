@@ -1,8 +1,8 @@
 import { h, sankey } from '../charts.js';
-import { load, S, T, fmt, contractLabel } from '../data.js';
+import { load, S, T, fmt, yoy, contractLabel } from '../data.js';
 import { viewHead, section, failed, panel, panels, table, seg, control, select, note, loading } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
-import { chartGrid } from './grid.js';
+import { chartGrid, combinePanel } from './grid.js';
 import { explorer } from './explorer.js';
 import { liveCells } from './overview.js';
 
@@ -65,14 +65,22 @@ export async function render(root, params, ctx) {
   let m;
   if (sub !== 'prices' && sub !== 'flows') return;
   try { m = await load('macro.json'); } catch (e) { root.append(failed('Spot prices', e)); return; }
-  const rc = rangeControl(params, setParam, (x0) => g.draw(x0));
+  const rc = rangeControl(params, setParam, (x0) => { g.draw(x0); cp?.draw(x0); });
   const g = chartGrid([
     { title: 'Crude oil spot prices', src: 'EIA', span: true, tall: true, freq: 'd', yFmt: (v) => `$${v.toFixed(0)}`, tipFmt: (v) => `$${v.toFixed(2)}`, series: [
       { name: 'Brent', color: C.s3, points: S(m, 'DCOILBRENTEU') }, { name: 'WTI', color: C.s1, points: S(m, 'DCOILWTICO') }] },
     { title: 'Henry Hub natural gas spot', src: 'EIA', freq: 'd', yFmt: (v) => `$${v.toFixed(1)}`, tipFmt: (v) => `$${v.toFixed(2)}`, series: [{ name: '$/MMBtu', color: C.s1, points: S(m, 'DHHNGSP') }] },
     { title: 'Retail gasoline', src: 'EIA, weekly', freq: 'd', yFmt: (v) => `$${v.toFixed(2)}`, series: [{ name: 'Regular, $/gal', color: C.s1, points: S(m, 'GASREGW') }] },
   ], rc.x0);
+  const cp = combinePanel([
+    { title: 'Brent', yFmt: (v) => `$${v.toFixed(0)}`, freq: 'd', series: [{ name: 'Brent, $/bbl', points: S(m, 'DCOILBRENTEU') }] },
+    { title: 'WTI', yFmt: (v) => `$${v.toFixed(0)}`, freq: 'd', series: [{ name: 'WTI, $/bbl', points: S(m, 'DCOILWTICO') }] },
+    { title: 'Henry Hub', yFmt: (v) => `$${v.toFixed(1)}`, freq: 'd', series: [{ name: 'Henry Hub gas, $/MMBtu', points: S(m, 'DHHNGSP') }] },
+    { title: 'Retail gasoline', yFmt: (v) => `$${v.toFixed(2)}`, freq: 'd', series: [{ name: 'Gasoline, $/gal', points: S(m, 'GASREGW') }] },
+    { title: 'CPI energy', yFmt: (v) => `${v.toFixed(0)}%`, freq: 'm', series: [{ name: 'Headline CPI, yoy %', points: yoy(S(m, 'CPIAUCSL')) }] },
+  ], rc.x0, { pick: [1, 3] });
   R('prices').append(...section('Spot prices', 'Official daily spot assessments, published with a one-day lag. The live prices above are front-month futures.', controls(rc.node), g.node));
+  if (cp) R('prices').append(...section('Put them together', 'Crude, gas, pump prices and inflation on one chart.', cp.node));
 
   // ---------------- Sankey ----------------
   if (sub !== 'flows') return;

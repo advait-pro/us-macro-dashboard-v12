@@ -47,7 +47,8 @@
 .panels.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .panels.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .panels.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 75rem) { .panels.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .panels.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 75rem) { .panels.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 60rem) { .panels.cols-3 { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 48rem) { .panels.cols-2, .panels.cols-3, .panels.cols-4 { grid-template-columns: minmax(0, 1fr); } }
 .panel { padding: var(--space-md) var(--space-lg) var(--space-lg); }
 .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-md); margin-bottom: var(--space-sm); }
@@ -334,4 +335,16 @@ noscript p { padding: var(--space-xl); }
   .story-chart { height: 30vh; }
   .step { min-height: 60vh; }
 }
-.panels.cols-2 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.panels.cols-2.fill-last > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.type-pick { display: inline-flex; align-items: center; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); margin-right: var(--space-xs); }
+.type-pick select { font: inherit; color: var(--color-ink); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: 999px; padding: 4px 10px; }
+@media (max-width: 48rem) { .type-pick span { display: none; } }
+/* combine panel */
+.combine .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-sm); }
+.chip { font: inherit; font-size: var(--text-sm); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); color: var(--color-ink-2); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--chip); box-shadow: inset 0 0 0 1px var(--chip); color: var(--color-ink); }
+.chip[aria-pressed="true"]::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--chip); margin-right: 6px; }
+.combine .controls { margin-top: var(--space-sm); }
+.chart .axis text.y2 { fill: var(--color-muted); }
+.equation .res.warn b { color: var(--color-bad); }
+.move-label { font-size: var(--text-lg); margin: var(--space-sm) 0; }

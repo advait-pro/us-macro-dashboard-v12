@@ -36,6 +36,11 @@ export function niceTicks(lo, hi, n = 5) {
   return out;
 }
 
+function niceStep(raw) {
+  const mag = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+  return [1, 2, 2.5, 5, 10].map((m) => m * mag).find((x) => x >= raw) || 10 * mag;
+}
+
 function timeTicks(t0, t1) {
   const years = (t1 - t0) / (365.25 * 864e5);
   const d0 = new Date(t0), d1 = new Date(t1);
@@ -105,7 +110,7 @@ function placeTip(container, tip, x, y) {
 // Time chart: series of {name, color, points: [[t, v], ...], type: 'line'|'bar', dash, stack}
 // ---------------------------------------------------------------------------
 export function timeChart(container, cfg) {
-  const { series, yFmt = fmtDefault, tipFmt, freq, x0, x1, zero = false, yMin, yMax, markers = [], label } = cfg;
+  const { series, yFmt = fmtDefault, tipFmt, freq, x0, x1, zero = false, yMin, yMax, markers = [], label, y2Fmt = yFmt, y2Zero = false } = cfg;
   container.replaceChildren();
   container.setAttribute('role', 'img');
   if (label) container.setAttribute('aria-label', label);
@@ -123,10 +128,15 @@ export function timeChart(container, cfg) {
       const k = stacks[t] || (stacks[t] = { pos: 0, neg: 0 });
       if (v >= 0) k.pos += v; else k.neg += v;
     }
-    let vals = vis.flatMap((s) => (s.type === 'bar' && s.stack ? [] : s.pts.map((p) => p[1])));
+    let vals = vis.filter((s) => !s.right).flatMap((s) => (s.type === 'bar' && s.stack ? [] : s.pts.map((p) => p[1])));
+    // secondary (right) axis
+    const rightS = vis.filter((s) => s.right);
+    let Y2 = null, ticks2 = [];
+    const vals2 = rightS.flatMap((s) => s.pts.map((p) => p[1]));
+    if (rightS.some((s) => s.type === 'bar') || y2Zero) vals2.push(0);
     for (const k of Object.values(stacks)) vals.push(k.pos, k.neg);
     if (vis.some((s) => s.type === 'bar') || zero) vals.push(0);
-    if (!vals.length) vals = [0, 1];
+    if (!vals.length) vals = vals2.length ? [...vals2] : [0, 1];
     let lo = yMin ?? Math.min(...vals), hi = yMax ?? Math.max(...vals);
     const pad = (hi - lo) * 0.06 || 1;
     if (yMin === undefined && lo !== 0) lo -= pad;
@@ -134,8 +144,24 @@ export function timeChart(container, cfg) {
     const ticks = niceTicks(lo, hi, Math.max(3, Math.round(H / 60)));
     lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
     m.l = Math.max(36, 10 + 6.5 * Math.max(...ticks.map((v) => yFmt(v).length)));
+    if (vals2.length) {
+      let lo2 = Math.min(...vals2), hi2 = Math.max(...vals2);
+      const pad2 = (hi2 - lo2) * 0.06 || 1;
+      if (lo2 !== 0) lo2 -= pad2;
+      hi2 += pad2;
+      // as many ticks as the left axis, so both line up with the same grid lines
+      const n = ticks.length - 1, step = niceStep((hi2 - lo2) / n);
+      let b = Math.floor(lo2 / step) * step;
+      while (b + n * step < hi2) b += step;
+      if (b > lo2) b -= step;
+      ticks2 = Array.from({ length: n + 1 }, (_, i) => b + i * step);
+      const a2 = ticks2[0], z2 = ticks2[ticks2.length - 1];
+      Y2 = (v) => m.t + (1 - (v - a2) / (z2 - a2)) * (H - m.t - m.b);
+      m.r = Math.max(36, 10 + 6.5 * Math.max(...ticks2.map((v) => y2Fmt(v).length)));
+    }
     const X = (t) => m.l + ((t - t0) / Math.max(1, t1 - t0)) * (W - m.l - m.r);
     const Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+    const YY = (s) => (s.right && Y2 ? Y2 : Y);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
     const g = el('g', { class: 'grid' }, svg);
     const ax = el('g', { class: 'axis' }, svg);
@@ -143,6 +169,7 @@ export function timeChart(container, cfg) {
       el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g);
       el('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end' }, ax).textContent = yFmt(v);
     }
+    if (Y2) for (const v of ticks2) el('text', { x: W - m.r + 6, y: Y2(v) + 4, 'text-anchor': 'start', class: 'y2' }, ax).textContent = y2Fmt(v);
     for (const [t, lab] of timeTicks(t0, t1)) el('text', { x: X(t), y: H - 6, 'text-anchor': 'middle' }, ax).textContent = lab;
     if (lo < 0 && hi > 0) el('line', { class: 'zero', x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0) }, svg);
     for (const mk of markers) {
@@ -167,7 +194,7 @@ export function timeChart(container, cfg) {
             if (v >= 0) { y0 = b.pos; b.pos += v; } else { y0 = b.neg; b.neg += v; }
           }
           const x = X(t) - (bw * groups) / 2 + (stacked ? 0 : si * bw);
-          const ya = Y(y0), yb = Y(y0 + v);
+          const ya = YY(s)(y0), yb = YY(s)(y0 + v);
           el('rect', { x, y: Math.min(ya, yb), width: Math.max(1, bw - (groups > 1 ? 1 : 0)), height: Math.max(0.5, Math.abs(yb - ya)), style: `fill:${s.color}` }, svg);
         }
       });
@@ -179,11 +206,11 @@ export function timeChart(container, cfg) {
       const maxGap = s.maxGap || Infinity;
       for (const [t, v] of s.pts) {
         const brk = prevT !== null && t - prevT > maxGap;
-        d += `${!pen || brk ? 'M' : 'L'}${X(t).toFixed(1)},${Y(v).toFixed(1)}`;
+        d += `${!pen || brk ? 'M' : 'L'}${X(t).toFixed(1)},${YY(s)(v).toFixed(1)}`;
         pen = true; prevT = t;
       }
       el('path', { class: `line${s.thin ? ' thin' : ''}`, d, style: `stroke:${s.color}${s.dash ? ';stroke-dasharray:5 4' : ''}${s.opacity ? `;opacity:${s.opacity}` : ''}` }, svg);
-      if (s.dots) for (const [t, v] of s.pts) el('circle', { cx: X(t), cy: Y(v), r: s.dots === true ? 3 : s.dots, style: `fill:${s.color}${s.opacity ? `;opacity:${s.opacity}` : ''}` }, svg);
+      if (s.dots) for (const [t, v] of s.pts) el('circle', { cx: X(t), cy: YY(s)(v), r: s.dots === true ? 3 : s.dots, style: `fill:${s.color}${s.opacity ? `;opacity:${s.opacity}` : ''}` }, svg);
     }
     // hover
     const hl = el('line', { class: 'hover-line', y1: m.t, y2: H - m.b, visibility: 'hidden' }, svg);
@@ -203,14 +230,14 @@ export function timeChart(container, cfg) {
         const p = Math.abs(s.pts[lo_][0] - t) < Math.abs(s.pts[hi_][0] - t) ? s.pts[lo_] : s.pts[hi_];
         if (!best || Math.abs(p[0] - t) < Math.abs(best - t)) best = p[0];
         rows.push([s, p]);
-        dots[i].setAttribute('cx', X(p[0])); dots[i].setAttribute('cy', Y(p[1]));
+        dots[i].setAttribute('cx', X(p[0])); dots[i].setAttribute('cy', YY(s)(p[1]));
         dots[i].setAttribute('visibility', s.type === 'bar' ? 'hidden' : 'visible');
       });
       if (best === null) return;
       hl.setAttribute('x1', X(best)); hl.setAttribute('x2', X(best)); hl.setAttribute('visibility', 'visible');
       tip.replaceChildren(h('div', { class: 't' }, fmtDate(best, freq)),
         ...rows.filter(([, p]) => Math.abs(p[0] - best) < 40 * 864e5 || freq === 'd').map(([s, p]) => h('div', { class: 'row' },
-          h('span', {}, h('i', { class: 'sw', style: `background:${s.color}` }), s.name), h('span', {}, (tipFmt || yFmt)(p[1])))));
+          h('span', {}, h('i', { class: 'sw', style: `background:${s.color}` }), s.name), h('span', {}, (s.fmt || (s.right ? y2Fmt : (tipFmt || yFmt)))(p[1])))));
       placeTip(container, tip, (X(best) / W) * r.width, ((ev.clientY - r.top)));
     };
     hit.addEventListener('pointermove', move);

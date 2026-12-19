@@ -85,6 +85,32 @@ async function status() {
   return live;
 }
 
+// ---- typeface: try a few pairings; the choice is kept in this browser ----
+export const TYPES = [
+  ['redhat', 'Red Hat', null],
+  ['editorial', 'Editorial', 'family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500&family=IBM+Plex+Mono:wght@400;500'],
+  ['swiss', 'Swiss', 'family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500'],
+  ['grotesk', 'Grotesk', 'family=Space+Grotesk:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=DM+Mono:wght@400;500'],
+  ['newsprint', 'Newsprint', 'family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500&family=Roboto+Mono:wght@400;500'],
+];
+function typePicker() {
+  const sel = document.getElementById('type-pick');
+  if (!sel) return;
+  const apply = (k) => {
+    const t = TYPES.find((x) => x[0] === k) || TYPES[0];
+    if (t[2] && !document.getElementById(`font-${t[0]}`)) {
+      document.head.append(h('link', { id: `font-${t[0]}`, rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?${t[2]}&display=swap` }));
+    }
+    if (t[0] === 'redhat') delete document.documentElement.dataset.type; else document.documentElement.dataset.type = t[0];
+    try { localStorage.setItem('type', t[0]); } catch (e) { /* private mode */ }
+    window.dispatchEvent(new Event('resize'));
+  };
+  sel.replaceChildren(...TYPES.map(([k, label]) => h('option', { value: k }, label)));
+  sel.value = document.documentElement.dataset.type || 'redhat';
+  if (sel.value !== 'redhat') apply(sel.value);
+  sel.addEventListener('change', () => apply(sel.value));
+}
+
 // ---- theme toggle ----
 function themeButton() {
   const btn = document.getElementById('theme-btn');
@@ -108,7 +134,7 @@ async function footer() {
   const left = h('div', { class: 'foot-credit' },
     h('span', { class: 'foot-name' }, AUTHOR),
     h('a', { href: AUTHOR_LINK, target: '_blank', rel: 'noopener' }, AUTHOR_LINK_TEXT));
-  const mid = h('span', { class: 'foot-src' }, 'Public data from FRED, US Treasury, the Federal Reserve, BEA, Census, EIA and NYMEX via Yahoo Finance. Not investment advice.');
+  const mid = h('span', { class: 'foot-src' }, 'Public data from FRED, BLS, BEA, Census, the Federal Reserve, US Treasury and EIA; market quotes via Yahoo Finance; bank outlooks from public summaries. Not investment advice.');
   const right = h('span', { id: 'visits' });
   foot.replaceChildren(left, mid, right);
   if (!GOATCOUNTER_CODE) return;
@@ -136,6 +162,7 @@ function menu() {
 }
 
 themeButton();
+typePicker();
 menu();
 footer();
 status();

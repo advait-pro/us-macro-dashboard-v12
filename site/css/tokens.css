@@ -44,3 +44,9 @@
   --container: 1440px; --gutter: 32px; --gap-columns: 24px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
 }
+
+/* Alternative typefaces, picked from the header */
+[data-type="editorial"] { --font-display: "Fraunces", Georgia, serif; --font-body: "Source Sans 3", ui-sans-serif, system-ui, sans-serif; --font-outlier: "IBM Plex Mono", ui-monospace, monospace; }
+[data-type="swiss"] { --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif; --font-body: "Inter", ui-sans-serif, system-ui, sans-serif; --font-outlier: "JetBrains Mono", ui-monospace, monospace; }
+[data-type="grotesk"] { --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif; --font-outlier: "DM Mono", ui-monospace, monospace; }
+[data-type="newsprint"] { --font-display: "Newsreader", Georgia, serif; --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Roboto Mono", ui-monospace, monospace; }

@@ -2,7 +2,7 @@ import { h, timeChart, legend } from '../charts.js';
 import { load, S, T, at, yoy, last, percentile, fmt } from '../data.js';
 import { viewHead, section, failed, panel, panels, readingCell, note } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
-import { chartGrid } from './grid.js';
+import { chartGrid, combinePanel } from './grid.js';
 
 // Net liquidity = Fed total assets - Treasury General Account - overnight reverse repo, in $ trillions.
 export function netLiquidity(m, f) {
@@ -55,8 +55,8 @@ export async function render(root, params, { setParam }) {
   const rc = rangeControl(params, setParam, (x0) => grids.forEach((g) => g.draw(x0)), '5Y');
   root.append(controls(rc.node));
   const g = chartGrid([
-    { title: 'Components', src: 'Federal Reserve, Treasury, New York Fed', span: true, freq: 'd', yFmt: (v) => fmt.tn(v, 1), tipFmt: (v) => fmt.tn(v, 3), series: [
-      { name: 'Fed total assets', color: C.s1, points: walcl },
+    { title: 'Components', src: 'Federal Reserve, Treasury, New York Fed', span: true, tall: true, freq: 'd', yFmt: (v) => fmt.tn(v, 1), y2Fmt: (v) => fmt.tn(v, 1), tipFmt: (v) => fmt.tn(v, 3), series: [
+      { name: 'Fed total assets', color: C.accent, points: walcl, right: true },
       { name: 'Treasury General Account', color: C.s3, points: tga },
       { name: 'Reverse repo', color: C.s2, points: rrp }] },
     { title: 'Bank reserves at the Fed', src: 'Federal Reserve H.4.1', freq: 'd', yFmt: (v) => fmt.tn(v, 1), tipFmt: (v) => fmt.tn(v, 3), series: [{ name: 'Reserves', color: C.s1, points: S(m, 'WRESBAL', 1e-6) }] },
@@ -65,6 +65,15 @@ export async function render(root, params, { setParam }) {
     { title: 'Trade-weighted dollar', src: 'Federal Reserve, broad index', freq: 'd', yFmt: (v) => v.toFixed(0), series: [{ name: 'Dollar index', color: C.s1, points: S(m, 'DTWEXBGS') }] },
   ], rc.x0);
   grids.push(g);
+  const specsL = [{ title: 'Net liquidity', yFmt: (v) => fmt.tn(v, 1), freq: 'd', series: [{ name: 'Net liquidity', points: nl }] },
+    { title: 'Components', yFmt: (v) => fmt.tn(v, 1), freq: 'd', series: [{ name: 'Fed total assets', points: walcl }, { name: 'Treasury General Account', points: tga }, { name: 'Reverse repo', points: rrp }] },
+    { title: 'Bank reserves at the Fed', yFmt: (v) => fmt.tn(v, 1), freq: 'd', series: [{ name: 'Reserves', points: S(m, 'WRESBAL', 1e-6) }] },
+    { title: 'Financial conditions (NFCI)', yFmt: (v) => v.toFixed(2), freq: 'd', series: [{ name: 'NFCI', points: S(m, 'NFCI') }] },
+    { title: 'Trade-weighted dollar', yFmt: (v) => v.toFixed(0), freq: 'd', series: [{ name: 'Dollar index', points: S(m, 'DTWEXBGS') }] },
+    { title: 'S&P 500', yFmt: (v) => fmt.num(v), freq: 'd', series: [{ name: 'S&P 500', points: S(m, 'SP500') }] }];
+  const cp = combinePanel(specsL, rc.x0, { pick: [0, 3] });
+  if (cp) grids.push(cp);
   root.append(...section('Drivers', 'When the Treasury builds its cash balance or money moves into reverse repo, liquidity leaves the banking system.', g.node));
+  if (cp) root.append(...section('Put them together', 'Net liquidity against its parts, financial conditions or the dollar.', cp.node));
   root.append(note('The Fed\'s balance sheet is weekly (Wednesday); the Treasury cash balance and reverse repo are daily, so net liquidity moves daily between Fed reports.'));
 }

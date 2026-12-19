@@ -2,7 +2,7 @@ import { h } from '../charts.js';
 import { load, S, T, iso, combine, last, fmt } from '../data.js';
 import { viewHead, section, failed, panels, note } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
-import { chartGrid } from './grid.js';
+import { chartGrid, combinePanel } from './grid.js';
 import { explorer } from './explorer.js';
 import { liveCells } from './overview.js';
 
@@ -43,6 +43,7 @@ export async function render(root, params, ctx) {
   root.append(controls(rc.node));
   const d10 = S(m, 'DGS10'), d2 = S(m, 'DGS2'), d3m = S(m, 'DGS3MO');
   const bp = (v) => `${v.toFixed(0)} bp`;
+  const spreadStart = S(m, 'BAMLH0A0HYM2')[0]?.[0];
   const g = chartGrid([
     { title: 'Policy and market rates', src: 'Federal Reserve, New York Fed, Treasury', span: true, tall: true, freq: 'd', yFmt: (v) => `${v.toFixed(1)}%`, tipFmt: (v) => `${v.toFixed(2)}%`, series: [
       { name: 'Fed funds target, upper', color: C.accent, points: S(m, 'DFEDTARU') },
@@ -57,7 +58,7 @@ export async function render(root, params, ctx) {
       { name: 'Breakeven inflation', color: C.s3, points: S(m, 'T10YIE') }] },
     { title: 'Mortgage rate and the 10-year', src: 'Freddie Mac, Treasury', freq: 'd', yFmt: (v) => `${v.toFixed(1)}%`, tipFmt: (v) => `${v.toFixed(2)}%`, series: [
       { name: '30-year mortgage', color: C.s1, points: S(m, 'MORTGAGE30US') }, { name: '10-year Treasury', color: C.ref, points: d10 }] },
-    { title: 'Corporate credit spreads', src: 'ICE BofA option-adjusted spreads', freq: 'd', yFmt: bp, series: [
+    { title: 'Corporate credit spreads', src: 'ICE BofA option-adjusted spreads, last three years only', freq: 'd', yFmt: bp, minX: spreadStart, series: [
       { name: 'High yield', color: C.s1, points: S(m, 'BAMLH0A0HYM2', 100) },
       { name: 'BBB', color: C.s3, points: S(m, 'BAMLC0A4CBBB', 100) },
       { name: 'Investment grade', color: C.s2, points: S(m, 'BAMLC0A0CM', 100) },
@@ -65,5 +66,17 @@ export async function render(root, params, ctx) {
   ], rc.x0);
   grids.push(g);
   root.append(...section('History', 'Daily closes.', g.node));
+  root.append(note(`Credit spreads start in ${spreadStart ? fmt.month(spreadStart) : 'late 2023'}: ICE Data Indices, which owns the BofA bond indexes, lets FRED publish only the latest three years, so earlier history cannot be republished here. The chart always starts where the licensed data starts.`));
+  const cp = combinePanel([
+    { title: 'Fed funds target, upper', yFmt: (v) => `${v.toFixed(1)}%`, freq: 'd', series: [{ name: 'Fed funds target, upper', points: S(m, 'DFEDTARU') }] },
+    { title: '2-year Treasury', yFmt: (v) => `${v.toFixed(1)}%`, freq: 'd', series: [{ name: '2-year Treasury', points: d2 }] },
+    { title: '10-year Treasury', yFmt: (v) => `${v.toFixed(1)}%`, freq: 'd', series: [{ name: '10-year Treasury', points: d10 }] },
+    { title: '10-year minus 2-year', yFmt: bp, freq: 'd', series: [{ name: '10-year minus 2-year', points: combine(d10, [d2], (a, b) => (a - b) * 100, 5) }] },
+    { title: 'Real 10-year', yFmt: (v) => `${v.toFixed(1)}%`, freq: 'd', series: [{ name: 'Real 10-year (TIPS)', points: S(m, 'DFII10') }] },
+    { title: '30-year mortgage', yFmt: (v) => `${v.toFixed(1)}%`, freq: 'd', series: [{ name: '30-year mortgage', points: S(m, 'MORTGAGE30US') }] },
+    { title: 'High-yield spread', yFmt: bp, freq: 'd', series: [{ name: 'High-yield spread', points: S(m, 'BAMLH0A0HYM2', 100) }] },
+    { title: 'S&P 500', yFmt: (v) => fmt.num(v), freq: 'd', series: [{ name: 'S&P 500', points: S(m, 'SP500') }] },
+  ], rc.x0, { pick: [2, 3] });
+  if (cp) { grids.push(cp); root.append(...section('Put them together', 'Any two to four of these on one chart.', cp.node)); }
   root.append(note('Live yields above are CBOE Treasury yield indexes through Yahoo Finance; the curve and history use the Treasury\'s official daily close, published the next morning.'));
 }

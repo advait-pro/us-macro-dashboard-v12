@@ -62,7 +62,7 @@ export async function render(root, params, { sub }) {
       dotRows(p.body, { rows, fmt: f, now: now[k], label: meta.label });
       return p.node;
     });
-    root.append(...section('Every call, measure by measure', 'Grey italic rows are the Fed\'s own median projection, the CBO and the Street median. The orange line is today\'s value where there is one.', panels(2, ...grid)),
+    root.append(...section('Every call, measure by measure', 'Grey italic rows are the Fed\'s own median projection, the CBO and the Street median. The orange line is today\'s value where there is one.', (() => { const g = panels(2, ...grid); g.classList.add('fill-last'); return g; })()),
       note(o.note));
   }
 
@@ -104,6 +104,6 @@ export async function render(root, params, { sub }) {
         x.extra ? h('p', { class: 'note' }, x.extra) : null,
         h('ul', { class: 'src-list' }, x.src.map(([t, u]) => h('li', {}, h('a', { href: u, target: '_blank', rel: 'noopener' }, t)))));
     });
-    root.append(panels(2, ...cards), note(o.note));
+    root.append((() => { const g = panels(2, ...cards); g.classList.add('fill-last'); return g; })(), note(o.note));
   }
 }

@@ -1,11 +1,11 @@
 import { load, S, yoy, yoyQ, change, fmt, last } from '../data.js';
 import { viewHead, section, failed, panels, readingCell } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
-import { chartGrid } from './grid.js';
+import { chartGrid, combinePanel } from './grid.js';
 import { sepSection } from './sep.js';
 
 export const SUBS = [
-  ['growth', 'Growth'], ['labour', 'Labour'], ['inflation', 'Inflation'], ['housing', 'Housing'],
+  ['growth', 'Growth'], ['labour', 'Labour'], ['inflation', 'Inflation'], ['fed', 'Fed projections'], ['housing', 'Housing'],
   ['autos', 'Autos'], ['consumer', 'Consumer'], ['business', 'Business'],
 ];
 
@@ -18,8 +18,9 @@ function pages(m) {
   const gdp4q = g.slice(4).map(([t, x], i) => [t, (x / g[i][1] - 1) * 100]);
   return {
     growth: {
-      intro: 'How fast the economy is growing. GDP is quarterly; GDPNow and the activity index read the current quarter before GDP is published.',
-      tiles: [['A191RL1Q225SBEA', 'Real GDP, latest quarter', pct(1), '% annualized'], ['GDPNOW', 'GDPNow, current quarter', pct(1), 'Atlanta Fed estimate'], ['CFNAI', 'Chicago Fed activity index', (v) => v.toFixed(2), 'zero is trend growth']],
+      pick: [2, 4],
+      intro: 'How fast the economy is growing. Official GDP is quarterly and arrives about a month after each quarter ends. GDPNow is the Atlanta Fed\'s running estimate of the quarter under way, rebuilt after each data release; the activity index reads the economy monthly.',
+      tiles: [['A191RL1Q225SBEA', 'Real GDP, latest quarter', pct(1), '% annualized'], ['GDPNOW', 'GDPNow: this quarter, as estimated so far', pct(1), 'Atlanta Fed nowcast, % annualized'], ['CFNAI', 'Chicago Fed activity index', (v) => v.toFixed(2), 'zero is trend growth']],
       groups: [
         ['Output', 'Real GDP growth is quarter on quarter at an annual rate.', [
           { title: 'Real GDP growth', src: 'BEA, Federal Reserve Bank of Atlanta', freq: 'q', span: true, yFmt: pct(1), legend: true, series: [
@@ -33,6 +34,7 @@ function pages(m) {
       ],
     },
     labour: {
+      pick: [0, 7],
       intro: 'Jobs, pay and slack. Payroll changes are in thousands of jobs; claims are weekly.',
       tiles: [['UNRATE', 'Unemployment rate', pct(1), 'BLS'],
         ['PAYEMS', 'Payrolls, last month', null, 'jobs added', (p) => { const n = p.length; const d = p[n - 1][1] - p[n - 2][1]; return `${d >= 0 ? '+' : ''}${fmt.num(d)}K`; }],
@@ -53,7 +55,8 @@ function pages(m) {
       ],
     },
     inflation: {
-      intro: 'Twelve-month price changes and what people and markets expect. The Fed targets 2% on the PCE index. Its own projections, the dot plots, are further down.',
+      pick: [0, 5],
+      intro: 'Twelve-month price changes and what people and markets expect. The Fed targets 2% on the PCE index; its own projections are under Fed projections.',
       tiles: [['CPIAUCSL', 'CPI, year over year', pct(1), 'BLS', null, true], ['PCEPILFE', 'Core PCE, year over year', pct(1), 'the Fed\'s gauge', null, true], ['T5YIFR', '5y5y market inflation expectation', pct(2), 'daily']],
       groups: [
         ['Prices', '', [
@@ -70,9 +73,9 @@ function pages(m) {
           { title: 'Market inflation expectations', src: 'Federal Reserve Bank of St. Louis', freq: 'd', yFmt: pct(2), legend: true, series: [{ name: '5y5y forward', color: C.s1, points: S(m, 'T5YIFR') }, { name: '10-year breakeven', color: C.s3, points: S(m, 'T10YIE') }] },
         ]],
       ],
-      after: 'sep',
     },
     housing: {
+      pick: [7, 0],
       intro: 'Building, selling and pricing homes. Sales and starts are seasonally adjusted annual rates.',
       tiles: [['MORTGAGE30US', '30-year mortgage rate', pct(2), 'Freddie Mac, weekly'], ['HOUST', 'Housing starts', (v) => `${fmt.num(v)}K`, 'annual rate'], ['MSACSR', 'New homes for sale', (v) => `${v.toFixed(1)} months`, 'of supply']],
       groups: [
@@ -90,6 +93,7 @@ function pages(m) {
       ],
     },
     autos: {
+      pick: [3, 4],
       intro: 'Vehicle sales, production, prices and financing costs.',
       tiles: [['TOTALSA', 'Light vehicle sales', (v) => `${v.toFixed(1)}M`, 'annual rate'], ['CUSR0000SETA02', 'Used car prices', pct(1), 'year over year', null, true], ['TERMCBAUTO48NS', 'New car loan rate', pct(2), '48 months, banks']],
       groups: [
@@ -104,6 +108,7 @@ function pages(m) {
       ],
     },
     consumer: {
+      pick: [4, 6],
       intro: 'Spending, income, saving and credit. Real figures are in 2017 dollars.',
       tiles: [['PCEC96', 'Real consumer spending', pct(1), 'year over year', null, true], ['PSAVERT', 'Personal saving rate', pct(1), 'BEA'], ['UMCSENT', 'Consumer sentiment', (v) => v.toFixed(1), 'University of Michigan']],
       groups: [
@@ -120,6 +125,7 @@ function pages(m) {
       ],
     },
     business: {
+      pick: [0, 2],
       intro: 'Factories and business investment. ISM surveys are proprietary, so regional Fed surveys stand in for them: above zero means more firms report growth than decline.',
       tiles: [['TCU', 'Capacity utilization', pct(1), 'Federal Reserve'], ['GACDFSA066MSFRBPHI', 'Philadelphia Fed survey', (v) => v.toFixed(1), 'diffusion index'], ['GACDISA066MSFRBNY', 'Empire State survey', (v) => v.toFixed(1), 'diffusion index']],
       groups: [
@@ -140,6 +146,11 @@ function pages(m) {
 export async function render(root, params, { setParam, sub }) {
   let m;
   try { m = await load('macro.json'); } catch (e) { root.append(viewHead('Economy'), failed('Economic data', e)); return; }
+  if (sub === 'fed') {
+    root.append(viewHead('Economy', 'Four times a year, each Federal Reserve policymaker writes down where they expect growth, unemployment, inflation and the policy rate to be at the end of each year. Each dot is one person; the median is the headline.'));
+    await sepSection(root, params, setParam);
+    return;
+  }
   const page = pages(m)[sub];
   root.append(viewHead('Economy', page.intro));
 
@@ -149,7 +160,9 @@ export async function render(root, params, { setParam, sub }) {
     const p = last(pts);
     if (!p) return readingCell({ label: lab, value: 'n/a' });
     const prev = pts[pts.length - 2];
-    return readingCell({ label: lab, value: custom ? custom(pts) : f(p[1]), when: `${when}, ${fmt.date(p[0])}`,
+    const gap = prev ? p[0] - prev[0] : 0;
+    const period = gap > 80 * 864e5 ? fmt.quarter(p[0]) : gap > 25 * 864e5 ? fmt.month(p[0]) : fmt.date(p[0]);
+    return readingCell({ label: lab, value: custom ? custom(pts) : f(p[1]), when: `${when}, ${period}`,
       deltaText: !custom && prev ? `previous ${f(prev[1])}` : null });
   })));
 
@@ -161,5 +174,6 @@ export async function render(root, params, { setParam, sub }) {
     grids.push(g);
     root.append(...section(title, subtitle, g.node));
   }
-  if (page.after === 'sep') await sepSection(root, params, setParam);
+  const cp = combinePanel(page.groups.flatMap((g) => g[2]), rc.x0, { pick: page.pick });
+  if (cp) { grids.push(cp); root.append(...section('Put them together', 'Any of the series on this page on one chart, to see which moves first and how they line up.', cp.node)); }
 }

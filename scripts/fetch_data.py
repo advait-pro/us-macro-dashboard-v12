@@ -110,6 +110,12 @@ FRED = {
     'M2SL': ('M2 money supply', '$ billions', 'Federal Reserve'),
     'NFCI': ('Chicago Fed financial conditions', 'index', 'Chicago Fed'),
     'DTWEXBGS': ('Trade-weighted dollar (broad)', 'index', 'Federal Reserve'),
+    'SP500': ('S&P 500 index', 'index', 'S&P Dow Jones Indices'),
+    # Under-the-radar signals used by the story
+    'SAHMREALTIME': ('Sahm rule recession indicator (real time)', 'pct pts', 'Federal Reserve Bank of St. Louis'),
+    'TEMPHELPS': ('Temporary help services employment', 'thousands', 'BLS'),
+    'THREEFYTP10': ('10-year Treasury term premium (Kim-Wright)', '%', 'Federal Reserve Board'),
+    'DRTSCILM': ('Banks tightening standards on C&I loans to large and middle-market firms', 'net %', 'Federal Reserve Senior Loan Officer Survey'),
     # Debt and valuation
     'CMDEBT': ('Household debt', '$ millions', 'Federal Reserve Z.1'),
     'BCNSDODNS': ('Nonfinancial corporate debt', '$ millions', 'Federal Reserve Z.1'),
@@ -985,11 +991,14 @@ def update_trade(offline):
 # Status for the Data sources panel
 # ---------------------------------------------------------------------------
 SOURCES = [
-    ('FRED', 'Federal Reserve Bank of St. Louis (FRED): BLS, BEA, Census, Federal Reserve, Treasury, EIA, ICE BofA and Freddie Mac series', 'https://fred.stlouisfed.org'),
+    ('FRED', 'Federal Reserve Bank of St. Louis (FRED), which republishes series from BLS (jobs, prices), BEA (GDP, income, state GDP, balance of payments), Census (housing, retail, orders), the Federal Reserve Board (rates, output, credit, balance sheet), the Atlanta, Chicago, New York and Philadelphia Feds, Treasury, EIA, ICE BofA (credit spreads, three years only), Freddie Mac, University of Michigan, S&P Dow Jones Indices and S&P Cotality Case-Shiller', 'https://fred.stlouisfed.org'),
+    ('Fed', 'Federal Reserve Board: Summary of Economic Projections (dot plots), every meeting since June 2022', 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'),
     ('Treasury', 'US Treasury Fiscal Data: Monthly Treasury Statement, Debt to the Penny, Daily Treasury Statement', 'https://fiscaldata.treasury.gov'),
-    ('Futures', 'NYMEX futures via Yahoo Finance (daily closes and 15-minute quotes; unofficial)', 'https://finance.yahoo.com'),
+    ('Live', 'Yahoo Finance: 15-minute quotes for the S&P 500, VIX, dollar index, Treasury yield indexes and NYMEX futures (unofficial, about 10 minutes delayed)', 'https://finance.yahoo.com'),
+    ('Futures', 'NYMEX futures curves via Yahoo Finance, daily closes (unofficial)', 'https://finance.yahoo.com'),
     ('EIA', 'US Energy Information Administration: Monthly Energy Review and NYMEX front-month history', 'https://www.eia.gov/opendata/'),
     ('Census', 'US Census Bureau: Annual Survey of State Government Finances and international trade', 'https://www.census.gov'),
+    ('Outlook', 'Bank 2027 outlooks: compiled by hand from public summaries and press coverage of each bank\'s published outlook; links on the 2027 outlook tab', 'https://advait-pro.github.io/us-macro-mindmap/#outlook?s=houses'),
 ]
 
 
