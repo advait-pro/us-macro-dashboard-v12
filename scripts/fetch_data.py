@@ -918,10 +918,10 @@ def update_trade(offline):
             c = {}
             for r in ex:
                 if is_country(r['CTY_CODE']):
-                    c.setdefault(r['CTY_CODE'], {'name': r['CTY_NAME'].title(), 'x': 0, 'm': 0})['x'] = num(r['ALL_VAL_YR']) or 0
+                    c.setdefault(r['CTY_CODE'], {'name': (r['CTY_NAME'] or r['CTY_CODE']).title(), 'x': 0, 'm': 0})['x'] = num(r['ALL_VAL_YR']) or 0
             for r in im:
                 if is_country(r['CTY_CODE']):
-                    c.setdefault(r['CTY_CODE'], {'name': r['CTY_NAME'].title(), 'x': 0, 'm': 0})['m'] = num(r['GEN_VAL_YR']) or 0
+                    c.setdefault(r['CTY_CODE'], {'name': (r['CTY_NAME'] or r['CTY_CODE']).title(), 'x': 0, 'm': 0})['m'] = num(r['GEN_VAL_YR']) or 0
             return c
 
         def by_product(time_, cty=None):
