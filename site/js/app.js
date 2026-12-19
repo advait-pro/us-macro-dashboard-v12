@@ -87,8 +87,8 @@ async function status() {
 
 // ---- typeface: try a few pairings; the choice is kept in this browser ----
 export const TYPES = [
-  ['default', 'Red Hat + Calibri Light', null],
-  ['redhat', 'Red Hat', null],
+  ['default', 'Red Hat', null],
+  ['calibri', 'Red Hat + Calibri Light', 'family=Carlito:wght@400;700'],
   ['editorial', 'Editorial', 'family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500&family=IBM+Plex+Mono:wght@400;500'],
   ['swiss', 'Swiss', 'family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500'],
   ['grotesk', 'Grotesk', 'family=Space+Grotesk:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=DM+Mono:wght@400;500'],

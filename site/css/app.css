@@ -348,4 +348,4 @@ noscript p { padding: var(--space-xl); }
 .chart .axis text.y2 { fill: var(--color-muted); }
 .equation .res.warn b { color: var(--color-bad); }
 .move-label { font-size: var(--text-lg); margin: var(--space-sm) 0; }
-:root:not([data-type]) body { font-size-adjust: 0.5; }
+[data-type="calibri"] body { font-size-adjust: 0.5; }
