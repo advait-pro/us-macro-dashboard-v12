@@ -107,7 +107,7 @@ export async function render(root, params, { setParam, sub }) {
   const partnersP = h('section', { class: 'panel' });
   const productsP = h('section', { class: 'panel' });
   const historyP = panel('', 'Census, yearly');
-  tBox.replaceChildren(pctl, panels(2, partnersP, productsP, h('div', { class: 'span-all', style: 'display:contents' }, historyP.node)));
+  tBox.replaceChildren(pctl, panels(1, partnersP, productsP, historyP.node));
   historyP.node.classList.add('span-all');
 
   function bars(rows, maxV) {
