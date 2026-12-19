@@ -711,7 +711,10 @@ def census(flow, params):
     raw = http_get(url, timeout=60, tries=2)
     if not raw.strip():
         return []
-    js = json.loads(raw)
+    try:
+        js = json.loads(raw)
+    except ValueError:
+        raise ValueError('not JSON: ' + C.scrub(raw[:200].decode('utf-8', 'replace')))
     head, rows = js[0], js[1:]
     return [dict(zip(head, r)) for r in rows]
 
@@ -723,15 +726,16 @@ def is_country(code):
 def latest_trade_month():
     """Find the newest month the API has (about 5 to 6 weeks behind)."""
     y, m = TODAY.year, TODAY.month
-    for _ in range(6):
+    err = 'empty answers'
+    for _ in range(8):
         y, m = add_months(y, m, -1)
         try:
             if census('exports', {'get': 'ALL_VAL_MO', 'time': f'{y}-{m:02d}'}):
                 return y, m
-        except Exception:
-            pass
+        except Exception as e:
+            err = f'{type(e).__name__}: {e}'
         time.sleep(0.3)
-    raise ValueError('no recent month found')
+    raise ValueError('no recent month found (' + C.scrub(err)[:250] + ')')
 
 
 def update_trade(offline):

@@ -3,6 +3,7 @@ import csv
 import datetime as dt
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -24,6 +25,7 @@ def now_utc():
 
 
 def log(kind, name, status, note=''):
+    note = scrub(str(note))
     LOG.append([now_utc().isoformat(timespec='seconds'), kind, name, status, note])
     if not QUIET or status != 'ok':
         print(f'  [{status:7}] {kind:9} {name:22} {note}', flush=True)
@@ -42,6 +44,15 @@ class SiteSkipped(Exception):
     pass
 
 
+def scrub(text):
+    """Remove API key values from text that goes into logs."""
+    for k in ('FRED_API_KEY', 'CENSUS_API_KEY', 'EIA_API_KEY'):
+        v = os.environ.get(k, '').strip()
+        if v:
+            text = text.replace(v, '***')
+    return re.sub(r'(api_key|key)=[A-Za-z0-9]+', r'\1=***', text)
+
+
 def http_get(url, tries=3, timeout=30, headers=None):
     host = urllib.parse.urlsplit(url).netloc
     if HOST_FAILS.get(host, 0) >= HOST_GIVE_UP:
@@ -57,6 +68,11 @@ def http_get(url, tries=3, timeout=30, headers=None):
             HOST_FAILS[host] = 0
             return data
         except urllib.error.HTTPError as e:
+            try:
+                body = e.read()[:300].decode('utf-8', 'replace')
+            except Exception:
+                body = ''
+            e.msg = f'{e.msg} {scrub(body)}'.strip()
             last = e
             if e.code in (400, 401, 403, 404):
                 break
