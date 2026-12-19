@@ -336,7 +336,7 @@ noscript p { padding: var(--space-xl); }
   .step { min-height: 60vh; }
 }
 .panels.cols-2.fill-last > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-@media (max-width: 48rem) { /* combine panel */
+/* combine panel */
 .combine .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-sm); }
 .chip { font: inherit; font-size: var(--text-sm); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); color: var(--color-ink-2); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .chip[aria-pressed="true"] { border-color: var(--chip); box-shadow: inset 0 0 0 1px var(--chip); color: var(--color-ink); }
@@ -345,3 +345,18 @@ noscript p { padding: var(--space-xl); }
 .chart .axis text.y2 { fill: var(--color-muted); }
 .equation .res.warn b { color: var(--color-bad); }
 .move-label { font-size: var(--text-lg); margin: var(--space-sm) 0; }
+/* the overview ticker has eight quotes: two even rows of four, two columns on phones */
+.panels.readings.ticker { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 48rem) { .panels.readings.ticker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* tile rows: pick the column count from the number of tiles so no row is left part-empty */
+.readings:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.readings:has(> :last-child:nth-child(3)), .readings:has(> :last-child:nth-child(6)), .readings:has(> :last-child:nth-child(9)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.readings:has(> :last-child:nth-child(4)), .readings:has(> :last-child:nth-child(8)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.readings:has(> :last-child:nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 62rem) {
+  .readings:has(> :last-child:nth-child(4)), .readings:has(> :last-child:nth-child(8)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readings:has(> :last-child:nth-child(5)) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 48rem) {
+  .readings:has(> :last-child:nth-child(2)), .readings:has(> :last-child:nth-child(3)), .readings:has(> :last-child:nth-child(6)), .readings:has(> :last-child:nth-child(9)) { grid-template-columns: minmax(0, 1fr); }
+}
