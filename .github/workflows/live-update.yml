@@ -24,6 +24,7 @@ jobs:
         run: python3 scripts/fetch_live.py --quiet
       - name: Publish the site
         env:
+          SITE_DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
           SITE_DEPLOY_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
           SITE_REPO: ${{ vars.SITE_REPO || 'advait-pro/us-macro-dashboard-v12-site' }}
         run: bash scripts/publish_site.sh
