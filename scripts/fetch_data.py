@@ -559,8 +559,52 @@ MER = {
     'RERCBUS': 'ren res', 'RECCBUS': 'ren com', 'REICBUS': 'ren ind', 'REACBUS': 'ren tra', 'REEIBUS': 'ren elec',
     'CLTCBUS': 'coal total', 'NNTCBUS': 'gas total', 'PMTCBUS': 'pet total', 'RETCBUS': 'ren total', 'TETCBUS': 'cons total',
     # electricity retail sales by sector, and losses
+    # alternative codes, used when the main code is not published
+    'PMIMBUS': 'alt', 'CRIMBUS': 'alt', 'PPIMBUS': 'alt', 'PMEXBUS': 'alt', 'CREXBUS': 'alt', 'PPEXBUS': 'alt',
+    'NGACBUS': 'alt',
     'ESRCBUS': 'elec res', 'ESCCBUS': 'elec com', 'ESICBUS': 'elec ind', 'ESACBUS': 'elec tra', 'LOTCBUS': 'elec losses',
 }
+
+
+def fill_energy_gaps(data):
+    """Fill codes the MER does not publish under the names the Sankey uses."""
+    years = sorted(data.get('TEPRBUS', {}))
+
+    def get(c, y):
+        return data.get(c, {}).get(y)
+
+    def first(y, *alts):
+        for a in alts:
+            if isinstance(a, tuple):
+                vals = [get(c, y) for c in a]
+                if all(v is not None for v in vals):
+                    return sum(vals)
+            elif get(a, y) is not None:
+                return get(a, y)
+        return None
+
+    for y in years:
+        for code, alts in (
+            ('PAIMBUS', ('PMIMBUS', ('CRIMBUS', 'PPIMBUS'))),
+            ('PAEXBUS', ('PMEXBUS', ('CREXBUS', 'PPEXBUS'))),
+            ('NNACBUS', ('NGACBUS',)),
+        ):
+            if get(code, y) is None:
+                v = first(y, *alts)
+                if v is not None:
+                    data.setdefault(code, {})[y] = v
+        # last resort: petroleum trade is total trade less coal and gas
+        for code, tot, cl, ng in (('PAIMBUS', 'TEIMBUS', 'CLIMBUS', 'NGIMBUS'), ('PAEXBUS', 'TEEXBUS', 'CLEXBUS', 'NGEXBUS')):
+            if get(code, y) is None and None not in (get(tot, y), get(cl, y), get(ng, y)):
+                data.setdefault(code, {})[y] = round(get(tot, y) - get(cl, y) - get(ng, y), 3)
+        # gas used in transport (pipelines and vehicles) is the total less the other sectors
+        if get('NNACBUS', y) is None:
+            parts = [get(c, y) for c in ('NNTCBUS', 'NNRCBUS', 'NNCCBUS', 'NNICBUS', 'NNEIBUS')]
+            if None not in parts:
+                data.setdefault('NNACBUS', {})[y] = round(parts[0] - sum(parts[1:]), 3)
+        # coal is no longer used in homes; EIA stopped the series
+        if get('CLRCBUS', y) is None:
+            data.setdefault('CLRCBUS', {})[y] = 0.0
 
 
 def update_energy(offline):
@@ -587,7 +631,8 @@ def update_energy(offline):
             if v is None:
                 continue
             data.setdefault(r['msn'], {})[str(r['period'])[:4]] = v
-        missing = [c for c in MER if c not in data]
+        fill_energy_gaps(data)
+        missing = [c for c, n in MER.items() if n != 'alt' and c not in data]
         with open(path, 'w') as f:
             json.dump(data, f, sort_keys=True, indent=0)
         log('EIA', 'energy flows', 'ok', f'{len(rows)} values' + (f'; missing {",".join(missing)}' if missing else ''))
@@ -599,6 +644,8 @@ def update_energy(offline):
 def build_energy(D):
     if not D:
         return None
+    D = {c: dict(v) for c, v in D.items()}
+    fill_energy_gaps(D)
     years = sorted({y for c in D.values() for y in c})
     full = [y for y in years if all(y in D.get(c, {}) for c in ('TEPRBUS', 'TEIMBUS', 'TETCBUS'))]
     if not full:
@@ -606,7 +653,8 @@ def build_energy(D):
     out = {'generated': C.now_utc().isoformat(timespec='minutes'), 'units': 'quadrillion Btu', 'years': {}}
     for y in full[-11:]:
         g = lambda c: D.get(c, {}).get(y)  # noqa: E731
-        out['years'][y] = {code: g(code) for code in MER if g(code) is not None}
+        # the API gives trillion Btu; the page shows quadrillion
+        out['years'][y] = {code: round(g(code) / 1000, 3) for code in MER if MER[code] != 'alt' and g(code) is not None}
     return out
 
 

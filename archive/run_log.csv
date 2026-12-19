@@ -617,3 +617,6 @@ Reference&#32;&#35;18&#46;455ed617&#46;1797702324&#46;214a5d3"
     <link rel=""icon"" type=""image/x-icon"" href=""favicon.ico"">
     <link rel=""stylesheet"" type=""text/css"" href=""assets/styles.css"">); using archive"
 2026-12-19T17:50:42+00:00,EIA,energy flows,ok,"492 values; missing PAIMBUS,PAEXBUS,CLRCBUS,NNACBUS"
+2026-12-19T17:51:45+00:00,Build,futures-wti,ok,2840 dates
+2026-12-19T17:51:45+00:00,Build,futures-brent,ok,503 dates
+2026-12-19T17:51:45+00:00,Build,futures-ng,ok,2838 dates
