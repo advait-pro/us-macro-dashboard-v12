@@ -17,6 +17,7 @@ import * as guide from './views/guide.js';
 import * as banking from './views/banking.js';
 import * as oilgas from './views/oilgas.js';
 
+const FLUID = new Set(['banking']); // trial of the smoother, more presented layout
 const VIEWS = { overview, outlook, economy, fiscal, states, demographics, energy, rates, liquidity, external, banking, oilgas, overlay, guide, sources };
 const main = document.getElementById('main');
 
@@ -46,7 +47,15 @@ async function route() {
   const subs = mod.SUBS || null;
   let sub = subs ? params.get('s') : null;
   if (subs && !subs.some(([id]) => id === sub)) sub = subs[0][0];
-  const root = h('div', { class: 'view', 'data-view': view, 'data-sub': sub || '' });
+  // Sections in the presentation trial: moving between their sub-tabs keeps your place and fades the new one in
+  const prev = main.querySelector(':scope > .view');
+  const smooth = FLUID.has(view) && subs && prev?.dataset.view === view;
+  // the sub-tab row is sticky, so measure from the heading above it, which is not
+  const headEnd = (r) => { const hd = r?.querySelector('.view-head'); return hd ? hd.getBoundingClientRect().bottom + window.scrollY : 0; };
+  const wasBelow = smooth ? window.scrollY > headEnd(prev) - 70 : false;
+  const keepY = window.scrollY;
+  if (smooth) main.style.minHeight = `${main.offsetHeight}px`;
+  const root = h('div', { class: `view${FLUID.has(view) ? ' fluid' : ''}${smooth ? ' enter' : ''}`, 'data-view': view, 'data-sub': sub || '' });
   main.replaceChildren(root);
   // sub-tabs sit directly under the view heading
   const subNav = subs ? h('nav', { class: 'subtabs', 'aria-label': 'Sections' }, subs.map(([id, label]) =>
@@ -70,6 +79,26 @@ async function route() {
   }
   const subLabel = subs ? subs.find(([id]) => id === sub)[1] : '';
   document.title = `${root.querySelector('h1')?.textContent || 'Overview'}${subLabel ? `: ${subLabel}` : ''} | US Macro Mindmap`;
+  if (subNav && FLUID.has(view)) {
+    const title = root.querySelector('h1')?.textContent?.replace(/\s*Beta\s*$/, '');
+    if (title) subNav.prepend(h('span', { class: 'subtabs-title', 'aria-hidden': 'true' }, title));
+    const onScroll = () => { if (!subNav.isConnected) { window.removeEventListener('scroll', onScroll); return; } const was = subNav.classList.contains('stuck'), now = subNav.getBoundingClientRect().top <= 58;
+      if (was === now) return;
+      subNav.classList.toggle('stuck', now);
+      const cur = subNav.querySelector('[aria-current]'); // a compact row can scroll sideways: keep the current sub-tab in view
+      if (now && cur && subNav.scrollWidth > subNav.clientWidth) subNav.scrollLeft = cur.offsetLeft - subNav.clientWidth / 2 + cur.offsetWidth / 2;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  if (smooth) {
+    // keep the sub-tab row where it was: at the top of the screen if you had scrolled past it, otherwise where you were
+    window.scrollTo(0, wasBelow ? Math.max(0, headEnd(root) - 57) : keepY);
+    const nav = wasBelow && root.querySelector('.subtabs');
+    if (nav) { const d = nav.getBoundingClientRect().top - 57; if (d > 0) window.scrollBy(0, d); }
+    requestAnimationFrame(() => { main.style.minHeight = ''; });
+    return;
+  }
   if (!params.get('keep')) window.scrollTo(0, 0);
 }
 

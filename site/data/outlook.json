@@ -105,7 +105,19 @@
        "wti": {"v": 76, "note": "From a comparison table; not confirmed in UBS's own text"}
      },
      "src": [["Kitco: UBS sees gold back above $5,500 in 2027 if the AI bet fails", "https://www.kitco.com/news/article/2026-12-16/ubs-forecast-sees-gold-back-above-5500oz-2027-if-ai-bet-fails-and-economy"],
-             ["Global Brands: UBS Year Ahead 2027", "https://www.globalbrandsmagazine.com/ubs-year-ahead-2027-outlook/"]]}
+             ["Global Brands: UBS Year Ahead 2027", "https://www.globalbrandsmagazine.com/ubs-year-ahead-2027-outlook/"]]},
+    {"id": "hsbc", "name": "HSBC", "date": "2026-12-14", "headline": "Earnings and a higher multiple carry US stocks to 8,500; the Fed finishes hiking early in 2027 and then holds.",
+     "f": {
+       "gdp": {"v": 2.3, "note": "From a press comparison of bank forecasts; HSBC sees world growth at 2.7%"},
+       "ffr": {"note": "Reports differ: one says a last 25 bp hike in March 2027, then on hold through the year; no level confirmed"},
+       "spx": {"v": 8500, "note": "EPS up 16% to $425, about 20x 2027 earnings"},
+       "gold": {"note": "2027 average cut to about $4,825 an ounce on higher yields and a firm dollar; no year-end level found"}
+     },
+     "src": [["Investing.com: HSBC sees S&P 500 reaching 8,500 in 2027", "https://za.investing.com/news/stock-market-news/hsbc-sees-sp-500-reaching-8500-in-2027-93CH-4627337"],
+             ["ROIC.ai: HSBC sets year-end 2027 S&P 500 target at 8,500", "https://www.roic.ai/news/hsbc-sets-year-end-2027-sp-500-target-at-8500-joining-wall-street-consensus-12-14-2026"],
+             ["Poland Insight: 2027 investment outlook, global banks", "https://polandinsight.com/2027-investment-outlook-global-banks-42592/"],
+             ["Reuters via Investing.com: HSBC lowers 2026-27 gold price forecasts", "https://za.investing.com/news/economy-news/hsbc-lowers-202627-gold-price-forecasts-on-hawkish-fed-tilt-4361756"],
+             ["Gerrards Bullion: gold predictions for 2027", "https://gerrardsbullion.com/invest/gold-predictions-for-2027/"]]}
   ],
   "anchors": [
     {"id": "fed", "name": "Fed (median, Dec 2026 SEP)", "date": "2026-12-09", "f": {"gdp": {"v": 2.5}, "infl": {"v": 2.7, "note": "Core PCE; headline 2.4%"}, "unemp": {"v": 4.2}, "ffr": {"v": 4.6}},

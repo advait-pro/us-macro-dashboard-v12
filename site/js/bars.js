@@ -12,7 +12,8 @@ function redrawOnResize(container, draw) {
 
 // cfg: {cats, series: [{name, color, values: {cat: v}, hollow}], stacked, yFmt, catFmt, label, highlight(cat) -> bool}
 export function barChart(container, cfg) {
-  const { cats, series, stacked = false, yFmt = (v) => v.toFixed(1), catFmt = (c) => c, label, highlight, refLine } = cfg;
+  const { cats, series, stacked = false, yFmt = (v) => v.toFixed(1), catFmt = (c) => c, label, highlight, refLine, animate = false, allLabels = false } = cfg;
+  let firstDraw = true;
   container.replaceChildren();
   container.setAttribute('role', 'img');
   if (label) container.setAttribute('aria-label', label);
@@ -30,7 +31,10 @@ export function barChart(container, cfg) {
   redrawOnResize(container, () => {
     container.querySelectorAll('svg').forEach((s) => s.remove());
     const W = container.clientWidth || 600, H = container.clientHeight || 280;
-    const m = { l: 52, r: 10, t: 10, b: 34 };
+    const anim = animate && firstDraw && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    firstDraw = false;
+    const crowded = allLabels && (W - 62) / cats.length < Math.max(...cats.map((c) => String(catFmt(c)).length)) * 6.6 + 8;
+    const m = { l: 52, r: 10, t: 10, b: crowded ? 46 : 34 };
     const ticks = niceTicks(Math.min(...vals), Math.max(...vals), 5);
     const stp = ticks.length > 1 ? ticks[1] - ticks[0] : 1;
     while (ticks[ticks.length - 1] < Math.max(...vals) - 1e-9) ticks.push(+(ticks[ticks.length - 1] + stp).toFixed(10)); // the axis must cover the tallest bar
@@ -45,10 +49,10 @@ export function barChart(container, cfg) {
     }
     el('line', { class: 'zero', x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0) }, svg);
     if (refLine != null) el('line', { class: 'ref', x1: m.l, x2: W - m.r, y1: Y(refLine), y2: Y(refLine) }, svg);
-    const every = Math.ceil(cats.length / Math.max(1, Math.floor((W - m.l) / 70)));
+    const every = allLabels ? 1 : Math.ceil(cats.length / Math.max(1, Math.floor((W - m.l) / 70)));
     cats.forEach((c, i) => {
       const x0 = m.l + i * cw + cw * 0.14, bw = cw * 0.72;
-      if (i % every === 0) el('text', { class: 'tick', x: m.l + i * cw + cw / 2, y: H - 12, 'text-anchor': 'middle' }, svg).textContent = catFmt(c);
+      if (i % every === 0) el('text', { class: 'tick', x: m.l + i * cw + cw / 2, y: H - (crowded && i % 2 ? 8 : crowded ? 24 : 12), 'text-anchor': 'middle' }, svg).textContent = catFmt(c); // crowded names alternate between two rows
       const dim = highlight && !highlight(c);
       if (stacked) {
         let p = 0, n = 0;
@@ -57,7 +61,7 @@ export function barChart(container, cfg) {
           if (v == null || v === 0) continue;
           const a = v > 0 ? p : n, b = a + v;
           if (v > 0) p = b; else n = b;
-          const r = el('rect', { x: x0, width: bw, y: Math.min(Y(a), Y(b)), height: Math.abs(Y(a) - Y(b)), style: `fill:${s.color}${dim ? ';opacity:.45' : ''}` }, svg);
+          const r = el('rect', { x: x0, width: bw, y: Math.min(Y(a), Y(b)), height: Math.abs(Y(a) - Y(b)), style: `fill:${s.color}${dim ? ';opacity:.45' : ''}`, class: anim ? 'grow' : null, 'data-name': s.name }, svg);
           el('title', {}, r).textContent = `${catFmt(c)}, ${s.name}: ${yFmt(v)}`;
         }
       } else {
@@ -66,7 +70,7 @@ export function barChart(container, cfg) {
         series.forEach((s, k) => {
           const v = s.values[c];
           if (v == null) return;
-          const r = el('rect', { x: x0 + k * sw, width: Math.max(1, sw - 2), y: Math.min(Y(0), Y(v)), height: Math.abs(Y(0) - Y(v)),
+          const r = el('rect', { x: x0 + k * sw, width: Math.max(1, sw - 2), y: Math.min(Y(0), Y(v)), height: Math.abs(Y(0) - Y(v)), class: anim ? 'grow' : null, 'data-name': s.name,
             class: s.hollow ? 'hollow' : '', style: s.hollow ? `stroke:${s.color}` : `fill:${s.color}${dim ? ';opacity:.45' : ''}` }, svg);
           el('title', {}, r).textContent = `${catFmt(c)}, ${s.name}: ${yFmt(v)}`;
         });

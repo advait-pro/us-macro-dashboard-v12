@@ -49,6 +49,8 @@ FDIC_FIELDS = ['ASSET', 'LNLSGR', 'LNRE', 'LNRERES', 'LNRELOC', 'LNRECONS', 'LNR
 
 FRED = {
     # FDIC national rates (monthly, April 2021 onward under the current method)
+    # annual average exchange rates, to show Barclays and Deutsche Bank fees in dollars
+    'fx_gbp': 'AEXUSUK', 'fx_eur': 'AEXUSEU',
     'r_sav': 'SNDR', 'r_chk': 'ICNDR', 'r_mm': 'MMNDR', 'r_cd1': 'NDR1MCD', 'r_cd3': 'NDR3MCD',
     'r_cd6': 'NDR6MCD', 'r_cd12': 'NDR12MCD', 'r_cd24': 'NDR24MCD', 'ffr': 'FEDFUNDS',
     # H.8, all commercial banks, monthly, seasonally adjusted ($ billions)

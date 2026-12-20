@@ -87,7 +87,7 @@ function observe(container, draw) {
 }
 
 export function legend(items) {
-  return h('ul', { class: 'legend' }, items.map((s) => h('li', {},
+  return h('ul', { class: 'legend' }, items.map((s) => h('li', { 'data-name': s.key || s.name },
     h('span', { class: `sw${s.box ? ' box' : ''}${s.dash ? ' dash' : ''}`, style: s.dash ? `color:${s.color}` : `background:${s.color}` }),
     s.name)));
 }
@@ -174,7 +174,8 @@ function placeTip(container, tip, x, y) {
 // Time chart: series of {name, color, points: [[t, v], ...], type: 'line'|'bar', dash, stack}
 // ---------------------------------------------------------------------------
 export function timeChart(container, cfg) {
-  const { series, yFmt = fmtDefault, tipFmt, freq, x0, x1, zero = false, yMin, yMax, markers = [], label, y2Fmt = yFmt, y2Zero = false } = cfg;
+  const { series, yFmt = fmtDefault, tipFmt, freq, x0, x1, zero = false, yMin, yMax, markers = [], label, y2Fmt = yFmt, y2Zero = false, endLabels = false, notes = [], animate = false, endFmt } = cfg;
+  let firstDraw = true;
   container.replaceChildren();
   container.setAttribute('role', 'img');
   if (label) container.setAttribute('aria-label', label);
@@ -223,6 +224,7 @@ export function timeChart(container, cfg) {
       Y2 = (v) => m.t + (1 - (v - a2) / (z2 - a2)) * (H - m.t - m.b);
       m.r = Math.max(36, 10 + 6.5 * Math.max(...ticks2.map((v) => y2Fmt(v).length)));
     }
+    if (endLabels && !Y2) m.r = Math.max(m.r, 14 + 6.2 * Math.max(...vis.filter((s) => s.type !== 'bar' && s.pts.length).map((s) => (s.short || s.name).length + (endFmt ? endFmt(s.pts[s.pts.length - 1][1]).length + 1 : 0))));
     const X = (t) => m.l + ((t - t0) / Math.max(1, t1 - t0)) * (W - m.l - m.r);
     const Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
     const YY = (s) => (s.right && Y2 ? Y2 : Y);
@@ -241,6 +243,19 @@ export function timeChart(container, cfg) {
       el('line', { x1: X(mk.t), x2: X(mk.t), y1: m.t, y2: H - m.b, style: 'stroke:var(--color-accent);stroke-width:1' }, svg);
       if (mk.label) el('text', { class: 'mark-label', x: X(mk.t) + 4, y: m.t + 10 }, svg).textContent = mk.label;
     }
+    // annotations: a faint dashed rule and a short note at the top of the plot
+    const anim = animate && firstDraw && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rowEnd = [-1e9, -1e9]; // labels go on one of two rows; a label that would overlap both is left off (the rule stays)
+    notes.forEach((n) => {
+      if (n.t < t0 || n.t > t1) return;
+      const x = X(n.t);
+      el('line', { class: 'note-rule', x1: x, x2: x, y1: m.t + 14, y2: H - m.b }, svg);
+      const w = n.label.length * 5.6 + 6, right = x + w > W - m.r + 40;
+      const a = right ? x - w : x, row = rowEnd.findIndex((e) => a > e + 6);
+      if (row < 0) return;
+      rowEnd[row] = a + w;
+      el('text', { class: 'note-label', x: right ? x - 4 : x + 4, y: m.t + 9 + row * 12, 'text-anchor': right ? 'end' : 'start' }, svg).textContent = n.label;
+    });
     // bars
     const barSeries = vis.filter((s) => s.type === 'bar');
     if (barSeries.length) {
@@ -259,7 +274,7 @@ export function timeChart(container, cfg) {
           }
           const x = X(t) - (bw * groups) / 2 + (stacked ? 0 : si * bw);
           const ya = YY(s)(y0), yb = YY(s)(y0 + v);
-          el('rect', { x, y: Math.min(ya, yb), width: Math.max(1, bw - (groups > 1 ? 1 : 0)), height: Math.max(0.5, Math.abs(yb - ya)), style: `fill:${s.color}` }, svg);
+          el('rect', { x, y: Math.min(ya, yb), width: Math.max(1, bw - (groups > 1 ? 1 : 0)), height: Math.max(0.5, Math.abs(yb - ya)), style: `fill:${s.color}`, class: anim ? 'grow' : null, 'data-name': s.name }, svg);
         }
       });
     }
@@ -273,9 +288,18 @@ export function timeChart(container, cfg) {
         d += `${!pen || brk ? 'M' : 'L'}${X(t).toFixed(1)},${YY(s)(v).toFixed(1)}`;
         pen = true; prevT = t;
       }
-      el('path', { class: `line${s.thin ? ' thin' : ''}`, d, style: `stroke:${s.color}${s.dash ? ';stroke-dasharray:5 4' : ''}${s.opacity ? `;opacity:${s.opacity}` : ''}` }, svg);
+      el('path', { class: `line${s.thin ? ' thin' : ''}${anim && !s.dash ? ' draw' : ''}`, pathLength: anim && !s.dash ? 1 : null, 'data-name': s.name, d, style: `stroke:${s.color}${s.dash ? ';stroke-dasharray:5 4' : ''}${s.opacity ? `;opacity:${s.opacity}` : ''}` }, svg);
       if (s.dots) for (const [t, v] of s.pts) el('circle', { cx: X(t), cy: YY(s)(v), r: s.dots === true ? 3 : s.dots, style: `fill:${s.color}${s.opacity ? `;opacity:${s.opacity}` : ''}` }, svg);
     }
+    // labels at the end of each line, nudged apart so they do not overlap
+    if (endLabels) {
+      const labs = vis.filter((s) => s.type !== 'bar' && s.pts.length).map((s) => { const p = s.pts[s.pts.length - 1]; return { s, x: X(p[0]), y: YY(s)(p[1]), v: p[1] }; }).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 12) labs[i].y = labs[i - 1].y + 12;
+      const over = labs.length ? labs[labs.length - 1].y - (H - m.b) : 0;
+      if (over > 0) labs.forEach((l) => { l.y -= over; });
+      for (const l of labs) el('text', { class: 'end-label', x: l.x + 6, y: l.y + 4, style: `fill:${l.s.color}`, 'data-name': l.s.name }, svg).textContent = `${l.s.short || l.s.name}${endFmt ? ` ${endFmt(l.v)}` : ''}`;
+    }
+    firstDraw = false;
     // hover
     const hl = el('line', { class: 'hover-line', y1: m.t, y2: H - m.b, visibility: 'hidden' }, svg);
     const dots = vis.map((s) => el('circle', { class: 'hover-dot', r: 4, visibility: 'hidden', style: `fill:${s.color}` }, svg));
@@ -441,4 +465,38 @@ export function sankey(container, cfg) {
     container.prepend(svg);
   };
   observe(container, draw);
+}
+
+// Hovering (or tapping) a legend entry fades every other series in the same panel.
+export function legendHighlight(scope) {
+  // hover or tap a legend entry or a line's end label: that series stays, the rest fade
+  const SEL = '.legend li[data-name], svg .end-label[data-name]';
+  const set = (t) => {
+    const panel = t?.closest('.panel');
+    if (!panel) return;
+    const name = t.dataset.name;
+    panel.classList.add('hl');
+    panel.querySelectorAll('svg [data-name], .legend li[data-name]').forEach((e) => e.classList.toggle('on', e.dataset.name === name));
+  };
+  const clear = (panel) => { panel?.classList.remove('hl'); panel?.querySelectorAll('.on').forEach((e) => e.classList.remove('on')); };
+  scope.addEventListener('mouseover', (e) => { const t = e.target.closest(SEL); if (t) set(t); });
+  scope.addEventListener('mouseout', (e) => { const t = e.target.closest(SEL); if (t && !t.contains(e.relatedTarget)) clear(t.closest('.panel')); });
+  scope.addEventListener('click', (e) => { const t = e.target.closest(SEL); if (!t) return; const p = t.closest('.panel'); if (t.classList.contains('on') && p.classList.contains('hl')) clear(p); else set(t); });
+}
+
+// Count a reading up from zero to its value once, keeping its prefix and suffix ("$38.2B").
+export function countUp(node, ms = 900) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const txt = node.textContent;
+  const m = /^([^\d\-−]*)([\d,]+(?:\.\d+)?)(.*)$/.exec(txt);
+  if (!m) return;
+  const target = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length, comma = m[2].includes(',');
+  const t0 = performance.now();
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / ms), e = 1 - (1 - k) ** 3;
+    const v = (target * e).toFixed(dec);
+    node.textContent = m[1] + (comma ? Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v) + m[3];
+    if (k < 1) requestAnimationFrame(step); else node.textContent = txt;
+  };
+  requestAnimationFrame(step);
 }

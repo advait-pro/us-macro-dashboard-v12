@@ -24,7 +24,12 @@ CACHE = os.path.join(C.ARCH, 'ib_cache.json')
 SEC_UA = 'us-macro-dashboard research bot admin@example.org'  # SEC asks automated clients for a contact string
 FIRST_FY = 2016
 BANKS = {'JPM': (19617, 'JPMorgan Chase'), 'GS': (886982, 'Goldman Sachs'), 'MS': (895421, 'Morgan Stanley'),
-         'BAC': (70858, 'Bank of America'), 'C': (831001, 'Citigroup')}
+         'BAC': (70858, 'Bank of America'), 'C': (831001, 'Citigroup'),
+         'BCS': (312069, 'Barclays'), 'DB': (1159508, 'Deutsche Bank'), 'JEF': (96223, 'Jefferies'), 'EVR': (1360901, 'Evercore')}
+# reporting currency and the unit of the tables (values are stored in millions of that currency)
+CUR = {'BCS': 'GBP', 'DB': 'EUR'}
+THOUSANDS = {'JEF', 'EVR'}
+FORMS = ('10-K', '20-F')
 
 
 def sec_get(url):
@@ -61,7 +66,9 @@ def _num(c):
     if c in ('—', '-', '–'): return 0.0
     m = re.fullmatch(r'\(?\$?\s*\(?([\d,]+(?:\.\d+)?)\)?\s*%?\)?', c)
     if not m: return None
-    v = float(m.group(1).replace(',', ''))
+    g = m.group(1).replace(',', '')
+    if not g.strip('.'): return None
+    v = float(g)
     return -v if c.startswith('(') or c.endswith(')') else v
 
 
@@ -80,21 +87,26 @@ def tables(text):
 
 
 # ---------- finding the tables ----------
-ADV = re.compile(r'^(financial )?advisory( revenues)?$', re.I)
-ECM = re.compile(r'^equity( underwriting| issuance)?( revenues)?( \(ecm\))?$', re.I)
-DCM = re.compile(r'^(debt|fixed income)( underwriting| issuance)?( revenues)?( \(dcm\))?(\(a\))?$', re.I)
-FIC = re.compile(r'^(fixed income markets|ficc|fixed[- ]income, currenc(y|ies) and commodities( client execution)?|fixed income)(\(\w\))?$', re.I)
-EQM = re.compile(r'^(equity markets|equities|equities client execution|equity)(\(\w\))?$', re.I)
+ADV = re.compile(r'^(financial )?advisory( revenues| fees)?$', re.I)
+ECM = re.compile(r'^equity( underwriting| issuance| capital markets| origination)?( revenues)?( \(ecm\))?$', re.I)
+DCM = re.compile(r'^(debt|fixed income)( underwriting| issuance| capital markets| origination)?( revenues)?( \(dcm\))?(\(a\))?$', re.I)
+UW = re.compile(r'^underwriting fees$', re.I)
+FIC = re.compile(r'^(fixed income markets|ficc|fixed[- ]income, currenc(y|ies) and commodities( client execution)?|fixed income|fixed income, currency \(fic\) sales & trading|fixed income & currencies \(fic\)|sales & trading \(fic\))$', re.I)
+EQM = re.compile(r'^(equity markets|equities|equities client execution|equity|sales & trading \(equity\))$', re.I)
 VOL = {'ann': re.compile(r'^announced mergers', re.I), 'cmp': re.compile(r'^completed mergers', re.I),
        'eqo': re.compile(r'^equity and equity-related offerings', re.I), 'dbo': re.compile(r'^(debt|fixed income) offerings', re.I)}
 
 
 def _clean(l):
-    return re.sub(r'\s*\(\d\)$', '', l).strip()
+    l = re.sub(r'\s*\.{2,}.*$', '', l)                 # dot leaders
+    l = re.sub(r'(\s*\(\d\)|(?<=[a-z\)])\d)$', '', l.strip())  # footnote marks: 'Markets1', 'revenues (2)'
+    return l.strip()
 
 
 def _years(t):
     for lab, n in t[:6]:
+        if re.fullmatch(r'20\d\d', lab.strip()):
+            n = [float(lab.strip())] + list(n)
         n = [v // 10 if 20000 < v < 20310 else v for v in n]  # a footnote digit stuck to the year
         if len(n) >= 2 and all(float(v).is_integer() and 2000 <= v <= 2030 for v in n):
             ys = []
@@ -106,13 +118,22 @@ def _years(t):
     return None, None
 
 
+def _vals(n, ys):
+    # Jefferies prints each year's amount followed by its % of revenue: take every other column
+    if len(n) >= 2 * len(ys) and all(abs(n[2 * i + 1]) < 100 and n[2 * i] > 1000 for i in range(len(ys))):
+        return [n[2 * i] for i in range(len(ys))]
+    return None
+
+
 def _pick(n, ys, g):
+    v = _vals(n, ys)
+    if v: return v
     # Bank of America shows Global Banking, then the total corporation: take the last group
     return n[len(ys) * (g - 1):len(ys) * g] if g > 1 and len(n) >= len(ys) * g else n[:len(ys)]
 
 
-def parse(text, bank):
-    T = tables(text)
+def parse(text, bank, T=None):
+    T = T if T is not None else tables(text)
     found = {}
     last = (None, None)
     for t in T:
@@ -125,13 +146,16 @@ def parse(text, bank):
             for i, (lab, n) in enumerate(t):
                 if ADV.match(labs[i]) and len(n) >= len(ys):
                     o = {'adv': _pick(n, ys, g)}
-                    for lab2, n2 in t[i + 1:i + 5]:
-                        l2 = _clean(lab2)
+                    for j in list(range(i + 1, min(len(t), i + 5))) + list(range(i - 1, max(-1, i - 4), -1)):
+                        l2, n2 = labs[j], t[j][1]
                         if len(n2) < len(ys): continue
                         if 'ecm' not in o and ECM.match(l2): o['ecm'] = _pick(n2, ys, g)
                         elif 'dcm' not in o and DCM.match(l2): o['dcm'] = _pick(n2, ys, g)
-                    if len(o) == 3:
-                        found['ib'] = (ys, o); break
+                        elif 'uw' not in o and bank == 'EVR' and UW.match(l2): o['uw'] = _pick(n2, ys, g)
+                        elif bank == 'JEF' and 'ecm' not in o and l2.lower() == 'equities' and j < i: o['ecm'] = _pick(n2, ys, g)  # 2016-17 layout
+                        elif bank == 'JEF' and 'dcm' not in o and l2.lower() == 'debt' and j < i: o['dcm'] = _pick(n2, ys, g)
+                    if len(o) == 3 or (bank == 'EVR' and 'uw' in o):
+                        found['ib'] = (ys, {k: v for k, v in o.items() if k in ('adv', 'uw')} if bank == 'EVR' else o); break
         if 'mk' not in found:
             fi = [i for i, l in enumerate(labs) if FIC.match(l) and len(t[i][1]) >= len(ys)]
             eq = [i for i, l in enumerate(labs) if EQM.match(l) and len(t[i][1]) >= len(ys)]
@@ -142,12 +166,16 @@ def parse(text, bank):
                 if k is not None: fi = [i for i in fi if i > k]; eq = [i for i in eq if i > k]
                 elif not ('other' in low and 'total' in low and len(t) <= 8): ok = False
             if bank in ('JPM', 'C') and not any('markets' in labs[i].lower() for i in fi): ok = False
+            if bank == 'EVR': ok = False
             te = [i for i, l in enumerate(labs) if l.lower() == 'total equities']
             tf = [i for i, l in enumerate(labs) if l.lower().startswith('total fixed income markets')]
             eq = te or eq; fi = tf or fi
             if ok and fi and eq:
                 a = _pick(t[fi[0]][1], ys, g); b = _pick(t[eq[0]][1], ys, g)
-                if min(a + b) > 1000: found['mk'] = (ys, {'fic': a, 'eqm': b})
+                if min(a + b) > (1000 if bank not in THOUSANDS else 1e5): found['mk'] = (ys, {'fic': a, 'eqm': b})
+            elif ok and fi and bank == 'DB':  # Deutsche Bank left equities trading in 2019
+                a = _pick(t[fi[0]][1], ys, g)
+                if min(a) > 1000: found['mk'] = (ys, {'fic': a})
         if 'vol' not in found and bank in ('GS', 'MS') and any(VOL['cmp'].match(r[0]) for r in t):
             ys2, g2 = _years(t)
             if ys2:
@@ -157,10 +185,11 @@ def parse(text, bank):
                         if p.match(lab) and k not in o and len(n) >= len(ys2): o[k] = _pick(n, ys2, g2)
                 found['vol'] = (ys2, o)
     out = {}
+    div = 1000 if bank in THOUSANDS else 1
     for kind, (ys, o) in found.items():
         for k, vals in o.items():
             for y, v in zip(ys, vals):
-                out.setdefault(k, {})[str(y)] = v
+                out.setdefault(k, {})[str(y)] = round(v / div, 3) if kind != 'vol' else v
     return out
 
 
@@ -171,7 +200,7 @@ def ten_ks(cik):
 
     def add(r):
         for i, f in enumerate(r['form']):
-            if f == '10-K' and int(r['reportDate'][i][:4]) >= FIRST_FY:
+            if f in FORMS and int(r['reportDate'][i][:4]) >= FIRST_FY:
                 out.append((r['reportDate'][i], r['accessionNumber'][i], r['primaryDocument'][i], r['filingDate'][i]))
     add(d['filings']['recent'])
     if min((int(x[0][:4]) for x in out), default=9999) > FIRST_FY:
@@ -223,7 +252,7 @@ def build(cache):
                         series.setdefault(k, {})[y] = v
         last = fl[-1] if fl else None
         out['banks'][bank] = {
-            'name': name,
+            'name': name, 'cur': CUR.get(bank, 'USD'),
             'series': {k: [[int(y), d[y]] for y in sorted(d)] for k, d in series.items()},
             'latest_fy': last['fy'] if last else None, 'filed': last['filed'] if last else None,
             'url': last['url'] if last else None,
