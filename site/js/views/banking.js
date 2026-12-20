@@ -10,7 +10,7 @@ import { tileMap, scale } from './demographics.js';
 import { GRID } from './states.js';
 
 export const SUBS = [['snapshot', 'Snapshot'], ['loans', 'Loans'], ['deposits', 'Deposits and funding'], ['pricing', 'Yields and costs'],
-  ['profit', 'Profitability'], ['rates', 'Deposit rates'], ['cards', 'Credit cards'], ['quality', 'Asset quality'], ['mortgages', 'Mortgages']];
+  ['profit', 'Profitability'], ['rates', 'Deposit rates'], ['cards', 'Credit cards'], ['quality', 'Asset quality'], ['mortgages', 'Mortgages'], ['ib', 'IB details']];
 
 const SRC = {
   fdic: 'FDIC call reports, all insured banks',
@@ -23,6 +23,7 @@ const SRC = {
   sloos: 'Fed Senior Loan Officer Survey, via FRED',
   nr: 'FDIC national rates, via FRED',
   hmda: 'HMDA data browser (CFPB/FFIEC)',
+  tenk: 'Company 10-K annual reports, SEC EDGAR',
   nmdb: 'FHFA National Mortgage Database',
   hpi: 'FHFA house price index, via FRED',
 };
@@ -58,7 +59,7 @@ export async function render(root, params, { setParam, sub }) {
   const fr = (k, scale = 1) => (F[k] || []).map(([d, v]) => [T(d), v * scale]);
   const ny = (page, col) => (b.hhdc?.pages?.[page]?.[col] || []).map(([d, v]) => [T(d), v]);
   const ctx = { b, f, F, q, r, fr, ny, tq, params, setParam };
-  const draw = { snapshot, loans, deposits, pricing, profit, rates, cards, quality, mortgages }[sub] || snapshot;
+  const draw = { snapshot, loans, deposits, pricing, profit, rates, cards, quality, mortgages, ib }[sub] || snapshot;
   draw(root, ctx);
   root.append(note(`Bank totals are summed from the quarterly call reports of every FDIC-insured bank and savings institution (${(f.banks || []).slice(-1)[0]?.toLocaleString('en-US') || 'about 4,300'} institutions in the latest quarter); dollar figures are not adjusted for inflation. Ratios that use a quarter's income are annualised and divide by the average of the quarter's opening and closing balance. This section is in beta: tell us what is missing or wrong.`));
 }
@@ -268,7 +269,7 @@ function pricing(root, ctx) {
   const g = grid(root, ctx, [
     { title: 'What banks earn and pay, % a year', src: `${SRC.fdic}; Fed funds via FRED`, span: true, tall: true, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: [
       { name: 'Yield on loans', color: C.s1, points: ly }, { name: 'Yield on earning assets', color: P[1], points: ea },
-      { name: 'Cost of interest-bearing funding', color: P[3], points: fc }, { name: 'Cost of interest-bearing deposits', color: C.accent, points: dc },
+      { name: 'Cost of interest-bearing funding', color: P[5], points: fc }, { name: 'Cost of interest-bearing deposits', color: C.accent, points: dc },
       { name: 'Cost of all deposits', color: P[4], points: dca }, { name: 'Fed funds rate (quarter average)', color: C.ref, dash: true, points: ffQ }] },
     { title: 'Loan yield minus cost of deposits, percentage points', src: SRC.fdic, freq: 'q', yFmt: (x) => x.toFixed(1), tipFmt: (x) => `${x.toFixed(2)} pts`, series: [
       { name: 'Lending spread over all deposits', color: C.s1, points: spread }, { name: 'Net interest margin', color: C.accent, points: r('nim') }] },
@@ -486,7 +487,7 @@ function mortgages(root, ctx) {
       const pOut = panel('Mortgage applications by outcome, millions', SRC.hmda);
       const pDen = panel('Denial rate, % of decided applications', SRC.hmda);
       box.replaceChildren(panels(2, pOut.node, pDen.node));
-      const ACT = [['orig', 'Originated', C.s1], ['approved', 'Approved, not taken', P[1]], ['denied', 'Denied', C.bad], ['withdrawn', 'Withdrawn', C.ref], ['incomplete', 'Closed as incomplete', P[8]]];
+      const ACT = [['orig', 'Originated', C.s1], ['approved', 'Approved, not taken', P[1]], ['denied', 'Denied', C.bad], ['withdrawn', 'Withdrawn', C.ref], ['incomplete', 'Closed as incomplete', P[5]]];
       pOut.head.after(legend(ACT.map(([, n2, c]) => ({ name: n2, color: c, box: true }))));
       barChart(pOut.body, { cats: years, stacked: true, series: ACT.map(([a, n2, c]) => ({ name: n2, color: c, values: Object.fromEntries(years.map((y) => [y, get(y, a, purp) / 1e6])) })), yFmt: (x) => `${x.toFixed(1)}M`, label: 'Applications by outcome' });
       const den = (y, p) => { const o = get(y, 'orig', p), a = get(y, 'approved', p), d = get(y, 'denied', p); return o + a + d ? (d / (o + a + d)) * 100 : null; };
@@ -554,7 +555,7 @@ function mortgages(root, ctx) {
       { name: 'Cash-out, % of refinances', color: P[1], points: NM('new', 'PCT_CASHOUT', 'refi') }] },
     { title: 'Mortgage performance, % of loans', src: SRC.nmdb, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
       { name: '30 to 89 days late', color: P[4], points: NM('perf', 'P3089DL') }, { name: '90+ days late or in foreclosure', color: C.bad, points: NM('perf', 'P90DL') },
-      { name: 'In forbearance', color: C.s1, points: NM('perf', 'PFORB') }, { name: 'In foreclosure', color: P[3], points: NM('perf', 'PFORECL') }] },
+      { name: 'In forbearance', color: C.s1, points: NM('perf', 'PFORB') }, { name: 'In foreclosure', color: P[5], points: NM('perf', 'PFORECL') }] },
     { title: '90+ days late by market, % of loans', src: SRC.nmdb, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
       { name: 'FHA, VA and other government', color: C.accent, points: NM('perf', 'P90DL', 'gov') },
       { name: 'Fannie Mae and Freddie Mac', color: C.s1, points: NM('perf', 'P90DL', 'gse') }, { name: 'Other conventional (banks\' own books, jumbo)', color: P[1], points: NM('perf', 'P90DL', 'oth') }] },
@@ -585,4 +586,132 @@ function mortgages(root, ctx) {
     root.append(panels(1, box));
     drawHs();
   }
+}
+
+// ---------------------------------------------------------------- investment banking detail
+const IB_ACT = [['adv', 'M&A and advisory'], ['ecm', 'Equity underwriting (ECM)'], ['dcm', 'Debt underwriting (DCM)']];
+const IB_MK = [['fic', 'Fixed income, currencies and commodities'], ['eqm', 'Equities']];
+const IB_BANKS = ['JPM', 'GS', 'MS', 'BAC', 'C'];
+const IB_SHORT = { JPM: 'JPMorgan', GS: 'Goldman Sachs', MS: 'Morgan Stanley', BAC: 'Bank of America', C: 'Citi' };
+const bnM = (d = 1) => (v) => `$${(v / 1000).toFixed(d)}B`;
+const IB_TINY = { JPM: 'JPM', GS: 'Goldman', MS: 'Morgan St.', BAC: 'BofA', C: 'Citi' };
+const bt = (v) => (Math.abs(v) >= 1000 ? `$${(v / 1000).toFixed(1)}T` : `$${v.toFixed(0)}B`);
+function ib(root, ctx) {
+  const { q, b, params, setParam } = ctx;
+  const I = b.ib?.banks;
+  // 1. all insured banks: noninterest income by source (call reports)
+  const NI = [['ni_trd', 'Trading revenue'], ['ni_ib', 'Investment banking, advisory, brokerage and underwriting fees'], ['ni_fid', 'Fiduciary (trust and custody) income'],
+    ['ni_svc', 'Service charges on deposit accounts'], ['ni_srv', 'Loan servicing and securitization income'], ['ni_ins', 'Insurance commissions and underwriting'],
+    ['ni_oth', 'All other (card and other fees, net gains on asset sales)']];
+  const lt = (k) => lastV(q(k));
+  root.append(...section('Noninterest income of all insured banks', 'Fee and trading income booked inside FDIC-insured banks, by source. Most investment banking and much trading at the big groups happens in broker-dealer affiliates outside the bank, so these figures understate it; the five-bank figures below cover the whole group.'));
+  root.append(panels(3,
+    cell('Noninterest income, quarter', q('nonii'), { f: bn(1), chg: 'pct' }),
+    cell('Trading revenue, quarter', q('ni_trd'), { f: bn(1), chg: 'pct' }),
+    cell('Investment banking and brokerage fees, quarter', q('ni_ib'), { f: bn(2), chg: 'pct' })));
+  const g = grid(root, ctx, [
+    { title: 'Noninterest income by source, $ billions a quarter', src: `${SRC.fdic} · Reported; "All other" is calculated as the remainder`, freq: 'q', yFmt: bn(0), tipFmt: bn(1), span: 2, tall: true,
+      series: NI.map(([k, n], i) => ({ name: n, color: P[i], type: 'bar', stack: true, points: q(k) })) },
+    { title: 'Trading revenue, $ billions a quarter', src: SRC.fdic, freq: 'q', yFmt: bn(0), tipFmt: bn(1), series: [{ name: 'Trading revenue', color: P[0], type: 'bar', points: q('ni_trd') }] },
+    { title: 'Investment banking, advisory, brokerage and underwriting fees, $ billions a quarter', src: SRC.fdic, freq: 'q', yFmt: bn(1), tipFmt: bn(2), series: [{ name: 'IB and brokerage fees', color: P[1], type: 'bar', points: q('ni_ib') }] },
+  ]);
+  void g; void lt;
+  if (!I) { root.append(failed('Bank 10-K data', new Error('missing'))); return; }
+  // 2. the five largest US banks, from their 10-Ks
+  const ser = (bk, k) => Object.fromEntries((I[bk]?.series?.[k] || []).map(([y, v]) => [y, v]));
+  const years = [...new Set(IB_BANKS.flatMap((bk) => (I[bk].series.adv || []).map((p) => p[0])))].sort();
+  const yN = years[years.length - 1], y0 = years[0];
+  const tot = (bk, y) => { const v = IB_ACT.map(([k]) => ser(bk, k)[y]); return v.every((x) => x != null) ? v.reduce((a, c) => a + c, 0) : null; };
+  const sumAct = (k, y) => { const v = IB_BANKS.map((bk) => ser(bk, k)[y]); return v.every((x) => x != null) ? v.reduce((a, c) => a + c, 0) : null; };
+  const all = (y) => { const v = IB_ACT.map(([k]) => sumAct(k, y)); return v.every((x) => x != null) ? v.reduce((a, c) => a + c, 0) : null; };
+  const chg = (a, b2) => (a == null || b2 == null ? null : (a / b2 - 1) * 100);
+  const latestFiled = IB_BANKS.map((bk) => I[bk].filed).filter(Boolean).sort().slice(-1)[0];
+  const srcB = `${SRC.tenk}, FY${y0} to FY${yN} (latest filed ${latestFiled ? fmt.date(Date.parse(latestFiled)) : 'n/a'}) · Reported`;
+  root.append(...section('Investment banking fees at the five largest US banks', `Fees from M&A and other advisory work, equity underwriting (IPOs and follow-ons, ECM) and debt underwriting (bonds and loans, DCM), as each bank reports them in its annual report. Calendar years; FY${yN} is the latest full year. Figures cover each whole group worldwide, not only US deals.`));
+  root.append(panels(4,
+    readingCell({ label: `Five-bank IB fees, ${yN}`, value: bnM(1)(all(yN)), delta: all(yN) - all(yN - 1), deltaText: `${sg(1)(chg(all(yN), all(yN - 1)))}% on ${yN - 1}`, when: `FY${yN}` }),
+    ...IB_ACT.map(([k, n]) => readingCell({ label: `${n}, ${yN}`, value: bnM(1)(sumAct(k, yN)), delta: sumAct(k, yN) - sumAct(k, yN - 1), deltaText: `${sg(1)(chg(sumAct(k, yN), sumAct(k, yN - 1)))}% on ${yN - 1}`, when: `FY${yN}` }))));
+  // stacked mix by year and by bank
+  const pYear = panel('Five-bank IB fees by activity, $ billions', srcB);
+  const pBank = panel(`IB fees by bank and activity, ${yN}, $ billions`, srcB);
+  root.append(panels(2, pYear.node, pBank.node));
+  const actCol = [P[0], P[2], P[4]];
+  pYear.head.after(legend(IB_ACT.map(([, n], i) => ({ name: n, color: actCol[i], box: true }))));
+  barChart(pYear.body, { cats: years.map(String), stacked: true, series: IB_ACT.map(([k, n], i) => ({ name: n, color: actCol[i], values: Object.fromEntries(years.map((y) => [String(y), sumAct(k, y) / 1000])) })), yFmt: (v) => `$${v.toFixed(0)}B`, label: 'Five-bank IB fees by activity' });
+  const order = IB_BANKS.slice().sort((a, c) => tot(c, yN) - tot(a, yN));
+  pBank.head.after(legend(IB_ACT.map(([, n], i) => ({ name: n, color: actCol[i], box: true }))));
+  barChart(pBank.body, { cats: order.map((bk) => IB_TINY[bk]), stacked: true, series: IB_ACT.map(([k, n], i) => ({ name: n, color: actCol[i], values: Object.fromEntries(order.map((bk) => [IB_TINY[bk], ser(bk, k)[yN] / 1000])) })), yFmt: (v) => `$${v.toFixed(0)}B`, label: 'IB fees by bank' });
+  // trend by bank, for a chosen activity
+  const bankCol = Object.fromEntries(IB_BANKS.map((bk, i) => [bk, P[i]]));
+  let act = ['all', 'adv', 'ecm', 'dcm'].includes(params.a) ? params.a : 'all';
+  const trendBox = h('div');
+  const yPts = (o) => Object.entries(o).filter(([, v]) => v != null).map(([y, v]) => [Date.UTC(+y, 11, 31), v / 1000]);
+  const drawTrend = () => {
+    const val = (bk) => Object.fromEntries(years.map((y) => [y, act === 'all' ? tot(bk, y) : ser(bk, act)[y]]));
+    const share = (bk) => Object.fromEntries(years.map((y) => { const d = act === 'all' ? all(y) : sumAct(act, y); const v = val(bk)[y]; return [y, v != null && d ? (v / d) * 100 : null]; }));
+    const nm = act === 'all' ? 'Total IB fees' : IB_ACT.find((x) => x[0] === act)[1];
+    trendBox.replaceChildren(chartGrid([
+      { title: `${nm} by bank, $ billions a year`, src: srcB, freq: 'y', yFmt: (v) => `$${v.toFixed(0)}B`, tipFmt: (v) => `$${v.toFixed(2)}B`, series: IB_BANKS.map((bk) => ({ name: IB_SHORT[bk], color: bankCol[bk], points: yPts(val(bk)) })) },
+      { title: `Share of the five banks' ${nm.toLowerCase()}, %`, src: `${srcB.replace(' · Reported', '')} · Calculated`, freq: 'y', yFmt: pc(0), tipFmt: pc(1), series: IB_BANKS.map((bk) => ({ name: IB_SHORT[bk], color: bankCol[bk], points: Object.entries(share(bk)).filter(([, v]) => v != null).map(([y, v]) => [Date.UTC(+y, 11, 31), v]) })) },
+    ], null).node);
+  };
+  root.append(controls(control('Activity', seg([['all', 'All IB fees'], ['adv', 'Advisory'], ['ecm', 'ECM'], ['dcm', 'DCM']], act, (v) => { act = v; setParam('a', v === 'all' ? null : v); drawTrend(); }, 'Activity'))), trendBox);
+  drawTrend();
+  // league table
+  const rows = order.map((bk, i) => ({ bk, rank: i + 1, ...Object.fromEntries(IB_ACT.map(([k]) => [k, ser(bk, k)[yN]])), t: tot(bk, yN), tp: tot(bk, yN - 1), t0: tot(bk, y0) }));
+  const cagr = (a, b2, n) => (a > 0 && b2 > 0 ? ((a / b2) ** (1 / n) - 1) * 100 : null);
+  const tone = (v) => (v == null ? '' : v > 0 ? 'up' : v < 0 ? 'down' : '');
+  root.append(...section(`League table by IB fees, ${yN}`, `Ranked by total reported IB fees. Deal-volume league tables (value of deals advised or underwritten, as the FT publishes from LSEG and Dealogic) need a paid subscription; Goldman Sachs and Morgan Stanley print their own credited volumes in their 10-Ks, shown further down.`,
+    panels(1, h('section', { class: 'panel' }, table([
+      { label: '#', num: true, get: (x) => x.rank },
+      { label: 'Bank', get: (x) => h('span', { class: 'swname' }, h('i', { class: 'sw', style: `background:${bankCol[x.bk]}` }), IB_SHORT[x.bk]) },
+      { label: 'Advisory', num: true, get: (x) => bnM(2)(x.adv) }, { label: 'ECM', num: true, get: (x) => bnM(2)(x.ecm) }, { label: 'DCM', num: true, get: (x) => bnM(2)(x.dcm) },
+      { label: `Total ${yN}`, num: true, get: (x) => bnM(2)(x.t) },
+      { label: `vs ${yN - 1}`, num: true, get: (x) => `${sg(1)(chg(x.t, x.tp))}%`, tone: (x) => tone(chg(x.t, x.tp)) },
+      { label: `Since ${y0}`, num: true, get: (x) => `${sg(2)((x.t - x.t0) / 1000)}B`, tone: (x) => tone(x.t - x.t0) },
+      { label: 'Growth a year', num: true, get: (x) => { const v = cagr(x.t, x.t0, yN - y0); return v == null ? 'n/a' : `${sg(1)(v)}%`; } },
+      { label: 'Share of five', num: true, get: (x) => pc(1)((x.t / all(yN)) * 100) },
+    ], rows)))));
+  // ten-year change by activity
+  const actRows = IB_ACT.map(([k, n], i) => ({ n, c: actCol[i], v: sumAct(k, yN), v0: sumAct(k, y0), sh: (sumAct(k, yN) / all(yN)) * 100, sh0: (sumAct(k, y0) / all(y0)) * 100,
+    peak: Math.max(...years.map((y) => sumAct(k, y))), peakY: years.reduce((a, y) => (sumAct(k, y) > sumAct(k, a) ? y : a), years[0]) }));
+  root.append(...section(`How the mix changed, ${y0} to ${yN}`, 'Sums across the five banks. Underwriting swings with markets (2021 was a record for equity issuance, 2022 the slump); advisory follows completed M&A with a lag.',
+    panels(1, h('section', { class: 'panel' }, table([
+      { label: 'Activity', get: (x) => h('span', { class: 'swname' }, h('i', { class: 'sw', style: `background:${x.c}` }), x.n) },
+      { label: String(y0), num: true, get: (x) => bnM(1)(x.v0) }, { label: String(yN), num: true, get: (x) => bnM(1)(x.v) },
+      { label: 'Change', num: true, get: (x) => `${sg(1)((x.v - x.v0) / 1000)}B (${sg(0)(chg(x.v, x.v0))}%)`, tone: (x) => tone(x.v - x.v0) },
+      { label: `Share ${y0}`, num: true, get: (x) => pc(1)(x.sh0) }, { label: `Share ${yN}`, num: true, get: (x) => pc(1)(x.sh) },
+      { label: 'Peak year', num: true, get: (x) => `${x.peakY} (${bnM(1)(x.peak)})` },
+    ], actRows)))));
+  // 3. markets revenue
+  const mkYears = years;
+  const mk = (k, y) => { const v = IB_BANKS.map((bk) => ser(bk, k)[y]); return v.every((x) => x != null) ? v.reduce((a, c) => a + c, 0) : null; };
+  root.append(...section('Markets (sales and trading) revenue', 'Revenue from making markets and financing clients in bonds, currencies, commodities and shares, as each bank reports it. Trading revenue is shown with investment banking because the FT and the banks group them; it is net revenue, not fees.'));
+  const pMk = panel('Five-bank markets revenue, $ billions', srcB);
+  const pMkB = panel(`Markets revenue by bank, ${yN}, $ billions`, srcB);
+  root.append(panels(2, pMk.node, pMkB.node));
+  const mkCol = [P[0], P[2]];
+  [pMk, pMkB].forEach((p) => p.head.after(legend(IB_MK.map(([, n], i) => ({ name: n, color: mkCol[i], box: true })))));
+  barChart(pMk.body, { cats: mkYears.map(String), stacked: true, series: IB_MK.map(([k, n], i) => ({ name: n, color: mkCol[i], values: Object.fromEntries(mkYears.map((y) => [String(y), mk(k, y) / 1000])) })), yFmt: (v) => `$${v.toFixed(0)}B`, label: 'Five-bank markets revenue' });
+  const mOrder = IB_BANKS.slice().sort((a, c) => (ser(c, 'fic')[yN] + ser(c, 'eqm')[yN]) - (ser(a, 'fic')[yN] + ser(a, 'eqm')[yN]));
+  barChart(pMkB.body, { cats: mOrder.map((bk) => IB_TINY[bk]), stacked: true, series: IB_MK.map(([k, n], i) => ({ name: n, color: mkCol[i], values: Object.fromEntries(mOrder.map((bk) => [IB_TINY[bk], ser(bk, k)[yN] / 1000])) })), yFmt: (v) => `$${v.toFixed(0)}B`, label: 'Markets revenue by bank' });
+  root.append(chartGrid(IB_MK.map(([k, n]) => ({ title: `${n} revenue by bank, $ billions a year`, src: srcB, freq: 'y', yFmt: (v) => `$${v.toFixed(0)}B`, tipFmt: (v) => `$${v.toFixed(2)}B`,
+    series: IB_BANKS.map((bk) => ({ name: IB_SHORT[bk], color: bankCol[bk], points: yPts(ser(bk, k)) })) })), null).node);
+  // 4. deal volumes credited
+  const VOLS = [['cmp', 'Completed M&A'], ['ann', 'Announced M&A'], ['eqo', 'Equity and equity-related offerings'], ['dbo', 'Debt offerings']];
+  const volCol = { GS: bankCol.GS, MS: bankCol.MS };
+  root.append(...section('Deal volumes credited to Goldman Sachs and Morgan Stanley', 'Each firm prints the value of deals credited to it in its 10-K: Goldman Sachs from Dealogic, Morgan Stanley from LSEG (formerly Refinitiv). Credit for a deal goes in full to every adviser or bookrunner, so volumes of different firms overlap and do not add up to the market. Morgan Stanley does not report announced M&A. Values are as each firm last reported them; league-table providers revise past years.'));
+  root.append(chartGrid(VOLS.map(([k, n]) => ({ title: `${n}, $ billions a year`, src: `${SRC.tenk} (data: Dealogic for Goldman Sachs, LSEG for Morgan Stanley) · Reported`, freq: 'y', yFmt: bt, tipFmt: (v) => `$${v.toFixed(0)}B`,
+    series: ['GS', 'MS'].filter((bk) => (I[bk].series[k] || []).length).map((bk) => ({ name: IB_SHORT[bk], color: volCol[bk], points: (I[bk].series[k] || []).map(([y, v]) => [Date.UTC(y, 11, 31), v]) })) })), null).node);
+  // 5. definitions and checks
+  root.append(...section('Definitions and checks', null, bullet([
+    'Each bank\'s figures come from the investment banking and markets tables in its 10-K. Each 10-K shows three years (Bank of America\'s two); when a later 10-K restates a year, the restated figure is used.',
+    'JPMorgan: firmwide investment banking fees; debt underwriting includes loan syndication fees. Markets revenue is Fixed Income Markets and Equity Markets of the Corporate and Investment Bank.',
+    'Goldman Sachs: from 2019 its 10-K splits Global Markets into FICC and Equities, each including financing revenue; 2016 Equities includes commissions and fees and securities services, as reported under the older segments.',
+    'Morgan Stanley: Institutional Securities advisory, equity underwriting and fixed income underwriting; sales and trading is Equity and Fixed income net revenues.',
+    'Bank of America: gross investment banking fees for the whole company, before self-led deal deductions; debt issuance includes loan syndication. Markets revenue is sales and trading revenue, including net DVA.',
+    'Citi: from 2023 the Banking segment\'s investment banking fees; earlier years are as last reported before the 2023 to 2024 reorganisation, so the series has a definition break between 2022 and 2023.',
+    `Cross-checks: five-bank fees for ${yN} total ${bnM(1)(all(yN))}. JPMorgan's 2021 fees of ${bnM(2)(tot('JPM', 2021))} and Morgan Stanley's of ${bnM(2)(tot('MS', 2021))} match the totals in their 2021 earnings releases ($13.4 billion and $10.3 billion).`,
+    `Wells Fargo is left out because it reports investment banking fees only as a single total. The figures cover the full year; ${yN + 1} figures appear when the 10-Ks are filed each February.`,
+  ])));
 }

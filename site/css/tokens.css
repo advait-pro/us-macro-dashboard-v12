@@ -24,8 +24,9 @@
   --color-accent: oklch(83% 0.095 62); --color-accent-ink: oklch(19% 0.035 60); --color-accent-soft: oklch(30% 0.05 62); --color-focus: oklch(83% 0.095 62);
   --color-cool: oklch(77% 0.10 274); --color-cool-soft: oklch(30% 0.05 274);
   --color-ok: oklch(76% 0.13 150); --color-ok-soft: oklch(26% 0.04 150); --color-bad: oklch(72% 0.15 28); --color-bad-soft: oklch(27% 0.05 28);
-  --series-1: oklch(77% 0.10 274); --series-2: oklch(89% 0.05 274); --series-3: oklch(62% 0.12 274); --series-4: oklch(74% 0.06 220);
-  --series-ref: oklch(52% 0.016 262);
+  /* distinct hues, not shades of one hue: on a dark ground shades of one colour are hard to tell apart */
+  --series-1: oklch(77% 0.12 262); --series-2: oklch(85% 0.11 195); --series-3: oklch(72% 0.17 318); --series-4: oklch(84% 0.14 122);
+  --series-ref: oklch(60% 0.016 262);
   --heat-0: oklch(24% 0.03 274); --heat-1: oklch(34% 0.06 274); --heat-2: oklch(46% 0.09 274); --heat-3: oklch(60% 0.11 274); --heat-4: oklch(76% 0.10 274);
   --heat-text-dark: oklch(15% 0.02 268);
   --shadow-card: none;

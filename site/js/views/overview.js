@@ -17,7 +17,8 @@ export function liveCells(live, keys = LIVE) {
     const isYield = q.unit === '%';
     const d = q.prev !== null ? q.price - q.prev : null;
     const deltaText = d === null ? null : isYield ? `${d >= 0 ? '+' : '−'}${Math.abs(d * 100).toFixed(1)} bp today` : `${d >= 0 ? '+' : '−'}${Math.abs(d / q.prev * 100).toFixed(2)}% today`;
-    const cell = readingCell({ label, value: f(q.price), delta: d, deltaText, when: q.time ? `${q.time.slice(5, 10).replace('-', '/')} ${q.time.slice(11)} ET` : null });
+    const con = /, (\w{3} \d{4}) contract$/.exec(q.name || '');
+    const cell = readingCell({ label: con ? `${label} (${con[1].replace(/ \d\d(\d\d)$/, " '$1")})` : label, value: f(q.price), delta: d, deltaText, when: q.time ? `${q.time.slice(5, 10).replace('-', '/')} ${q.time.slice(11)} ET` : null });
     const sp = h('div', { class: 'spark' });
     cell.append(sp);
     requestAnimationFrame(() => sparkline(sp, q.path.map((p) => p[1])));
@@ -173,7 +174,7 @@ function chapters(m, f, live, sep, outlook) {
       tp ? `Investors also demand ${fmt.pct(tp[1], 2)} a year extra to lock money up for ten years rather than roll short bills (the term premium). That is higher than on ${tpPct}% of days in the past ten years${tpPct > 90 ? ', a sign bond buyers want more pay for risk' : ''}.` : ''],
     link: ['#rates?s=yields', 'Rates'],
     curve: nowC ? { cats: TLAB, series: [
-      ...moves.slice().reverse().map((x, i) => ({ name: `${x.lab} ago`, color: ['var(--series-ref)', 'var(--series-3)', 'var(--series-1)'][i], values: x.curve, dash: i === 0, thin: true })),
+      ...moves.slice().reverse().map((x, i) => ({ name: `${x.lab} ago`, color: ['var(--series-ref)', 'var(--series-3)', 'var(--series-1)'][i], values: x.curve, thin: true })),
       { name: fmt.date(tEnd), color: 'var(--color-accent)', values: nowC, dots: true }] } : null });
 
   // energy

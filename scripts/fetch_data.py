@@ -39,6 +39,7 @@ import common as C
 import sep as SEP  # noqa: E402
 import demo as DEMO  # noqa: E402
 import banking as BANK  # noqa: E402
+import oilgas as OG  # noqa: E402
 from common import log, http_get, get_json, clean  # noqa: E402
 
 TODAY = dt.date.today()
@@ -567,9 +568,24 @@ def business_days_before(d, n):
     return d
 
 
+def last_business_day(y, m):
+    d = dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= dt.timedelta(days=1)
+    return d
+
+
 def front_month(mkt, d):
     """The contract month that is front month on date d (exchange holidays ignored, so rarely off by a day)."""
     y, m = d.year, d.month
+    if mkt in ('brent', 'rbob'):
+        # Brent: trading ends on the last business day of the second month before delivery;
+        # RBOB: on the last business day of the month before delivery
+        lag = 2 if mkt == 'brent' else 1
+        if d > last_business_day(y, m):
+            y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+        t = y * 12 + (m - 1) + lag
+        return t // 12, t % 12 + 1
     for _ in range(3):
         ny, nm = (y, m + 1) if m < 12 else (y + 1, 1)  # delivery month candidate
         if mkt == 'wti':
@@ -1013,6 +1029,8 @@ SOURCES = [
     ('Census', 'US Census Bureau: Annual Survey of State Government Finances and international trade', 'https://www.census.gov'),
     ('Demographics', 'Census Bureau population estimates (state totals, births, migration, single-year age, 2000 onwards), 2020 gazetteer land area and 2010/2020 urban counts; CDC/NCHS state life tables (life expectancy, 2018 onwards); via FRED: Census CPS median household income, SAIPE poverty, ACS educational attainment, BLS LAUS participation and BLS CES jobs by supersector', 'https://www.census.gov/programs-surveys/popest.html'),
     ('Banking', 'FDIC call reports for all insured banks (BankFind Suite API); FDIC national deposit rates, Fed H.8 bank credit, G.19 revolving credit and card APRs, delinquency and charge-off rates, the senior loan officer survey, Philadelphia Fed large-bank card data and FHFA house prices, via FRED; New York Fed Household Debt and Credit report; CFPB Consumer Credit Trends and the 2025 credit card market report; HMDA data browser; FHFA National Mortgage Database', 'https://banks.data.fdic.gov/'),
+    ('Investment banking', 'Annual reports (10-K) of JPMorgan Chase, Goldman Sachs, Morgan Stanley, Bank of America and Citigroup on SEC EDGAR: investment banking fees by activity, markets revenue, and the deal volumes Goldman Sachs (from Dealogic) and Morgan Stanley (from LSEG) report as credited to them', 'https://www.sec.gov/edgar/search/'),
+    ('Oil and gas', 'EIA: spot prices, weekly petroleum and gas storage reports, monthly production, imports and exports by country, refinery capacity report, refinery utilisation, PADD pipeline movements, company-level crude imports, U.S. crude oil and natural gas proved reserves, Short-Term Energy Outlook regional production, Drilling Productivity Report (to June 2024), U.S. liquefaction capacity, state-to-state gas pipeline capacity and EIA public map layers; Census Gazetteer files for place locations; Pennsylvania DEP oil and gas production reports for well-level data', 'https://www.eia.gov/'),
     ('Outlook', 'Bank 2027 outlooks: compiled by hand from public summaries and press coverage of each bank\'s published outlook; links on the 2027 outlook tab', 'https://advait-pro.github.io/us-macro-mindmap/#outlook?s=houses'),
 ]
 
@@ -1039,10 +1057,36 @@ def build_status():
 
 
 # ---------------------------------------------------------------------------
+def build_oil(offline=False):
+    """Industries > Oil & gas: market and industry data, the infrastructure map, PA well curves."""
+    import time
+    import oilgas_geo as GEO
+    import oilgas_wells as WELLS
+    o = OG.build(offline)
+    if o and o.get('market'):
+        C.write_json('oilgas.json', o)
+    # Map layers: EIA's public shapefiles change once a year at most, so rebuild monthly.
+    # (A fresh checkout resets file times, so the build date is stored inside the file.)
+    prev = C.read_json('oilgas-map.json') or {}
+    if not offline and (time.time() - prev.get('built_ts', 0) > 30 * 86400 or not prev.get('crude')):
+        try:
+            g = GEO.build()
+            if g.get('crude') and g.get('states'):
+                g['built_ts'] = int(time.time())
+                C.write_json('oilgas-map.json', g)
+                log('Oil & gas', 'map layers', 'ok')
+        except Exception as e:
+            log('Oil & gas', 'map layers', 'STALE', f'{type(e).__name__}: {e}')
+    cache = WELLS.update(max_new=4, offline=offline)
+    w = WELLS.build(cache)
+    if w:
+        C.write_json('oilgas-wells.json', w)
+
+
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
-    ap.add_argument('--only', default='', help='comma-separated: fred,treasury,sep,futures,states,trade,energy,demo,bank')
+    ap.add_argument('--only', default='', help='comma-separated: fred,treasury,sep,futures,states,trade,energy,demo,bank,oil')
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
@@ -1088,6 +1132,8 @@ def main():
         b = BANK.build(a.offline, FRED_API_KEY)
         if b and b.get('fdic'):
             C.write_json('banking.json', b)
+    if run('oil'):
+        build_oil(a.offline)
     build_status()
     C.write_log()
     failed = [f'{k} {n}' for _, k, n, s, _ in C.LOG if s == 'FAILED']

@@ -28,6 +28,7 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 import common as C
+import ib as IB
 from common import log, http_get
 
 CACHE = os.path.join(C.ARCH, 'bank_cache.json')
@@ -42,7 +43,9 @@ FDIC_FIELDS = ['ASSET', 'LNLSGR', 'LNRE', 'LNRERES', 'LNRELOC', 'LNRECONS', 'LNR
                'ERNAST', 'EQ', 'FREPP', 'OTHBRF', 'SUBND', 'LNATRES', 'P3LNLS', 'P9LNLS', 'NALNLS',
                'P3CRCD', 'P9CRCD', 'NTCRCDQ',
                'ILNDOMQ', 'ILNFORQ', 'EDEPDOMQ', 'EDEPFORQ', 'EINTXQ', 'NIMQ', 'NONIIQ', 'NONIXQ', 'ELNATQ',
-               'NETINCQ', 'NTLNLSQ']
+               'NETINCQ', 'NTLNLSQ',
+               # noninterest income detail
+               'IFIDUCQ', 'ISERCHGQ', 'IGLTRDQ', 'IINVFEEQ', 'IVENCAPQ', 'ISERFEEQ', 'ISECZQ', 'IINSCOMQ', 'IINSUNDQ']
 
 FRED = {
     # FDIC national rates (monthly, April 2021 onward under the current method)
@@ -148,6 +151,14 @@ def build_fdic(rows):
     put('nonacc', lambda x: g(x, 'NALNLS'))
     put('nii', lambda x: g(x, 'NIMQ'))
     put('nonii', lambda x: g(x, 'NONIIQ'))
+    # noninterest income by source; 'other' is the remainder (net gains on sales of loans and assets, card and other fees)
+    put('ni_fid', lambda x: g(x, 'IFIDUCQ'))
+    put('ni_svc', lambda x: g(x, 'ISERCHGQ'))
+    put('ni_trd', lambda x: g(x, 'IGLTRDQ'))
+    put('ni_ib', lambda x: g(x, 'IINVFEEQ'))
+    put('ni_srv', lambda x: g(x, 'ISERFEEQ') + g(x, 'ISECZQ'))
+    put('ni_ins', lambda x: g(x, 'IINSCOMQ') + g(x, 'IINSUNDQ'))
+    put('ni_oth', lambda x: g(x, 'NONIIQ') - sum(g(x, k) for k in ['IFIDUCQ', 'ISERCHGQ', 'IGLTRDQ', 'IINVFEEQ', 'IVENCAPQ', 'ISERFEEQ', 'ISECZQ', 'IINSCOMQ', 'IINSUNDQ']))
     put('nonix', lambda x: g(x, 'NONIXQ'))
     put('prov', lambda x: g(x, 'ELNATQ'))
     put('netinc', lambda x: g(x, 'NETINCQ'))
@@ -515,5 +526,10 @@ def build(offline=False, key=''):
     out['cfpb'] = weekly(cache, 'cfpb', cfpb, offline)
     out['nmdb'] = weekly(cache, 'nmdb', nmdb, offline)
     out['hmda'] = weekly(cache, 'hmda', lambda: hmda(cache), offline)
+    try:
+        out['ib'] = IB.build(IB.update(offline))
+    except Exception as e:
+        log('Banking', 'IB detail (SEC 10-K)', 'STALE', f'{type(e).__name__}: {e}')
+        out['ib'] = (prev or {}).get('ib')
     save_cache(cache)
     return out

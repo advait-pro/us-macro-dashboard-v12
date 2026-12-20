@@ -55,12 +55,25 @@ def tz_time(ts, gmt):
 def main():
     C.QUIET = '--quiet' in sys.argv
     live = {'generated': C.now_utc().isoformat(timespec='seconds'), 'quotes': {}, 'curves': {}}
+    # Futures: quote the named front-month contract, not Yahoo's rolling symbol. The rolling symbol can move
+    # to the next contract early while its "previous close" still belongs to the old one, which makes the
+    # daily change mix two contracts. A named contract's previous close is always its own.
+    from fetch_data import front_month  # noqa: E402
+    today = dt.date.today()
+    named, label = {}, {}
+    for gen, (mkt, root) in {'CL=F': ('wti', 'CL'), 'BZ=F': ('brent', 'BZ'), 'NG=F': ('ng', 'NG'), 'RB=F': ('rbob', 'RB')}.items():
+        y, m = front_month(mkt, today)
+        named[gen] = f'{root}{MONTH_CODES[m - 1]}{str(y)[2:]}.NYM'
+        label[gen] = dt.date(y, m, 1).strftime('%b %Y')
     try:
-        data = spark(list(QUOTES))
+        data = spark(list(QUOTES) + list(named.values()))
         for sym, (key, name, unit) in QUOTES.items():
-            r = data.get(sym)
+            r = data.get(named.get(sym)) if named.get(sym) in data else data.get(sym)
             if not r:
                 continue
+            if sym in named and named[sym] in data:
+                name = f"{name.split(',')[0]}, {label[sym]} contract"
+                sym = named[sym]
             m = r.get('meta') or {}
             price = m.get('regularMarketPrice')
             prev = m.get('chartPreviousClose') or m.get('previousClose')
@@ -75,8 +88,6 @@ def main():
     except Exception as e:
         log('Live', 'quotes', 'FAILED', f'{type(e).__name__}: {e}')
 
-    today = dt.date.today()
-    from fetch_data import front_month  # noqa: E402
     for mkt, root in CURVES.items():
         first = '%04d-%02d' % front_month(mkt, today) if mkt in ('wti', 'ng') else ''
         syms, labels = [], {}

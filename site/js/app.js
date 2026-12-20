@@ -15,8 +15,9 @@ import * as outlook from './views/outlook.js';
 import * as overlay from './views/overlay.js';
 import * as guide from './views/guide.js';
 import * as banking from './views/banking.js';
+import * as oilgas from './views/oilgas.js';
 
-const VIEWS = { overview, outlook, economy, fiscal, states, demographics, energy, rates, liquidity, external, banking, overlay, guide, sources };
+const VIEWS = { overview, outlook, economy, fiscal, states, demographics, energy, rates, liquidity, external, banking, oilgas, overlay, guide, sources };
 const main = document.getElementById('main');
 
 // ---- URL state: #view?key=value&key=value ----
