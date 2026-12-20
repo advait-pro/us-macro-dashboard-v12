@@ -21,6 +21,7 @@ const METRICS = {
   dommig: { label: 'Net domestic migration per 1,000 residents', short: 'Domestic migration', f: signed(1), diverging: [-4, -1, 1, 4], change: 'pts', cu: ' per 1,000', src: 'Census Bureau population estimates (components of change)', about: 'People moving in from other states minus people moving out to other states, in the year to July 1, per 1,000 residents. Published from 2011.' },
   intlmig: { label: 'Net international migration per 1,000 residents', short: 'International migration', f: signed(1), change: 'pts', cu: ' per 1,000', src: 'Census Bureau population estimates (components of change)', about: 'Arrivals from abroad minus departures, in the year to July 1, per 1,000 residents. Published from 2011.' },
   medage: { label: 'Median age, years', short: 'Median age', words: ['older', 'younger', 'rise'], f: (v) => v.toFixed(1), change: 'pts', cu: ' years', src: 'Census Bureau population estimates by age', about: 'Half the population is older than this and half younger. Civilian population.' },
+  life: { label: 'Life expectancy at birth, years', short: 'Life expectancy', words: ['longer', 'shorter', 'rise'], cu: ' years', f: (v) => v.toFixed(1), change: 'pts', src: 'CDC National Center for Health Statistics, state life tables', about: 'How long a baby born that year would live if death rates stayed as they were that year. CDC publishes state figures from 2018 to 2021 so far; the drop in 2020 and 2021 is mostly COVID-19, plus drug overdoses. A state figure for children per woman (the total fertility rate) is not published in a form this site can fetch, so the Fertility measure here is births per 1,000 women aged 15 to 44.' },
   working: { label: 'Working-age share (15 to 64), %', short: 'Working age', f: pc(1), change: 'pts', src: 'Census Bureau population estimates by age', about: 'People aged 15 to 64 as a share of all residents, the usual international definition of working age.' },
   old: { label: 'Aged 65 and over, % of residents', short: '65 and over', f: pc(1), change: 'pts', src: 'Census Bureau population estimates by age', about: 'People aged 65 and over as a share of all residents.' },
   young: { label: 'Children under 15, % of residents', short: 'Under 15', f: pc(1), change: 'pts', src: 'Census Bureau population estimates by age', about: 'Children under 15 as a share of all residents.' },
@@ -38,7 +39,7 @@ const METRICS = {
 
 const PAGES = {
   population: { intro: 'Where Americans live and how that is shifting: each state\'s population and share of the total, how fast it is growing, how crowded it is, and how many people move in from other states.', metrics: ['share', 'pop', 'growth', 'density', 'dommig', 'intlmig'] },
-  age: { intro: 'How old each state is and how fast it is ageing: median age, the working-age share, older and younger residents, and how many babies are born.', metrics: ['medage', 'working', 'old', 'young', 'oadr', 'gfr', 'birthrate'], ages: true },
+  age: { intro: 'How old each state is and how fast it is ageing: median age, life expectancy, the working-age share, older and younger residents, and how many babies are born.', metrics: ['medage', 'life', 'working', 'old', 'young', 'oadr', 'gfr', 'birthrate'], ages: true },
   income: { intro: 'What households earn, how many people are poor, and how many take part in the labour market.', metrics: ['incR', 'inc', 'pov', 'lfpr'] },
   education: { intro: 'How much schooling adults have, and how much of each state lives in towns and cities.', metrics: ['ba', 'hs', 'urban'] },
 };
@@ -147,7 +148,7 @@ function explorer(root, d, names, page, params, setParam) {
         h('span', { class: 'when' }, firstCh != null ? `${M.f(first[2])} in ${base}: ${say(firstCh)}` : `no figure for ${base}`)),
       h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, `Highest, ${year}`), h('span', { class: 'reading' }, M.f(rows[0].v)), h('span', { class: 'when' }, names[rows[0].c])),
       h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, `Lowest, ${year}`), h('span', { class: 'reading' }, M.f(rows[rows.length - 1].v)), h('span', { class: 'when' }, names[rows[rows.length - 1].c])),
-      byCh.length ? h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, `Biggest ${riseW}, ${base} to ${year}`), h('span', { class: 'reading' }, cf(byCh[0].ch)),
+      byCh.length ? h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, `${byCh[0].ch < 0 ? 'Smallest fall' : `Biggest ${riseW}`}, ${base} to ${year}`), h('span', { class: 'reading' }, M.change === 'pct' ? cf(byCh[0].ch) : [signed(M.cd ?? (metric === 'share' ? 2 : 1))(byCh[0].ch), h('small', { class: 'unit' }, M.cu ?? (pctUnit ? ' pts' : ''))]),
         h('span', { class: 'when' }, `${names[byCh[0].c]}: ${fromTo(byCh[0].b, byCh[0].v)}`)) : null);
     // map
     const all = codes.flatMap((c) => years.map((y) => val(c, y)));

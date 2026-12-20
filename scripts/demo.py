@@ -250,6 +250,38 @@ def urban():
     return out
 
 
+# CDC/NCHS state life tables, one dataset a year (life expectancy at birth, both sexes)
+CDC_LE = {'2018': 'a5a8-jsrq', '2019': 'ncvk-7amm', '2020': 'ss2j-8ajj', '2021': 'it4f-frdc'}
+US_LE = {'2020': 77.0, '2021': 76.4}  # NCHS national figures (Data Briefs 427 and 456); the 2020-21 state files have no US row
+NAMES = {'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'California': 'CA', 'Colorado': 'CO', 'Connecticut': 'CT',
+         'Delaware': 'DE', 'District of Columbia': 'DC', 'Florida': 'FL', 'Georgia': 'GA', 'Hawaii': 'HI', 'Idaho': 'ID', 'Illinois': 'IL',
+         'Indiana': 'IN', 'Iowa': 'IA', 'Kansas': 'KS', 'Kentucky': 'KY', 'Louisiana': 'LA', 'Maine': 'ME', 'Maryland': 'MD',
+         'Massachusetts': 'MA', 'Michigan': 'MI', 'Minnesota': 'MN', 'Mississippi': 'MS', 'Missouri': 'MO', 'Montana': 'MT',
+         'Nebraska': 'NE', 'Nevada': 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY',
+         'North Carolina': 'NC', 'North Dakota': 'ND', 'Ohio': 'OH', 'Oklahoma': 'OK', 'Oregon': 'OR', 'Pennsylvania': 'PA',
+         'Rhode Island': 'RI', 'South Carolina': 'SC', 'South Dakota': 'SD', 'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT',
+         'Vermont': 'VT', 'Virginia': 'VA', 'Washington': 'WA', 'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY',
+         'United States': 'US'}
+
+
+def life_expectancy():
+    out = {}
+    for y, ds in CDC_LE.items():
+        rows = json.loads(http_get(f'https://data.cdc.gov/resource/{ds}.json?$limit=500', timeout=60))
+        for r in rows:
+            if r.get('sex') != 'Total':
+                continue
+            st = NAMES.get((r.get('state') or r.get('area') or '').strip())
+            v = r.get('leb') or r.get('le')
+            if st and v:
+                out.setdefault(st, {})[y] = float(v)
+        out.setdefault('US', {})
+        if y not in out['US'] and y in US_LE:
+            out['US'][y] = US_LE[y]
+        log('Demographics', f'CDC life expectancy {y}', 'ok', f'{sum(1 for k in out if y in out[k])} areas')
+    return out
+
+
 AGE_BANDS = [('0-14', 0, 14), ('15-24', 15, 24), ('25-44', 25, 44), ('45-64', 45, 64), ('65-79', 65, 79), ('80+', 80, 85)]
 
 
@@ -295,6 +327,11 @@ def build(offline=False, key=''):
     except Exception as e:
         log('Demographics', 'urban share', 'FAILED', f'{type(e).__name__}: {e}')
         U = {}
+    try:
+        LE = life_expectancy()
+    except Exception as e:
+        log('Demographics', 'CDC life expectancy', 'FAILED', f'{type(e).__name__}: {e}')
+        LE = (C.read_json('demo.json') or {}).get('metrics', {}).get('life', {})  # keep the last good copy
 
     # population: FRED (Census, thousands) for 2000-2009 where the files do not reach, the files after
     for st in ABBR:
@@ -358,6 +395,9 @@ def build(offline=False, key=''):
                 put(grp, st, y, v, nd)
     for k in ('ba', 'hs'):  # FRED's national ACS line stopped in 2012; show states only
         metrics.get(k, {}).pop('US', None)
+    for st, ys in LE.items():
+        for y, v in ys.items():
+            put('life', st, y, v, 1)
     for st, ys in U.items():
         for y, v in ys.items():
             put('urban', st, y, v, 1)

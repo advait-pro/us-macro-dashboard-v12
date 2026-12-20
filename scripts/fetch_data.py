@@ -999,7 +999,7 @@ SOURCES = [
     ('Futures', 'NYMEX futures curves via Yahoo Finance, daily closes (unofficial)', 'https://finance.yahoo.com'),
     ('EIA', 'US Energy Information Administration: Monthly Energy Review and NYMEX front-month history', 'https://www.eia.gov/opendata/'),
     ('Census', 'US Census Bureau: Annual Survey of State Government Finances and international trade', 'https://www.census.gov'),
-    ('Demographics', 'Census Bureau population estimates (state totals, births, migration, single-year age, 2000 onwards), 2020 gazetteer land area and 2010/2020 urban counts; via FRED: Census CPS median household income, SAIPE poverty, ACS educational attainment, BLS LAUS participation and BLS CES jobs by supersector', 'https://www.census.gov/programs-surveys/popest.html'),
+    ('Demographics', 'Census Bureau population estimates (state totals, births, migration, single-year age, 2000 onwards), 2020 gazetteer land area and 2010/2020 urban counts; CDC/NCHS state life tables (life expectancy, 2018 onwards); via FRED: Census CPS median household income, SAIPE poverty, ACS educational attainment, BLS LAUS participation and BLS CES jobs by supersector', 'https://www.census.gov/programs-surveys/popest.html'),
     ('Outlook', 'Bank 2027 outlooks: compiled by hand from public summaries and press coverage of each bank\'s published outlook; links on the 2027 outlook tab', 'https://advait-pro.github.io/us-macro-mindmap/#outlook?s=houses'),
 ]
 
