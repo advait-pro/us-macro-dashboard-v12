@@ -12,7 +12,8 @@ const median = (xs) => { const a = xs.filter((x) => x != null).sort((p, q) => p 
 
 function fmtFor(meta) {
   const d = meta.dec;
-  if (meta.unit === '%') return (v) => `${v.toFixed(d)}%`;
+  // round half up (2.55 shows as 2.6, not 2.5 from the float's binary form)
+  if (meta.unit === '%') return (v) => `${(Math.round((v + 1e-9) * 10 ** d) / 10 ** d).toFixed(d)}%`;
   if (meta.unit === '$/oz' || meta.unit === '$/bbl') return (v) => `$${fmt.num(Math.round(v))}`;
   return (v) => fmt.num(Math.round(v));
 }
