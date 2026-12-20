@@ -1,6 +1,6 @@
 import { h } from './charts.js';
 import { load } from './data.js';
-import { GOATCOUNTER_CODE, LIVE_POLL_MINUTES, AUTHOR, AUTHOR_LINK, AUTHOR_LINK_TEXT } from './config.js';
+import { GOATCOUNTER_CODE, LIVE_POLL_MINUTES, AUTHOR, AUTHOR_LINK, AUTHOR_LINK_TEXT, SUBSTACK } from './config.js';
 import * as overview from './views/overview.js';
 import * as economy from './views/economy.js';
 import * as fiscal from './views/fiscal.js';
@@ -116,6 +116,7 @@ async function footer() {
     h('a', { href: AUTHOR_LINK, target: '_blank', rel: 'noopener' }, AUTHOR_LINK_TEXT));
   const mid = h('span', { class: 'foot-src' }, 'Public data from FRED, BLS, BEA, Census, the Federal Reserve, US Treasury and EIA; market quotes via Yahoo Finance; bank outlooks from public summaries. Not investment advice.');
   const right = h('span', { id: 'visits' });
+  left.append(h('button', { type: 'button', class: 'btn foot-sub', onclick: () => subscribe.open('footer') }, 'Subscribe'));
   foot.replaceChildren(left, mid, right);
   if (!GOATCOUNTER_CODE) return;
   const base = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
@@ -130,6 +131,44 @@ async function footer() {
     }
   } catch (e) { /* counter is optional */ }
 }
+
+// ---- Substack subscribe pop-up ----
+// Shown once a visitor has spent real time on the site (45 seconds, or a third page), never in the first
+// visit's opening seconds; dismissed, it stays away for three weeks, and for a year after a click on
+// Subscribe. The footer button opens it any time. The form itself is Substack's own embed, so the site
+// never sees an email address.
+const subscribe = (() => {
+  const KEY = 'sub-pop';
+  let dlg = null;
+  const quietUntil = () => { try { return +(localStorage.getItem(KEY) || 0); } catch (e) { return 0; } };
+  const quiet = (days) => { try { localStorage.setItem(KEY, String(Date.now() + days * 864e5)); } catch (e) { /* private mode */ } };
+  const build = () => {
+    dlg = h('dialog', { class: 'sub-pop', 'aria-labelledby': 'sub-title' },
+      h('button', { type: 'button', class: 'sub-close', 'aria-label': 'Close', onclick: () => close() }, '×'),
+      h('p', { class: 'sub-kicker' }, AUTHOR),
+      h('h2', { id: 'sub-title', tabindex: '-1', autofocus: true }, 'Get the read on US macro by email'),
+      h('p', { class: 'sub-text' }, 'What moved in growth, jobs, inflation, rates and energy, and why it matters. Free; unsubscribe any time.'),
+      h('iframe', { src: `${SUBSTACK}/embed`, title: 'Subscribe on Substack', class: 'sub-frame', loading: 'lazy', scrolling: 'no' }),
+      h('p', { class: 'sub-alt' }, 'Form not loading? ', h('a', { href: `${SUBSTACK}/subscribe`, target: '_blank', rel: 'noopener', onclick: () => quiet(365) }, 'Subscribe on Substack'), '.'));
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); // Esc
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); }); // tap outside the card
+    document.body.append(dlg);
+    // a click inside the Substack frame shows up as the page losing focus to it: count that as subscribing
+    addEventListener('blur', () => { if (dlg.open && document.activeElement?.classList.contains('sub-frame')) quiet(365); });
+  };
+  const close = () => { if (dlg?.open) dlg.close(); if (quietUntil() < Date.now() + 864e5) quiet(21); };
+  const open = (why) => {
+    if (!dlg) build();
+    if (dlg.open) return;
+    dlg.showModal();
+    try { window.goatcounter?.count?.({ path: `subscribe-popup-${why}`, event: true }); } catch (e) { /* optional */ }
+  };
+  const auto = () => { if (Date.now() > quietUntil() && !document.querySelector('dialog[open]')) open('auto'); };
+  let pages = 0;
+  addEventListener('hashchange', () => { if (++pages === 2) setTimeout(auto, 4000); });
+  setTimeout(auto, 45000);
+  return { open };
+})();
 
 // ---- menu on small screens ----
 function menu() {

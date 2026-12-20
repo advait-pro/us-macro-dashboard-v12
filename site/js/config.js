@@ -12,3 +12,4 @@ export const LIVE_POLL_MINUTES = 5;
 export const AUTHOR = 'Advait Date, CFA';
 export const AUTHOR_LINK = 'https://advaitdate.substack.com/';
 export const AUTHOR_LINK_TEXT = 'Substack';
+export const SUBSTACK = 'https://advaitdate.substack.com'; // the subscribe pop-up embeds this publication's sign-up form
