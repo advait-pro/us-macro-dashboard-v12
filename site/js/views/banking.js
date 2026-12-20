@@ -391,7 +391,7 @@ function cards(root, ctx) {
   void g; void f;
   const cr = b.cfpbReport || {};
   const fees = panel('What cardholders paid in interest and fees, $ billions', 'CFPB, The Consumer Credit Card Market (2025)');
-  root.append(...section('Interest and fees', 'The CFPB reports these every two years from the largest issuers\' data.', panels(1, fees.node)));
+  root.append(...section('Interest and fees', 'The CFPB reports these every two years from the largest issuers\' data. These figures are from its 2025 report and are entered by hand, as the CFPB publishes them only in the report; the next edition is expected in 2027.', panels(1, fees.node)));
   fees.head.after(legend([{ name: '2022', color: C.ref, box: true }, { name: '2024', color: C.s1, box: true }]));
   barChart(fees.body, { cats: ['Interest charged', 'All fees', 'Late fees'], series: [
     { name: '2022', color: C.ref, values: { 'Interest charged': cr.interest?.['2022'], 'All fees': cr.fees?.['2022'] } },
