@@ -37,6 +37,7 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          FDIC_API_KEY: ${{ secrets.FDIC_API_KEY }}
         run: |
           EXTRA=""
           if [ "${{ github.event.inputs.backfill }}" = "true" ]; then EXTRA="--backfill-curves"; fi

@@ -11,6 +11,8 @@ export const SUBS = [
 
 const pct = (d = 1) => (v) => `${v.toFixed(d)}%`;
 const K = (v) => `${fmt.num(v)}K`;
+// three months against the three before, annualized
+const ann3 = (p) => p.slice(5).map(([t], i) => { const a = p[i + 3][1] + p[i + 4][1] + p[i + 5][1], b = p[i][1] + p[i + 1][1] + p[i + 2][1]; return [t, ((a / b) ** 4 - 1) * 100]; });
 
 // tile: [series id, label, format, note, custom value fn, show as year over year]
 function pages(m) {
@@ -41,10 +43,22 @@ function pages(m) {
         ['ICSA', 'Initial jobless claims', (v) => `${(v / 1000).toFixed(0)}K`, 'weekly']],
       groups: [
         ['Jobs', 'U-6 adds people working part time who want more hours and those who have stopped looking.', [
-          { title: 'Unemployment rate', src: 'BLS', freq: 'm', yFmt: pct(1), legend: true, series: [{ name: 'Unemployment (U-3)', color: C.s1, points: S(m, 'UNRATE') }, { name: 'Underemployment (U-6)', color: C.s3, points: S(m, 'U6RATE') }] },
+          { title: 'Unemployment rate', src: 'BLS', freq: 'm', span: true, yFmt: pct(1), legend: true, series: [{ name: 'Unemployment (U-3)', color: C.s1, points: S(m, 'UNRATE') }, { name: 'Underemployment (U-6)', color: C.s3, points: S(m, 'U6RATE') }] },
           { title: 'Nonfarm payrolls, monthly change', src: 'BLS', freq: 'm', yFmt: K, series: [{ name: 'Jobs added', color: C.s1, type: 'bar', points: change(S(m, 'PAYEMS')) }] },
           { title: 'Employment and participation', src: 'BLS', freq: 'm', yFmt: pct(1), legend: true, series: [{ name: 'Employed share, ages 25-54', color: C.s1, points: S(m, 'LNS12300060') }, { name: 'Participation, all 16+', color: C.s3, points: S(m, 'CIVPART') }] },
-          { title: 'Average hourly earnings, year over year', src: 'BLS', freq: 'm', yFmt: pct(1), series: [{ name: 'Earnings', color: C.s1, points: yoy(S(m, 'CES0500000003')) }] },
+        ]],
+        ['Pay and productivity', 'Pay can grow faster than prices without pushing up inflation only if output per hour grows too. Unit labor costs are pay per unit of output: wage growth minus productivity growth.', [
+          { title: 'Wage growth, year over year', src: 'BLS, Federal Reserve Bank of Atlanta', freq: 'm', span: true, yFmt: pct(1), legend: true, series: [
+            { name: 'Average hourly earnings (monthly)', color: C.s1, points: yoy(S(m, 'CES0500000003')) },
+            { name: 'Employment cost index, wages and salaries (quarterly)', color: C.accent, points: yoyQ(S(m, 'ECIWAG')) },
+            { name: 'Atlanta Fed wage tracker, same workers (3-month average)', color: C.s3, points: S(m, 'FRBATLWGT3MMAUMHWGO') }] },
+          { title: 'Labor productivity growth, nonfarm business', src: 'BLS', freq: 'q', yFmt: pct(1), zero: true, legend: true, series: [
+            { name: 'Productivity, quarter % annualized', color: C.s1, type: 'bar', points: S(m, 'PRS85006092') },
+            { name: 'Productivity, year over year', color: C.accent, points: yoyQ(S(m, 'OPHNFB')) }] },
+          { title: 'Pay, productivity and unit labor costs, year over year', src: 'BLS', freq: 'q', yFmt: pct(1), zero: true, legend: true, series: [
+            { name: 'Pay (ECI wages and salaries)', color: C.s1, points: yoyQ(S(m, 'ECIWAG')) },
+            { name: 'Output per hour', color: C.ok, points: yoyQ(S(m, 'OPHNFB')) },
+            { name: 'Unit labor costs', color: C.accent, points: yoyQ(S(m, 'ULCNFB')) }] },
         ]],
         ['Turnover and claims', 'Openings and quits fall before layoffs rise; continuing claims show how long people stay out of work.', [
           { title: 'Job openings (JOLTS)', src: 'BLS', freq: 'm', yFmt: (v) => `${(v / 1000).toFixed(1)}M`, series: [{ name: 'Openings', color: C.s1, points: S(m, 'JTSJOL') }] },
@@ -132,11 +146,22 @@ function pages(m) {
         ['Surveys', '', [
           { title: 'Regional Fed manufacturing surveys', src: 'Federal Reserve Banks of Philadelphia and New York', freq: 'm', span: true, yFmt: (v) => v.toFixed(0), zero: true, legend: true, series: [{ name: 'Philadelphia', color: C.s1, points: S(m, 'GACDFSA066MSFRBPHI') }, { name: 'Empire State (New York)', color: C.accent, points: S(m, 'GACDISA066MSFRBNY') }] },
         ]],
+        ['Business investment', 'Real nonresidential fixed investment is business spending on equipment, buildings and intellectual property (software, research) in GDP, after inflation. Core capital goods orders lead the equipment part by a few months.', [
+          { title: 'Real nonresidential fixed investment growth', src: 'BEA', freq: 'q', span: true, yFmt: pct(1), zero: true, legend: true, series: [
+            { name: 'Business investment, quarter % annualized', color: C.s1, type: 'bar', points: S(m, 'A008RL1Q225SBEA') },
+            { name: 'Business investment, year over year', color: C.accent, points: yoyQ(S(m, 'PNFIC1')) }] },
+          { title: 'Investment growth by type, quarter % annualized', src: 'BEA', freq: 'q', yFmt: pct(0), zero: true, legend: true, series: [
+            { name: 'Equipment investment', color: C.s1, points: S(m, 'Y033RL1Q225SBEA') },
+            { name: 'Intellectual property investment', color: C.accent, points: S(m, 'Y001RL1Q225SBEA') },
+            { name: 'Structures investment', color: C.s3, points: S(m, 'A009RL1Q225SBEA') }] },
+          { title: 'Real nonresidential fixed investment, level', src: 'BEA', freq: 'q', yFmt: (v) => `$${(v / 1000).toFixed(1)}T`, series: [{ name: '2017 dollars, annual rate', color: C.s1, points: S(m, 'PNFIC1') }] },
+        ]],
         ['Production and orders', '', [
           { title: 'Industrial production, year over year', src: 'Federal Reserve', freq: 'm', yFmt: pct(1), zero: true, series: [{ name: 'Industrial production', color: C.s1, points: yoy(S(m, 'INDPRO')) }] },
           { title: 'Capacity utilization', src: 'Federal Reserve', freq: 'm', yFmt: pct(1), series: [{ name: 'Total industry', color: C.s1, points: S(m, 'TCU') }] },
-          { title: 'Core capital goods orders', src: 'Census', freq: 'm', yFmt: (v) => `$${(v / 1000).toFixed(0)}B`, series: [{ name: 'Nondefense excluding aircraft', color: C.s1, points: S(m, 'NEWORDER') }] },
-          { title: 'Durable goods orders', src: 'Census', freq: 'm', yFmt: (v) => `$${(v / 1000).toFixed(0)}B`, series: [{ name: 'All durable goods', color: C.s1, points: S(m, 'DGORDER') }] },
+          { title: 'Core capital goods orders and shipments', src: 'Census', freq: 'm', yFmt: (v) => `$${(v / 1000).toFixed(0)}B`, legend: true, series: [{ name: 'Core orders (nondefense excluding aircraft)', color: C.s1, points: S(m, 'NEWORDER') }, { name: 'Core shipments (feed into GDP equipment spending)', color: C.accent, points: S(m, 'ANXAVS') }] },
+          { title: 'Core capital goods orders, growth', src: 'Census', freq: 'm', yFmt: pct(1), zero: true, legend: true, series: [{ name: 'Core orders, year over year', color: C.s1, points: yoy(S(m, 'NEWORDER')) }, { name: 'Core orders, 3 months vs prior 3, annualized', color: C.accent, points: ann3(S(m, 'NEWORDER')) }] },
+          { title: 'Durable goods orders', src: 'Census', freq: 'm', span: true, yFmt: (v) => `$${(v / 1000).toFixed(0)}B`, series: [{ name: 'All durable goods', color: C.s1, points: S(m, 'DGORDER') }] },
         ]],
       ],
     },

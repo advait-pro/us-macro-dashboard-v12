@@ -1,0 +1,588 @@
+// Industries (beta): banking and financial services. Credit, deposits, pricing, profits, cards,
+// asset quality and mortgages, from call reports and the main public statistical releases.
+import { h, legend } from '../charts.js';
+import { barChart } from '../bars.js';
+import { load, T, yoy, last, at, fmt } from '../data.js';
+import { viewHead, section, failed, panel, panels, readingCell, note, table, seg, control, select } from '../ui.js';
+import { rangeControl, controls, C } from './common.js';
+import { chartGrid } from './grid.js';
+import { tileMap, scale } from './demographics.js';
+import { GRID } from './states.js';
+
+export const SUBS = [['snapshot', 'Snapshot'], ['loans', 'Loans'], ['deposits', 'Deposits and funding'], ['pricing', 'Yields and costs'],
+  ['profit', 'Profitability'], ['rates', 'Deposit rates'], ['cards', 'Credit cards'], ['quality', 'Asset quality'], ['mortgages', 'Mortgages']];
+
+const SRC = {
+  fdic: 'FDIC call reports, all insured banks',
+  h8: 'Federal Reserve H.8, via FRED',
+  g19: 'Federal Reserve G.19, via FRED',
+  dq: 'Federal Reserve, all commercial banks, via FRED',
+  nyfed: 'New York Fed Household Debt and Credit',
+  philly: 'Philadelphia Fed large-bank card data, via FRED',
+  cfpb: 'CFPB Consumer Credit Trends',
+  sloos: 'Fed Senior Loan Officer Survey, via FRED',
+  nr: 'FDIC national rates, via FRED',
+  hmda: 'HMDA data browser (CFPB/FFIEC)',
+  nmdb: 'FHFA National Mortgage Database',
+  hpi: 'FHFA house price index, via FRED',
+};
+
+const P = ['var(--ind-trade)', 'var(--ind-prof)', 'var(--ind-health)', 'var(--ind-mfg)', 'var(--ind-leis)', 'var(--ind-info)',
+  'var(--ind-fin)', 'var(--ind-cons)', 'var(--ind-other)', 'var(--ind-gov)', 'var(--ind-mine)'];
+const pc = (d = 1) => (v) => `${v.toFixed(d)}%`;
+const sg = (d = 1, u = '') => (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}${u}`;
+const tn = (d = 1) => (v) => `$${(v / 1000).toFixed(d)}T`;
+const bn = (d = 0) => (v) => `${v < 0 ? '−' : ''}$${Math.abs(v).toFixed(d)}B`;
+const yrQ = (t) => fmt.quarter(t);
+
+const SHORT = { 'Residential mortgages and home equity': 'Mortgages', 'Commercial real estate': 'CRE', 'Commercial and industrial': 'Business (C&I)', 'Loans to nonbank financial firms': 'Nonbank finance', 'Credit cards': 'Cards', 'Auto loans': 'Auto', 'Other consumer loans': 'Other consumer', Farmland: 'Farmland', 'Everything else': 'Other' };
+const LOAN_TYPES = [
+  ['l_resid', 'Residential mortgages and home equity'], ['l_cre', 'Commercial real estate'], ['l_ci', 'Commercial and industrial'],
+  ['l_nondep', 'Loans to nonbank financial firms'], ['l_card', 'Credit cards'], ['l_auto', 'Auto loans'],
+  ['l_ocons', 'Other consumer loans'], ['l_farmre', 'Farmland'], ['l_other', 'Everything else'],
+];
+const DEP_TYPES = [['d_trn', 'Transaction (checking)'], ['d_sav', 'Savings and money market'], ['d_time', 'Time deposits (CDs)'], ['d_for', 'Held in foreign offices']];
+
+export async function render(root, params, { setParam, sub }) {
+  const title = h('h1', {}, 'Banking and financial services ', h('span', { class: 'beta' }, 'Beta'));
+  const head = viewHead('', 'How much US banks lend and borrow, what they earn and pay, how their borrowers are doing, and the mortgage and credit card markets.');
+  head.querySelector('h1').replaceWith(title);
+  root.append(head);
+  let b;
+  try { b = await load('banking.json'); } catch (e) { root.append(failed('Banking data', e)); return; }
+  const f = b.fdic, F = b.fred || {};
+  if (!f?.dates?.length) { root.append(failed('Bank call reports', new Error('missing'))); return; }
+  const tq = f.dates.map(T);
+  const q = (k, src = 'lv', scale = 1) => tq.map((t, i) => [t, (f[src][k] || [])[i]]).filter((p) => p[1] != null).map(([t, v]) => [t, v * scale]);
+  const r = (k) => q(k, 'rt');
+  const fr = (k, scale = 1) => (F[k] || []).map(([d, v]) => [T(d), v * scale]);
+  const ny = (page, col) => (b.hhdc?.pages?.[page]?.[col] || []).map(([d, v]) => [T(d), v]);
+  const ctx = { b, f, F, q, r, fr, ny, tq, params, setParam };
+  const draw = { snapshot, loans, deposits, pricing, profit, rates, cards, quality, mortgages }[sub] || snapshot;
+  draw(root, ctx);
+  root.append(note(`Bank totals are summed from the quarterly call reports of every FDIC-insured bank and savings institution (${(f.banks || []).slice(-1)[0]?.toLocaleString('en-US') || 'about 4,300'} institutions in the latest quarter); dollar figures are not adjusted for inflation. Ratios that use a quarter's income are annualised and divide by the average of the quarter's opening and closing balance. This section is in beta: tell us what is missing or wrong.`));
+}
+
+// ---------------------------------------------------------------- helpers
+const lastV = (pts) => (pts.length ? pts[pts.length - 1] : null);
+const ago = (pts, t, months) => at(pts, t - (months / 12) * 365.25 * 864e5 + 10 * 864e5);
+const sinceTxt = (v, p, f, unit = '') => (p == null ? null : `${sg(2)(v - p).replace(/\.?0+$/, '')}${unit}`);
+function cell(label, pts, { f, chg = 'pts', months = 12, word = 'a year', when = 'q', dec = 2 }) {
+  const l = lastV(pts);
+  if (!l) return readingCell({ label, value: 'n/a' });
+  const p = ago(pts, l[0], months);
+  let txt = null, delta = null;
+  if (p && Math.abs(p[0] - (l[0] - (months / 12) * 365.25 * 864e5)) < 45 * 864e5) {
+    delta = l[1] - p[1];
+    txt = chg === 'pct' ? `${sg(1)((l[1] / p[1] - 1) * 100)}% in ${word}` : `${sg(dec)(delta)} pts in ${word}`;
+  }
+  return readingCell({ label, value: f(l[1]), delta, deltaText: txt, when: when === 'q' ? yrQ(l[0]) : when === 'm' ? fmt.month(l[0]) : fmt.date(l[0]) });
+}
+const qAvg = (monthly) => { // monthly points to quarter-end points (average of the quarter's months)
+  const m = new Map();
+  for (const [t, v] of monthly) { const d = new Date(t); const k = d.getUTCFullYear() * 4 + Math.floor(d.getUTCMonth() / 3); (m.get(k) || m.set(k, []).get(k)).push(v); }
+  return [...m].filter(([, xs]) => xs.length === 3).map(([k, xs]) => [Date.UTC(Math.floor(k / 4), (k % 4) * 3 + 2, 30), xs.reduce((a, c) => a + c, 0) / 3]);
+};
+const toQEnd = (pts) => pts.map(([t, v]) => { const d = new Date(t); return [Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3 + 2, 30), v]; });
+const nearest = (pts, t) => { // the observation closest in time, within about a month and a half
+  let best = null;
+  for (const p of pts) if (!best || Math.abs(p[0] - t) < Math.abs(best[0] - t)) best = p;
+  return best && Math.abs(best[0] - t) < 50 * 864e5 ? best[1] : null;
+};
+function grid(root, ctx, specs, def = '10Y') {
+  const gs = [];
+  const rc = rangeControl(ctx.params, ctx.setParam, (x0) => gs.forEach((g) => g.draw(x0)), def, [['3Y', '3Y'], ['5Y', '5Y'], ['10Y', '10Y'], ['20Y', '20Y']]);
+  root.append(controls(rc.node));
+  const g = chartGrid(specs, rc.x0);
+  gs.push(g);
+  root.append(g.node);
+  return { add: (more) => { const g2 = chartGrid(more, rc.x0); gs.push(g2); return g2.node; }, x0: rc.x0 };
+}
+const bullet = (items) => h('ul', { class: 'insights' }, items.filter(Boolean).map((x) => h('li', {}, x)));
+
+// mix table: level, share now and ten years ago, ten-year growth and the share of all growth
+function mixTable(ctx, types, totalKey) {
+  const { f, q } = ctx;
+  const n = f.dates.length - 1;
+  const n10 = Math.max(0, n - 40), n1 = Math.max(0, n - 4);
+  const tot = (i) => f.lv[totalKey][i];
+  const dTot = types.reduce((a, [k]) => a + (f.lv[k][n] - f.lv[k][n10]), 0);
+  const rows = types.map(([k, name], i) => {
+    const v = f.lv[k][n], v10 = f.lv[k][n10], v1 = f.lv[k][n1];
+    return { k, name, color: P[i], v, sh: (v / tot(n)) * 100, sh10: (v10 / tot(n10)) * 100,
+      cagr: v10 > 0 ? ((v / v10) ** (1 / ((n - n10) / 4)) - 1) * 100 : null, yoy: v1 > 0 ? (v / v1 - 1) * 100 : null,
+      contrib: dTot ? ((v - v10) / dTot) * 100 : null };
+  });
+  void q;
+  const y10 = f.dates[n10].slice(0, 4), yN = `Q${Math.floor((+f.dates[n].slice(5, 7) - 1) / 3) + 1} ${f.dates[n].slice(0, 4)}`;
+  const tbl = table([
+    { label: 'Type', get: (x) => h('span', { class: 'swname' }, h('i', { class: 'sw', style: `background:${x.color}` }), x.name) },
+    { label: yN, num: true, get: (x) => tn(2)(x.v) },
+    { label: 'Share', num: true, get: (x) => pc(1)(x.sh) },
+    { label: `Share ${y10}`, num: true, get: (x) => pc(1)(x.sh10) },
+    { label: 'Change', num: true, get: (x) => `${sg(1)(x.sh - x.sh10)} pts`, tone: (x) => (x.sh - x.sh10 > 0.5 ? 'up' : x.sh - x.sh10 < -0.5 ? 'down' : '') },
+    { label: '10-yr growth a year', num: true, get: (x) => (x.cagr == null ? 'n/a' : `${sg(1)(x.cagr)}%`) },
+    { label: 'Past year', num: true, get: (x) => (x.yoy == null ? 'n/a' : `${sg(1)(x.yoy)}%`) },
+    { label: 'Share of 10-yr growth', num: true, get: (x) => (x.contrib == null ? 'n/a' : pc(0)(x.contrib)) },
+  ], rows.sort((a, b2) => b2.v - a.v));
+  return { tbl, rows, y10, yN };
+}
+
+// ---------------------------------------------------------------- snapshot
+function snapshot(root, ctx) {
+  const { f, q, r, fr } = ctx;
+  const loans = q('loans'), dep = q('deposits');
+  const noncur = ctx.tq.map((t, i) => [t, f.rt.pd90_rate[i] + f.rt.nonacc_rate[i]]);
+  root.append(panels(4,
+    cell('Bank loans and leases', loans, { f: tn(2), chg: 'pct' }),
+    cell('Bank deposits', dep, { f: tn(2), chg: 'pct' }),
+    cell('Loans per $100 of deposits', r('ldr'), { f: pc(1), dec: 1 }),
+    cell('Net interest margin', r('nim'), { f: pc(2) }),
+    cell('Return on assets', r('roa'), { f: pc(2) }),
+    cell('Cost-to-income (efficiency) ratio', r('eff'), { f: pc(1), dec: 1 }),
+    cell('Noncurrent loans (90+ days late or not accruing)', noncur, { f: pc(2) }),
+    cell('Credit card delinquency rate', fr('dq_card'), { f: pc(2) })));
+  // auto-written observations from the data
+  const n = f.dates.length - 1, n10 = Math.max(0, n - 40);
+  const nib = r('nib_share'), nibPeak = nib.reduce((a, p) => (p[1] > a[1] ? p : a), nib[0]);
+  const dc = r('dep_cost_ib'), ly = r('loan_yield'), nim = r('nim');
+  const growth = (k) => ((f.lv[k][n] / f.lv[k][n10]) - 1) * 100;
+  const mix = mixTable(ctx, LOAN_TYPES, 'loans');
+  const top = mix.rows.slice().sort((a, b2) => b2.contrib - a.contrib)[0];
+  const ldrInc = r('ldr_inc');
+  root.append(...section('What the numbers say', 'Written from the latest data each time the page updates.', bullet([
+    `Over ten years to ${mix.yN}, loans grew ${growth('loans').toFixed(0)}% and deposits ${growth('deposits').toFixed(0)}%, so banks lend out ${f.rt.ldr[n].toFixed(0)} cents of each deposit dollar against ${f.rt.ldr[n10].toFixed(0)} cents in ${mix.y10}.`,
+    `${top.name} supplied the largest part of the decade's loan growth (${top.contrib.toFixed(0)}%); its share of all loans went from ${top.sh10.toFixed(1)}% to ${top.sh.toFixed(1)}%.`,
+    `Deposits that pay no interest made up ${nibPeak[1].toFixed(0)}% of deposits at their peak in ${yrQ(nibPeak[0])} and ${last(nib)[1].toFixed(0)}% now, as savers moved money to accounts that pay.`,
+    `Banks now pay ${last(dc)[1].toFixed(2)}% a year on interest-bearing deposits and earn ${last(ly)[1].toFixed(2)}% on loans; the net interest margin is ${last(nim)[1].toFixed(2)}%.`,
+    last(ldrInc) ? `In the past year banks added $${(f.lv.dloans4[n] / 1000).toFixed(2)}T of loans and $${(f.lv.ddep4[n] / 1000).toFixed(2)}T of deposits: ${last(ldrInc)[1].toFixed(0)} cents of new lending for each new deposit dollar.` : null,
+  ])));
+  const g = grid(root, ctx, [
+    { title: 'Loan and deposit growth, % over a year', src: SRC.fdic, freq: 'q', yFmt: pc(0), tipFmt: pc(1), zero: true, series: [
+      { name: 'Loans', color: C.s1, points: yoy(loans) }, { name: 'Deposits', color: C.accent, points: yoy(dep) }] },
+    { title: 'Net interest margin and return on assets, %', src: SRC.fdic, freq: 'q', yFmt: pc(1), tipFmt: pc(2), series: [
+      { name: 'Net interest margin', color: C.s1, points: r('nim') }, { name: 'Return on assets', color: C.accent, points: r('roa') }] },
+  ]);
+  void g;
+}
+
+// ---------------------------------------------------------------- loans
+function loans(root, ctx) {
+  const { q, fr, f } = ctx;
+  const loansQ = q('loans');
+  const n = f.dates.length - 1;
+  root.append(panels(4,
+    cell('Loans and leases, all insured banks', loansQ, { f: tn(2), chg: 'pct' }),
+    cell('Loans, all commercial banks (H.8, monthly)', fr('h8_loans'), { f: tn(2), chg: 'pct', when: 'm' }),
+    readingCell({ label: 'Loans added over the past year', value: tn(2)(f.lv.dloans4[n]), when: yrQ(ctx.tq[n]) }),
+    readingCell({ label: 'Loans as a share of bank assets', value: pc(1)((f.lv.loans[n] / f.lv.assets[n]) * 100), when: yrQ(ctx.tq[n]) })));
+  const specs = [
+    { title: 'Loans by type, $ trillions', src: SRC.fdic, span: true, tall: true, freq: 'q', yFmt: tn(0), tipFmt: tn(2), legend: true,
+      series: LOAN_TYPES.map(([k, name], i) => ({ name, color: P[i], type: 'bar', stack: true, points: q(k) })) },
+    { title: 'Loan growth, % over a year', src: `${SRC.fdic}; ${SRC.h8}`, freq: 'q', yFmt: pc(0), tipFmt: pc(1), zero: true, series: [
+      { name: 'All insured banks (quarterly)', color: C.s1, type: 'bar', points: yoy(loansQ) },
+      { name: 'Commercial banks, H.8 (monthly)', color: C.accent, points: yoy(fr('h8_loans')) }] },
+    { title: 'Growth by type, % over a year (H.8, monthly)', src: SRC.h8, freq: 'm', yFmt: pc(0), tipFmt: pc(1), zero: true, series: [
+      { name: 'Business (C&I)', color: P[2], points: yoy(fr('h8_ci')) }, { name: 'Commercial real estate', color: P[1], points: yoy(fr('h8_cre')) },
+      { name: 'Residential (closed-end)', color: P[0], points: yoy(fr('h8_resid')) }, { name: 'Credit cards', color: P[4], points: yoy(fr('h8_card')) },
+      { name: 'Auto', color: P[5], points: yoy(fr('h8_auto')) }, { name: 'Nonbank financial firms', color: P[3], points: yoy(fr('h8_nondep')) }] },
+  ];
+  const g = grid(root, ctx, specs);
+  const mix = mixTable(ctx, LOAN_TYPES, 'loans');
+  const contrib = panel(`Where ten years of loan growth went, ${mix.y10} to ${mix.yN}`, SRC.fdic);
+  const sorted = mix.rows.slice().sort((a, b2) => b2.contrib - a.contrib);
+  root.append(...section('The loan book, then and now', 'Shares of all loans and how fast each type grew. Lending to nonbank financial firms (private credit funds, mortgage lenders, finance companies) is the fastest-growing line.',
+    panels(1, h('section', { class: 'panel' }, mix.tbl)), panels(1, contrib.node)));
+  barChart(contrib.body, { cats: sorted.map((x) => x.name), series: [{ name: 'Share of the increase in loans', color: C.s1, values: Object.fromEntries(sorted.map((x) => [x.name, x.contrib])) }],
+    yFmt: pc(0), catFmt: (c) => SHORT[c] || c, label: 'Share of ten-year loan growth by type' });
+  void g;
+}
+
+// ---------------------------------------------------------------- deposits and funding
+function deposits(root, ctx) {
+  const { q, r, f, fr } = ctx;
+  const n = f.dates.length - 1;
+  const dl = q('dloans4'), dd = q('ddep4');
+  const inc = ctx.tq.map((t, i) => [t, f.lv.ddep4[i] > 0.02 * f.lv.deposits[i] ? f.rt.ldr_inc[i] : null]).filter((p) => p[1] != null);
+  root.append(panels(4,
+    cell('Deposits, all insured banks', q('deposits'), { f: tn(2), chg: 'pct' }),
+    cell('Loans per $100 of deposits', r('ldr'), { f: pc(1), dec: 1 }),
+    readingCell({ label: 'New loans per $100 of new deposits, past year', value: f.lv.ddep4[n] > 0.02 * f.lv.deposits[n] ? pc(0)(f.rt.ldr_inc[n]) : 'n/a', when: yrQ(ctx.tq[n]) }),
+    cell('Deposits that pay no interest, % of deposits', r('nib_share'), { f: pc(1), dec: 1 }),
+    cell('Uninsured deposits, % of deposits', r('unins_share'), { f: pc(1), dec: 1 }),
+    cell('Interest-bearing deposits', q('d_ib'), { f: tn(2), chg: 'pct' }),
+    cell('Noninterest-bearing deposits', q('d_nib'), { f: tn(2), chg: 'pct' }),
+    cell('Brokered deposits', q('d_bro'), { f: tn(2), chg: 'pct' })));
+  const avgLdr = f.rt.ldr.slice(-40).reduce((a, c) => a + c, 0) / Math.min(40, f.rt.ldr.length);
+  const g = grid(root, ctx, [
+    { title: 'Deposits by type, $ trillions', src: SRC.fdic, span: true, tall: true, freq: 'q', yFmt: tn(0), tipFmt: tn(2), legend: true,
+      series: DEP_TYPES.map(([k, name], i) => ({ name, color: P[i], type: 'bar', stack: true, points: q(k) })) },
+    { title: 'Deposit growth, % over a year', src: `${SRC.fdic}; ${SRC.h8}`, freq: 'q', yFmt: pc(0), tipFmt: pc(1), zero: true, series: [
+      { name: 'All insured banks (quarterly)', color: C.s1, type: 'bar', points: yoy(q('deposits')) },
+      { name: 'Commercial banks, H.8 (monthly)', color: C.accent, points: yoy(fr('h8_dep')) }] },
+    { title: 'Interest-bearing and interest-free deposits, $ trillions', src: SRC.fdic, freq: 'q', yFmt: tn(0), tipFmt: tn(2), y2Fmt: pc(0), series: [
+      { name: 'Interest-bearing', color: P[1], type: 'bar', stack: true, points: q('d_ib') },
+      { name: 'Noninterest-bearing', color: P[0], type: 'bar', stack: true, points: q('d_nib') },
+      { name: 'Noninterest-bearing share', color: C.accent, right: true, points: r('nib_share') }] },
+    { title: 'Loan-to-deposit ratio, %', src: SRC.fdic, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
+      { name: 'Loans per $100 of deposits', color: C.s1, points: r('ldr') },
+      { name: 'Ten-year average', color: C.ref, dash: true, thin: true, points: [[ctx.tq[Math.max(0, n - 40)], avgLdr], [ctx.tq[n], avgLdr]] }] },
+    { title: 'Incremental loan-to-deposit ratio, %', src: SRC.fdic, freq: 'q', yFmt: pc(0), tipFmt: pc(0), zero: true, series: [
+      { name: 'New loans per $100 of new deposits, past four quarters', color: C.accent, type: 'bar', points: inc }] },
+    { title: 'New loans and new deposits over the past year, $ billions', src: SRC.fdic, freq: 'q', yFmt: bn(0), tipFmt: bn(0), zero: true, series: [
+      { name: 'Change in loans', color: C.s1, type: 'bar', points: dl }, { name: 'Change in deposits', color: C.accent, type: 'bar', points: dd }] },
+    { title: 'Uninsured and brokered deposits, % of deposits', src: SRC.fdic, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
+      { name: 'Uninsured', color: C.s1, points: r('unins_share') },
+      { name: 'Brokered', color: C.accent, points: ctx.tq.map((t, i) => [t, (f.lv.d_bro[i] / f.lv.deposits[i]) * 100]) }] },
+  ]);
+  root.append(note('The incremental ratio compares the change in loans with the change in deposits over the same four quarters. Above 100 means lending grew faster than deposits; when deposits fell or grew by less than 2% over the year (2022 to 2023) the ratio has no useful meaning and is left blank; the chart beside it shows the two changes instead. The jump in checking (transaction) deposits in 2020 and 2021 is partly a relabelling: the Fed dropped the six-a-month limit on savings withdrawals in April 2020, and many banks then reported savings accounts as transaction accounts.'));
+  const mix = mixTable(ctx, DEP_TYPES, 'deposits');
+  root.append(...section('The deposit base, then and now', 'Domestic deposits by account type, plus deposits held in banks\' foreign offices.', panels(1, h('section', { class: 'panel' }, mix.tbl))));
+  void g;
+}
+
+// ---------------------------------------------------------------- yields and costs
+function pricing(root, ctx) {
+  const { r, fr, f } = ctx;
+  const ffQ = qAvg(fr('ffr'));
+  const ly = r('loan_yield'), dc = r('dep_cost_ib'), dca = r('dep_cost'), fc = r('fund_cost'), ea = r('ea_yield');
+  const spread = ly.map(([t, v]) => { const c = nearest(dca, t); return c == null ? null : [t, v - c]; }).filter(Boolean);
+  root.append(panels(4,
+    cell('Average yield on loans', ly, { f: pc(2) }),
+    cell('Yield on all earning assets', ea, { f: pc(2) }),
+    cell('Cost of interest-bearing deposits', dc, { f: pc(2) }),
+    cell('Cost of all interest-bearing funding', fc, { f: pc(2) })));
+  // deposit beta: how much of the Fed's moves reached deposit costs
+  const tAt = (y, qn) => Date.UTC(y, qn * 3 - 1, 30);
+  const v = (pts, t) => nearest(pts, t);
+  const t0 = tAt(2021, 4), tPk = ffQ.reduce((a, p) => (p[1] > a[1] ? p : a), ffQ[0])[0];
+  const tN = last(dc)[0];
+  const beta = (pts, a, b2) => { const dF = v(ffQ, b2) - v(ffQ, a); return dF ? ((v(pts, b2) - v(pts, a)) / dF) * 100 : null; };
+  const betaUp = beta(dc, t0, tPk), betaDn = tN > tPk ? beta(dc, tPk, tN) : null;
+  const lyUp = beta(ly, t0, tPk);
+  root.append(...section('How much of the Fed\'s moves reached banks', 'A "beta" is the change in a bank rate as a share of the change in the Fed funds rate over the same quarters.',
+    panels(3,
+      readingCell({ label: `Deposit beta, rate rises (Q4 2021 to ${yrQ(tPk)})`, value: betaUp == null ? 'n/a' : pc(0)(betaUp), when: `deposit cost ${sg(2)(v(dc, tPk) - v(dc, t0))} pts, Fed funds ${sg(2)(v(ffQ, tPk) - v(ffQ, t0))} pts` }),
+      readingCell({ label: `Loan-yield beta, rate rises`, value: lyUp == null ? 'n/a' : pc(0)(lyUp), when: `loan yield ${sg(2)(v(ly, tPk) - v(ly, t0))} pts` }),
+      readingCell({ label: `Deposit beta since the peak (${yrQ(tPk)} to ${yrQ(tN)})`, value: betaDn == null ? 'n/a' : pc(0)(betaDn), when: betaDn == null ? '' : `deposit cost ${sg(2)(v(dc, tN) - v(dc, tPk))} pts, Fed funds ${sg(2)(v(ffQ, tN) - v(ffQ, tPk))} pts` }))));
+  const g = grid(root, ctx, [
+    { title: 'What banks earn and pay, % a year', src: `${SRC.fdic}; Fed funds via FRED`, span: true, tall: true, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: [
+      { name: 'Yield on loans', color: C.s1, points: ly }, { name: 'Yield on earning assets', color: P[1], points: ea },
+      { name: 'Cost of interest-bearing funding', color: P[3], points: fc }, { name: 'Cost of interest-bearing deposits', color: C.accent, points: dc },
+      { name: 'Cost of all deposits', color: P[4], points: dca }, { name: 'Fed funds rate (quarter average)', color: C.ref, dash: true, points: ffQ }] },
+    { title: 'Loan yield minus cost of deposits, percentage points', src: SRC.fdic, freq: 'q', yFmt: (x) => x.toFixed(1), tipFmt: (x) => `${x.toFixed(2)} pts`, series: [
+      { name: 'Lending spread over all deposits', color: C.s1, points: spread }, { name: 'Net interest margin', color: C.accent, points: r('nim') }] },
+    { title: 'Interest income and expense, $ billions a quarter', src: SRC.fdic, freq: 'q', yFmt: bn(0), tipFmt: bn(1), series: [
+      { name: 'Interest income', color: C.s1, type: 'bar', points: ctx.q('intinc') }, { name: 'Interest expense', color: C.accent, type: 'bar', points: ctx.q('intexp') }] },
+  ]);
+  void g; void f;
+  root.append(note('Yield on loans is loan interest and fee income over average gross loans. Yield on earning assets is all interest income over average earning assets: the weighted average lending yield across loans, securities and cash. Cost of funding is all interest expense over average interest-bearing deposits plus fed funds and repos bought, other borrowed money and subordinated debt: the weighted average cost of borrowing.'));
+}
+
+// ---------------------------------------------------------------- profitability
+function profit(root, ctx) {
+  const { r, q } = ctx;
+  root.append(panels(3,
+    cell('Net interest margin', r('nim'), { f: pc(2) }),
+    cell('Return on assets', r('roa'), { f: pc(2) }),
+    cell('Return on equity', r('roe'), { f: pc(1), dec: 1 }),
+    cell('Cost-to-income (efficiency) ratio', r('eff'), { f: pc(1), dec: 1 }),
+    cell('Provisions for credit losses, quarter', q('prov'), { f: bn(1), chg: 'pct' }),
+    cell('Net income, quarter', q('netinc'), { f: bn(1), chg: 'pct' })));
+  const g = grid(root, ctx, [
+    { title: 'Net interest margin, %', src: SRC.fdic, freq: 'q', yFmt: pc(1), tipFmt: pc(2), series: [{ name: 'Net interest margin', color: C.s1, points: r('nim') }] },
+    { title: 'Returns, % a year', src: SRC.fdic, freq: 'q', yFmt: pc(1), y2Fmt: pc(0), tipFmt: pc(2), series: [
+      { name: 'Return on assets', color: C.s1, points: r('roa') }, { name: 'Return on equity', color: C.accent, right: true, points: r('roe') }] },
+    { title: 'Cost-to-income (efficiency) ratio, %', src: SRC.fdic, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [{ name: 'Noninterest expense / revenue', color: C.s1, points: r('eff') }] },
+    { title: 'Loan loss provisions and net charge-offs, $ billions a quarter', src: SRC.fdic, freq: 'q', yFmt: bn(0), tipFmt: bn(1), series: [
+      { name: 'Provisions', color: C.accent, type: 'bar', points: q('prov') }, { name: 'Net charge-offs', color: C.s1, points: q('nco') }] },
+    { title: 'Revenue, $ billions a quarter', src: SRC.fdic, freq: 'q', yFmt: bn(0), tipFmt: bn(1), series: [
+      { name: 'Net interest income', color: C.s1, type: 'bar', stack: true, points: q('nii') }, { name: 'Noninterest income (fees, trading)', color: P[1], type: 'bar', stack: true, points: q('nonii') }] },
+    { title: 'Net income, $ billions a quarter', src: SRC.fdic, freq: 'q', yFmt: bn(0), tipFmt: bn(1), series: [{ name: 'Net income', color: C.s1, type: 'bar', points: q('netinc') }] },
+  ]);
+  void g;
+  // annual table: full-year sums and Q4 balances
+  const { f } = ctx;
+  const years = [...new Set(f.dates.map((d) => d.slice(0, 4)))].filter((y) => f.dates.filter((d) => d.startsWith(y)).length === 4).slice(-10);
+  const yr = (y) => f.dates.map((d, i) => (d.startsWith(y) ? i : -1)).filter((i) => i >= 0);
+  const sum = (k, y) => yr(y).reduce((a, i) => a + f.lv[k][i], 0);
+  const mean = (k, y) => yr(y).reduce((a, i) => a + f.rt[k][i], 0) / 4;
+  const rows = years.reverse().map((y) => ({ y, nim: mean('nim', y), roa: mean('roa', y), roe: mean('roe', y), eff: (sum('nonix', y) / (sum('nii', y) + sum('nonii', y))) * 100, prov: sum('prov', y), ni: sum('netinc', y), nco: mean('nco_rate', y) }));
+  root.append(...section('Year by year', 'Full-year income; ratios are the average of the four quarters. NIM is net interest margin, ROA and ROE are return on assets and on equity, charge-offs are net charge-offs as a % of loans.', panels(1, h('section', { class: 'panel' }, table([
+    { label: 'Year', get: (x) => x.y }, { label: 'NIM', num: true, get: (x) => pc(2)(x.nim) },
+    { label: 'ROA', num: true, get: (x) => pc(2)(x.roa) }, { label: 'ROE', num: true, get: (x) => pc(1)(x.roe) },
+    { label: 'Cost / income', num: true, get: (x) => pc(1)(x.eff) }, { label: 'Provisions', num: true, get: (x) => bn(0)(x.prov) },
+    { label: 'Charge-offs', num: true, get: (x) => pc(2)(x.nco) }, { label: 'Net income', num: true, get: (x) => bn(0)(x.ni) }], rows)))));
+}
+
+// ---------------------------------------------------------------- deposit rates
+function rates(root, ctx) {
+  const { fr } = ctx;
+  const P2 = [['r_sav', 'Savings'], ['r_chk', 'Interest checking'], ['r_mm', 'Money market'], ['r_cd1', '1-month CD'], ['r_cd3', '3-month CD'], ['r_cd6', '6-month CD'], ['r_cd12', '12-month CD'], ['r_cd24', '24-month CD']];
+  root.append(panels(4, ...P2.slice(0, 7).map(([k, name]) => cell(name, fr(k), { f: pc(2), when: 'm' })), cell('Fed funds rate (month average)', fr('ffr'), { f: pc(2), when: 'm' })));
+  const ff = fr('ffr'), sav = fr('r_sav');
+  const t0 = sav.length ? sav[0][0] : Date.UTC(2021, 3, 1);
+  const gap = sav.map(([t, v]) => { const x = nearest(ff, t); return x == null ? null : [t, x - v]; }).filter(Boolean);
+  const g = grid(root, ctx, [
+    { title: 'FDIC national deposit rates, %', src: SRC.nr, span: true, tall: true, freq: 'm', minX: t0, yFmt: pc(1), tipFmt: pc(2), series: [
+      ...P2.map(([k, name], i) => ({ name, color: P[i], points: fr(k) })), { name: 'Fed funds rate', color: C.ref, dash: true, points: ff.filter((p) => p[0] >= t0) }] },
+    { title: 'What savers give up: Fed funds minus the savings rate, pts', span: true, src: SRC.nr, freq: 'm', minX: t0, yFmt: (x) => x.toFixed(1), tipFmt: (x) => `${x.toFixed(2)} pts`, series: [
+      { name: 'Fed funds minus national savings rate', color: C.accent, points: gap }] },
+  ], '5Y');
+  void g;
+  const ladder = panel('Deposit rates now and a year earlier', SRC.nr);
+  const now = Object.fromEntries(P2.map(([k, name]) => [name, last(fr(k))?.[1]]));
+  const yr = Object.fromEntries(P2.map(([k, name]) => { const s = fr(k); const l = last(s); return [name, l ? nearest(s, l[0] - 365 * 864e5) : null]; }));
+  root.append(panels(1, ladder.node));
+  ladder.head.after(legend([{ name: 'Latest', color: C.s1, box: true }, { name: 'A year earlier', color: C.ref, box: true }]));
+  barChart(ladder.body, { cats: P2.map((x) => x[1]), series: [{ name: 'Latest', color: C.s1, values: now }, { name: 'A year earlier', color: C.ref, values: yr }], yFmt: pc(1), label: 'Deposit rates now and a year earlier' });
+  root.append(note('National rates are the FDIC\'s average of rates offered by banks and credit unions, weighted by each institution\'s domestic deposits, for accounts under $100,000; they are published monthly and set the caps that apply to banks that are less than well capitalised. The FDIC changed the method in April 2021, so the series starts there.'));
+}
+
+// ---------------------------------------------------------------- credit cards
+function cards(root, ctx) {
+  const { fr, ny, b, f } = ctx;
+  const bal = ny('limits', 'Credit Card Balance'), lim = ny('limits', 'Credit Card Limit');
+  const util = bal.map(([t, v]) => { const l = nearest(lim, t); return l ? [t, (v / l) * 100] : null; }).filter(Boolean);
+  const T1 = (v) => `$${v.toFixed(2)}T`;
+  root.append(panels(4,
+    cell('Credit card balances (all lenders)', ny('debt', 'Credit Card'), { f: T1, chg: 'pct' }),
+    cell('Revolving consumer credit (G.19)', fr('revol', 1e-6), { f: T1, chg: 'pct', when: 'm' }),
+    cell('Credit card limits', lim, { f: T1, chg: 'pct' }),
+    cell('Utilization: balances / limits', util, { f: pc(1), dec: 1 }),
+    cell('Interest rate, accounts paying interest (G.19)', fr('apr_int'), { f: pc(2), when: 'q' }),
+    cell('Delinquency rate (30+ days), banks', fr('dq_card'), { f: pc(2) }),
+    cell('Net charge-off rate, banks', fr('co_card'), { f: pc(2) }),
+    cell('New card accounts, large banks (quarter, millions)', fr('pf_newacc'), { f: (x) => x.toFixed(1), chg: 'pct' })));
+  const specs = [
+    { title: 'Card balances, $ trillions', src: `${SRC.nyfed}; ${SRC.g19}; ${SRC.h8}`, freq: 'q', yFmt: (x) => `$${x.toFixed(1)}T`, tipFmt: T1, series: [
+      { name: 'Credit card debt, all lenders (NY Fed)', color: C.s1, points: ny('debt', 'Credit Card') },
+      { name: 'Revolving credit incl. securitised (G.19)', color: C.accent, points: fr('revol', 1e-6) },
+      { name: 'Card loans on bank books (H.8)', color: P[1], points: fr('h8_card', 1e-3) }] },
+    { title: 'Limits, balances and utilization', src: SRC.nyfed, freq: 'q', yFmt: (x) => `$${x.toFixed(0)}T`, tipFmt: T1, y2Fmt: pc(0), series: [
+      { name: 'Credit limit', color: C.ref, type: 'bar', points: lim }, { name: 'Balance', color: C.s1, type: 'bar', points: bal },
+      { name: 'Utilization', color: C.accent, right: true, points: util, fmt: pc(1) }] },
+    { title: 'Utilization of active accounts, large banks, %', src: `${SRC.philly}; CFPB card market report (average, general purpose)`, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
+      { name: 'Median account', color: C.s1, points: fr('pf_util50') }, { name: '75th percentile', color: P[1], points: fr('pf_util75') },
+      { name: '90th percentile', color: C.accent, points: fr('pf_util90') },
+      { name: 'Average, all general-purpose cards (CFPB)', color: C.ref, dots: true, points: Object.entries(b.cfpbReport?.util || {}).map(([y, v]) => [Date.UTC(+y, 11, 31), v]) }] },
+    { title: 'New card accounts', src: `${SRC.philly}; ${SRC.cfpb}`, freq: 'q', yFmt: (x) => `${x.toFixed(0)}M`, tipFmt: (x) => `${x.toFixed(2)}M`, series: [
+      { name: 'Large banks, millions a quarter', color: C.s1, type: 'bar', points: fr('pf_newacc') },
+      { name: 'All lenders (CFPB), millions a month', color: C.accent, points: (b.cfpb?.orig_n || []).map(([d, v]) => [T(d), v]) }] },
+    { title: 'Card interest rates, %', src: `${SRC.g19}; ${SRC.philly}`, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: [
+      { name: 'Accounts paying interest (G.19)', color: C.accent, points: fr('apr_int') }, { name: 'All accounts (G.19)', color: C.s1, points: fr('apr_all') },
+      { name: 'Purchase APR, private label (large banks)', color: P[1], points: fr('pf_apr_pl') }, { name: 'Fed funds rate', color: C.ref, dash: true, points: fr('ffr') }] },
+    { title: 'Card delinquency, %', src: `${SRC.dq}; ${SRC.nyfed}`, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: [
+      { name: 'Banks: 30+ days late, % of balances', color: C.s1, points: fr('dq_card') },
+      { name: 'Balances newly 30+ days late, % a year (NY Fed)', color: C.accent, points: ny('new_dq30', 'CC') },
+      { name: 'Balances newly 90+ days late, % a year (NY Fed)', color: P[4], points: ny('new_dq90', 'CC') }] },
+    { title: 'Card charge-offs, % of balances a year', src: `${SRC.dq}; ${SRC.fdic}; ${SRC.philly}`, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: [
+      { name: 'All commercial banks (Fed)', color: C.s1, points: fr('co_card') }, { name: 'All insured banks (call reports)', color: C.accent, points: ctx.r('card_nco') },
+      { name: 'Large banks (Philadelphia Fed)', color: P[1], points: fr('pf_nco') }] },
+    { title: 'Lending standards and demand, net % of banks', src: SRC.sloos, freq: 'q', yFmt: (x) => x.toFixed(0), tipFmt: (x) => `${x.toFixed(1)}`, zero: true, series: [
+      { name: 'Tightening card standards', color: C.accent, points: fr('sloos_card') }, { name: 'Reporting stronger card demand', color: C.s1, points: fr('sloos_card_dem') }] },
+    { title: 'Card applications and credit tightness, indexes', src: SRC.cfpb, freq: 'm', yFmt: (x) => x.toFixed(0), tipFmt: (x) => x.toFixed(1), series: [
+      { name: 'Inquiry (application) index', color: C.s1, points: (b.cfpb?.inquiry || []).map(([d, v]) => [T(d), v]) },
+      { name: 'Credit tightness index', color: C.accent, right: true, points: (b.cfpb?.tight || []).map(([d, v]) => [T(d), v]) }] },
+    { title: 'How cardholders pay, % of accounts, large banks', src: SRC.philly, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
+      { name: 'Pay the full balance', color: C.ok, points: fr('pf_full') }, { name: 'Pay only the minimum', color: C.bad, points: fr('pf_min') }] },
+  ];
+  const g = grid(root, ctx, specs);
+  void g; void f;
+  const cr = b.cfpbReport || {};
+  const fees = panel('What cardholders paid in interest and fees, $ billions', 'CFPB, The Consumer Credit Card Market (2025)');
+  root.append(...section('Interest and fees', 'The CFPB reports these every two years from the largest issuers\' data.', panels(1, fees.node)));
+  fees.head.after(legend([{ name: '2022', color: C.ref, box: true }, { name: '2024', color: C.s1, box: true }]));
+  barChart(fees.body, { cats: ['Interest charged', 'All fees', 'Late fees'], series: [
+    { name: '2022', color: C.ref, values: { 'Interest charged': cr.interest?.['2022'], 'All fees': cr.fees?.['2022'] } },
+    { name: '2024', color: C.s1, values: { 'Interest charged': cr.interest?.['2024'], 'All fees': cr.fees?.['2024'], 'Late fees': cr.late_fees?.['2024'] } }], yFmt: bn(0), label: 'Card interest and fees' });
+  root.append(note('Balance measures differ: the New York Fed counts all card debt on credit files, the G.19 adds cards that banks have securitised, and the H.8 counts card loans that commercial banks hold. The New York Fed figures are not seasonally adjusted. The Philadelphia Fed data cover the largest banks that report to the Fed\'s stress tests, most of the card market. The CFPB indexes are relative to the average of their first years.'));
+}
+
+// ---------------------------------------------------------------- asset quality
+const DQ = [['all', 'All loans'], ['bus', 'Business'], ['cre', 'Commercial real estate'], ['mtg', 'Residential mortgages'], ['cons', 'Consumer'], ['card', 'Credit cards']];
+function quality(root, ctx) {
+  const { fr, r, ny } = ctx;
+  root.append(panels(4,
+    cell('Delinquency rate, all loans', fr('dq_all'), { f: pc(2) }),
+    cell('Net charge-off rate, all loans', fr('co_all'), { f: pc(2) }),
+    cell('Loans 30 to 89 days past due', r('pd30_rate'), { f: pc(2) }),
+    cell('Loans 90+ days past due', r('pd90_rate'), { f: pc(2) }),
+    cell('Nonaccrual loans', r('nonacc_rate'), { f: pc(2) }),
+    cell('Loss allowance, % of loans', r('allow_rate'), { f: pc(2) }),
+    cell('Allowance per $100 of noncurrent loans', r('coverage'), { f: (x) => `$${x.toFixed(0)}`, dec: 0 }),
+    cell('Household debt newly 90+ days late (% a year)', ny('new_dq90', 'ALL'), { f: pc(2) })));
+  // league table: each type now vs its 2019 level and its ten-year range
+  const rows = DQ.map(([k, name]) => {
+    const d = fr(`dq_${k}`), c = fr(`co_${k}`);
+    const l = last(d), lc = last(c);
+    const p19 = nearest(d, Date.UTC(2019, 9, 1)), c19 = nearest(c, Date.UTC(2019, 9, 1));
+    const ten = d.filter((p) => p[0] >= l[0] - 10 * 365.25 * 864e5).map((p) => p[1]);
+    return { name, dq: l[1], dq19: p19, co: lc?.[1], co19: c19, lo: Math.min(...ten), hi: Math.max(...ten), when: l[0] };
+  });
+  root.append(...section('Which loans are going bad', 'Latest quarter against Q4 2019, before the pandemic, and the range of the past ten years.', panels(1, h('section', { class: 'panel' }, table([
+    { label: 'Loan type', get: (x) => x.name }, { label: `Delinquent, ${yrQ(rows[0].when)}`, num: true, get: (x) => pc(2)(x.dq) },
+    { label: 'Q4 2019', num: true, get: (x) => (x.dq19 == null ? 'n/a' : pc(2)(x.dq19)) },
+    { label: 'vs 2019', num: true, get: (x) => (x.dq19 == null ? '' : `${sg(2)(x.dq - x.dq19)} pts`), tone: (x) => (x.dq19 == null ? '' : x.dq - x.dq19 > 0.1 ? 'down' : x.dq - x.dq19 < -0.1 ? 'up' : '') },
+    { label: '10-year low to high', num: true, get: (x) => `${x.lo.toFixed(2)} to ${x.hi.toFixed(2)}` },
+    { label: 'Charge-offs', num: true, get: (x) => (x.co == null ? 'n/a' : pc(2)(x.co)) },
+    { label: 'Charge-offs Q4 2019', num: true, get: (x) => (x.co19 == null ? 'n/a' : pc(2)(x.co19)) }], rows)))));
+  const g = grid(root, ctx, [
+    { title: 'Delinquency rates by loan type, % of loans 30+ days late', src: SRC.dq, span: true, tall: true, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: DQ.map(([k, name], i) => ({ name, color: i === 0 ? C.ref : P[i], dash: i === 0, points: fr(`dq_${k}`) })) },
+    { title: 'Net charge-off rates by loan type, % a year', src: SRC.dq, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: DQ.map(([k, name], i) => ({ name, color: i === 0 ? C.ref : P[i], dash: i === 0, points: fr(`co_${k}`) })) },
+    { title: 'Past-due and nonaccrual loans, % of loans', src: SRC.fdic, freq: 'q', yFmt: pc(1), tipFmt: pc(2), series: [
+      { name: '30 to 89 days past due', color: P[4], type: 'bar', stack: true, points: r('pd30_rate') },
+      { name: '90+ days past due', color: P[3], type: 'bar', stack: true, points: r('pd90_rate') },
+      { name: 'Nonaccrual', color: C.bad, type: 'bar', stack: true, points: r('nonacc_rate') }] },
+    { title: 'Credit loss allowance', src: SRC.fdic, freq: 'q', yFmt: pc(1), y2Fmt: (x) => `$${x.toFixed(0)}`, tipFmt: pc(2), series: [
+      { name: 'Allowance, % of loans', color: C.s1, points: r('allow_rate') },
+      { name: 'Allowance per $100 of noncurrent loans', color: C.accent, right: true, points: r('coverage'), fmt: (x) => `$${x.toFixed(0)}` }] },
+    { title: 'Balances newly 30+ days late, % a year, by type', src: SRC.nyfed, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: [
+      ['CC', 'Credit card'], ['AUTO', 'Auto'], ['STUDENT LOAN', 'Student loan'], ['MORTGAGE', 'Mortgage'], ['HELOC', 'Home equity line'], ['Total', 'All']]
+      .map(([c, name], i) => ({ name, color: i === 5 ? C.ref : P[i], dash: i === 5, points: ny('new_dq30', c) })) },
+    { title: 'Balances newly 90+ days late, % a year, by type', src: SRC.nyfed, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: [
+      ['CC', 'Credit card'], ['AUTO', 'Auto'], ['STUDENT LOAN', 'Student loan'], ['MORTGAGE', 'Mortgage'], ['HELOC', 'Home equity line'], ['ALL', 'All']]
+      .map(([c, name], i) => ({ name, color: i === 5 ? C.ref : P[i], dash: i === 5, points: ny('new_dq90', c) })) },
+    { title: 'Mortgage transitions, % of accounts a quarter', src: SRC.nyfed, freq: 'q', yFmt: pc(1), tipFmt: pc(2), y2Fmt: pc(0), series: [
+      { name: 'Current to 30 to 60 days late', color: C.s1, points: ny('mtg_tr_cur', 'To 30-60 days late') },
+      { name: '30 to 60 days late, then cured', color: C.ok, right: true, points: ny('mtg_tr_late', 'To current') },
+      { name: '30 to 60 days late, then 90+', color: C.bad, right: true, points: ny('mtg_tr_late', 'To 90+ days late') }] },
+    { title: 'People with a new foreclosure or bankruptcy, thousands a quarter', src: SRC.nyfed, freq: 'q', yFmt: (x) => x.toFixed(0), tipFmt: (x) => `${x.toFixed(0)}K`, series: [
+      { name: 'Foreclosures', color: C.s1, points: ny('fc_bk', 'foreclosure') }, { name: 'Bankruptcies', color: C.accent, points: ny('fc_bk', 'bankruptcy') }] },
+  ]);
+  void g;
+  root.append(note('Delinquency and charge-off rates by type are the Federal Reserve\'s, for all commercial banks, seasonally adjusted. Past-due, nonaccrual and allowance figures are summed from every insured institution\'s call report. Transition rates from the New York Fed cover all lenders on consumer credit files; the delinquency flows are four-quarter rates.'));
+}
+
+// ---------------------------------------------------------------- mortgages
+function mortgages(root, ctx) {
+  const { b, fr, ny, params, setParam } = ctx;
+  const nm = b.nmdb || {};
+  const NM = (file, s, mk = 'all') => (nm[file]?.[s]?.[mk] || []).map(([d, v]) => [T(d), v]);
+  const mtgDebt = ny('debt', 'Mortgage'), heloc = ny('debt', 'HE Revolving');
+  const T2 = (x) => `$${x.toFixed(2)}T`;
+  const newRate = NM('new', 'AVE_INTRATE'), outRate = NM('out', 'AVE_INTRATE');
+  const hpiY = yoy(fr('hpi_m'));
+  root.append(panels(4,
+    cell('Mortgage debt (NY Fed)', mtgDebt, { f: T2, chg: 'pct' }),
+    cell('30-year fixed mortgage rate (Freddie Mac)', fr('mort30'), { f: pc(2), when: 'm' }),
+    cell('Rate on new mortgages (FHFA)', newRate, { f: pc(2) }),
+    cell('Rate on all outstanding mortgages (FHFA)', outRate, { f: pc(2) }),
+    cell('House prices, % over a year (FHFA)', hpiY, { f: pc(1), dec: 1, when: 'm' }),
+    cell('Mortgages 90+ days late or in foreclosure (FHFA)', NM('perf', 'P90DL'), { f: pc(1), dec: 1 }),
+    cell('Mortgage originations, quarter (NY Fed)', ny('mtg_orig', 'TOTAL'), { f: bn(0), chg: 'pct' }),
+    cell('Home equity lines (NY Fed)', heloc, { f: T2, chg: 'pct' })));
+
+  // HMDA: applications and outcomes by year
+  const H = b.hmda || {};
+  const years = Object.keys(H).filter((y) => H[y]?.n?.orig).sort();
+  if (years.length) {
+    const PURP = [['purchase', 'Home purchase'], ['refi', 'Refinance'], ['cashout', 'Cash-out refinance'], ['improve', 'Home improvement'], ['all', 'All purposes']];
+    let purp = PURP.some(([k]) => k === params.get('p')) ? params.get('p') : 'purchase';
+    const get = (y, act, p) => { const x = H[y].n[act] || {}; return p === 'all' ? Object.values(x).reduce((a, v) => a + v[0], 0) : (x[p]?.[0] || 0); };
+    const box = h('div');
+    const ctl = controls(control('Loan purpose', seg(PURP, purp, (v) => { purp = v; setParam('p', v === 'purchase' ? null : v); drawH(); }, 'Loan purpose')));
+    const drawH = () => {
+      const pOut = panel('Mortgage applications by outcome, millions', SRC.hmda);
+      const pDen = panel('Denial rate, % of decided applications', SRC.hmda);
+      box.replaceChildren(panels(2, pOut.node, pDen.node));
+      const ACT = [['orig', 'Originated', C.s1], ['approved', 'Approved, not taken', P[1]], ['denied', 'Denied', C.bad], ['withdrawn', 'Withdrawn', C.ref], ['incomplete', 'Closed as incomplete', P[8]]];
+      pOut.head.after(legend(ACT.map(([, n2, c]) => ({ name: n2, color: c, box: true }))));
+      barChart(pOut.body, { cats: years, stacked: true, series: ACT.map(([a, n2, c]) => ({ name: n2, color: c, values: Object.fromEntries(years.map((y) => [y, get(y, a, purp) / 1e6])) })), yFmt: (x) => `${x.toFixed(1)}M`, label: 'Applications by outcome' });
+      const den = (y, p) => { const o = get(y, 'orig', p), a = get(y, 'approved', p), d = get(y, 'denied', p); return o + a + d ? (d / (o + a + d)) * 100 : null; };
+      pDen.head.after(legend(PURP.slice(0, 4).map(([k, n2], i) => ({ name: n2, color: P[i], box: true }))));
+      barChart(pDen.body, { cats: years, series: PURP.slice(0, 4).map(([k, n2], i) => ({ name: n2, color: P[i], values: Object.fromEntries(years.map((y) => [y, den(y, k)])) })), yFmt: pc(0), label: 'Denial rates by purpose' });
+    };
+    root.append(...section('Applications, approvals and denials', 'Every home loan application that lenders report under the Home Mortgage Disclosure Act, by the year of the decision. Denial rate = denied / (originated + approved but not taken + denied).', ctl, box));
+    drawH();
+    // loan type mix
+    const LT = [['conventional', 'Conventional'], ['fha', 'FHA'], ['va', 'VA'], ['usda', 'USDA']];
+    const pT = panel('Originations by loan type, % of loans', SRC.hmda);
+    pT.head.after(legend(LT.map(([, n2], i) => ({ name: n2, color: P[i], box: true }))));
+    root.append(panels(1, pT.node));
+    barChart(pT.body, { cats: years, stacked: true, series: LT.map(([k, n2], i) => ({ name: n2, color: P[i], values: Object.fromEntries(years.map((y) => { const t = Object.values(H[y].type || {}).reduce((a, v) => a + v[0], 0); return [y, t ? ((H[y].type[k]?.[0] || 0) / t) * 100 : null]; })) })), yFmt: pc(0), label: 'Loan type mix' });
+    // state map
+    const stYears = years.filter((y) => Object.keys(H[y].st || {}).length > 40);
+    if (stYears.length) {
+      let y = stYears.includes(params.get('y')) ? params.get('y') : stYears[stYears.length - 1];
+      let m = ['count', 'amount', 'denial', 'growth'].includes(params.get('m')) ? params.get('m') : 'count';
+      let st = GRID[params.get('st')] ? params.get('st') : 'TX';
+      const mapBox = h('div');
+      const val = (c, yy = y) => { const x = H[yy]?.st?.[c]; if (!x) return null; const o = x.orig?.[0] || 0, a = x.approved?.[0] || 0, d = x.denied?.[0] || 0;
+        if (m === 'count') return o / 1000; if (m === 'amount') return x.orig?.[1] ?? null; if (m === 'denial') return o + a + d ? (d / (o + a + d)) * 100 : null;
+        const prev = H[String(+yy - 1)]?.st?.[c]?.orig?.[0]; return prev ? (o / prev - 1) * 100 : null; };
+      const MF = { count: (v) => `${v.toFixed(v >= 100 ? 0 : 1)}K`, amount: (v) => `$${v.toFixed(v >= 10 ? 0 : 1)}B`, denial: pc(1), growth: sg(0, '%') };
+      const drawMap = () => {
+        const codes = Object.keys(GRID);
+        const vals = codes.map((c) => val(c));
+        const sc = scale(vals, m === 'growth' ? [-20, -5, 5, 20] : null, MF[m]);
+        const p = h('section', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h3', {}, `Home-purchase loans by state, ${y}: ${{ count: 'number originated', amount: '$ originated', denial: 'denial rate', growth: 'change in number from a year earlier' }[m]}`), h('span', { class: 'src' }, SRC.hmda)),
+          tileMap(codes, { value: (c) => { const v2 = val(c); return v2 == null ? null : { n: v2, text: MF[m](v2) }; }, label: (c) => `${c}: ${val(c) == null ? 'n/a' : MF[m](val(c))}`,
+            fill: (v2) => sc.fill(v2.n), strong: (v2) => sc.strong(v2.n), selected: st, onPick: (c) => { st = c; setParam('st', c); drawMap(); } }),
+          h('ul', { class: 'legend' }, sc.legend.map(([c, t]) => h('li', {}, h('span', { class: 'sw box', style: `background:${c}` }), t))));
+        const line = panel(`${st}: home-purchase loans by year`, SRC.hmda);
+        mapBox.replaceChildren(panels(2, p, line.node));
+        line.head.after(legend([{ name: 'Originated (thousands)', color: C.s1, box: true }, { name: 'Denied (thousands)', color: C.bad, box: true }]));
+        barChart(line.body, { cats: stYears, series: [
+          { name: 'Originated', color: C.s1, values: Object.fromEntries(stYears.map((yy) => [yy, (H[yy].st[st]?.orig?.[0] || 0) / 1000])) },
+          { name: 'Denied', color: C.bad, values: Object.fromEntries(stYears.map((yy) => [yy, (H[yy].st[st]?.denied?.[0] || 0) / 1000])) }], yFmt: (x) => `${x.toFixed(0)}K`, label: `${st} home-purchase loans` });
+      };
+      const yearSel = control('Year', select(stYears.slice().reverse().map((x) => [x, x]), y, (v) => { y = v; setParam('y', v); drawMap(); }, 'Year'));
+      root.append(...section('Mortgage lending by state', 'Home-purchase loans for owner-occupied and other homes, first and subordinate liens. Pick a state to see its history.',
+        controls(control('Map shows', seg([['count', 'Loans made'], ['amount', '$ lent'], ['denial', 'Denial rate'], ['growth', 'Change on a year']], m, (v) => { m = v; setParam('m', v === 'count' ? null : v); drawMap(); }, 'Map shows')), yearSel), mapBox));
+      drawMap();
+    }
+  }
+
+  // FHFA NMDB and house prices
+  const lockGap = outRate.map(([t, v]) => { const n2 = nearest(newRate, t); return n2 == null ? null : [t, n2 - v]; }).filter(Boolean);
+  const BUCK = [['PCT_INTRATE_LT_3', 'Under 3%'], ['PCT_INTRATE_3_4', '3% to 4%'], ['PCT_INTRATE_4_5', '4% to 5%'], ['PCT_INTRATE_5_6', '5% to 6%'], ['PCT_INTRATE_GE_6', '6% and over']];
+  const g = grid(root, ctx, [
+    { title: 'The lock-in: rate on new mortgages vs all outstanding, %', src: `${SRC.nmdb}; Freddie Mac via FRED`, span: true, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: [
+      { name: 'New mortgages, average rate', color: C.accent, points: newRate }, { name: 'All outstanding mortgages, average rate', color: C.s1, points: outRate },
+      { name: '30-year fixed, market (Freddie Mac)', color: C.ref, dash: true, points: toQEnd(qAvg(fr('mort30'))) }] },
+    { title: 'Outstanding mortgages by interest rate, % of loans', src: SRC.nmdb, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: BUCK.map(([k, n2], i) => ({ name: n2, color: P[i], type: 'bar', stack: true, points: NM('out', k) })) },
+    { title: 'New mortgages, thousands a quarter', src: SRC.nmdb, freq: 'q', yFmt: (x) => (x >= 1000 ? `${(x / 1000).toFixed(1)}M` : `${x.toFixed(0)}K`), tipFmt: (x) => `${x.toFixed(0)}K`, series: [
+      { name: 'Home purchase', color: C.s1, type: 'bar', stack: true, points: NM('new', 'TOT_ORIG', 'purchase') },
+      { name: 'Refinance', color: C.accent, type: 'bar', stack: true, points: NM('new', 'TOT_ORIG', 'refi') }] },
+    { title: 'Who gets a new mortgage: credit score and debt-to-income', src: SRC.nmdb, freq: 'q', yFmt: (x) => x.toFixed(0), y2Fmt: pc(0), tipFmt: (x) => x.toFixed(0), series: [
+      { name: 'Average VantageScore', color: C.s1, points: NM('new', 'AVE_VANTAGESCR') },
+      { name: 'Average debt-to-income, %', color: C.accent, right: true, points: NM('new', 'AVE_DTI'), fmt: pc(1) }] },
+    { title: 'New mortgages: first-time buyers and government-backed loans, %', src: SRC.nmdb, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
+      { name: 'First-time buyers, % of purchase loans', color: C.s1, points: NM('new', 'PCT_FTHB', 'purchase') },
+      { name: 'FHA, VA and other government, % of loans', color: C.accent, points: NM('new', 'PCT_GOVERNMENT') },
+      { name: 'Cash-out, % of refinances', color: P[1], points: NM('new', 'PCT_CASHOUT', 'refi') }] },
+    { title: 'Mortgage performance, % of loans', src: SRC.nmdb, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
+      { name: '30 to 89 days late', color: P[4], points: NM('perf', 'P3089DL') }, { name: '90+ days late or in foreclosure', color: C.bad, points: NM('perf', 'P90DL') },
+      { name: 'In forbearance', color: C.s1, points: NM('perf', 'PFORB') }, { name: 'In foreclosure', color: P[3], points: NM('perf', 'PFORECL') }] },
+    { title: '90+ days late by market, % of loans', src: SRC.nmdb, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
+      { name: 'FHA, VA and other government', color: C.accent, points: NM('perf', 'P90DL', 'gov') },
+      { name: 'Fannie Mae and Freddie Mac', color: C.s1, points: NM('perf', 'P90DL', 'gse') }, { name: 'Other conventional (banks\' own books, jumbo)', color: P[1], points: NM('perf', 'P90DL', 'oth') }] },
+    { title: 'Mortgage debt outstanding, $ trillions', src: `${SRC.nyfed}; Federal Reserve Z.1 via FRED; ${SRC.nmdb}`, freq: 'q', yFmt: (x) => `$${x.toFixed(0)}T`, tipFmt: T2, zero: true, series: [
+      { name: 'Mortgages on credit files (NY Fed)', color: C.s1, points: mtgDebt }, { name: 'Home equity lines (NY Fed)', color: P[1], points: heloc },
+      { name: 'Household 1-4 family mortgages (Fed Z.1)', color: C.accent, points: fr('mtg_debt', 1e-6) }, { name: 'Outstanding first liens (FHFA)', color: C.ref, dash: true, points: NM('out', 'TOT_UPB').map(([t, v]) => [t, v / 1000]) }] },
+    { title: 'Mortgage originations by credit score, $ billions a quarter', src: SRC.nyfed, freq: 'q', yFmt: bn(0), tipFmt: bn(0), series: [['760+', '760 and over'], ['720-759', '720 to 759'], ['660-719', '660 to 719'], ['620-659', '620 to 659'], ['<620', 'Under 620']]
+      .map(([c, n2], i) => ({ name: n2, color: P[i], type: 'bar', stack: true, points: ny('mtg_orig', c) })) },
+    { title: 'House prices, % over a year', span: true, src: SRC.hpi, freq: 'm', yFmt: pc(0), tipFmt: pc(1), zero: true, series: [
+      { name: 'Purchase-only index (monthly)', color: C.s1, points: hpiY }, { name: 'All-transactions index (quarterly)', color: C.accent, points: yoy(fr('hpi_q')) }] },
+  ]);
+  void g;
+  root.append(note(`The gap between the rate on new loans and the rate on loans already outstanding (${lockGap.length ? `${last(lockGap)[1].toFixed(2)} points in ${yrQ(last(lockGap)[0])}` : 'n/a'}) is the "lock-in": owners with cheap fixed-rate loans have little reason to move or refinance. HMDA's loan-level rates cannot be summed through its public interface, so mortgage pricing here uses the FHFA database (rates on new and outstanding loans) and Freddie Mac's weekly survey.`));
+  // state house prices
+  const hs = b.hpiState || {};
+  if (Object.keys(hs).length > 40) {
+    let sel = 'CA';
+    const box = h('div');
+    const codes = Object.keys(GRID);
+    const drawHs = () => {
+      const sc = scale(codes.map((c) => hs[c]?.yoy), [-2, 0, 3, 6], pc(0));
+      box.replaceChildren(h('section', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h3', {}, `House prices by state, % over a year to ${yrQ(T(Object.values(hs)[0].date))}`), h('span', { class: 'src' }, SRC.hpi)),
+        tileMap(codes, { value: (c) => (hs[c]?.yoy == null ? null : { n: hs[c].yoy, text: sg(1, '%')(hs[c].yoy) }), label: (c) => `${c}: ${hs[c] ? `${sg(1, '%')(hs[c].yoy)} in a year, ${sg(0, '%')(hs[c].y5)} in five years` : 'n/a'}`,
+          fill: (v2) => sc.fill(v2.n), strong: (v2) => sc.strong(v2.n), selected: sel, onPick: (c) => { sel = c; drawHs(); } }),
+        h('ul', { class: 'legend' }, sc.legend.map(([c, t]) => h('li', {}, h('span', { class: 'sw box', style: `background:${c}` }), t))),
+        note(`${sel}: ${hs[sel] ? `${sg(1, '%')(hs[sel].yoy)} over the past year, ${sg(0, '%')(hs[sel].y5)} over five years` : 'n/a'} (FHFA all-transactions index).`)));
+    };
+    root.append(panels(1, box));
+    drawHs();
+  }
+}

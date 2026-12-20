@@ -47,7 +47,7 @@ class SiteSkipped(Exception):
 
 def scrub(text):
     """Remove API key values from text that goes into logs."""
-    for k in ('FRED_API_KEY', 'CENSUS_API_KEY', 'EIA_API_KEY'):
+    for k in ('FRED_API_KEY', 'CENSUS_API_KEY', 'EIA_API_KEY', 'FDIC_API_KEY'):
         v = os.environ.get(k, '').strip()
         if v:
             text = text.replace(v, '***')
@@ -61,8 +61,8 @@ def http_get(url, tries=3, timeout=30, headers=None):
     last = None
     for k in range(tries):
         try:
-            # EIA's firewall refuses browser-like agents from cloud hosts
-            ua = PLAIN_UA if host.endswith('eia.gov') else UA
+            # EIA's and the CFPB's firewalls refuse browser-like agents from cloud hosts
+            ua = PLAIN_UA if host.endswith(('eia.gov', 'cfpb.gov', 'consumerfinance.gov')) else UA
             h = {'User-Agent': ua, 'Accept': 'application/json, */*'}
             h.update(headers or {})
             req = urllib.request.Request(url, headers=h)

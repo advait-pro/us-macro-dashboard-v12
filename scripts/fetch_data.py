@@ -38,6 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import sep as SEP  # noqa: E402
 import demo as DEMO  # noqa: E402
+import banking as BANK  # noqa: E402
 from common import log, http_get, get_json, clean  # noqa: E402
 
 TODAY = dt.date.today()
@@ -62,6 +63,11 @@ FRED = {
     'ICSA': ('Initial jobless claims', 'claims', 'DOL'),
     'JTSJOL': ('Job openings (JOLTS)', 'thousands', 'BLS'),
     'CES0500000003': ('Average hourly earnings', '$', 'BLS'),
+    'ECIWAG': ('Employment cost index, wages and salaries', 'index', 'BLS'),
+    'FRBATLWGT3MMAUMHWGO': ('Atlanta Fed wage growth tracker', '%', 'Federal Reserve Bank of Atlanta'),
+    'OPHNFB': ('Nonfarm business labor productivity', 'index', 'BLS'),
+    'PRS85006092': ('Nonfarm business productivity growth', '% annualized', 'BLS'),
+    'ULCNFB': ('Nonfarm business unit labor costs', 'index', 'BLS'),
     # Housing and consumer
     'EXHOSLUSM495S': ('Existing home sales', 'units, SAAR', 'NAR'),
     'HSN1F': ('New home sales', 'thousands, SAAR', 'Census'),
@@ -172,6 +178,12 @@ FRED = {
     'TCU': ('Capacity utilization', '%', 'Federal Reserve'),
     'DGORDER': ('Durable goods orders', '$ millions', 'Census'),
     'NEWORDER': ('Core capital goods orders', '$ millions', 'Census'),
+    'ANXAVS': ('Core capital goods shipments', '$ millions', 'Census'),
+    'PNFIC1': ('Real nonresidential fixed investment', '$ billions, 2017 dollars', 'BEA'),
+    'A008RL1Q225SBEA': ('Real nonresidential fixed investment growth', '% annualized', 'BEA'),
+    'Y033RL1Q225SBEA': ('Real equipment investment growth', '% annualized', 'BEA'),
+    'A009RL1Q225SBEA': ('Real structures investment growth', '% annualized', 'BEA'),
+    'Y001RL1Q225SBEA': ('Real intellectual property investment growth', '% annualized', 'BEA'),
 }
 
 STATES = {
@@ -1000,6 +1012,7 @@ SOURCES = [
     ('EIA', 'US Energy Information Administration: Monthly Energy Review and NYMEX front-month history', 'https://www.eia.gov/opendata/'),
     ('Census', 'US Census Bureau: Annual Survey of State Government Finances and international trade', 'https://www.census.gov'),
     ('Demographics', 'Census Bureau population estimates (state totals, births, migration, single-year age, 2000 onwards), 2020 gazetteer land area and 2010/2020 urban counts; CDC/NCHS state life tables (life expectancy, 2018 onwards); via FRED: Census CPS median household income, SAIPE poverty, ACS educational attainment, BLS LAUS participation and BLS CES jobs by supersector', 'https://www.census.gov/programs-surveys/popest.html'),
+    ('Banking', 'FDIC call reports for all insured banks (BankFind Suite API); FDIC national deposit rates, Fed H.8 bank credit, G.19 revolving credit and card APRs, delinquency and charge-off rates, the senior loan officer survey, Philadelphia Fed large-bank card data and FHFA house prices, via FRED; New York Fed Household Debt and Credit report; CFPB Consumer Credit Trends and the 2025 credit card market report; HMDA data browser; FHFA National Mortgage Database', 'https://banks.data.fdic.gov/'),
     ('Outlook', 'Bank 2027 outlooks: compiled by hand from public summaries and press coverage of each bank\'s published outlook; links on the 2027 outlook tab', 'https://advait-pro.github.io/us-macro-mindmap/#outlook?s=houses'),
 ]
 
@@ -1029,7 +1042,7 @@ def build_status():
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
-    ap.add_argument('--only', default='', help='comma-separated: fred,treasury,sep,futures,states,trade,energy,demo')
+    ap.add_argument('--only', default='', help='comma-separated: fred,treasury,sep,futures,states,trade,energy,demo,bank')
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
@@ -1071,6 +1084,10 @@ def main():
         d = DEMO.build(a.offline, FRED_API_KEY)
         if d and d.get('metrics'):
             C.write_json('demo.json', d)
+    if run('bank'):
+        b = BANK.build(a.offline, FRED_API_KEY)
+        if b and b.get('fdic'):
+            C.write_json('banking.json', b)
     build_status()
     C.write_log()
     failed = [f'{k} {n}' for _, k, n, s, _ in C.LOG if s == 'FAILED']

@@ -60,7 +60,7 @@ export async function render(root, params, { setParam, sub }) {
 }
 
 // colour scale: quintiles of all values, or fixed cuts for a measure that changes sign
-function scale(values, cuts, f) {
+export function scale(values, cuts, f) {
   if (cuts) {
     const fills = ['var(--color-bad)', 'var(--color-bad-soft)', 'var(--color-paper-3)', 'var(--color-ok-soft)', 'var(--color-ok)'];
     const idx = (v) => cuts.filter((c) => v > c).length;
@@ -75,7 +75,7 @@ function scale(values, cuts, f) {
     legend: [0, 1, 2, 3, 4].map((i) => [`var(--heat-${i})`, i === 0 ? `under ${f(qs[0])}` : i === 4 ? `over ${f(qs[3])}` : `${f(qs[i - 1])} to ${f(qs[i])}`]) };
 }
 
-function tileMap(codes, { value, label, fill, strong, selected, onPick, icon }) {
+export function tileMap(codes, { value, label, fill, strong, selected, onPick, icon }) {
   return h('div', { class: 'tilemap', style: 'grid-template-columns:repeat(11,minmax(0,1fr))' }, codes.filter((c) => GRID[c]).map((c) => {
     const v = value(c);
     const b = h('button', { class: `tile${v == null ? ' na' : strong && strong(v) ? ' dark-text' : ''}`, type: 'button', 'aria-pressed': String(c === selected),
