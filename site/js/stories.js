@@ -51,12 +51,12 @@ const FMT = {
   pp: (v, d) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)} point${Math.abs(v) === 1 && d === 0 ? '' : 's'}`,
   bp: (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Math.round(v * 100))} bp`,
   num: (v, d) => fmt.num(v, d),
-  usd: (v, d) => fmt.usd(v, d),
+  usd: (v, d) => `${v < 0 ? '−' : ''}${fmt.usd(Math.abs(v), d)}`,
   k: (v, d) => `${fmt.num(v, d)} thousand`,
   x: (v, d) => `${v.toFixed(d)}×`,
-  tm: (v, d) => `$${(v / 1e6).toFixed(d)} trillion`,   // $ millions shown in trillions
-  bm: (v, d) => `$${fmt.num(v / 1e3, d)} billion`,     // $ millions shown in billions
-  tb: (v, d) => `$${(v / 1e3).toFixed(d)} trillion`,   // $ billions shown in trillions
+  tm: (v, d) => `${v < 0 ? '−' : ''}$${(Math.abs(v) / 1e6).toFixed(d)} trillion`,   // $ millions shown in trillions
+  bm: (v, d) => `${v < 0 ? '−' : ''}$${fmt.num(Math.abs(v) / 1e3, d)} billion`,     // $ millions shown in billions
+  tb: (v, d) => `${v < 0 ? '−' : ''}$${(Math.abs(v) / 1e3).toFixed(d)} trillion`,   // $ billions shown in trillions
   mb: (v, d) => `${fmt.num(v / 1e3, d)} million`,      // thousands shown in millions
 };
 function format(v, f = 'num1') {
@@ -114,8 +114,10 @@ export async function renderStories(root, view, params, setParam) {
       const { right, color, ...rest } = sr;
       all.push({ ...rest, link: sec.chart.link });
     }
+    // a case whose charts are all levels (barrels, dollars): explore the first chart's series instead
+    if (!all.length) for (const sec of story.sections.filter((x) => x.chart).slice(0, 1)) for (const sr of sec.chart.series) { const { color, ...rest } = sr; all.push({ ...rest, link: sec.chart.link }); }
     story = { ...story, series: all.slice(0, 5), chapters: [] };
-    root.append(...section('Explore the data yourself', 'The rates and percentage changes from this case study on one chart. Change the years, switch lines on and off, or add any other indicator the site carries; one with different units goes on its own axis.'));
+    root.append(...section('Explore the data yourself', 'The main indicators from this case study on one chart. Change the years, switch lines on and off, or add any other indicator the site carries; one with different units goes on its own axis.'));
   } else root.append(...section(list.length > 1 ? 'Story' : 'Story', 'Change the years or switch indicators on and off. Click a chapter to zoom the chart to it.'));
 
   const box = h('div', { class: 'story-reader' });

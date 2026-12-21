@@ -7,7 +7,7 @@ import { netLiquidity } from './liquidity.js';
 const LIVE = [
   ['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['ndx', 'Nasdaq-100', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)],
   ['ust10y', '10-year Treasury', (v) => fmt.pct(v, 3)], ['ust5y', '5-year Treasury', (v) => fmt.pct(v, 3)], ['dxy', 'Dollar index', (v) => fmt.num(v, 2)], ['gold', 'Gold', (v) => fmt.usd(v, 0)],
-  ['wti', 'WTI crude', (v) => fmt.usd(v)], ['brent', 'Brent crude', (v) => fmt.usd(v)], ['ng', 'Henry Hub gas', (v) => fmt.usd(v, 3)], ['vix', 'VIX', (v) => fmt.num(v, 2)],
+  ['wti', 'WTI crude', (v) => fmt.usd(v)], ['brent', 'Brent crude', (v) => fmt.usd(v)], ['ng', 'Henry Hub gas', (v) => fmt.usd(v, 2)], ['vix', 'VIX', (v) => fmt.num(v, 2)],
 ];
 // where each quote's history is charted: a reading links to that sub-tab
 const CHART_OF = {

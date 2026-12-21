@@ -291,847 +291,1656 @@
    "sources": "Federal Reserve (H.15 rates, H.4.1 balance sheet), S&P Cotality Case-Shiller national index, US Census Bureau (housing starts), Freddie Mac (mortgage rates), BLS (payrolls, unemployment), Moody's via FRED (Baa yield), S&P 500 via Yahoo Finance, NBER (recession dates). All figures are monthly averages or month-end values calculated from these series when the page loads; percentage changes are calculated."
   },
   {
+   "kind": "case",
    "id": "fed-cycles-2006",
    "tab": "rates",
-   "title": "Three Fed cycles: the crisis, zero rates and the 2022 shock",
-   "dek": "From the 2006 peak to today, the federal funds rate went from {v:FEDFUNDS@2007-06|pct2} to almost zero, stayed there for seven years, came back to zero in the pandemic, and then climbed to {max:FEDFUNDS@2022-01..2024-12|pct2} in the fastest hiking cycle since the early 1980s. The 10-year yield and the shape of the curve tell how markets read each turn.",
-   "from": "2005-01",
+   "kicker": "Rates",
+   "title": "Zero for seven years, then the fastest hikes in forty",
+   "dek": "For most of the 2010s the Fed's policy rate was zero, and a generation of borrowers, investors and governments came to treat cheap money as normal. In 2022 the Fed raised rates faster than at any time since the early 1980s. This is what that turn did to mortgages, bonds and the shape of the yield curve.",
+   "from": "2008-01",
    "to": "2026-12",
-   "series": [
+   "stats": [
     {
-     "id": "FEDFUNDS",
-     "name": "Fed funds rate (effective)",
-     "fmt": "pct2",
-     "link": [
-      "#rates?s=history",
-      "Rates: policy, spreads and credit"
-     ]
+     "value": "{v:FEDFUNDS@2022-02|pct2}",
+     "label": "Fed funds rate, February 2022"
     },
     {
-     "id": "DGS10",
-     "name": "10-year Treasury",
-     "fmt": "pct2",
-     "link": [
-      "#rates?s=yields",
-      "Rates: live yields and the curve"
-     ]
+     "value": "{max:FEDFUNDS@2022-01..2024-12|pct2}",
+     "label": "eighteen months later, {maxd:FEDFUNDS@2022-01..2024-12}"
     },
     {
-     "id": "DGS2",
-     "name": "2-year Treasury",
-     "fmt": "pct2",
-     "link": [
-      "#rates?s=yields",
-      "Rates: live yields and the curve"
-     ]
+     "value": "{max:MORTGAGE30US@2022-01..2024-12|pct2}",
+     "label": "30-year mortgage rate at its peak, {maxd:MORTGAGE30US@2022-01..2024-12}, from {v:MORTGAGE30US@2021-01|pct2} in January 2021"
     },
     {
-     "id": "T10Y2Y",
-     "name": "10-year minus 2-year",
-     "fmt": "pp2",
-     "link": [
-      "#rates?s=yields",
-      "Rates: live yields and the curve"
+     "value": "{v:FEDFUNDS@2026-11|pct2}",
+     "label": "Fed funds, November 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The zero years",
+     "body": [
+      "The Fed cut its rate to near zero in December 2008 and kept it there until December 2015, then raised it slowly to about 2.4% by 2019, cut again, and returned to zero in March 2020. Over the dozen years from 2009 to early 2022, the funds rate was effectively zero for about nine.",
+      "With short rates pinned, long yields kept falling too. The 10-year Treasury bottomed at {v:DGS10@2020-07|pct2} in July 2020 and the 10-year real yield, after inflation, went as low as {v:DFII10@2021-06|pct2}. Investors were paying the government for the privilege of lending to it, in real terms."
+     ],
+     "chart": {
+      "title": "Fed funds, 2-year and 10-year Treasury yields",
+      "from": "2008-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct2",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "DGS2",
+        "name": "2-year Treasury",
+        "fmt": "pct2",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-12",
+        "label": "Zero"
+       },
+       {
+        "at": "2015-12",
+        "label": "Liftoff"
+       },
+       {
+        "at": "2020-03",
+        "label": "Zero again"
+       },
+       {
+        "at": "2022-03",
+        "label": "Hikes begin"
+       },
+       {
+        "at": "2024-09",
+        "label": "First cut"
+       }
+      ],
+      "caption": "The red 2-year yield is the market's guess about where the Fed is heading. It started climbing in late 2021, months before the first hike, and rose above the blue 10-year in mid-2022: an inversion that lasted more than two years.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "Behind the curve",
+     "body": [
+      "Inflation started rising in 2021. CPI inflation was already {v:CPIAUCSL:yoy@2021-03|pct1} in March 2021, then climbed past 5% that summer. The Fed called it transitory, waited for supply chains to heal, and kept buying bonds into early 2022. The funds rate was still {v:FEDFUNDS@2022-02|pct2} in February 2022.",
+      "Then it moved fast: from March 2022 to July 2023, eleven hikes, four of them by three-quarters of a point. The effective rate reached {max:FEDFUNDS@2022-01..2024-12|pct2} by {maxd:FEDFUNDS@2022-01..2024-12}."
+     ],
+     "quote": "The surprise of 2022 wasn't that rates went up. It was how much of the economy had been built on the assumption that they never would."
+    },
+    {
+     "title": "What it did to mortgages and bonds",
+     "body": [
+      "The 30-year mortgage rate more than doubled, from {v:MORTGAGE30US@2021-01|pct2} in January 2021 to {max:MORTGAGE30US@2022-01..2024-12|pct2} in {maxd:MORTGAGE30US@2022-01..2024-12}. Millions of owners who had locked in 3% loans stopped moving, and sales of existing homes fell to their lowest in decades.",
+      "Bond prices fall when yields rise. The 10-year yield climbed to {max:DGS10@2023-01..2023-12|pct2} in {maxd:DGS10@2023-01..2023-12}, and long-dated Treasuries had their worst losses in modern history. Banks that had filled up on long bonds during the zero years carried big unrealised losses; in March 2023 that sank Silicon Valley Bank."
+     ],
+     "chart": {
+      "title": "Mortgage rate and the 10-year real yield",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "MORTGAGE30US",
+        "name": "30-year mortgage rate",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DFII10",
+        "name": "10-year real yield (TIPS)",
+        "fmt": "pct2",
+        "right": true,
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-03",
+        "label": "First hike"
+       },
+       {
+        "at": "2023-03",
+        "label": "SVB"
+       },
+       {
+        "at": "2023-10",
+        "label": "Peak"
+       }
+      ],
+      "caption": "The real yield swung by more than three and a half points, from deeply negative to near {max:DFII10@2023-01..2026-11|pct2}. Mortgage rates followed it almost point for point.",
+      "link": [
+       "#economy?s=housing",
+       "Economy: housing"
+      ]
+     }
+    },
+    {
+     "title": "Cuts, and a surprise",
+     "body": [
+      "With inflation falling, the Fed began cutting in September 2024. The effective rate fell to {min:FEDFUNDS@2024-06..2026-11|pct2} by {mind:FEDFUNDS@2024-06..2026-11}. Then, with inflation stuck above target at {v:CPIAUCSL:yoy@2026-11|pct1}, it reversed course and raised the target range again in September 2026, to an upper bound of {v:DFEDTARU@2026-11|pct2}.",
+      "Long yields went the other way during the cutting: the 10-year was {v:DGS10@2024-09|pct2} when the cuts began and {v:DGS10@2026-11|pct2} in November 2026. Whatever the Fed does at the short end, the market has decided that the zero years are not coming back."
      ]
     }
    ],
-   "chapters": [
-    {
-     "from": "2006-01",
-     "to": "2007-07",
-     "title": "The curve inverts",
-     "text": "The Fed's 2004–06 tightening left the funds rate at {v:FEDFUNDS@2007-06|pct2} by mid-2007. Long yields barely followed: the 10-year minus 2-year spread went below zero in early 2006 and reached {min:T10Y2Y@2006-01..2007-07|pp2} in {mind:T10Y2Y@2006-01..2007-07}. An inverted curve says markets expect rates to be cut, usually because a downturn is coming."
-    },
-    {
-     "from": "2007-08",
-     "to": "2008-12",
-     "title": "Crisis and the cut to zero",
-     "text": "Losses on subprime mortgages froze bank funding in August 2007. The Fed cut from {v:FEDFUNDS@2007-07|pct2} to {v:FEDFUNDS@2008-12|pct2} by December 2008, after Lehman Brothers failed in September. The 2-year yield fell {d:DGS2@2007-07..2008-12|pp1a} over the same months, and the curve steepened to {v:T10Y2Y@2008-11|pp2a} as short rates collapsed."
-    },
-    {
-     "from": "2009-01",
-     "to": "2015-11",
-     "title": "Seven years at zero",
-     "text": "With the policy rate stuck near zero, the Fed bought bonds (quantitative easing) and promised to keep rates low. The 10-year yield averaged {v:DGS10@2009-06|pct2} in mid-2009 and fell to a monthly low of {min:DGS10@2009-01..2015-11|pct2} in {mind:DGS10@2009-01..2015-11} as Europe's debt crisis spread. The 2013 'taper tantrum', when the Fed first talked of slowing its purchases, pushed it back to {v:DGS10@2013-09|pct2} within months."
-    },
-    {
-     "from": "2015-12",
-     "to": "2019-12",
-     "title": "Slow lift-off, then a U-turn",
-     "text": "The first hike came in December 2015. Nine increases, the last in December 2018, took the effective rate to {v:FEDFUNDS@2019-01|pct2}. As trade tensions and slower growth weighed, the curve flattened to just {min:T10Y2Y@2018-01..2019-12|pp2a} on a monthly average, briefly inverting in August 2019, and the Fed cut three times that year."
-    },
-    {
-     "from": "2020-02",
-     "to": "2021-12",
-     "title": "Pandemic: zero again",
-     "text": "In March 2020 the Fed cut to near zero in two emergency moves and the 10-year yield fell to a monthly low of {min:DGS10@2020-01..2020-12|pct2} in {mind:DGS10@2020-01..2020-12}. As the economy reopened and inflation rose, the 10-year was back to {v:DGS10@2021-12|pct2} by December 2021, while the policy rate was still {v:FEDFUNDS@2021-12|pct2}."
-    },
-    {
-     "from": "2022-03",
-     "to": "2023-07",
-     "title": "The fastest hikes in forty years",
-     "text": "Starting in March 2022 the Fed raised rates eleven times, four of them by 0.75 points, taking the effective rate from {v:FEDFUNDS@2022-02|pct2} to {v:FEDFUNDS@2023-08|pct2}. The 2-year yield rose faster than the 10-year and the curve inverted to {min:T10Y2Y@2022-01..2024-08|pp2} in {mind:T10Y2Y@2022-01..2024-08}, the deepest inversion in this chart. In March 2023 Silicon Valley Bank failed, partly because of losses on bonds bought when yields were low."
-    },
-    {
-     "from": "2024-09",
-     "to": "2026-12",
-     "title": "Cuts, long yields that rose anyway, and a new turn",
-     "text": "Cuts began in September 2024 and took the effective rate down to {min:FEDFUNDS@2024-09..2026-08|pct2} by {mind:FEDFUNDS@2024-09..2026-08}. Long yields did not follow: the 10-year climbed from {v:DGS10@2024-09|pct2} when the cuts began to {max:DGS10@2024-09..2026-11|pct2} in {maxd:DGS10@2024-09..2026-11}, and the curve, inverted for two years, turned positive again. In September 2026 the Fed reversed course and raised its target; the effective rate was {v:FEDFUNDS@2026-11|pct2} in November 2026."
-    }
-   ]
+   "sources": "Federal Reserve H.15 (fed funds, Treasury and TIPS yields, target range), Freddie Mac (30-year mortgage rate), BLS (CPI). Daily and weekly series are shown as monthly averages calculated here; CPI inflation is calculated as the change on a year earlier."
   },
   {
+   "kind": "case",
    "id": "fed-balance-sheet",
    "tab": "liquidity",
-   "title": "The Fed's balance sheet: four rounds of buying and two of shrinking",
-   "dek": "Before 2008 the Fed's assets were about {v:WALCL@2008-07|tm1}. Quantitative easing took them to {max:WALCL@2014-01..2016-12|tm1}, the pandemic to {max:WALCL@2021-01..2022-12|tm1}. Bank reserves and the reverse repo show where that money sat.",
+   "kicker": "Liquidity",
+   "title": "Where the Fed's trillions actually went",
+   "dek": "\"The Fed printed money\" is the most repeated line in modern finance, and one of the least understood. The Fed's assets went from under a trillion dollars to almost nine, then shrank by more than a quarter. Follow the money and it mostly never left the banking system: it sat as reserves, and for a while as cash parked back at the Fed itself.",
    "from": "2007-01",
    "to": "2026-12",
-   "series": [
+   "stats": [
     {
-     "id": "WALCL",
-     "name": "Fed total assets ($ tn)",
-     "fmt": "num1",
-     "scale": 1e-06,
-     "link": [
-      "#liquidity",
-      "Liquidity"
-     ]
+     "value": "{v:WALCL@2008-07|tm2}",
+     "label": "Fed assets in July 2008, before the crisis"
     },
     {
-     "id": "WRESBAL",
-     "name": "Bank reserves ($ tn)",
-     "fmt": "num1",
-     "scale": 1e-06,
-     "link": [
-      "#liquidity",
-      "Liquidity"
-     ]
+     "value": "{max:WALCL@2020-02..2022-12|tm2}",
+     "label": "the peak, {maxd:WALCL@2020-02..2022-12}"
     },
     {
-     "id": "RRPONTSYD",
-     "name": "Overnight reverse repo ($ tn)",
-     "fmt": "num1",
-     "scale": 0.001,
-     "link": [
-      "#liquidity",
-      "Liquidity"
-     ]
+     "value": "{max:RRPONTSYD@2021-01..2023-12|tb2}",
+     "label": "cash parked back at the Fed in the reverse repo at its high, {maxd:RRPONTSYD@2021-01..2023-12}"
     },
     {
-     "id": "FEDFUNDS",
-     "name": "Fed funds rate",
-     "fmt": "pct2",
-     "right": true,
-     "link": [
-      "#rates?s=history",
-      "Rates: policy, spreads and credit"
+     "value": "{pch:WALCL@2022-05..2026-11|pct0a}",
+     "label": "shrinkage since the 2022 peak, to November 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A small balance sheet, and why it mattered",
+     "body": [
+      "Before 2008 the Fed ran monetary policy with a tiny balance sheet: about {v:WALCL@2008-07|tm2} of assets, mostly Treasuries backing the paper currency in people's wallets. Banks kept only a few billion dollars of spare reserves at the Fed, and the Fed steered the overnight rate by adding or draining small amounts each day.",
+      "That system ended in the autumn of 2008. What replaced it is the reason a once-obscure weekly statement, the H.4.1, now moves markets."
+     ],
+     "chart": {
+      "title": "Fed total assets and bank reserves, $ trillion",
+      "from": "2007-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "WALCL",
+        "name": "Fed total assets",
+        "fmt": "num2",
+        "scale": 1e-06,
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "WRESBAL",
+        "name": "Bank reserves at the Fed",
+        "fmt": "num2",
+        "scale": 1e-06,
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-09",
+        "label": "Lehman"
+       },
+       {
+        "at": "2014-10",
+        "label": "QE3 ends"
+       },
+       {
+        "at": "2019-09",
+        "label": "Repo spike"
+       },
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
+       },
+       {
+        "at": "2022-06",
+        "label": "QT"
+       }
+      ],
+      "caption": "Most of the time the orange line moves with the blue one: when the Fed buys bonds, it pays by creating reserves in banks' accounts. The gap between the two lines is mostly currency, the Treasury's own account and, after 2021, the reverse repo.",
+      "link": [
+       "#liquidity",
+       "Liquidity: the Fed's balance sheet"
+      ]
+     }
+    },
+    {
+     "title": "2008–2014: three rounds of buying",
+     "body": [
+      "After Lehman failed, emergency loans and purchases of mortgage bonds more than doubled the balance sheet, from {v:WALCL@2008-08|tm2} in August 2008 to {v:WALCL@2009-01|tm2} by January 2009. Bank reserves rose to {v:WRESBAL@2009-01|bm0}.",
+      "Two more rounds of buying, QE2 and QE3, took assets to {v:WALCL@2014-10|tm2} by the end of purchases in October 2014. Reserves peaked at {max:WRESBAL@2010-01..2015-12|tm2} in {maxd:WRESBAL@2010-01..2015-12}. Inflation stayed low throughout, which is the first clue that the money wasn't 'printed' in the sense most people mean: banks held it as reserves rather than lending it all out."
+     ],
+     "quote": "Quantitative easing swaps one kind of safe asset for another. The Fed takes a bond and hands back a reserve. Whether that turns into spending depends on what banks and investors do next."
+    },
+    {
+     "title": "2017–2019: the first shrink, and the night the plumbing broke",
+     "body": [
+      "From October 2017 the Fed let bonds mature without replacing them. Assets fell to {min:WALCL@2017-10..2019-09|tm2} and reserves to {min:WRESBAL@2017-10..2019-09|tm2}.",
+      "That turned out to be too little. In mid-September 2019, corporate tax payments and a large Treasury settlement drained cash on the same day, and overnight repo rates briefly jumped to around 10%. The Fed had found the floor: the banking system now needed far more reserves than before 2008. It resumed buying Treasury bills within weeks."
+     ],
+     "chart": {
+      "title": "Bank reserves during the first shrink, $ trillion",
+      "from": "2016-01",
+      "to": "2020-02",
+      "series": [
+       {
+        "id": "WRESBAL",
+        "name": "Bank reserves at the Fed",
+        "fmt": "num2",
+        "scale": 1e-06,
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct2",
+        "right": true,
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2017-10",
+        "label": "Shrinking starts"
+       },
+       {
+        "at": "2019-09",
+        "label": "Repo spike"
+       }
+      ],
+      "caption": "Reserves drained steadily as the balance sheet shrank, and the low point ({min:WRESBAL@2017-10..2019-09|tm2}, {mind:WRESBAL@2017-10..2019-09}) came in the month of the repo spike. The Fed had already started cutting rates by then; the squeeze came from too few reserves, not from policy rates.",
+      "link": [
+       "#liquidity",
+       "Liquidity: the Fed's balance sheet"
+      ]
+     }
+    },
+    {
+     "title": "2020–2022: the pandemic doubling, and money with nowhere to go",
+     "body": [
+      "In 2020 and 2021 the Fed bought Treasuries and mortgage bonds at a record pace. Assets went from {v:WALCL@2020-02|tm2} in February 2020 to {max:WALCL@2020-02..2022-12|tm2} in {maxd:WALCL@2020-02..2022-12}.",
+      "This time the money did reach households, through government relief payments the Treasury financed by borrowing. Deposits swelled, and money market funds filled up with more cash than they had Treasury bills to buy. So they lent it back to the Fed overnight: the reverse repo went from almost nothing to {v:RRPONTSYD@2021-12|tb2} by December 2021."
+     ],
+     "chart": {
+      "title": "Reverse repo and bank reserves, $ trillion",
+      "from": "2020-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "RRPONTSYD",
+        "name": "Overnight reverse repo",
+        "fmt": "num2",
+        "scale": 0.001,
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "WRESBAL",
+        "name": "Bank reserves at the Fed",
+        "fmt": "num2",
+        "scale": 1e-06,
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-12",
+        "label": "RRP above $1.5tn"
+       },
+       {
+        "at": "2022-06",
+        "label": "QT starts"
+       },
+       {
+        "at": "2023-03",
+        "label": "SVB"
+       }
+      ],
+      "caption": "Look at which line falls after mid-2022. Almost all of the shrinking came out of the red reverse repo, while bank reserves held up. That is why quantitative tightening caused so little stress until the reverse repo was nearly empty.",
+      "link": [
+       "#liquidity",
+       "Liquidity: the Fed's balance sheet"
+      ]
+     }
+    },
+    {
+     "title": "2022–2025: shrinking without breaking anything",
+     "body": [
+      "Shrinking resumed in June 2022. The reverse repo fell from {max:RRPONTSYD@2022-01..2023-12|tb2} to ${v:RRPONTSYD@2026-10|num1} billion in October 2026, while bank reserves held near {v:WRESBAL@2026-10|tm1}.",
+      "The lesson of 2019 shaped how this round was run. The Fed watched reserves, not just the headline total, slowed the pace twice as the reverse repo emptied, and stopped shrinking at the end of 2025, with assets at {min:WALCL@2025-06..2026-06|tm2} in {mind:WALCL@2025-06..2026-06}. It then began buying Treasury bills again to keep reserves ample, and assets edged back up to {v:WALCL@2026-11|tm2} by November 2026, still {pch:WALCL@2022-05..2026-11|pct0a} below the 2022 peak. Unlike QE, those purchases are meant to keep the plumbing working, not to push down long-term rates."
      ]
     }
    ],
-   "chapters": [
-    {
-     "from": "2008-09",
-     "to": "2010-06",
-     "title": "Emergency lending and QE1",
-     "text": "After Lehman failed, emergency loans and purchases of mortgage bonds more than doubled the balance sheet, from {v:WALCL@2008-08|tm2} in August 2008 to {v:WALCL@2009-01|tm2} in January 2009. Bank reserves, a few billion dollars before the crisis, rose to {v:WRESBAL@2009-01|bm0}."
-    },
-    {
-     "from": "2010-11",
-     "to": "2014-10",
-     "title": "QE2 and QE3",
-     "text": "Two more rounds of buying Treasuries and mortgage bonds took total assets to {v:WALCL@2014-10|tm2} by the end of purchases in October 2014. Reserves peaked at {max:WRESBAL@2010-01..2015-12|tm2} in {maxd:WRESBAL@2010-01..2015-12}."
-    },
-    {
-     "from": "2017-10",
-     "to": "2019-09",
-     "title": "First shrinking, and the repo spike",
-     "text": "From October 2017 the Fed let bonds mature without replacing them. Assets fell to {min:WALCL@2017-10..2019-09|tm2} and reserves to {min:WRESBAL@2017-10..2019-09|tm2}. In September 2019 overnight lending rates jumped as reserves ran short, and the Fed resumed buying bills."
-    },
-    {
-     "from": "2020-03",
-     "to": "2022-05",
-     "title": "The pandemic doubling",
-     "text": "In 2020 and 2021 the Fed bought Treasuries and mortgage bonds at a record pace. Assets went from {v:WALCL@2020-02|tm2} in February 2020 to {max:WALCL@2020-02..2022-06|tm2} in {maxd:WALCL@2020-02..2022-06}. So much cash flowed into money funds that the overnight reverse repo, where they park it at the Fed, rose from almost nothing to {v:RRPONTSYD@2021-12|tb2} by December 2021."
-    },
-    {
-     "from": "2022-06",
-     "to": "2026-11",
-     "title": "Quantitative tightening",
-     "text": "Shrinking resumed in June 2022. Most of the drain came out of the reverse repo, which fell from {max:RRPONTSYD@2022-01..2023-12|tb2} to ${v:RRPONTSYD@2026-10|num1} billion in October 2026, while bank reserves held near {v:WRESBAL@2026-10|tm1}. Total assets stood at {v:WALCL@2026-11|tm2} in November 2026, {pch:WALCL@2022-05..2026-11|pct0a} below the 2022 peak."
-    }
-   ]
+   "sources": "Federal Reserve H.4.1 (total assets, reserve balances), Federal Reserve Bank of New York (overnight reverse repo), Federal Reserve H.15 (fed funds). Weekly and daily series are shown as monthly averages calculated here, so single-day spikes such as September 2019 are smoothed out."
   },
   {
+   "kind": "case",
    "id": "four-recessions",
    "tab": "economy",
-   "title": "Four recessions: what jobs, growth and prices did each time",
-   "dek": "Since 1990 the US has had four recessions. The unemployment rate peaked at {max:UNRATE@1990-07..1993-12|pct1}, {max:UNRATE@2001-01..2004-12|pct1}, {max:UNRATE@2008-01..2011-12|pct1} and {max:UNRATE@2020-02..2020-12|pct1}. Each one had a different cause and a different recovery.",
+   "kicker": "Economy",
+   "title": "Four recessions, four different stories",
+   "dek": "Every recession gets explained after the fact as if it were obvious. Lined up side by side, the four since 1990 look nothing alike: an oil shock, a stock bubble, a banking crisis and a virus. What they did to jobs, output and prices was different each time, and so was the way out.",
    "from": "1990-01",
    "to": "2026-12",
-   "series": [
+   "stats": [
     {
-     "id": "UNRATE",
-     "name": "Unemployment rate",
-     "fmt": "pct1",
-     "link": [
-      "#economy?s=labour",
-      "Economy: labour"
-     ]
+     "value": "{max:UNRATE@1990-07..1993-12|pct1}",
+     "label": "unemployment peak after 1990–91, {maxd:UNRATE@1990-07..1993-12}"
     },
     {
-     "id": "CPIAUCSL",
-     "t": "yoy",
-     "name": "CPI inflation, year over year",
-     "fmt": "pct1",
-     "link": [
-      "#economy?s=inflation",
-      "Economy: inflation"
-     ]
+     "value": "{max:UNRATE@2001-01..2004-12|pct1}",
+     "label": "after 2001, {maxd:UNRATE@2001-01..2004-12}"
     },
     {
-     "id": "A191RL1Q225SBEA",
-     "name": "Real GDP growth (annualized, quarterly)",
-     "fmt": "pct1",
-     "right": true,
-     "link": [
-      "#economy?s=growth",
-      "Economy: growth"
-     ]
+     "value": "{max:UNRATE@2008-01..2011-12|pct1}",
+     "label": "after 2008–09, {maxd:UNRATE@2008-01..2011-12}"
+    },
+    {
+     "value": "{max:UNRATE@2020-02..2020-12|pct1}",
+     "label": "in the 2020 lockdown, {maxd:UNRATE@2020-02..2020-12}"
     }
    ],
-   "chapters": [
+   "sections": [
     {
-     "from": "1990-07",
-     "to": "1992-06",
-     "title": "1990–91: oil shock and the savings and loan bust",
-     "text": "Iraq's invasion of Kuwait doubled oil prices in 1990 while the savings and loan crisis squeezed lending. The recession was mild, but the recovery was slow: unemployment kept rising after the recession ended, to {max:UNRATE@1990-07..1993-12|pct1} in {maxd:UNRATE@1990-07..1993-12}, the first 'jobless recovery'."
+     "title": "The pattern: unemployment keeps rising after the recession ends",
+     "body": [
+      "Look at the grey bands below and where the unemployment line peaks. In three of the four recessions the peak came well after the official end. The NBER dates a recession by output, and output turns first; firms keep cutting staff until they are sure demand is back.",
+      "The exception is 2020, where unemployment peaked in the second month and fell fast. That alone tells you it was a different kind of event."
+     ],
+     "chart": {
+      "title": "Unemployment rate since 1990",
+      "from": "1990-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct1",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1992-06",
+        "label": "Peak 1992"
+       },
+       {
+        "at": "2003-06",
+        "label": "Peak 2003"
+       },
+       {
+        "at": "2009-10",
+        "label": "Peak 2009"
+       },
+       {
+        "at": "2020-04",
+        "label": "Peak 2020"
+       }
+      ],
+      "caption": "The peaks of 1992, 2003 and 2009 all come after the grey band ends. The 2020 peak sits inside it, and the recovery took about two years rather than seven.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: labour"
+      ]
+     }
     },
     {
-     "from": "2001-03",
-     "to": "2003-06",
-     "title": "2001: the dot-com bust",
-     "text": "Business investment in technology collapsed after the stock bubble burst, and the September 11 attacks added a shock. Consumers kept spending, so GDP barely fell, but unemployment climbed from {v:UNRATE@2000-12|pct1} to {max:UNRATE@2001-01..2004-12|pct1} in {maxd:UNRATE@2001-01..2004-12}. Inflation slowed to {min:CPIAUCSL:yoy@2001-06..2002-12|pct1}."
+     "title": "1990–91 and 2001: mild recessions, slow recoveries",
+     "body": [
+      "Iraq's invasion of Kuwait doubled oil prices in 1990 while the savings and loan crisis squeezed lending. The recession was mild but the recovery was slow: unemployment kept rising after it ended, to {max:UNRATE@1990-07..1993-12|pct1} in {maxd:UNRATE@1990-07..1993-12}. The phrase 'jobless recovery' was coined here.",
+      "In 2001 business investment in technology collapsed after the dot-com bubble burst, and the September 11 attacks added a shock. Consumers kept spending, so GDP barely fell, but unemployment climbed from {v:UNRATE@2000-12|pct1} to {max:UNRATE@2001-01..2004-12|pct1} in {maxd:UNRATE@2001-01..2004-12}. Inflation slowed to {min:CPIAUCSL:yoy@2001-06..2002-12|pct1}."
+     ]
     },
     {
-     "from": "2007-12",
-     "to": "2009-06",
-     "title": "2008–09: the Great Recession",
-     "text": "The housing bust turned into a banking crisis. Real GDP shrank at an annual rate of {min:A191RL1Q225SBEA@2008-01..2009-06|pct1a} in the worst quarter, and payrolls fell for almost two years. Unemployment peaked at {max:UNRATE@2008-01..2011-12|pct1} in {maxd:UNRATE@2008-01..2011-12} and did not get back to its pre-crisis level until 2016–17. Prices fell: CPI inflation reached {min:CPIAUCSL:yoy@2008-06..2010-06|pct1} in {mind:CPIAUCSL:yoy@2008-06..2010-06}."
+     "title": "2008–09: the one that broke the banks",
+     "body": [
+      "The housing bust became a banking crisis. Real GDP shrank at an annual rate of {min:A191RL1Q225SBEA@2008-01..2009-06|pct1a} in the worst quarter, and payrolls fell for almost two years. Unemployment peaked at {max:UNRATE@2008-01..2011-12|pct1} in {maxd:UNRATE@2008-01..2011-12} and didn't get back to its pre-crisis level until 2016–17.",
+      "Prices fell too: CPI inflation reached {min:CPIAUCSL:yoy@2008-06..2010-06|pct1} in {mind:CPIAUCSL:yoy@2008-06..2010-06}, mostly because oil collapsed. Recessions that start in the financial system are deeper and slower to heal, because the lenders who would finance the recovery are the ones that need fixing."
+     ],
+     "chart": {
+      "title": "Real GDP growth, quarterly at an annual rate",
+      "from": "2006-01",
+      "to": "2012-12",
+      "series": [
+       {
+        "id": "A191RL1Q225SBEA",
+        "name": "Real GDP growth (annualized)",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-10",
+        "label": "Worst quarter"
+       }
+      ],
+      "caption": "Four quarters of contraction in a row, the worst at {min:A191RL1Q225SBEA@2008-01..2009-06|pct1}. The rebound that followed was modest: growth rarely topped 4% in the years after.",
+      "link": [
+       "#economy?s=growth",
+       "Economy: growth"
+      ]
+     }
     },
     {
-     "from": "2020-02",
-     "to": "2020-12",
-     "title": "2020: the pandemic stop",
-     "text": "The shortest and sharpest recession on record lasted two months. Unemployment jumped from {v:UNRATE@2020-02|pct1} to {v:UNRATE@2020-04|pct1} in April. GDP fell at an annual rate of {min:A191RL1Q225SBEA@2020-01..2020-12|pct1a} in the second quarter, then rebounded at {max:A191RL1Q225SBEA@2020-01..2020-12|pct1} in the third as the economy reopened."
+     "title": "2020: a stop, not a slump",
+     "body": [
+      "The shortest and sharpest recession on record lasted two months. Unemployment jumped from {v:UNRATE@2020-02|pct1} to {v:UNRATE@2020-04|pct1} in April. GDP fell at an annual rate of {min:A191RL1Q225SBEA@2020-01..2020-12|pct1a} in the second quarter, then rebounded at {max:A191RL1Q225SBEA@2020-01..2020-12|pct1} in the third as the economy reopened.",
+      "Nothing in the economy had to be repaired; it had to be switched back on. Relief payments kept household incomes whole, which is why the recovery looked like a light switch rather than a long climb."
+     ],
+     "quote": "The 2020 recession was caused by a decision to close, not by an imbalance building up. That is why the recovery was fast, and why the aftermath was inflation rather than unemployment."
     },
     {
-     "from": "2021-03",
-     "to": "2023-06",
-     "title": "Recovery and the inflation surge",
-     "text": "Stimulus checks, savings built up during lockdowns and snarled supply chains pushed inflation to {max:CPIAUCSL:yoy@2021-01..2023-12|pct1} in {maxd:CPIAUCSL:yoy@2021-01..2023-12}, the highest since 1981. Unlike after past recessions, jobs came back fast: unemployment was down to {v:UNRATE@2022-07|pct1} by July 2022."
-    },
-    {
-     "from": "2024-01",
-     "to": "2026-11",
-     "title": "Where things stand",
-     "text": "CPI inflation was {v:CPIAUCSL:yoy@2026-11|pct1} in November 2026 and unemployment {v:UNRATE@2026-11|pct1}, {d:UNRATE@2023-04..2026-11|pp1a} above the April 2023 low. Real GDP grew at {v:A191RL1Q225SBEA@2026-07|pct1} in the third quarter of 2026."
+     "title": "The aftermath was inflation, not joblessness",
+     "body": [
+      "Stimulus, savings built up during lockdowns and snarled supply chains pushed CPI inflation to {max:CPIAUCSL:yoy@2021-01..2023-12|pct1} in {maxd:CPIAUCSL:yoy@2021-01..2023-12}, the highest since 1981. Unlike after past recessions, jobs came back fast: unemployment was down to {v:UNRATE@2022-07|pct1} by July 2022.",
+      "Where things stand: CPI inflation was {v:CPIAUCSL:yoy@2026-11|pct1} in November 2026 and unemployment {v:UNRATE@2026-11|pct1}, {d:UNRATE@2023-04..2026-11|pp1a} above the April 2023 low. Real GDP grew at {v:A191RL1Q225SBEA@2026-07|pct1} in the third quarter of 2026."
+     ],
+     "chart": {
+      "title": "Inflation and unemployment since 2019",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "CPIAUCSL",
+        "t": "yoy",
+        "name": "CPI inflation, % on a year earlier",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct1",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Lockdown"
+       },
+       {
+        "at": "2022-06",
+        "label": "Inflation peak"
+       }
+      ],
+      "caption": "The two lines swap places: unemployment spikes first and falls, then inflation takes over. Getting inflation down from its peak did not need a rise in unemployment anywhere near past recessions.",
+      "link": [
+       "#economy?s=inflation",
+       "Economy: inflation"
+      ]
+     }
     }
-   ]
+   ],
+   "sources": "BLS (unemployment, CPI), BEA (real GDP growth), NBER (recession dates). CPI inflation is calculated here as the change on a year earlier."
   },
   {
+   "kind": "case",
    "id": "participation-puzzle",
    "tab": "demographics",
-   "title": "Fewer people working, or just an older country?",
-   "dek": "The share of adults in the labour force fell from {max:CIVPART@1997-01..2000-12|pct1} at its 2000 peak to {v:CIVPART@2026-11|pct1}. The share of 25–54-year-olds with a job tells a different story: it is back to {v:LNS12300060@2026-11|pct1}, close to its best levels. Most of the decline is the baby boomers retiring.",
+   "kicker": "Demographics",
+   "title": "The missing workers who weren't missing",
+   "dek": "For a decade, the falling share of Americans in the labour force was read as a sign of a broken job market: people giving up, dropping out, living off disability. One chart, the share of 25-to-54-year-olds with a job, shows most of that story was wrong. The country was getting older.",
    "from": "1990-01",
    "to": "2026-12",
-   "series": [
+   "stats": [
     {
-     "id": "CIVPART",
-     "name": "Labour force participation, age 16+",
-     "fmt": "pct1",
-     "link": [
-      "#economy?s=labour",
-      "Economy: labour"
+     "value": "{max:CIVPART@1997-01..2000-12|pct1}",
+     "label": "labour force participation at its peak, {maxd:CIVPART@1997-01..2000-12}"
+    },
+    {
+     "value": "{v:CIVPART@2026-11|pct1}",
+     "label": "participation in November 2026"
+    },
+    {
+     "value": "{v:LNS12300060@2026-11|pct1}",
+     "label": "of 25–54-year-olds with a job, November 2026"
+    },
+    {
+     "value": "{max:LNS12300060@1990-01..2001-12|pct1}",
+     "label": "the prime-age high of the 2000 boom"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Two measures, two different stories",
+     "body": [
+      "The headline participation rate counts everyone 16 and over, including retirees. As the baby boomers, born between 1946 and 1964, reach their sixties, it falls even if nobody of working age loses a job.",
+      "The prime-age employment rate looks only at people aged 25 to 54, who are mostly past school and not yet retired. It removes ageing from the picture. When the two lines diverge, demographics is doing the work."
+     ],
+     "chart": {
+      "title": "Participation rate vs prime-age employment rate",
+      "from": "1990-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "CIVPART",
+        "name": "Labour force participation, 16+",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "LNS12300060",
+        "name": "Employed, share of ages 25–54",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2000-04",
+        "label": "Boom peak"
+       },
+       {
+        "at": "2008-01",
+        "label": "First boomers turn 62"
+       },
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "After 2008 the blue line falls and never really recovers. The orange line falls, then climbs all the way back. Same workers, different denominator.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: labour"
+      ]
+     }
+    },
+    {
+     "title": "1990s: women join the workforce",
+     "body": [
+      "Participation rose through the 1990s, mainly because more women worked, to {max:CIVPART@1990-01..2000-12|pct1} in {maxd:CIVPART@1990-01..2000-12}. In the tight labour market of 2000, {max:LNS12300060@1990-01..2001-12|pct1} of people aged 25–54 had a job. That was the high-water mark for both measures, and it came from a one-off shift that couldn't repeat."
      ]
     },
     {
-     "id": "LNS12300060",
-     "name": "Employment rate, age 25–54",
-     "fmt": "pct1",
-     "right": true,
-     "link": [
-      "#economy?s=labour",
-      "Economy: labour"
+     "title": "2008–2015: a recession and a retirement wave at the same time",
+     "body": [
+      "The oldest baby boomers turned 62, the first age for Social Security retirement benefits, in 2008, the same year the economy fell apart. Participation fell from {v:CIVPART@2008-01|pct1} to {v:CIVPART@2015-09|pct1} by late 2015, and the prime-age employment rate dropped to {min:LNS12300060@2008-01..2015-12|pct1} in {mind:LNS12300060@2008-01..2015-12}.",
+      "Both effects were real, which is why the debate lasted so long. The recession pushed prime-age workers out; age pushed older workers out. The next five years separated the two."
+     ]
+    },
+    {
+     "title": "2016–2020: the young came back, the old kept leaving",
+     "body": [
+      "A long expansion drew people back. The prime-age employment rate climbed {d:LNS12300060@2015-12..2020-01|pp1a} to {v:LNS12300060@2020-01|pct1} by January 2020. Overall participation stayed flat near {v:CIVPART@2020-01|pct1}: ageing pulled it down as fast as hiring pulled it up."
+     ],
+     "quote": "A flat participation rate in an ageing country is not stagnation. It means the economy is running fast enough to stand still.",
+     "chart": {
+      "title": "The two measures, 2008–2020",
+      "from": "2008-01",
+      "to": "2020-02",
+      "series": [
+       {
+        "id": "CIVPART",
+        "name": "Labour force participation, 16+",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "LNS12300060",
+        "name": "Employed, share of ages 25–54",
+        "fmt": "pct1",
+        "right": true,
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2015-12",
+        "label": "Prime-age turns up"
+       }
+      ],
+      "caption": "On separate axes the split is plain: from late 2015 the orange line climbs steadily while the blue line goes sideways.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: labour"
+      ]
+     }
+    },
+    {
+     "title": "After the pandemic: a full recovery that doesn't look like one",
+     "body": [
+      "The pandemic cut the prime-age employment rate to {min:LNS12300060@2020-01..2020-12|pct1} in {mind:LNS12300060@2020-01..2020-12}. It recovered fully, reaching {max:LNS12300060@2021-01..2026-11|pct1}, yet overall participation was {v:CIVPART@2026-11|pct1} in November 2026, below its pre-pandemic level, as more boomers passed retirement age.",
+      "The youngest boomers turn 62 in 2026. The drag from ageing on the headline rate will continue, but it should get smaller from here."
      ]
     }
    ],
-   "chapters": [
-    {
-     "from": "1990-01",
-     "to": "2000-04",
-     "title": "Women join the workforce",
-     "text": "Participation rose through the 1990s, mainly because more women worked, to {max:CIVPART@1990-01..2000-12|pct1} in {maxd:CIVPART@1990-01..2000-12}. In the tight labour market of 2000, {max:LNS12300060@1990-01..2001-12|pct1} of people aged 25–54 had a job."
-    },
-    {
-     "from": "2008-01",
-     "to": "2015-12",
-     "title": "The Great Recession and the first boomers retire",
-     "text": "The oldest baby boomers turned 62 in 2008, the first age for Social Security retirement benefits. The recession pushed many out early. Participation fell from {v:CIVPART@2008-01|pct1} to {v:CIVPART@2015-09|pct1} by late 2015, and the prime-age employment rate dropped to {min:LNS12300060@2008-01..2015-12|pct1} in {mind:LNS12300060@2008-01..2015-12}."
-    },
-    {
-     "from": "2016-01",
-     "to": "2020-01",
-     "title": "Prime-age workers come back",
-     "text": "A long expansion drew people back. The prime-age employment rate climbed {d:LNS12300060@2015-12..2020-01|pp1a} to {v:LNS12300060@2020-01|pct1} by January 2020, while overall participation stayed flat near {v:CIVPART@2020-01|pct1}: ageing pulled it down as fast as hiring pulled it up."
-    },
-    {
-     "from": "2020-03",
-     "to": "2026-11",
-     "title": "Pandemic, and a full prime-age recovery",
-     "text": "The pandemic cut the prime-age employment rate to {min:LNS12300060@2020-01..2020-12|pct1} in {mind:LNS12300060@2020-01..2020-12}. It recovered fully, reaching {max:LNS12300060@2021-01..2026-11|pct1}, yet overall participation was {v:CIVPART@2026-11|pct1} in November 2026, below its pre-pandemic level, as more boomers passed retirement age."
-    }
-   ]
+   "sources": "BLS Current Population Survey: labour force participation rate (16 and over) and employment-population ratio for ages 25–54, seasonally adjusted. Retirement-age dates from the Social Security Administration."
   },
   {
+   "kind": "case",
    "id": "sun-belt",
    "tab": "states",
-   "title": "The Sun Belt's rise: Texas and Florida gain, the industrial Midwest slips",
-   "dek": "In 1997 Texas produced {v:TX_GDP_SHARE@1997-01|pct1} of the output of the 50 states and DC; in 2025 it produced {v:TX_GDP_SHARE@2025-01|pct1}. Florida went from {v:FL_GDP_SHARE@1997-01|pct1} to {v:FL_GDP_SHARE@2025-01|pct1}. Michigan and Ohio fell the furthest. Shares are calculated here from each state's GDP in current dollars.",
+   "kicker": "States",
+   "title": "How Texas overtook New York",
+   "dek": "In 1997 New York's economy was bigger than Texas's by more than a full percentage point of US output. Since 2006 Texas has been ahead every year. The shift south is one of the slowest-moving and most consequential stories in American economics: factories leaving the Midwest, shale under Texas, and in the 2020s people and companies following.",
    "from": "1997-01",
    "to": "2025-12",
-   "series": [
+   "stats": [
     {
-     "id": "CA_GDP_SHARE",
-     "name": "California",
-     "fmt": "pct1",
-     "link": [
-      "#states?s=gdp",
-      "States: share of US GDP"
-     ]
+     "value": "{v:TX_GDP_SHARE@2025-01|pct1}",
+     "label": "Texas's share of US output in 2025, from {v:TX_GDP_SHARE@1997-01|pct1} in 1997"
     },
     {
-     "id": "TX_GDP_SHARE",
-     "name": "Texas",
-     "fmt": "pct1",
-     "link": [
-      "#states?s=gdp",
-      "States: share of US GDP"
-     ]
+     "value": "{v:FL_GDP_SHARE@2025-01|pct1}",
+     "label": "Florida, from {v:FL_GDP_SHARE@1997-01|pct1}"
     },
     {
-     "id": "NY_GDP_SHARE",
-     "name": "New York",
-     "fmt": "pct1",
-     "link": [
-      "#states?s=gdp",
-      "States: share of US GDP"
-     ]
+     "value": "{d:MI_GDP_SHARE@1997-01..2025-01|pp2}",
+     "label": "change in Michigan's share since 1997"
     },
     {
-     "id": "FL_GDP_SHARE",
-     "name": "Florida",
-     "fmt": "pct1",
-     "link": [
-      "#states?s=gdp",
-      "States: share of US GDP"
-     ]
+     "value": "{v:CA_GDP_SHARE@2025-01|pct1}",
+     "label": "California, still the largest by far"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The crossover",
+     "body": [
+      "Texas's share of the output of the 50 states and DC rose from {v:TX_GDP_SHARE@1997-01|pct2} in 1997 to {v:TX_GDP_SHARE@2006-01|pct2} in 2006, the first year it passed New York ({v:NY_GDP_SHARE@2006-01|pct2}). The lead nearly vanished in the 2009 oil slump and again during the 2015–16 oil crash, but it never flipped back.",
+      "In 2025 Texas made up {v:TX_GDP_SHARE@2025-01|pct2} of US output and New York {v:NY_GDP_SHARE@2025-01|pct2}. These shares are calculated here from each state's GDP in current dollars, so oil prices move Texas's number a lot."
+     ],
+     "chart": {
+      "title": "Share of US GDP: Texas, New York, Florida",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "TX_GDP_SHARE",
+        "name": "Texas",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "NY_GDP_SHARE",
+        "name": "New York",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "FL_GDP_SHARE",
+        "name": "Florida",
+        "fmt": "pct2",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2006-01",
+        "label": "Texas passes NY"
+       },
+       {
+        "at": "2016-01",
+        "label": "Oil crash"
+       }
+      ],
+      "caption": "Texas's line jumps with oil prices (2008, 2014, 2022) and sags when they crash, but each low is higher than the last. New York's line is almost flat for 28 years.",
+      "link": [
+       "#states?s=gdp",
+       "States: share of US GDP"
+      ]
+     }
     },
     {
-     "id": "OH_GDP_SHARE",
-     "name": "Ohio",
-     "fmt": "pct1",
-     "link": [
-      "#states?s=gdp",
-      "States: share of US GDP"
-     ]
+     "title": "1997–2008: the factory states fall behind",
+     "body": [
+      "Factory jobs moved abroad after China joined the World Trade Organization in 2001. Michigan's share fell from {v:MI_GDP_SHARE@1997-01|pct2} in 1997 to {v:MI_GDP_SHARE@2007-01|pct2} in 2007 and Ohio's from {v:OH_GDP_SHARE@1997-01|pct2} to {v:OH_GDP_SHARE@2007-01|pct2}. Florida's housing boom lifted its share to {v:FL_GDP_SHARE@2006-01|pct2} in 2006."
+     ],
+     "chart": {
+      "title": "Share of US GDP: Michigan and Ohio",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "MI_GDP_SHARE",
+        "name": "Michigan",
+        "fmt": "pct2",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "OH_GDP_SHARE",
+        "name": "Ohio",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2001-12",
+        "label": "China joins WTO"
+       },
+       {
+        "at": "2009-01",
+        "label": "GM, Chrysler bankrupt"
+       }
+      ],
+      "caption": "The steepest part of the decline is 1999–2009. After that the fall slows to a drift, but there is no year of recovery to speak of.",
+      "link": [
+       "#states?s=gdp",
+       "States: share of US GDP"
+      ]
+     }
     },
     {
-     "id": "MI_GDP_SHARE",
-     "name": "Michigan",
-     "fmt": "pct1",
-     "link": [
-      "#states?s=gdp",
-      "States: share of US GDP"
+     "title": "2008–2014: bust in Florida, shale in Texas",
+     "body": [
+      "Florida's share fell back to {min:FL_GDP_SHARE@2008-01..2014-12|pct2} as its housing market collapsed, and Michigan's hit {min:MI_GDP_SHARE@2008-01..2012-12|pct2} in {mind:MI_GDP_SHARE@2008-01..2012-12|yr}, the year GM and Chrysler went through bankruptcy. Texas, helped by shale oil and $100 crude, rose to {v:TX_GDP_SHARE@2014-01|pct2} in 2014."
+     ],
+     "quote": "Two states sat on top of America's two great booms of the 2000s. Florida's was built on houses, and it reversed. Texas's was built on rock, and it compounded."
+    },
+    {
+     "title": "2015–2025: oil crash, tech boom, and the move south",
+     "body": [
+      "The 2015–16 oil crash cut Texas back to {v:TX_GDP_SHARE@2016-01|pct2}. California's technology industry carried its share to {max:CA_GDP_SHARE@2015-01..2025-12|pct2} in {maxd:CA_GDP_SHARE@2015-01..2025-12|yr}.",
+      "Then remote work and lower costs drew people and companies to the South. By 2025 Texas was up {d:TX_GDP_SHARE@1997-01..2025-01|pp2a} since 1997, and Florida stood at {v:FL_GDP_SHARE@2025-01|pct2}, its highest in this data. California slipped to {v:CA_GDP_SHARE@2025-01|pct2}: still the largest state economy by far, but no longer gaining."
      ]
     }
    ],
-   "chapters": [
-    {
-     "from": "1997-01",
-     "to": "2007-12",
-     "title": "Manufacturing states lose ground",
-     "text": "Factory jobs moved abroad after China joined the World Trade Organization in 2001. Michigan's share fell from {v:MI_GDP_SHARE@1997-01|pct2} in 1997 to {v:MI_GDP_SHARE@2007-01|pct2} in 2007 and Ohio's from {v:OH_GDP_SHARE@1997-01|pct2} to {v:OH_GDP_SHARE@2007-01|pct2}. Florida's housing boom lifted its share to {v:FL_GDP_SHARE@2006-01|pct2} in 2006."
-    },
-    {
-     "from": "2008-01",
-     "to": "2014-12",
-     "title": "Bust in Florida, shale in Texas",
-     "text": "Florida's share fell back to {min:FL_GDP_SHARE@2008-01..2014-12|pct2} as its housing market collapsed, and Michigan's hit {min:MI_GDP_SHARE@2008-01..2012-12|pct2} in {mind:MI_GDP_SHARE@2008-01..2012-12|yr}, the year GM and Chrysler went through bankruptcy. Texas, helped by shale oil and $100 crude, rose to {v:TX_GDP_SHARE@2014-01|pct2} in 2014."
-    },
-    {
-     "from": "2015-01",
-     "to": "2021-12",
-     "title": "Oil crash and the tech boom",
-     "text": "The 2015–16 oil crash cut Texas back to {v:TX_GDP_SHARE@2016-01|pct2}. California's technology industry carried its share to {max:CA_GDP_SHARE@2015-01..2025-12|pct2} in {maxd:CA_GDP_SHARE@2015-01..2025-12|yr}."
-    },
-    {
-     "from": "2022-01",
-     "to": "2025-12",
-     "title": "People and firms move south",
-     "text": "Remote work and lower costs drew people and companies to the South. By 2025 Texas made up {v:TX_GDP_SHARE@2025-01|pct2} of US output, up {d:TX_GDP_SHARE@1997-01..2025-01|pp2a} since 1997, and Florida {v:FL_GDP_SHARE@2025-01|pct2}. New York held about level at {v:NY_GDP_SHARE@2025-01|pct2}, while California slipped to {v:CA_GDP_SHARE@2025-01|pct2}."
-    }
-   ]
+   "sources": "BEA state GDP in current dollars. Each state's share of the total of the 50 states and DC is calculated here; shares are annual and dated to January of each year."
   },
   {
+   "kind": "case",
    "id": "deficits-three-crises",
    "tab": "fiscal",
-   "title": "From surplus to 120% of GDP: federal borrowing through three crises",
-   "dek": "The federal budget ran a surplus of {max:FYFSGDA188S@1998-01..2001-12|pct1} of GDP in fiscal 2000. Since then, the 2008 crisis, the pandemic and persistent deficits in good times took federal debt from {min:GFDEGDQ188S@2000-01..2001-12|pct0} of GDP to {v:GFDEGDQ188S@2026-07|pct0}.",
+   "kicker": "Fiscal",
+   "title": "From surplus to 120% of GDP",
+   "dek": "In 2000 Washington was debating what to do once the federal debt was paid off. A quarter of a century later, total federal debt is larger than the whole economy. It didn't happen in one decision: three crises each added a step, and in between the deficit never went back to where it started.",
    "from": "1990-01",
    "to": "2026-12",
-   "series": [
+   "stats": [
     {
-     "id": "FYFSGDA188S",
-     "name": "Surplus (+) or deficit (−), % of GDP, fiscal year",
-     "fmt": "pct1",
-     "right": true,
-     "link": [
-      "#fiscal?s=budget",
-      "Federal fiscal: budget"
+     "value": "{v:FYFSGDA188S@2000-01|pct1}",
+     "label": "budget surplus as a share of GDP, fiscal 2000"
+    },
+    {
+     "value": "{v:FYFSGDA188S@2009-01|pct1}",
+     "label": "deficit in fiscal 2009"
+    },
+    {
+     "value": "{v:FYFSGDA188S@2020-01|pct1}",
+     "label": "deficit in fiscal 2020"
+    },
+    {
+     "value": "{v:GFDEGDQ188S@2026-07|pct0}",
+     "label": "federal debt as a share of GDP, Q3 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The staircase",
+     "body": [
+      "Federal debt fell to {min:GFDEGDQ188S@1995-01..2001-12|pct0} of GDP at the turn of the century. Since then it has risen in three steps: 2008–2012, the pandemic, and the slower climb between them. Each step was taken in an emergency; none was reversed when the emergency passed."
+     ],
+     "chart": {
+      "title": "Federal debt as a share of GDP",
+      "from": "1990-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "GFDEGDQ188S",
+        "name": "Total public debt, % of GDP",
+        "fmt": "pct0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2001-01",
+        "label": "Low point"
+       },
+       {
+        "at": "2008-10",
+        "label": "Financial crisis"
+       },
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "The line never goes down for long. Even in the good years of 2014–2019, when unemployment fell to a 50-year low, debt held steady rather than falling.",
+      "link": [
+       "#fiscal?s=debt",
+       "Fiscal: the debt"
+      ]
+     }
+    },
+    {
+     "title": "1990s: how the deficit was closed",
+     "body": [
+      "Tax increases and spending caps in 1990 and 1993, lower defence spending after the Cold War, and the 1990s boom in tax receipts turned a deficit of {v:FYFSGDA188S@1992-01|pct1a} of GDP in fiscal 1992 into a surplus of {v:FYFSGDA188S@2000-01|pct1} in 2000.",
+      "The capital-gains taxes paid at the top of the dot-com bubble helped a lot, which is why part of the surplus vanished with the bubble."
      ]
     },
     {
-     "id": "GFDEGDQ188S",
-     "name": "Federal debt, % of GDP",
-     "fmt": "pct0",
-     "link": [
-      "#fiscal?s=debt",
-      "Federal fiscal: debt"
+     "title": "Three crises",
+     "body": [
+      "Tax cuts in 2001 and 2003, the wars in Afghanistan and Iraq and a new Medicare drug benefit returned the budget to deficit, {v:FYFSGDA188S@2004-01|pct1a} of GDP in fiscal 2004. Then the financial crisis: falling tax receipts, the bank rescue and the 2009 stimulus pushed the deficit to {v:FYFSGDA188S@2009-01|pct1a} of GDP. Debt rose from {v:GFDEGDQ188S@2008-01|pct0} to {v:GFDEGDQ188S@2012-10|pct0} of GDP in under five years.",
+      "The pandemic was larger still. Relief payments, enhanced jobless benefits and business loans produced a deficit of {v:FYFSGDA188S@2020-01|pct1a} of GDP in fiscal 2020, the largest since the Second World War. Debt jumped to {max:GFDEGDQ188S@2020-01..2021-12|pct0} of GDP."
+     ],
+     "chart": {
+      "title": "Federal surplus or deficit, % of GDP (fiscal years)",
+      "from": "1990-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "FYFSGDA188S",
+        "name": "Surplus (+) or deficit (−), % of GDP",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2000-01",
+        "label": "Surplus"
+       },
+       {
+        "at": "2009-01",
+        "label": "2009"
+       },
+       {
+        "at": "2020-01",
+        "label": "2020"
+       }
+      ],
+      "caption": "The two troughs, 2009 and 2020, are the crises. The more telling part is the flat stretch between them: deficits of 3–5% of GDP in an expansion.",
+      "link": [
+       "#fiscal?s=budget",
+       "Fiscal: the budget"
+      ]
+     }
+    },
+    {
+     "title": "Deficits in good times",
+     "body": [
+      "Spending caps narrowed the deficit to {max:FYFSGDA188S@2013-01..2016-01|pct1a} of GDP by fiscal 2015, but the 2017 tax cuts widened it again to {v:FYFSGDA188S@2019-01|pct1a} in 2019, while unemployment was at a 50-year low. In fiscal 2025 the deficit was {v:FYFSGDA188S@2025-01|pct1a} of GDP, again with low unemployment.",
+      "That is the real change since 2000. Crises have always added to the debt. What's new is that the budget stays in deficit even when the economy is strong, so the debt ratio can't come back down between crises."
+     ],
+     "quote": "The debt didn't jump because of one bad decade. It jumped in emergencies and then refused to come down in the good years in between."
+    },
+    {
+     "title": "Why it matters more now",
+     "body": [
+      "For most of the 2010s, interest rates near zero made a large debt cheap to carry. With the 10-year Treasury yield at {v:DGS10@2026-11|pct2} in November 2026, rolling over the debt costs far more, and interest has become one of the largest items in the federal budget. Debt was {v:GFDEGDQ188S@2026-07|pct0} of GDP in the third quarter of 2026."
      ]
     }
    ],
-   "chapters": [
-    {
-     "from": "1993-01",
-     "to": "2001-09",
-     "title": "Closing the deficit",
-     "text": "Tax increases and spending caps in 1990 and 1993, lower defence spending after the Cold War, and the 1990s boom in tax receipts turned a deficit of {v:FYFSGDA188S@1992-01|pct1a} of GDP in fiscal 1992 into a surplus of {v:FYFSGDA188S@2000-01|pct1} in 2000. Debt fell to {min:GFDEGDQ188S@1995-01..2001-12|pct0} of GDP."
-    },
-    {
-     "from": "2001-10",
-     "to": "2008-09",
-     "title": "Tax cuts and two wars",
-     "text": "Tax cuts in 2001 and 2003, the wars in Afghanistan and Iraq and a new Medicare drug benefit returned the budget to deficit, {v:FYFSGDA188S@2004-01|pct1a} of GDP in fiscal 2004."
-    },
-    {
-     "from": "2008-10",
-     "to": "2012-09",
-     "title": "The financial crisis",
-     "text": "Falling tax receipts, the bank rescue and the 2009 stimulus pushed the deficit to {v:FYFSGDA188S@2009-01|pct1a} of GDP in fiscal 2009. Debt rose from {v:GFDEGDQ188S@2008-01|pct0} to {v:GFDEGDQ188S@2012-10|pct0} of GDP in under five years."
-    },
-    {
-     "from": "2013-01",
-     "to": "2019-12",
-     "title": "Deficits in good times",
-     "text": "Spending caps narrowed the deficit to {max:FYFSGDA188S@2013-01..2016-01|pct1a} of GDP by fiscal 2015, but the 2017 tax cuts widened it again to {v:FYFSGDA188S@2019-01|pct1a} in 2019, while unemployment was at a 50-year low."
-    },
-    {
-     "from": "2020-03",
-     "to": "2021-12",
-     "title": "The pandemic",
-     "text": "Relief payments, enhanced jobless benefits and business loans produced a deficit of {v:FYFSGDA188S@2020-01|pct1a} of GDP in fiscal 2020, the largest since the Second World War. Debt jumped to {max:GFDEGDQ188S@2020-01..2021-12|pct0} of GDP."
-    },
-    {
-     "from": "2022-01",
-     "to": "2026-09",
-     "title": "Higher rates, higher interest bills",
-     "text": "Debt stayed near {v:GFDEGDQ188S@2026-07|pct0} of GDP and the deficit was {v:FYFSGDA188S@2025-01|pct1a} of GDP in fiscal 2025, even with low unemployment. With rates higher, interest on the debt has become one of the largest items in the budget."
-    }
-   ]
+   "sources": "Office of Management and Budget and Federal Reserve Bank of St. Louis (surplus or deficit as % of GDP, fiscal years), US Treasury and BEA via the Federal Reserve Bank of St. Louis (total public debt as % of GDP, quarterly), Federal Reserve H.15 (10-year yield)."
   },
   {
+   "kind": "case",
    "id": "current-account",
    "tab": "external",
-   "title": "The trade gap and the dollar: a quarter century of borrowing from abroad",
-   "dek": "The US has run a current account deficit in every quarter shown here. It widened to {min:IEABC@2005-01..2008-12|bm0a} a quarter before the 2008 crisis, narrowed, then hit a record {min:IEABC@2020-01..2026-07|bm0a} in {mind:IEABC@2020-01..2026-07|q}. Goods are almost the whole story.",
+   "kicker": "Balance of payments",
+   "title": "Borrowing from the world, every quarter for 27 years",
+   "dek": "The US buys more from the rest of the world than it sells, and it has done so in every quarter of this century. The gap has to be paid for by selling assets to foreigners: Treasuries, stocks, companies, property. For decades America got a remarkably good deal on that borrowing. The data suggests the deal is getting worse.",
    "from": "1999-01",
    "to": "2026-12",
-   "series": [
+   "stats": [
     {
-     "id": "IEABC",
-     "name": "Current account balance ($ bn a quarter)",
-     "fmt": "num0",
-     "scale": 0.001,
-     "link": [
-      "#external?s=bop",
-      "Balance of payments"
-     ]
+     "value": "{min:IEABC@2020-01..2026-07|bm0a}",
+     "label": "record quarterly current account deficit, {mind:IEABC@2020-01..2026-07|q}"
     },
     {
-     "id": "IEABCG",
-     "name": "Goods balance ($ bn a quarter)",
-     "fmt": "num0",
-     "scale": 0.001,
-     "link": [
-      "#external?s=bop",
-      "Balance of payments"
-     ]
+     "value": "{min:IEABCG@2020-01..2026-07|bm0a}",
+     "label": "goods deficit in that quarter"
     },
     {
-     "id": "DTWEXBGS",
-     "name": "Broad dollar index",
-     "fmt": "num1",
-     "right": true,
-     "link": [
-      "#liquidity",
-      "Liquidity: the dollar"
-     ]
+     "value": "{v:IEABCS@2026-07|bm0}",
+     "label": "services surplus, Q3 2026"
+    },
+    {
+     "value": "{v:IEABCPI@2026-07|bm0}",
+     "label": "net investment income, Q3 2026: the US now pays out more than it earns"
     }
    ],
-   "chapters": [
+   "sections": [
     {
-     "from": "1999-01",
-     "to": "2006-12",
-     "title": "The 'global saving glut'",
-     "text": "Imports from China and other exporters, and high oil prices, widened the goods deficit from {v:IEABCG@1999-01|bm0a} a quarter in early 1999 to {min:IEABCG@1999-01..2006-12|bm0a} in {mind:IEABCG@1999-01..2006-12|q}. Foreign central banks recycled their surpluses into Treasuries, which helped hold down US interest rates."
+     "title": "Goods are almost the whole story",
+     "body": [
+      "The current account adds up trade in goods, trade in services, and the income that flows across borders from investments and transfers. For the US, the goods deficit dwarfs everything else. In the third quarter of 2026 the goods deficit was {v:IEABCG@2026-07|bm0a} and the whole current account deficit {v:IEABC@2026-07|bm0a}.",
+      "Services pull the other way. America sells software, finance, travel, education and intellectual property, and ran a services surplus of {v:IEABCS@2026-07|bm0} that quarter, up from {v:IEABCS@1999-01|bm0} in early 1999. It isn't close to enough to cover goods."
+     ],
+     "chart": {
+      "title": "Current account, goods and services balances, $ billion a quarter",
+      "from": "1999-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "IEABCG",
+        "name": "Goods",
+        "fmt": "num0",
+        "scale": 0.001,
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "IEABCS",
+        "name": "Services",
+        "fmt": "num0",
+        "scale": 0.001,
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "IEABC",
+        "name": "Current account",
+        "fmt": "num0",
+        "scale": 0.001,
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2006-07",
+        "label": "Pre-crisis low"
+       },
+       {
+        "at": "2009-04",
+        "label": "Crisis shrinks it"
+       },
+       {
+        "at": "2025-01",
+        "label": "Tariff rush"
+       }
+      ],
+      "caption": "The blue current-account line hugs the red goods line all the way. The green services surplus grows steadily, but it offsets only about a quarter of the goods gap.",
+      "link": [
+       "#external?s=bop",
+       "Balance of payments and trade"
+      ]
+     }
     },
     {
-     "from": "2007-01",
-     "to": "2009-12",
-     "title": "The crisis shrinks the gap",
-     "text": "When US demand collapsed in 2008–09, imports fell faster than exports. The current account deficit narrowed to {max:IEABC@2008-07..2010-12|bm0a} in {maxd:IEABC@2008-07..2010-12|q}."
+     "title": "1999–2008: the 'global saving glut'",
+     "body": [
+      "Imports from China and other exporters, plus high oil prices, widened the goods deficit from {v:IEABCG@1999-01|bm0a} a quarter in early 1999 to {min:IEABCG@1999-01..2006-12|bm0a} in {mind:IEABCG@1999-01..2006-12|q}. The current account deficit reached {min:IEABC@2005-01..2008-12|bm0a} in {mind:IEABC@2005-01..2008-12|q}, around 6% of GDP at the time.",
+      "Foreign central banks recycled their surpluses into Treasuries, which helped hold down US interest rates. Ben Bernanke, then a Fed governor, called it a global saving glut. Cheap foreign money was one of the ingredients of the housing boom."
+     ],
+     "quote": "A trade deficit is not a bill that arrives later. It is paid every quarter, by selling the world a piece of America."
     },
     {
-     "from": "2014-07",
-     "to": "2016-12",
-     "title": "A strong dollar",
-     "text": "As the Fed prepared to raise rates while Europe and Japan eased, the broad dollar index rose from {v:DTWEXBGS@2014-06|num1} in mid-2014 to {v:DTWEXBGS@2016-12|num1} at the end of 2016, making imports cheaper. The shale boom cut oil imports, which kept the deficit from widening much."
+     "title": "Crisis, shale, and a strong dollar",
+     "body": [
+      "When US demand collapsed in 2008–09, imports fell faster than exports. The deficit narrowed to {max:IEABC@2008-07..2010-12|bm0a} in {maxd:IEABC@2008-07..2010-12|q}.",
+      "In the 2010s two forces pulled against each other. The shale boom cut oil imports. The dollar strengthened as the Fed prepared to raise rates while Europe and Japan eased: the broad index rose from {v:DTWEXBGS@2014-06|num1} in mid-2014 to {v:DTWEXBGS@2016-12|num1} at the end of 2016, making imports cheaper. The deficit stayed roughly steady."
+     ]
     },
     {
-     "from": "2020-07",
-     "to": "2025-06",
-     "title": "Pandemic spending and a record gap",
-     "text": "Americans spent stimulus money on goods, much of it imported. The goods deficit reached {min:IEABCG@2020-01..2026-07|bm0a} in {mind:IEABCG@2020-01..2026-07|q}, when importers rushed shipments, including gold, ahead of new tariffs. The dollar index peaked at {max:DTWEXBGS@2020-01..2026-12|num1} in {maxd:DTWEXBGS@2020-01..2026-12}."
+     "title": "2020–2025: pandemic spending and a tariff rush",
+     "body": [
+      "Americans spent stimulus money on goods, much of it imported. The goods deficit reached {min:IEABCG@2020-01..2026-07|bm0a} in {mind:IEABCG@2020-01..2026-07|q}, when importers rushed shipments, including gold, ahead of new tariffs. The dollar index peaked at {max:DTWEXBGS@2020-01..2026-12|num1} in {maxd:DTWEXBGS@2020-01..2026-12}.",
+      "After the rush, the current account deficit was {v:IEABC@2026-07|bm0a} in the third quarter of 2026, and the dollar index was {v:DTWEXBGS@2026-11|num1} in November 2026, a change of {pch:DTWEXBGS@2025-01..2026-11|spct1} since January 2025."
+     ],
+     "chart": {
+      "title": "Goods deficit and the dollar",
+      "from": "2014-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "IEABCG",
+        "name": "Goods balance, $ billion a quarter",
+        "fmt": "num0",
+        "scale": 0.001,
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "DTWEXBGS",
+        "name": "Broad dollar index",
+        "fmt": "num1",
+        "right": true,
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Lockdown"
+       },
+       {
+        "at": "2025-01",
+        "label": "Tariff rush"
+       }
+      ],
+      "caption": "The goods deficit widens steadily from 2020, with a spike in early 2025 as importers front-ran tariffs, then partly snaps back. A stronger dollar usually widens the deficit; here spending did most of the work.",
+      "link": [
+       "#external?s=bop",
+       "Balance of payments and trade"
+      ]
+     }
     },
     {
-     "from": "2025-07",
-     "to": "2026-12",
-     "title": "After the rush",
-     "text": "The current account deficit was {v:IEABC@2026-07|bm0a} in the third quarter of 2026, below the record, and the dollar index was {v:DTWEXBGS@2026-11|num1} in November 2026, a change of {pch:DTWEXBGS@2025-01..2026-11|spct1} since January 2025."
+     "title": "The quiet change: the investment-income surplus is gone",
+     "body": [
+      "For years the US had an odd privilege. It owed the world more than it owned abroad, yet earned more on its foreign investments than it paid on its debts, because Americans held higher-yielding stocks and factories abroad while foreigners held low-yielding Treasuries. Net primary income peaked at {max:IEABCPI@1999-01..2026-07|bm0} a quarter in {maxd:IEABCPI@1999-01..2026-07|q}.",
+      "Higher US interest rates and a decade of foreign buying of US stocks reversed it. In the third quarter of 2026 net primary income was {v:IEABCPI@2026-07|bm0}: America now pays more on what it owes than it earns on what it owns. That makes each year's deficit a little more expensive than the last."
+     ],
+     "chart": {
+      "title": "Net primary (mostly investment) income, $ billion a quarter",
+      "from": "1999-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "IEABCPI",
+        "name": "Primary income balance",
+        "fmt": "num0",
+        "scale": 0.001,
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2017-10",
+        "label": "Peak"
+       },
+       {
+        "at": "2022-03",
+        "label": "Fed hikes"
+       }
+      ],
+      "caption": "The line rises for almost two decades, then falls through zero once US rates go up in 2022–23. This is the cost of the borrowing showing up.",
+      "link": [
+       "#external?s=bop",
+       "Balance of payments and trade"
+      ]
+     }
     }
-   ]
+   ],
+   "sources": "BEA US international transactions (current account, goods, services, primary income balances; quarterly, seasonally adjusted), Federal Reserve H.10 (broad trade-weighted dollar index). Balances are shown in billions of dollars a quarter, calculated here from the published millions."
   },
   {
+   "kind": "case",
    "id": "pump-prices",
    "tab": "energy",
-   "title": "What you pay at the pump, and why",
-   "dek": "Retail gasoline topped {max:GASREGW@2008-01..2008-12|usd2} a gallon in 2008 and {max:GASREGW@2022-01..2022-12|usd2} in 2022. Both times the cause was crude oil: a gallon tracks the price of a barrel with a lag of a few weeks. Inflation followed both times.",
+   "kicker": "Energy",
+   "title": "Why gasoline costs what it does",
+   "dek": "No price is watched more closely by American voters than the number on the sign at the gas station. Presidents get blamed for it and take credit for it. The data says most of the price is set far away, in the world market for crude oil, with a few weeks' lag, and that refineries and hurricanes matter more than most people think.",
    "from": "2000-01",
    "to": "2026-12",
-   "series": [
+   "stats": [
     {
-     "id": "GASREGW",
-     "name": "Regular gasoline, $ a gallon",
-     "fmt": "usd2",
-     "link": [
-      "#energy?s=prices",
-      "Energy: live and spot prices"
+     "value": "{max:GASREGW@2022-01..2022-12|usd2}",
+     "label": "record monthly average price of a gallon, {maxd:GASREGW@2022-01..2022-12}"
+    },
+    {
+     "value": "{max:GASREGW@2008-01..2008-12|usd2}",
+     "label": "the 2008 high"
+    },
+    {
+     "value": "{min:GASREGW@2020-01..2020-12|usd2}",
+     "label": "the 2020 lockdown low"
+    },
+    {
+     "value": "{v:GASREGW@2026-11|usd2}",
+     "label": "November 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The barrel sets the gallon",
+     "body": [
+      "Crude oil is roughly half the price of a gallon of regular gasoline; refining, distribution and taxes make up the rest. Because fuel taxes are mostly a fixed number of cents per gallon rather than a percentage, almost every big move at the pump starts in the oil market.",
+      "Put the two prices on one chart and they move like a single line. Gasoline follows crude up and down with a lag of a few weeks, the time it takes for oil bought at one price to become gasoline sold at another."
+     ],
+     "chart": {
+      "title": "Retail gasoline vs WTI crude",
+      "from": "2000-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "GASREGW",
+        "name": "Regular gasoline, $ a gallon",
+        "fmt": "usd2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DCOILWTICO",
+        "name": "WTI crude, $ a barrel",
+        "fmt": "usd0",
+        "right": true,
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2005-09",
+        "label": "Katrina"
+       },
+       {
+        "at": "2008-07",
+        "label": "2008 peak"
+       },
+       {
+        "at": "2014-11",
+        "label": "OPEC won't cut"
+       },
+       {
+        "at": "2020-04",
+        "label": "Lockdown"
+       },
+       {
+        "at": "2022-06",
+        "label": "Ukraine"
+       }
+      ],
+      "caption": "The two lines track each other for 27 years. The exceptions are the interesting part: in 2005 and in 2022 gasoline jumped further than crude did, because refining, not oil, was the bottleneck.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: prices"
+      ]
+     }
+    },
+    {
+     "title": "When refineries are the problem: Katrina",
+     "body": [
+      "Hurricanes Katrina and Rita shut Gulf Coast refineries in 2005. Gasoline jumped from {v:GASREGW@2005-07|usd2} in July to {max:GASREGW@2005-08..2005-10|usd2} in {maxd:GASREGW@2005-08..2005-10} while crude rose far less. Oil was plentiful; the capacity to turn it into gasoline was not.",
+      "The same thing happened on a bigger scale in 2022, when Russian refined products were cut off from Europe and US refiners were running flat out."
      ]
     },
     {
-     "id": "DCOILWTICO",
-     "name": "WTI crude, $ a barrel",
-     "fmt": "usd0",
-     "right": true,
-     "link": [
-      "#energy?s=prices",
-      "Energy: live and spot prices"
-     ]
+     "title": "2008 and 2014: the world market decides",
+     "body": [
+      "Demand from China and tight supply took WTI to a monthly average of {max:DCOILWTICO@2008-01..2008-12|usd0} in {maxd:DCOILWTICO@2008-01..2008-12}, and gasoline to {max:GASREGW@2008-01..2008-12|usd2}. When the financial crisis hit, crude fell to {min:DCOILWTICO@2008-09..2009-06|usd0} and CPI inflation turned negative.",
+      "Six years later the shock came from supply. US shale output and OPEC's decision in November 2014 not to cut production sent WTI from {v:DCOILWTICO@2014-06|usd0} in June 2014 to {min:DCOILWTICO@2014-07..2016-12|usd0} in {mind:DCOILWTICO@2014-07..2016-12}. Gasoline fell below $2 and inflation dropped to about zero."
+     ],
+     "quote": "The US is now the world's largest oil producer, and it still doesn't set its own gasoline price. Oil is priced in one global market, and American drivers pay the world price."
     },
     {
-     "id": "CPIAUCSL",
-     "t": "yoy",
-     "name": "CPI inflation, year over year",
-     "fmt": "pct1",
-     "link": [
-      "#economy?s=inflation",
-      "Economy: inflation"
+     "title": "2020–2022: from empty roads to a record",
+     "body": [
+      "With cars off the roads, WTI averaged {v:DCOILWTICO@2020-04|usd2} in April 2020; for one day the May futures contract settled below zero because storage was full. Gasoline fell to {min:GASREGW@2020-01..2020-12|usd2}.",
+      "Two years later Russia invaded Ukraine. Sanctions and fears of lost supply lifted WTI to {max:DCOILWTICO@2022-01..2022-12|usd0} in {maxd:DCOILWTICO@2022-01..2022-12} and gasoline to a record {max:GASREGW@2022-01..2022-12|usd2}. CPI inflation peaked at {max:CPIAUCSL:yoy@2022-01..2022-12|pct1} the same month."
+     ],
+     "chart": {
+      "title": "Gasoline and inflation",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "GASREGW",
+        "name": "Regular gasoline, $ a gallon",
+        "fmt": "usd2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "CPIAUCSL",
+        "t": "yoy",
+        "name": "CPI inflation, % on a year earlier",
+        "fmt": "pct1",
+        "right": true,
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-06",
+        "label": "Both peak"
+       }
+      ],
+      "caption": "Gasoline and headline inflation peaked in the same month. Energy is a small share of the CPI basket but the most volatile one, so it decides the turning points of headline inflation.",
+      "link": [
+       "#economy?s=inflation",
+       "Economy: inflation"
+      ]
+     }
+    },
+    {
+     "title": "Where it stands",
+     "body": [
+      "Gasoline averaged {v:GASREGW@2026-11|usd2} in November 2026 and WTI {v:DCOILWTICO@2026-11|usd0} a barrel, with Brent at {v:DCOILBRENTEU@2026-11|usd0}. The pump price was {pch:GASREGW@2025-11..2026-11|spct0} on a year earlier. Whatever happens next, the first place to look is the crude market, and the second is the refineries."
      ]
     }
    ],
-   "chapters": [
-    {
-     "from": "2005-08",
-     "to": "2005-10",
-     "title": "Hurricane Katrina",
-     "text": "Katrina and Rita shut Gulf Coast refineries in 2005. Gasoline jumped to {max:GASREGW@2005-08..2005-10|usd2} in {maxd:GASREGW@2005-08..2005-10} while crude rose far less, a reminder that refining capacity matters as well as oil."
-    },
-    {
-     "from": "2007-01",
-     "to": "2009-02",
-     "title": "The 2008 spike and crash",
-     "text": "Demand from China and tight supply took WTI to a monthly average of {max:DCOILWTICO@2008-01..2008-12|usd0} in {maxd:DCOILWTICO@2008-01..2008-12}. Gasoline hit {max:GASREGW@2008-01..2008-12|usd2}. When the financial crisis hit, crude fell to {min:DCOILWTICO@2008-09..2009-06|usd0} and CPI inflation turned negative."
-    },
-    {
-     "from": "2014-07",
-     "to": "2016-02",
-     "title": "Shale floods the market",
-     "text": "US shale output and OPEC's decision in November 2014 not to cut production sent WTI from {v:DCOILWTICO@2014-06|usd0} in June 2014 to {min:DCOILWTICO@2014-07..2016-12|usd0} in {mind:DCOILWTICO@2014-07..2016-12}. Gasoline fell below $2 and inflation dropped to about zero."
-    },
-    {
-     "from": "2020-03",
-     "to": "2020-06",
-     "title": "Lockdown",
-     "text": "With cars off the roads, WTI averaged {v:DCOILWTICO@2020-04|usd2} in April 2020; for one day the May futures contract settled below zero because storage was full. Gasoline fell to {min:GASREGW@2020-01..2020-12|usd2}."
-    },
-    {
-     "from": "2022-02",
-     "to": "2022-07",
-     "title": "Russia invades Ukraine",
-     "text": "Sanctions and fears of lost Russian supply lifted WTI to {max:DCOILWTICO@2022-01..2022-12|usd0} in {maxd:DCOILWTICO@2022-01..2022-12} and gasoline to a record {max:GASREGW@2022-01..2022-12|usd2}. CPI inflation peaked at {max:CPIAUCSL:yoy@2022-01..2022-12|pct1} the same month."
-    },
-    {
-     "from": "2025-06",
-     "to": "2026-11",
-     "title": "Recent months",
-     "text": "Gasoline averaged {v:GASREGW@2026-11|usd2} in November 2026 and WTI {v:DCOILWTICO@2026-11|usd0}. Its change on a year earlier was {pch:GASREGW@2025-11..2026-11|spct0}."
-    }
-   ]
+   "sources": "EIA (weekly retail regular gasoline price, WTI and Brent spot prices), BLS (CPI). Weekly and daily prices are shown as monthly averages calculated here; CPI inflation is calculated as the change on a year earlier. The share of crude in the pump price is from EIA's 'Gasoline explained'."
   },
   {
+   "kind": "case",
    "id": "stocks-and-rates",
    "tab": "markets",
-   "title": "Three bear markets and the long climb: the S&P 500 since 1995",
-   "dek": "The S&P 500 rose from about {v:SPX@1995-01|num0} in 1995 to {v:SPX@2026-12|num0}, through two drops of about half, a pandemic crash and the 2022 rate shock. The two deepest falls came with recessions and ended with the Fed cutting rates; the 2022 fall came from rising rates, with no recession.",
+   "kicker": "Markets",
+   "title": "Three bear markets, three different causes",
+   "dek": "Since 1995 the S&P 500 has been cut nearly in half twice, crashed by a third in five weeks, and fallen a quarter in a year with no recession at all. Each time the explanation was different: a bubble, a banking crisis, a virus, and interest rates. Lining them up shows what stocks are really sensitive to.",
    "from": "1995-01",
    "to": "2026-12",
-   "series": [
+   "stats": [
     {
-     "id": "SPX",
-     "name": "S&P 500 (monthly close)",
-     "fmt": "num0",
-     "link": [
-      "#markets?s=equities",
-      "Global markets: equities"
+     "value": "{pch:SPX@2000-08..2002-09|pct0}",
+     "label": "dot-com bust, August 2000 to September 2002"
+    },
+    {
+     "value": "{pch:SPX@2007-10..2009-02|pct0}",
+     "label": "financial crisis, October 2007 to February 2009"
+    },
+    {
+     "value": "{pch:SPX@2021-12..2022-09|pct0}",
+     "label": "the 2022 rate shock"
+    },
+    {
+     "value": "{v:SPX@2026-12|num0}",
+     "label": "S&P 500, December 2026, from {v:SPX@1995-01|num0} in January 1995"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The long view",
+     "body": [
+      "At month-end prices, the S&P 500 went from {v:SPX@1995-01|num0} in January 1995 to {v:SPX@2026-12|num0} in December 2026. Two of the falls along the way took about half off the index; the recoveries took years. The chart is on a normal scale, so the recent moves look bigger than the early ones; in percentage terms the dot-com bust and the financial crisis were the deep ones."
+     ],
+     "chart": {
+      "title": "S&P 500 and the Fed funds rate",
+      "from": "1995-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "SPX",
+        "name": "S&P 500, month-end",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct2",
+        "right": true,
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2000-08",
+        "label": "Dot-com peak"
+       },
+       {
+        "at": "2007-10",
+        "label": "2007 peak"
+       },
+       {
+        "at": "2020-03",
+        "label": "Covid"
+       },
+       {
+        "at": "2022-09",
+        "label": "Rate shock"
+       }
+      ],
+      "caption": "The two deepest bear markets ended only after the green line, the Fed funds rate, had been cut deeply. The 2022 fall is the opposite case: the Fed was raising rates, and stocks fell because of it.",
+      "link": [
+       "#markets?s=equities",
+       "Global markets: equities"
+      ]
+     }
+    },
+    {
+     "title": "Bubble: 1995–2002",
+     "body": [
+      "Internet stocks drove the index up {pch:SPX@1995-01..2000-08|pct0a} between January 1995 and August 2000, to a month-end close of {max:SPX@1995-01..2000-12|num0}. The Fed raised rates to {max:FEDFUNDS@1999-01..2000-12|pct2} in 2000 to cool the economy.",
+      "Profits never caught up with prices. The index fell to {min:SPX@2000-09..2003-03|num0} at its lowest month-end close, in {mind:SPX@2000-09..2003-03}, even as the Fed cut to {min:FEDFUNDS@2001-01..2004-06|pct2}. Lower rates couldn't rescue stocks that had been priced for a future that never came."
      ]
     },
     {
-     "id": "FEDFUNDS",
-     "name": "Fed funds rate",
-     "fmt": "pct2",
-     "right": true,
-     "link": [
-      "#rates?s=history",
-      "Rates: policy, spreads and credit"
-     ]
+     "title": "Banking crisis: 2007–2009",
+     "body": [
+      "From its October 2007 high of {v:SPX@2007-10|num0}, the index fell to {min:SPX@2007-10..2009-12|num0} in {mind:SPX@2007-10..2009-12}, a loss of {pch:SPX@2007-10..2009-02|pct0a} at month-end prices. Banks were at the centre of the crisis, and their shares fell the most.",
+      "Then came the longest bull market on record. With rates near zero and the Fed buying bonds, the index rose {pch:SPX@2009-02..2020-01|pct0a} from February 2009 to January 2020, led by large technology companies."
+     ],
+     "quote": "Stocks are a claim on profits, discounted by interest rates. A bubble is a bet on the profits. A rate shock is a change in the discount. 2022 was the first big bear market in decades caused purely by the second."
     },
     {
-     "id": "DGS10",
-     "name": "10-year Treasury",
-     "fmt": "pct2",
-     "right": true,
-     "link": [
-      "#rates?s=yields",
-      "Rates: live yields and the curve"
+     "title": "Rates: 2022",
+     "body": [
+      "The pandemic crash of early 2020 was over almost before it began: the index lost a third in five weeks, but zero rates and stimulus carried it to {v:SPX@2021-12|num0} by December 2021.",
+      "Then inflation forced the Fed's hand. As it raised rates and the 10-year yield climbed from {v:DGS10@2021-12|pct2} to {v:DGS10@2022-10|pct2}, the index fell to {min:SPX@2022-01..2022-12|num0} in {mind:SPX@2022-01..2022-12}, {pch:SPX@2021-12..2022-09|pct0a} below December 2021. There was no recession. The biggest losers were the companies whose profits lay furthest in the future, which a higher discount rate hurts most."
+     ],
+     "chart": {
+      "title": "S&P 500 and the 10-year real yield, 2019–2026",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "SPX",
+        "name": "S&P 500, month-end",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DFII10",
+        "name": "10-year real yield (TIPS)",
+        "fmt": "pct2",
+        "right": true,
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-01",
+        "label": "Real yields turn up"
+       },
+       {
+        "at": "2023-10",
+        "label": "Real yield high"
+       }
+      ],
+      "caption": "In 2022 the two lines move in mirror image: the real yield goes from {min:DFII10@2021-01..2021-12|pct2} to above 1.5% and stocks fall. After 2023 the link breaks: real yields stayed high, near {max:DFII10@2023-01..2026-11|pct2} at their peak, and stocks rose anyway on AI-driven profits.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "AI and the new highs",
+     "body": [
+      "Spending on artificial intelligence lifted the largest technology companies, and the index more than doubled from the 2022 low. Its highest month-end close here was {max:SPX@2023-01..2026-12|num0} in {maxd:SPX@2023-01..2026-12}, with the 10-year Treasury yield at {v:DGS10@2026-10|pct2} in October 2026, higher than at any point in the 2010s.",
+      "Rising profits beat rising rates this time. Whether that lasts depends on the profits, which is exactly the question the dot-com bust answered the hard way."
      ]
     }
    ],
-   "chapters": [
-    {
-     "from": "1995-01",
-     "to": "2000-08",
-     "title": "The dot-com boom",
-     "text": "Internet stocks drove the index up {pch:SPX@1995-01..2000-08|pct0a} between January 1995 and August 2000, to a monthly close of {max:SPX@1995-01..2000-12|num0}. The Fed raised rates to {max:FEDFUNDS@1999-01..2000-12|pct2} in 2000 to cool the economy."
-    },
-    {
-     "from": "2000-09",
-     "to": "2002-09",
-     "title": "Bust",
-     "text": "Profits never caught up with prices. The index fell to {min:SPX@2000-09..2003-03|num0} at its lowest monthly close in {mind:SPX@2000-09..2003-03}, {pch:SPX@2000-08..2002-09|pct0a} below the 2000 peak. The Fed cut to {min:FEDFUNDS@2001-01..2004-06|pct2}."
-    },
-    {
-     "from": "2007-10",
-     "to": "2009-02",
-     "title": "The financial crisis",
-     "text": "From its October 2007 high of {v:SPX@2007-10|num0}, the index fell to {min:SPX@2007-10..2009-12|num0} in {mind:SPX@2007-10..2009-12}, a loss of {pch:SPX@2007-10..2009-02|pct0a} at month-end prices. Banks were at the centre of the crisis and their shares fell the most."
-    },
-    {
-     "from": "2009-03",
-     "to": "2020-01",
-     "title": "The longest bull market",
-     "text": "With rates near zero and the Fed buying bonds, the index rose {pch:SPX@2009-02..2020-01|pct0a} from February 2009 to January 2020, led by large technology companies."
-    },
-    {
-     "from": "2020-02",
-     "to": "2021-12",
-     "title": "Pandemic crash and rebound",
-     "text": "The index lost a third in five weeks in early 2020, but at month-end prices the fall was shorter: {v:SPX@2020-03|num0} in March. Zero rates and stimulus carried it to {v:SPX@2021-12|num0} by December 2021."
-    },
-    {
-     "from": "2022-01",
-     "to": "2022-10",
-     "title": "Rates bite",
-     "text": "As the Fed raised rates and the 10-year yield climbed from {v:DGS10@2021-12|pct2} to {v:DGS10@2022-10|pct2}, the index fell to {min:SPX@2022-01..2022-12|num0} in {mind:SPX@2022-01..2022-12}, {pch:SPX@2021-12..2022-09|pct0a} below December 2021: a bear market without a recession."
-    },
-    {
-     "from": "2023-01",
-     "to": "2026-12",
-     "title": "AI and the new highs",
-     "text": "Spending on artificial intelligence lifted the largest technology companies, and the index more than doubled from the 2022 low. Its highest month-end close in this chart was {max:SPX@2023-01..2026-12|num0} in {maxd:SPX@2023-01..2026-12}, even with the 10-year yield near 5% in late 2026 ({v:DGS10@2026-10|pct2} in October)."
-    }
-   ]
+   "sources": "S&P Dow Jones Indices via Yahoo Finance (S&P 500 month-end closes), Federal Reserve H.15 (fed funds, 10-year Treasury and 10-year TIPS yields). Percentage changes are calculated here from month-end closes, so they differ slightly from peak-to-trough figures using daily prices."
   },
   {
+   "kind": "case",
    "id": "credit-cycle",
    "tab": "banking",
-   "title": "The credit cycle: when banks tighten, borrowers feel it",
-   "dek": "Every quarter the Fed asks loan officers whether they are tightening lending standards. The net share tightening reached {max:DRTSCILM@2008-01..2009-12|num0}% in the 2008 crisis and {max:DRTSCILM@2020-01..2020-12|num0}% in 2020. Credit card delinquencies show how much strain households were under.",
+   "kicker": "Banking",
+   "title": "When banks say no",
+   "dek": "Every quarter the Fed sends a short questionnaire to senior loan officers at about 80 banks: are you making it harder or easier to borrow? Their answers are one of the most reliable early warnings in economics. When banks tighten, businesses and households feel it a few quarters later, and the delinquency data shows exactly how much.",
    "from": "1991-01",
    "to": "2026-12",
-   "series": [
+   "stats": [
     {
-     "id": "DRTSCILM",
-     "name": "Banks tightening business loan standards (net %)",
-     "fmt": "num0",
-     "link": [
-      "#overview",
-      "Overview"
-     ]
+     "value": "{max:DRTSCILM@2008-01..2009-12|num0}%",
+     "label": "net share of banks tightening business lending, {maxd:DRTSCILM@2008-01..2009-12|q}"
     },
     {
-     "id": "DRCCLACBS",
-     "name": "Credit card delinquency rate",
-     "fmt": "pct2",
-     "right": true,
-     "link": [
-      "#economy?s=consumer",
-      "Economy: consumer"
-     ]
+     "value": "{max:DRTSCILM@2020-01..2020-12|num0}%",
+     "label": "in the 2020 pandemic"
     },
     {
-     "id": "FEDFUNDS",
-     "name": "Fed funds rate",
-     "fmt": "pct2",
-     "right": true,
-     "link": [
-      "#rates?s=history",
-      "Rates: policy, spreads and credit"
-     ]
+     "value": "{max:DRCCLACBS@2007-07..2011-12|pct2}",
+     "label": "credit card delinquency peak, {maxd:DRCCLACBS@2007-07..2011-12|q}"
+    },
+    {
+     "value": "{v:DRCCLACBS@2026-07|pct2}",
+     "label": "card delinquency, Q3 2026"
     }
    ],
-   "chapters": [
+   "sections": [
     {
-     "from": "1999-10",
-     "to": "2002-12",
-     "title": "Dot-com bust",
-     "text": "As tech companies failed, banks tightened: a net {max:DRTSCILM@2000-01..2002-12|num0}% in {maxd:DRTSCILM@2000-01..2002-12|q}. Credit card delinquency rose to {max:DRCCLACBS@2000-01..2003-12|pct2}."
+     "title": "How to read the survey",
+     "body": [
+      "The number shown is the share of banks tightening standards on loans to large and mid-sized companies, minus the share easing. Above zero, credit is getting harder to get; below zero, easier. It is a judgement by the people who sign off on the loans, made before any losses show up in the accounts.",
+      "Every recession since 1990 was preceded or accompanied by a jump in this line. Not every jump was followed by a recession."
+     ],
+     "chart": {
+      "title": "Banks tightening business-loan standards (net %) and card delinquency",
+      "from": "1991-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "DRTSCILM",
+        "name": "Net % of banks tightening, large and mid-sized firms",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DRCCLACBS",
+        "name": "Credit card delinquency rate",
+        "fmt": "pct2",
+        "right": true,
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2000-10",
+        "label": "Dot-com"
+       },
+       {
+        "at": "2008-10",
+        "label": "Credit crunch"
+       },
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       },
+       {
+        "at": "2023-04",
+        "label": "SVB"
+       }
+      ],
+      "caption": "The blue spikes come first; the red delinquency line follows with a lag, except in 2020, when it fell instead of rising. Stimulus broke the usual link.",
+      "link": [
+       "#economy?s=consumer",
+       "Economy: consumer"
+      ]
+     }
     },
     {
-     "from": "2004-01",
-     "to": "2007-06",
-     "title": "Easy credit",
-     "text": "During the housing boom banks eased standards for business loans in almost every quarter, with a net {min:DRTSCILM@2004-01..2007-06|num0a}% easing at the extreme. Card delinquency was {v:DRCCLACBS@2006-07|pct2}, low by past standards."
+     "title": "Easy credit, then the crunch",
+     "body": [
+      "During the housing boom banks eased standards for business loans in almost every quarter, with a net {min:DRTSCILM@2004-01..2007-06|num0a}% easing at the extreme. Card delinquency was {v:DRCCLACBS@2006-07|pct2}, low by past standards.",
+      "Losses on mortgages then forced banks to rebuild capital. A net {max:DRTSCILM@2007-07..2010-06|num0}% tightened business lending standards in {maxd:DRTSCILM@2007-07..2010-06|q}, and card delinquency peaked at {max:DRCCLACBS@2007-07..2011-12|pct2} in {maxd:DRCCLACBS@2007-07..2011-12|q} as unemployment reached 10%."
+     ],
+     "quote": "Credit is easiest to get when you need it least, and hardest when you need it most. The loan officer survey measures how wide that gap is getting."
     },
     {
-     "from": "2007-07",
-     "to": "2010-06",
-     "title": "The credit crunch",
-     "text": "Losses on mortgages forced banks to rebuild capital. A net {max:DRTSCILM@2007-07..2010-06|num0}% tightened business lending standards in {maxd:DRTSCILM@2007-07..2010-06|q}, and card delinquency peaked at {max:DRCCLACBS@2007-07..2011-12|pct2} in {maxd:DRCCLACBS@2007-07..2011-12|q} as unemployment reached 10%."
+     "title": "2020: tight standards, healthy borrowers",
+     "body": [
+      "Banks tightened sharply in 2020, a net {max:DRTSCILM@2020-01..2020-12|num0}%, almost as much as in 2008. But stimulus payments let households pay down their cards, and delinquency fell to {min:DRCCLACBS@2020-01..2022-12|pct2} in {mind:DRCCLACBS@2020-01..2022-12|q}, the lowest in this data.",
+      "It's the one episode where the two lines in the chart moved in opposite directions, and a reminder that delinquencies depend on incomes as much as on credit."
+     ]
     },
     {
-     "from": "2020-04",
-     "to": "2021-12",
-     "title": "Pandemic: tight standards, healthy borrowers",
-     "text": "Banks tightened sharply in 2020, but stimulus payments let households pay down cards, and delinquency fell to {min:DRCCLACBS@2020-01..2022-12|pct2} in {mind:DRCCLACBS@2020-01..2022-12|q}, the lowest in this chart."
-    },
-    {
-     "from": "2023-01",
-     "to": "2026-10",
-     "title": "Higher rates and bank failures",
-     "text": "After Silicon Valley Bank failed in March 2023, a net {max:DRTSCILM@2023-01..2023-12|num0}% of banks tightened. With the funds rate above 5%, card delinquency climbed to {max:DRCCLACBS@2023-01..2026-07|pct2} in {maxd:DRCCLACBS@2023-01..2026-07|q} and was {v:DRCCLACBS@2026-07|pct2} in the third quarter of 2026."
+     "title": "2023–2026: higher rates and a slow squeeze",
+     "body": [
+      "After Silicon Valley Bank failed in March 2023, a net {max:DRTSCILM@2023-01..2023-12|num0}% of banks tightened. With the funds rate above 5%, card delinquency climbed to {max:DRCCLACBS@2023-01..2026-07|pct2} in {maxd:DRCCLACBS@2023-01..2026-07|q}, above its pre-pandemic level, and was {v:DRCCLACBS@2026-07|pct2} in the third quarter of 2026.",
+      "Banks have since stopped tightening: the net share was {v:DRTSCILM@2026-10|num0}% in the latest survey. This time the squeeze on households came less from banks saying no and more from the price of saying yes: credit card rates above 20%."
+     ],
+     "chart": {
+      "title": "Card delinquency and the Fed funds rate, 2019–2026",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "DRCCLACBS",
+        "name": "Credit card delinquency rate",
+        "fmt": "pct2",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct2",
+        "right": true,
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-03",
+        "label": "Hikes begin"
+       },
+       {
+        "at": "2023-03",
+        "label": "SVB"
+       }
+      ],
+      "caption": "Delinquencies bottomed in mid-2021, as pandemic savings started to run down, and then climbed through two years of higher rates, levelling off only after the Fed began cutting. Card rates reprice quickly; the strain shows up with a lag.",
+      "link": [
+       "#economy?s=consumer",
+       "Economy: consumer"
+      ]
+     }
     }
-   ]
+   ],
+   "sources": "Federal Reserve Senior Loan Officer Opinion Survey (net percentage of domestic banks tightening standards for C&I loans to large and middle-market firms), Federal Reserve (delinquency rate on credit card loans, all commercial banks, seasonally adjusted), Federal Reserve H.15 (fed funds). Quarterly survey data are dated to the start of the quarter."
   },
   {
+   "kind": "case",
    "id": "shale-revolution",
    "tab": "oilgas",
-   "title": "The shale revolution: from importer to the world's top producer",
-   "dek": "US crude production averaged {v:EIA_CRUDE_PROD@2008-06|mb1} barrels a day in mid-2008, a level last seen in the early 1950s. Horizontal drilling and fracking more than doubled it, to {v:EIA_CRUDE_PROD@2026-09|mb1} in September 2026. Exports, mostly banned until 2015, now run near {v:EIA_CRUDE_EXP@2026-09|mb1} barrels a day.",
+   "kicker": "Oil & Gas",
+   "title": "From importer to the world's biggest producer",
+   "dek": "In 2008 US oil production was at its lowest since the early 1950s and the country imported most of what it used. Energy policy was built around managing decline. Then a few mid-sized companies in Texas and North Dakota combined two old techniques, and within a decade the US was the largest oil and gas producer on earth.",
    "from": "2000-01",
    "to": "2026-12",
-   "series": [
+   "stats": [
     {
-     "id": "EIA_CRUDE_PROD",
-     "name": "Crude production (thousand b/d)",
-     "fmt": "num0",
-     "link": [
-      "#oilgas?s=snapshot",
-      "Oil and gas: snapshot"
+     "value": "{v:EIA_CRUDE_PROD@2008-06|mb1}",
+     "label": "barrels a day of crude produced in mid-2008"
+    },
+    {
+     "value": "{v:EIA_CRUDE_PROD@2026-09|mb1}",
+     "label": "September 2026"
+    },
+    {
+     "value": "{v:EIA_CRUDE_EXP@2026-09|mb1}",
+     "label": "barrels a day exported, a trade that was banned until 2015"
+    },
+    {
+     "value": "{pch:EIA_CRUDE_IMP@2006-01..2026-09|pct0}",
+     "label": "change in crude imports, January 2006 to September 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Decline and dependence",
+     "body": [
+      "Conventional fields were running down. Production slid from {v:EIA_CRUDE_PROD@2000-01|mb2} barrels a day in 2000 to {v:EIA_CRUDE_PROD@2008-06|mb2} in mid-2008, while imports peaked at {max:EIA_CRUDE_IMP@2000-01..2008-12|mb2} a day. Oil above $100 made expensive new techniques worth trying."
+     ],
+     "chart": {
+      "title": "US crude production, imports and exports, million barrels a day",
+      "from": "2000-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "EIA_CRUDE_PROD",
+        "name": "Production",
+        "fmt": "num2",
+        "scale": 0.001,
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "EIA_CRUDE_IMP",
+        "name": "Imports",
+        "fmt": "num2",
+        "scale": 0.001,
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "EIA_CRUDE_EXP",
+        "name": "Exports",
+        "fmt": "num2",
+        "scale": 0.001,
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-06",
+        "label": "Production low"
+       },
+       {
+        "at": "2015-12",
+        "label": "Export ban lifted"
+       },
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Production passes imports in late 2013 and never falls back below them. Exports, a flat line at zero until 2015, climb to about two-thirds of imports.",
+      "link": [
+       "#oilgas?s=trade",
+       "Oil & Gas: trade"
+      ]
+     }
+    },
+    {
+     "title": "The boom",
+     "body": [
+      "Horizontal drilling lets a single well run sideways for two miles through a thin layer of oil-bearing shale. Hydraulic fracturing cracks the rock so the oil can flow. Neither was new; using them together, at scale, was. Drillers in North Dakota's Bakken and Texas's Eagle Ford and Permian took output from {v:EIA_CRUDE_PROD@2010-01|mb1} to {v:EIA_CRUDE_PROD@2014-11|mb1} barrels a day by November 2014, and imports fell to {v:EIA_CRUDE_IMP@2014-11|mb1}."
+     ],
+     "quote": "The shale revolution was not a discovery. Everyone knew the oil was there. It was a manufacturing breakthrough: drilling became a repeatable, factory-like process."
+    },
+    {
+     "title": "A price war and the end of the export ban",
+     "body": [
+      "OPEC kept pumping to defend market share and WTI fell below $30 in early 2016. Production dipped to {min:EIA_CRUDE_PROD@2015-06..2016-12|mb2} in {mind:EIA_CRUDE_PROD@2015-06..2016-12} as rigs were idled. In December 2015 Congress lifted the 40-year ban on crude exports, passed after the 1973 embargo.",
+      "Shale survived the price war by getting cheaper. Cheaper, faster drilling in the Permian lifted output to {max:EIA_CRUDE_PROD@2017-01..2020-03|mb2} barrels a day in {maxd:EIA_CRUDE_PROD@2017-01..2020-03}, a record at the time, and exports grew to {v:EIA_CRUDE_EXP@2020-02|mb2} a day."
      ]
     },
     {
-     "id": "EIA_CRUDE_IMP",
-     "name": "Crude imports (thousand b/d)",
-     "fmt": "num0",
-     "link": [
-      "#oilgas?s=trade",
-      "Oil and gas: LNG and trade"
-     ]
+     "title": "Gas: the bigger revolution",
+     "body": [
+      "The same techniques worked on natural gas, with even bigger effects. Marketed gas production rose from {v:EIA_GAS_PROD@2005-01|num1} billion cubic feet a day in 2005 to {v:EIA_GAS_PROD@2026-09|num1} in September 2026. The Henry Hub price, which averaged {max:DHHNGSP@2005-01..2008-12|usd2} per million BTU at its {maxd:DHHNGSP@2005-01..2008-12} peak, has spent most of the years since between $2 and $4.",
+      "Cheap gas pushed coal out of power generation, and the US went from planning import terminals for liquefied natural gas to becoming the world's largest LNG exporter."
+     ],
+     "chart": {
+      "title": "Natural gas production and price",
+      "from": "2000-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "EIA_GAS_PROD",
+        "name": "Marketed production, billion cu ft a day",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DHHNGSP",
+        "name": "Henry Hub, $ per million BTU",
+        "fmt": "usd2",
+        "right": true,
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2005-10",
+        "label": "Katrina"
+       },
+       {
+        "at": "2022-08",
+        "label": "Europe crisis"
+       }
+      ],
+      "caption": "Production more than doubles while the price falls and stays low, apart from short spikes in 2008 and 2022. Supply growth this fast usually crushes prices, and here it did.",
+      "link": [
+       "#oilgas?s=markets",
+       "Oil & Gas: markets"
+      ]
+     }
     },
     {
-     "id": "EIA_CRUDE_EXP",
-     "name": "Crude exports (thousand b/d)",
-     "fmt": "num0",
-     "link": [
-      "#oilgas?s=trade",
-      "Oil and gas: LNG and trade"
-     ]
-    },
-    {
-     "id": "DCOILWTICO",
-     "name": "WTI crude, $ a barrel",
-     "fmt": "usd0",
-     "right": true,
-     "link": [
-      "#oilgas?s=markets",
-      "Oil and gas: markets"
+     "title": "Discipline, and new records anyway",
+     "body": [
+      "The pandemic cut oil output to {min:EIA_CRUDE_PROD@2020-04..2021-12|mb2} in {mind:EIA_CRUDE_PROD@2020-04..2021-12}. Producers then put paying shareholders ahead of growth, yet output still reached {max:EIA_CRUDE_PROD@2022-01..2026-09|mb2} in {maxd:EIA_CRUDE_PROD@2022-01..2026-09}, {pch:EIA_CRUDE_PROD@2008-06..2026-09|pct0a} above the 2008 low. Imports were {v:EIA_CRUDE_IMP@2026-09|mb2} a day in September 2026.",
+      "The US still imports crude, mostly heavy grades from Canada that its Gulf Coast refineries were built to process, and exports the light shale oil they weren't. Counting all petroleum products, the country has been a net exporter since 2020."
      ]
     }
    ],
-   "chapters": [
-    {
-     "from": "2000-01",
-     "to": "2008-09",
-     "title": "Decline and dependence",
-     "text": "Conventional fields were running down. Production slid from {v:EIA_CRUDE_PROD@2000-01|mb2} barrels a day in 2000 to {v:EIA_CRUDE_PROD@2008-06|mb2} in mid-2008, while imports peaked at {max:EIA_CRUDE_IMP@2000-01..2008-12|mb2} a day. Oil above $100 made expensive new techniques worth trying."
-    },
-    {
-     "from": "2010-01",
-     "to": "2014-11",
-     "title": "The boom",
-     "text": "Drillers in North Dakota's Bakken and Texas's Eagle Ford and Permian combined horizontal wells with hydraulic fracturing. Output rose from {v:EIA_CRUDE_PROD@2010-01|mb1} to {v:EIA_CRUDE_PROD@2014-11|mb1} barrels a day by November 2014, and imports fell to {v:EIA_CRUDE_IMP@2014-11|mb1}."
-    },
-    {
-     "from": "2014-12",
-     "to": "2016-12",
-     "title": "Price war and the end of the export ban",
-     "text": "OPEC kept pumping to defend market share and WTI fell below $30 in early 2016. Production dipped to {min:EIA_CRUDE_PROD@2015-06..2016-12|mb2} in {mind:EIA_CRUDE_PROD@2015-06..2016-12} as rigs were idled. In December 2015 Congress lifted the 40-year ban on crude exports."
-    },
-    {
-     "from": "2017-01",
-     "to": "2020-03",
-     "title": "Permian surge",
-     "text": "Cheaper, faster drilling in the Permian lifted output to {max:EIA_CRUDE_PROD@2017-01..2020-03|mb2} barrels a day in {maxd:EIA_CRUDE_PROD@2017-01..2020-03}, a record at the time. Exports grew to {v:EIA_CRUDE_EXP@2020-02|mb2} a day."
-    },
-    {
-     "from": "2020-04",
-     "to": "2026-09",
-     "title": "Crash, discipline and new records",
-     "text": "The pandemic cut output to {min:EIA_CRUDE_PROD@2020-04..2021-12|mb2} in {mind:EIA_CRUDE_PROD@2020-04..2021-12}. Producers then put paying shareholders ahead of growth, yet output still reached {max:EIA_CRUDE_PROD@2022-01..2026-09|mb2} in {maxd:EIA_CRUDE_PROD@2022-01..2026-09}. Imports were {v:EIA_CRUDE_IMP@2026-09|mb2} a day in September 2026, {pch:EIA_CRUDE_IMP@2006-01..2026-09|pct0a} below January 2006."
-    }
-   ]
+   "sources": "EIA (crude oil production, imports and exports, monthly; marketed natural gas production; Henry Hub spot price). Daily prices are shown as monthly averages calculated here."
   }
  ]
 }

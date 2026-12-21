@@ -1,4 +1,4 @@
-# Writing stories
+# Writing case studies
 
 Each main section of the site has a Stories sub-tab (`#<view>?s=stories`). Stories live in
 `site/data/stories.json`; the reader is `site/js/stories.js`; the data is `site/data/history.json`,
@@ -6,37 +6,71 @@ built by `scripts/history.py` during the full update (monthly values since 1990 
 site uses, plus FEDFUNDS, USREC, BAA10Y, T10Y2Y, the S&P 500 monthly close, EIA oil production and trade,
 and each state's share of US GDP).
 
+## What a story is
+
+A story is a **case study**, written the way a good Substack post is: it sets up the context, makes
+an argument, and shows what happened with the data in a way the reader remembers. It is not a
+chart tour. Ask: what is the surprising or misunderstood thing here, and which two or three charts
+prove it?
+
+Shape (see `curve-called-crisis` in stories.json as the model):
+
+- **Title** that makes a claim or asks the question ("The curve that called the crisis", "Where the
+  Fed's trillions actually went"), not a label.
+- **Dek** of 2 to 4 sentences: the hook and why it matters.
+- **Stats**: 3 or 4 key numbers, each with a short label.
+- **4 to 6 sections**, each with a title that says what happened, and 1 or 2 short paragraphs.
+- **2 to 6 charts** inside sections, each with a "What to notice" caption that tells the reader
+  where to look and what it means, 1 to 5 dated notes on the chart, and a link to the full chart.
+- **One pull quote**: an original line from the essay that sums up the argument. Never a quote
+  attributed to a real person unless it is on the public record word for word.
+- **Sources** paragraph.
+
+Mixing units: put series with the same units on one axis (2-year and 10-year yields together);
+use `right: true` only when the second line has different units, and check the chart still makes the
+point (an inversion squashed onto a wide right axis doesn't). Use distinct colours:
+`var(--color-cool)`, `var(--color-accent)`, `var(--color-ok)`, `var(--color-bad)`.
+
 ## Rules
 
-1. **No typed numbers.** Every figure in `dek` and chapter `text` is a placeholder, so the words always
-   match the chart and update with revisions. Years, event dates ("September 2008") and round facts from
-   the public record ("eleven hikes") are fine as words.
+1. **No typed numbers.** Every figure in the text, stats and captions is a placeholder, so the words
+   always match the chart and update with revisions. Years, event dates ("September 2008") and round
+   facts from the public record ("eleven hikes") are fine as words.
 2. **Context from the public record only.** Causes and events must be well documented (Fed statements,
    NBER, BEA, EIA, BLS, Treasury). Do not invent causes for recent moves; where the record is thin, state
-   what the data did.
+   what the data did. Check that recent claims still hold in the latest data (for example, whether a
+   policy is still running).
 3. **Read the rendered text.** Run `python3 tools/stories/check.py <tab>` and read every sentence with its
    numbers filled in. Fix any sentence the numbers contradict ("fell" with a rise, "record" that is not the
-   maximum of the window, a month that is not the one meant). It must print `MISSING: none`.
-4. **Every series links to its full chart** on the site (`link: [href, text]`), where one exists.
-5. Plain English, short sentences, no jargon without a gloss. 4 to 7 chapters. Each chapter 2 to 4
-   sentences. Titles say what happened.
+   maximum of the window, a month that is not the one meant, "two-thirds" that is really a quarter). It
+   must print `MISSING: none`; it also flags chart links to pages that don't exist.
+4. **Look at every chart** on laptop and phone, light and dark: lines distinguishable, notes readable,
+   the caption true of what is drawn.
+5. Plain English, short sentences, no jargon without a gloss.
 6. Spread stories evenly across the 11 tabs: `economy, demographics, states, fiscal, external, rates,
-   liquidity, energy, markets, banking, oilgas`. Target is 100 stories in all (about 9 per tab).
+   liquidity, energy, markets, banking, oilgas`. Target is 100 in all (about 9 per tab).
 
-## Story fields
+## Case study fields
 
 ```json
-{ "id": "unique-slug", "tab": "rates", "title": "…", "dek": "… {v:FEDFUNDS@2007-06|pct2} …",
-  "from": "2005-01", "to": "2026-12",
-  "series": [ { "id": "FEDFUNDS", "name": "Fed funds rate", "fmt": "pct2", "right": false, "t": "yoy",
-                "scale": 1e-6, "link": ["#rates?s=history", "Rates: policy, spreads and credit"] } ],
-  "chapters": [ { "from": "2007-08", "to": "2008-12", "title": "…", "text": "…" } ],
-  "note": "optional extra source note" }
+{ "kind": "case", "id": "unique-slug", "tab": "rates", "kicker": "Rates",
+  "title": "…", "dek": "… {v:FEDFUNDS@2007-06|pct2} …", "from": "2003-01", "to": "2011-12",
+  "stats": [ { "value": "{min:T10Y2Y@2005-06..2007-12|pp2}", "label": "lowest spread, {mind:T10Y2Y@2005-06..2007-12}" } ],
+  "sections": [ { "title": "…", "body": ["paragraph", "paragraph"], "quote": "optional pull quote",
+    "chart": { "title": "…", "from": "2003-01", "to": "2009-12",
+      "series": [ { "id": "FEDFUNDS", "name": "Fed funds rate", "fmt": "pct2", "color": "var(--color-ok)",
+                    "right": false, "t": "yoy", "scale": 1e-6 } ],
+      "notes": [ { "at": "2006-02", "label": "Curve inverts" } ],
+      "caption": "What to notice …", "link": ["#rates?s=yields", "Rates: live yields and the curve"] } } ],
+  "sources": "…" }
 ```
 
-`t` (optional): `yoy` (% change on a year earlier) or `chg` (change on the month before).
-`scale` (optional) multiplies charted values only (e.g. `1e-6` shows $ millions as $ trillions; say so in
-`name`). `right: true` puts a series on the right axis.
+`**bold**` and `*italic*` work in text. `t` (optional): `yoy` (% change on a year earlier) or `chg`
+(change on the month before). `scale` multiplies charted values only (`1e-6` shows $ millions as $
+trillions; say so in `name`). The explorer under each case starts with the case's percentage series
+(or, if it has none, the first chart's) and lets the reader add any other.
+
+The older format (`series` + `chapters`, no `kind`) still renders, but new stories should be cases.
 
 ## Placeholders
 

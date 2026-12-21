@@ -218,9 +218,16 @@ export function timeChart(container, cfg) {
       // the n steps must cover lo2..hi2; when the floor of lo2 leaves the top short, move to the next nice step
       const n = ticks.length - 1;
       let step = niceStep((hi2 - lo2) / n), b = Math.floor(lo2 / step) * step;
-      for (let k = 0; k < 8 && b + n * step < hi2; k++) { step = niceStep(step * 1.01); b = Math.floor(lo2 / step) * step; }
-      ticks2 = Array.from({ length: n + 1 }, (_, i) => b + i * step);
-      const a2 = ticks2[0], z2 = ticks2[ticks2.length - 1];
+      for (let k = 0; k < 3 && b + n * step < hi2; k++) { step = niceStep(step * 1.01); b = Math.floor(lo2 / step) * step; }
+      let a2, z2;
+      if (n >= 2 && b + n * step >= hi2) {
+        ticks2 = Array.from({ length: n + 1 }, (_, i) => b + i * step);
+        a2 = ticks2[0]; z2 = ticks2[ticks2.length - 1];
+      } else {
+        // too few left grid lines to share: the right axis gets its own ticks
+        ticks2 = niceTicks(lo2, hi2, Math.max(3, Math.round(H / 60)));
+        a2 = Math.min(lo2, ticks2[0]); z2 = Math.max(hi2, ticks2[ticks2.length - 1]);
+      }
       Y2 = (v) => m.t + (1 - (v - a2) / (z2 - a2)) * (H - m.t - m.b);
       m.r = Math.max(36, 10 + 6.5 * Math.max(...ticks2.map((v) => y2Fmt(v).length)));
     }
@@ -264,7 +271,7 @@ export function timeChart(container, cfg) {
       if (n.t < t0 || n.t > t1) return;
       const x = X(n.t);
       el('line', { class: 'note-rule', x1: x, x2: x, y1: m.t + 14, y2: H - m.b }, svg);
-      const w = n.label.length * 5.6 + 6, right = x + w > W - m.r + 40;
+      const w = n.label.length * 5.6 + 6, right = x + w > W - m.r; // a label must not run into the right-hand axis numbers
       const a = right ? x - w : x, row = rowEnd.findIndex((e) => a > e + 6);
       if (row < 0) return;
       rowEnd[row] = a + w;
