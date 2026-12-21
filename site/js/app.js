@@ -1,5 +1,6 @@
 import { h } from './charts.js';
 import { load } from './data.js';
+import { viewHead } from './ui.js';
 import { GOATCOUNTER_CODE, LIVE_POLL_MINUTES, AUTHOR, AUTHOR_LINK, AUTHOR_LINK_TEXT, SUBSTACK } from './config.js';
 import * as overview from './views/overview.js';
 import * as economy from './views/economy.js';
@@ -18,6 +19,7 @@ import * as banking from './views/banking.js';
 import * as oilgas from './views/oilgas.js';
 import * as markets from './views/markets.js';
 import { cover } from './cover.js';
+import { STORY_TABS, TAB_NAMES, renderStories } from './stories.js';
 import { COVERSET, COVER_KICKER } from './coverset.js';
 
 const FLUID = new Set(['banking']); // trial of the smoother, more presented layout
@@ -51,7 +53,8 @@ async function route() {
   document.getElementById('sidebar').dataset.open = 'false';
   document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
   const mod = VIEWS[view];
-  const subs = mod.SUBS || null;
+  // every main section also gets a Stories sub-tab; a section without sub-tabs gets a first one for its charts
+  const subs = STORY_TABS.includes(view) ? [...(mod.SUBS || [['main', 'Charts']]), ['stories', 'Stories']] : (mod.SUBS || null);
   let sub = subs ? params.get('s') : null;
   if (subs && !subs.some(([id]) => id === sub)) sub = subs[0][0];
   // Sections in the presentation trial: moving between their sub-tabs keeps your place and fades the new one in
@@ -74,7 +77,10 @@ async function route() {
     }).observe(root, { childList: true });
   }
   try {
-    await mod.render(root, params, { setParam, sub, isCurrent: () => token === renderToken });
+    if (sub === 'stories') {
+      root.append(viewHead(TAB_NAMES[view] || view, 'Stories: walks through history drawn from the data on this site. Each chapter marks a period on the chart; the numbers in the text are calculated from the charted data.'));
+      await renderStories(root, view, params, setParam);
+    } else await mod.render(root, params, { setParam, sub, isCurrent: () => token === renderToken });
   } catch (e) {
     console.error(e);
     root.append(h('p', { class: 'note' }, `This view could not be drawn: ${e.message}`));
@@ -86,7 +92,7 @@ async function route() {
   }
   const subLabel = subs ? subs.find(([id]) => id === sub)[1] : '';
   // an illustrated cover under the heading (Banking and Oil and gas draw their own)
-  const cs = COVERSET[view]?.[sub || '_'];
+  const cs = COVERSET[view]?.[sub || '_'] || (sub === 'main' ? COVERSET[view]?._ : null);
   if (cs && token === renderToken && !root.querySelector('.cover')) {
     try {
       const node = cover({ kicker: `${COVER_KICKER[view]}${subLabel ? ` · ${subLabel}` : ''}`, title: cs.title, sub: cs.sub, old: [], now: [], cap: null, scene: cs.scene, seed: cs.seed ?? (sub || view).length * 7 + 3 });

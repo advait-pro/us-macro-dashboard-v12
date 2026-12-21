@@ -174,7 +174,7 @@ function placeTip(container, tip, x, y) {
 // Time chart: series of {name, color, points: [[t, v], ...], type: 'line'|'bar', dash, stack}
 // ---------------------------------------------------------------------------
 export function timeChart(container, cfg) {
-  const { series, yFmt = fmtDefault, tipFmt, freq, x0, x1, zero = false, yMin, yMax, markers = [], label, y2Fmt = yFmt, y2Zero = false, endLabels = false, notes = [], animate = false, endFmt } = cfg;
+  const { series, yFmt = fmtDefault, tipFmt, freq, x0, x1, zero = false, yMin, yMax, markers = [], label, y2Fmt = yFmt, y2Zero = false, endLabels = false, notes = [], animate = false, endFmt, bands = [], onBand } = cfg;
   let firstDraw = true;
   container.replaceChildren();
   container.setAttribute('role', 'img');
@@ -236,8 +236,22 @@ export function timeChart(container, cfg) {
       el('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end' }, ax).textContent = yFmt(v);
     }
     if (Y2) for (const v of ticks2) el('text', { x: W - m.r + 6, y: Y2(v) + 4, 'text-anchor': 'start', class: 'y2' }, ax).textContent = y2Fmt(v);
-    for (const [t, lab] of timeTicks(t0, t1)) el('text', { x: X(t), y: H - 6, 'text-anchor': 'middle' }, ax).textContent = lab;
+    // drop labels that would sit closer than they are wide (narrow screens)
+    let lastX = -1e9;
+    for (const [t, lab] of timeTicks(t0, t1)) {
+      if (X(t) - lastX < lab.length * 7 + 10) continue;
+      lastX = X(t);
+      el('text', { x: X(t), y: H - 6, 'text-anchor': 'middle' }, ax).textContent = lab;
+    }
     if (lo < 0 && hi > 0) el('line', { class: 'zero', x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0) }, svg);
+    // shaded periods (recessions, story chapters): behind the lines; a band can be clicked when onBand is set
+    for (const bd of bands) {
+      const a = Math.max(bd.t0, t0), b = Math.min(bd.t1, t1);
+      if (b <= a) continue;
+      const r = el('rect', { x: X(a), y: m.t, width: Math.max(1, X(b) - X(a)), height: H - m.b - m.t, class: `band${bd.active ? ' active' : ''}${bd.kind ? ` ${bd.kind}` : ''}` }, svg);
+      if (bd.label) { const tt = el('title', {}, r); tt.textContent = bd.label; }
+      if (onBand && bd.id != null) { r.style.cursor = 'pointer'; r.addEventListener('click', () => onBand(bd.id)); }
+    }
     for (const mk of markers) {
       if (mk.t < t0 || mk.t > t1) continue;
       el('line', { x1: X(mk.t), x2: X(mk.t), y1: m.t, y2: H - m.b, style: 'stroke:var(--color-accent);stroke-width:1' }, svg);

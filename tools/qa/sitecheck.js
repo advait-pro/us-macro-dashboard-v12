@@ -83,7 +83,7 @@ function inspect(phone) {
     const when = c.querySelector('.when, .measured, time')?.textContent?.trim();
     if (label && value) out.readings.push({ label, value, when });
   }
-  for (const e of main.querySelectorAll('.view-head p, .story-dek, ul.insights li, .note, .hero-text p, .section-title p, .step p, .lesson-text p, .lesson-real, .story-card p, .cover-sub, .cover p')) {
+  for (const e of main.querySelectorAll('.view-head p, .story-dek, .story-chapter p, ul.insights li, .note, .hero-text p, .section-title p, .step p, .lesson-text p, .lesson-real, .story-card p, .cover-sub, .cover p')) {
     if (!skip(e) && vis(e)) { const t = e.innerText.trim(); if (t.length > 40) out.text.push(t); }
   }
   return out;

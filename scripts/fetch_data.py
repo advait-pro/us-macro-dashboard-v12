@@ -1071,6 +1071,7 @@ SOURCES = [
     ('Oil and gas', 'EIA: spot prices, weekly petroleum and gas storage reports, monthly production, imports and exports by country, refinery capacity report, refinery utilisation, PADD pipeline movements, company-level crude imports, U.S. crude oil and natural gas proved reserves, Short-Term Energy Outlook regional production, Drilling Productivity Report (to June 2024), U.S. liquefaction capacity, state-to-state gas pipeline capacity and EIA public map layers; Census Gazetteer files for place locations; Pennsylvania DEP oil and gas production reports for well-level data', 'https://www.eia.gov/'),
     ('Markets', 'Yahoo Finance daily closes (unofficial) for the S&P 500, Nasdaq-100, Nikkei 225, KOSPI, VIX, COMEX gold and the ICE dollar index, ten years', 'https://finance.yahoo.com'),
     ('Heatmap', 'Global markets heatmaps: Yahoo Finance daily closes for 75 large US stocks and 19 currencies; shares outstanding from each company\'s latest SEC filing (EDGAR); marketable Treasuries outstanding by maturity from the Monthly Statement of the Public Debt (Treasury Fiscal Data); currency turnover from the New York Fed\'s North American FX Committee survey', 'https://www.newyorkfed.org/fxc/volumesurvey'),
+    ('History', 'Stories: monthly history since 1990 of the FRED series above, plus the effective fed funds rate, NBER recession dates, Moody\'s Baa spread and the 10-year minus 2-year spread (FRED); the S&P 500 monthly close (Yahoo Finance, unofficial); EIA monthly crude oil production, imports and exports and marketed gas production; and each state\'s share of the sum of state GDPs (BEA via FRED, calculated)', 'https://fred.stlouisfed.org'),
     ('Outlook', 'Bank 2027 outlooks: compiled by hand from public summaries and press coverage of each bank\'s published outlook; links on the 2027 outlook tab', 'https://advait-pro.github.io/us-macro-mindmap/#outlook?s=houses'),
 ]
 
@@ -1200,6 +1201,11 @@ def main():
     if run('fred'):
         F = update_fred_ids(list(FRED), a.offline)
         C.write_json('macro.json', build_macro(fill_treasury_par(F, a.offline)))
+        try:
+            import history
+            C.write_json('history.json', history.build(F, FRED, a.offline, update_fred_ids, STATES))
+        except Exception as e:
+            log('History', 'history.json', 'FAILED', f'{type(e).__name__}: {e}')
     if run('markets'):
         mk = build_markets(a.offline)
         if mk:

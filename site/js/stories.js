@@ -1,0 +1,192 @@
+// Stories: curated walks through history for each main section. A story picks a period and a set of
+// indicators; its chapters mark sub-periods on an interactive chart. Every number in a chapter's text is
+// computed from the data when the page draws, from placeholders such as {v:FEDFUNDS@2007-07|pct2},
+// so the words and the chart can never disagree.
+//
+// Placeholder: {op:ID[:transform]@A[..B]|format}
+//   op         v = value at A; d = change A to B; pch = % change A to B; max / min over A..B; maxd / mind = month of it
+//   transform  yoy = % change on a year earlier; chg = change on the month before; none (default)
+//   A, B       YYYY-MM (quarterly series match the quarter holding that month)
+//   format     pct0..pct2, pp0..pp2 (points), bp, num0..num2, usd0..usd2, k0 (thousands), x1 (multiple), mo (month),
+//              spct (signed %, for pch), any of them + 'a' for the absolute value (pct1a); for maxd/mind: yr, q
+//              tm ($ millions as trillions), bm ($ millions as billions), tb ($ billions as trillions), mb (thousands as millions)
+// A series may carry scale (multiplies the charted values only, e.g. 1e-6 for $ millions in trillions) and unit.
+import { h, timeChart, legend } from './charts.js';
+import { load, fmt } from './data.js';
+import { section, note, seg, control, select, failed } from './ui.js';
+
+// sections with a Stories sub-tab
+export const TAB_NAMES = { economy: 'Economy', demographics: 'Demographics', states: 'States', fiscal: 'Federal fiscal and debt', external: 'Balance of payments and trade', rates: 'Rates and credit', liquidity: 'Liquidity', energy: 'Energy', markets: 'Global markets', banking: 'Banking and financial services', oilgas: 'Oil and gas' };
+export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas'];
+const COLORS = ['var(--series-1)', 'var(--color-accent)', 'var(--color-ok)', 'var(--color-bad)', 'var(--series-4)', 'var(--color-cool)'];
+
+const T = (ym) => Date.parse(`${ym.length === 7 ? `${ym}-01` : ym}T00:00:00Z`);
+const ymOf = (t) => new Date(t).toISOString().slice(0, 7);
+
+// series transforms on monthly (or quarterly) points [[ms, v]]
+function transform(pts, how) {
+  if (!how || how === 'none') return pts;
+  const byT = new Map(pts.map(([t, v]) => [ymOf(t), v]));
+  const out = [];
+  for (const [t, v] of pts) {
+    const d = new Date(t);
+    if (how === 'yoy') { const p = byT.get(`${d.getUTCFullYear() - 1}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`); if (p) out.push([t, (v / p - 1) * 100]); }
+    if (how === 'chg') { const m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1)); const p = byT.get(ymOf(m)); if (p != null) out.push([t, v - p]); }
+  }
+  return out;
+}
+
+function valueAt(pts, ym) {
+  const t = T(ym);
+  let best = null;
+  for (const p of pts) { if (p[0] <= t + 5 * 864e5) best = p; else break; }
+  // a quarterly point dated at the quarter's start covers the next two months
+  if (best && t - best[0] > 100 * 864e5) return null;
+  return best;
+}
+
+const FMT = {
+  pct: (v, d) => `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}%`,
+  spct: (v, d) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}%`,
+  pp: (v, d) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)} point${Math.abs(v) === 1 && d === 0 ? '' : 's'}`,
+  bp: (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Math.round(v * 100))} bp`,
+  num: (v, d) => fmt.num(v, d),
+  usd: (v, d) => fmt.usd(v, d),
+  k: (v, d) => `${fmt.num(v, d)} thousand`,
+  x: (v, d) => `${v.toFixed(d)}×`,
+  tm: (v, d) => `$${(v / 1e6).toFixed(d)} trillion`,   // $ millions shown in trillions
+  bm: (v, d) => `$${fmt.num(v / 1e3, d)} billion`,     // $ millions shown in billions
+  tb: (v, d) => `$${(v / 1e3).toFixed(d)} trillion`,   // $ billions shown in trillions
+  mb: (v, d) => `${fmt.num(v / 1e3, d)} million`,      // thousands shown in millions
+};
+function format(v, f = 'num1') {
+  const m = /^([a-z]+)(\d)?(a)?$/.exec(f) || [];
+  const fn = FMT[m[1]] || FMT.num;
+  // a trailing 'a' drops the sign, for text such as 'fell 4 points'
+  const out = fn(m[3] ? Math.abs(v) : v, +(m[2] ?? 1)).replace(/^-/, '−');
+  return m[3] ? out.replace(/^\+/, '') : out;
+}
+// month of a max or min: |yr for annual series, |q for quarterly, else 'Mon YYYY'
+const when = (t, f) => (f === 'yr' ? String(new Date(t).getUTCFullYear()) : f === 'q' ? `Q${Math.floor(new Date(t).getUTCMonth() / 3) + 1} ${new Date(t).getUTCFullYear()}` : fmt.month(t));
+
+export function fill(text, hist, onMissing) {
+  return text.replace(/\{(v|d|pch|max|min|maxd|mind):([A-Za-z0-9_]+)(?::(yoy|chg|none))?@(\d{4}-\d{2})(?:\.\.(\d{4}-\d{2}))?(?:\|([a-z]+\d?a?))?\}/g, (all, op, id, tr, a, b, f) => {
+    const raw = (hist.series?.[id] || []).map(([d, v]) => [T(d), v]);
+    const pts = transform(raw, tr);
+    const miss = (why) => { onMissing?.(`${all}: ${why}`); return '—'; };
+    if (!pts.length) return miss('no data');
+    if (op === 'v') { const p = valueAt(pts, a); return p ? format(p[1], f) : miss('no value'); }
+    if (!b) return miss('needs a range');
+    if (op === 'd' || op === 'pch') {
+      const p = valueAt(pts, a), q = valueAt(pts, b);
+      if (!p || !q) return miss('no value');
+      return op === 'd' ? format(q[1] - p[1], f) : format((q[1] / p[1] - 1) * 100, f || 'spct0');
+    }
+    const win = pts.filter(([t]) => t >= T(a) && t <= T(b) + 27 * 864e5);
+    if (!win.length) return miss('empty range');
+    const pick = win.reduce((m, p) => ((op.startsWith('max') ? p[1] > m[1] : p[1] < m[1]) ? p : m));
+    return op.endsWith('d') ? when(pick[0], f) : format(pick[1], f);
+  });
+}
+
+// Story reader for one section
+export async function renderStories(root, view, params, setParam) {
+  let hist, lib;
+  try { [hist, lib] = await Promise.all([load('history.json'), load('stories.json')]); } catch (e) { root.append(failed('Stories', e)); return; }
+  const list = (lib.stories || []).filter((s) => s.tab === view);
+  if (!list.length) { root.append(note('Stories for this section are being written. Check back soon.')); return; }
+  let story = list.find((s) => s.id === params.get('story')) || list[0];
+
+  const picker = h('div', { class: 'story-list' }, list.map((s) => h('a', {
+    class: 'story-pick', href: `#${view}?s=stories&story=${s.id}`, 'aria-current': s === story ? 'true' : null,
+  }, h('span', { class: 'story-pick-years' }, `${s.from.slice(0, 4)}–${s.to.slice(0, 4)}`), h('span', { class: 'story-pick-title' }, s.title))));
+  root.append(...section(list.length > 1 ? `${list.length} stories` : 'Story', 'Pick a story, then change the years or switch indicators on and off. Click a chapter to zoom the chart to it.', picker));
+
+  const box = h('div', { class: 'story-reader' });
+  root.append(box);
+  const missing = [];
+  const onMissing = (m) => { missing.push(m); console.error(`Story value missing: ${m}`); };
+
+  // state
+  const firstY = 1990, lastY = new Date().getUTCFullYear();
+  let from = +(params.get('from') || story.from.slice(0, 4)), to = +(params.get('to') || story.to.slice(0, 4));
+  // the reader can add any indicator the site carries (param add=ID,ID); added ones sit on the right axis when their units differ
+  const metaOf = (id) => hist.meta?.[id] || { t: id, u: '' };
+  const addedOf = (id) => ({ id, name: metaOf(id).t, fmt: metaOf(id).u === '%' ? 'pct1' : 'num1', added: true });
+  let added = (params.get('add') || '').split(',').filter((id) => hist.series?.[id] && !story.series.some((x) => x.id === id && !x.t)).map(addedOf);
+  const allSeries = () => [...story.series, ...added];
+  let on = new Set(allSeries().map((s) => s.id + (s.t ? `:${s.t}` : '')));
+  let active = params.get('ch') != null ? +params.get('ch') : null;
+
+  const key = (s) => s.id + (s.t ? `:${s.t}` : '');
+  const seriesPts = (s) => transform((hist.series?.[s.id] || []).map(([d, v]) => [T(d), v]), s.t).map(([t, v]) => [t, v * (s.scale || 1)]);
+  const rec = (() => { // NBER recession months as bands
+    const out = []; let start = null;
+    for (const [d, v] of hist.series?.USREC || []) { const t = T(d); if (v >= 1 && start == null) start = t; if (v < 1 && start != null) { out.push({ t0: start, t1: t, kind: 'recession', label: 'Recession (NBER)' }); start = null; } }
+    if (start != null) out.push({ t0: start, t1: Date.now(), kind: 'recession', label: 'Recession (NBER)' });
+    return out;
+  })();
+
+  const chartBox = h('div', { class: 'chart tall story-chart' });
+  const legendBox = h('div', {});
+  const chips = h('div', { class: 'story-chips' });
+  const linksBox = h('div', { class: 'story-links' });
+  const chaptersBox = h('ol', { class: 'story-chapters' });
+
+  const years = []; for (let y = firstY; y <= lastY; y++) years.push([String(y), String(y)]);
+  const ctl = h('div', { class: 'controls' },
+    control('From', select(years, String(from), (v) => { from = Math.min(+v, to - 1); setParam('from', from === +story.from.slice(0, 4) ? null : from); active = null; draw(); }, 'First year')),
+    control('To', select(years, String(to), (v) => { to = Math.max(+v, from + 1); setParam('to', to === +story.to.slice(0, 4) ? null : to); active = null; draw(); }, 'Last year')),
+    h('button', { type: 'button', class: 'btn', onclick: () => { active = null; setParam('ch', null); draw(); } }, 'Whole story'));
+
+  const texts = story.chapters.map((c) => fill(c.text, hist, onMissing));
+  function draw() {
+    const all = allSeries();
+    const colorOf = (s) => s.color || COLORS[all.indexOf(s) % COLORS.length];
+    const baseU = metaOf(story.series[0].id).u;
+    for (const s of added) s.right = metaOf(s.id).u !== baseU || !!story.series.find((x) => x.right && metaOf(x.id).u === metaOf(s.id).u);
+    const shown = all.filter((s) => on.has(key(s)));
+    const ch = active != null ? story.chapters[active] : null;
+    const x0 = ch ? T(ch.from) - 180 * 864e5 : Date.UTC(from, 0, 1), x1 = ch ? T(ch.to) + 210 * 864e5 : Date.UTC(to, 11, 31);
+    const left = shown.filter((s) => !s.right), right = shown.filter((s) => s.right);
+    // axis labels: the first series on each side sets the style (percent or plain number)
+    const uf = (list) => { const pct = /^pct/.test(list[0]?.fmt || ''); return (v) => { const t = Math.abs(v) >= 100 ? fmt.num(v, 0) : Math.abs(v) >= 10 || Math.abs(v - Math.round(v)) < 1e-9 ? v.toFixed(0) : v.toFixed(Math.abs(v * 10 - Math.round(v * 10)) < 1e-9 ? 1 : 2); return pct ? `${t}%` : t; }; };
+    timeChart(chartBox, {
+      series: shown.map((s) => ({ name: s.name, color: colorOf(s), points: seriesPts(s), right: !!s.right && left.length > 0 })),
+      x0, x1, freq: 'm', yFmt: uf(left.length ? left : right), y2Fmt: uf(right), tipFmt: (v) => (Math.abs(v) >= 1000 ? fmt.num(v, 0) : v.toFixed(2)),
+      label: story.title,
+      bands: [...rec, ...story.chapters.map((c, i) => ({ t0: T(c.from), t1: T(c.to) + 27 * 864e5, kind: 'chapter', active: i === active, id: i, label: c.title }))],
+    });
+    legendBox.replaceChildren(legend(shown.map((s) => ({ name: `${s.name}${s.right && left.length ? ' (right axis)' : ''}`, color: colorOf(s) }))));
+    const setAdded = () => setParam('add', added.length ? added.map((x) => x.id).join(',') : null);
+    chips.replaceChildren(...all.map((s) => h('button', {
+      type: 'button', class: `chip-toggle${s.added ? ' added' : ''}`, 'aria-pressed': String(on.has(key(s))),
+      style: `--chip:${colorOf(s)}`, title: s.added ? 'Remove this indicator' : 'Show or hide',
+      onclick: () => {
+        const k = key(s);
+        if (s.added) { added = added.filter((x) => x !== s); on.delete(k); setAdded(); } else if (on.has(k) && on.size > 1) on.delete(k); else on.add(k);
+        draw();
+      },
+    }, s.added ? `${s.name} ×` : s.name)),
+    h('select', { class: 'story-add', 'aria-label': 'Add an indicator', onchange: (e) => {
+      const id = e.target.value; e.target.value = '';
+      if (id && !added.some((x) => x.id === id) && added.length < 4) { const s = addedOf(id); added.push(s); on.add(key(s)); setAdded(); draw(); }
+    } }, h('option', { value: '' }, '+ Add an indicator'),
+    ...Object.keys(hist.meta || {}).filter((id) => !all.some((x) => x.id === id && !x.t) && id !== 'USREC')
+      .sort((a, b) => metaOf(a).t.localeCompare(metaOf(b).t)).map((id) => h('option', { value: id }, metaOf(id).t))));
+    const links = new Map();
+    for (const s of story.series) if (s.link) links.set(s.link[0], s.link[1]);
+    linksBox.replaceChildren(h('span', {}, 'Full charts:'), ...[...links].map(([href, text]) => h('a', { href }, `${text} →`)));
+    chaptersBox.replaceChildren(...story.chapters.map((c, i) => h('li', { class: `story-chapter${i === active ? ' active' : ''}`, 'data-out': T(c.to) < Date.UTC(from, 0, 1) || T(c.from) > Date.UTC(to, 11, 31) ? 'true' : null },
+      h('button', { type: 'button', class: 'story-chapter-head', 'aria-expanded': String(i === active), onclick: () => { active = active === i ? null : i; setParam('ch', active); draw(); chartBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } },
+        h('span', { class: 'story-chapter-when' }, `${fmt.month(T(c.from))} – ${fmt.month(T(c.to))}`), h('span', { class: 'story-chapter-title' }, c.title)),
+      h('p', {}, texts[i]))));
+  }
+
+  box.append(
+    h('div', { class: 'story-head' }, h('h2', {}, story.title), h('p', { class: 'story-dek' }, fill(story.dek, hist, onMissing))),
+    ctl, chips, h('div', { class: 'panel' }, legendBox, chartBox, linksBox),
+    chaptersBox,
+    note(`Shaded grey: recessions as dated by the NBER. Shaded orange: the story's chapters. Every figure in the text is calculated from the charted data (monthly averages of daily series) when the page loads. You can add up to four more indicators from the list; they keep their own units. Sources: ${[...new Set(story.series.map((s) => hist.meta?.[s.id]?.s).filter(Boolean))].join('; ')}.${story.note ? ` ${story.note}` : ''}`));
+  draw();
+}
