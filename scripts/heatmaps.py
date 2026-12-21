@@ -121,6 +121,30 @@ FX_SURVEY_ROWS = {
     'Swedish Krona': 'SEK', 'South African Rand': 'ZAR', 'Indian Rupee': 'INR', 'Norwegian Krone': 'NOK',
 }
 
+# World stock indexes: Yahoo symbol, short label, index name, country, region
+WORLD = [
+    ('^GSPC', 'S&P 500', 'S&P 500', 'United States', 'Americas'), ('^IXIC', 'Nasdaq', 'Nasdaq Composite', 'United States', 'Americas'),
+    ('^DJI', 'Dow', 'Dow Jones Industrial Average', 'United States', 'Americas'), ('^RUT', 'Russell 2000', 'Russell 2000 (US small caps)', 'United States', 'Americas'),
+    ('^GSPTSE', 'TSX', 'S&P/TSX Composite', 'Canada', 'Americas'), ('^BVSP', 'Bovespa', 'Ibovespa', 'Brazil', 'Americas'),
+    ('^MXX', 'IPC', 'S&P/BMV IPC', 'Mexico', 'Americas'),
+    ('^FTSE', 'FTSE 100', 'FTSE 100', 'United Kingdom', 'Europe, Middle East and Africa'), ('^GDAXI', 'DAX', 'DAX 40', 'Germany', 'Europe, Middle East and Africa'),
+    ('^FCHI', 'CAC 40', 'CAC 40', 'France', 'Europe, Middle East and Africa'), ('^STOXX50E', 'Euro Stoxx 50', 'Euro Stoxx 50', 'Euro area', 'Europe, Middle East and Africa'),
+    ('FTSEMIB.MI', 'FTSE MIB', 'FTSE MIB', 'Italy', 'Europe, Middle East and Africa'), ('^IBEX', 'IBEX 35', 'IBEX 35', 'Spain', 'Europe, Middle East and Africa'),
+    ('^AEX', 'AEX', 'AEX', 'Netherlands', 'Europe, Middle East and Africa'), ('^SSMI', 'SMI', 'Swiss Market Index', 'Switzerland', 'Europe, Middle East and Africa'),
+    ('XU100.IS', 'BIST 100', 'BIST 100', 'Turkey', 'Europe, Middle East and Africa'), ('^TA125.TA', 'TA-125', 'TA-125', 'Israel', 'Europe, Middle East and Africa'),
+    ('^J203.JO', 'JSE All Share', 'FTSE/JSE All Share', 'South Africa', 'Europe, Middle East and Africa'),
+    ('^N225', 'Nikkei 225', 'Nikkei 225', 'Japan', 'Asia-Pacific'), ('000001.SS', 'Shanghai', 'Shanghai Composite', 'China', 'Asia-Pacific'),
+    ('^HSI', 'Hang Seng', 'Hang Seng Index', 'Hong Kong', 'Asia-Pacific'), ('^NSEI', 'Nifty 50', 'Nifty 50', 'India', 'Asia-Pacific'),
+    ('^BSESN', 'Sensex', 'BSE Sensex', 'India', 'Asia-Pacific'), ('^KS11', 'KOSPI', 'KOSPI', 'South Korea', 'Asia-Pacific'),
+    ('^TWII', 'TAIEX', 'TAIEX', 'Taiwan', 'Asia-Pacific'), ('^AXJO', 'ASX 200', 'S&P/ASX 200', 'Australia', 'Asia-Pacific'),
+    ('^STI', 'STI', 'Straits Times Index', 'Singapore', 'Asia-Pacific'), ('^JKSE', 'Jakarta', 'Jakarta Composite', 'Indonesia', 'Asia-Pacific'),
+    ('^KLSE', 'KLCI', 'FTSE Bursa Malaysia KLCI', 'Malaysia', 'Asia-Pacific'), ('^NZ50', 'NZX 50', 'S&P/NZX 50', 'New Zealand', 'Asia-Pacific'),
+]
+# US sectors: the Select Sector SPDR funds, each holding one S&P 500 sector
+SECTORS = [('XLK', 'Technology'), ('XLF', 'Financials'), ('XLV', 'Health care'), ('XLY', 'Consumer discretionary'),
+           ('XLC', 'Communication services'), ('XLI', 'Industrials'), ('XLP', 'Consumer staples'), ('XLE', 'Energy'),
+           ('XLU', 'Utilities'), ('XLRE', 'Real estate'), ('XLB', 'Materials')]
+
 # Treasury par-curve tenor (FRED id) and its remaining-maturity bucket in years
 TENORS = [('DGS1MO', '1M', 1 / 12), ('DGS3MO', '3M', .25), ('DGS6MO', '6M', .5), ('DGS1', '1Y', 1),
           ('DGS2', '2Y', 2), ('DGS3', '3Y', 3), ('DGS5', '5Y', 5), ('DGS7', '7Y', 7),
@@ -134,20 +158,21 @@ def _sec(url):
                                  headers={'User-Agent': SEC_UA, 'Accept-Encoding': 'identity'}))
 
 
-def closes(sym, rng='2y'):
+def closes(sym, rng='2y', vol=False):
     url = f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range={rng}&interval=1d'
     r = C.get_json(url, tries=3, timeout=30)['chart']['result'][0]
     gmt = (r.get('meta') or {}).get('gmtoffset', 0)
     pts = []
-    for t, c in zip(r.get('timestamp') or [], r['indicators']['quote'][0]['close']):
+    q = r['indicators']['quote'][0]
+    for t, c, v in zip(r.get('timestamp') or [], q['close'], q.get('volume') or [None] * len(q['close'])):
         if c is None:
             continue
         d = dt.datetime.fromtimestamp(t + gmt, dt.timezone.utc).date().isoformat()
         if pts and pts[-1][0] == d:
-            pts[-1][1] = c
+            pts[-1][1:] = [c, v]
         else:
-            pts.append([d, c])
-    return pts
+            pts.append([d, c, v])
+    return pts if vol else [p[:2] for p in pts]
 
 
 def changes(pts, mode='pct'):
@@ -354,7 +379,48 @@ def treasury_buckets(prev):
         return (prev or {}) or None
 
 
+def world(prev):
+    pc = {i['symbol']: i for i in (prev or {}).get('items', [])}
+    items = []
+    for sym, lab, name, country, region in WORLD:
+        try:
+            pts = closes(sym)
+            if len(pts) < 30:
+                raise ValueError(f'only {len(pts)} closes')
+            items.append({'symbol': sym, 't': lab, 'name': name, 'country': country, 'region': region,
+                          'px': round(pts[-1][1], 2), 'asof': pts[-1][0], **changes(pts)})
+        except Exception as e:
+            if sym in pc:
+                items.append(pc[sym])
+            C.log('Heatmap', lab, 'FAILED', f'{type(e).__name__}: {e}')
+        time.sleep(0.25)
+    return {'items': items, 'asof': max((i['asof'] for i in items), default=None),
+            'size': 'Equal tiles: there is no free, comparable daily source for each market\'s total value',
+            'src': 'Index closes: Yahoo Finance (unofficial), local currency, price indexes without dividends.'}
+
+
+def sectors(prev):
+    pc = {i['t']: i for i in (prev or {}).get('items', [])}
+    items = []
+    for sym, name in SECTORS:
+        try:
+            pts = closes(sym, vol=True)
+            last20 = [p for p in pts[-20:] if p[2]]
+            tv = sum(p[1] * p[2] for p in last20) / len(last20) / 1e6 if last20 else None
+            items.append({'t': sym, 'name': name, 'px': round(pts[-1][1], 2), 'asof': pts[-1][0],
+                          'tv': round(tv, 1) if tv else None, **changes([p[:2] for p in pts])})
+        except Exception as e:
+            if sym in pc:
+                items.append(pc[sym])
+            C.log('Heatmap', sym, 'FAILED', f'{type(e).__name__}: {e}')
+        time.sleep(0.25)
+    return {'items': items, 'asof': max((i['asof'] for i in items), default=None),
+            'size': 'Average daily value traded in each sector fund over the last 20 sessions (close x volume, calculated)',
+            'src': 'Select Sector SPDR funds (each holds one S&P 500 sector), daily closes and volumes from Yahoo Finance (unofficial).'}
+
+
 def build(prev):
     prev = prev or {}
     return {'equities': equities(prev.get('equities')), 'forex': fx(prev.get('forex')),
+            'world': world(prev.get('world')), 'sectors': sectors(prev.get('sectors')),
             'rates': treasury_buckets(prev.get('rates')), 'tenors': [[i, lab] for i, lab, _ in TENORS]}

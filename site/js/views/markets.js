@@ -8,19 +8,22 @@ import { chartGrid } from './grid.js';
 import { liveCells } from './overview.js';
 import { treemap, heatKey } from '../treemap.js';
 
-export const SUBS = [['equities', 'Equities'], ['rates', 'Rates'], ['forex', 'Forex']];
+export const SUBS = [['equities', 'Equities'], ['world', 'World indexes'], ['rates', 'Rates'], ['forex', 'Forex']];
 
+const SHORT = { 'Consumer discretionary': 'Discretionary', 'Consumer staples': 'Staples', 'Communication services': 'Comms', 'Health care': 'Health' };
 const HZ = [['d1', '1 day'], ['m3', '3 months'], ['m6', '6 months'], ['y1', '1 year']];
 const HZ_DAYS = { m3: 91, m6: 182, y1: 365 };
 // colour scale: the move at which a tile reaches full colour
 const CAP = {
   equities: { d1: 3, m3: 15, m6: 20, y1: 30 },
+  world: { d1: 3, m3: 15, m6: 20, y1: 30 },
   forex: { d1: 1, m3: 5, m6: 8, y1: 10 },
   rates: { d1: 10, m3: 40, m6: 60, y1: 100 },
 };
 
 const LIVE = {
   equities: [['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['ndx', 'Nasdaq-100', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)]],
+  world: [['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)], ['dxy', 'Dollar index', (v) => fmt.num(v, 2)]],
   rates: [['ust13w', '3-month bill', (v) => fmt.pct(v, 2)], ['ust5y', '5-year', (v) => fmt.pct(v, 2)], ['ust10y', '10-year', (v) => fmt.pct(v, 2)], ['ust30y', '30-year', (v) => fmt.pct(v, 2)]],
   forex: [['dxy', 'Dollar index', (v) => fmt.num(v, 2)], ['gold', 'Gold', (v) => fmt.usd(v, 0)], ['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['vix', 'VIX', (v) => fmt.num(v, 2)]],
 };
@@ -64,7 +67,7 @@ function movers(items, hz, fmtV, name, [up, down] = ['Biggest gains', 'Biggest l
 export async function render(root, params, ctx) {
   const { setParam } = ctx;
   const sub = SUBS.some(([k]) => k === ctx.sub) ? ctx.sub : 'equities';
-  const head = viewHead('Global markets', 'Heatmaps of the largest US stocks, the Treasury curve and the main currencies against the dollar. Tile size is how big each market is; colour is how far it has moved.');
+  const head = viewHead('Global markets', 'Heatmaps of the largest US stocks and sectors, world stock indexes, the Treasury curve and the main currencies against the dollar. Tile size is how big each market is; colour is how far it has moved.');
   head.querySelector('h1').replaceChildren('Global markets ', h('span', { class: 'beta' }, 'Beta'));
   root.append(head);
   let mk, macro;
@@ -84,11 +87,39 @@ export async function render(root, params, ctx) {
   let hz = HZ.some(([k]) => k === params.get('h')) ? params.get('h') : 'd1';
   const hzName = () => HZ.find(([k]) => k === hz)[1];
   const mapBox = h('div', {});
+  let view = params.get('m') === 'sectors' ? 'sectors' : 'stocks';
 
   const drawMap = () => {
     const cap = CAP[sub][hz];
     const since = (d) => (d[`${hz}_from`] ? `close of ${day(d[`${hz}_from`])}` : '');
-    if (sub === 'equities') {
+    if (sub === 'equities' && view === 'sectors') {
+      const S = heat.sectors;
+      if (!S?.items?.length) { mapBox.replaceChildren(failed('Sector heatmap', new Error('no data'))); return; }
+      const items = S.items.map((d) => ({
+        id: d.t, label: SHORT[d.name] || d.name, sub: d.t, v: d.tv || 1, c: d[hz] ?? null,
+        tip: [['Move', d[hz] == null ? 'n/a' : pct(d[hz])], ['Since', since(d)], ['Sector', d.name], ['Fund', `${d.t}, last close $${fmt.num(d.px, 2)} (${day(d.asof)})`],
+          ['Value traded a day', d.tv ? `$${fmt.num(d.tv / 1000, 2)} bn (20-session average)` : 'n/a']],
+      }));
+      mapBox.replaceChildren(
+        ...section('US sectors: the 11 S&P 500 sectors', `Size: average daily value traded in each sector fund. Colour: price change of the fund over ${hzName()}, to the close of ${day(S.asof)}.`),
+        treemap({ items, cap, fmt: pct, aspect: 0.5, label: `Heatmap of US stock market sectors, coloured by ${hzName()} price change` }),
+        heatKey(cap, (v) => `${sgn(v, Number.isInteger(v) ? 0 : 1)}%`, 'Fall', 'Rise'),
+        movers(items, hzName(), pct, (d) => `${d.label} (${d.sub})`, ['Best sectors', 'Worst sectors']),
+        note(`${S.size}. Trading volume, not sector size: busy funds such as financials can show larger than their share of the index. ${S.src} Moves leave out dividends.`));
+    } else if (sub === 'world') {
+      const W = heat.world;
+      if (!W?.items?.length) { mapBox.replaceChildren(failed('World index heatmap', new Error('no data'))); return; }
+      const items = W.items.map((d) => ({
+        id: d.symbol, label: d.t, sub: d.country, group: d.region, v: 1, c: d[hz] ?? null,
+        tip: [['Move', d[hz] == null ? 'n/a' : pct(d[hz])], ['Since', since(d)], ['Index', d.name], ['Last close', `${fmt.num(d.px, 2)} (${day(d.asof)})`], ['Market', d.country]],
+      }));
+      mapBox.replaceChildren(
+        ...section(`World stock indexes: ${W.items.length} markets`, `Colour: index change over ${hzName()} in local currency, to each market's latest close. Tiles are the same size; grouped by region.`),
+        treemap({ items, groups: true, sort: false, cap, fmt: pct, aspect: 0.6, label: `Heatmap of world stock indexes, coloured by ${hzName()} change` }),
+        heatKey(cap, (v) => `${sgn(v, Number.isInteger(v) ? 0 : 1)}%`, 'Fall', 'Rise'),
+        movers(items, hzName(), pct, (d) => `${d.label} (${d.sub})`),
+        note(`${W.size}. ${W.src} Moves are in each market's own currency, so they are not what a dollar investor earned. Asian markets close before New York opens, so on a given day their latest close can be a day earlier than America's.`));
+    } else if (sub === 'equities') {
       const E = heat.equities;
       if (!E?.items?.length) { mapBox.replaceChildren(failed('Equity heatmap', new Error('no data'))); return; }
       const items = E.items.map((d) => ({
@@ -137,12 +168,14 @@ export async function render(root, params, ctx) {
         h('p', {}, h('a', { href: '#rates?s=yields' }, 'Open the yield curve charts →')));
     }
   };
-  root.append(controls(control('Move over', seg(HZ, hz, (v) => { hz = v; setParam('h', v === 'd1' ? null : v); drawMap(); }, 'Period of the move'))));
+  root.append(controls(
+    ...(sub === 'equities' ? [control('Show', seg([['stocks', 'Stocks'], ['sectors', 'Sectors']], view, (v) => { view = v; setParam('m', v === 'stocks' ? null : v); drawMap(); }, 'Stocks or sectors'))] : []),
+    control('Move over', seg(HZ, hz, (v) => { hz = v; setParam('h', v === 'd1' ? null : v); drawMap(); }, 'Period of the move'))));
   root.append(mapBox);
   drawMap();
 
   // history charts under Equities (indexes) and Forex (gold and the dollar)
-  if (sub === 'rates') return;
+  if (sub === 'rates' || sub === 'world') return;
   const src = (k) => `${mk.meta?.[k]?.src || 'Yahoo Finance'}, daily close`;
   const blocks = [];
   const draw = (x0) => blocks.forEach(([box, specs, cols]) => box.replaceChildren(chartGrid(specs(x0), x0, cols).node));
