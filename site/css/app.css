@@ -555,7 +555,8 @@ svg rect.grow { transform-box: fill-box; transform-origin: bottom; animation: og
 .cover-cap { color: var(--color-muted); }
 @media (max-width: 48rem) { .cover { padding: var(--space-lg) var(--space-md); min-height: 300px; } .cover-art { inset: 8% 0 30% 0; opacity: .7; } }
 @media (prefers-reduced-motion: reduce) { .cover-art path.draw { animation: none; stroke-dashoffset: 0; } }
-.story-dek { color: var(--color-ink-2); font-size: var(--text-md); line-height: 1.55; max-width: 72ch; margin: 0 0 var(--space-lg); }
+.story-dek { color: var(--color-ink-2); font-size: var(--text-md); line-height: 1.55; max-width: none; margin: 0 0 var(--space-lg); }
+@media (min-width: 48rem) { .story-dek { text-align: justify; hyphens: auto; -webkit-hyphens: auto; } }
 
 /* ---- Sankey diagrams and the small Oil & Gas maps ---- */
 .chart.sk { height: auto; }

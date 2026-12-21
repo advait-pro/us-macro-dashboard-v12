@@ -1,18 +1,21 @@
-# Fresh quotes and futures curves every 15 minutes in US trading hours (13:00-21:45 UTC, Monday-Friday).
-# It republishes the site with a new site/data/live.json and does not commit, so the history stays clean.
+# Fresh quotes and futures curves every 15 minutes in US trading hours (13:07-21:52 UTC, Monday-Friday).
+# It publishes only site/data/live.json on top of the live site and does not commit, so the history stays clean.
+# Minutes 7/22/37/52: GitHub delays or drops many scheduled runs at :00 and :15, when most schedules fire.
 name: Live quotes
 
 on:
   schedule:
-    - cron: '*/15 13-21 * * 1-5'
+    - cron: '7,22,37,52 13-21 * * 1-5'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# its own queue: a 20-minute full update must not hold quotes back, and a queued quote run must not
+# cancel a queued full update (one queue keeps only one waiting run)
 concurrency:
-  group: publish
-  cancel-in-progress: false
+  group: live
+  cancel-in-progress: true
 
 jobs:
   live:
@@ -29,4 +32,4 @@ jobs:
           SITE_DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
           SITE_DEPLOY_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
           SITE_REPO: ${{ vars.SITE_REPO || 'advait-pro/us-macro-mindmap' }}
-        run: bash scripts/publish_site.sh
+        run: bash scripts/publish_live.sh
