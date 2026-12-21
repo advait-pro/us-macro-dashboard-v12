@@ -250,6 +250,44 @@ def update_fred_ids(ids, offline, kind='FRED'):
     return data
 
 
+TREASURY_PAR = {'DGS1MO': '1 Mo', 'DGS3MO': '3 Mo', 'DGS6MO': '6 Mo', 'DGS1': '1 Yr', 'DGS2': '2 Yr', 'DGS3': '3 Yr',
+                'DGS5': '5 Yr', 'DGS7': '7 Yr', 'DGS10': '10 Yr', 'DGS20': '20 Yr', 'DGS30': '30 Yr'}
+
+
+def fill_treasury_par(F, offline):
+    """FRED's daily Treasury yields (DGS*) are Treasury's own par yield curve, posted a day late. Add the days
+    Treasury has already published and FRED has not, so the yield curve is current. Only the exported copy
+    gets them; the archive stays FRED's, and FRED's figure replaces these once it arrives."""
+    if offline:
+        return F
+    rows = []
+    today = dt.date.today()
+    for y in sorted({today.year, (today - dt.timedelta(days=10)).year}):
+        url = ('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/'
+               f'{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv')
+        try:
+            rows += list(csv.DictReader(io.StringIO(http_get(url, timeout=40).decode('utf-8-sig'))))
+        except Exception as e:
+            log('Treasury', 'par yield curve', 'FAILED', f'{type(e).__name__}: {e}')
+            return F
+    out, added = dict(F), 0
+    for sid, col in TREASURY_PAR.items():
+        ser = dict(F.get(sid) or {})
+        last = max((d for d, v in ser.items() if v is not None), default=dt.date.min)
+        for r in rows:
+            try:
+                d = dt.datetime.strptime(r['Date'], '%m/%d/%Y').date()
+                v = float(r[col])
+            except (KeyError, ValueError, TypeError):
+                continue
+            if d > last:
+                ser[d] = v
+                added += 1
+        out[sid] = ser
+    log('Treasury', 'par yield curve', 'ok', f'{added} newer points than FRED')
+    return out
+
+
 def series_points(ser, start=EXPORT_START, nd=4):
     return [[d.isoformat(), clean(v, nd)] for d, v in sorted(ser.items()) if d >= start and v is not None]
 
@@ -1104,7 +1142,7 @@ def main():
 
     if run('fred'):
         F = update_fred_ids(list(FRED), a.offline)
-        C.write_json('macro.json', build_macro(F))
+        C.write_json('macro.json', build_macro(fill_treasury_par(F, a.offline)))
     if run('treasury'):
         fis = build_fiscal(update_treasury(a.offline))
         fis['mix'] = build_mix(update_mts9(a.offline))

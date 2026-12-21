@@ -20,7 +20,7 @@ QUOTES = {
     'BZ=F': ('brent', 'Brent crude, front month', '$/bbl'),
     'NG=F': ('ng', 'Henry Hub gas, front month', '$/MMBtu'),
     'RB=F': ('rbob', 'RBOB gasoline, front month', '$/gal'),
-    '^IRX': ('ust13w', '13-week Treasury bill', '%'),
+    '^IRX': ('ust13w', '13-week Treasury bill yield', '%'),
     '^FVX': ('ust5y', '5-year Treasury yield', '%'),
     '^TNX': ('ust10y', '10-year Treasury yield', '%'),
     '^TYX': ('ust30y', '30-year Treasury yield', '%'),
@@ -81,6 +81,12 @@ def main():
             closes = ((r.get('indicators') or {}).get('quote') or [{}])[0].get('close') or []
             gmt = m.get('gmtoffset', -18000)
             path = [[tz_time(t, gmt)[11:], C.clean(c, 4)] for t, c in zip(ts, closes) if c is not None]
+            if sym == '^IRX':
+                # Yahoo's ^IRX is the bill's discount rate; the other maturities are yields. Convert to the
+                # bond-equivalent yield of a 91-day bill, the basis Treasury's own yield curve uses (calculated).
+                bey = lambda d: None if d is None else round(36500 * (d / 100) / (360 - 91 * d / 100), 3)
+                price, prev = bey(price), bey(prev)
+                closes = [bey(c) for c in closes]
             live['quotes'][key] = {'name': name, 'unit': unit, 'symbol': sym, 'price': C.clean(price, 4), 'prev': C.clean(prev, 4),
                                    'time': tz_time(m['regularMarketTime'], gmt) if m.get('regularMarketTime') else None,
                                    'tz': m.get('exchangeTimezoneName'), 'path': path}
