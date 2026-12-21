@@ -16,11 +16,12 @@ import * as overlay from './views/overlay.js';
 import * as guide from './views/guide.js';
 import * as banking from './views/banking.js';
 import * as oilgas from './views/oilgas.js';
+import * as markets from './views/markets.js';
 import { cover } from './cover.js';
 import { COVERSET, COVER_KICKER } from './coverset.js';
 
 const FLUID = new Set(['banking']); // trial of the smoother, more presented layout
-const VIEWS = { overview, outlook, economy, fiscal, states, demographics, energy, rates, liquidity, external, banking, oilgas, overlay, guide, sources };
+const VIEWS = { overview, outlook, economy, fiscal, states, demographics, energy, rates, liquidity, markets, external, banking, oilgas, overlay, guide, sources };
 const main = document.getElementById('main');
 
 // ---- URL state: #view?key=value&key=value ----
@@ -41,7 +42,11 @@ async function route() {
   const { view, params } = getState();
   const token = ++renderToken;
   document.querySelectorAll('.sidebar a').forEach((a) => {
-    if (a.getAttribute('href') === `#${view}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    // a link to one sub-tab (Global markets) is current on that sub-tab; the default sub-tab counts when none is named
+    const [hv, hq] = a.getAttribute('href').slice(1).split('?');
+    const subOf = (q) => new URLSearchParams(q || '').get('s');
+    const cur = hv === view && (!hq || subOf(hq) === (params.get('s') || VIEWS[view]?.SUBS?.[0]?.[0]));
+    if (cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   document.getElementById('sidebar').dataset.open = 'false';
   document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
@@ -89,7 +94,9 @@ async function route() {
       if (at) at.after(node); else root.prepend(node);
     } catch (e) { console.error(e); }
   }
-  document.title = `${root.querySelector('h1')?.textContent || 'Overview'}${subLabel ? `: ${subLabel}` : ''} | US Macro Mindmap`;
+  // the home page keeps the full title search engines show; other views name themselves first
+  document.title = view === 'overview' ? 'US Macro Mindmap by Advait Date | Live US economy and markets dashboard'
+    : `${root.querySelector('h1')?.textContent || 'Overview'}${subLabel ? `: ${subLabel}` : ''} | US Macro Mindmap by Advait Date`;
   if (subNav && FLUID.has(view)) {
     const title = root.querySelector('h1')?.textContent?.replace(/\s*Beta\s*$/, '');
     if (title) subNav.prepend(h('span', { class: 'subtabs-title', 'aria-hidden': 'true' }, title));

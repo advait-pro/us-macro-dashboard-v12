@@ -230,6 +230,57 @@ export const SCENES = {
     for (let row = 0; row < 5; row++) for (let i = 0; i < 10; i++) { const y0 = 180 + row * 44, x0 = 360 + i * 86 - row * 12; s += `<path d="M${x0},${y0} l86,0 l-12,44 l-86,0z" fill="${cs[(i * 3 + row * 5) % 7]}" stroke="#f3ece0" stroke-width="2"/>`; }
     return s + `<path d="M380,400 Q760,300 1200,330" stroke="#f3ece0" stroke-width="6" fill="none"/>` + `<rect x="700" y="236" width="30" height="20" fill="#b4655a"/><path d="M696,236 l19,-14 l19,14z" fill="#7a4a3a"/>`;
   },
+  // ---- global markets
+  tickerboard(r, p = PAL.night) { // stocks: a market board of candlesticks over the city at night, an index line climbing
+    let s = sky(p, 'h41') + towers(r, 460, 1200, 380, 40, 120, p.far, p.glow, 24, 50);
+    s += `<rect x="560" y="60" width="600" height="230" rx="8" fill="#141a2e" stroke="#2e3a5c" stroke-width="3"/>`;
+    for (let i = 1; i < 5; i++) s += `<path d="M570,${60 + i * 46} h580" stroke="#2e3a5c" stroke-width="1"/>`;
+    let y = 220;
+    for (let i = 0; i < 22; i++) { const o = y, c = Math.max(90, Math.min(270, y + (r() - 0.62) * 34)); const hi = Math.min(o, c) - 6 - r() * 10, lo = Math.max(o, c) + 6 + r() * 10, x = 585 + i * 26, up = c < o;
+      s += `<path d="M${x},${hi} V${lo}" stroke="${up ? '#3fbf7f' : '#e0605a'}" stroke-width="1.6"/><rect x="${x - 6}" y="${Math.min(o, c)}" width="12" height="${Math.max(3, Math.abs(c - o))}" fill="${up ? '#3fbf7f' : '#e0605a'}"/>`; y = c; }
+    s += ['S&P', 'NDX', 'N225', 'KOSPI'].map((t, i) => `<text x="${600 + i * 140}" y="${282}" font-size="13" font-family="system-ui,sans-serif" fill="#9fb0d8">${t} <tspan fill="#3fbf7f">▲</tspan></text>`).join('');
+    return s + `<rect y="380" width="${W}" height="20" fill="${p.ground}"/>`;
+  },
+  bondladder(r, p = PAL.day) { // the Treasury curve: terraced steps from bills to 30-year bonds, each a stack of notes
+    let s = sky(p, 'h43') + sun(p, 1040, 90, 34) + ridge(r, 250, 50, 2, p.far, 0.8) + ridge(r, 300, 30, 2, p.mid, 0.7);
+    const ten = ['1M', '3M', '6M', '1Y', '2Y', '3Y', '5Y', '7Y', '10Y', '20Y', '30Y'];
+    const x0 = 470, sw = 64;
+    ten.forEach((t, i) => {
+      const top = 330 - (40 + Math.log(i + 2) * 70);
+      const x = x0 + i * sw;
+      s += `<rect x="${x}" y="${f(top)}" width="${sw - 6}" height="${f(400 - top)}" fill="${i % 2 ? p.near : p.mid}"/>`;
+      for (let k = 0; k < 3; k++) s += `<rect x="${x + 6}" y="${f(top - 9 - k * 9)}" width="${sw - 18}" height="7" rx="1.5" fill="#f4efe2" stroke="#b9ab88" stroke-width="1"/>`;
+      s += `<text x="${x + (sw - 6) / 2}" y="${f(top + 26)}" font-size="15" text-anchor="middle" font-family="Red Hat Mono,monospace" fill="#f4efe2">${t}</text>`;
+    });
+    let d = '';
+    ten.forEach((t, i) => { const y = 330 - (40 + Math.log(i + 2) * 70) - 40; d += `${i ? 'L' : 'M'}${x0 + i * sw + 29},${f(y)}`; });
+    s += `<path d="${d}" fill="none" stroke="${p.sun}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return s + hills(r, 395, 10, p.ground, 3);
+  },
+  exchange(r, p = PAL.night) { // currencies: a bureau-de-change rate board with coins in a tray
+    let s = sky(p, 'h44') + stars(r, 40) + ridge(r, 300, 40, 2, p.far, 0.9);
+    s += `<rect x="660" y="70" width="510" height="250" rx="10" fill="#141830" stroke="#3b4277" stroke-width="4"/>`;
+    const rows = [['EUR', '▲', '#5fbf8a'], ['JPY', '▼', '#e0705f'], ['GBP', '▲', '#5fbf8a'], ['CAD', '▼', '#e0705f'], ['CHF', '▲', '#5fbf8a']];
+    rows.forEach(([c, a, col], i) => {
+      const y = 112 + i * 44;
+      s += `<text x="690" y="${y}" font-size="26" font-family="Red Hat Mono,monospace" fill="#ffd98a">${c}</text>`;
+      s += `<text x="770" y="${y}" font-size="26" font-family="Red Hat Mono,monospace" fill="#cdd3f5">/ USD</text>`;
+      for (let k = 0; k < 4; k++) s += `<rect x="${890 + k * 46}" y="${y - 26}" width="38" height="32" rx="3" fill="#232a52"/>`;
+      s += `<text x="${1120}" y="${y}" font-size="24" text-anchor="middle" fill="${col}">${a}</text>`;
+    });
+    s += `<rect x="440" y="330" width="740" height="70" fill="${p.ground}"/>`;
+    const coin = (x, y, rr, c) => `<ellipse cx="${x}" cy="${y}" rx="${rr}" ry="${f(rr * 0.42)}" fill="${c}" stroke="#7a5a24" stroke-width="1.5"/>`;
+    for (let i = 0; i < 9; i++) s += coin(f(660 + i * 58 + r() * 10), f(360 + r() * 12), f(18 + r() * 8), i % 3 ? '#e8b85a' : '#c9ccd6');
+    return s;
+  },
+  vault(r, p = PAL.dusk) { // gold and the dollar: an open vault door, stacked gold bars and a dollar note
+    let s = sky(p, 'h42') + `<rect x="420" y="60" width="780" height="340" fill="#3a3550"/><rect x="420" y="330" width="780" height="70" fill="#2a2638"/>`;
+    s += `<circle cx="1060" cy="190" r="120" fill="#6b6680" stroke="#4a4560" stroke-width="10"/><circle cx="1060" cy="190" r="34" fill="#4a4560"/>` + [0, 60, 120].map((a) => `<rect x="1056" y="80" width="8" height="220" fill="#4a4560" transform="rotate(${a} 1060 190)"/>`).join('');
+    const bar = (x, y) => `<path d="M${x},${y} l10,-22 h70 l10,22 z" fill="#e8b85a" stroke="#b98a34" stroke-width="1.5"/><path d="M${x + 12},${y - 20} h66" stroke="#f6d98a" stroke-width="2"/>`;
+    for (let row = 0; row < 4; row++) for (let i = 0; i < 5 - row; i++) s += bar(560 + i * 92 + row * 46, 330 - row * 24);
+    s += `<g transform="rotate(-8 640 160)"><rect x="560" y="120" width="170" height="78" rx="4" fill="#cfe3c4" stroke="#6f9a62" stroke-width="2"/><circle cx="645" cy="159" r="22" fill="none" stroke="#6f9a62" stroke-width="2"/><text x="645" y="166" font-size="22" text-anchor="middle" font-family="Georgia,serif" fill="#4d7a40">$</text></g>`;
+    return s;
+  },
   // ---- rates, liquidity and the outlook
   curveroad(r, p = PAL.dawn) { // yields and the curve: a road that climbs steeply, then flattens, like a yield curve
     let s = sky(p, 'h23') + sun(p, 1110, 110, 32) + ridge(r, 220, 40, 2, p.far);

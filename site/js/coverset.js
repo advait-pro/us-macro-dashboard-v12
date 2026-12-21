@@ -27,6 +27,11 @@ export const COVERSET = {
     yields: { title: ['The price of ', 'money'], scene: 'curveroad', sub: 'Treasury yields through the day and the shape of the curve, from three months to thirty years.' },
     history: { title: ['Policy, spreads ', 'and credit'], scene: 'lighthouse', sub: 'The policy rate, spreads and credit over time.' },
   },
+  markets: {
+    equities: { title: ['Who is up, ', 'who is down'], scene: 'tickerboard', sub: 'The largest US companies sized by market value and coloured by how far their shares have moved, with the S&P 500, Nasdaq-100, Nikkei 225 and KOSPI below.' },
+    rates: { title: ['The Treasury curve, ', 'step by step'], scene: 'bondladder', sub: 'Each point on the curve sized by the Treasuries outstanding there and coloured by how far its yield has moved.' },
+    forex: { title: ['The dollar against ', 'the world'], scene: 'exchange', sub: 'Major currencies sized by how much they trade against the dollar and coloured by how far they have moved, with gold and the dollar index below.' },
+  },
   liquidity: {
     _: { title: ['How much money ', 'is sloshing around'], scene: 'waterfall', sub: 'The Fed\'s balance sheet, bank reserves, the Treasury\'s cash account and reverse repos, rolled into one net liquidity number.' },
   },
@@ -50,4 +55,4 @@ export const COVERSET = {
     houses: { title: ['Bank by ', 'bank'], scene: 'river', seed: 19, sub: 'Each bank\'s headline view, its key numbers and where they came from.' },
   },
 };
-export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', rates: 'Rates and credit', liquidity: 'Liquidity', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook' };
+export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook' };

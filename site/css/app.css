@@ -585,3 +585,29 @@ svg rect.grow { transform-box: fill-box; transform-origin: bottom; animation: og
 [data-theme="dark"] .cover-art.ill { filter: brightness(.72) saturate(.85); }
 @media (max-width: 48rem) { .cover-art.ill { inset: 0 0 38% 0; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); } .cover.has-ill { min-height: 340px; } }
 @media (prefers-reduced-motion: reduce) { .cover-art.ill { animation: none; } }
+/* a live reading that opens the page charting its history */
+.reading-cell.linked { position: relative; transition: background-color var(--dur-micro) var(--ease-out); }
+.reading-cell.linked:hover { background: var(--color-paper-3); }
+.reading-cell.linked .label::after { content: ' →'; color: var(--color-muted); opacity: 0; transition: opacity var(--dur-micro) var(--ease-out); }
+.reading-cell.linked:hover .label::after, .reading-cell.linked:focus-within .label::after { opacity: 1; }
+.reading-link { position: absolute; inset: 0; border-radius: inherit; }
+.reading-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+
+/* Global markets heatmaps: fixed colours so white tile text reads in both themes */
+:root { --hm-neg: oklch(50% 0.19 25); --hm-pos: oklch(50% 0.14 150); --hm-mid: oklch(38% 0.012 260); --hm-na: oklch(55% 0.005 260); }
+.treemap-wrap { position: relative; margin-top: var(--space-sm); }
+.treemap { position: relative; width: 100%; min-height: 320px; overflow: hidden; border-radius: 6px; background: var(--hm-mid); }
+.tm-group { position: absolute; box-sizing: border-box; background: oklch(24% 0.01 260); }
+.tm-gl { display: block; height: 18px; padding: 0 6px; font-size: 11px; line-height: 18px; font-weight: 600; letter-spacing: .02em; color: oklch(92% 0.005 260); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tm-tile { position: absolute; box-sizing: border-box; border: 1px solid oklch(24% 0.01 260); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; overflow: hidden; color: #fff; text-align: center; cursor: default; outline-offset: -3px; }
+.tm-tile:hover, .tm-tile:focus-visible { outline: 2px solid #fff; }
+.tm-l { font-weight: 600; font-size: 12px; line-height: 1.1; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
+.tm-v { font-family: var(--font-outlier); font-size: 11px; line-height: 1.15; opacity: .92; white-space: nowrap; }
+.tm-tile.big .tm-v { font-size: 13px; }
+.tm-s { font-size: 11px; line-height: 1.1; opacity: .8; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+.tm-tip { pointer-events: none; }
+.tm-key { display: flex; align-items: center; gap: var(--space-xs, 6px); flex-wrap: wrap; margin-top: var(--space-xs, 6px); font-size: var(--text-sm); color: var(--color-ink-2); }
+.tm-bar { display: inline-flex; border-radius: 4px; overflow: hidden; }
+.tm-bar span { min-width: 3.4rem; padding: 2px 6px; text-align: center; color: #fff; font-size: 12px; font-family: var(--font-outlier); }
+.hm-movers { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-md); margin-top: var(--space-md); }
+.hm-movers h3 { font-size: var(--text-sm); margin: 0 0 4px; color: var(--color-ink-2); font-weight: 600; }

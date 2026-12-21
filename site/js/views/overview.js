@@ -5,10 +5,18 @@ import { section, readingCell, table, failed, loading, note } from '../ui.js';
 import { netLiquidity } from './liquidity.js';
 
 const LIVE = [
-  ['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['ust10y', '10-year Treasury', (v) => fmt.pct(v, 3)], ['wti', 'WTI crude', (v) => fmt.usd(v)],
-  ['brent', 'Brent crude', (v) => fmt.usd(v)], ['ng', 'Henry Hub gas', (v) => fmt.usd(v, 3)], ['ust5y', '5-year Treasury', (v) => fmt.pct(v, 3)],
-  ['dxy', 'Dollar index', (v) => fmt.num(v, 2)], ['vix', 'VIX', (v) => fmt.num(v, 2)],
+  ['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['ndx', 'Nasdaq-100', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)],
+  ['ust10y', '10-year Treasury', (v) => fmt.pct(v, 3)], ['ust5y', '5-year Treasury', (v) => fmt.pct(v, 3)], ['dxy', 'Dollar index', (v) => fmt.num(v, 2)], ['gold', 'Gold', (v) => fmt.usd(v, 0)],
+  ['wti', 'WTI crude', (v) => fmt.usd(v)], ['brent', 'Brent crude', (v) => fmt.usd(v)], ['ng', 'Henry Hub gas', (v) => fmt.usd(v, 3)], ['vix', 'VIX', (v) => fmt.num(v, 2)],
 ];
+// where each quote's history is charted: a reading links to that sub-tab
+const CHART_OF = {
+  spx: '#markets?s=equities', ndx: '#markets?s=equities', n225: '#markets?s=equities', kospi: '#markets?s=equities', vix: '#markets?s=equities',
+  gold: '#markets?s=forex', dxy: '#markets?s=forex',
+  ust13w: '#rates?s=yields', ust5y: '#rates?s=yields', ust10y: '#rates?s=yields', ust30y: '#rates?s=yields',
+  wti: '#energy?s=prices', brent: '#energy?s=prices', ng: '#energy?s=prices', rbob: '#energy?s=prices',
+};
+const TZ = { 'America/New_York': 'ET', 'America/Chicago': 'CT', 'Asia/Tokyo': 'Tokyo', 'Asia/Seoul': 'Seoul' };
 
 export function liveCells(live, keys = LIVE) {
   return keys.map(([k, label, f]) => {
@@ -18,9 +26,15 @@ export function liveCells(live, keys = LIVE) {
     const d = q.prev !== null ? q.price - q.prev : null;
     const deltaText = d === null ? null : isYield ? `${d >= 0 ? '+' : '−'}${Math.abs(d * 100).toFixed(1)} bp today` : `${d >= 0 ? '+' : '−'}${Math.abs(d / q.prev * 100).toFixed(2)}% today`;
     const con = /, (\w{3} \d{4}) contract$/.exec(q.name || '');
-    const cell = readingCell({ label: con ? `${label} (${con[1].replace(/ \d\d(\d\d)$/, " '$1")})` : label, value: f(q.price), delta: d, deltaText, when: q.time ? `${q.time.slice(5, 10).replace('-', '/')} ${q.time.slice(11)} ET` : null });
+    const cell = readingCell({ label: con ? `${label} (${con[1].replace(/ \d\d(\d\d)$/, " '$1")})` : label, value: f(q.price), delta: d, deltaText, when: q.time ? `${q.time.slice(5, 10).replace('-', '/')} ${q.time.slice(11)} ${TZ[q.tz] || 'ET'}` : null });
     const sp = h('div', { class: 'spark' });
     cell.append(sp);
+    // the reading opens the page that charts its history (not on the page that already does)
+    const to = CHART_OF[k];
+    if (to && !location.hash.startsWith(to.split('?')[0]) ) {
+      const a = h('a', { class: 'reading-link', href: to, 'aria-label': `${label}: see the chart` });
+      cell.classList.add('linked'); cell.append(a);
+    }
     requestAnimationFrame(() => sparkline(sp, q.path.map((p) => p[1])));
     return cell;
   });

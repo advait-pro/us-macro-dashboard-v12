@@ -1069,6 +1069,8 @@ SOURCES = [
     ('Banking', 'FDIC call reports for all insured banks (BankFind Suite API); FDIC national deposit rates, Fed H.8 bank credit, G.19 revolving credit and card APRs, delinquency and charge-off rates, the senior loan officer survey, Philadelphia Fed large-bank card data and FHFA house prices, via FRED; New York Fed Household Debt and Credit report; CFPB Consumer Credit Trends and the 2025 credit card market report; HMDA data browser; FHFA National Mortgage Database', 'https://banks.data.fdic.gov/'),
     ('Investment banking', 'Annual reports (10-K) of JPMorgan Chase, Goldman Sachs, Morgan Stanley, Bank of America and Citigroup on SEC EDGAR: investment banking fees by activity and markets revenue', 'https://www.sec.gov/edgar/search/'),
     ('Oil and gas', 'EIA: spot prices, weekly petroleum and gas storage reports, monthly production, imports and exports by country, refinery capacity report, refinery utilisation, PADD pipeline movements, company-level crude imports, U.S. crude oil and natural gas proved reserves, Short-Term Energy Outlook regional production, Drilling Productivity Report (to June 2024), U.S. liquefaction capacity, state-to-state gas pipeline capacity and EIA public map layers; Census Gazetteer files for place locations; Pennsylvania DEP oil and gas production reports for well-level data', 'https://www.eia.gov/'),
+    ('Markets', 'Yahoo Finance daily closes (unofficial) for the S&P 500, Nasdaq-100, Nikkei 225, KOSPI, VIX, COMEX gold and the ICE dollar index, ten years', 'https://finance.yahoo.com'),
+    ('Heatmap', 'Global markets heatmaps: Yahoo Finance daily closes for 75 large US stocks and 19 currencies; shares outstanding from each company\'s latest SEC filing (EDGAR); marketable Treasuries outstanding by maturity from the Monthly Statement of the Public Debt (Treasury Fiscal Data); currency turnover from the New York Fed\'s North American FX Committee survey', 'https://www.newyorkfed.org/fxc/volumesurvey'),
     ('Outlook', 'Bank 2027 outlooks: compiled by hand from public summaries and press coverage of each bank\'s published outlook; links on the 2027 outlook tab', 'https://advait-pro.github.io/us-macro-mindmap/#outlook?s=houses'),
 ]
 
@@ -1129,10 +1131,65 @@ def build_oil(offline=False):
         log('Oil & gas', 'crude imports by origin', 'STALE', f'{type(e).__name__}: {e}')
 
 
+# ---------------------------------------------------------------------------
+# Global markets: ten years of daily closes (Yahoo Finance), for the Global markets view
+# ---------------------------------------------------------------------------
+MARKETS = {
+    '^GSPC': ('spx', 'S&P 500', 'index points', 'S&P Dow Jones Indices via Yahoo Finance'),
+    '^NDX': ('ndx', 'Nasdaq-100', 'index points', 'Nasdaq via Yahoo Finance'),
+    '^N225': ('n225', 'Nikkei 225', 'index points (yen)', 'Nikkei Inc. via Yahoo Finance'),
+    '^KS11': ('kospi', 'KOSPI', 'index points (won)', 'Korea Exchange via Yahoo Finance'),
+    '^VIX': ('vix', 'VIX', 'index points', 'Cboe via Yahoo Finance'),
+    'GC=F': ('gold', 'Gold, front-month COMEX futures', '$ per troy ounce', 'CME COMEX via Yahoo Finance'),
+    'DX-Y.NYB': ('dxy', 'US dollar index (ICE)', 'index points', 'ICE via Yahoo Finance'),
+}
+
+
+def build_markets(offline):
+    prev = C.read_json('markets.json') or {}
+    if offline:
+        return prev or None
+    out = {'generated': C.now_utc().isoformat(timespec='minutes'), 'series': {}, 'meta': {}}
+    for sym, (key, name, unit, src) in MARKETS.items():
+        try:
+            url = f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=10y&interval=1d'
+            r = get_json(url, tries=3, timeout=30)['chart']['result'][0]
+            gmt = (r.get('meta') or {}).get('gmtoffset', 0)
+            closes = r['indicators']['quote'][0]['close']
+            pts = []
+            for t, c in zip(r.get('timestamp') or [], closes):
+                if c is None:
+                    continue
+                d = dt.datetime.fromtimestamp(t + gmt, dt.timezone.utc).date().isoformat()
+                if pts and pts[-1][0] == d:
+                    pts[-1][1] = clean(c, 3)
+                else:
+                    pts.append([d, clean(c, 3)])
+            if len(pts) < 200:
+                raise ValueError(f'only {len(pts)} closes')
+            out['series'][key] = pts
+            out['meta'][key] = {'name': name, 'unit': unit, 'src': src, 'symbol': sym}
+            log('Markets', key, 'ok', f'{len(pts)} closes, latest {pts[-1][0]}')
+        except Exception as e:
+            if key in (prev.get('series') or {}):
+                out['series'][key] = prev['series'][key]
+                out['meta'][key] = prev['meta'][key]
+            log('Markets', key, 'FAILED', f'{type(e).__name__}: {e}')
+        time.sleep(0.4)
+    try:
+        import heatmaps
+        out['heat'] = heatmaps.build(prev.get('heat'))
+    except Exception as e:
+        if prev.get('heat'):
+            out['heat'] = prev['heat']
+        log('Markets', 'heatmaps', 'FAILED', f'{type(e).__name__}: {e}')
+    return out if out['series'] else None
+
+
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
-    ap.add_argument('--only', default='', help='comma-separated: fred,treasury,sep,futures,states,trade,energy,demo,bank,oil')
+    ap.add_argument('--only', default='', help='comma-separated: fred,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
@@ -1143,6 +1200,10 @@ def main():
     if run('fred'):
         F = update_fred_ids(list(FRED), a.offline)
         C.write_json('macro.json', build_macro(fill_treasury_par(F, a.offline)))
+    if run('markets'):
+        mk = build_markets(a.offline)
+        if mk:
+            C.write_json('markets.json', mk)
     if run('treasury'):
         fis = build_fiscal(update_treasury(a.offline))
         fis['mix'] = build_mix(update_mts9(a.offline))

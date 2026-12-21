@@ -25,6 +25,10 @@ QUOTES = {
     '^TNX': ('ust10y', '10-year Treasury yield', '%'),
     '^TYX': ('ust30y', '30-year Treasury yield', '%'),
     'DX-Y.NYB': ('dxy', 'US dollar index', 'index'),
+    'GC=F': ('gold', 'Gold, front-month COMEX futures', '$/oz'),
+    '^NDX': ('ndx', 'Nasdaq-100', 'index'),
+    '^N225': ('n225', 'Nikkei 225', 'index'),
+    '^KS11': ('kospi', 'KOSPI', 'index'),
     '^GSPC': ('spx', 'S&P 500', 'index'),
     '^VIX': ('vix', 'VIX', 'index'),
 }
