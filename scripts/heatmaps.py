@@ -161,6 +161,8 @@ COMMODITIES = [
     ('LE=F', 'Live cattle', 'Live cattle, CME', 'Livestock', 'cents/lb'), ('HE=F', 'Lean hogs', 'Lean hogs, CME', 'Livestock', 'cents/lb'),
 ]
 
+# front-month symbols with no history on Yahoo: contract root, exchange and delivery months
+CONTRACTS = {'CC=F': ('CC', 'NYB', {3: 'H', 5: 'K', 7: 'N', 9: 'U', 12: 'Z'})}
 THIN = {'ALI=F', 'TIO=F', 'PL=F', 'PA=F'}
 
 # Treasury par-curve tenor (FRED id) and its remaining-maturity bucket in years
@@ -437,19 +439,37 @@ def sectors(prev):
             'src': 'Select Sector SPDR funds (each holds one S&P 500 sector), daily closes and volumes from Yahoo Finance (unofficial).'}
 
 
+def by_contract(sym, px):
+    """Daily closes of the single contract behind a front-month symbol that Yahoo keeps no history for: the
+    nearest one whose latest price equals the front-month price."""
+    root, exch, months = CONTRACTS[sym]
+    today = dt.date.today()
+    names = [(y, m) for y in (today.year, today.year + 1) for m in sorted(months) if (y, m) >= (today.year, today.month)]
+    for y, m in names[:6]:
+        try:
+            pts = closes(f'{root}{months[m]}{y % 100:02d}.{exch}')
+        except Exception:
+            continue
+        if len(pts) >= 30 and abs(pts[-1][1] / px - 1) < 0.001:
+            return pts, f'{months[m]}{y % 100:02d}'
+    raise ValueError(f'no single contract matches the front-month price {px}')
+
+
 def commodities(prev):
     pc = {i['symbol']: i for i in (prev or {}).get('items', [])}
     items = []
     for sym, lab, name, group, unit in COMMODITIES:
         try:
-            pts = closes(sym)
+            pts, contract = closes(sym), None
+            if len(pts) < 30 and pts and sym in CONTRACTS:
+                pts, contract = by_contract(sym, pts[-1][1])
             # thinly traded contracts: an intraday print can be one small trade, so use settlements only
             if sym in THIN and pts and pts[-1][0] >= dt.date.today().isoformat():
                 pts = pts[:-1]
             if len(pts) < 30:
                 raise ValueError(f'only {len(pts)} closes')
             items.append({'symbol': sym, 't': lab, 'name': name, 'group': group, 'unit': unit, 'thin': sym in THIN,
-                          'px': round(pts[-1][1], 4), 'asof': pts[-1][0], **changes(pts)})
+                          'px': round(pts[-1][1], 4), 'asof': pts[-1][0], **({'contract': contract} if contract else {}), **changes(pts)})
         except Exception as e:
             if sym in pc:
                 items.append(pc[sym])
@@ -457,7 +477,7 @@ def commodities(prev):
         time.sleep(0.25)
     return {'items': items, 'asof': max((i['asof'] for i in items), default=None),
             'size': 'Equal tiles, grouped by type',
-            'src': 'Front-month futures, daily settlement or last price, from Yahoo Finance (unofficial). The front month rolls to the next contract near expiry, so moves across a roll mix two contracts.'}
+            'src': 'Front-month futures, daily settlement or last price, from Yahoo Finance (unofficial). The front month rolls to the next contract near expiry, so moves across a roll mix two contracts. Cocoa is the exception: Yahoo keeps no front-month history for it, so its moves follow the one contract that is now nearest.'}
 
 
 def build(prev):

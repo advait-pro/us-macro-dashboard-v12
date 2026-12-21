@@ -460,7 +460,7 @@
    "lessons": [
     {
      "title": "Monetary policy works with long and variable lags",
-     "body": "A rate change takes months to reach borrowing, spending and hiring, and longer still to reach inflation. That is why central banks try to act on forecasts rather than on today's data, and why they often look late in hindsight.",
+     "body": "A rate change takes months to reach borrowing, spending and hiring, and longer still to reach inflation. That is why central banks try to act on forecasts rather than on today's data, and why they often look late in hindsight. How long the lags are is still debated; some recent estimates are shorter than Friedman's.",
      "cite": "Friedman (1961), *The Lag in Effect of Monetary Policy*, Journal of Political Economy."
     },
     {
@@ -674,7 +674,7 @@
     {
      "title": "Part of the effect is a signal",
      "body": "Buying bonds also tells markets the central bank means to keep short rates low for a long time. Researchers found the effect differed by asset, which points to several channels at once, the signal among them.",
-     "cite": "Krishnamurthy and Vissing-Jorgensen (2011), *The Effects of Quantitative Easing on Interest Rates*, Brookings Papers on Economic Activity."
+     "cite": "Krishnamurthy and Vissing-Jorgensen (2011), *The Effects of Quantitative Easing on Interest Rates: Channels and Implications for Policy*, Brookings Papers on Economic Activity."
     },
     {
      "title": "Reserves are not lent out",
@@ -998,7 +998,7 @@
    "lessons": [
     {
      "title": "Ageing explains much of the fall in participation",
-     "body": "As baby boomers reach retirement age, the share of all adults working or looking for work falls even if no individual changes behaviour. Studies attribute a large part of the decline since 2000 to the changing age mix.",
+     "body": "As baby boomers reach retirement age, the share of all adults working or looking for work falls even if no individual changes behaviour. Federal Reserve economists judged that most of the decline between 2007 and 2014 was structural, and that ageing was the biggest single cause, at nearly half of it.",
      "cite": "Aaronson, Cajner, Fallick, Galbis-Reig, Smith and Wascher (2014), *Labor Force Participation: Recent Developments and Future Prospects*, Brookings Papers on Economic Activity."
     },
     {
@@ -1293,7 +1293,7 @@
    "lessons": [
     {
      "title": "Deficits widen on their own in a recession",
-     "body": "Tax receipts fall and spending on unemployment insurance and other support rises automatically when the economy weakens. These automatic stabilisers cushion household income without any new law.",
+     "body": "Tax receipts fall and spending on unemployment insurance and other support rises automatically when the economy weakens. These automatic stabilisers cushion household income without any new law. The study below looks at the federal tax side, and finds its steadying role changed little from the 1960s to the 1990s despite many tax reforms.",
      "cite": "Auerbach and Feenberg (2000), *The Significance of Federal Taxes as Automatic Stabilizers*, Journal of Economic Perspectives."
     },
     {
@@ -1498,8 +1498,8 @@
      "cite": "Bernanke (2005), *The Global Saving Glut and the U.S. Current Account Deficit*, Sandridge Lecture, Federal Reserve Board."
     },
     {
-     "title": "The US earns more on its foreign assets than it pays",
-     "body": "Americans own riskier, higher-return assets abroad (companies, equity) while foreigners hold safe US Treasuries. The return gap has let the US run deficits for decades with a smaller rise in net debt than the deficits alone imply.",
+     "title": "The US has long earned more on its foreign assets than it paid",
+     "body": "Looking back to 1952, researchers found a sizeable gap between what the US earned abroad and what it paid foreigners. Most of it came from earning more within each type of asset; the rest came from holding more shares and companies while foreigners held safer US debt. That gap helped slow the build-up of net debt while the US ran deficits.",
      "cite": "Gourinchas and Rey (2007), *From World Banker to World Venture Capitalist*, in G7 Current Account Imbalances (NBER)."
     }
    ]
@@ -1817,7 +1817,7 @@
     },
     {
      "title": "Valuations say little about next year, more about the next decade",
-     "body": "High price-to-earnings ratios have been followed by lower returns over ten years, but they are a poor guide to timing.",
+     "body": "When share prices have been high compared with ten years of average earnings, prices have tended to grow more slowly over the following decade. The same ratios say little about the next year, and do a poor job of predicting profits or dividends.",
      "cite": "Campbell and Shiller (1998), *Valuation Ratios and the Long-Run Stock Market Outlook*, Journal of Portfolio Management."
     },
     {
@@ -2131,12 +2131,12 @@
    "lessons": [
     {
      "title": "Shale responds to prices faster than conventional oil",
-     "body": "Shale wells can be drilled and finished in months, and their output declines quickly, so drilling and production react to price changes much faster than in conventional fields.",
+     "body": "Shale wells can be drilled and finished in months, and their output declines quickly, so drilling and production react to price changes much faster than in conventional fields. Well-by-well data for North Dakota show a clear response to prices from shale wells and none from conventional ones.",
      "cite": "Bjørnland, Nordvik and Rohrer (2021), *Supply Flexibility in the Shale Patch: Evidence from North Dakota*, Journal of Applied Econometrics."
     },
     {
      "title": "Resource booms help local economies more than once feared",
-     "body": "The old worry, \"Dutch disease\", is that a resource boom crowds out manufacturing. US evidence from oil and gas booms finds local wages and jobs rose and manufacturing was not crowded out on balance.",
+     "body": "The old worry, \"Dutch disease\", is that a resource boom crowds out manufacturing. US evidence from oil and gas booms finds local wages and jobs rose and manufacturing was not crowded out on balance, although factories that sell mainly to other regions did shrink.",
      "cite": "Allcott and Keniston (2018), *Dutch Disease or Agglomeration? The Local Economic Effects of Natural Resource Booms in Modern America*, Review of Economic Studies."
     },
     {

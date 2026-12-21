@@ -619,6 +619,14 @@ def markets():
                 add('Global markets', f'{nm}: price a year ago', x['px'] / (1 + x['y1'] / 100), th.get(day), 'EIA spot price', 1, 0.12, '$', day, True, note=f'futures against spot; {now}')
     yield commodities
 
+    def cocoa():
+        x = next((i for i in H['commodities']['items'] if i['symbol'] == 'CC=F'), None)
+        if x and x.get('y1') is not None:
+            day = x['y1_from']
+            th = {str(d)[:7]: v for d, v in dict(fred('PCOCOUSDM')).items()}
+            add('Global markets', 'Cocoa: price a year ago', x['px'] / (1 + x['y1'] / 100), th.get(day[:7]), 'IMF monthly average cocoa price (PCOCOUSDM)', 1, 0.12, '$/tonne', day, True, note='one futures contract against a month\'s average')
+    yield cocoa
+
 
 # ------------------------------------------------------------------ energy
 def energy():
