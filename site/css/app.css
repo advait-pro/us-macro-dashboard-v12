@@ -565,14 +565,14 @@ svg rect.grow { transform-box: fill-box; transform-origin: bottom; animation: og
 .sk-tip { white-space: nowrap; }
 .og-mini { position: relative; }
 .og-mini svg { display: block; width: 100%; height: auto; }
-.og-mini .st { fill: var(--color-paper-2); stroke: var(--color-rule-2); stroke-width: .6; }
-.og-mini .bz { fill: var(--color-rule); fill-opacity: .35; stroke: var(--color-rule-2); stroke-width: .5; }
-.og-mini .bz.key { fill-opacity: .42; stroke-width: 1.2; cursor: pointer; }
+.og-mini .og-svg { aspect-ratio: 975 / 610; }
+.og-mini .bz { fill: var(--color-rule-2); fill-opacity: .3; stroke: var(--color-rule-2); stroke-width: .6; vector-effect: non-scaling-stroke; }
+.og-mini .bz.key { fill-opacity: .5; stroke-width: 1.3; cursor: pointer; }
 .og-mini .bz.key:hover, .og-mini .bz.key.on { fill-opacity: .7; }
-.og-mini .play { fill: none; stroke: var(--color-ink-2); stroke-width: .5; stroke-dasharray: 2 2; opacity: .55; pointer-events: none; }
-.og-mini .blab { font-size: 11.5px; font-weight: 600; fill: var(--color-ink); paint-order: stroke; stroke: var(--color-paper); stroke-width: 3px; pointer-events: none; }
-.og-mini .blab.minor { font-weight: 400; font-size: 9.5px; fill: var(--color-muted); }
-.og-mini .ref { fill-opacity: .55; stroke: var(--color-paper); stroke-width: .8; cursor: pointer; }
+.og-mini .play { fill: none; stroke: var(--color-ink-2); stroke-width: .7; stroke-dasharray: 3 2; opacity: .6; pointer-events: none; vector-effect: non-scaling-stroke; }
+.og-mini .blab { font-size: calc(11.5px * var(--k, 1)); font-weight: 600; fill: var(--color-ink); paint-order: stroke; stroke: var(--color-paper-3); stroke-width: calc(3px * var(--k, 1)); stroke-linejoin: round; pointer-events: none; }
+.og-mini .blab.minor { font-weight: 400; font-size: calc(9.5px * var(--k, 1)); fill: var(--color-muted); }
+.og-mini .ref { fill-opacity: .6; stroke: var(--color-paper); stroke-width: .8; vector-effect: non-scaling-stroke; cursor: pointer; }
 .og-mini .ref:hover { fill-opacity: .95; stroke: var(--color-ink); }
 .og-mini .plab { font-size: 13px; font-weight: 600; fill: var(--color-muted); letter-spacing: .06em; pointer-events: none; }
 .og-mini .size-key circle { fill: none; stroke: var(--color-muted); }

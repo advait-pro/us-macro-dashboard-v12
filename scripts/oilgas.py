@@ -705,6 +705,12 @@ def slim(out):
             if st != 'US':
                 pr[c][st] = [p for p in v if p[0] >= '2005-01-01']
     tr = out.get('trade') or {}
+    # every partner, ten years back, for the flow diagrams (which can show any past month or year);
+    # the charts below keep only today's top partners
+    for k, nk in (('lng_by', 'lng_all'), ('exp_by', 'exp_all')):
+        if tr.get(k):
+            since = f'{dt.date.today().year - 11}-01-01'
+            tr[nk] = {c: [p for p in v if p[0] >= since and p[1]] for c, v in tr[k].items() if any(p[0] >= since and p[1] for p in v)}
     if tr.get('imp_by'):
         tr['imp_by'] = top_partners(tr['imp_by'], 15, '2005-01-01')
     if tr.get('exp_by'):

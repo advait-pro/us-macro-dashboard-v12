@@ -1081,6 +1081,14 @@ def build_oil(offline=False):
     w = WELLS.build(cache)
     if w:
         C.write_json('oilgas-wells.json', w)
+    # crude imports by origin and region of entry, month by month for ten years (trade Sankeys)
+    import oilgas_imports as IMP
+    try:
+        im = IMP.build(IMP.update(offline=offline))
+        if im:
+            C.write_json('oilgas-imports.json', im)
+    except Exception as e:
+        log('Oil & gas', 'crude imports by origin', 'STALE', f'{type(e).__name__}: {e}')
 
 
 def main():

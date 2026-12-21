@@ -287,8 +287,10 @@ async function mapSub(root, { o, params, setParam }) {
       if (e.tagName === 'rect') { const r = e._r * k; const f = F[key][+e.dataset.i]; e.setAttribute('width', r); e.setAttribute('height', r); e.setAttribute('x', f.xy[0] - r / 2); e.setAttribute('y', f.xy[1] - r / 2); } else e.setAttribute('r', e._r * k);
     }
   };
-  const clampVB = () => { vb.w = Math.min(W, Math.max(W / 40, vb.w)); vb.h = vb.w * (H / W); vb.x = Math.min(W - vb.w * 0.2, Math.max(-vb.w * 0.8, vb.x)); vb.y = Math.min(H - vb.h * 0.2, Math.max(-vb.h * 0.8, vb.y)); };
-  const zoomBy = (f, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2) => { const nw = vb.w * f; vb.x = cx - (cx - vb.x) * (nw / vb.w); vb.y = cy - (cy - vb.y) * (nw / vb.w); vb.w = nw; clampVB(); setVB(); };
+  // the map always fills its frame: no zooming out past the whole country and no panning off the edge
+  const clampVB = () => { vb.w = Math.min(W, Math.max(W / 40, vb.w)); vb.h = vb.w * (H / W); vb.x = Math.min(W - vb.w, Math.max(0, vb.x)); vb.y = Math.min(H - vb.h, Math.max(0, vb.y)); };
+  // the zoom limits are applied before the view moves, so a press at a limit leaves the map where it is
+  const zoomBy = (f, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2) => { const nw = Math.min(W, Math.max(W / 40, vb.w * f)), s = nw / vb.w; if (Math.abs(s - 1) < 1e-9) return; vb.x = cx - (cx - vb.x) * s; vb.y = cy - (cy - vb.y) * s; vb.w = nw; clampVB(); setVB(); };
   function zoomTo(kind, key) {
     base.querySelectorAll('.sel').forEach((x) => x.classList.remove('sel'));
     groups.basins.querySelectorAll('.sel').forEach((x) => x.classList.remove('sel'));
@@ -311,7 +313,7 @@ async function mapSub(root, { o, params, setParam }) {
     let w = Math.max(box.width, box.height * (W / H)) * (1 + pad * 2);
     w = Math.max(w, W / 30);
     vb = { w, h: w * (H / W), x: box.x + box.width / 2 - w / 2, y: box.y + box.height / 2 - (w * (H / W)) / 2 };
-    setVB();
+    clampVB(); setVB();
   }
   svg.addEventListener('wheel', (e) => {
     e.preventDefault();
@@ -478,19 +480,63 @@ const centre = (d) => { // average of a path's vertices: good enough to place a 
   for (let i = 0; i + 1 < n.length; i += 2) { x += n[i]; y += n[i + 1]; k++; }
   return k ? [x / k, y / k] : [0, 0];
 };
+// a smaller map on the same base as the infrastructure map: filled land, crisp borders, and the same
+// zoom (buttons, wheel, pinch) and drag. Text, circles and the key keep their on-screen size when zoomed.
 function miniMap(container, g, paint) {
   const W = g.frame?.[0] || 975, H = g.frame?.[1] || 610;
+  container.classList.add('og-mapbox');
   const tip = h('div', { class: 'tooltip', hidden: true });
-  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' });
-  for (const st of g.states || []) el('path', { d: st.d, class: 'st' }, svg);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'og-svg', role: 'img' });
+  const base = el('g', { class: 'og-states' }, svg);
+  for (const st of g.states || []) el('path', { d: st.d }, base);
   const show = (e, lines) => {
+    if (drag?.moved) return;
     tip.hidden = false; tip.replaceChildren(...lines.map((l, i) => h(i ? 'div' : 'strong', {}, l)));
     const r = container.getBoundingClientRect();
-    tip.style.left = `${Math.min(e.clientX - r.left + 12, r.width - 230)}px`; tip.style.top = `${e.clientY - r.top + 14}px`;
+    tip.style.left = `${Math.max(4, Math.min(e.clientX - r.left + 12, r.width - 230))}px`; tip.style.top = `${e.clientY - r.top + 14}px`;
   };
   const hide = () => { tip.hidden = true; };
   paint(svg, { show, hide, W, H });
-  container.append(svg, tip);
+  // ---- zoom and pan (the map always fills the frame; limits apply before the view moves)
+  let vb = { x: 0, y: 0, w: W, h: H }, drag = null, pinch = null;
+  const circles = [...svg.querySelectorAll('circle:not(.fixed circle)')].map((c) => [c, +c.getAttribute('r')]);
+  const fixed = [...svg.querySelectorAll('.fixed')];
+  const setVB = () => {
+    svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+    const k = vb.w / W;
+    svg.style.setProperty('--k', k);
+    for (const [c, r] of circles) c.setAttribute('r', r * Math.sqrt(k));
+    for (const f of fixed) f.setAttribute('transform', `translate(${vb.x},${vb.y}) scale(${k})`);
+  };
+  const clamp = () => { vb.w = Math.min(W, Math.max(W / 12, vb.w)); vb.h = vb.w * (H / W); vb.x = Math.min(W - vb.w, Math.max(0, vb.x)); vb.y = Math.min(H - vb.h, Math.max(0, vb.y)); };
+  const zoomBy = (f, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2) => { const nw = Math.min(W, Math.max(W / 12, vb.w * f)), s = nw / vb.w; if (Math.abs(s - 1) < 1e-9) return; vb.x = cx - (cx - vb.x) * s; vb.y = cy - (cy - vb.y) * s; vb.w = nw; clamp(); setVB(); };
+  const at = (x, y) => { const r = svg.getBoundingClientRect(); return [vb.x + ((x - r.left) / r.width) * vb.w, vb.y + ((y - r.top) / r.height) * vb.h]; };
+  svg.addEventListener('wheel', (e) => { e.preventDefault(); zoomBy(e.deltaY > 0 ? 1.2 : 1 / 1.2, ...at(e.clientX, e.clientY)); }, { passive: false });
+  const ptrs = new Map();
+  svg.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 1) drag = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y, moved: false };
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), w: vb.w }; drag = null; }
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const r = svg.getBoundingClientRect();
+    if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()]; zoomBy((pinch.w * (pinch.d / Math.hypot(a.x - b.x, a.y - b.y))) / vb.w, ...at((a.x + b.x) / 2, (a.y + b.y) / 2)); }
+    else if (drag) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 4) { drag.moved = true; hide(); svg.setPointerCapture(e.pointerId); }
+      if (drag.moved) { vb.x = drag.vx - (dx / r.width) * vb.w; vb.y = drag.vy - (dy / r.height) * vb.h; clamp(); setVB(); }
+    }
+  });
+  const up = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  const zoomBtns = h('div', { class: 'og-zoom' },
+    h('button', { type: 'button', 'aria-label': 'Zoom in', onclick: () => zoomBy(0.6) }, '+'),
+    h('button', { type: 'button', 'aria-label': 'Zoom out', onclick: () => zoomBy(1 / 0.6) }, '−'),
+    h('button', { type: 'button', 'aria-label': 'Reset view', onclick: () => { vb = { x: 0, y: 0, w: W, h: H }; setVB(); } }, '⟲'));
+  container.append(svg, tip, zoomBtns);
+  setVB();
 }
 async function basinMap(root, o, B) {
   const p = panel('Where the basins are', 'EIA sedimentary basin and shale play boundaries (U.S. Energy Atlas) · Reported; output EIA, see the scorecard below');
@@ -546,7 +592,7 @@ async function refineryMap(root, o) {
       const txt = [`${s.co}`, `${s.site}, ${s.state} · ${padd(s.padd)}`, `${n0(s.oper)} b/cd crude distillation${s.idle ? `, ${n0(s.idle)} idle` : ''}`, s.status];
       c.addEventListener('mousemove', (e) => show(e, txt)); c.addEventListener('mouseleave', hide);
     }
-    const key = el('g', { class: 'size-key', transform: `translate(${W - 150},${H - 70})` }, svg);
+    const key = el('g', { class: 'size-key', transform: `translate(${W - 150},${H - 70})` }, el('g', { class: 'fixed' }, svg));
     let x = 0;
     for (const v of [50000, 250000, 500000]) { const r = R(v); el('circle', { cx: x + r, cy: 40 - r, r }, key); el('text', { x: x + r, y: 54, 'text-anchor': 'middle' }, key).textContent = `${v / 1000}k`; x += 2 * r + 14; }
     el('text', { x: 0, y: 0 }, key).textContent = 'b/cd';
@@ -814,17 +860,17 @@ function refining(root, ctx) {
 
 // ---------------------------------------------------------------- Sankey diagrams for the LNG and trade tab
 const REGION = {
-  Europe: ['Netherlands', 'United Kingdom', 'Spain', 'Italy', 'France', 'Germany', 'Poland', 'Belgium', 'Turkiye', 'Turkey', 'Greece', 'Portugal', 'Lithuania', 'Croatia', 'Malta', 'Finland', 'Norway', 'Sweden', 'Denmark', 'Ireland', 'Romania', 'Bulgaria', 'Latvia', 'Estonia', 'Albania', 'Gibraltar'],
-  Asia: ['Korea', 'South Korea', 'Japan', 'India', 'Taiwan', 'Thailand', 'Singapore', 'China', 'Bangladesh', 'Pakistan', 'Philippines', 'Indonesia', 'Malaysia', 'Vietnam', 'Hong Kong', 'Australia'],
-  'Middle East and Africa': ['Egypt', 'Nigeria', 'Kuwait', 'Jordan', 'Israel', 'United Arab Emirates', 'Saudi Arabia', 'Iraq', 'Libya', 'Ghana', 'Angola', 'Morocco', 'Algeria', 'South Africa', 'Senegal', 'Cameroon', 'Ivory Coast', 'Cote d\'Ivoire'],
-  Americas: ['Canada', 'Mexico', 'Brazil', 'Chile', 'Argentina', 'Colombia', 'Panama', 'Dominican Republic', 'Jamaica', 'Puerto Rico', 'Peru', 'Ecuador', 'Guyana', 'Venezuela', 'Trinidad and Tobago', 'Trinidad And Tobago', 'El Salvador', 'Guatemala', 'Bahamas', 'Barbados', 'Uruguay'],
+  Europe: ['Netherlands', 'United Kingdom', 'Spain', 'Italy', 'France', 'Germany', 'Poland', 'Belgium', 'Turkiye', 'Turkey', 'Greece', 'Portugal', 'Lithuania', 'Croatia', 'Malta', 'Finland', 'Norway', 'Sweden', 'Denmark', 'Ireland', 'Romania', 'Bulgaria', 'Latvia', 'Estonia', 'Albania', 'Gibraltar', 'Russia', 'Belarus', 'Georgia', 'Ukraine', 'Switzerland', 'Azerbaijan', 'Kazakhstan'],
+  Asia: ['Korea', 'South Korea', 'Japan', 'India', 'Taiwan', 'Thailand', 'Singapore', 'China', 'Bangladesh', 'Pakistan', 'Philippines', 'Indonesia', 'Malaysia', 'Vietnam', 'Hong Kong', 'Australia', 'Sri Lanka', 'British Indian Ocean Territory', 'New Zealand', 'Marshall Islands', 'Brunei'],
+  'Middle East and Africa': ['Egypt', 'Nigeria', 'Kuwait', 'Jordan', 'Israel', 'United Arab Emirates', 'Saudi Arabia', 'Iraq', 'Libya', 'Ghana', 'Angola', 'Morocco', 'Algeria', 'South Africa', 'Senegal', 'Cameroon', 'Ivory Coast', 'Cote d\'Ivoire', 'Bahrain', 'Mauritania', 'Liberia', 'Togo', 'Chad', 'Congo (Brazzaville)', 'Congo (Kinshasa)', "Cote D'Ivoire (Ivory Coast)", 'Equatorial Guinea', 'Gabon', 'Iran', 'Niger', 'Oman', 'Qatar', 'Republic Of South Sudan', 'South Sudan', 'Sudan', 'Tunisia', 'Yemen'],
+  Americas: ['Canada', 'Mexico', 'Brazil', 'Chile', 'Argentina', 'Colombia', 'Panama', 'Dominican Republic', 'Jamaica', 'Puerto Rico', 'Peru', 'Ecuador', 'Guyana', 'Venezuela', 'Trinidad and Tobago', 'Trinidad And Tobago', 'El Salvador', 'Guatemala', 'Bahamas', 'Barbados', 'Uruguay', 'Haiti', 'Honduras', 'Nicaragua', 'Bahama Islands', 'Bahamas, The', 'Curacao', 'Martinique', 'Saint Lucia', 'Virgin Islands', 'Belize', 'Bolivia', 'Trinidad & Tobago'],
 };
 const regionOf = (c) => Object.keys(REGION).find((r) => REGION[r].includes(c)) || null;
 const REG_COL = { Europe: 'var(--series-1)', Asia: 'var(--ind-trade)', 'Middle East and Africa': 'var(--ind-mfg)', Americas: 'var(--ind-health)', 'Other countries': 'var(--series-ref)' };
 const avg12 = (arr) => { const l = lastOf(arr); if (!l) return 0; const t1 = T(iso(l[0])), t0 = t1 - 365 * 864e5; const xs = arr.filter(([d]) => T(iso(d)) > t0); return xs.reduce((a, p) => a + (p[1] || 0), 0) / 12; };
 // US -> region -> country, from a {country: monthly series} map; "Other" is EIA's remainder and stays unassigned
-function exportFlows(by, top = 12) {
-  const rows = Object.entries(by || {}).map(([c, a]) => ({ c, v: avg12(a) })).filter((r) => r.v > 0).sort((a, b) => b.v - a.v);
+function exportFlows(by, top = 12, val = avg12) {
+  const rows = Object.entries(by || {}).map(([c, a]) => ({ c, v: val(a) })).filter((r) => r.v > 0).sort((a, b) => b.v - a.v);
   const named = rows.filter((r) => r.c !== 'Other' && regionOf(r.c));
   const keep = named.slice(0, top), rest = rows.filter((r) => !keep.includes(r));
   const nodes = [{ id: 'us', label: 'United States', col: 0, color: 'var(--color-accent)' }], links = [];
@@ -838,44 +884,102 @@ function exportFlows(by, top = 12) {
   const cn = nodes.filter((n) => n.col === 2).sort((a, b) => order.indexOf(links.find((l) => l.to === a.id).from.slice(2)) - order.indexOf(links.find((l) => l.to === b.id).from.slice(2)) || links.find((l) => l.to === b.id).v - links.find((l) => l.to === a.id).v);
   return { nodes: [...nodes.filter((n) => n.col < 2).sort((a, b) => a.col - b.col || order.indexOf(a.label) - order.indexOf(b.label)), ...cn], links };
 }
-function tradeSankeys(root, o) {
+// ---- trade Sankeys over a chosen period: the latest 12 months, a calendar year or a single month
+const ym = (d) => String(d).slice(0, 7);
+const dim = (k) => { const [y, m] = k.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).getUTCDate(); };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const ymLabel = (k) => `${MON[+k.slice(5) - 1]} ${k.slice(0, 4)}`;
+// the months a period covers, given the months a dataset has
+function periodMonths(per, have) {
+  if (per === '12m') return have.slice(-12);
+  if (per[0] === 'y') return have.filter((k) => k.startsWith(per.slice(1)));
+  return have.filter((k) => k === per.slice(1));
+}
+const spanLabel = (ks) => !ks.length ? 'no data' : ks.length === 1 ? ymLabel(ks[0]) : `${ymLabel(ks[0])} to ${ymLabel(ks[ks.length - 1])}`;
+// day-weighted average of a monthly series over the given months; a month with no figure for a partner counts as zero
+const avgOver = (ks) => { const set = new Set(ks), days = ks.reduce((a, k) => a + dim(k), 0); return (arr) => days ? (arr || []).reduce((a, [d, v]) => a + (set.has(ym(d)) ? (v || 0) * dim(ym(d)) : 0), 0) / days : 0; };
+const monthsOf = (by) => [...new Set(Object.values(by || {}).flatMap((a) => a.map(([d]) => ym(d))))].sort();
+
+async function tradeSankeys(root, o, raw, ctx) {
   const t = o.trade || {};
-  const last = mon(t.lng_total);
-  root.append(...section('Where the flows go', `Average flows over the latest 12 months (to ${last}), from EIA's monthly trade data. Bands are proportional to volume; hover one for its size. Countries are grouped into regions by this site; the country figures are EIA's.`));
-  const mk = (title, srcTxt, cfg) => { const p = panel(title, srcTxt, { chartCls: 'sk' }); root.append(panels(1, p.node)); sankey(p.body, cfg); return p; };
-  const lf = exportFlows(t.lng_by, 14);
-  mk(`LNG exports by destination, Bcf a day, 12-month average to ${last}`, `EIA U.S. Natural Gas Exports by country · Reported; 12-month average and regions calculated`, { ...lf, fmt: (v) => v.toFixed(2), label: 'LNG exports from the US by region and country' });
-  const cf = exportFlows(t.exp_by, 12);
-  mk(`Crude oil exports by destination, thousand b/d, 12-month average to ${mon(t.crude_exp)}`, `EIA U.S. Exports of Crude Oil by destination · Reported; 12-month average and regions calculated`, { ...cf, fmt: n0, label: 'US crude exports by region and country' });
-  // imports: origin country -> region of entry, from port-level data
-  const pi = o.ports_imp;
-  if (pi?.ports?.length) {
-    const agg = new Map(), tot = new Map();
-    for (const pt of pi.ports) for (const [c, v] of pt.by) { const k = `${c}|${pt.padd}`; agg.set(k, (agg.get(k) || 0) + v); tot.set(c, (tot.get(c) || 0) + v); }
-    const top = [...tot].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([c]) => c);
-    const nodes = [], links = [];
-    for (const c of top) nodes.push({ id: `o:${c}`, label: c.replace(' And ', ' and '), col: 0, color: REG_COL[regionOf(c.replace(' And ', ' and ')) || 'Other countries'] });
-    const hasRest = [...tot.keys()].some((c) => !top.includes(c));
-    if (hasRest) nodes.push({ id: 'o:rest', label: 'All others', col: 0, color: REG_COL['Other countries'] });
-    for (const k of ['1', '2', '3', '4', '5']) nodes.push({ id: `p:${k}`, label: padd(k), col: 1, color: P[(+k - 1) % P.length] });
-    for (const [k, v] of agg) { const [c, pd] = k.split('|'); links.push({ from: top.includes(c) ? `o:${c}` : 'o:rest', to: `p:${pd}`, v }); }
-    mk(`Crude oil imports by origin and the region where they land, thousand b/d, ${pi.from} to ${pi.to}`, `EIA company-level imports, by port of entry · Reported; averages and regions calculated`,
-      { nodes, links, fmt: n0, label: 'US crude imports by origin and region of entry' });
+  const { params, setParam } = ctx;
+  let imp = null;
+  const head = section('Where the flows go', 'Average daily flows over the period you choose, from EIA\'s monthly data, going back ten years. Bands are proportional to volume; hover one for its size. Countries are grouped into regions by this site; the country figures are EIA\'s.');
+  const box = h('div', {});
+  root.append(...head);
+  const ctl = h('div', { class: 'controls' });
+  root.append(ctl, box);
+  try { imp = await load('oilgas-imports.json'); } catch (e) { imp = null; }
+  // the months each dataset covers come from EIA's national totals, which include months with no exports
+  const tot = (a) => (a || []).filter(([, v]) => v != null).map(([d]) => ym(d));
+  const lngM = t.lng_total?.length ? tot(t.lng_total) : monthsOf(raw.lng), expM = t.crude_exp?.length ? tot(t.crude_exp) : monthsOf(raw.exp);
+  const impM = imp ? Object.keys(imp.months).sort() : [];
+  const mvM = [...new Set((o.padd_moves || []).flatMap((m) => m.pts.map(([d]) => ym(d))))].sort();
+  const latest = [lngM, expM, impM, mvM].map((a) => a[a.length - 1]).filter(Boolean).sort().pop();
+  const y1 = +latest.slice(0, 4), y0 = y1 - 10;
+  const all = [...new Set([...lngM, ...expM, ...impM, ...mvM])].filter((k) => +k.slice(0, 4) >= y0 && k <= latest).sort();
+  const years = [...new Set(all.map((k) => k.slice(0, 4)))].reverse();
+  const ok = (v) => v === '12m' || (v[0] === 'y' && years.includes(v.slice(1))) || (v[0] === 'm' && all.includes(v.slice(1)));
+  let per = params.get('tp') || '12m'; if (!ok(per)) per = '12m';
+  const kind = () => per[0] === 'y' ? 'y' : per[0] === 'm' ? 'm' : '12m';
+  const yrOpts = years.map((y) => { const n = all.filter((k) => k.startsWith(y)).length; return [`y${y}`, n < 12 ? `${y} (${n} months so far)` : y]; });
+  const mOpts = all.slice().reverse().map((k) => [`m${k}`, ymLabel(k)]);
+  const set = (v) => { per = v; setParam('tp', v === '12m' ? null : v); build(); draw(); };
+  function build() {
+    const k = kind();
+    const first = k === 'y' ? per : k === 'm' ? per : null;
+    ctl.replaceChildren(
+      control('Period', seg([['12m', 'Latest 12 months'], ['y', 'Calendar year'], ['m', 'Single month']], k, (v) => set(v === '12m' ? '12m' : v === 'y' ? yrOpts[0][0] : mOpts[0][0]), 'Period')),
+      ...(k === 'y' ? [control('Year', select(yrOpts, first, set, 'Year'))] : k === 'm' ? [control('Month', select(mOpts, first, set, 'Month'))] : []),
+    );
   }
-  // crude moved by pipeline between regions
-  const mv = (o.padd_moves || []).map((m) => ({ ...m, v: avg12(m.pts) })).filter((m) => m.v > 1);
-  if (mv.length) {
+  const mk = (title, srcTxt, cfg) => { const p = panel(title, srcTxt, { chartCls: 'sk' }); box.append(panels(1, p.node)); if (cfg.links.length) sankey(p.body, cfg); else p.body.append(h('p', { class: 'note' }, 'No reported flows in this period.')); return p; };
+  function draw() {
+    box.replaceChildren();
+    const kp = per === '12m' ? '12m' : per;
+    const pk = (have) => periodMonths(kp, have);
+    const avgWord = (ks) => ks.length === 1 ? '' : 'average, ';
+    // LNG exports
+    let ks = pk(lngM);
+    const lf = exportFlows(raw.lng, 14, avgOver(ks));
+    mk(`LNG exports by destination, Bcf a day, ${avgWord(ks)}${spanLabel(ks)}`, `EIA U.S. Natural Gas Exports by country · Reported; ${ks.length > 1 ? 'day-weighted average and ' : ''}regions calculated`, { ...lf, fmt: (v) => v.toFixed(2), label: 'LNG exports from the US by region and country' });
+    // crude exports
+    ks = pk(expM);
+    const cf = exportFlows(raw.exp, 12, avgOver(ks));
+    mk(`Crude oil exports by destination, thousand b/d, ${avgWord(ks)}${spanLabel(ks)}`, `EIA U.S. Exports of Crude Oil by destination · Reported; ${ks.length > 1 ? 'day-weighted average and ' : ''}regions calculated`, { ...cf, fmt: n0, label: 'US crude exports by region and country' });
+    // crude imports: origin country -> region of entry
+    if (imp) {
+      ks = pk(impM);
+      const days = ks.reduce((a, k) => a + dim(k), 0);
+      const agg = new Map(), tot = new Map();
+      for (const k of ks) for (const [ci, pd, v] of imp.months[k]) { const c = imp.countries[ci], key = `${c}|${pd}`, w = v * dim(k) / days; agg.set(key, (agg.get(key) || 0) + w); tot.set(c, (tot.get(c) || 0) + w); }
+      const top = [...tot].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([c]) => c);
+      const nodes = [], links = [];
+      for (const c of top) nodes.push({ id: `o:${c}`, label: c, col: 0, color: REG_COL[regionOf(c) || 'Other countries'] });
+      if ([...tot.keys()].some((c) => !top.includes(c))) nodes.push({ id: 'o:rest', label: 'All others', col: 0, color: REG_COL['Other countries'] });
+      for (const k of ['1', '2', '3', '4', '5']) nodes.push({ id: `p:${k}`, label: padd(k), col: 1, color: P[(+k - 1) % P.length] });
+      const lk = new Map();
+      for (const [key, v] of agg) { const [c, pd] = key.split('|'); const id = `${top.includes(c) ? `o:${c}` : 'o:rest'}>p:${pd}`; lk.set(id, (lk.get(id) || 0) + v); }
+      for (const [id, v] of lk) { const [from, to] = id.split('>'); if (v > 0.05) links.push({ from, to, v }); }
+      mk(`Crude oil imports by origin and the region where they land, thousand b/d, ${avgWord(ks)}${spanLabel(ks)}`, `EIA company-level imports (EIA-814), by port of entry · Reported; ${ks.length > 1 ? 'day-weighted average and ' : ''}regions calculated`,
+        { nodes, links, fmt: n0, label: 'US crude imports by origin and region of entry' });
+    }
+    // crude moved by pipeline between regions
+    ks = pk(mvM);
+    const av = avgOver(ks);
+    const mv = (o.padd_moves || []).map((m) => ({ ...m, v: av(m.pts) })).filter((m) => m.v > 1);
     const nodes = [], links = [];
     for (const k of ['1', '2', '3', '4', '5']) { nodes.push({ id: `f:${k}`, label: padd(k), col: 0, color: P[(+k - 1) % P.length] }); nodes.push({ id: `t:${k}`, label: padd(k), col: 1, color: P[(+k - 1) % P.length] }); }
     for (const m of mv) links.push({ from: `f:${m.from}`, to: `t:${m.to}`, v: m.v });
-    mk(`Crude oil moved by pipeline between regions, thousand b/d, 12-month average to ${mon(o.padd_moves?.[0]?.pts)}`, `EIA movements by pipeline between PADDs · Reported; 12-month average calculated`,
+    mk(`Crude oil moved by pipeline between regions, thousand b/d, ${avgWord(ks)}${spanLabel(ks)}`, `EIA movements by pipeline between PADDs · Reported; ${ks.length > 1 ? 'day-weighted average ' : ''}calculated`,
       { nodes, links, fmt: n0, label: 'Crude moved by pipeline between regions' });
   }
-  root.append(note('Sankey bands show reported flows only. EIA does not publish which basin\'s crude or which terminal\'s gas goes to which country, so no basin-to-country or terminal-to-country flows are drawn. LNG destinations are where cargoes were first delivered; a cargo can be resold afterwards. "All others" is EIA\'s remainder plus the smaller named partners.'));
+  build(); draw();
+  root.append(note('Sankey bands show reported flows only. EIA does not publish which basin\'s crude or which terminal\'s gas goes to which country, so no basin-to-country or terminal-to-country flows are drawn. LNG destinations are where cargoes were first delivered; a cargo can be resold afterwards. "All others" is the smaller partners plus anything EIA does not assign to a country. Each dataset has its own latest month, so a chart shows the months it actually covers.'));
 }
 
 // ---------------------------------------------------------------- LNG and trade
-function trade(root, ctx) {
+async function trade(root, ctx) {
   const { o } = ctx;
   const t = o.trade || {}, lng = o.lng || {};
   const net = pts(t.crude_imp).map(([d, v]) => { const e = at(pts(t.crude_exp), d); return e && e[0] === d ? [d, v - e[1]] : null; }).filter(Boolean);
@@ -894,6 +998,7 @@ function trade(root, ctx) {
     if (other.size) out.Other = [...other].sort((a, b) => (a[0] < b[0] ? -1 : 1));
     return out;
   };
+  const raw = { lng: t.lng_all || t.lng_by, exp: t.exp_all || t.exp_by };
   t.imp_by = top10(t.imp_by); t.exp_by = top10(t.exp_by); t.lng_by = top10(t.lng_by);
   const topImp = Object.keys(t.imp_by), topExp = Object.keys(t.exp_by), topLng = Object.keys(t.lng_by);
   // LNG capacity step series from train in-service dates (operating and under construction)
@@ -916,7 +1021,7 @@ function trade(root, ctx) {
     { title: 'Average LNG export price, $ per Mcf', src: src('EIA', 'r', mon(t.lng_price)), series: [{ name: 'Export price', color: P[2], points: pts(t.lng_price) }, { name: 'Henry Hub (monthly avg of daily, calculated)', color: 'var(--series-ref)', points: monthlyAvg(pts(o.market?.hh)) }], yFmt: usd(0) },
   ], '10Y');
   void g;
-  tradeSankeys(root, o);
+  await tradeSankeys(root, o, raw, ctx);
   root.append(note('Stacked bars show the top 10 partners over the latest 12 months, with the rest summed as "Other" (calculated). Country totals add up to the US total. EIA\'s monthly LNG figures by destination record where cargoes were delivered; a cargo can be resold afterwards.'));
   // terminals table
   const projects = {};
