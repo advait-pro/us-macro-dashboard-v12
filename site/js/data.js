@@ -72,7 +72,7 @@ export function ratio(a, b, scale = 100) {
 
 export function startOf(range, now = Date.now()) {
   if (range === 'Max') return null; // the whole series
-  const years = { '1Y': 1, '3Y': 3, '5Y': 5, '10Y': 10 }[range] || 10;
+  const years = { '1Y': 1, '3Y': 3, '5Y': 5, '10Y': 10, '20Y': 20, '30Y': 30, '40Y': 40 }[range] || 10;
   const d = new Date(now);
   return Date.UTC(d.getUTCFullYear() - years, d.getUTCMonth(), d.getUTCDate());
 }

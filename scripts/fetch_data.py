@@ -39,6 +39,7 @@ import common as C
 import sep as SEP  # noqa: E402
 import demo as DEMO  # noqa: E402
 import banking as BANK  # noqa: E402
+import households as HH  # noqa: E402
 import oilgas as OG  # noqa: E402
 from common import log, http_get, get_json, clean  # noqa: E402
 
@@ -232,14 +233,14 @@ def fred_download(sid, start='1990-01-01'):
     return out
 
 
-def update_fred_ids(ids, offline, kind='FRED'):
+def update_fred_ids(ids, offline, kind='FRED', start='1990-01-01'):
     data = {}
     for sid in ids:
         if offline:
             data[sid] = C.read_series(sid)
             continue
         try:
-            new = fred_download(sid)
+            new = fred_download(sid, start)
             data[sid] = C.merge_series(sid, new)
             last = max(d for d, v in new.items() if v is not None)
             log(kind, sid, 'ok', f'{len(new)} obs, latest {last}')
@@ -1067,6 +1068,7 @@ SOURCES = [
     ('Census', 'US Census Bureau: Annual Survey of State Government Finances and international trade', 'https://www.census.gov'),
     ('Demographics', 'Census Bureau population estimates (state totals, births, migration, single-year age, 2000 onwards), 2020 gazetteer land area and 2010/2020 urban counts; CDC/NCHS state life tables (life expectancy, 2018 onwards); via FRED: Census CPS median household income, SAIPE poverty, ACS educational attainment, BLS LAUS participation and BLS CES jobs by supersector', 'https://www.census.gov/programs-surveys/popest.html'),
     ('Banking', 'FDIC call reports for all insured banks (BankFind Suite API); FDIC national deposit rates, Fed H.8 bank credit, G.19 revolving credit and card APRs, delinquency and charge-off rates, the senior loan officer survey, Philadelphia Fed large-bank card data and FHFA house prices, via FRED; New York Fed Household Debt and Credit report; CFPB Consumer Credit Trends and the 2025 credit card market report; HMDA data browser; FHFA National Mortgage Database', 'https://banks.data.fdic.gov/'),
+    ('Household wealth', 'Federal Reserve Z.1 Financial Accounts of the United States, table B.101: balance sheet of households and nonprofit organizations, quarterly since 1952, via FRED; personal saving rate (BEA, via FRED)', 'https://www.federalreserve.gov/releases/z1/'),
     ('Investment banking', 'Annual reports (10-K) of JPMorgan Chase, Goldman Sachs, Morgan Stanley, Bank of America and Citigroup on SEC EDGAR: investment banking fees by activity and markets revenue', 'https://www.sec.gov/edgar/search/'),
     ('Oil and gas', 'EIA: spot prices, weekly petroleum and gas storage reports, monthly production, imports and exports by country, refinery capacity report, refinery utilisation, PADD pipeline movements, company-level crude imports, U.S. crude oil and natural gas proved reserves, Short-Term Energy Outlook regional production, Drilling Productivity Report (to June 2024), U.S. liquefaction capacity, state-to-state gas pipeline capacity and EIA public map layers; Census Gazetteer files for place locations; Pennsylvania DEP oil and gas production reports for well-level data', 'https://www.eia.gov/'),
     ('Markets', 'Yahoo Finance daily closes (unofficial) for the S&P 500, Nasdaq-100, Nikkei 225, KOSPI, VIX, COMEX gold and the ICE dollar index, ten years', 'https://finance.yahoo.com'),
@@ -1252,6 +1254,12 @@ def main():
         b = BANK.build(a.offline, FRED_API_KEY)
         if b and b.get('fdic'):
             C.write_json('banking.json', b)
+        try:
+            hh = HH.build(a.offline, update_fred_ids)
+            if hh:
+                C.write_json('households.json', hh)
+        except Exception as e:
+            log('Z.1', 'households.json', 'FAILED', f'{type(e).__name__}: {e}')
     if run('oil'):
         build_oil(a.offline)
     build_status()

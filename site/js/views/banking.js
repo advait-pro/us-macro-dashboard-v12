@@ -11,7 +11,7 @@ import { tileMap, scale } from './demographics.js';
 import { GRID } from './states.js';
 
 export const SUBS = [['snapshot', 'Snapshot'], ['loans', 'Loans'], ['deposits', 'Deposits and funding'], ['pricing', 'Yields and costs'],
-  ['profit', 'Profitability'], ['rates', 'Deposit rates'], ['cards', 'Credit cards'], ['quality', 'Asset quality'], ['mortgages', 'Mortgages'], ['ib', 'IB details']];
+  ['profit', 'Profitability'], ['rates', 'Deposit rates'], ['cards', 'Credit cards'], ['quality', 'Asset quality'], ['mortgages', 'Mortgages'], ['households', 'Household wealth'], ['ib', 'IB details']];
 
 const SRC = {
   fdic: 'FDIC call reports, all insured banks',
@@ -60,18 +60,19 @@ export async function render(root, params, { setParam, sub }) {
   const fr = (k, scale = 1) => (F[k] || []).map(([d, v]) => [T(d), v * scale]);
   const ny = (page, col) => (b.hhdc?.pages?.[page]?.[col] || []).map(([d, v]) => [T(d), v]);
   const ctx = { b, f, F, q, r, fr, ny, tq, params, setParam };
-  const draw = { snapshot, loans, deposits, pricing, profit, rates, cards, quality, mortgages, ib }[sub] || snapshot;
+  if (sub === 'households') { try { ctx.hh = await load('households.json'); } catch (e) { root.append(failed('Household wealth data', e)); return; } }
+  const draw = { snapshot, loans, deposits, pricing, profit, rates, cards, quality, mortgages, households, ib }[sub] || snapshot;
   const cv = COVERS[sub] || COVERS.snapshot;
   try { const c = cv(ctx); root.append(cover({ ...c, old: [], now: [], scene: SCENE_OF[sub] || 'skyline', seed: (sub || 'x').length * 7 + 3, cap: null })); } catch (e) { console.error(e); }
   draw(root, ctx);
-  root.append(note(`Bank totals are summed from the quarterly call reports of every FDIC-insured bank and savings institution (${(f.banks || []).slice(-1)[0]?.toLocaleString('en-US') || 'about 4,300'} institutions in the latest quarter); dollar figures are not adjusted for inflation. Ratios that use a quarter's income are annualised and divide by the average of the quarter's opening and closing balance. This section is in beta: tell us what is missing or wrong.`));
+  if (sub !== 'households') root.append(note(`Bank totals are summed from the quarterly call reports of every FDIC-insured bank and savings institution (${(f.banks || []).slice(-1)[0]?.toLocaleString('en-US') || 'about 4,300'} institutions in the latest quarter); dollar figures are not adjusted for inflation. Ratios that use a quarter's income are annualised and divide by the average of the quarter's opening and closing balance. This section is in beta: tell us what is missing or wrong.`));
 }
 
 
 // ---------------------------------------------------------------- covers: one per sub-tab, its own history behind the title
 const pctYoY = (pts) => { const a = lastV(pts), b2 = a && ago(pts, a[0], 12); return a && b2 ? ((a[1] / b2[1]) - 1) * 100 : null; };
 const lastN = (pts, d = 2) => { const a = lastV(pts); return a ? a[1].toFixed(d) : 'n/a'; };
-const SCENE_OF = { snapshot: 'skyline', loans: 'build', deposits: 'reservoir', pricing: 'balance', profit: 'profits', rates: 'savings', cards: 'street', quality: 'storm', mortgages: 'suburb', ib: 'river' };
+const SCENE_OF = { snapshot: 'skyline', loans: 'build', deposits: 'reservoir', pricing: 'balance', profit: 'profits', rates: 'savings', cards: 'street', quality: 'storm', mortgages: 'suburb', households: 'family', ib: 'river' };
 const COVERS = {
   snapshot: ({ q, r }) => ({ kicker: 'Banking · Snapshot', title: ['US banks, ', 'at a glance'],
     sub: `${tn(2)(lastV(q('loans'))[1])} of loans, ${tn(2)(lastV(q('deposits'))[1])} of deposits and a ${lastN(r('nim'))}% net interest margin across every insured bank.`,
@@ -105,6 +106,13 @@ const COVERS = {
     sub: `A new 30-year fixed mortgage costs ${lastN(fr('mort30'))}%; house prices are ${(yoy(fr('hpi_m')).slice(-1)[0]?.[1] ?? 0).toFixed(1)}% higher than a year ago.`,
     cap: 'Behind this text: house prices, mortgage debt and rates, with the 30-year rate in orange.',
     old: [fr('hpi_m'), fr('hpi_q'), fr('mtg_debt'), fr('h8_resid'), fr('h8_heloc')], now: fr('mort30') }),
+  households: ({ hh }) => {
+    const tq = hh.quarters.map(T), n = tq.length - 1, S = (a) => tq.map((t, i) => [t, a[i]]).filter((p) => p[1] != null);
+    const st = hh.assets.find((a) => a.key === 'stocks');
+    return { kicker: 'Banking · Household wealth', title: ['What American households ', 'own and owe'],
+      sub: `${tn(1)(hh.networth[n])} of net worth in ${yrQ(tq[n])}. Stocks held directly are ${((st.values[n] / hh.total_assets[n]) * 100).toFixed(0)}% of household assets, up from ${((st.values[tq.findIndex((t) => new Date(t).getUTCFullYear() === 1990)] / hh.total_assets[tq.findIndex((t) => new Date(t).getUTCFullYear() === 1990)]) * 100).toFixed(0)}% in 1990.`,
+      cap: 'Behind this text: every kind of household asset since 1952, with net worth in orange.', old: hh.assets.map((a) => S(a.values)), now: S(hh.networth) };
+  },
   ib: ({ b }) => {
     const I = b.ib?.banks || {};
     const pts = (bk) => (I[bk]?.series?.adv || []).map(([y, v]) => {
@@ -121,14 +129,14 @@ const COVERS = {
 const lastV = (pts) => (pts.length ? pts[pts.length - 1] : null);
 const ago = (pts, t, months) => at(pts, t - (months / 12) * 365.25 * 864e5 + 10 * 864e5);
 const sinceTxt = (v, p, f, unit = '') => (p == null ? null : `${sg(2)(v - p).replace(/\.?0+$/, '')}${unit}`);
-function cell(label, pts, { f, chg = 'pts', months = 12, word = 'a year', when = 'q', dec = 2 }) {
+function cell(label, pts, { f, chg = 'pts', months = 12, word = 'a year', when = 'q', dec = 2, unit = ' pts' }) {
   const l = lastV(pts);
   if (!l) return readingCell({ label, value: 'n/a' });
   const p = ago(pts, l[0], months);
   let txt = null, delta = null;
   if (p && Math.abs(p[0] - (l[0] - (months / 12) * 365.25 * 864e5)) < 45 * 864e5) {
     delta = l[1] - p[1];
-    txt = chg === 'pct' ? `${sg(1)((l[1] / p[1] - 1) * 100)}% in ${word}` : `${sg(dec)(delta)} pts in ${word}`;
+    txt = chg === 'pct' ? `${sg(1)((l[1] / p[1] - 1) * 100)}% in ${word}` : `${sg(dec)(delta)}${unit} in ${word}`;
   }
   return readingCell({ label, value: f(l[1]), delta, deltaText: txt, when: when === 'q' ? yrQ(l[0]) : when === 'm' ? fmt.month(l[0]) : fmt.date(l[0]) });
 }
@@ -809,4 +817,104 @@ function ib(root, ctx) {
   root.querySelectorAll('.panel.hero-chart .panel-head h3').forEach((h3) => h3.before(h('span', { class: 'kicker' }, 'Banking · IB details')));
   root.querySelectorAll('.reading').forEach((n) => countUp(n));
   legendHighlight(root);
+}
+
+// ---------------------------------------------------------------- household wealth (Fed Z.1, table B.101)
+function households(root, ctx) {
+  const { hh, params, setParam } = ctx;
+  const tq = hh.quarters.map(T), n = tq.length - 1;
+  const S = (a) => tq.map((t, i) => [t, a[i]]).filter((p) => p[1] != null);
+  const ratio = (a, b2, k = 100) => S(a.map((v, i) => (v != null && b2[i] ? (v / b2[i]) * k : null)));
+  const A = hh.assets, byKey = Object.fromEntries(A.map((a) => [a.key, a]));
+  const col = Object.fromEntries(A.map((a, i) => [a.key, P[i % P.length]]));
+  const yearOf = (t) => new Date(t).getUTCFullYear();
+  const qOf = (t) => Math.floor(new Date(t).getUTCMonth() / 3) + 1;
+  // one observation a year: the fourth quarter, and the latest quarter if the year is not finished
+  const yearIdx = new Map();
+  tq.forEach((t, i) => { if (qOf(t) === 4) yearIdx.set(String(yearOf(t)), i); });
+  const latestLabel = qOf(tq[n]) === 4 ? String(yearOf(tq[n])) : yrQ(tq[n]);
+  if (qOf(tq[n]) !== 4) yearIdx.set(latestLabel, n);
+  const eqShare = ratio(hh.equity_all, hh.fin);
+  const sav = (hh.saving_rate || []).map(([d, v]) => [T(d), v]);
+
+  root.append(panels(3,
+    cell('Household net worth', S(hh.networth), { f: tn(1), chg: 'pct' }),
+    cell('Net worth as a multiple of a year\'s disposable income', S(hh.nw_dpi.map((v) => (v == null ? null : v / 100))), { f: (v) => `${v.toFixed(2)}×`, dec: 2, unit: '×' }),
+    cell('Debt as a share of household assets (calculated)', ratio(hh.total_liabs, hh.total_assets), { f: pc(1), dec: 1 }),
+    cell('Real estate as a share of assets (calculated)', ratio(byKey.realestate.values, hh.total_assets), { f: pc(1), dec: 1 }),
+    cell('Stocks owned directly and through funds and pensions, share of financial assets (calculated)', eqShare, { f: pc(1), dec: 1 }),
+    cell('Personal saving rate, share of disposable income', sav, { f: pc(1), when: 'm', dec: 1 })));
+
+  // observations written from the data
+  const i90 = yearIdx.get('1990'), i00 = yearIdx.get('2000');
+  const sh = (k, i) => (byKey[k].values[i] / hh.total_assets[i]) * 100;
+  const moves = A.filter((a) => a.key !== 'other').map((a) => ({ a, d: sh(a.key, n) - sh(a.key, i90) })).sort((x, y) => y.d - x.d);
+  const eqPeak = eqShare.reduce((m, p) => (p[1] > m[1] ? p : m), eqShare[0]);
+  const lastSav = last(sav);
+  const avgSav = (from, to) => { const xs = sav.filter(([t]) => yearOf(t) >= from && yearOf(t) <= to).map((p) => p[1]); return xs.reduce((a2, c) => a2 + c, 0) / (xs.length || 1); };
+  const atPeak = Math.abs(last(eqShare)[0] - eqPeak[0]) < 100 * 864e5;
+  root.append(...section('What the numbers say', 'Written from the latest data each time the page updates.', bullet([
+    `Households and nonprofits hold ${tn(1)(hh.total_assets[n])} of assets against ${tn(1)(hh.total_liabs[n])} of debt, leaving ${tn(1)(hh.networth[n])} of net worth in ${yrQ(tq[n])}, against ${tn(1)(hh.networth[i90])} at the end of 1990 (not adjusted for inflation).`,
+    `Since 1990 the biggest gain in share has been ${moves[0].a.name.toLowerCase()} (${sg(1)(moves[0].d)} pts, to ${sh(moves[0].a.key, n).toFixed(1)}% of assets); the biggest fall has been ${moves[moves.length - 1].a.name.toLowerCase()} (${sg(1)(moves[moves.length - 1].d)} pts).`,
+    `Counting shares held through mutual funds and retirement plans, stocks are ${last(eqShare)[1].toFixed(1)}% of household financial assets, ${atPeak ? 'the highest since the series began in 1952' : `against a peak of ${eqPeak[1].toFixed(1)}% in ${yrQ(eqPeak[0])}`}; the share was ${(eqShare.find(([t]) => t === tq[i00])?.[1] ?? 0).toFixed(1)}% at the end of 2000, after the dot-com peak.`,
+    lastSav ? `Households saved ${lastSav[1].toFixed(1)}% of disposable income in ${fmt.month(lastSav[0])}, against an average of ${avgSav(2010, 2019).toFixed(1)}% in the 2010s and ${avgSav(1990, 1999).toFixed(1)}% in the 1990s.` : null,
+  ])));
+
+  // asset mix, a bar for each year
+  let mode = params.get('m') === 'usd' ? 'usd' : 'share';
+  let span = params.get('y') === 'all' ? 'all' : '1990';
+  const mixP = panel('What households own, by kind of asset', 'Federal Reserve Z.1, table B.101, via FRED; fourth quarter of each year');
+  mixP.head.after(legend(A.map((a) => ({ name: a.name, color: col[a.key], box: true }))));
+  mixP.body.classList.add('tall');
+  const drawMix = () => {
+    const cats = [...yearIdx.keys()].filter((y) => (span === 'all' ? (+y.slice(-4) % 5 === 0 || y === latestLabel) : +y.slice(-4) >= 1990));
+    barChart(mixP.body, { cats, stacked: true, label: 'Household assets by kind',
+      yFmt: mode === 'share' ? pc(0) : (v) => `$${v.toFixed(0)}T`,
+      series: A.map((a) => ({ name: a.name, color: col[a.key], values: Object.fromEntries(cats.map((y) => { const i = yearIdx.get(y); return [y, mode === 'share' ? (a.values[i] / hh.total_assets[i]) * 99.999 : a.values[i] / 1000]; })) })) }); // 99.999: rounding must not push the stack past 100%
+  };
+  root.append(controls(
+    control('Show', seg([['share', 'Share of assets'], ['usd', '$ trillions']], mode, (v) => { mode = v; setParam('m', v === 'share' ? null : v); drawMix(); }, 'Show')),
+    control('Years', seg([['1990', 'Each year since 1990'], ['all', 'Every 5 years since 1955']], span, (v) => { span = v; setParam('y', v === '1990' ? null : v); drawMix(); }, 'Years'))));
+  root.append(panels(1, mixP.node));
+  drawMix();
+
+  // then and now
+  const years = [...yearIdx.keys()].filter((y) => y !== latestLabel);
+  let base = params.get('b') && yearIdx.has(params.get('b')) ? params.get('b') : '1990';
+  const cmpBox = h('div');
+  const drawCmp = () => {
+    const i0 = yearIdx.get(base), yrs = (tq[n] - tq[i0]) / (365.25 * 864e5);
+    const rows = A.map((a) => ({ a, v0: a.values[i0], v1: a.values[n], s0: sh(a.key, i0), s1: sh(a.key, n) }));
+    cmpBox.replaceChildren(table([
+      { label: 'Asset', get: (x) => h('span', { class: 'swname' }, h('i', { class: 'sw', style: `background:${col[x.a.key]}` }), x.a.name) },
+      { label: `Share ${base}`, num: true, get: (x) => pc(1)(x.s0) },
+      { label: `Share ${latestLabel}`, num: true, get: (x) => pc(1)(x.s1) },
+      { label: 'Change', num: true, get: (x) => `${sg(1)(x.s1 - x.s0)} pts`, tone: (x) => (x.s1 - x.s0 > 0.5 ? 'up' : x.s1 - x.s0 < -0.5 ? 'down' : '') },
+      { label: `$ ${base}`, num: true, get: (x) => tn(2)(x.v0) },
+      { label: `$ ${latestLabel}`, num: true, get: (x) => tn(2)(x.v1) },
+      { label: 'Growth a year', num: true, get: (x) => (x.v0 > 0 ? `${sg(1)(((x.v1 / x.v0) ** (1 / yrs) - 1) * 100)}%` : 'n/a') },
+    ], rows.sort((x, y) => y.s1 - x.s1)));
+  };
+  root.append(...section('Then and now', 'Pick a year to compare with the latest quarter. Shares are calculated; dollars are not adjusted for inflation.',
+    controls(control('Compare with', select(years.slice().reverse().map((y) => [y, y]), base, (v) => { base = v; setParam('b', v === '1990' ? null : v); drawCmp(); }, 'Compare with'))), cmpBox));
+  drawCmp();
+
+  // over time
+  const g = chartGrid([
+    { title: 'Net worth, $ trillions', src: 'Federal Reserve Z.1, B.101, via FRED', freq: 'q', yFmt: (v) => `$${v.toFixed(0)}T`, tipFmt: (v) => `$${v.toFixed(1)}T`, series: [
+      { name: 'Net worth', color: C.s1, points: S(hh.networth).map(([t, v]) => [t, v / 1000]) }] },
+    { title: 'Net worth as a multiple of disposable income', src: 'Federal Reserve Z.1, B.101, via FRED', freq: 'q', yFmt: (v) => `${v.toFixed(1)}×`, tipFmt: (v) => `${v.toFixed(2)}×`, series: [
+      { name: 'Net worth ÷ disposable income', color: C.accent, points: S(hh.nw_dpi).map(([t, v]) => [t, v / 100]) }] },
+    { title: 'Household debt by kind, $ trillions', src: 'Federal Reserve Z.1, B.101, via FRED; other debts are calculated', freq: 'q', yFmt: (v) => `$${v.toFixed(0)}T`, tipFmt: (v) => `$${v.toFixed(2)}T`, series:
+      hh.liabs.map((l, i) => ({ name: l.name, color: [C.s1, C.accent, C.ok][i % 3], points: S(l.values).map(([t, v]) => [t, v / 1000]) })) },
+    { title: 'Debt as a share of assets, % (calculated)', src: 'Federal Reserve Z.1, B.101, via FRED', freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
+      { name: 'Liabilities ÷ assets', color: C.bad, points: ratio(hh.total_liabs, hh.total_assets) }] },
+    { title: 'Stocks as a share of financial assets, % (calculated)', src: 'Federal Reserve Z.1, B.101 and B.101.e, via FRED', freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
+      { name: 'Directly and indirectly held', color: C.s1, points: eqShare },
+      { name: 'Held directly', color: C.accent, points: ratio(byKey.stocks.values, hh.fin) }] },
+    { title: 'Personal saving rate, % of disposable income', src: 'BEA personal income and outlays, via FRED', freq: 'm', yFmt: pc(0), tipFmt: pc(1), series: [
+      { name: 'Saving rate', color: C.ok, points: sav }] },
+  ], null);
+  root.append(...section('Over time', 'Quarterly since 1952, except the saving rate, which is monthly since 1990.'), g.node);
+  root.append(note('Source: Federal Reserve Financial Accounts of the United States (Z.1), table B.101, "Balance sheet of households and nonprofit organizations", read through FRED. Nonprofits such as charities and universities are included because the Fed does not publish them separately every quarter. Real estate, stocks, mutual funds and private business equity are at market value. Pensions and retirement plans cover employer pension entitlements and retirement accounts the Fed counts as pensions; retirement money invested in mutual funds may be counted under mutual funds. Private business equity is owners\' stakes in businesses that are not corporations, such as partnerships and sole proprietorships. "Other assets" and "other debts" are calculated as the total less the lines shown. Dollar figures are not adjusted for inflation.'));
 }
