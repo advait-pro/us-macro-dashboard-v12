@@ -1,11 +1,11 @@
 """Household wealth: what American households (and nonprofits) own and owe, every quarter since 1952.
 
-Source: Federal Reserve Z.1 Financial Accounts of the United States, table B.101 (Balance Sheet of Households
+Source: Federal Reserve Z.1 Financial Accounts of the United States, table S1M.b, formerly B.101 (Households
 and Nonprofit Organizations). FRED does not carry these lines, so they are read from the CSV tables
 published with each release when a new quarter is due and kept in archive/series (files named BOGZ1<code>Q.csv). Values
 are end-of-quarter amounts in $ millions, dated by the first day of the quarter.
 
-The asset mix uses the B.101 lines a saver would recognise. 'Other' is total assets minus the named lines
+The asset mix uses the S1M.b lines a saver would recognise. 'Other' is total assets minus the named lines
 (loans made by households, miscellaneous assets, hedge and private debt fund shares, and nonprofits' own
 equipment and software), so the shares add up to 100%. Shares and the residual are calculated here.
 """
@@ -84,7 +84,7 @@ def _release(codes):
 
 
 def build(offline, fetch=None):
-    """fetch is unused (kept for the caller's signature): FRED does not carry these B.101 lines, so the
+    """fetch is unused (kept for the caller's signature): FRED does not carry these lines, so the
     archive is refreshed from the Fed's release tables when a newer quarter should have been published."""
     codes = [c for _, c, *_ in ASSETS] + [c for _, c, _ in LIABS] + list(TOTALS.values())
     ser = {c: {_q(d): v for d, v in C.read_series(FRED(c)).items() if v is not None} for c in codes}
@@ -124,7 +124,7 @@ def build(offline, fetch=None):
     saving = C.read_series('PSAVERT')  # personal saving rate, archived by the FRED step
     out = {
         'generated': C.now_utc().isoformat(timespec='minutes'),
-        'source': 'Federal Reserve Z.1 Financial Accounts, table B.101 (households and nonprofit organizations); Federal Reserve release tables',
+        'source': 'Federal Reserve Z.1 Financial Accounts, table S1M.b (households and nonprofit organizations); Federal Reserve release tables',
         'quarters': [q.isoformat() for q in qs],
         'assets': assets,
         'liabs': liabs,
