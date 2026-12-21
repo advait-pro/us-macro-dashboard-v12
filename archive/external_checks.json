@@ -1,14 +1,378 @@
 {
-"generated": "2026-12-21T21:29+00:00",
+"generated": "2026-12-21T21:49+00:00",
 "counts": {
-"checked": 181,
-"independent": 122,
-"published": 56,
+"checked": 244,
+"independent": 138,
+"published": 103,
 "recalculated": 3,
-"review": 0,
-"not_run": 52
+"review": 2,
+"not_run": 1
 },
 "checks": [
+{
+"area": "Economy",
+"name": "CPI inflation, % on a year",
+"ours": 4.1666,
+"theirs": 4.1666,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (CPIAUCSL)",
+"level": 2,
+"status": "ok",
+"asof": "2026-05-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-11-01"
+},
+{
+"area": "Economy",
+"name": "Core CPI inflation, % on a year",
+"ours": 2.5658,
+"theirs": 2.5658,
+"gap": -0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (CPILFESL)",
+"level": 2,
+"status": "ok",
+"asof": "2026-06-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-11-01"
+},
+{
+"area": "Economy",
+"name": "PCE inflation, % on a year",
+"ours": 2.8011,
+"theirs": 2.8011,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (PCEPI)",
+"level": 2,
+"status": "ok",
+"asof": "2026-02-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-10-01"
+},
+{
+"area": "Economy",
+"name": "Core PCE inflation, % on a year",
+"ours": 3.0412,
+"theirs": 3.0412,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (PCEPILFE)",
+"level": 2,
+"status": "ok",
+"asof": "2026-06-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-10-01"
+},
+{
+"area": "Economy",
+"name": "Industrial production growth, % on a year",
+"ours": 0.1311,
+"theirs": 0.1311,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (INDPRO)",
+"level": 2,
+"status": "ok",
+"asof": "2026-02-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-11-01"
+},
+{
+"area": "Economy",
+"name": "Consumer credit growth, % on a year",
+"ours": 2.1815,
+"theirs": 2.1815,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (TOTALSL)",
+"level": 2,
+"status": "ok",
+"asof": "2026-03-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-10-01"
+},
+{
+"area": "Economy",
+"name": "Retail sales growth, % on a year",
+"ours": 5.928,
+"theirs": 5.928,
+"gap": -0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (RSAFS)",
+"level": 2,
+"status": "ok",
+"asof": "2026-06-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-11-01"
+},
+{
+"area": "Economy",
+"name": "Real consumption growth, % on a year",
+"ours": 2.7823,
+"theirs": 2.7823,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (PCEC96)",
+"level": 2,
+"status": "ok",
+"asof": "2026-08-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-10-01"
+},
+{
+"area": "Economy",
+"name": "Core capital goods orders growth, % on a year",
+"ours": 3.9739,
+"theirs": 3.9739,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (NEWORDER)",
+"level": 2,
+"status": "ok",
+"asof": "2026-01-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-10-01"
+},
+{
+"area": "Economy",
+"name": "Real disposable income growth, % on a year",
+"ours": 0.9608,
+"theirs": 0.9608,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (DSPIC96)",
+"level": 2,
+"status": "ok",
+"asof": "2026-09-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-10-01"
+},
+{
+"area": "Economy",
+"name": "New vehicle prices, % on a year",
+"ours": 0.7362,
+"theirs": 0.7362,
+"gap": -0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (CUSR0000SETA01)",
+"level": 2,
+"status": "ok",
+"asof": "2026-10-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-11-01"
+},
+{
+"area": "Economy",
+"name": "Used vehicle prices, % on a year",
+"ours": -1.9922,
+"theirs": -1.9922,
+"gap": -0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (CUSR0000SETA02)",
+"level": 2,
+"status": "ok",
+"asof": "2026-05-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-11-01"
+},
+{
+"area": "Economy",
+"name": "Case-Shiller home prices, % on a year",
+"ours": 1.8965,
+"theirs": 1.8965,
+"gap": -0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (CSUSHPINSA)",
+"level": 2,
+"status": "ok",
+"asof": "2026-07-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-09-01"
+},
+{
+"area": "Economy",
+"name": "Hourly earnings growth, % on a year",
+"ours": 3.7265,
+"theirs": 3.7265,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (CES0500000003)",
+"level": 2,
+"status": "ok",
+"asof": "2025-12-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-11-01"
+},
+{
+"area": "Economy",
+"name": "M2 growth, % on a year",
+"ours": 4.4165,
+"theirs": 4.4165,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (M2SL)",
+"level": 2,
+"status": "ok",
+"asof": "2026-03-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-10-01"
+},
+{
+"area": "Economy",
+"name": "Productivity growth, % on a year",
+"ours": 2.2655,
+"theirs": 2.2655,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (OPHNFB)",
+"level": 2,
+"status": "ok",
+"asof": "2025-01-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-07-01"
+},
+{
+"area": "Economy",
+"name": "Employment cost index growth, % on a year",
+"ours": 3.3694,
+"theirs": 3.3694,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (ECIWAG)",
+"level": 2,
+"status": "ok",
+"asof": "2025-01-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-07-01"
+},
+{
+"area": "Economy",
+"name": "Unit labour cost growth, % on a year",
+"ours": 2.1597,
+"theirs": 2.1597,
+"gap": -0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (ULCNFB)",
+"level": 2,
+"status": "ok",
+"asof": "2025-01-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-07-01"
+},
+{
+"area": "Economy",
+"name": "Business investment growth, % on a year",
+"ours": 5.8316,
+"theirs": 5.8316,
+"gap": -0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (PNFIC1)",
+"level": 2,
+"status": "ok",
+"asof": "2025-04-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-07-01"
+},
+{
+"area": "Economy",
+"name": "Nominal GDP growth, % on a year",
+"ours": 5.4526,
+"theirs": 5.4526,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (GDP)",
+"level": 2,
+"status": "ok",
+"asof": "2025-07-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-07-01"
+},
+{
+"area": "Economy",
+"name": "Real GDP growth on a year, % on a year",
+"ours": 2.1916,
+"theirs": 2.1916,
+"gap": 0.0,
+"tol": 0.06,
+"source": "FRED's own percent-change calculation (GDPC1)",
+"level": 2,
+"status": "ok",
+"asof": "2026-04-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-07-01"
+},
+{
+"area": "Economy",
+"name": "Monthly change in payrolls",
+"ours": -17,
+"theirs": -17.0,
+"gap": 0.0,
+"tol": 0.6,
+"source": "FRED's own change calculation (PAYEMS)",
+"level": 2,
+"status": "ok",
+"asof": "2025-12-01",
+"unit": "thousand",
+"note": "worst of 12 dates to 2026-11-01"
+},
+{
+"area": "Economy",
+"name": "Real GDP growth on a year (BEA)",
+"ours": 2.9479,
+"theirs": 2.9,
+"gap": 0.0479,
+"tol": 0.06,
+"source": "BEA, published growth on a year (A191RO1Q156NBEA)",
+"level": 2,
+"status": "ok",
+"asof": "2024-07-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-07-01"
+},
+{
+"area": "Economy",
+"name": "CPI inflation against the headline (unadjusted) rate",
+"ours": 4.1666,
+"theirs": 4.2487,
+"gap": -0.0821,
+"tol": 0.15,
+"source": "BLS public API, unadjusted CPI",
+"level": 2,
+"status": "ok",
+"asof": "2026-05-01",
+"unit": "%",
+"note": "the site uses the seasonally adjusted index; worst of 12 dates to 2026-11-01"
+},
+{
+"area": "Rates",
+"name": "10-year minus 2-year spread",
+"ours": -0.71,
+"theirs": -0.71,
+"gap": -0.0,
+"tol": 0.011,
+"source": "St. Louis Fed, published spread (T10Y2Y)",
+"level": 2,
+"status": "ok",
+"asof": "2023-09-12",
+"unit": "pts",
+"note": "worst of 1000 dates to 2026-12-18"
+},
+{
+"area": "Rates",
+"name": "10-year minus 3-month spread",
+"ours": -1.37,
+"theirs": -1.37,
+"gap": 0.0,
+"tol": 0.011,
+"source": "St. Louis Fed, published spread (T10Y3M)",
+"level": 2,
+"status": "ok",
+"asof": "2023-08-14",
+"unit": "pts",
+"note": "worst of 1000 dates to 2026-12-18"
+},
 {
 "area": "Rates",
 "name": "10-year minus 2-year spread, from the Treasury",
@@ -109,6 +473,62 @@
 },
 {
 "area": "Fiscal",
+"name": "Fiscal-year deficit",
+"ours": 1816.9,
+"theirs": 1832.816,
+"gap": -15.916,
+"tol": 18.3282,
+"source": "OMB budget history (FYFSD)",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "$bn",
+"note": "worst of 12 dates to 2026"
+},
+{
+"area": "Fiscal",
+"name": "Fiscal-year receipts",
+"ours": 4918,
+"theirs": 4918.7356,
+"gap": -0.7356,
+"tol": 24.5937,
+"source": "OMB budget history (FYFR)",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "$bn",
+"note": "worst of 12 dates to 2026"
+},
+{
+"area": "Fiscal",
+"name": "Fiscal-year outlays",
+"ours": 6734.9,
+"theirs": 6751.5516,
+"gap": -16.6516,
+"tol": 33.7578,
+"source": "OMB budget history (FYONET)",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "$bn",
+"note": "worst of 12 dates to 2026"
+},
+{
+"area": "Fiscal",
+"name": "Deficit over 12 months, % of GDP (at each fiscal year end)",
+"ours": 14.4302,
+"theirs": 14.652,
+"gap": -0.2218,
+"tol": 0.35,
+"source": "OMB / St. Louis Fed (FYFSGDA188S)",
+"level": 1,
+"status": "ok",
+"asof": "2020",
+"unit": "%",
+"note": "the site divides by the latest quarter's GDP, OMB by the fiscal year's; worst of 11 dates to 2025"
+},
+{
+"area": "Fiscal",
 "name": "Receipts by category add up to the total",
 "ours": 3315.0,
 "theirs": 3314.89,
@@ -118,6 +538,20 @@
 "level": 3,
 "status": "ok",
 "asof": "2017",
+"unit": "$bn",
+"note": "worst of 10 dates to 2026"
+},
+{
+"area": "Fiscal",
+"name": "Receipts by category, total against OMB",
+"ours": 3419.96,
+"theirs": 3419.955,
+"gap": 0.005,
+"tol": 17.0998,
+"source": "OMB budget history",
+"level": 1,
+"status": "ok",
+"asof": "2020",
 "unit": "$bn",
 "note": "worst of 10 dates to 2026"
 },
@@ -134,6 +568,90 @@
 "asof": "2017",
 "unit": "$bn",
 "note": "worst of 10 dates to 2026"
+},
+{
+"area": "Fiscal",
+"name": "Outlays by category, total against OMB",
+"ours": 3980.61,
+"theirs": 3980.6054,
+"gap": 0.0046,
+"tol": 19.903,
+"source": "OMB budget history",
+"level": 1,
+"status": "ok",
+"asof": "2017",
+"unit": "$bn",
+"note": "worst of 10 dates to 2026"
+},
+{
+"area": "Fiscal",
+"name": "Total public debt at quarter ends",
+"ours": 37.6376,
+"theirs": 37.6376,
+"gap": 0.0,
+"tol": 0.0753,
+"source": "Treasury Bulletin via FRED (GFDEBTN)",
+"level": 2,
+"status": "ok",
+"asof": "2025-09-30",
+"unit": "$tn",
+"note": "worst of 12 dates to 2026-09-30"
+},
+{
+"area": "Fiscal",
+"name": "Household debt, % of GDP",
+"ours": 66.5464,
+"theirs": 69.8952,
+"gap": -3.3488,
+"tol": 6,
+"source": "International Monetary Fund (HDTGPDUSQ163N)",
+"level": 1,
+"status": "ok",
+"asof": "2025-10-01",
+"unit": "%",
+"note": "definitions differ slightly; worst of 8 dates to 2026-04-01"
+},
+{
+"area": "Fiscal",
+"name": "Company debt, % of GDP",
+"ours": 46.5685,
+"theirs": 76.1,
+"gap": -29.5315,
+"tol": 35,
+"source": "Bank for International Settlements (QUSNAM770A)",
+"level": 1,
+"status": "ok",
+"asof": "2024-10-01",
+"unit": "%",
+"note": "BIS counts all nonfinancial businesses, the site only corporations, so BIS is higher; worst of 8 dates to 2026-04-01"
+},
+{
+"area": "Fiscal",
+"name": "Federal debt, % of GDP (at each fiscal year end)",
+"ours": 104.9214,
+"theirs": 95.9597,
+"gap": 8.9618,
+"tol": 8,
+"source": "OMB, debt held by the public (FYPUGDA188S)",
+"level": 1,
+"status": "REVIEW",
+"asof": "2024",
+"unit": "%",
+"note": "market debt against debt held by the public; worst of 5 dates to 2025"
+},
+{
+"area": "Fiscal",
+"name": "Stock market value, % of GDP",
+"ours": 150.5664,
+"theirs": 164.894,
+"gap": -14.3276,
+"tol": 45,
+"source": "World Bank, market capitalisation to GDP",
+"level": 1,
+"status": "ok",
+"asof": "2017",
+"unit": "%",
+"note": "the World Bank covers listed companies including financials; worst of 5 dates to 2020"
 },
 {
 "area": "Trade",
@@ -542,6 +1060,20 @@
 "note": "BEA's total includes overseas activity, about 0.6%; worst of 11 dates to 2025"
 },
 {
+"area": "States",
+"name": "State tax receipts, ten largest states",
+"ours": 248.19,
+"theirs": 254.8185,
+"gap": -6.6285,
+"tol": 15.2891,
+"source": "Census Annual Survey of State Tax Collections (a separate survey)",
+"level": 1,
+"status": "ok",
+"asof": "CA 2021",
+"unit": "$bn",
+"note": "worst of 100 dates to WA 2024"
+},
+{
 "area": "Demographics",
 "name": "Population growth",
 "ours": 0.35,
@@ -641,6 +1173,20 @@
 },
 {
 "area": "Demographics",
+"name": "US population (sum of states)",
+"ours": 342294771.0,
+"theirs": 342909000.0,
+"gap": -614229.0,
+"tol": 4114908.0,
+"source": "BEA monthly population, July (POPTHM)",
+"level": 1,
+"status": "ok",
+"asof": "2026",
+"unit": "people",
+"note": "worst of 6 dates to 2026"
+},
+{
+"area": "Demographics",
 "name": "Share aged 65 and over, against the national file",
 "ours": 18.97,
 "theirs": 18.9058,
@@ -694,6 +1240,20 @@
 "asof": "2024",
 "unit": "",
 "note": "worst of 3 dates to 2026"
+},
+{
+"area": "Demographics",
+"name": "State populations, six states",
+"ours": 38904296.0,
+"theirs": 38904296.0,
+"gap": 0.0,
+"tol": 466851.552,
+"source": "Census via FRED (separate release)",
+"level": 2,
+"status": "ok",
+"asof": "CA 2015",
+"unit": "people",
+"note": "worst of 72 dates to WY 2026"
 },
 {
 "area": "Banking",
@@ -862,6 +1422,48 @@
 "asof": "2026-09-30",
 "unit": "%",
 "note": ""
+},
+{
+"area": "Banking",
+"name": "Net interest margin, full years",
+"ours": 3.249,
+"theirs": 3.17,
+"gap": 0.079,
+"tol": 0.25,
+"source": "Federal bank examiners (FFIEC) via FRED (USNIM), to 2020",
+"level": 1,
+"status": "ok",
+"asof": "2017",
+"unit": "%",
+"note": "worst of 5 dates to 2019"
+},
+{
+"area": "Banking",
+"name": "Return on assets, full years",
+"ours": 0.967,
+"theirs": 0.94,
+"gap": 0.027,
+"tol": 0.12,
+"source": "Federal bank examiners (FFIEC) via FRED (USROA), to 2020",
+"level": 1,
+"status": "ok",
+"asof": "2017",
+"unit": "%",
+"note": "worst of 5 dates to 2019"
+},
+{
+"area": "Banking",
+"name": "Return on equity, full years",
+"ours": 8.607,
+"theirs": 8.36,
+"gap": 0.247,
+"tol": 1.0,
+"source": "Federal bank examiners (FFIEC) via FRED (USROE), to 2020",
+"level": 1,
+"status": "ok",
+"asof": "2017",
+"unit": "%",
+"note": "worst of 5 dates to 2019"
 },
 {
 "area": "Banking",
@@ -1045,6 +1647,20 @@
 },
 {
 "area": "Household wealth",
+"name": "Net worth against disposable income",
+"ours": 729.4,
+"theirs": 729.4489,
+"gap": -0.0489,
+"tol": 7.2945,
+"source": "St. Louis Fed (HNONWPDPI)",
+"level": 2,
+"status": "ok",
+"asof": "2023-10-01",
+"unit": "%",
+"note": "worst of 12 dates to 2026-07-01"
+},
+{
+"area": "Household wealth",
 "name": "Home mortgage debt against credit reports",
 "ours": 13029.4,
 "theirs": 12612.0,
@@ -1112,6 +1728,90 @@
 "asof": "2021Q3",
 "unit": "%",
 "note": "worst of 20 dates to 2026Q2"
+},
+{
+"area": "GDP by industry",
+"name": "Manufacturing, share of GDP",
+"ours": 10.5,
+"theirs": 10.55,
+"gap": -0.05,
+"tol": 0.15,
+"source": "BEA via FRED (VAPGDPMA)",
+"level": 2,
+"status": "ok",
+"asof": "2019",
+"unit": "%",
+"note": "worst of 12 dates to 2025"
+},
+{
+"area": "GDP by industry",
+"name": "Mining, share of GDP",
+"ours": 1.4,
+"theirs": 1.35,
+"gap": 0.05,
+"tol": 0.15,
+"source": "BEA via FRED (VAPGDPM)",
+"level": 2,
+"status": "ok",
+"asof": "2019",
+"unit": "%",
+"note": "worst of 12 dates to 2025"
+},
+{
+"area": "GDP by industry",
+"name": "Construction, share of GDP",
+"ours": 4.4,
+"theirs": 4.35,
+"gap": 0.05,
+"tol": 0.15,
+"source": "BEA via FRED (VAPGDPC)",
+"level": 2,
+"status": "ok",
+"asof": "2023",
+"unit": "%",
+"note": "worst of 12 dates to 2025"
+},
+{
+"area": "GDP by industry",
+"name": "Information, share of GDP",
+"ours": 5.1,
+"theirs": 5.175,
+"gap": -0.075,
+"tol": 0.15,
+"source": "BEA via FRED (VAPGDPI)",
+"level": 2,
+"status": "ok",
+"asof": "2017",
+"unit": "%",
+"note": "worst of 12 dates to 2025"
+},
+{
+"area": "GDP by industry",
+"name": "Retail trade, share of GDP",
+"ours": 5.9,
+"theirs": 5.85,
+"gap": 0.05,
+"tol": 0.15,
+"source": "BEA via FRED (VAPGDPR)",
+"level": 2,
+"status": "ok",
+"asof": "2025",
+"unit": "%",
+"note": "worst of 12 dates to 2025"
+},
+{
+"area": "GDP by industry",
+"name": "Wholesale trade, share of GDP",
+"ours": 6.0,
+"theirs": 5.95,
+"gap": 0.05,
+"tol": 0.15,
+"source": "BEA via FRED (VAPGDPW)",
+"level": 2,
+"status": "ok",
+"asof": "2021",
+"unit": "%",
+"note": "worst of 12 dates to 2025"
 },
 {
 "area": "GDP by industry",
@@ -1450,11 +2150,25 @@
 "note": "the S&P 500 covers the 500 largest companies only"
 },
 {
+"area": "US sector mix",
+"name": "Listed companies' net income as % of all US corporate profits",
+"ours": 37.6336,
+"theirs": 62.0,
+"gap": -24.3664,
+"tol": 22,
+"source": "BEA corporate profits after tax (CPATAX)",
+"level": 1,
+"status": "REVIEW",
+"asof": "2020",
+"unit": "%",
+"note": "BEA includes private companies and only US activity; worst of 11 dates to 2025"
+},
+{
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 98.8276,
+"ours": 98.8237,
 "theirs": 100.0,
-"gap": -1.1724,
+"gap": -1.1763,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -1462,6 +2176,132 @@
 "asof": "JPY 2025-12-19",
 "unit": "% of Fed rate",
 "note": "close against noon rate; worst of 51 dates to ZAR 2026-09-21"
+},
+{
+"area": "Global markets",
+"name": "S&P 500: level at the start of the 3 months change",
+"ours": 7764.5642,
+"theirs": 7764.7,
+"gap": -0.1358,
+"tol": 15.5294,
+"source": "SP500 via FRED (index owner)",
+"level": 2,
+"status": "ok",
+"asof": "2026-09-21",
+"unit": "points",
+"note": "FRED has data to 2026-12-18"
+},
+{
+"area": "Global markets",
+"name": "S&P 500: level at the start of the 6 months change",
+"ours": 7472.4555,
+"theirs": 7472.79,
+"gap": -0.3345,
+"tol": 14.9456,
+"source": "SP500 via FRED (index owner)",
+"level": 2,
+"status": "ok",
+"asof": "2026-06-22",
+"unit": "points",
+"note": "FRED has data to 2026-12-18"
+},
+{
+"area": "Global markets",
+"name": "S&P 500: level at the start of the 12 months change",
+"ours": 6834.5206,
+"theirs": 6834.5,
+"gap": 0.0206,
+"tol": 13.669,
+"source": "SP500 via FRED (index owner)",
+"level": 2,
+"status": "ok",
+"asof": "2025-12-19",
+"unit": "points",
+"note": "FRED has data to 2026-12-18"
+},
+{
+"area": "Global markets",
+"name": "Nikkei 225: level at the start of the 3 months change",
+"ours": 65020.802,
+"theirs": 65018.95,
+"gap": 1.852,
+"tol": 130.0379,
+"source": "NIKKEI225 via FRED (index owner)",
+"level": 2,
+"status": "ok",
+"asof": "2026-09-18",
+"unit": "points",
+"note": "FRED has data to 2026-12-18"
+},
+{
+"area": "Global markets",
+"name": "Nikkei 225: level at the start of the 6 months change",
+"ours": 71247.9091,
+"theirs": 71250.06,
+"gap": -2.1509,
+"tol": 142.5001,
+"source": "NIKKEI225 via FRED (index owner)",
+"level": 2,
+"status": "ok",
+"asof": "2026-06-19",
+"unit": "points",
+"note": "FRED has data to 2026-12-18"
+},
+{
+"area": "Global markets",
+"name": "Nikkei 225: level at the start of the 12 months change",
+"ours": 49001.3368,
+"theirs": 49001.5,
+"gap": -0.1632,
+"tol": 98.003,
+"source": "NIKKEI225 via FRED (index owner)",
+"level": 2,
+"status": "ok",
+"asof": "2025-12-18",
+"unit": "points",
+"note": "FRED has data to 2026-12-18"
+},
+{
+"area": "Global markets",
+"name": "Nasdaq Composite: level at the start of the 3 months change",
+"ours": 27121.9428,
+"theirs": 27122.09,
+"gap": -0.1472,
+"tol": 54.2442,
+"source": "NASDAQCOM via FRED (index owner)",
+"level": 2,
+"status": "ok",
+"asof": "2026-09-21",
+"unit": "points",
+"note": "FRED has data to 2026-12-18"
+},
+{
+"area": "Global markets",
+"name": "Nasdaq Composite: level at the start of the 6 months change",
+"ours": 26165.9659,
+"theirs": 26166.6,
+"gap": -0.6341,
+"tol": 52.3332,
+"source": "NASDAQCOM via FRED (index owner)",
+"level": 2,
+"status": "ok",
+"asof": "2026-06-22",
+"unit": "points",
+"note": "FRED has data to 2026-12-18"
+},
+{
+"area": "Global markets",
+"name": "Nasdaq Composite: level at the start of the 12 months change",
+"ours": 23306.5772,
+"theirs": 23307.62,
+"gap": -1.0428,
+"tol": 46.6152,
+"source": "NASDAQCOM via FRED (index owner)",
+"level": 2,
+"status": "ok",
+"asof": "2025-12-19",
+"unit": "points",
+"note": "FRED has data to 2026-12-18"
 },
 {
 "area": "Global markets",
@@ -1578,9 +2418,9 @@
 {
 "area": "Global markets",
 "name": "Eli Lilly: market value against its reported public float",
-"ours": 1235.9,
+"ours": 1236.6,
 "theirs": 807.9,
-"gap": 428.0,
+"gap": 428.7,
 "tol": 1615.8,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1620,9 +2460,9 @@
 {
 "area": "Global markets",
 "name": "Visa: market value against its reported public float",
-"ours": 745.9,
+"ours": 746.2,
 "theirs": 601.1,
-"gap": 144.8,
+"gap": 145.1,
 "tol": 1202.2,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1634,9 +2474,9 @@
 {
 "area": "Global markets",
 "name": "Johnson & Johnson: market value against its reported public float",
-"ours": 612.3,
+"ours": 612.5,
 "theirs": 367.0,
-"gap": 245.3,
+"gap": 245.5,
 "tol": 734.0,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1648,9 +2488,9 @@
 {
 "area": "Global markets",
 "name": "Mastercard: market value against its reported public float",
-"ours": 573.9,
+"ours": 574.1,
 "theirs": 505.0,
-"gap": 68.9,
+"gap": 69.1,
 "tol": 1010.0,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1676,9 +2516,9 @@
 {
 "area": "Global markets",
 "name": "AbbVie: market value against its reported public float",
-"ours": 507.8,
+"ours": 507.9,
 "theirs": 325.1,
-"gap": 182.7,
+"gap": 182.8,
 "tol": 650.2,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1718,9 +2558,9 @@
 {
 "area": "Global markets",
 "name": "Chevron: market value against its reported public float",
-"ours": 401.4,
+"ours": 401.5,
 "theirs": 247.4,
-"gap": 154.0,
+"gap": 154.1,
 "tol": 494.8,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1746,9 +2586,9 @@
 {
 "area": "Global markets",
 "name": "Coca-Cola: market value against its reported public float",
-"ours": 399.0,
+"ours": 399.1,
 "theirs": 300.6,
-"gap": 98.4,
+"gap": 98.5,
 "tol": 601.2,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1760,9 +2600,9 @@
 {
 "area": "Global markets",
 "name": "Oracle: market value against its reported public float",
-"ours": 379.9,
+"ours": 379.8,
 "theirs": 346.8,
-"gap": 33.1,
+"gap": 33.0,
 "tol": 693.6,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1774,9 +2614,9 @@
 {
 "area": "Global markets",
 "name": "GE Aerospace: market value against its reported public float",
-"ours": 360.8,
+"ours": 360.9,
 "theirs": 270.2,
-"gap": 90.6,
+"gap": 90.7,
 "tol": 540.4,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1816,9 +2656,9 @@
 {
 "area": "Global markets",
 "name": "Bank of America: market value against its reported public float",
-"ours": 323.7,
+"ours": 323.6,
 "theirs": 351.9,
-"gap": -28.2,
+"gap": -28.3,
 "tol": 703.8,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1830,9 +2670,9 @@
 {
 "area": "Global markets",
 "name": "UnitedHealth: market value against its reported public float",
-"ours": 312.1,
+"ours": 312.5,
 "theirs": 281.9,
-"gap": 30.2,
+"gap": 30.6,
 "tol": 563.8,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1871,20 +2711,6 @@
 },
 {
 "area": "Global markets",
-"name": "IBM: market value against its reported public float",
-"ours": 266.1,
-"theirs": 274.5,
-"gap": -8.4,
-"tol": 549.0,
-"source": "The company's 10-K, 2025",
-"level": 1,
-"status": "ok",
-"asof": "2026-12-21",
-"unit": "$bn",
-"note": "dates differ and float leaves out insiders; this catches errors of scale"
-},
-{
-"area": "Global markets",
 "name": "Caterpillar: market value against its reported public float",
 "ours": 266.1,
 "theirs": 180.9,
@@ -1899,10 +2725,24 @@
 },
 {
 "area": "Global markets",
+"name": "IBM: market value against its reported public float",
+"ours": 266.0,
+"theirs": 274.5,
+"gap": -8.5,
+"tol": 549.0,
+"source": "The company's 10-K, 2025",
+"level": 1,
+"status": "ok",
+"asof": "2026-12-21",
+"unit": "$bn",
+"note": "dates differ and float leaves out insiders; this catches errors of scale"
+},
+{
+"area": "Global markets",
 "name": "Morgan Stanley: market value against its reported public float",
-"ours": 263.1,
+"ours": 263.2,
 "theirs": 218.0,
-"gap": 45.1,
+"gap": 45.2,
 "tol": 436.0,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1956,9 +2796,9 @@
 {
 "area": "Global markets",
 "name": "Disney: market value against its reported public float",
-"ours": 223.2,
+"ours": 223.3,
 "theirs": 176.6,
-"gap": 46.6,
+"gap": 46.7,
 "tol": 353.2,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -1970,9 +2810,9 @@
 {
 "area": "Global markets",
 "name": "Verizon: market value against its reported public float",
-"ours": 207.9,
+"ours": 208.0,
 "theirs": 182.4,
-"gap": 25.5,
+"gap": 25.6,
 "tol": 364.8,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2110,9 +2950,9 @@
 {
 "area": "Global markets",
 "name": "Boeing: market value against its reported public float",
-"ours": 127.8,
+"ours": 127.7,
 "theirs": 158.3,
-"gap": -30.5,
+"gap": -30.6,
 "tol": 316.6,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2194,9 +3034,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 56.6586,
+"ours": 56.6609,
 "theirs": 56.8,
-"gap": -0.1414,
+"gap": -0.1391,
 "tol": 6.816,
 "source": "EIA spot price",
 "level": 1,
@@ -2208,9 +3048,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.468,
+"ours": 60.4689,
 "theirs": 61.35,
-"gap": -0.882,
+"gap": -0.8811,
 "tol": 7.362,
 "source": "EIA spot price",
 "level": 1,
@@ -2302,6 +3142,48 @@
 "asof": "2026-01-01",
 "unit": "",
 "note": "worst of 12 dates to 2026-09-01"
+},
+{
+"area": "Oil and gas",
+"name": "WTI: monthly average of daily prices",
+"ours": 60.8945,
+"theirs": 60.89,
+"gap": 0.0045,
+"tol": 0.6089,
+"source": "EIA, published monthly average (MCOILWTICO)",
+"level": 2,
+"status": "ok",
+"asof": "2025-10-01",
+"unit": "$",
+"note": "worst of 24 dates to 2026-11-01"
+},
+{
+"area": "Oil and gas",
+"name": "Brent: monthly average of daily prices",
+"ours": 62.5443,
+"theirs": 62.54,
+"gap": 0.0043,
+"tol": 0.6254,
+"source": "EIA, published monthly average (MCOILBRENTEU)",
+"level": 2,
+"status": "ok",
+"asof": "2025-12-01",
+"unit": "$",
+"note": "worst of 24 dates to 2026-11-01"
+},
+{
+"area": "Oil and gas",
+"name": "Henry Hub: monthly average of daily prices",
+"ours": 2.7852,
+"theirs": 2.78,
+"gap": 0.0052,
+"tol": 0.0278,
+"source": "EIA, published monthly average (MHHNGSP)",
+"level": 2,
+"status": "ok",
+"asof": "2026-08-01",
+"unit": "$",
+"note": "worst of 24 dates to 2026-11-01"
 },
 {
 "area": "Oil and gas",
@@ -2558,264 +3440,9 @@
 ],
 "not_run": [
 [
-"growth_rates",
-"check CPIAUCSL",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check CPILFESL",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check PCEPI",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check PCEPILFE",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check INDPRO",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check TOTALSL",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check RSAFS",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check PCEC96",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check NEWORDER",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check DSPIC96",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check CUSR0000SETA01",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check CUSR0000SETA02",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check CSUSHPINSA",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check CES0500000003",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check M2SL",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check OPHNFB",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check ECIWAG",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check ULCNFB",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check PNFIC1",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check GDP",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check GDPC1",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check",
-"no FRED key here"
-],
-[
-"growth_rates",
-"check",
-"no FRED key here"
-],
-[
-"growth_rates",
-"cpi_bls",
-"KeyError: 'series'"
-],
-[
-"rates",
-"check",
-"no FRED key here"
-],
-[
-"rates",
-"check",
-"no FRED key here"
-],
-[
-"fiscal",
-"check",
-"no FRED key here"
-],
-[
-"fiscal",
-"check",
-"no FRED key here"
-],
-[
-"fiscal",
-"check",
-"no FRED key here"
-],
-[
-"fiscal",
-"share",
-"no FRED key here"
-],
-[
-"fiscal",
-"debt",
-"no FRED key here"
-],
-[
-"fiscal",
-"check",
-"no FRED key here"
-],
-[
-"fiscal",
-"check",
-"no FRED key here"
-],
-[
-"fiscal",
-"check",
-"no FRED key here"
-],
-[
-"fiscal",
-"check",
-"no FRED key here"
-],
-[
-"states",
-"taxes",
-"no FRED key here"
-],
-[
-"people",
-"check",
-"no FRED key here"
-],
-[
-"people",
-"state_pop",
-"no FRED key here"
-],
-[
-"banking",
-"hist nim",
-"no FRED key here"
-],
-[
-"banking",
-"hist roa",
-"no FRED key here"
-],
-[
-"banking",
-"hist roe",
-"no FRED key here"
-],
-[
-"households",
-"check",
-"no FRED key here"
-],
-[
-"industry",
-"check 12",
-"no FRED key here"
-],
-[
-"industry",
-"check 6",
-"no FRED key here"
-],
-[
-"industry",
-"check 11",
-"no FRED key here"
-],
-[
-"industry",
-"check 49",
-"no FRED key here"
-],
-[
 "industry",
 "check 54",
-"no FRED key here"
-],
-[
-"industry",
-"check 35",
-"no FRED key here"
-],
-[
-"industry",
-"check 34",
-"no FRED key here"
-],
-[
-"sector_mix",
-"profits",
-"no FRED key here"
-],
-[
-"markets",
-"indexes",
-"no FRED key here"
-],
-[
-"energy",
-"spot",
-"no FRED key here"
+"HTTPError: HTTP Error 400: Bad Request {\"error_code\":400,\"error_message\":\"Bad Request.  The series does not exist.\"}"
 ]
 ],
 "uncovered": [
