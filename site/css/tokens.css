@@ -14,7 +14,7 @@
   --series-ref: oklch(66% 0.012 60);
   --heat-0: oklch(95% 0.015 274); --heat-1: oklch(86% 0.045 274); --heat-2: oklch(74% 0.085 274); --heat-3: oklch(60% 0.12 274); --heat-4: oklch(46% 0.14 274);
   --heat-text-dark: oklch(99% 0.004 80);
-  --shadow-card: 0 1px 2px oklch(20% 0.01 45 / 0.05);
+  --shadow-card: none; /* crisp 1px card edges, no soft shadow */
 }
 [data-theme="dark"] {
   color-scheme: dark;
