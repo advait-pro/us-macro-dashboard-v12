@@ -215,10 +215,10 @@ export function timeChart(container, cfg) {
       if (lo2 !== 0) lo2 -= pad2;
       hi2 += pad2;
       // as many ticks as the left axis, so both line up with the same grid lines
-      const n = ticks.length - 1, step = niceStep((hi2 - lo2) / n);
-      let b = Math.floor(lo2 / step) * step;
-      while (b + n * step < hi2) b += step;
-      if (b > lo2) b -= step;
+      // the n steps must cover lo2..hi2; when the floor of lo2 leaves the top short, move to the next nice step
+      const n = ticks.length - 1;
+      let step = niceStep((hi2 - lo2) / n), b = Math.floor(lo2 / step) * step;
+      for (let k = 0; k < 8 && b + n * step < hi2; k++) { step = niceStep(step * 1.01); b = Math.floor(lo2 / step) * step; }
       ticks2 = Array.from({ length: n + 1 }, (_, i) => b + i * step);
       const a2 = ticks2[0], z2 = ticks2[ticks2.length - 1];
       Y2 = (v) => m.t + (1 - (v - a2) / (z2 - a2)) * (H - m.t - m.b);

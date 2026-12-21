@@ -58,17 +58,53 @@ def fill(text):
             return str(t.year) if f == 'yr' else f'Q{(t.month-1)//3+1} {t.year}' if f == 'q' else f'{MON[t.month-1]} {t.year}'
         return fmt(pick[1], f)
     return RX.sub(rp, text)
+def routes():
+    # view -> set of sub ids, read from the site code, so a link to a page that does not exist is caught
+    js = os.path.join(SITE, '..', 'js')
+    app = open(os.path.join(js, 'app.js')).read()
+    views = re.search(r'const VIEWS = \{([^}]*)\}', app).group(1).replace(' ', '').split(',')
+    out = {}
+    for v in views:
+        f = os.path.join(js, 'views', v + '.js')
+        src = open(f).read() if os.path.exists(f) else ''
+        m = re.search(r'export const SUBS = \[(.*?)\];', src, re.S)
+        out[v] = set(re.findall(r"\['([a-z0-9-]+)',", m.group(1))) if m else set()
+        out[v].add('stories')
+    return out
+
+def check_link(href, R):
+    m = re.match(r'#([a-z]+)(?:\?s=([a-z0-9-]+))?$', href)
+    if not m or m.group(1) not in R or (m.group(2) and m.group(2) not in R[m.group(1)]):
+        missing.append(f'bad link {href}'); return '  !! bad link ' + href
+    return ''
+
 if __name__ == '__main__':
     lib = json.load(open(SITE + 'stories.json'))
+    R = routes()
     for s in lib['stories']:
         if len(sys.argv) > 1 and s['tab'] != sys.argv[1]: continue
-        print(f"\n=== {s['tab']}: {s['title']} ({s['from']}..{s['to']})\n{fill(s['dek'])}")
+        print(f"\n=== {s['tab']}: {s['title']} ({s['from']}..{s['to']}){' [case study]' if s.get('kind') == 'case' else ''}\n{fill(s['dek'])}")
+        if s.get('kind') == 'case':
+            for x in s.get('stats', []): print(f"  STAT {fill(x['value'])} | {fill(x['label'])}")
+            for n, sec in enumerate(s['sections'], 1):
+                print(f"\n  {n:02d} {sec['title']}")
+                for para in sec['body']: print('  ' + fill(para))
+                if sec.get('quote'): print('  > ' + fill(sec['quote']))
+                c = sec.get('chart')
+                if c:
+                    for sr in c['series']:
+                        if sr['id'] not in H['series']: print('  !! series missing', sr['id']); missing.append(sr['id'])
+                    print(f"  [chart {c['from']}..{c['to']}] {fill(c['title'])}\n  NOTICE: {fill(c.get('caption', ''))}{check_link(c['link'][0], R) if c.get('link') else '  !! chart has no full-chart link'}")
+                    if not c.get('link'): missing.append(f"no link: {sec['title']}")
+            print('  SOURCES: ' + fill(s.get('sources', '')))
+            continue
         for sr in s['series']:
             if sr['id'] not in H['series']:
                 print('  !! series missing', sr['id']); missing.append(sr['id'])
+            if sr.get('link'): print(check_link(sr['link'][0], R), end='')
         for c in s['chapters']:
             print(f"\n  [{c['from']}..{c['to']}] {c['title']}\n  {fill(c['text'])}")
     print('\nMISSING:', missing or 'none')
     from collections import Counter
-    print('Stories per tab:', dict(Counter(s['tab'] for s in lib['stories'])), 'total', len(lib['stories']))
+    print('Stories per tab:', dict(Counter(s['tab'] for s in lib['stories'])), 'case studies', sum(1 for s in lib['stories'] if s.get('kind') == 'case'), 'total', len(lib['stories']))
     sys.exit(1 if missing else 0)

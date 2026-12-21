@@ -78,7 +78,7 @@ async function route() {
   }
   try {
     if (sub === 'stories') {
-      root.append(viewHead(TAB_NAMES[view] || view, 'Stories: walks through history drawn from the data on this site. Each chapter marks a period on the chart; the numbers in the text are calculated from the charted data.'));
+      root.append(viewHead(TAB_NAMES[view] || view, 'Case studies: what happened, why, and what the data showed at the time. Every number in the text is calculated from the charts when the page loads; each chart links to its full version on the site.'));
       await renderStories(root, view, params, setParam);
     } else await mod.render(root, params, { setParam, sub, isCurrent: () => token === renderToken });
   } catch (e) {

@@ -18,7 +18,7 @@ import { section, note, seg, control, select, failed } from './ui.js';
 // sections with a Stories sub-tab
 export const TAB_NAMES = { economy: 'Economy', demographics: 'Demographics', states: 'States', fiscal: 'Federal fiscal and debt', external: 'Balance of payments and trade', rates: 'Rates and credit', liquidity: 'Liquidity', energy: 'Energy', markets: 'Global markets', banking: 'Banking and financial services', oilgas: 'Oil and gas' };
 export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas'];
-const COLORS = ['var(--series-1)', 'var(--color-accent)', 'var(--color-ok)', 'var(--color-bad)', 'var(--series-4)', 'var(--color-cool)'];
+const COLORS = ['var(--color-cool)', 'var(--color-accent)', 'var(--color-ok)', 'var(--color-bad)', 'var(--series-4)', 'var(--series-3)'];
 
 const T = (ym) => Date.parse(`${ym.length === 7 ? `${ym}-01` : ym}T00:00:00Z`);
 const ymOf = (t) => new Date(t).toISOString().slice(0, 7);
@@ -97,15 +97,29 @@ export async function renderStories(root, view, params, setParam) {
   if (!list.length) { root.append(note('Stories for this section are being written. Check back soon.')); return; }
   let story = list.find((s) => s.id === params.get('story')) || list[0];
 
+  const missing = [];
+  const onMissing = (m) => { missing.push(m); console.error(`Story value missing: ${m}`); };
   const picker = h('div', { class: 'story-list' }, list.map((s) => h('a', {
     class: 'story-pick', href: `#${view}?s=stories&story=${s.id}`, 'aria-current': s === story ? 'true' : null,
-  }, h('span', { class: 'story-pick-years' }, `${s.from.slice(0, 4)}–${s.to.slice(0, 4)}`), h('span', { class: 'story-pick-title' }, s.title))));
-  root.append(...section(list.length > 1 ? `${list.length} stories` : 'Story', 'Pick a story, then change the years or switch indicators on and off. Click a chapter to zoom the chart to it.', picker));
+  }, h('span', { class: 'story-pick-years' }, `${s.kind === 'case' ? 'Case study · ' : ''}${s.from.slice(0, 4)}–${s.to.slice(0, 4)}`), h('span', { class: 'story-pick-title' }, s.title))));
+  if (list.length > 1) root.append(...section(`${list.length} case studies`, 'Pick one to read.', picker));
+
+  if (story.kind === 'case') {
+    root.append(caseArticle(story, hist, view, onMissing));
+    // the explorer below the essay: every series the essay uses, over the whole period
+    const all = [];
+    // only rates, spreads and % changes share one axis sensibly; levels (jobs, starts, index points) are one click away in the add list
+    for (const sec of story.sections) for (const sr of sec.chart?.series || []) {
+      if (!/^(pct|pp|spct)/.test(sr.fmt || '') || all.some((x) => x.id === sr.id && x.t === sr.t)) continue;
+      const { right, color, ...rest } = sr;
+      all.push({ ...rest, link: sec.chart.link });
+    }
+    story = { ...story, series: all.slice(0, 5), chapters: [] };
+    root.append(...section('Explore the data yourself', 'The rates and percentage changes from this case study on one chart. Change the years, switch lines on and off, or add any other indicator the site carries; one with different units goes on its own axis.'));
+  } else root.append(...section(list.length > 1 ? 'Story' : 'Story', 'Change the years or switch indicators on and off. Click a chapter to zoom the chart to it.'));
 
   const box = h('div', { class: 'story-reader' });
   root.append(box);
-  const missing = [];
-  const onMissing = (m) => { missing.push(m); console.error(`Story value missing: ${m}`); };
 
   // state
   const firstY = 1990, lastY = new Date().getUTCFullYear();
@@ -184,9 +198,62 @@ export async function renderStories(root, view, params, setParam) {
   }
 
   box.append(
-    h('div', { class: 'story-head' }, h('h2', {}, story.title), h('p', { class: 'story-dek' }, fill(story.dek, hist, onMissing))),
+    ...(story.kind === 'case' ? [] : [h('div', { class: 'story-head' }, h('h2', {}, story.title), h('p', { class: 'story-dek' }, fill(story.dek, hist, onMissing)))]),
     ctl, chips, h('div', { class: 'panel' }, legendBox, chartBox, linksBox),
-    chaptersBox,
-    note(`Shaded grey: recessions as dated by the NBER. Shaded orange: the story's chapters. Every figure in the text is calculated from the charted data (monthly averages of daily series) when the page loads. You can add up to four more indicators from the list; they keep their own units. Sources: ${[...new Set(story.series.map((s) => hist.meta?.[s.id]?.s).filter(Boolean))].join('; ')}.${story.note ? ` ${story.note}` : ''}`));
+    ...(story.kind === 'case' ? [] : [chaptersBox]),
+    note(`Shaded grey: recessions as dated by the NBER. ${story.kind === 'case' ? '' : "Shaded orange: the story's chapters. "}Every figure in the text is calculated from the charted data (monthly averages of daily series) when the page loads. You can add up to four more indicators from the list; they keep their own units. Sources: ${[...new Set(story.series.map((s) => hist.meta?.[s.id]?.s).filter(Boolean))].join('; ')}.${story.note ? ` ${story.note}` : ''}`));
   draw();
+}
+
+// ---- Case studies: an essay with key numbers, annotated charts and a takeaway per section ----
+// story.kind = 'case'; fields: kicker, title, dek, stats:[{value, label}], sections:[{title, body:[para], quote?,
+//   chart?:{title, from, to, series:[...as above], notes:[{at:'YYYY-MM', label}], caption, link:[href, text]}}], sources
+function inline(text) {
+  // **bold** in essay text
+  // **bold** and *italic* in essay text
+  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((p) => (p.startsWith('**') ? h('strong', {}, p.slice(2, -2)) : p.length > 2 && p.startsWith('*') && p.endsWith('*') ? h('em', {}, p.slice(1, -1)) : p));
+}
+
+function caseChart(c, hist, onMissing) {
+  const box = h('div', { class: 'chart case-chart' });
+  const pts = (sr) => transform((hist.series?.[sr.id] || []).map(([d, v]) => [T(d), v]), sr.t).map(([t, v]) => [t, v * (sr.scale || 1)]);
+  const left = c.series.filter((x) => !x.right);
+  const pctAxis = (list) => (/^pct/.test(list[0]?.fmt || '') ? (v) => `${Math.abs(v) >= 10 ? v.toFixed(0) : +v.toFixed(1)}%` : (v) => (Math.abs(v) >= 1000 ? fmt.num(v, 0) : `${+v.toFixed(1)}`));
+  const colorOf = (sr, i) => sr.color || COLORS[i % COLORS.length];
+  const rec = [];
+  let st = null;
+  for (const [d, v] of hist.series?.USREC || []) { const t = T(d); if (v >= 1 && st == null) st = t; if (v < 1 && st != null) { rec.push({ t0: st, t1: t, kind: 'recession', label: 'Recession (NBER)' }); st = null; } }
+  const draw = () => timeChart(box, {
+    series: c.series.map((sr, i) => ({ name: sr.name, color: colorOf(sr, i), points: pts(sr), right: !!sr.right && left.length > 0 })),
+    x0: T(c.from), x1: T(c.to) + 27 * 864e5, freq: 'm', label: c.title,
+    yFmt: pctAxis(left.length ? left : c.series), y2Fmt: pctAxis(c.series.filter((x) => x.right)),
+    tipFmt: (v) => (Math.abs(v) >= 1000 ? fmt.num(v, 0) : v.toFixed(2)),
+    notes: (c.notes || []).map((n) => ({ t: T(n.at), label: n.label })), bands: rec,
+  });
+  const wrap = h('figure', { class: 'case-figure' },
+    h('figcaption', { class: 'case-fig-title' }, fill(c.title, hist, onMissing)),
+    legend(c.series.map((sr, i) => ({ name: `${sr.name}${sr.right && left.length ? ' (right axis)' : ''}`, color: colorOf(sr, i) }))),
+    box,
+    c.caption ? h('p', { class: 'case-fig-note' }, h('strong', {}, 'What to notice: '), ...inline(fill(c.caption, hist, onMissing))) : '',
+    h('p', { class: 'case-fig-src' }, `Source: ${[...new Set(c.series.map((sr) => hist.meta?.[sr.id]?.s).filter(Boolean))].join('; ')}. Grey: recessions.`, c.link ? [' ', h('a', { href: c.link[0] }, `${c.link[1]} →`)] : ''));
+  requestAnimationFrame(draw);
+  return wrap;
+}
+
+function caseArticle(story, hist, view, onMissing) {
+  const F = (t) => fill(t, hist, onMissing);
+  const words = [story.dek, ...story.sections.flatMap((x) => x.body)].join(' ').split(/\s+/).length;
+  return h('article', { class: 'case' },
+    h('header', { class: 'case-head' },
+      h('p', { class: 'case-kicker' }, `Case study · ${story.kicker || TAB_NAMES[view] || ''}`),
+      h('h2', { class: 'case-title' }, story.title),
+      h('p', { class: 'case-dek' }, ...inline(F(story.dek))),
+      h('p', { class: 'case-meta' }, `${Math.max(3, Math.round(words / 220))} min read · ${story.from.slice(0, 4)}–${story.to.slice(0, 4)} · figures calculated from the data when the page loads`)),
+    story.stats?.length ? h('div', { class: 'case-stats' }, story.stats.map((x) => h('div', { class: 'case-stat' }, h('span', { class: 'case-stat-v' }, F(x.value)), h('span', { class: 'case-stat-l' }, ...inline(F(x.label)))))) : '',
+    ...story.sections.map((sec, i) => h('section', { class: 'case-sec' },
+      h('h3', {}, h('span', { class: 'case-sec-n' }, String(i + 1).padStart(2, '0')), sec.title),
+      ...sec.body.map((p) => h('p', {}, ...inline(F(p)))),
+      sec.quote ? h('blockquote', { class: 'case-quote' }, ...inline(F(sec.quote))) : '',
+      sec.chart ? caseChart(sec.chart, hist, onMissing) : '')),
+    story.sources ? h('p', { class: 'case-sources' }, h('strong', {}, 'Sources and notes. '), F(story.sources)) : '');
 }
