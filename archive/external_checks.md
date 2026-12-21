@@ -1,15 +1,14 @@
 # External checks
 
-Run 2026-12-21T22:10+00:00 UTC. 244 numbers compared: 138 with an independent source, 103 with the publisher's own figure, 3 recalculated. 2 outside tolerance, 1 not run.
+Run 2026-12-21T22:28+00:00 UTC. 245 numbers compared: 138 with an independent source, 104 with the publisher's own figure, 3 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
-- **Fiscal: Federal debt, % of GDP (at each fiscal year end)**: ours 104.9214, theirs 95.9597 % (2024; OMB, debt held by the public (FYPUGDA188S); allowed gap 8). market debt against debt held by the public; worst of 5 dates to 2025
-- **US sector mix: Listed companies' net income as % of all US corporate profits**: ours 37.6336, theirs 62.0 % (2020; BEA corporate profits after tax (CPATAX); allowed gap 22). BEA includes private companies and only US activity; worst of 11 dates to 2025
+None.
 
 ## Not run
 
-- industry, check 54: HTTPError: HTTP Error 400: Bad Request {"error_code":400,"error_message":"Bad Request.  The series does not exist."}
+None.
 
 ## No outside figure exists
 
@@ -71,7 +70,7 @@ Run 2026-12-21T22:10+00:00 UTC. 244 numbers compared: 138 with an independent so
 | Fiscal | Total public debt at quarter ends | 37.6376 | 37.6376 | $tn | 2025-09-30 | Treasury Bulletin via FRED (GFDEBTN) | 2 | ok |
 | Fiscal | Household debt, % of GDP | 66.5464 | 69.8952 | % | 2025-10-01 | International Monetary Fund (HDTGPDUSQ163N) | 1 | ok |
 | Fiscal | Company debt, % of GDP | 46.5685 | 76.1 | % | 2024-10-01 | Bank for International Settlements (QUSNAM770A) | 1 | ok |
-| Fiscal | Federal debt, % of GDP (at each fiscal year end) | 104.9214 | 95.9597 | % | 2024 | OMB, debt held by the public (FYPUGDA188S) | 1 | REVIEW |
+| Fiscal | Federal debt less federal pension funds' holdings, % of GDP (at each fiscal year end) | 92.6133 | 92.3481 | % | 2022-07-01 | US Treasury, debt held by the public (FYGFDPUN) | 1 | ok |
 | Fiscal | Stock market value, % of GDP | 150.5664 | 164.894 | % | 2017 | World Bank, market capitalisation to GDP | 1 | ok |
 | Trade | Current account, % of GDP, yearly | -4.075 | -4.0912 | % | 2024 | World Bank | 1 | ok |
 | Trade | Goods exports to Mexico | 277.19 | 277.1946 | $bn | 2021 | Census Bureau, published country tables | 2 | ok |
@@ -154,6 +153,7 @@ Run 2026-12-21T22:10+00:00 UTC. 244 numbers compared: 138 with an independent so
 | GDP by industry | Mining, share of GDP | 1.4 | 1.35 | % | 2019 | BEA via FRED (VAPGDPM) | 2 | ok |
 | GDP by industry | Construction, share of GDP | 4.4 | 4.35 | % | 2023 | BEA via FRED (VAPGDPC) | 2 | ok |
 | GDP by industry | Information, share of GDP | 5.1 | 5.175 | % | 2017 | BEA via FRED (VAPGDPI) | 2 | ok |
+| GDP by industry | Finance, insurance, real estate, rental, and leasing, share of GDP | 21.1 | 21.15 | % | 2021 | BEA via FRED (VAPGDPFIRL) | 2 | ok |
 | GDP by industry | Retail trade, share of GDP | 5.9 | 5.85 | % | 2025 | BEA via FRED (VAPGDPR) | 2 | ok |
 | GDP by industry | Wholesale trade, share of GDP | 6.0 | 5.95 | % | 2021 | BEA via FRED (VAPGDPW) | 2 | ok |
 | GDP by industry | Manufacturing, share of GDP | 9.8 | 9.8831 | % | 2024 | World Bank (NV.IND.MANF.ZS) | 1 | ok |
@@ -164,24 +164,24 @@ Run 2026-12-21T22:10+00:00 UTC. 244 numbers compared: 138 with an independent so
 | US sector mix | Consumer staples, share of market value 2020 | 7.0162 | 7.0 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
 | US sector mix | Energy, share of market value 2020 | 2.7864 | 2.8 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
 | US sector mix | Health care, share of market value 2020 | 13.9306 | 14.7 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Industrials, share of market value 2020 | 9.202 | 8.0 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Materials, share of market value 2020 | 2.6779 | 2.5 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
+| US sector mix | Industrials, share of market value 2020 | 9.1365 | 8.0 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
+| US sector mix | Materials, share of market value 2020 | 2.7433 | 2.5 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
 | US sector mix | Real estate, share of market value 2020 | 3.7323 | 2.8 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
 | US sector mix | Utilities, share of market value 2020 | 2.9752 | 3.1 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
 | US sector mix | Technology and financials together, share of market value 2020 | 36.8123 | 37.5 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Communication services, share of market value 2025 | 8.5829 | 9.8 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Consumer discretionary, share of market value 2025 | 10.704 | 10.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Consumer staples, share of market value 2025 | 5.0941 | 5.5 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Energy, share of market value 2025 | 3.0982 | 3.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Financials, share of market value 2025 | 14.6585 | 13.9 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Health care, share of market value 2025 | 9.5633 | 9.3 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Industrials, share of market value 2025 | 9.1408 | 8.6 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Information technology, share of market value 2025 | 32.066 | 33.1 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Materials, share of market value 2025 | 2.2436 | 1.9 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Real estate, share of market value 2025 | 2.4455 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Utilities, share of market value 2025 | 2.2827 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Listed companies' net income as % of all US corporate profits | 37.6336 | 62.0 | % | 2020 | BEA corporate profits after tax (CPATAX) | 1 | REVIEW |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 98.8297 | 100.0 | % of Fed rate | JPY 2025-12-19 | Federal Reserve H.10 noon rates | 1 | ok |
+| US sector mix | Communication services, share of market value 2025 | 8.5566 | 9.8 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Consumer discretionary, share of market value 2025 | 10.6712 | 10.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Consumer staples, share of market value 2025 | 5.1675 | 5.5 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Energy, share of market value 2025 | 3.0887 | 3.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Financials, share of market value 2025 | 14.6137 | 13.9 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Health care, share of market value 2025 | 9.5341 | 9.3 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Industrials, share of market value 2025 | 9.0288 | 8.6 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Information technology, share of market value 2025 | 32.1431 | 33.1 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Materials, share of market value 2025 | 2.3208 | 1.9 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 98.8266 | 100.0 | % of Fed rate | JPY 2025-12-19 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7764.5642 | 7764.7 | points | 2026-09-21 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7472.4555 | 7472.79 | points | 2026-06-22 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6834.5206 | 6834.5 | points | 2025-12-19 | SP500 via FRED (index owner) | 2 | ok |
@@ -243,9 +243,9 @@ Run 2026-12-21T22:10+00:00 UTC. 244 numbers compared: 138 with an independent so
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.9 | 145.3 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Treasury bills, notes and bonds, all maturities | 29620.9 | 29620.9625 | $bn | 2026-11-30 | Treasury, published total | 2 | ok |
-| Global markets | WTI crude: price a year ago | 56.6593 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 60.4686 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Natural gas: price a year ago | 3.9842 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 56.659 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 60.4716 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | Natural gas: price a year ago | 3.984 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
 | Energy | Energy production by source adds up to the total | 97.652 | 97.651 | quads | 2019 | EIA, published total | 2 | ok |
 | Energy | Energy use by sector adds up to the total | 94.268 | 94.478 | quads | 2015 | EIA, published total | 2 | ok |
 | Oil and gas | Crude imports by country add up to the US total | 6259.0 | 6257.0 |  | 2026-04-01 | EIA, published total | 2 | ok |

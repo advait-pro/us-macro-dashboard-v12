@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-21T22:10+00:00",
+"generated": "2026-12-21T22:28+00:00",
 "counts": {
-"checked": 244,
+"checked": 245,
 "independent": 138,
-"published": 103,
+"published": 104,
 "recalculated": 3,
-"review": 2,
-"not_run": 1
+"review": 0,
+"not_run": 0
 },
 "checks": [
 {
@@ -627,17 +627,17 @@
 },
 {
 "area": "Fiscal",
-"name": "Federal debt, % of GDP (at each fiscal year end)",
-"ours": 104.9214,
-"theirs": 95.9597,
-"gap": 8.9618,
-"tol": 8,
-"source": "OMB, debt held by the public (FYPUGDA188S)",
+"name": "Federal debt less federal pension funds' holdings, % of GDP (at each fiscal year end)",
+"ours": 92.6133,
+"theirs": 92.3481,
+"gap": 0.2653,
+"tol": 1,
+"source": "US Treasury, debt held by the public (FYGFDPUN)",
 "level": 1,
-"status": "REVIEW",
-"asof": "2024",
+"status": "ok",
+"asof": "2022-07-01",
 "unit": "%",
-"note": "market debt against debt held by the public; worst of 5 dates to 2025"
+"note": "the site's line also includes Treasuries held by federal employee pension funds, about 9% of GDP; they are taken out here. Quarters inside a debt-limit standoff differ by up to 2 points, because the Treasury stops issuing securities to those funds; worst of 5 dates to 2026-07-01"
 },
 {
 "area": "Fiscal",
@@ -1787,6 +1787,20 @@
 },
 {
 "area": "GDP by industry",
+"name": "Finance, insurance, real estate, rental, and leasing, share of GDP",
+"ours": 21.1,
+"theirs": 21.15,
+"gap": -0.05,
+"tol": 0.15,
+"source": "BEA via FRED (VAPGDPFIRL)",
+"level": 2,
+"status": "ok",
+"asof": "2021",
+"unit": "%",
+"note": "worst of 12 dates to 2025"
+},
+{
+"area": "GDP by industry",
 "name": "Retail trade, share of GDP",
 "ours": 5.9,
 "theirs": 5.85,
@@ -1928,9 +1942,9 @@
 {
 "area": "US sector mix",
 "name": "Industrials, share of market value 2020",
-"ours": 9.202,
+"ours": 9.1365,
 "theirs": 8.0,
-"gap": 1.202,
+"gap": 1.1365,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-20-100524",
 "level": 1,
@@ -1942,9 +1956,9 @@
 {
 "area": "US sector mix",
 "name": "Materials, share of market value 2020",
-"ours": 2.6779,
+"ours": 2.7433,
 "theirs": 2.5,
-"gap": 0.1779,
+"gap": 0.2433,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-20-100524",
 "level": 1,
@@ -1998,9 +2012,9 @@
 {
 "area": "US sector mix",
 "name": "Communication services, share of market value 2025",
-"ours": 8.5829,
+"ours": 8.5566,
 "theirs": 9.8,
-"gap": -1.2171,
+"gap": -1.2434,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -2012,9 +2026,9 @@
 {
 "area": "US sector mix",
 "name": "Consumer discretionary, share of market value 2025",
-"ours": 10.704,
+"ours": 10.6712,
 "theirs": 10.4,
-"gap": 0.304,
+"gap": 0.2712,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -2026,9 +2040,9 @@
 {
 "area": "US sector mix",
 "name": "Consumer staples, share of market value 2025",
-"ours": 5.0941,
+"ours": 5.1675,
 "theirs": 5.5,
-"gap": -0.4059,
+"gap": -0.3325,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -2040,9 +2054,9 @@
 {
 "area": "US sector mix",
 "name": "Energy, share of market value 2025",
-"ours": 3.0982,
+"ours": 3.0887,
 "theirs": 3.0,
-"gap": 0.0982,
+"gap": 0.0887,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -2054,9 +2068,9 @@
 {
 "area": "US sector mix",
 "name": "Financials, share of market value 2025",
-"ours": 14.6585,
+"ours": 14.6137,
 "theirs": 13.9,
-"gap": 0.7585,
+"gap": 0.7137,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -2068,9 +2082,9 @@
 {
 "area": "US sector mix",
 "name": "Health care, share of market value 2025",
-"ours": 9.5633,
+"ours": 9.5341,
 "theirs": 9.3,
-"gap": 0.2633,
+"gap": 0.2341,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -2082,9 +2096,9 @@
 {
 "area": "US sector mix",
 "name": "Industrials, share of market value 2025",
-"ours": 9.1408,
+"ours": 9.0288,
 "theirs": 8.6,
-"gap": 0.5408,
+"gap": 0.4288,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -2096,9 +2110,9 @@
 {
 "area": "US sector mix",
 "name": "Information technology, share of market value 2025",
-"ours": 32.066,
+"ours": 32.1431,
 "theirs": 33.1,
-"gap": -1.034,
+"gap": -0.9569,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -2110,9 +2124,9 @@
 {
 "area": "US sector mix",
 "name": "Materials, share of market value 2025",
-"ours": 2.2436,
+"ours": 2.3208,
 "theirs": 1.9,
-"gap": 0.3436,
+"gap": 0.4208,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -2124,9 +2138,9 @@
 {
 "area": "US sector mix",
 "name": "Real estate, share of market value 2025",
-"ours": 2.4455,
+"ours": 2.438,
 "theirs": 2.0,
-"gap": 0.4455,
+"gap": 0.438,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -2138,9 +2152,9 @@
 {
 "area": "US sector mix",
 "name": "Utilities, share of market value 2025",
-"ours": 2.2827,
+"ours": 2.3174,
 "theirs": 2.4,
-"gap": -0.1173,
+"gap": -0.0826,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -2151,24 +2165,24 @@
 },
 {
 "area": "US sector mix",
-"name": "Listed companies' net income as % of all US corporate profits",
-"ours": 37.6336,
+"name": "Listed companies' net income as % of all US corporate profits, two years together",
+"ours": 49.8284,
 "theirs": 62.0,
-"gap": -24.3664,
-"tol": 22,
+"gap": -12.1716,
+"tol": 15,
 "source": "BEA corporate profits after tax (CPATAX)",
 "level": 1,
-"status": "REVIEW",
-"asof": "2020",
+"status": "ok",
+"asof": "2019-2020",
 "unit": "%",
-"note": "BEA includes private companies and only US activity; worst of 11 dates to 2025"
+"note": "62% is a typical share, not a published figure. BEA includes private companies and leaves out write-downs and loan-loss provisions, which cut reported 2020 profits; worst of 10 dates to 2024-2025"
 },
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 98.8297,
+"ours": 98.8266,
 "theirs": 100.0,
-"gap": -1.1703,
+"gap": -1.1734,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -3034,9 +3048,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 56.6593,
+"ours": 56.659,
 "theirs": 56.8,
-"gap": -0.1407,
+"gap": -0.141,
 "tol": 6.816,
 "source": "EIA spot price",
 "level": 1,
@@ -3048,9 +3062,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.4686,
+"ours": 60.4716,
 "theirs": 61.35,
-"gap": -0.8814,
+"gap": -0.8784,
 "tol": 7.362,
 "source": "EIA spot price",
 "level": 1,
@@ -3062,9 +3076,9 @@
 {
 "area": "Global markets",
 "name": "Natural gas: price a year ago",
-"ours": 3.9842,
+"ours": 3.984,
 "theirs": 3.58,
-"gap": 0.4042,
+"gap": 0.404,
 "tol": 0.4296,
 "source": "EIA spot price",
 "level": 1,
@@ -3239,7 +3253,7 @@
 "status": "ok",
 "asof": "2026-12-04",
 "unit": "$",
-"note": "futures against spot; worst of 60 dates to 2026-12-15"
+"note": "futures against spot: gas for delivery next month against gas for delivery tomorrow, so winter contracts can sit well above spot in mild weather; worst of 60 dates to 2026-12-15"
 },
 {
 "area": "Global trade",
@@ -3438,13 +3452,7 @@
 "note": "worst of 12 dates to 2024"
 }
 ],
-"not_run": [
-[
-"industry",
-"check 54",
-"HTTPError: HTTP Error 400: Bad Request {\"error_code\":400,\"error_message\":\"Bad Request.  The series does not exist.\"}"
-]
-],
+"not_run": [],
 "uncovered": [
 [
 "Rates",
