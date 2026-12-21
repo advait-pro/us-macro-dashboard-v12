@@ -700,3 +700,23 @@ svg .band.chapter.active { opacity: .16; }
 .ov-links b { font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); }
 .ov-links b::after { content: " →"; color: var(--color-accent); }
 .ov-links span { font-size: var(--text-sm); line-height: 1.45; color: var(--color-muted); }
+
+/* world trade map */
+.wmap-box { position: relative; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); overflow: hidden; }
+.wmap-h { margin: var(--space-lg) 0 var(--space-xs); font-size: var(--text-lg); }
+.wmap { display: block; width: 100%; height: auto; }
+.wmap .ctry { fill: color-mix(in oklab, var(--color-ink) 9%, var(--color-paper-2)); stroke: var(--color-paper-2); stroke-width: .5; cursor: pointer; }
+.wmap .ctry:hover { fill: color-mix(in oklab, var(--color-ink) 18%, var(--color-paper-2)); }
+.wmap .ctry.on { fill: color-mix(in oklab, var(--color-accent) 35%, var(--color-paper-2)); }
+.wmap .arc path { fill: none; stroke-linecap: round; opacity: .62; transition: opacity var(--dur-micro); }
+.wmap .arc .run { stroke: var(--color-paper-2); opacity: .75; stroke-dasharray: 2 9; animation: wrun 1.4s linear infinite; pointer-events: none; }
+.wmap .arc .hit { stroke: transparent; opacity: 1; cursor: pointer; }
+.wmap.hl .arc:not(.on) path { opacity: .1; }
+.wmap .arc.on path { opacity: .95; }
+@keyframes wrun { to { stroke-dashoffset: -11; } }
+@media (prefers-reduced-motion: reduce) { .wmap .arc .run { animation: none; } }
+.wmap .dot { cursor: pointer; }
+.wmap .dot circle { stroke: var(--color-paper-2); stroke-width: 1; }
+.ticker + .insights, .panels.cols-3 + .insights { margin-top: var(--space-md); }
+.wmap .lab { font: 500 9.5px var(--font-body); fill: var(--color-ink); paint-order: stroke; stroke: var(--color-paper-2); stroke-width: 2.6px; pointer-events: none; }
+@media (max-width: 40rem) { .wmap-box { overflow-x: auto; } .wmap { width: 760px; max-width: none; } }

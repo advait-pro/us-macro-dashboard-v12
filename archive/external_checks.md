@@ -1,22 +1,59 @@
 # External checks
 
-Run 2026-12-21T21:24+00:00 UTC. 174 numbers compared: 73 with an independent source, 98 with the publisher's own figure, 3 recalculated. 6 outside tolerance, 4 not run.
+Run 2026-12-21T21:19+00:00 UTC. 182 numbers compared: 122 with an independent source, 57 with the publisher's own figure, 3 recalculated. 1 outside tolerance, 46 not run.
 
 ## Outside tolerance
 
-- **Fiscal: Federal debt, % of GDP**: ours 105.4014, theirs 93.8438 % (2021-01-01; OMB, debt held by the public (FYPUGDA188S); allowed gap 8). market debt against debt held by the public; worst of 5 dates to 2025-01-01
-- **Trade: Current account, % of GDP**: ours -3.557, theirs -3.1351 % (2023-10-01; OECD (USAB6BLTT02STSAQ); allowed gap 0.15). worst of 12 dates to 2024-10-01
-- **Demographics: Share aged 65 and over**: ours 17.36, theirs 16.4738 % (2021; World Bank (SP.POP.65UP.TO.ZS, from UN estimates); allowed gap 0.8). worst of 8 dates to 2025
-- **Demographics: People 65+ per 100 of working age**: ours 26.9, theirs 25.1969 % (2021; World Bank (SP.POP.DPND.OL, from UN estimates); allowed gap 1.2). worst of 8 dates to 2025
-- **Banking: Return on assets, history**: ours 0.966, theirs 0.56 % (2020-09-30; Federal bank examiners (FFIEC) via FRED (USROA), to 2020; allowed gap 0.25). FFIEC figures are for the year to date; worst of 20 dates to 2020-09-30
-- **Banking: Return on equity, history**: ours 9.448, theirs 5.31 % (2020-09-30; Federal bank examiners (FFIEC) via FRED (USROE), to 2020; allowed gap 2.0). FFIEC figures are for the year to date; worst of 20 dates to 2020-09-30
+- **Oil and gas: Crude output by state adds up to the US total**: ours 13489.0, theirs 13991.0 thousand b/d (2026-09-01; EIA, published total; allowed gap 139.91). worst of 12 dates to 2026-09-01
 
 ## Not run
 
-- industry, fred_shares: HTTPError: HTTP Error 400: Bad Request {"error_code":400,"error_message":"Bad Request.  The series does not exist."}
-- sector_mix, profits: KeyError: 'ni'
-- sector_mix, caps: TimeoutError: The read operation timed out
-- markets, caps: SiteSkipped: api.nasdaq.com did not answer earlier in this run
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- growth_rates, check: no FRED key here
+- rates, check: no FRED key here
+- rates, check: no FRED key here
+- fiscal, check: no FRED key here
+- fiscal, check: no FRED key here
+- fiscal, check: no FRED key here
+- fiscal, share: no FRED key here
+- fiscal, debt: no FRED key here
+- fiscal, check: no FRED key here
+- fiscal, check: no FRED key here
+- fiscal, check: no FRED key here
+- fiscal, check: no FRED key here
+- external, check: no FRED key here
+- states, taxes: no FRED key here
+- people, check: no FRED key here
+- people, state_pop: no FRED key here
+- banking, hist: no FRED key here
+- banking, hist: no FRED key here
+- banking, hist: no FRED key here
+- households, check: no FRED key here
+- industry, fred_shares: no FRED key here
+- sector_mix, profits: no FRED key here
+- markets, indexes: no FRED key here
+- energy, spot: no FRED key here
 
 ## No outside figure exists
 
@@ -34,53 +71,16 @@ Run 2026-12-21T21:24+00:00 UTC. 174 numbers compared: 73 with an independent sou
 
 | Area | Number | Ours | Theirs | Unit | Date | Source | Level | Result |
 |---|---|---|---|---|---|---|---|---|
-| Economy | CPI inflation, % on a year | 4.1666 | 4.1666 | % | 2026-05-01 | FRED's own percent-change calculation (CPIAUCSL) | 2 | ok |
-| Economy | Core CPI inflation, % on a year | 2.5658 | 2.5658 | % | 2026-06-01 | FRED's own percent-change calculation (CPILFESL) | 2 | ok |
-| Economy | PCE inflation, % on a year | 2.8011 | 2.8011 | % | 2026-02-01 | FRED's own percent-change calculation (PCEPI) | 2 | ok |
-| Economy | Core PCE inflation, % on a year | 3.0412 | 3.0412 | % | 2026-06-01 | FRED's own percent-change calculation (PCEPILFE) | 2 | ok |
-| Economy | Industrial production growth, % on a year | 0.1311 | 0.1311 | % | 2026-02-01 | FRED's own percent-change calculation (INDPRO) | 2 | ok |
-| Economy | Consumer credit growth, % on a year | 2.1815 | 2.1815 | % | 2026-03-01 | FRED's own percent-change calculation (TOTALSL) | 2 | ok |
-| Economy | Retail sales growth, % on a year | 5.928 | 5.928 | % | 2026-06-01 | FRED's own percent-change calculation (RSAFS) | 2 | ok |
-| Economy | Real consumption growth, % on a year | 2.7823 | 2.7823 | % | 2026-08-01 | FRED's own percent-change calculation (PCEC96) | 2 | ok |
-| Economy | Core capital goods orders growth, % on a year | 3.9739 | 3.9739 | % | 2026-01-01 | FRED's own percent-change calculation (NEWORDER) | 2 | ok |
-| Economy | Real disposable income growth, % on a year | 0.9608 | 0.9608 | % | 2026-09-01 | FRED's own percent-change calculation (DSPIC96) | 2 | ok |
-| Economy | New vehicle prices, % on a year | 0.7362 | 0.7362 | % | 2026-10-01 | FRED's own percent-change calculation (CUSR0000SETA01) | 2 | ok |
-| Economy | Used vehicle prices, % on a year | -1.9922 | -1.9922 | % | 2026-05-01 | FRED's own percent-change calculation (CUSR0000SETA02) | 2 | ok |
-| Economy | Case-Shiller home prices, % on a year | 1.8965 | 1.8965 | % | 2026-07-01 | FRED's own percent-change calculation (CSUSHPINSA) | 2 | ok |
-| Economy | Hourly earnings growth, % on a year | 3.7265 | 3.7265 | % | 2025-12-01 | FRED's own percent-change calculation (CES0500000003) | 2 | ok |
-| Economy | M2 growth, % on a year | 4.4165 | 4.4165 | % | 2026-03-01 | FRED's own percent-change calculation (M2SL) | 2 | ok |
-| Economy | Productivity growth, % on a year | 2.2655 | 2.2655 | % | 2025-01-01 | FRED's own percent-change calculation (OPHNFB) | 2 | ok |
-| Economy | Employment cost index growth, % on a year | 3.3694 | 3.3694 | % | 2025-01-01 | FRED's own percent-change calculation (ECIWAG) | 2 | ok |
-| Economy | Unit labour cost growth, % on a year | 2.1597 | 2.1597 | % | 2025-01-01 | FRED's own percent-change calculation (ULCNFB) | 2 | ok |
-| Economy | Business investment growth, % on a year | 5.8316 | 5.8316 | % | 2025-04-01 | FRED's own percent-change calculation (PNFIC1) | 2 | ok |
-| Economy | Nominal GDP growth, % on a year | 5.4526 | 5.4526 | % | 2025-07-01 | FRED's own percent-change calculation (GDP) | 2 | ok |
-| Economy | Real GDP growth on a year, % on a year | 2.1916 | 2.1916 | % | 2026-04-01 | FRED's own percent-change calculation (GDPC1) | 2 | ok |
-| Economy | Monthly change in payrolls | -17 | -17.0 | thousand | 2025-12-01 | FRED's own change calculation (PAYEMS) | 2 | ok |
-| Economy | Real GDP growth on a year (BEA) | 2.9479 | 2.9 | % | 2024-07-01 | BEA, published growth on a year (A191RO1Q156NBEA) | 2 | ok |
 | Economy | CPI inflation against the headline (unadjusted) rate | 4.1666 | 4.2487 | % | 2026-05-01 | BLS public API, unadjusted CPI | 2 | ok |
-| Rates | 10-year minus 2-year spread | -0.71 | -0.71 | pts | 2023-09-12 | St. Louis Fed, published spread (T10Y2Y) | 2 | ok |
-| Rates | 10-year minus 3-month spread | -1.37 | -1.37 | pts | 2023-08-14 | St. Louis Fed, published spread (T10Y3M) | 2 | ok |
-| Rates | 10-year minus 2-year spread, from the Treasury | 0.49 | 0.49 | pts | 2025-05-15 | US Treasury daily par yields | 2 | ok |
-| Rates | 10-year minus 3-month spread, from the Treasury | 0.07 | 0.07 | pts | 2025-05-15 | US Treasury daily par yields | 2 | ok |
+| Rates | 10-year minus 2-year spread, from the Treasury | 0.48 | 0.48 | pts | 2025-05-14 | US Treasury daily par yields | 2 | ok |
+| Rates | 10-year minus 3-month spread, from the Treasury | 0.12 | 0.12 | pts | 2025-05-14 | US Treasury daily par yields | 2 | ok |
 | Economy | Median Fed funds dot, 2026 | 4.125 | 4.1 | % | 20261209 | Federal Reserve, published median in the projections table | 2 | ok |
 | Economy | Median Fed funds dot, 2027 | 4.625 | 4.6 | % | 20261209 | Federal Reserve, published median in the projections table | 2 | ok |
 | Economy | Median Fed funds dot, 2028 | 4.125 | 4.1 | % | 20261209 | Federal Reserve, published median in the projections table | 2 | ok |
 | Economy | Median Fed funds dot, 2029 | 3.625 | 3.6 | % | 20261209 | Federal Reserve, published median in the projections table | 2 | ok |
 | Economy | Median Fed funds dot, longer run | 3.4375 | 3.4 | % | 20261209 | Federal Reserve, published median in the projections table | 2 | ok |
-| Fiscal | Fiscal-year deficit | 1816.9 | 1832.816 | $bn | 2024 | OMB budget history (FYFSD) | 1 | ok |
-| Fiscal | Fiscal-year receipts | 4918 | 4918.7356 | $bn | 2024 | OMB budget history (FYFR) | 1 | ok |
-| Fiscal | Fiscal-year outlays | 6734.9 | 6751.5516 | $bn | 2024 | OMB budget history (FYONET) | 1 | ok |
-| Fiscal | Deficit over 12 months, % of GDP (at each fiscal year end) | 14.4302 | 14.652 | % | 2020 | OMB / St. Louis Fed (FYFSGDA188S) | 1 | ok |
 | Fiscal | Receipts by category add up to the total | 3315.0 | 3314.89 | $bn | 2017 | Treasury Monthly Statement totals | 3 | ok |
-| Fiscal | Receipts by category, total against OMB | 3419.96 | 3419.955 | $bn | 2020 | OMB budget history | 1 | ok |
 | Fiscal | Outlays by category add up to the total | 3980.7 | 3980.61 | $bn | 2017 | Treasury Monthly Statement totals | 3 | ok |
-| Fiscal | Outlays by category, total against OMB | 3980.61 | 3980.6054 | $bn | 2017 | OMB budget history | 1 | ok |
-| Fiscal | Total public debt at quarter ends | 37.6376 | 37.6376 | $tn | 2025-09-30 | Treasury Bulletin via FRED (GFDEBTN) | 2 | ok |
-| Fiscal | Household debt, % of GDP | 66.5464 | 69.8952 | % | 2025-10-01 | International Monetary Fund (HDTGPDUSQ163N) | 1 | ok |
-| Fiscal | Company debt, % of GDP | 46.5685 | 76.1 | % | 2024-10-01 | Bank for International Settlements (QUSNAM770A) | 1 | ok |
-| Fiscal | Federal debt, % of GDP | 105.4014 | 93.8438 | % | 2021-01-01 | OMB, debt held by the public (FYPUGDA188S) | 1 | REVIEW |
-| Fiscal | Stock market value, % of GDP | 150.5664 | 164.894 | % | 2017 | World Bank, market capitalisation to GDP | 1 | ok |
-| Trade | Current account, % of GDP | -3.557 | -3.1351 | % | 2023-10-01 | OECD (USAB6BLTT02STSAQ) | 1 | REVIEW |
 | Trade | Current account, % of GDP, yearly | -4.075 | -4.0912 | % | 2024 | World Bank | 1 | ok |
 | Trade | Goods exports to Mexico | 277.19 | 277.1946 | $bn | 2021 | Census Bureau, published country tables | 2 | ok |
 | Trade | Goods imports from Mexico | 452.01 | 452.015 | $bn | 2022 | Census Bureau, published country tables | 2 | ok |
@@ -110,17 +110,17 @@ Run 2026-12-21T21:24+00:00 UTC. 174 numbers compared: 73 with an independent sou
 | States | State GDP, every state and year | 31.2 | 31.1524 | $bn | Vermont 2015 | BEA regional accounts, direct download | 2 | ok |
 | States | State share of US GDP, every state and year | 14.4796 | 14.3916 | pts | California 2020 | BEA state GDP over BEA's US total | 2 | ok |
 | States | Sum of state GDP | 18183.2 | 18295.019 | $bn | 2015 | BEA, published US total | 2 | ok |
-| States | State tax receipts, ten largest states | 248.19 | 254.8185 | $bn | CA 2021 | Census Annual Survey of State Tax Collections (a separate survey) | 1 | ok |
 | Demographics | Population growth | 0.35 | 0.4085 | % | 2020 | World Bank (SP.POP.GROW, from UN estimates) | 1 | ok |
-| Demographics | Share aged 65 and over | 17.36 | 16.4738 | % | 2021 | World Bank (SP.POP.65UP.TO.ZS, from UN estimates) | 1 | REVIEW |
+| Demographics | Share aged 65 and over | 17.36 | 16.4738 | % | 2021 | World Bank (SP.POP.65UP.TO.ZS, from UN estimates) | 1 | ok |
 | Demographics | Share under 15 | 17.29 | 17.099 | % | 2025 | World Bank (SP.POP.0014.TO.ZS, from UN estimates) | 1 | ok |
 | Demographics | Working-age share | 64.5 | 65.3801 | % | 2021 | World Bank (SP.POP.1564.TO.ZS, from UN estimates) | 1 | ok |
-| Demographics | People 65+ per 100 of working age | 26.9 | 25.1969 | % | 2021 | World Bank (SP.POP.DPND.OL, from UN estimates) | 1 | REVIEW |
+| Demographics | People 65+ per 100 of working age | 26.9 | 25.1969 | % | 2021 | World Bank (SP.POP.DPND.OL, from UN estimates) | 1 | ok |
 | Demographics | Birth rate per 1,000 | 12.0 | 11.8 | % | 2017 | World Bank (SP.DYN.CBRT.IN, from UN estimates) | 1 | ok |
 | Demographics | Population density, people per square mile | 94.5 | 94.5673 |  | 2022 | World Bank (EN.POP.DNST) | 1 | ok |
-| Demographics | US population (sum of states) | 342294771.0 | 342909000.0 | people | 2026 | BEA monthly population, July (POPTHM) | 1 | ok |
+| Demographics | Share aged 65 and over, against the national file | 18.97 | 18.9058 | % | 2025 | Census national estimates (a separate file, all residents) | 2 | ok |
+| Demographics | Share under 15, against the national file | 17.93 | 17.8708 | % | 2022 | Census national estimates (a separate file, all residents) | 2 | ok |
+| Demographics | Working-age share, against the national file | 64.5 | 64.6205 | % | 2021 | Census national estimates (a separate file, all residents) | 2 | ok |
 | Demographics | Births per 1,000 women aged 15 to 44 | 54.1 | 53.9 |  | 2024 | CDC National Vital Statistics, year ending in June | 1 | ok |
-| Demographics | State populations, six states | 38904296.0 | 38904296.0 | people | CA 2015 | Census via FRED (separate release) | 2 | ok |
 | Banking | Loans written off, all loans | 0.706 | 0.64 | % | 2024-12-31 | Federal Reserve, charge-off and delinquency rates at commercial banks | 1 | ok |
 | Banking | Loans written off, credit cards | 4.697 | 4.43 | % | 2024-03-31 | Federal Reserve, charge-off and delinquency rates at commercial banks | 1 | ok |
 | Banking | Loans 30+ days late or not accruing | 1.604 | 1.5 | % | 2024-12-31 | Federal Reserve, charge-off and delinquency rates at commercial banks | 1 | ok |
@@ -133,9 +133,6 @@ Run 2026-12-21T21:24+00:00 UTC. 174 numbers compared: 73 with an independent sou
 | Banking | Return on equity | 13.074 | 13.1098 | % | 2026-09-30 | FDIC's own ratio for each bank, averaged by size | 2 | ok |
 | Banking | Net interest margin | 3.38 | 3.3916 | % | 2026-09-30 | FDIC's own ratio for each bank, averaged by size | 2 | ok |
 | Banking | Loans written off | 0.547 | 0.5478 | % | 2026-09-30 | FDIC's own ratio for each bank, averaged by size | 2 | ok |
-| Banking | Net interest margin, history | 3.173 | 3.03 | % | 2016-09-30 | Federal bank examiners (FFIEC) via FRED (USNIM), to 2020 | 1 | ok |
-| Banking | Return on assets, history | 0.966 | 0.56 | % | 2020-09-30 | Federal bank examiners (FFIEC) via FRED (USROA), to 2020 | 1 | REVIEW |
-| Banking | Return on equity, history | 9.448 | 5.31 | % | 2020-09-30 | Federal bank examiners (FFIEC) via FRED (USROE), to 2020 | 1 | REVIEW |
 | Banking | JPMorgan Chase: investment banking fees (advisory + underwriting) | 6977.0 | 6686.0 | $m | 2022 | The bank's own tagged total in its SEC filing | 2 | ok |
 | Banking | Goldman Sachs: investment banking fees (advisory + underwriting) | 9339.0 | 9348.0 | $m | 2025 | The bank's own tagged total in its SEC filing | 2 | ok |
 | Banking | Morgan Stanley: investment banking fees (advisory + underwriting) | 6170.0 | 6705.0 | $m | 2024 | The bank's own tagged total in its SEC filing | 2 | ok |
@@ -149,16 +146,11 @@ Run 2026-12-21T21:24+00:00 UTC. 174 numbers compared: 73 with an independent sou
 | Household wealth | Real estate, share of assets | 27.7864 | 27.0772 | % | 2023-10-01 | Fed Distributional Financial Accounts, all wealth groups added up | 1 | ok |
 | Household wealth | Stocks and mutual funds, share of assets | 31.0938 | 31.9561 | % | 2026-04-01 | Fed Distributional Financial Accounts, all wealth groups added up | 1 | ok |
 | Household wealth | Debt, share of assets | 10.1267 | 9.9186 | % | 2026-07-01 | Fed Distributional Financial Accounts, all wealth groups added up | 1 | ok |
-| Household wealth | Net worth against disposable income | 729.4 | 729.4489 | % | 2023-10-01 | St. Louis Fed (HNONWPDPI) | 2 | ok |
 | Household wealth | Home mortgage debt against credit reports | 13029.4 | 12612.0 | $bn | 2023-10-01 | New York Fed panel of credit reports | 1 | ok |
 | Household wealth | Household debt by type adds up to the total | 18775.7 | 18775.7 | $bn | 2025-10-01 | New York Fed, published total | 2 | ok |
 | GDP by industry | Sector shares add up to 100% | 100.2 | 100.0 | % | 1997 | Definition | 3 | ok |
 | GDP by industry | Sector contributions add up to real GDP growth | 3.28 | 3.4 | pts | 2023Q1 | BEA, published real GDP growth | 2 | ok |
 | GDP by industry | Real GDP growth, quarterly | 3.2 | 3.2 | % | 2021Q3 | BEA national accounts (a separate release) | 2 | ok |
-| GDP by industry | Manufacturing, share of GDP | 10.5 | 10.55 | % | 2019 | BEA via FRED (VAPGDPMA) | 2 | ok |
-| GDP by industry | Mining, share of GDP | 1.4 | 1.35 | % | 2019 | BEA via FRED (VAPGDPM) | 2 | ok |
-| GDP by industry | Construction, share of GDP | 4.4 | 4.35 | % | 2023 | BEA via FRED (VAPGDPC) | 2 | ok |
-| GDP by industry | Information, share of GDP | 5.1 | 5.175 | % | 2017 | BEA via FRED (VAPGDPI) | 2 | ok |
 | GDP by industry | Manufacturing, share of GDP | 9.8 | 9.8831 | % | 2024 | World Bank (NV.IND.MANF.ZS) | 1 | ok |
 | GDP by industry | Farming, share of GDP | 0.8 | 0.9476 | % | 2020 | World Bank (NV.AGR.TOTL.ZS) | 1 | ok |
 | US sector mix | Our total market value as % of the Fed's total for US-listed shares | 85.6668 | 82.0 | % | 2015 | Federal Reserve Z.1, public corporate equities | 1 | ok |
@@ -183,29 +175,82 @@ Run 2026-12-21T21:24+00:00 UTC. 174 numbers compared: 73 with an independent sou
 | US sector mix | Materials, share of market value 2025 | 2.2436 | 1.9 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Real estate, share of market value 2025 | 2.4455 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.2827 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 98.8276 | 100.0 | % of Fed rate | JPY 2025-12-19 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | S&P 500: level at the start of the 3 months change | 7764.5642 | 7764.7 | points | 2026-09-21 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | S&P 500: level at the start of the 6 months change | 7472.4555 | 7472.79 | points | 2026-06-22 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | S&P 500: level at the start of the 12 months change | 6834.5206 | 6834.5 | points | 2025-12-19 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 3 months change | 65020.802 | 65018.95 | points | 2026-09-18 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 6 months change | 71247.9091 | 71250.06 | points | 2026-06-19 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 12 months change | 49001.3368 | 49001.5 | points | 2025-12-18 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nasdaq Composite: level at the start of the 3 months change | 27121.9428 | 27122.09 | points | 2026-09-21 | NASDAQCOM via FRED (index owner) | 2 | ok |
-| Global markets | Nasdaq Composite: level at the start of the 6 months change | 26165.9659 | 26166.6 | points | 2026-06-22 | NASDAQCOM via FRED (index owner) | 2 | ok |
-| Global markets | Nasdaq Composite: level at the start of the 12 months change | 23306.5772 | 23307.62 | points | 2025-12-19 | NASDAQCOM via FRED (index owner) | 2 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 98.8277 | 100.0 | % of Fed rate | JPY 2025-12-19 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Apple: market value against its reported public float | 4961.7 | 3253.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Alphabet: market value against its reported public float | 3559.5 | 1900.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Microsoft: market value against its reported public float | 3411.9 | 3600.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Nvidia: market value against its reported public float | 3373.8 | 4000.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Amazon: market value against its reported public float | 2907.8 | 2118.1 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Broadcom: market value against its reported public float | 1885.7 | 939.2 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Meta: market value against its reported public float | 1845.9 | 1600.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Tesla: market value against its reported public float | 1559.2 | 892.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Eli Lilly: market value against its reported public float | 1231.2 | 807.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Walmart: market value against its reported public float | 966.3 | 391.7 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | JPMorgan Chase: market value against its reported public float | 812.6 | 794.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Visa: market value against its reported public float | 745.0 | 601.1 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Johnson & Johnson: market value against its reported public float | 611.6 | 367.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Mastercard: market value against its reported public float | 573.3 | 505.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Cisco: market value against its reported public float | 520.8 | 247.5 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | AbbVie: market value against its reported public float | 508.5 | 325.1 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Palantir: market value against its reported public float | 500.9 | 299.3 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Costco: market value against its reported public float | 459.5 | 475.2 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Procter & Gamble: market value against its reported public float | 402.9 | 333.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Chevron: market value against its reported public float | 401.3 | 247.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Coca-Cola: market value against its reported public float | 400.2 | 300.6 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Oracle: market value against its reported public float | 379.5 | 346.8 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | GE Aerospace: market value against its reported public float | 359.7 | 270.2 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Merck: market value against its reported public float | 335.6 | 198.1 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Home Depot: market value against its reported public float | 327.5 | 371.8 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Bank of America: market value against its reported public float | 324.3 | 351.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | UnitedHealth: market value against its reported public float | 310.7 | 281.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Philip Morris: market value against its reported public float | 281.6 | 283.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | RTX: market value against its reported public float | 277.4 | 195.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Caterpillar: market value against its reported public float | 265.1 | 180.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | IBM: market value against its reported public float | 265.0 | 274.5 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Morgan Stanley: market value against its reported public float | 263.0 | 218.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Netflix: market value against its reported public float | 258.4 | 565.7 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Wells Fargo: market value against its reported public float | 236.1 | 257.3 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Linde: market value against its reported public float | 229.1 | 220.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Disney: market value against its reported public float | 223.3 | 176.6 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Verizon: market value against its reported public float | 208.4 | 182.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | American Express: market value against its reported public float | 201.2 | 221.8 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | McDonald's: market value against its reported public float | 199.0 | 208.5 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | PepsiCo: market value against its reported public float | 187.9 | 179.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Abbott: market value against its reported public float | 182.8 | 232.2 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | T-Mobile US: market value against its reported public float | 179.8 | 112.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | NextEra Energy: market value against its reported public float | 172.8 | 142.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | AT&T: market value against its reported public float | 159.4 | 207.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | ConocoPhillips: market value against its reported public float | 156.7 | 112.0 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Intuitive Surgical: market value against its reported public float | 149.2 | 193.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Boeing: market value against its reported public float | 126.9 | 158.3 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Uber: market value against its reported public float | 123.2 | 187.6 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Lowe's: market value against its reported public float | 121.4 | 126.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Booking: market value against its reported public float | 112.9 | 187.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Honeywell: market value against its reported public float | 72.9 | 145.3 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Treasury bills, notes and bonds, all maturities | 29620.9 | 29620.9625 | $bn | 2026-11-30 | Treasury, published total | 2 | ok |
-| Global markets | WTI crude: price a year ago | 56.6586 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 60.468 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Natural gas: price a year ago | 3.9842 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 56.6613 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 60.4699 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | Natural gas: price a year ago | 3.984 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
 | Energy | Energy production by source adds up to the total | 97.652 | 97.651 | quads | 2019 | EIA, published total | 2 | ok |
 | Energy | Energy use by sector adds up to the total | 94.268 | 94.478 | quads | 2015 | EIA, published total | 2 | ok |
 | Oil and gas | Crude imports by country add up to the US total | 6259.0 | 6257.0 |  | 2026-04-01 | EIA, published total | 2 | ok |
 | Oil and gas | Crude exports by country add up to the US total | 4737.0 | 4735.0 |  | 2026-06-01 | EIA, published total | 2 | ok |
 | Oil and gas | LNG exports by country add up to the US total | 17.283 | 17.394 |  | 2026-01-01 | EIA, published total | 2 | ok |
-| Oil and gas | WTI: monthly average of daily prices | 60.8945 | 60.89 | $ | 2025-10-01 | EIA, published monthly average (MCOILWTICO) | 2 | ok |
-| Oil and gas | Brent: monthly average of daily prices | 62.5443 | 62.54 | $ | 2025-12-01 | EIA, published monthly average (MCOILBRENTEU) | 2 | ok |
-| Oil and gas | Henry Hub: monthly average of daily prices | 2.7852 | 2.78 | $ | 2026-08-01 | EIA, published monthly average (MHHNGSP) | 2 | ok |
-| Oil and gas | Crude output by state adds up to the US total | 13896.0 | 13944.0 | thousand b/d | 2026-07-01 | EIA, published total | 2 | ok |
+| Oil and gas | Crude output by state adds up to the US total | 13489.0 | 13991.0 | thousand b/d | 2026-09-01 | EIA, published total | 2 | REVIEW |
 | Energy | WTI futures curve: nearest contract | 83.98 | 87.59 | $ | 2026-11-20 | EIA spot price | 1 | ok |
 | Energy | Brent futures curve: nearest contract | 90.75 | 101.36 | $ | 2026-12-08 | EIA spot price | 1 | ok |
 | Energy | Henry Hub gas futures curve: nearest contract | 3.584 | 2.54 | $ | 2026-12-04 | EIA spot price | 1 | ok |
+| Global trade | US crude imports | 7066.5216 | 6491.0 | thousand b/d | 2023 | EIA | 1 | ok |
+| Global trade | US crude exports | 2984.6719 | 3204.5833 | thousand b/d | 2020 | EIA | 1 | ok |
+| Global trade | US crude imports from Canada | 2880.5896 | 3169.0833 | thousand b/d | 2015 | EIA | 1 | ok |
+| Global trade | US crude imports from Saudi Arabia | 531.3748 | 455.6667 | thousand b/d | 2022 | EIA | 1 | ok |
+| Global trade | US crude imports from Mexico | 855.7022 | 733.25 | thousand b/d | 2023 | EIA | 1 | ok |
+| Global trade | US goods exports | 1872.136 | 2063.0 | $bn | 2024 | Census Bureau | 1 | ok |
+| Global trade | US goods exports: China | 143.581 | 120.28 | $bn | 2018 | Census Bureau | 1 | ok |
+| Global trade | US goods exports: Mexico | 250.496 | 334.49 | $bn | 2024 | Census Bureau | 1 | ok |
+| Global trade | US goods exports: Canada | 262.649 | 350.61 | $bn | 2024 | Census Bureau | 1 | ok |
+| Global trade | US goods imports | 3170.465 | 3263.9 | $bn | 2024 | Census Bureau | 1 | ok |
+| Global trade | US goods imports: China | 533.379 | 504.25 | $bn | 2021 | Census Bureau | 1 | ok |
+| Global trade | US goods imports: Mexico | 372.424 | 382.57 | $bn | 2021 | Census Bureau | 1 | ok |
+| Global trade | US goods imports: Canada | 286.643 | 299.07 | $bn | 2017 | Census Bureau | 1 | ok |
+| Global trade | World goods trade | 22885.0 | 24656.2176 | $bn | 2024 | World Bank, merchandise exports (from the WTO) | 1 | ok |

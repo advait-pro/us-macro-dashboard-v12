@@ -182,9 +182,9 @@ function value(sm) {
 const rank = (items, k, name = (x) => x.t || x.name) => { const r = items.filter((x) => x[k] != null).sort((a, b) => b[k] - a[k]); return { best: r.slice(0, 5), worst: r.slice(-5), name, all: r }; };
 const ends = (r, k) => [...r.best, ...r.worst].filter((x, i, a) => a.indexOf(x) === i).map((x) => ({ label: r.name(x), v: x[k] }));
 export const globalmarkets = { async render(root, params, ctx) {
-  const [mk, m, live, sm] = await Promise.all([load('markets.json'), load('macro.json'), get('live.json', { fresh: true }), get('sector_mix.json')]);
+  const [mk, m, live, sm, we] = await Promise.all([load('markets.json'), load('macro.json'), get('live.json', { fresh: true }), get('sector_mix.json'), get('world-energy.json')]);
   const H = mk.heat, W = rank(H.world.items, 'y1', (x) => x.t), up = W.all.filter((x) => x.y1 > 0).length;
-  page(root, { title: 'Global markets', beta: true, intro: 'World stock markets, US sectors, commodities, interest rates and currencies: who is up, who is down, and by how much.', scene: 'globe', kicker: 'Global markets · Overview',
+  page(root, { title: 'Global markets', beta: true, intro: 'World stock markets, US sectors, commodities, interest rates, currencies and the oil trade: who is up, who is down, and by how much.', scene: 'globe', kicker: 'Global markets · Overview',
     head: ['The world\'s markets, ', 'side by side'], sub: `${up} of ${W.all.length} stock indexes are higher than a year ago. Scroll for the story, written from the latest closes.` });
   liveRow(root, ctx, live, ['spx', 'ndx', 'n225', 'kospi', 'gold', 'brent', 'dxy', 'ust10y']);
   const pct = (v) => sg(v, 0);
@@ -209,9 +209,13 @@ export const globalmarkets = { async render(root, params, ctx) {
       return { kicker: 'Currencies', title: c > 2 ? 'The dollar is stronger' : c < -2 ? 'The dollar is weaker' : 'The dollar is steady',
         body: [`The dollar index is at ${l[1].toFixed(1)}, ${move(c)} on a year. ${n} of ${F.all.length} currencies gained against the dollar.`,
           `The ${F.best[0].name} did best (${sg(F.best[0].y1)}) and the ${F.all[F.all.length - 1].name} worst (${sg(F.all[F.all.length - 1].y1)}).`],
-        link: ['#markets?s=forex', 'Forex'], chartTitle: 'Best and worst currencies against the dollar over a year, %', rows: ends(F, 'y1'), rowFmt: pct }; }]));
+        link: ['#markets?s=forex', 'Forex'], chartTitle: 'Best and worst currencies against the dollar over a year, %', rows: ends(F, 'y1'), rowFmt: pct }; },
+    () => { if (!we) return null;
+      const C = we.fuels.crude, ys = we.years.map(String), y = ys[ys.length - 1], N = we.names, ex = Object.entries(C[y].exports), im = Object.entries(C[y].imports), cols = [A, B, G, D];
+      return { kicker: 'Oil trade', title: `${N[im[0][0]]} buys ${pc((im[0][1] / C[y].total) * 100, 0)} of the crude that crosses borders`, body: [`In ${y}, ${list(ex.slice(0, 3).map(([c]) => N[c]))} sold the most crude; ${list(im.slice(0, 3).map(([c]) => N[c]))} bought the most.`, 'The map shows every large flow, year by year.'],
+        link: ['#worldtrade', 'Global trade'], chartTitle: 'Crude oil bought from abroad, million tonnes', chart: { freq: 'y', zero: true, yFmt: (v) => v.toFixed(0), tipFmt: (v) => `${v.toFixed(0)} Mt`, series: im.slice(0, 4).map(([c], i) => ({ name: N[c], color: cols[i], points: ys.map((q) => [Date.UTC(+q, 6, 1), C[q].imports[c] || 0]) })) } }; }]));
   root.append(...pageCards([['#markets?s=equities', 'Equities', 'Heatmap of the largest US stocks and the 11 sectors'], ['#markets?s=sectormix', 'US sector mix', 'Market value, revenue and profit by sector since 2015'], ['#markets?s=world', 'World indexes', 'Thirty stock indexes on one map'],
-    ['#markets?s=commodities', 'Commodities', 'Energy, metals and farm futures'], ['#markets?s=rates', 'Rates', 'The Treasury market by maturity'], ['#markets?s=forex', 'Forex', 'Nineteen currencies against the dollar']]));
+    ['#markets?s=commodities', 'Commodities', 'Energy, metals and farm futures'], ['#markets?s=rates', 'Rates', 'The Treasury market by maturity'], ['#markets?s=forex', 'Forex', 'Nineteen currencies against the dollar'], ['#worldtrade', 'Global trade', 'Oil and gas flows on a map, and goods trade for 70 countries']]));
 } };
 
 // ---------------------------------------------------------------- Industries

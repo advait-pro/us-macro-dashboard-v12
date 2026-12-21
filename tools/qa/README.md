@@ -15,7 +15,7 @@ Needs Node 18+ and Playwright with Chromium (`npm i playwright && npx playwright
 ## External checks
 
 `scripts/external_checks.py` runs at the end of every full update and compares the numbers the site calculates
-with figures published elsewhere (Fed, BEA, Census, FDIC, FHFA, World Bank, OECD, BIS, IMF, CDC, SEC, Nasdaq).
+with figures published elsewhere (Fed, BEA, Census, FDIC, FHFA, World Bank, OECD, BIS, IMF, CDC, SEC).
 Results: `archive/external_checks.md` (readable) and `archive/external_checks.json`. Each result gives its level:
 1 an independent source, 2 the publisher's own version of the number, 3 a recalculation because none is published.
 

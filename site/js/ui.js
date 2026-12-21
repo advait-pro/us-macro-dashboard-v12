@@ -80,6 +80,6 @@ export function failed(what, err) {
   return empty(`${what} could not be loaded.`, `${err?.message || err}. The next scheduled update will try again.`);
 }
 
-export function note(text) {
-  return h('p', { class: 'note' }, text);
+export function note(...text) {
+  return h('p', { class: 'note' }, ...text);
 }

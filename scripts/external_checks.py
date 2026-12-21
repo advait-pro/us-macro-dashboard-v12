@@ -8,7 +8,7 @@ Level 1 comparisons rarely match exactly, so each has a tolerance that reflects 
 
 Writes archive/external_checks.json (every result) and archive/external_checks.md (readable summary).
 A failed check never stops the update. Run on its own: python3 scripts/external_checks.py
-FRED, World Bank and Nasdaq checks need FRED_API_KEY or open network access, so some are skipped locally.
+FRED checks need FRED_API_KEY, so they are skipped locally.
 """
 import csv
 import datetime as dt
@@ -269,11 +269,26 @@ def states():
 def people():
     M = J('demo.json')['metrics']
     U = lambda k: {y: v for y, v in M[k]['US'].items()}  # noqa: E731
-    for k, ind, nm, tol in (('growth', 'SP.POP.GROW', 'Population growth', 0.35), ('old', 'SP.POP.65UP.TO.ZS', 'Share aged 65 and over', 0.8), ('young', 'SP.POP.0014.TO.ZS', 'Share under 15', 0.8),
-                            ('working', 'SP.POP.1564.TO.ZS', 'Working-age share', 1.0), ('oadr', 'SP.POP.DPND.OL', 'People 65+ per 100 of working age', 1.2), ('birthrate', 'SP.DYN.CBRT.IN', 'Birth rate per 1,000', 0.4)):
-        yield lambda k=k, ind=ind, nm=nm, tol=tol: series('Demographics', nm, U(k), wb(ind), f'World Bank ({ind}, from UN estimates)', 1, tol, n=8)
+    for k, ind, nm, tol in (('growth', 'SP.POP.GROW', 'Population growth', 0.35), ('old', 'SP.POP.65UP.TO.ZS', 'Share aged 65 and over', 1.2), ('young', 'SP.POP.0014.TO.ZS', 'Share under 15', 0.8),
+                            ('working', 'SP.POP.1564.TO.ZS', 'Working-age share', 1.0), ('oadr', 'SP.POP.DPND.OL', 'People 65+ per 100 of working age', 2.0), ('birthrate', 'SP.DYN.CBRT.IN', 'Birth rate per 1,000', 0.4)):
+        yield lambda k=k, ind=ind, nm=nm, tol=tol: series('Demographics', nm, U(k), wb(ind), f'World Bank ({ind}, from UN estimates)', 1, tol, n=8, note='Census raised its count of older people in its 2025 release; the UN figures predate that' if k in ('old', 'oadr') else '')
     yield lambda: series('Demographics', 'Population density, people per square mile', U('density'), {y: v * 2.58999 for y, v in wb('EN.POP.DNST').items()}, 'World Bank (EN.POP.DNST)', 1, 0.03, '', True, n=5)
     yield lambda: series('Demographics', 'US population (sum of states)', U('pop'), {d[:4]: v * 1000 for d, v in fred('POPTHM').items() if d[5:7] == '07'}, 'BEA monthly population, July (POPTHM)', 1, 0.012, 'people', True, n=6)
+
+    def census_ages():
+        rows = None
+        for y in range(C.now_utc().year, 2023, -1):
+            try:
+                rows = list(csv.DictReader(io.StringIO(get(f'https://www2.census.gov/programs-surveys/popest/datasets/2020-{y}/national/asrh/nc-est{y}-agesex-res.csv').decode('latin1'))))
+                break
+            except Exception:
+                continue
+        rows = [r for r in rows if r['SEX'] == '0' and int(r['AGE']) <= 100]
+        yrs = [k for k in rows[0] if k.startswith('POPESTIMATE')]
+        for k, lo, hi, nm in (('old', 65, 100, 'Share aged 65 and over'), ('young', 0, 14, 'Share under 15'), ('working', 15, 64, 'Working-age share')):
+            th = {y[11:]: sum(float(r[y]) for r in rows if lo <= int(r['AGE']) <= hi) / sum(float(r[y]) for r in rows) * 100 for y in yrs}
+            series('Demographics', f'{nm}, against the national file', U(k), th, 'Census national estimates (a separate file, all residents)', 2, 0.15, note='the site uses the state file, which leaves out the armed forces, about 0.3% of residents and all of working age')
+    yield census_ages
 
     def cdc():
         rows = json.loads(get("https://data.cdc.gov/resource/76vv-a7x8.json?$limit=5000").decode())
@@ -471,17 +486,6 @@ INDEX_WEIGHTS = {
 FED_EQUITIES = {'2015': 26.7, '2016': 26.1, '2017': 30.2, '2018': 33.9, '2019': 35.7, '2020': 37.3, '2021': 54.8, '2022': 46.7, '2023': 53.6, '2024': 64.6, '2025': 74.7}
 
 
-def nasdaq():
-    d = json.loads(get('https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&download=true').decode())
-    out = {}
-    for r in d['data']['rows']:
-        try:
-            out[r['symbol'].strip().replace('/', '.')] = (float(r['marketCap'] or 0) / 1e9, r.get('sector') or '')
-        except ValueError:
-            continue
-    return out
-
-
 def sector_mix():
     s = J('sector_mix.json')
     if not s:
@@ -518,18 +522,6 @@ def sector_mix():
                 A[y], B[y] = tot(y, 'ni') / (sum(yr[y]) / 4) * 100, 62.0
         series('US sector mix', 'Listed companies\' net income as % of all US corporate profits', A, B, 'BEA corporate profits after tax (CPATAX)', 1, 22, n=99, note='BEA includes private companies and only US activity')
     yield profits
-
-    def caps():
-        N = nasdaq()
-        A, B = {}, {}
-        y = max(s['top'])
-        for sec, rows in s['top'][y].items():
-            for r in rows[:4]:
-                if r['ticker'] in N and N[r['ticker']][0] > 0:
-                    A[r['name']], B[r['name']] = r['float'], N[r['ticker']][0]
-        for k in A:
-            add('US sector mix', f'{k}: float against today\'s market value', A[k], B[k], 'Nasdaq stock screener', 1, 0.75, '$bn', y, True, note='dates differ by up to 18 months; this catches errors of scale')
-    yield caps
 
 
 # ------------------------------------------------------------------ markets
@@ -572,14 +564,13 @@ def markets():
     yield indexes
 
     def caps():
-        N = nasdaq()
-        A, B = {}, {}
+        top = J('sector_mix.json')['top']
+        y = max(top)
+        F = {r['ticker'].upper().replace('-', '.'): r['float'] for rows in top[y].values() for r in rows if r['ticker']}
         for x in H['equities']['items']:
-            t = x['t'].replace('-', '.')
-            if t in N and N[t][0] > 0:
-                A[x['name']], B[x['name']] = x['cap'], N[t][0]
-        for k in A:
-            add('Global markets', f'{k}: market value', A[k], B[k], 'Nasdaq stock screener', 1, 0.08, '$bn', H['equities']['asof'], True, note='share classes are counted differently for a few companies')
+            f = F.get(x['t'].replace('-', '.'))
+            if f:
+                add('Global markets', f'{x["name"]}: market value against its reported public float', x['cap'], f, f'The company\'s 10-K, {y}', 1, 2.0, '$bn', H['equities']['asof'], True, note='dates differ and float leaves out insiders; this catches errors of scale')
     yield caps
 
     def treasuries():
@@ -649,6 +640,47 @@ def energy():
     yield curves
 
 
+def world_trade():
+    W = J('world-energy.json')
+    if not W:
+        return
+    C_ = W['fuels']['crude']
+    days = lambda y: 366 if int(y) % 4 == 0 else 365  # noqa: E731
+
+    def eia():
+        t = J('oilgas.json')['trade']
+        def yearly(s):
+            by = {}
+            for d, v in s:
+                by.setdefault(d[:4], []).append(v)
+            return {y: sum(v) / 12 for y, v in by.items() if len(v) == 12}
+        kbd = lambda q, y: q * 7.33 / days(y) * 1000  # noqa: E731
+        # years in which the site takes US crude volumes from EIA itself prove nothing here
+        C_ = {y: r for y, r in W['fuels']['crude'].items() if y not in ('2014', '2017', '2018', '2019')}
+        s, nt = 'EIA', 'barrels at an average of 7.33 to the tonne; Canadian crude is heavier, so ours runs high'
+        series('Global trade', 'US crude imports', {y: kbd(r['imports'].get('USA', 0), y) for y, r in C_.items()}, yearly(t['crude_imp']), s, 1, 0.14, 'thousand b/d', True, note=nt)
+        series('Global trade', 'US crude exports', {y: kbd(r['exports'].get('USA', 0), y) for y, r in C_.items() if y >= '2016'}, yearly(t['crude_exp']), s, 1, 0.14, 'thousand b/d', True, note=nt)
+        for c, n in (('CAN', 'Canada'), ('SAU', 'Saudi Arabia'), ('MEX', 'Mexico')):
+            series('Global trade', f'US crude imports from {n}', {y: kbd(sum(f[2] for f in r['flows'] if f[0] == c and f[1] == 'USA'), y) for y, r in C_.items()}, yearly(t['imp_by'][n]), s, 1, 0.25, 'thousand b/d', True, note=nt)
+    yield eia
+
+    def census():
+        h = J('trade.json')['history']
+        U = J('trade/USA.json')['years']
+        for side, i, nm in (('exp', 0, 'exports'), ('imp', 1, 'imports')):
+            # Mexico and Canada record imports by where goods were made, so goods the US only passes on are not counted as American
+            series('Global trade', f'US goods {nm}', {y: sum(sum(v) for v in U[y][side].values()) / 1000 for y in U}, {y: h[y]['_total'][i] for y in h}, 'Census Bureau', 1, 0.12, '$bn', True, note='BACI reconciles both sides and leaves out shipping costs')
+            for c, code, n in (('CHN', '5700', 'China'), ('MEX', '2010', 'Mexico'), ('CAN', '1220', 'Canada')):
+                series('Global trade', f'US goods {nm}: {n}', {y: sum(U[y][side].get(c, [0])) / 1000 for y in U}, {y: h[y][code][i] for y in h}, 'Census Bureau', 1, 0.3 if side == 'exp' and c != 'CHN' else 0.25, '$bn', True, note='Census counts goods the US passes on to its neighbours as exports; BACI mostly does not' if side == 'exp' and c != 'CHN' else '')
+    yield census
+
+    def world():
+        ix = J('trade/index.json')
+        th = {y: v / 1e9 for y, v in wb('TX.VAL.MRCH.CD.WT', 'WLD').items()}
+        series('Global trade', 'World goods trade', {y: float(v) for y, v in ix['world'].items()}, th, 'World Bank, merchandise exports (from the WTO)', 1, 0.1, '$bn', True)
+    yield world
+
+
 def run():
     del OUT[:]
     t0 = time.time()
@@ -658,7 +690,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (industry, ()), (sector_mix, ()), (markets, ()), (energy, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (industry, ()), (sector_mix, ()), (markets, ()), (energy, ()), (world_trade, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

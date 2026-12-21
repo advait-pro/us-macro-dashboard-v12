@@ -19,12 +19,13 @@ import * as banking from './views/banking.js';
 import * as oilgas from './views/oilgas.js';
 import * as markets from './views/markets.js';
 import { econhome, usmarkets, globalmarkets, industries } from './views/groups.js';
+import * as worldtrade from './views/worldtrade.js';
 import { cover } from './cover.js';
 import { STORY_TABS, TAB_NAMES, renderStories } from './stories.js';
 import { COVERSET, COVER_KICKER } from './coverset.js';
 
 const FLUID = new Set(['banking']); // trial of the smoother, more presented layout
-const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, rates, liquidity, markets, external, banking, oilgas, overlay, guide, sources };
+const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, rates, liquidity, markets, worldtrade, external, banking, oilgas, overlay, guide, sources };
 const main = document.getElementById('main');
 
 // ---- URL state: #view?key=value&key=value ----
