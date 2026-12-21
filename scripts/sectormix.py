@@ -40,11 +40,11 @@ OVERRIDE = {
     'Financials': [1403161, 1141391, 1633917, 798354, 1136893, 1123360, 1512673, 64040, 1059556, 1408198],
     'Communication services': [1652044, 1288776, 1326801, 1065280, 1744489, 1001039, 1418091, 1506293, 1564408, 712515, 718877, 891103, 1011006],
     'Consumer discretionary': [320187, 1075531, 1559720, 1065088, 1099590, 884887, 1792789],
-    'Information technology': [1467373, 24741],
+    'Information technology': [1467373, 24741, 1050446],
     'Health care': [313616, 97745, 64803, 1532063, 1110803],
     'Industrials': [4281, 40545, 1996810, 936468, 1133421, 75362, 723254, 815556, 66740, 32604, 8670],
     'Consumer staples': [55785],
-    'Materials': [89800, 31462],
+    'Materials': [89800, 31462, 1755672],
     'Energy': [3570],
 }
 # Public floats that are clearly wrong and cannot be rescaled (far above any price the shares traded at)
@@ -56,6 +56,14 @@ READ_BY_HAND = {
     (2488, 2025): 232.3e9,     # AMD, 0000002488-26-000018 (tagged June 2024)
     (80424, 2017): 231e9,      # Procter & Gamble, 0000080424-18-000055
     (80424, 2018): 226e9,      # Procter & Gamble, 0000080424-19-000050 (tagged December 2017)
+    (922224, 2023): 19.50e9,   # PPL, 0000922224-24-000008 (later 10-Ks repeat the June 2023 date)
+    (922224, 2024): 20.40e9,   # PPL, 0000922224-25-000009 (tagged June 2023)
+    (922224, 2025): 25.06e9,   # PPL, 0000922224-26-000008 (tagged June 2023)
+    (935703, 2024): 20.18e9,   # Dollar Tree, 0000935703-25-000015 (the next 10-K repeats the August 2024 date)
+    (935703, 2025): 21.90e9,   # Dollar Tree, 0000935703-26-000025 (tagged August 2024)
+    (63754, 2025): 19.50e9,    # McCormick, 0000063754-26-000037, voting plus non-voting shares (not in SEC's data)
+    (21076, 2025): 12.2e9,     # Clorox, 0000021076-26-000034 (not in SEC's data)
+    (1755672, 2024): 37.4e9,   # Corteva, 0001755672-25-000005 (tagged in the wrong scale)
 }
 BY_CIK = {c: s for s, cs in OVERRIDE.items() for c in cs}
 
@@ -253,7 +261,7 @@ def _clean(raw, years):
             no_sales = f > 3e9 and v is None and (not p or f / p > 500)
             tiny_sales = f > 5e10 and v is not None and f / v > 150 and c not in REAL_HIGH_MULTIPLE
             thin = f > 1e10 and v is not None and p and f / v > 30 and f / p > 1000 and c not in REAL_HIGH_MULTIPLE
-            jump = f > 5e9 and c in med['float'] and f > 25 * med['float'][c]
+            jump = f > 5e9 and c in med['float'] and f > 25 * med['float'][c] and c not in REAL_HIGH_MULTIPLE
             if no_sales or tiny_sales or thin or jump:
                 del F[c]
                 n['float'] += 1

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T20:42+00:00",
+ "generated": "2026-12-21T21:59+00:00",
  "columns": [
   "year",
   "cik",
@@ -24,20 +24,6 @@
   ],
   [
    2025,
-   1755672,
-   "Corteva, Inc.",
-   "market value over 3.5x its neighbouring years",
-   50.6
-  ],
-  [
-   2025,
-   935703,
-   "DOLLAR TREE, INC.",
-   "large company with no market value this year",
-   null
-  ],
-  [
-   2025,
    1633978,
    "Lumentum Holdings Inc.",
    "market value over 3.5x its neighbouring years",
@@ -45,24 +31,10 @@
   ],
   [
    2025,
-   63754,
-   "McCORMICK\u00a0& COMPANY, INCORPORATED",
-   "large company with no market value this year",
-   null
-  ],
-  [
-   2025,
    1682852,
    "Moderna, Inc.",
    "market value under a third of its neighbouring years",
    9.9
-  ],
-  [
-   2025,
-   922224,
-   "PPL Corp",
-   "large company with no market value this year",
-   null
   ],
   [
    2025,
@@ -89,15 +61,8 @@
    2025,
    1050446,
    "STRATEGY INC",
-   "large company with no market value this year",
-   null
-  ],
-  [
-   2025,
-   21076,
-   "THE CLOROX COMPANY",
-   "large company with no market value this year",
-   null
+   "market value over 3.5x its neighbouring years",
+   105.5
   ],
   [
    2025,
@@ -168,13 +133,6 @@
    "S&P Global Inc.",
    "large company with no market value this year",
    null
-  ],
-  [
-   2024,
-   1050446,
-   "STRATEGY INC",
-   "market value over 3.5x its neighbouring years",
-   23.5
   ],
   [
    2024,
@@ -252,6 +210,13 @@
    "CoreWeave, Inc",
    "large company with no market value this year",
    null
+  ],
+  [
+   2023,
+   1755672,
+   "Corteva, Inc.",
+   "market value under a third of its neighbouring years",
+   0.0
   ],
   [
    2023,

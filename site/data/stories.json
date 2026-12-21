@@ -339,7 +339,7 @@
      "title": "The zero years",
      "body": [
       "The Fed cut its rate to near zero in December 2008 and kept it there until December 2015, then raised it slowly to about 2.4% by 2019, cut again, and returned to zero in March 2020. Over the dozen years from 2009 to early 2022, the funds rate was effectively zero for about nine.",
-      "With short rates pinned, long yields kept falling too. The 10-year Treasury bottomed at {v:DGS10@2020-07|pct2} in July 2020 and the 10-year real yield, after inflation, went as low as {v:DFII10@2021-06|pct2}. Investors were paying the government for the privilege of lending to it, in real terms."
+      "With short rates pinned, long yields kept falling too. The 10-year Treasury bottomed at {v:DGS10@2020-07|pct2} in July 2020 and the 10-year real yield, after inflation, went as low as {min:DFII10@2020-01..2021-12|pct2} in {mind:DFII10@2020-01..2021-12}. Investors were paying the government for the privilege of lending to it, in real terms."
      ],
      "chart": {
       "title": "Fed funds, 2-year and 10-year Treasury yields",
@@ -441,7 +441,7 @@
         "label": "Peak"
        }
       ],
-      "caption": "The real yield swung by more than three and a half points, from deeply negative to near {max:DFII10@2023-01..2026-11|pct2}. Mortgage rates followed it almost point for point.",
+      "caption": "The real yield swung by more than three and a half points, from deeply negative to near {max:DFII10@2023-01..2027-12|pct2}. Mortgage rates followed it almost point for point.",
       "link": [
        "#economy?s=housing",
        "Economy: housing"
@@ -1793,7 +1793,7 @@
         "label": "Real yield high"
        }
       ],
-      "caption": "In 2022 the two lines move in mirror image: the real yield goes from {min:DFII10@2021-01..2021-12|pct2} to above 1.5% and stocks fall. After 2023 the link breaks: real yields stayed high, near {max:DFII10@2023-01..2026-11|pct2} at their peak, and stocks rose anyway on AI-driven profits.",
+      "caption": "In 2022 the two lines move in mirror image: the real yield goes from {min:DFII10@2021-01..2021-12|pct2} to above 1.5% and stocks fall. After 2023 the link breaks: real yields stayed high, near {max:DFII10@2023-01..2027-12|pct2} at their peak, and stocks rose anyway on AI-driven profits.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
@@ -1988,7 +1988,7 @@
    "tab": "oilgas",
    "kicker": "Oil & Gas",
    "title": "From importer to the world's biggest producer",
-   "dek": "In 2008 US oil production was at its lowest since the early 1950s and the country imported most of what it used. Energy policy was built around managing decline. Then a few mid-sized companies in Texas and North Dakota combined two old techniques, and within a decade the US was the largest oil and gas producer on earth.",
+   "dek": "In 2008 US oil production was at its lowest since 1946 and the country imported most of what it used. Energy policy was built around managing decline. Then a few mid-sized companies in Texas and North Dakota combined two old techniques, and within a decade the US was the largest oil and gas producer on earth.",
    "from": "2000-01",
    "to": "2026-12",
    "stats": [
@@ -2122,7 +2122,7 @@
     {
      "title": "Discipline, and new records anyway",
      "body": [
-      "The pandemic cut oil output to {min:EIA_CRUDE_PROD@2020-04..2021-12|mb2} in {mind:EIA_CRUDE_PROD@2020-04..2021-12}. Producers then put paying shareholders ahead of growth, yet output still reached {max:EIA_CRUDE_PROD@2022-01..2026-09|mb2} in {maxd:EIA_CRUDE_PROD@2022-01..2026-09}, {pch:EIA_CRUDE_PROD@2008-06..2026-09|pct0a} above the 2008 low. Imports were {v:EIA_CRUDE_IMP@2026-09|mb2} a day in September 2026.",
+      "The pandemic cut oil output to {min:EIA_CRUDE_PROD@2020-04..2021-12|mb2} in {mind:EIA_CRUDE_PROD@2020-04..2021-12}. Producers then put paying shareholders ahead of growth, yet output still reached {max:EIA_CRUDE_PROD@2022-01..2026-09|mb2} in {maxd:EIA_CRUDE_PROD@2022-01..2026-09}, {pch:EIA_CRUDE_PROD@2008-06..2026-09|pct0a} above mid-2008. Imports were {v:EIA_CRUDE_IMP@2026-09|mb2} a day in September 2026.",
       "The US still imports crude, mostly heavy grades from Canada that its Gulf Coast refineries were built to process, and exports the light shale oil they weren't. Counting all petroleum products, the country has been a net exporter since 2020."
      ]
     }
@@ -2145,6 +2145,435 @@
      "cite": "Kilian (2016), *The Impact of the Shale Oil Revolution on U.S. Oil and Gasoline Prices*, Review of Environmental Economics and Policy."
     }
    ]
+  },
+  {
+   "kind": "case",
+   "id": "soft-landing-vacancies",
+   "tab": "economy",
+   "kicker": "Economy",
+   "title": "Nearly six million job openings vanished. The jobs didn't.",
+   "dek": "In 2022 America had more unfilled jobs than at any time on record, and prices were rising at the fastest pace in four decades. Leading economists warned that the openings could not be cut without a jump in unemployment, because in the data it had never happened. In less than four years nearly half of the openings disappeared. Unemployment rose by less than a point.",
+   "from": "2000-12",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{max:JTSJOL@2001-01..2026-12|mb1}",
+     "label": "job openings at the peak, {maxd:JTSJOL@2001-01..2026-12}"
+    },
+    {
+     "value": "{pch:JTSJOL@2022-03..2025-12}",
+     "label": "change in openings, March 2022 to December 2025"
+    },
+    {
+     "value": "{d:UNRATE@2022-03..2025-12|pp1}",
+     "label": "change in the unemployment rate over the same months"
+    },
+    {
+     "value": "{d:UNRATE@2007-03..2009-07|pp1}",
+     "label": "change in unemployment when openings fell {pch:JTSJOL@2007-03..2009-07|pct0a} in 2007–09"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The rule: fewer openings, more unemployment",
+     "body": [
+      "Job openings and unemployment are two sides of the same market. When business is good, firms post more jobs and fewer people are looking. When business turns, the postings go first and the layoffs follow. Economists call the link between the two the Beveridge curve, after the British economist William Beveridge.",
+      "The two recessions before the pandemic followed the script. From December 2000 to September 2003 openings fell {pch:JTSJOL@2000-12..2003-09|pct0a} and unemployment rose from {v:UNRATE@2000-12|pct1} to {v:UNRATE@2003-09|pct1}. From March 2007 to July 2009 openings fell {pch:JTSJOL@2007-03..2009-07|pct0a} and unemployment went from {v:UNRATE@2007-03|pct1} to {v:UNRATE@2009-07|pct1}."
+     ],
+     "chart": {
+      "title": "Job openings and the unemployment rate",
+      "from": "2000-12",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "JTSJOL",
+        "name": "Job openings, millions",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct1",
+        "color": "var(--color-bad)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-07",
+        "label": "Openings hit bottom"
+       },
+       {
+        "at": "2022-03",
+        "label": "Peak"
+       }
+      ],
+      "caption": "For twenty years the two lines are mirror images: when blue falls, red rises. Now look to the right of the 2022 peak. Blue drops by {d:JTSJOL@2022-03..2025-12|mb1a} openings, and red barely lifts.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: labour"
+      ]
+     }
+    },
+    {
+     "title": "2021–22: a labour market running hot",
+     "body": [
+      "When the economy reopened, employers all tried to hire at once. Openings went from {v:JTSJOL@2020-12|mb1} at the end of 2020 to {v:JTSJOL@2022-03|mb1} in March 2022, against {v:JTSJOL@2020-02|mb1} just before the pandemic. Workers noticed. The share quitting each month, usually to take another job, reached {max:JTSQUR@2021-01..2022-12|pct1} in {maxd:JTSQUR@2021-01..2022-12}, the highest since the survey began in December 2000.",
+      "Bargaining power showed up in pay. The Atlanta Fed's tracker, which follows the same workers over time, had wages growing {max:FRBATLWGT3MMAUMHWGO@2021-01..2023-12|pct1} a year in {maxd:FRBATLWGT3MMAUMHWGO@2021-01..2023-12}. That was good for workers. It worried a central bank facing inflation of {max:CPIAUCSL:yoy@2022-01..2022-12|pct1}."
+     ],
+     "chart": {
+      "title": "The quits rate and wage growth",
+      "from": "2015-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "JTSQUR",
+        "name": "Quits, % of employment each month",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "FRBATLWGT3MMAUMHWGO",
+        "name": "Wage growth, same workers, % a year",
+        "fmt": "pct1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-11",
+        "label": "Quits peak"
+       },
+       {
+        "at": "2022-06",
+        "label": "Wage growth peaks"
+       }
+      ],
+      "caption": "Quits turn first and wages follow. Quits peaked in {maxd:JTSQUR@2021-01..2022-12}, wage growth in {maxd:FRBATLWGT3MMAUMHWGO@2021-01..2023-12}. The quits rate has since dropped below where it stood in 2019, which tells you how completely the rush to switch jobs has ended.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: labour"
+      ]
+     }
+    },
+    {
+     "title": "The argument of 2022",
+     "body": [
+      "To cool prices, the Fed raised rates from near zero to above 5% in sixteen months. In July 2022 Olivier Blanchard, Alex Domash and Lawrence Summers looked at past peaks in the vacancy rate since the 1950s and found that every large fall from one had come with a clear rise in unemployment. On that record, a painless landing was wishful thinking.",
+      "Later that month Andrew Figura and Christopher Waller, a Fed governor, replied that this time could differ. When openings are extremely plentiful, they argued, the curve is steep. A firm with ten vacancies can give up five of them without firing anybody."
+     ],
+     "quote": "A cancelled job advert hurts far less than a cancelled job. The whole bet on a soft landing was that the first could stand in for the second."
+    },
+    {
+     "title": "What happened: hiring slowed, firing didn't start",
+     "body": [
+      "By December 2025 openings had fallen to {v:JTSJOL@2025-12|mb1}, down {pch:JTSJOL@2022-03..2025-12|pct0a}. Unemployment had gone from {v:UNRATE@2022-03|pct1} to {v:UNRATE@2025-12|pct1}, and its highest reading along the way was {max:UNRATE@2022-03..2026-11|pct1}. Payrolls grew by {d:PAYEMS@2022-03..2025-12|mb1} over the same stretch.",
+      "The reason is in the layoffs. New claims for unemployment benefits averaged {v:ICSA@2022-03|num0} a week in March 2022 and {v:ICSA@2025-12|num0} in December 2025. Companies slowed their hiring. For the most part they did not start laying people off."
+     ],
+     "chart": {
+      "title": "Job openings and new jobless claims",
+      "from": "2022-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "JTSJOL",
+        "name": "Job openings, millions",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       },
+       {
+        "id": "ICSA",
+        "name": "New jobless claims, thousands a week",
+        "fmt": "num0",
+        "color": "var(--color-bad)",
+        "scale": 0.001,
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-03",
+        "label": "Fed starts raising rates"
+       },
+       {
+        "at": "2024-09",
+        "label": "Fed starts cutting"
+       }
+      ],
+      "caption": "The blue line slides for more than two years. The red line moves in a narrow band, never above {max:ICSA@2022-01..2026-12|num0} a week as a monthly average. In a normal downturn red climbs as blue falls. Here it wobbled but never broke out.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: labour"
+      ]
+     }
+    },
+    {
+     "title": "The alarm that rang anyway",
+     "body": [
+      "It was not entirely painless. Unemployment drifted up from {v:UNRATE@2023-04|pct1} in April 2023, and in the summer of 2024 it tripped a well-known alarm. The Sahm rule says a recession has probably begun when the three-month average of unemployment rises half a point above its low of the previous year. The real-time reading reached {v:SAHMREALTIME@2024-07|num2} in July 2024 and {max:SAHMREALTIME@2023-01..2025-12|num2} in {maxd:SAHMREALTIME@2023-01..2025-12}.",
+      "No recession has been declared for that period. Claudia Sahm, who devised the rule, had cautioned that a fast-growing supply of workers could set it off without a slump. That is a different kind of rise: more people looking for work rather than more people losing it. It still left a market that is harder to get into, because low layoffs protect those with jobs, not those searching for one."
+     ],
+     "chart": {
+      "title": "The Sahm rule, real-time reading",
+      "from": "2021-06",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "SAHMREALTIME",
+        "name": "Rise in 3-month average unemployment from its 12-month low, points",
+        "fmt": "num2",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2024-08",
+        "label": "False alarm"
+       }
+      ],
+      "caption": "The trigger is 0.5. The reading crossed it in July 2024, topped out at {max:SAHMREALTIME@2023-01..2025-12|num2} and then slid back, with no grey recession band. A second bump in late 2025 stopped short. Compare the real thing: it reached {max:SAHMREALTIME@2001-01..2002-12|num1} around the 2001 recession, {max:SAHMREALTIME@2008-01..2010-12|num1} in the 2008–09 one and {max:SAHMREALTIME@2020-01..2020-12|num1} in 2020.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: labour"
+      ]
+     }
+    },
+    {
+     "title": "Was it a soft landing?",
+     "body": [
+      "On jobs, yes. On prices, only partly. CPI inflation came down from {max:CPIAUCSL:yoy@2022-01..2022-12|pct1} to {min:CPIAUCSL:yoy@2025-01..2025-12|pct1} in {mind:CPIAUCSL:yoy@2025-01..2025-12} without a recession, which is what the sceptics had doubted. But it has not settled at the Fed's target: it was {v:CPIAUCSL:yoy@2026-11|pct1} in November 2026.",
+      "There is a second caution. The trick can't be repeated from here. Openings recovered to {v:JTSJOL@2026-10|mb1} by October 2026, but that is not far above the level before the pandemic. Unemployment was {v:UNRATE@2026-11|pct1} in November. Most of the cushion of surplus vacancies that absorbed the last round of rate rises has gone. If demand for workers falls again, the old rule has a better chance of applying."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Openings and unemployment normally move in opposite directions",
+     "body": "When demand in the whole economy rises or falls, vacancies and unemployment move opposite ways. When jobs are shifting between industries or places, both can rise together. Work on US data found that swings in overall demand explain most of the movement in unemployment.",
+     "cite": "Blanchard and Diamond (1989), *The Beveridge Curve*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "Where you start on the curve matters",
+     "body": "Two teams read the same history in July 2022 and disagreed. One stressed that vacancies had never fallen a lot without unemployment rising; the other argued that with vacancies so high, a soft landing was plausible. Unemployment then rose by less than past episodes suggested, though one episode doesn't settle the theory.",
+     "cite": "Blanchard, Domash and Summers (2022), *Bad News for the Fed from the Beveridge Space*, Peterson Institute Policy Brief; Figura and Waller (2022), *What Does the Beveridge Curve Tell Us about the Likelihood of a Soft Landing?*, FEDS Notes."
+    },
+    {
+     "title": "Unemployment can rise because hiring slows, not only because firing starts",
+     "body": "One influential study found that changes in how fast the unemployed find work account for about three-quarters of the swings in US unemployment since 1948, and job loss for the rest. Others, using similar data, give job loss a larger role. Either way, low layoffs alone don't mean the job market is easy for people looking for work.",
+     "cite": "Shimer (2012), *Reassessing the Ins and Outs of Unemployment*, Review of Economic Dynamics; Elsby, Michaels and Solon (2009), *The Ins and Outs of Cyclical Unemployment*, American Economic Journal: Macroeconomics."
+    }
+   ],
+   "sources": "BLS (job openings and quits from the JOLTS survey, unemployment, payrolls, CPI), Department of Labor (initial jobless claims), Federal Reserve Bank of Atlanta (wage growth tracker), Federal Reserve Bank of St. Louis (real-time Sahm rule), Federal Reserve (policy dates), NBER (recession dates). Claims are monthly averages of weekly figures. Percentage changes and inflation rates are calculated from the published series."
+  },
+  {
+   "kind": "case",
+   "id": "money-that-woke-up",
+   "tab": "liquidity",
+   "kicker": "Liquidity",
+   "title": "The money that slept, and the money that didn't",
+   "dek": "After 2008 the Fed created reserves by the trillion and inflation did nothing. After 2020 it did so again and prices rose faster than at any time in four decades. Same central bank, same tool, opposite result. The difference is in a number most people had stopped watching: how much of the money reached ordinary bank accounts.",
+   "from": "2006-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{max:M2SL:yoy@2020-01..2021-12|pct1}",
+     "label": "fastest yearly growth in M2, {maxd:M2SL:yoy@2020-01..2021-12}"
+    },
+    {
+     "value": "{max:M2SL:yoy@2008-01..2014-12|pct1}",
+     "label": "fastest in the years of crisis bond-buying, 2008–14"
+    },
+    {
+     "value": "{max:CPIAUCSL:yoy@2021-01..2022-12|pct1}",
+     "label": "peak CPI inflation, {maxd:CPIAUCSL:yoy@2021-01..2022-12}"
+    },
+    {
+     "value": "{min:M2SL:yoy@2022-01..2024-12|pct1}",
+     "label": "deepest yearly fall in M2, {mind:M2SL:yoy@2022-01..2024-12}"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Two kinds of money",
+     "body": [
+      "**Reserves** are what banks hold in their accounts at the Fed. They settle payments between banks and never leave that system. **M2** is what the rest of us hold: cash, checking and savings accounts, small time deposits and retail money market funds. You can spend M2. You can't spend a reserve.",
+      "When the Fed buys a bond, it always creates reserves. Whether it also creates M2 depends on who sold the bond and on what banks and the government do next. That gap is the whole story."
+     ],
+     "chart": {
+      "title": "Bank reserves and M2, $ trillion",
+      "from": "2006-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "M2SL",
+        "name": "M2, what households and firms hold, $ trillion",
+        "fmt": "num1",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       },
+       {
+        "id": "WRESBAL",
+        "name": "Bank reserves at the Fed, $ trillion",
+        "fmt": "num2",
+        "color": "var(--color-cool)",
+        "scale": 1e-06
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-10",
+        "label": "Crisis lending and QE"
+       },
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Both lines are in trillions of dollars on one axis. From 2008 to 2014 the blue line lifts off zero but the orange line keeps its old slope. In 2020 the orange line itself bends sharply upward. That bend is what was missing the first time.",
+      "link": [
+       "#liquidity",
+       "Liquidity: the Fed's balance sheet"
+      ]
+     }
+    },
+    {
+     "title": "2008–2014: the money that slept",
+     "body": [
+      "Bank reserves went from {v:WRESBAL@2008-06|bm0} in June 2008 to {v:WRESBAL@2014-08|tm2} in August 2014. In 2010 a group of economists and investors warned in an open letter to the Fed that its purchases risked currency debasement and inflation.",
+      "It didn't come. M2 grew at {max:M2SL:yoy@2008-01..2014-12|pct1} a year at its fastest, and at {v:M2SL:yoy@2010-04|pct1} in April 2010. CPI inflation was {v:CPIAUCSL:yoy@2014-10|pct1} when the buying ended in October 2014. Banks were rebuilding capital, households were paying down debt, and few people wanted to borrow. The reserves stayed where they were created."
+     ]
+    },
+    {
+     "title": "2020–2021: the money that didn't",
+     "body": [
+      "In the pandemic the Fed bought bonds again, but this time Congress was sending money to households and firms at the same moment. The Treasury borrowed, the Fed bought Treasuries in the market, and relief payments landed directly in bank accounts. In the spring of 2020 companies also drew on their credit lines and took government-backed loans, which created deposits too.",
+      "M2 went from {v:M2SL@2020-02|tb1} in February 2020 to {v:M2SL@2021-12|tb1} by December 2021, up {pch:M2SL@2020-02..2021-12|pct0}. The saving rate shows the money piling up, with relief payments coming in and much of the economy closed: {v:PSAVERT@2020-04|pct1} of after-tax income in April 2020 and {v:PSAVERT@2021-03|pct1} in March 2021, when the third round of cheques went out, against {v:PSAVERT@2020-02|pct1} before the pandemic."
+     ],
+     "chart": {
+      "title": "The personal saving rate and M2 growth",
+      "from": "2018-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "PSAVERT",
+        "name": "Saving rate, % of after-tax income",
+        "fmt": "pct1",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "M2SL",
+        "name": "M2, % change on a year earlier",
+        "fmt": "pct1",
+        "color": "var(--color-accent)",
+        "t": "yoy"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "First cheques"
+       },
+       {
+        "at": "2021-03",
+        "label": "Third round"
+       },
+       {
+        "at": "2022-06",
+        "label": "Saving rate low"
+       }
+      ],
+      "caption": "The green spikes are relief payments landing when there was little to spend them on. By {mind:PSAVERT@2021-06..2023-12} the saving rate was down to {min:PSAVERT@2021-06..2023-12|pct1}: households were spending nearly everything they earned and had savings to draw on as well.",
+      "link": [
+       "#economy?s=consumer",
+       "Economy: consumer"
+      ]
+     }
+    },
+    {
+     "title": "Sixteen months later",
+     "body": [
+      "M2 growth peaked in {maxd:M2SL:yoy@2020-01..2021-12}, when inflation was still {v:CPIAUCSL:yoy@2021-02|pct1}. Inflation peaked in {maxd:CPIAUCSL:yoy@2021-01..2022-12}, sixteen months later, at {max:CPIAUCSL:yoy@2021-01..2022-12|pct1}.",
+      "It would be easy to stop there and declare the case closed. But money was not acting alone. Factories and ports were jammed, chips were short, and Russia's invasion of Ukraine in February 2022 pushed up food and energy prices. Inflation rose in many countries whose money supply had grown far less. More money gave people the means to pay higher prices; shortages helped decide which prices went up first."
+     ],
+     "quote": "The Fed can fill the reservoir. Prices move when somebody opens the pipe to the houses.",
+     "chart": {
+      "title": "M2 growth and CPI inflation",
+      "from": "2006-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "M2SL",
+        "name": "M2, % change on a year earlier",
+        "fmt": "pct1",
+        "color": "var(--color-accent)",
+        "t": "yoy"
+       },
+       {
+        "id": "CPIAUCSL",
+        "name": "CPI inflation, % on a year earlier",
+        "fmt": "pct1",
+        "color": "var(--color-bad)",
+        "t": "yoy"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2012-01",
+        "label": "M2 up, prices calm"
+       },
+       {
+        "at": "2021-02",
+        "label": "M2 growth peaks"
+       },
+       {
+        "at": "2022-06",
+        "label": "Inflation peaks"
+       }
+      ],
+      "caption": "The orange line reached about 10% in early 2009 and again in early 2012, and inflation stayed below 4% from then until 2021. The 2020–21 surge was more than twice as large and the red line followed. Small moves in money told you little; the giant one did not.",
+      "link": [
+       "#liquidity",
+       "Liquidity: the Fed's balance sheet"
+      ]
+     }
+    },
+    {
+     "title": "Then money shrank, and prices still didn't fall",
+     "body": [
+      "From December 2022 M2 was lower than a year earlier, the first yearly fall in the official series, which starts in 1959. The decline reached {min:M2SL:yoy@2022-01..2024-12|pct1a} in {mind:M2SL:yoy@2022-01..2024-12}. The Fed was letting bonds run off, loan growth was slowing, and savers were moving deposits into higher-paying assets, some of which M2 does not count.",
+      "A simple money rule would have pointed to falling prices or a slump. Inflation did drop, from {max:CPIAUCSL:yoy@2022-01..2022-12|pct1} to {v:CPIAUCSL:yoy@2023-06|pct1} by June 2023, but prices never fell on a yearly basis and real GDP kept growing: at {v:A191RL1Q225SBEA@2023-07|pct1} a year in the third quarter of 2023. The stock of money was still {pch:M2SL@2020-02..2023-10|pct0} larger than before the pandemic, so there was plenty left to spend."
+     ]
+    },
+    {
+     "title": "What to watch now",
+     "body": [
+      "M2 grew {v:M2SL:yoy@2026-10|pct1} in the year to October 2026, and CPI inflation was {v:CPIAUCSL:yoy@2026-11|pct1} in November. Growth of about 6% a year was also normal in the mid-2010s, when inflation was below 2%, so on its own it proves nothing.",
+      "The better habit is to ask three questions whenever someone says the Fed is printing money. Did the money reach households and firms, or stop at the banks? Was it a few per cent or a quarter of the total? And could the economy produce more when they tried to spend it? In 2010 the answers were no, small and yes. In 2021 they were yes, huge and not fast enough."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Money explains high inflation well and low inflation badly",
+     "body": "Across about 160 countries over 30 years, faster money growth went with higher inflation in the long run. But the strong link came almost entirely from countries with very high inflation. Where inflation averaged under 10% a year, the relationship was weak.",
+     "cite": "De Grauwe and Polan (2005), *Is Inflation Always and Everywhere a Monetary Phenomenon?*, Scandinavian Journal of Economics."
+    },
+    {
+     "title": "The link depends on the regime",
+     "body": "Researchers at the Bank for International Settlements found the link is close to one-to-one when inflation is high and almost absent when it is low. Countries with stronger money growth in 2020 saw higher inflation afterwards. Their later update found that, leaving out very-high-inflation countries, the link faded again after 2022.",
+     "cite": "Borio, Hofmann and Zakrajšek (2023), *Does Money Growth Help Explain the Recent Inflation Surge?*, BIS Bulletin No 67; and their 2024 update, *Money Growth and the Post-Pandemic Inflation Surge: Updating the Evidence*."
+    },
+    {
+     "title": "Money was not the whole story",
+     "body": "One detailed model attributes most of the early surge to jumps in energy and food prices and to shortages, with the tight job market mattering more later. Another study estimates that US pandemic support added about 3 percentage points to inflation by the end of 2021. The two overlap, because strong demand helped cause the shortages.",
+     "cite": "Bernanke and Blanchard (2025), *What Caused the US Pandemic-Era Inflation?*, American Economic Journal: Macroeconomics; Jordà, Liu, Nechio and Rivera-Reyes (2022), *Why Is U.S. Inflation Higher than in Other Countries?*, FRBSF Economic Letter."
+    }
+   ],
+   "sources": "Federal Reserve (H.6 money stock, H.4.1 bank reserves), BLS (CPI), BEA (personal saving rate, real GDP). M2 is seasonally adjusted. Reserves are monthly averages of weekly figures. Yearly growth and inflation rates are calculated from the published levels."
   }
  ]
 }

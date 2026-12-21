@@ -69,7 +69,7 @@ export async function render(root, params, { setParam, sub }) {
       { name: 'Equities / GDP', color: C.s1, points: ratio(S(m, 'NCBEILQ027S', 1e-3), gdp) }] },
   ], rc.x0);
   grids.push(debtGrid);
-  if (sub === 'debt') root.append(...section('Debt', 'Sector debt is credit-market debt from the Federal Reserve financial accounts, divided by nominal GDP.', debtGrid.node));
+  if (sub === 'debt') root.append(...section('Debt', 'Sector debt is credit-market debt from the Federal Reserve financial accounts, divided by nominal GDP. The federal line includes Treasuries held by federal employee pension funds, so it is higher than debt held by the public.', debtGrid.node));
   root.append(note('Receipts, outlays and deficits are the Treasury\'s gross monthly figures. Fiscal years run October to September.'));
 }
 

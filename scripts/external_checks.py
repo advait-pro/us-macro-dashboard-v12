@@ -187,7 +187,26 @@ def fiscal(P):
     yield debt
     yield lambda: series('Fiscal', 'Household debt, % of GDP', dict(P['gdp:CMDEBT']), fred('HDTGPDUSQ163N'), 'International Monetary Fund (HDTGPDUSQ163N)', 1, 6, n=8, note='definitions differ slightly')
     yield lambda: series('Fiscal', 'Company debt, % of GDP', dict(P['gdp:BCNSDODNS']), fred('QUSNAM770A'), 'Bank for International Settlements (QUSNAM770A)', 1, 35, n=8, note='BIS counts all nonfinancial businesses, the site only corporations, so BIS is higher')
-    yield lambda: series('Fiscal', 'Federal debt, % of GDP (at each fiscal year end)', {d[:4]: v for d, v in P['gdp:FGSDODNS'] if d[5:7] == '07'}, {d[:4]: v for d, v in fred('FYPUGDA188S', start='2015-01-01').items()}, 'OMB, debt held by the public (FYPUGDA188S)', 1, 8, n=5, note='market debt against debt held by the public')
+
+    def federal_debt():
+        # Z.1 counts the Treasuries held by federal employee pension funds; debt held by the public does not.
+        # Take them out (Z.1 FL343069245) and compare with the Treasury's figure over the same quarter's GDP.
+        z = zipfile.ZipFile(io.BytesIO(get('https://www.federalreserve.gov/releases/z1/current/z1_csv_files.zip')))
+        pension = {}
+        for n in z.namelist():
+            if n.endswith('.csv'):
+                rows = csv.reader(io.TextIOWrapper(z.open(n), 'utf-8'))
+                head = next(rows, [])
+                if 'FL343069245.Q' in head:
+                    k = head.index('FL343069245.Q')
+                    pension = {f'{r[0][:4]}-{int(r[0][-1]) * 3 - 2:02d}-01': float(r[k]) for r in rows if r[k] not in ('', 'ND', 'NA')}
+                    break
+        gdp = fred('GDP', start='2015-01-01')
+        ours = {d: v - pension[d] / gdp[d] / 10 for d, v in P['gdp:FGSDODNS'] if d[5:7] == '07' and d in pension and d in gdp}
+        th = {d: v / gdp[d] / 10 for d, v in fred('FYGFDPUN', start='2015-01-01').items() if d in gdp}
+        series('Fiscal', 'Federal debt less federal pension funds\' holdings, % of GDP (at each fiscal year end)', ours, th, 'US Treasury, debt held by the public (FYGFDPUN)', 1, 1, n=5,
+               note='the site\'s line also includes Treasuries held by federal employee pension funds, about 9% of GDP; they are taken out here. Quarters inside a debt-limit standoff differ by up to 2 points, because the Treasury stops issuing securities to those funds')
+    yield federal_debt
     yield lambda: series('Fiscal', 'Stock market value, % of GDP', {d[:4]: v for d, v in P['gdp:NCBEILQ027S'] if d[5:7] == '10'}, {d[:4]: v for d, v in fred('DDDM01USA156NWDB').items()}, 'World Bank, market capitalisation to GDP', 1, 45, n=5, note='the World Bank covers listed companies including financials')
 
 
@@ -462,7 +481,7 @@ def industry():
     yield growth
 
     def fred_shares(which=None):
-        for line, sid in ((12, 'VAPGDPMA'), (6, 'VAPGDPM'), (11, 'VAPGDPC'), (49, 'VAPGDPI'), (54, 'VAPGDPFIRE'), (35, 'VAPGDPR'), (34, 'VAPGDPW')):
+        for line, sid in ((12, 'VAPGDPMA'), (6, 'VAPGDPM'), (11, 'VAPGDPC'), (49, 'VAPGDPI'), (54, 'VAPGDPFIRL'), (35, 'VAPGDPR'), (34, 'VAPGDPW')):
             if which not in (None, line):
                 continue
             th = {}
@@ -522,10 +541,14 @@ def sector_mix():
         yr = {}
         for d, v in fred('CPATAX').items():
             yr.setdefault(d[:4], []).append(v)
+        # Two years together: companies book write-downs and loan-loss provisions at once and often reverse them
+        # the year after (2020, then 2021), while BEA leaves capital losses and bad debts out of profits.
         for y in Y:
-            if len(yr.get(y, [])) == 4:
-                A[y], B[y] = tot(y, 'ni') / (sum(yr[y]) / 4) * 100, 62.0
-        series('US sector mix', 'Listed companies\' net income as % of all US corporate profits', A, B, 'BEA corporate profits after tax (CPATAX)', 1, 22, n=99, note='BEA includes private companies and only US activity')
+            p = str(int(y) - 1)
+            if p in Y and len(yr.get(y, [])) == 4 and len(yr.get(p, [])) == 4:
+                A[f'{p}-{y}'], B[f'{p}-{y}'] = (tot(p, 'ni') + tot(y, 'ni')) / ((sum(yr[p]) + sum(yr[y])) / 4) * 100, 62.0
+        series('US sector mix', 'Listed companies\' net income as % of all US corporate profits, two years together', A, B, 'BEA corporate profits after tax (CPATAX)', 1, 15, n=99,
+               note='62% is a typical share, not a published figure. BEA includes private companies and leaves out write-downs and loan-loss provisions, which cut reported 2020 profits')
     yield profits
 
 
@@ -641,7 +664,7 @@ def energy():
         for m, sid, nm in (('wti', 'DCOILWTICO', 'WTI'), ('brent', 'DCOILBRENTEU', 'Brent'), ('ng', 'DHHNGSP', 'Henry Hub gas')):
             f = J(f'futures-{m}.json')['curves']
             near = lambda d, c: (int(c[:4]) - int(d[:4])) * 12 + int(c[5:7]) - int(d[5:7]) <= (2 if m == 'brent' else 1)  # noqa: E731  true front month only
-            series('Energy', f'{nm} futures curve: nearest contract', {d: v[0][1] for d, v in f.items() if v and near(d, v[0][0])}, dict(J('macro.json')['series'][sid]), 'EIA spot price', 1, 0.5 if m == 'ng' else 0.12, '$', True, n=60, note='futures against spot')
+            series('Energy', f'{nm} futures curve: nearest contract', {d: v[0][1] for d, v in f.items() if v and near(d, v[0][0])}, dict(J('macro.json')['series'][sid]), 'EIA spot price', 1, 0.5 if m == 'ng' else 0.12, '$', True, n=60, note='futures against spot: gas for delivery next month against gas for delivery tomorrow, so winter contracts can sit well above spot in mild weather' if m == 'ng' else 'futures against spot')
     yield curves
 
 

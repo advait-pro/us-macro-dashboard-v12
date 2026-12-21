@@ -612,7 +612,7 @@ async function refineryMap(root, o) {
     for (const v of [50000, 250000, 500000]) { const r = R(v); el('circle', { cx: x + r, cy: 40 - r, r }, key); el('text', { x: x + r, y: 54, 'text-anchor': 'middle' }, key).textContent = `${v / 1000}k`; x += 2 * r + 14; }
     el('text', { x: 0, y: 0 }, key).textContent = 'b/cd';
   });
-  p.body.after(note(`Circle area is proportional to operating crude distillation capacity (barrels per calendar day). ${missing ? `${missing} small sites with no matched location are left off the map but are in the table below. ` : ''}Hover a circle for the refinery.`));
+  p.body.after(note(`Circle area is proportional to operating crude distillation capacity (barrels per calendar day). ${missing ? `${missing} small ${missing === 1 ? 'site with no matched location is left off the map but is' : 'sites with no matched location are left off the map but are'} in the table below. ` : ''}Hover a circle for the refinery.`));
 }
 
 function basinData(o) {
@@ -862,7 +862,7 @@ function refining(root, ctx) {
     const rows0 = sites.filter((s) => (!fs || s.state === fs) && (!fp || s.padd === fp) && (!fq || `${s.co} ${s.corp} ${s.site}`.toLowerCase().includes(fq.toLowerCase()))).sort((a, b) => (b.oper + b.idle) - (a.oper + a.idle));
     const rows = all ? rows0 : rows0.slice(0, 20);
     const more = rows0.length > 20 ? h('button', { type: 'button', class: 'btn-more', onclick: () => { all = !all; draw(); } }, all ? 'Show the 20 largest' : `Show all ${rows0.length}`) : null;
-    out.replaceChildren(h('p', { class: 'note' }, `${rows0.length} refineries, ${n0(rows0.reduce((a, s) => a + s.oper, 0))} b/cd operating${rows0.length > rows.length ? `; the ${rows.length} largest shown` : ''}.`), table([
+    out.replaceChildren(h('p', { class: 'note' }, `${rows0.length} refineries${rows0.some((s) => !s.oper) ? ` (${rows0.filter((s) => !s.oper).length} idle)` : ''}, ${n0(rows0.reduce((a, s) => a + s.oper, 0))} b/cd operating${rows0.length > rows.length ? `; the ${rows.length} largest shown` : ''}.`), table([
       { label: 'Company', get: (s) => s.co }, { label: 'Site', get: (s) => `${s.site}, ${s.state}` }, { label: 'PADD', get: (s) => s.padd },
       { label: 'Distillation, b/cd', num: true, get: (s) => n0(s.oper) }, { label: 'Idle', num: true, get: (s) => (s.idle ? n0(s.idle) : '') },
       ...UNITS.map((u) => ({ label: u.replace('Catalytic ', 'Cat. '), num: true, get: (s) => (s.down?.[u] ? n0(s.down[u]) : '') })),

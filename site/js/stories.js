@@ -223,7 +223,7 @@ function caseChart(c, hist, onMissing) {
   const box = h('div', { class: 'chart case-chart' });
   const pts = (sr) => transform((hist.series?.[sr.id] || []).map(([d, v]) => [T(d), v]), sr.t).map(([t, v]) => [t, v * (sr.scale || 1)]);
   const left = c.series.filter((x) => !x.right);
-  const pctAxis = (list) => (/^pct/.test(list[0]?.fmt || '') ? (v) => `${Math.abs(v) >= 10 ? v.toFixed(0) : +v.toFixed(1)}%` : (v) => (Math.abs(v) >= 1000 ? fmt.num(v, 0) : `${+v.toFixed(1)}`));
+  const pctAxis = (list) => (/^pct/.test(list[0]?.fmt || '') ? (v) => `${Math.abs(v) >= 10 ? v.toFixed(0) : +v.toFixed(2)}%` : (v) => (Math.abs(v) >= 1000 ? fmt.num(v, 0) : `${+v.toFixed(2)}`));
   const colorOf = (sr, i) => sr.color || COLORS[i % COLORS.length];
   const rec = [];
   let st = null;

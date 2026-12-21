@@ -99,7 +99,7 @@ const COVERS = {
     cap: 'Behind this text: card balances, limits, rates and arrears, with delinquency in orange.',
     old: ['revol', 'apr_all', 'apr_int', 'co_card', 'pf_cli', 'pf_dpd30', 'pf_nco', 'pf_util90', 'sloos_card'].map((k) => fr(k)), now: fr('dq_card') }),
   quality: ({ fr, r }) => ({ kicker: 'Banking · Asset quality', title: ['Who is ', 'falling behind'], shared: true,
-    sub: `${lastN(r('pd30_rate'))}% of bank loans are 30 days or more past due, and ${lastN(r('nco_rate'))}% are written off a year.`,
+    sub: `${lastN(r('pd30_rate'))}% of bank loans are 30 to 89 days past due, and ${lastN(r('nco_rate'))}% are written off a year.`,
     cap: 'Behind this text: delinquency and charge-off rates by kind of loan, with all loans in orange.',
     old: ['dq_mtg', 'dq_cre', 'dq_bus', 'dq_cons', 'co_mtg', 'co_cre', 'co_bus', 'co_cons'].map((k) => fr(k)), now: fr('dq_all') }),
   mortgages: ({ fr }) => ({ kicker: 'Banking · Mortgages', title: ['Mortgages and ', 'house prices'],
