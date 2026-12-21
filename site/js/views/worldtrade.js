@@ -172,7 +172,7 @@ async function goods(root, params, { setParam, isCurrent }) {
   const ySel = select([[yN, yN]], yN, (v) => { year = v; setParam('y', v === yN ? null : v); draw(); }, 'Year');
   const fillYears = () => { ySel.replaceChildren(...(c === 'USA' ? newer.map((k) => [k, `${cen.labels[k]} (Census Bureau)`]) : []).concat(years.slice().reverse().map((y) => [y, y])).map(([v, l]) => h('option', { value: v }, l))); ySel.value = year; };
   fillYears();
-  const latest = h('p', { class: 'note' }), sayLatest = () => { latest.replaceChildren(...(c === 'USA' && newer.length ? [`World figures stop at ${yN}: they are published once a year. For the US, the Year list goes on to ${cen.labels[newer[0]]}, from the Census Bureau.`] : [`${yN} is the latest year: these figures are published once a year, and ${+yN + 1} is due in early ${+yN + 2}. Only the US has newer figures here.`])); };
+  const latest = h('p', { class: 'note' }), sayLatest = () => { latest.replaceChildren(...(c === 'USA' && newer.length ? [`World figures stop at ${yN}: they are published once a year. For the US, the Year list goes on to ${cen.labels[newer[0]]}, from the Census Bureau.`] : [`${yN} is the latest year: these figures are published once a year, and ${+yN + 1} is due in early ${+yN + 3}.${newer.length ? ' Only the US has newer figures here.' : ''}`])); };
   root.append(...section('Pick a country', `The ${ix.countries.length} largest trading countries, ${years[0]} to ${yN}.`), controls(control('Country', cSel),
     control('Year', ySel),
     control('Show', seg([['exp', 'Exports'], ['imp', 'Imports'], ['both', 'Both']], dir, (v) => { dir = v; setParam('d', v === 'exp' ? null : v); draw(); }, 'Show'))), latest, box);

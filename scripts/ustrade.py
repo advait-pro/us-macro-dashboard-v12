@@ -5,6 +5,7 @@ Periods: the last full year and the year before it, and the current year to date
 """
 import calendar
 import re
+from concurrent.futures import ThreadPoolExecutor
 
 import common as C
 
@@ -21,33 +22,49 @@ N_TOP = 20
 
 
 def period(census, is_country, time_, keys, code_of):
-    """{'exp': {iso3: [$ millions by group]}, 'imp': ...}, the total in $ billions, and the share of trade with no country match."""
+    """{'exp': {iso3: [$ millions by group]}, 'imp': ...}, the total in $ billions, and partners with no country match.
+
+    Every country by every chapter in one request makes the Census server time out, so this asks for the totals by country,
+    the chapters over all countries, and then the chapters of each of the largest partners. The rest is the difference."""
     group = {ch: i for i, k in enumerate(keys) for ch in CHAPTERS[k]}
-    raw, lost, total = {}, 0, 0
-    for side, flow, com, val in (('exp', 'exports', 'E_COMMODITY', 'ALL_VAL_YR'), ('imp', 'imports', 'I_COMMODITY', 'GEN_VAL_YR')):
-        m = raw[side] = {}
-        rows = census(flow, {'get': f'CTY_CODE,CTY_NAME,{com},{val}', 'time': time_, 'COMM_LVL': 'HS2'})
-        if not rows:
+    flows = {'exp': ('exports', 'E_COMMODITY', 'ALL_VAL_YR'), 'imp': ('imports', 'I_COMMODITY', 'GEN_VAL_YR')}
+
+    def chapters(side, cty=None):
+        flow, com, val = flows[side]
+        out = [0.0] * len(keys)
+        for r in census(flow, {'get': f'{com},{val}', 'time': time_, 'COMM_LVL': 'HS2', **({'CTY_CODE': cty} if cty else {})}):
+            if r[com].isdigit():
+                out[group.get(int(r[com]), len(keys) - 1)] += float(r[val] or 0)
+        return out
+    size = {}
+    for side, (flow, _, val) in flows.items():
+        size[side] = {r['CTY_CODE']: (float(r[val] or 0), re.sub(r'\s+', ' ', (r['CTY_NAME'] or '').strip().lower()))
+                      for r in census(flow, {'get': f'CTY_CODE,CTY_NAME,{val}', 'time': time_}) if is_country(r['CTY_CODE'])}
+        if not sum(v for v, _ in size[side].values()):
             raise ValueError(f'no {flow} for {time_}')
-        for r in rows:
-            if not is_country(r['CTY_CODE']) or not r[com].isdigit():
-                continue
-            v = float(r[val] or 0)
-            iso = code_of.get(re.sub(r'\s+', ' ', (r['CTY_NAME'] or '').strip().lower()))
-            total += v
-            if not iso:
-                lost += v
-            m.setdefault(iso or '_', [0.0] * len(keys))[group.get(int(r[com]), len(keys) - 1)] += v
-    if not total:
-        raise ValueError(f'nothing for {time_}')
-    size = lambda *sides: sorted({k for s in sides for k in raw[s] if k != '_'}, key=lambda k: -sum(sum(raw[s].get(k, [0])) for s in sides))[:N_TOP]  # noqa: E731
-    top = {*size('exp'), *size('imp'), *size('exp', 'imp')}
+    top = {k for sides in (('exp',), ('imp',), ('exp', 'imp'))
+           for k in sorted({k for s in sides for k in size[s]}, key=lambda k: -sum(size[s].get(k, (0, ''))[0] for s in sides))[:N_TOP]}
+    iso, missing = {}, []
+    for k in top:
+        n = (size['imp'].get(k) or size['exp'][k])[1]
+        if n in code_of:
+            iso[k] = code_of[n]
+        else:
+            missing.append(n)
+    jobs = [(side, k) for side in flows for k in (None, *sorted(iso))]
+    with ThreadPoolExecutor(4) as ex:
+        got = dict(zip(jobs, ex.map(lambda a: chapters(*a), jobs)))
     out = {}
-    for side, m in raw.items():
-        rest = [sum(v[i] for k, v in m.items() if k not in top) for i in range(len(keys))]
-        out[side] = {k: [round(x / 1e6) for x in m[k]] for k in sorted((k for k in m if k in top), key=lambda k: -sum(m[k]))}
+    for side in flows:
+        m = {iso[k]: v for (s, k), v in got.items() if s == side and k}
+        for k in iso:  # the chapters of a partner must add up to its total
+            want = size[side].get(k, (0, ''))[0]
+            if abs(sum(m[iso[k]]) - want) > max(2e7, want * 0.005):
+                raise ValueError(f'{time_} {side} {iso[k]}: chapters add up to {sum(m[iso[k]]):.0f}, total is {want:.0f}')
+        rest = [a - sum(v[i] for v in m.values()) for i, a in enumerate(got[(side, None)])]
+        out[side] = {k: [round(x / 1e6) for x in m[k]] for k in sorted((k for k in m if sum(m[k])), key=lambda k: -sum(m[k]))}
         out[side]['_'] = [round(x / 1e6) for x in rest]
-    return out, total / 1e9, lost / total
+    return out, sum(v for s in size.values() for v, _ in s.values()) / 1e9, missing
 
 
 def update(census, is_country, latest):
@@ -66,11 +83,11 @@ def update(census, is_country, latest):
         want += [(f'{y - 1}ytd', f'{y - 1}-{m:02d}', f'{lab} {y - 1}', None), (f'{y}ytd', f'{y}-{m:02d}', f'{lab} {y}', f'{y - 1}ytd')]
     out = {'iso': 'USA', 'name': ix['names']['USA'], 'source': 'U.S. Census Bureau, international trade by HS chapter', 'latest': latest, 'years': {}, 'labels': {}, 'prev': {}, 'totals': {}}
     for key, time_, label, prev in want:
-        out['years'][key], out['totals'][key], lost = period(census, is_country, time_, keys, code_of)
+        out['years'][key], out['totals'][key], missing = period(census, is_country, time_, keys, code_of)
         out['labels'][key], out['prev'][key] = label, prev
         out['totals'][key] = round(out['totals'][key], 1)
-        if lost > 0.003:
-            C.log('Census', f'US trade {label}', 'note', f'{lost:.1%} of trade is with places the site has no name for')
+        if missing:
+            C.log('Census', f'US trade {label}', 'note', f'no name on the site for: {", ".join(missing)}')
     C.write_json('trade/USA-census.json', out)
     C.log('Census', 'US trade by partner and product', 'ok', f'latest {latest}, total {out["totals"]}')
     return out
