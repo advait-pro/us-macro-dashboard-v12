@@ -24,6 +24,12 @@ Shape (see `curve-called-crisis` in stories.json as the model):
   where to look and what it means, 1 to 5 dated notes on the chart, and a link to the full chart.
 - **One pull quote**: an original line from the essay that sums up the argument. Never a quote
   attributed to a real person unless it is on the public record word for word.
+- **What economists have learned** (`lessons`): exactly 3 takeaways that turn the story into a building
+  block for understanding the economy. Each has a short title that states the idea, 1 to 3 plain sentences,
+  and a `cite` naming the research it rests on (authors, year, *title*, journal or book). Only well-known,
+  published work you are sure exists, with the authors, year and journal right; claim only what that work
+  found, and say so where findings are mixed. Prefer classic and widely cited papers, Fed or central-bank
+  research, and textbooks. No links (they rot); the citation is enough to find the work.
 - **Sources** paragraph.
 
 Mixing units: put series with the same units on one axis (2-year and 10-year yields together);
@@ -62,6 +68,8 @@ point (an inversion squashed onto a wide right axis doesn't). Use distinct colou
                     "right": false, "t": "yoy", "scale": 1e-6 } ],
       "notes": [ { "at": "2006-02", "label": "Curve inverts" } ],
       "caption": "What to notice …", "link": ["#rates?s=yields", "Rates: live yields and the curve"] } } ],
+  "lessons": [ { "title": "Long rates are a forecast of short rates", "body": "… plain sentences …",
+    "cite": "Estrella and Mishkin (1998), *Predicting U.S. Recessions: Financial Variables as Leading Indicators*, Review of Economics and Statistics." } ],
   "sources": "…" }
 ```
 

@@ -111,11 +111,14 @@ export async function renderStories(root, view, params, setParam) {
     // only rates, spreads and % changes share one axis sensibly; levels (jobs, starts, index points) are one click away in the add list
     for (const sec of story.sections) for (const sr of sec.chart?.series || []) {
       if (!/^(pct|pp|spct)/.test(sr.fmt || '') || all.some((x) => x.id === sr.id && x.t === sr.t)) continue;
-      const { right, color, ...rest } = sr;
-      all.push({ ...rest, link: sec.chart.link });
+      const { right, ...rest } = sr;
+      all.push({ ...rest, color: sr.color || COLORS[sec.chart.series.indexOf(sr) % COLORS.length], link: sec.chart.link });
     }
     // a case whose charts are all levels (barrels, dollars): explore the first chart's series instead
-    if (!all.length) for (const sec of story.sections.filter((x) => x.chart).slice(0, 1)) for (const sr of sec.chart.series) { const { color, ...rest } = sr; all.push({ ...rest, link: sec.chart.link }); }
+    if (!all.length) for (const sec of story.sections.filter((x) => x.chart).slice(0, 1)) for (const sr of sec.chart.series) all.push({ ...sr, color: sr.color || COLORS[sec.chart.series.indexOf(sr) % COLORS.length], link: sec.chart.link });
+    // keep each line the colour it has in the essay's charts; where two would clash, the later one takes a free colour
+    const used = new Set();
+    for (const sr of all.slice(0, 5)) { if (used.has(sr.color)) sr.color = COLORS.find((c) => !used.has(c)) || sr.color; used.add(sr.color); }
     story = { ...story, series: all.slice(0, 5), chapters: [] };
     root.append(...section('Explore the data yourself', 'The main indicators from this case study on one chart. Change the years, switch lines on and off, or add any other indicator the site carries; one with different units goes on its own axis.'));
   } else root.append(...section(list.length > 1 ? 'Story' : 'Story', 'Change the years or switch indicators on and off. Click a chapter to zoom the chart to it.'));
@@ -242,6 +245,12 @@ function caseChart(c, hist, onMissing) {
   return wrap;
 }
 
+// a stat's number big, any words after it (points, years, a day) smaller
+function statValue(v) {
+  const m = /^([−+\-]?[$]?[\d.,]+(?:[%×]|[kKMBT]\b)?)\s+(.+)$/.exec(v);
+  return h('span', { class: 'case-stat-v' }, ...(m ? [m[1], h('span', { class: 'case-stat-u' }, m[2])] : [v]));
+}
+
 function caseArticle(story, hist, view, onMissing) {
   const F = (t) => fill(t, hist, onMissing);
   const words = [story.dek, ...story.sections.flatMap((x) => x.body)].join(' ').split(/\s+/).length;
@@ -251,11 +260,18 @@ function caseArticle(story, hist, view, onMissing) {
       h('h2', { class: 'case-title' }, story.title),
       h('p', { class: 'case-dek' }, ...inline(F(story.dek))),
       h('p', { class: 'case-meta' }, `${Math.max(3, Math.round(words / 220))} min read · ${story.from.slice(0, 4)}–${story.to.slice(0, 4)} · figures calculated from the data when the page loads`)),
-    story.stats?.length ? h('div', { class: 'case-stats' }, story.stats.map((x) => h('div', { class: 'case-stat' }, h('span', { class: 'case-stat-v' }, F(x.value)), h('span', { class: 'case-stat-l' }, ...inline(F(x.label)))))) : '',
+    story.stats?.length ? h('div', { class: 'case-stats' }, story.stats.map((x) => h('div', { class: 'case-stat' }, statValue(F(x.value)), h('span', { class: 'case-stat-l' }, ...inline(F(x.label)))))) : '',
     ...story.sections.map((sec, i) => h('section', { class: 'case-sec' },
       h('h3', {}, h('span', { class: 'case-sec-n' }, String(i + 1).padStart(2, '0')), sec.title),
       ...sec.body.map((p) => h('p', {}, ...inline(F(p)))),
       sec.quote ? h('blockquote', { class: 'case-quote' }, ...inline(F(sec.quote))) : '',
       sec.chart ? caseChart(sec.chart, hist, onMissing) : '')),
+    story.lessons?.length ? h('aside', { class: 'case-lessons', 'aria-label': 'What economists have learned' },
+      h('p', { class: 'case-lessons-kicker' }, 'The economics behind it'),
+      h('h3', {}, 'What economists have learned'),
+      h('ol', {}, story.lessons.map((l) => h('li', {},
+        h('p', { class: 'case-lesson-t' }, l.title),
+        h('p', { class: 'case-lesson-b' }, ...inline(F(l.body))),
+        h('p', { class: 'case-lesson-c' }, h('span', {}, 'Research: '), ...inline(l.cite)))))) : '',
     story.sources ? h('p', { class: 'case-sources' }, h('strong', {}, 'Sources and notes. '), F(story.sources)) : '');
 }

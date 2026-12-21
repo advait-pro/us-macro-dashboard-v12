@@ -1,11 +1,12 @@
 import { load, S, yoy, yoyQ, change, fmt, last } from '../data.js';
+import { industrySection } from './gdpind.js';
 import { viewHead, section, failed, panels, readingCell } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
 import { chartGrid, combinePanel } from './grid.js';
 import { sepSection } from './sep.js';
 
 export const SUBS = [
-  ['growth', 'Growth'], ['labour', 'Labour'], ['inflation', 'Inflation'], ['fed', 'Fed projections'], ['housing', 'Housing'],
+  ['growth', 'Growth'], ['industries', 'GDP by industry'], ['labour', 'Labour'], ['inflation', 'Inflation'], ['fed', 'Fed projections'], ['housing', 'Housing'],
   ['autos', 'Autos'], ['consumer', 'Consumer'], ['business', 'Business'],
 ];
 
@@ -174,6 +175,11 @@ export async function render(root, params, { setParam, sub }) {
   if (sub === 'fed') {
     root.append(viewHead('Economy', 'Four times a year, each Federal Reserve policymaker writes down where they expect growth, unemployment, inflation and the policy rate to be at the end of each year. Each dot is one person; the median is the headline.'));
     await sepSection(root, params, setParam);
+    return;
+  }
+  if (sub === 'industries') {
+    root.append(viewHead('Economy', 'What the US economy produces, industry by industry: the value each one adds, how fast it is growing after inflation, and how the mix has shifted since 1997.'));
+    await industrySection(root, params, setParam);
     return;
   }
   const page = pages(m)[sub];

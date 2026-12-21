@@ -40,6 +40,7 @@ import sep as SEP  # noqa: E402
 import demo as DEMO  # noqa: E402
 import banking as BANK  # noqa: E402
 import households as HH  # noqa: E402
+import gdpind as GDPIND  # noqa: E402
 import oilgas as OG  # noqa: E402
 from common import log, http_get, get_json, clean  # noqa: E402
 
@@ -1068,6 +1069,7 @@ SOURCES = [
     ('Census', 'US Census Bureau: Annual Survey of State Government Finances and international trade', 'https://www.census.gov'),
     ('Demographics', 'Census Bureau population estimates (state totals, births, migration, single-year age, 2000 onwards), 2020 gazetteer land area and 2010/2020 urban counts; CDC/NCHS state life tables (life expectancy, 2018 onwards); via FRED: Census CPS median household income, SAIPE poverty, ACS educational attainment, BLS LAUS participation and BLS CES jobs by supersector', 'https://www.census.gov/programs-surveys/popest.html'),
     ('Banking', 'FDIC call reports for all insured banks (BankFind Suite API); FDIC national deposit rates, Fed H.8 bank credit, G.19 revolving credit and card APRs, delinquency and charge-off rates, the senior loan officer survey, Philadelphia Fed large-bank card data and FHFA house prices, via FRED; New York Fed Household Debt and Credit report; CFPB Consumer Credit Trends and the 2025 credit card market report; HMDA data browser; FHFA National Mortgage Database', 'https://banks.data.fdic.gov/'),
+    ('GDP by industry', 'U.S. Bureau of Economic Analysis, GDP by industry: value added, share of GDP, real growth and contributions to real GDP growth for 97 industries, annual since 1997 and quarterly since 2005', 'https://www.bea.gov/data/gdp/gdp-industry'),
     ('Household wealth', 'Federal Reserve Z.1 Financial Accounts of the United States, table B.101: balance sheet of households and nonprofit organizations, quarterly since 1952, via FRED; personal saving rate (BEA, via FRED)', 'https://www.federalreserve.gov/releases/z1/'),
     ('Investment banking', 'Annual reports (10-K) of JPMorgan Chase, Goldman Sachs, Morgan Stanley, Bank of America and Citigroup on SEC EDGAR: investment banking fees by activity and markets revenue', 'https://www.sec.gov/edgar/search/'),
     ('Oil and gas', 'EIA: spot prices, weekly petroleum and gas storage reports, monthly production, imports and exports by country, refinery capacity report, refinery utilisation, PADD pipeline movements, company-level crude imports, U.S. crude oil and natural gas proved reserves, Short-Term Energy Outlook regional production, Drilling Productivity Report (to June 2024), U.S. liquefaction capacity, state-to-state gas pipeline capacity and EIA public map layers; Census Gazetteer files for place locations; Pennsylvania DEP oil and gas production reports for well-level data', 'https://www.eia.gov/'),
@@ -1199,7 +1201,7 @@ def build_markets(offline):
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
-    ap.add_argument('--only', default='', help='comma-separated: fred,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
+    ap.add_argument('--only', default='', help='comma-separated: fred,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
@@ -1215,6 +1217,10 @@ def main():
             C.write_json('history.json', history.build(F, FRED, a.offline, update_fred_ids, STATES))
         except Exception as e:
             log('History', 'history.json', 'FAILED', f'{type(e).__name__}: {e}')
+    if run('industry'):
+        gi = GDPIND.build(a.offline)
+        if gi:
+            C.write_json('gdp_industry.json', gi)
     if run('markets'):
         mk = build_markets(a.offline)
         if mk:

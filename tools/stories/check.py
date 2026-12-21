@@ -96,6 +96,9 @@ if __name__ == '__main__':
                         if sr['id'] not in H['series']: print('  !! series missing', sr['id']); missing.append(sr['id'])
                     print(f"  [chart {c['from']}..{c['to']}] {fill(c['title'])}\n  NOTICE: {fill(c.get('caption', ''))}{check_link(c['link'][0], R) if c.get('link') else '  !! chart has no full-chart link'}")
                     if not c.get('link'): missing.append(f"no link: {sec['title']}")
+            ls = s.get('lessons', [])
+            for n, l in enumerate(ls, 1): print(f"  LESSON {n}: {l['title']}\n    {fill(l['body'])}\n    RESEARCH: {l['cite']}")
+            if len(ls) != 3: print(f'  !! needs 3 lessons, has {len(ls)}'); missing.append(f"lessons: {s['id']}")
             print('  SOURCES: ' + fill(s.get('sources', '')))
             continue
         for sr in s['series']:

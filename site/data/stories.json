@@ -288,7 +288,24 @@
      }
     }
    ],
-   "sources": "Federal Reserve (H.15 rates, H.4.1 balance sheet), S&P Cotality Case-Shiller national index, US Census Bureau (housing starts), Freddie Mac (mortgage rates), BLS (payrolls, unemployment), Moody's via FRED (Baa yield), S&P 500 via Yahoo Finance, NBER (recession dates). All figures are monthly averages or month-end values calculated from these series when the page loads; percentage changes are calculated."
+   "sources": "Federal Reserve (H.15 rates, H.4.1 balance sheet), S&P Cotality Case-Shiller national index, US Census Bureau (housing starts), Freddie Mac (mortgage rates), BLS (payrolls, unemployment), Moody's via FRED (Baa yield), S&P 500 via Yahoo Finance, NBER (recession dates). All figures are monthly averages or month-end values calculated from these series when the page loads; percentage changes are calculated.",
+   "lessons": [
+    {
+     "title": "An inverted curve is one of the most reliable recession signals we have",
+     "body": "When short-term rates rise above long-term rates, a recession has usually followed within one to two years. Researchers found the spread between 10-year and 3-month yields predicted US recessions better than most other financial or economic indicators.",
+     "cite": "Estrella and Hardouvelis (1991), *The Term Structure as a Predictor of Real Economic Activity*, Journal of Finance; Estrella and Mishkin (1998), *Predicting U.S. Recessions: Financial Variables as Leading Indicators*, Review of Economics and Statistics."
+    },
+    {
+     "title": "Long rates are a forecast of short rates",
+     "body": "A 10-year yield is roughly the average short rate investors expect over ten years, plus a term premium for tying money up. When markets expect the Fed to cut because the economy will weaken, long yields fall below short ones. Tight policy also squeezes banks, which borrow short and lend long.",
+     "cite": "Bauer and Mertens (2018), *Economic Forecasts with the Yield Curve*, FRBSF Economic Letter."
+    },
+    {
+     "title": "A signal, not a law",
+     "body": "The lag from inversion to recession has varied, and when the term premium is unusually low, as after years of central-bank bond buying, the curve can invert more easily. The research's advice is to treat inversion as a raised probability, not a date.",
+     "cite": "Rudebusch and Williams (2009), *Forecasting Recessions: The Puzzle of the Enduring Power of the Yield Curve*, Journal of Business and Economic Statistics."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -439,7 +456,24 @@
      ]
     }
    ],
-   "sources": "Federal Reserve H.15 (fed funds, Treasury and TIPS yields, target range), Freddie Mac (30-year mortgage rate), BLS (CPI). Daily and weekly series are shown as monthly averages calculated here; CPI inflation is calculated as the change on a year earlier."
+   "sources": "Federal Reserve H.15 (fed funds, Treasury and TIPS yields, target range), Freddie Mac (30-year mortgage rate), BLS (CPI). Daily and weekly series are shown as monthly averages calculated here; CPI inflation is calculated as the change on a year earlier.",
+   "lessons": [
+    {
+     "title": "Monetary policy works with long and variable lags",
+     "body": "A rate change takes months to reach borrowing, spending and hiring, and longer still to reach inflation. That is why central banks try to act on forecasts rather than on today's data, and why they often look late in hindsight.",
+     "cite": "Friedman (1961), *The Lag in Effect of Monetary Policy*, Journal of Political Economy."
+    },
+    {
+     "title": "Simple rules give a useful yardstick",
+     "body": "The Taylor rule sets the policy rate from inflation and the output gap: raise rates by more than any rise in inflation, and cut when the economy runs below capacity. Few central banks follow it mechanically, but comparing the actual rate with the rule shows when policy is unusually loose or tight.",
+     "cite": "Taylor (1993), *Discretion versus Policy Rules in Practice*, Carnegie-Rochester Conference Series on Public Policy."
+    },
+    {
+     "title": "At zero, central banks change tools",
+     "body": "Rates cannot go far below zero, so after 2008 the Fed turned to promises about future rates (forward guidance) and large bond purchases. Research since then finds these tools did ease financial conditions, so the zero bound limits policy less than once feared.",
+     "cite": "Bernanke (2020), *The New Tools of Monetary Policy*, American Economic Review."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -630,7 +664,24 @@
      ]
     }
    ],
-   "sources": "Federal Reserve H.4.1 (total assets, reserve balances), Federal Reserve Bank of New York (overnight reverse repo), Federal Reserve H.15 (fed funds). Weekly and daily series are shown as monthly averages calculated here, so single-day spikes such as September 2019 are smoothed out."
+   "sources": "Federal Reserve H.4.1 (total assets, reserve balances), Federal Reserve Bank of New York (overnight reverse repo), Federal Reserve H.15 (fed funds). Weekly and daily series are shown as monthly averages calculated here, so single-day spikes such as September 2019 are smoothed out.",
+   "lessons": [
+    {
+     "title": "Bond buying lowers long-term interest rates",
+     "body": "When the Fed buys long-term bonds, investors are left holding fewer of them and accept lower yields. Studies of the first rounds of purchases estimate they cut the 10-year yield by several tenths of a percentage point to around a point in total.",
+     "cite": "Gagnon, Raskin, Remache and Sack (2011), *The Financial Market Effects of the Federal Reserve's Large-Scale Asset Purchases*, International Journal of Central Banking."
+    },
+    {
+     "title": "Part of the effect is a signal",
+     "body": "Buying bonds also tells markets the central bank means to keep short rates low for a long time. Researchers found the effect differed by asset, which points to several channels at once, the signal among them.",
+     "cite": "Krishnamurthy and Vissing-Jorgensen (2011), *The Effects of Quantitative Easing on Interest Rates*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "Reserves are not lent out",
+     "body": "A common worry was that trillions of new bank reserves would become trillions of loans and runaway inflation. In practice banks lend when they see creditworthy borrowers and a profit; reserves are mostly how banks settle payments with each other, so the textbook money multiplier did not hold.",
+     "cite": "McLeay, Radia and Thomas (2014), *Money Creation in the Modern Economy*, Bank of England Quarterly Bulletin."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -792,7 +843,24 @@
      }
     }
    ],
-   "sources": "BLS (unemployment, CPI), BEA (real GDP growth), NBER (recession dates). CPI inflation is calculated here as the change on a year earlier."
+   "sources": "BLS (unemployment, CPI), BEA (real GDP growth), NBER (recession dates). CPI inflation is calculated here as the change on a year earlier.",
+   "lessons": [
+    {
+     "title": "Recessions after credit booms are deeper and longer",
+     "body": "Across 140 years of data for advanced economies, recessions that follow a big run-up in credit are more severe and recover more slowly than ordinary ones. Financial crises leave the deepest scars.",
+     "cite": "Jordà, Schularick and Taylor (2013), *When Credit Bites Back*, Journal of Money, Credit and Banking; Reinhart and Rogoff (2009), *This Time Is Different*."
+    },
+    {
+     "title": "Household debt turns a house-price fall into a spending fall",
+     "body": "In 2007–09, US counties where households had borrowed most cut their spending most when house prices fell. Losses landed on the people most likely to spend, so a financial shock became a deep recession.",
+     "cite": "Mian and Sufi (2014), *House of Debt*."
+    },
+    {
+     "title": "Output and unemployment move together",
+     "body": "Okun's law: when output falls below its potential, unemployment rises, historically by around half a point for each percentage point of lost output. The ratio is a rule of thumb, but it explains why a sudden, deep fall in output, as in 2020, sends unemployment up so fast.",
+     "cite": "Okun (1962), *Potential GNP: Its Measurement and Significance*, Proceedings of the American Statistical Association."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -926,7 +994,24 @@
      ]
     }
    ],
-   "sources": "BLS Current Population Survey: labour force participation rate (16 and over) and employment-population ratio for ages 25–54, seasonally adjusted. Retirement-age dates from the Social Security Administration."
+   "sources": "BLS Current Population Survey: labour force participation rate (16 and over) and employment-population ratio for ages 25–54, seasonally adjusted. Retirement-age dates from the Social Security Administration.",
+   "lessons": [
+    {
+     "title": "Ageing explains much of the fall in participation",
+     "body": "As baby boomers reach retirement age, the share of all adults working or looking for work falls even if no individual changes behaviour. Studies attribute a large part of the decline since 2000 to the changing age mix.",
+     "cite": "Aaronson, Cajner, Fallick, Galbis-Reig, Smith and Wascher (2014), *Labor Force Participation: Recent Developments and Future Prospects*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "Look at prime-age workers to see the business cycle",
+     "body": "Comparing people aged 25 to 54 removes most of the effect of ageing and of students and retirees. That is why economists often use the prime-age employment rate as the cleanest gauge of how strong the job market is.",
+     "cite": "Aaronson et al. (2014), as above; the BLS publishes the prime-age series monthly."
+    },
+    {
+     "title": "Long slumps can leave lasting damage, strong markets can repair it",
+     "body": "Hysteresis: when people stay out of work for long, their skills and job networks fade and some never return. The flip side is that a strong job market draws people back in, which is part of why participation recovered faster after 2020 than after 2008.",
+     "cite": "Blanchard and Summers (1986), *Hysteresis and the European Unemployment Problem*, NBER Macroeconomics Annual."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -1058,7 +1143,24 @@
      ]
     }
    ],
-   "sources": "BEA state GDP in current dollars. Each state's share of the total of the 50 states and DC is calculated here; shares are annual and dated to January of each year."
+   "sources": "BEA state GDP in current dollars. Each state's share of the total of the 50 states and DC is calculated here; shares are annual and dated to January of each year.",
+   "lessons": [
+    {
+     "title": "Regions rise and fall with their main industry",
+     "body": "Places specialise, so a shock to one industry hits one region hard. Local labour markets more exposed to Chinese import competition after 2001 lost more manufacturing jobs and saw lasting falls in employment and wages.",
+     "cite": "Autor, Dorn and Hanson (2013), *The China Syndrome: Local Labor Market Effects of Import Competition in the United States*, American Economic Review."
+    },
+    {
+     "title": "People and firms move to where housing is cheap",
+     "body": "High-productivity coastal cities have restricted new housing, which raises costs and pushes people towards places that build, such as Texas. Economists link this to the slowdown in income convergence between US states since about 1980.",
+     "cite": "Ganong and Shoag (2017), *Why Has Regional Income Convergence in the U.S. Declined?*, Journal of Urban Economics; Glaeser and Gyourko (2018), *The Economic Implications of Housing Supply*, Journal of Economic Perspectives."
+    },
+    {
+     "title": "A resource boom spreads beyond the oil patch",
+     "body": "New oil and gas production from fracking raised jobs and incomes not only in drilling counties but in the wider region around them.",
+     "cite": "Feyrer, Mansur and Sacerdote (2017), *Geographic Dispersion of Economic Shocks: Evidence from the Fracking Revolution*, American Economic Review."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -1187,7 +1289,24 @@
      ]
     }
    ],
-   "sources": "Office of Management and Budget and Federal Reserve Bank of St. Louis (surplus or deficit as % of GDP, fiscal years), US Treasury and BEA via the Federal Reserve Bank of St. Louis (total public debt as % of GDP, quarterly), Federal Reserve H.15 (10-year yield)."
+   "sources": "Office of Management and Budget and Federal Reserve Bank of St. Louis (surplus or deficit as % of GDP, fiscal years), US Treasury and BEA via the Federal Reserve Bank of St. Louis (total public debt as % of GDP, quarterly), Federal Reserve H.15 (10-year yield).",
+   "lessons": [
+    {
+     "title": "Deficits widen on their own in a recession",
+     "body": "Tax receipts fall and spending on unemployment insurance and other support rises automatically when the economy weakens. These automatic stabilisers cushion household income without any new law.",
+     "cite": "Auerbach and Feenberg (2000), *The Significance of Federal Taxes as Automatic Stabilizers*, Journal of Economic Perspectives."
+    },
+    {
+     "title": "Government spending does more in a slump",
+     "body": "Estimates of the fiscal multiplier, the extra output from each dollar of government spending, are larger in recessions than in expansions, when spare workers and capacity are available.",
+     "cite": "Auerbach and Gorodnichenko (2012), *Measuring the Output Responses to Fiscal Policy*, American Economic Journal: Economic Policy."
+    },
+    {
+     "title": "What matters for debt is the interest rate against growth",
+     "body": "If the interest rate on government debt (r) stays below the economy's growth rate (g), the debt-to-GDP ratio can stabilise even with modest deficits. When r rises above g, the same deficits push the ratio up much faster.",
+     "cite": "Blanchard (2019), *Public Debt and Low Interest Rates*, American Economic Review."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -1366,7 +1485,24 @@
      }
     }
    ],
-   "sources": "BEA US international transactions (current account, goods, services, primary income balances; quarterly, seasonally adjusted), Federal Reserve H.10 (broad trade-weighted dollar index). Balances are shown in billions of dollars a quarter, calculated here from the published millions."
+   "sources": "BEA US international transactions (current account, goods, services, primary income balances; quarterly, seasonally adjusted), Federal Reserve H.10 (broad trade-weighted dollar index). Balances are shown in billions of dollars a quarter, calculated here from the published millions.",
+   "lessons": [
+    {
+     "title": "A current-account deficit is saving minus investment",
+     "body": "By accounting identity, a country that invests more than it saves must borrow the difference from abroad. So the US deficit reflects low national saving, including government deficits, as much as it reflects trade.",
+     "cite": "Obstfeld and Rogoff (1996), *Foundations of International Macroeconomics*."
+    },
+    {
+     "title": "Foreign saving looked for a home in the US",
+     "body": "In the 2000s high saving in Asia and oil-exporting countries flowed into US assets, holding down US interest rates and financing the deficit: the \"global saving glut\".",
+     "cite": "Bernanke (2005), *The Global Saving Glut and the U.S. Current Account Deficit*, Sandridge Lecture, Federal Reserve Board."
+    },
+    {
+     "title": "The US earns more on its foreign assets than it pays",
+     "body": "Americans own riskier, higher-return assets abroad (companies, equity) while foreigners hold safe US Treasuries. The return gap has let the US run deficits for decades with a smaller rise in net debt than the deficits alone imply.",
+     "cite": "Gourinchas and Rey (2007), *From World Banker to World Venture Capitalist*, in G7 Current Account Imbalances (NBER)."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -1511,7 +1647,24 @@
      ]
     }
    ],
-   "sources": "EIA (weekly retail regular gasoline price, WTI and Brent spot prices), BLS (CPI). Weekly and daily prices are shown as monthly averages calculated here; CPI inflation is calculated as the change on a year earlier. The share of crude in the pump price is from EIA's 'Gasoline explained'."
+   "sources": "EIA (weekly retail regular gasoline price, WTI and Brent spot prices), BLS (CPI). Weekly and daily prices are shown as monthly averages calculated here; CPI inflation is calculated as the change on a year earlier. The share of crude in the pump price is from EIA's 'Gasoline explained'.",
+   "lessons": [
+    {
+     "title": "Pump prices rise like rockets and fall like feathers",
+     "body": "Gasoline prices respond faster when crude rises than when it falls. The asymmetry was found in US data in the 1990s and has been studied many times since.",
+     "cite": "Borenstein, Cameron and Gilbert (1997), *Do Gasoline Prices Respond Asymmetrically to Crude Oil Price Changes?*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "Why oil moves matters as much as how far",
+     "body": "A price rise driven by strong world demand has different effects on the economy from one driven by a supply cut. Separating the two explains why high oil prices sometimes come with booms and sometimes with recessions.",
+     "cite": "Kilian (2009), *Not All Oil Price Shocks Are Alike*, American Economic Review."
+    },
+    {
+     "title": "Drivers barely cut back in the short run",
+     "body": "People cannot quickly change cars, homes or commutes, so a price spike reduces gasoline use only slightly at first. Estimates of the short-run elasticity are small, and the US estimates fell between the 1970s and the 2000s.",
+     "cite": "Hughes, Knittel and Sperling (2008), *Evidence of a Shift in the Short-Run Price Elasticity of Gasoline Demand*, Energy Journal."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -1655,7 +1808,24 @@
      ]
     }
    ],
-   "sources": "S&P Dow Jones Indices via Yahoo Finance (S&P 500 month-end closes), Federal Reserve H.15 (fed funds, 10-year Treasury and 10-year TIPS yields). Percentage changes are calculated here from month-end closes, so they differ slightly from peak-to-trough figures using daily prices."
+   "sources": "S&P Dow Jones Indices via Yahoo Finance (S&P 500 month-end closes), Federal Reserve H.15 (fed funds, 10-year Treasury and 10-year TIPS yields). Percentage changes are calculated here from month-end closes, so they differ slightly from peak-to-trough figures using daily prices.",
+   "lessons": [
+    {
+     "title": "Most market swings are changes in the discount rate",
+     "body": "Prices move far more than dividends do. The research finds most of the variation in valuations comes from changes in the return investors demand, which is why rate rises and fear can sink stocks even when profits hold up.",
+     "cite": "Cochrane (2011), *Presidential Address: Discount Rates*, Journal of Finance."
+    },
+    {
+     "title": "Valuations say little about next year, more about the next decade",
+     "body": "High price-to-earnings ratios have been followed by lower returns over ten years, but they are a poor guide to timing.",
+     "cite": "Campbell and Shiller (1998), *Valuation Ratios and the Long-Run Stock Market Outlook*, Journal of Portfolio Management."
+    },
+    {
+     "title": "Stocks are a noisy forecaster of the economy",
+     "body": "Share prices often fall before recessions, but they also fall when no recession follows. Paul Samuelson joked that the market had predicted nine of the last five recessions; formal studies agree that asset prices forecast growth only unreliably.",
+     "cite": "Stock and Watson (2003), *Forecasting Output and Inflation: The Role of Asset Prices*, Journal of Economic Literature."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -1793,7 +1963,24 @@
      }
     }
    ],
-   "sources": "Federal Reserve Senior Loan Officer Opinion Survey (net percentage of domestic banks tightening standards for C&I loans to large and middle-market firms), Federal Reserve (delinquency rate on credit card loans, all commercial banks, seasonally adjusted), Federal Reserve H.15 (fed funds). Quarterly survey data are dated to the start of the quarter."
+   "sources": "Federal Reserve Senior Loan Officer Opinion Survey (net percentage of domestic banks tightening standards for C&I loans to large and middle-market firms), Federal Reserve (delinquency rate on credit card loans, all commercial banks, seasonally adjusted), Federal Reserve H.15 (fed funds). Quarterly survey data are dated to the start of the quarter.",
+   "lessons": [
+    {
+     "title": "When loan officers tighten, lending and output follow",
+     "body": "The Fed's survey of senior loan officers is one of the best early signals of credit conditions. Tightening standards predict slower bank lending and weaker GDP in the following quarters.",
+     "cite": "Lown and Morgan (2006), *The Credit Cycle and the Business Cycle: New Findings Using the Loan Officer Opinion Survey*, Journal of Money, Credit and Banking."
+    },
+    {
+     "title": "Credit spreads carry a warning too",
+     "body": "The extra yield on corporate bonds over Treasuries, net of expected default losses, measures how willing lenders are to take risk. When that excess premium rises, investment and output tend to fall.",
+     "cite": "Gilchrist and Zakrajšek (2012), *Credit Spreads and Business Cycle Fluctuations*, American Economic Review."
+    },
+    {
+     "title": "Finance amplifies the cycle",
+     "body": "The financial accelerator: in a downturn, borrowers' collateral loses value, so loans get dearer and harder to get, which deepens the downturn. Small shocks can become big ones through credit.",
+     "cite": "Bernanke, Gertler and Gilchrist (1999), *The Financial Accelerator in a Quantitative Business Cycle Framework*, Handbook of Macroeconomics."
+    }
+   ]
   },
   {
    "kind": "case",
@@ -1940,7 +2127,24 @@
      ]
     }
    ],
-   "sources": "EIA (crude oil production, imports and exports, monthly; marketed natural gas production; Henry Hub spot price). Daily prices are shown as monthly averages calculated here."
+   "sources": "EIA (crude oil production, imports and exports, monthly; marketed natural gas production; Henry Hub spot price). Daily prices are shown as monthly averages calculated here.",
+   "lessons": [
+    {
+     "title": "Shale responds to prices faster than conventional oil",
+     "body": "Shale wells can be drilled and finished in months, and their output declines quickly, so drilling and production react to price changes much faster than in conventional fields.",
+     "cite": "Bjørnland, Nordvik and Rohrer (2021), *Supply Flexibility in the Shale Patch: Evidence from North Dakota*, Journal of Applied Econometrics."
+    },
+    {
+     "title": "Resource booms help local economies more than once feared",
+     "body": "The old worry, \"Dutch disease\", is that a resource boom crowds out manufacturing. US evidence from oil and gas booms finds local wages and jobs rose and manufacturing was not crowded out on balance.",
+     "cite": "Allcott and Keniston (2018), *Dutch Disease or Agglomeration? The Local Economic Effects of Natural Resource Booms in Modern America*, Review of Economic Studies."
+    },
+    {
+     "title": "Producing more oil does not set the price",
+     "body": "Oil is traded worldwide, so US prices follow the world price even when the US produces more than it uses. Shale mostly changed who supplies the world market, and it narrowed some regional price gaps within the US.",
+     "cite": "Kilian (2016), *The Impact of the Shale Oil Revolution on U.S. Oil and Gasoline Prices*, Review of Environmental Economics and Policy."
+    }
+   ]
   }
  ]
 }
