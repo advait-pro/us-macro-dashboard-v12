@@ -654,7 +654,7 @@ svg .band.chapter.active { opacity: .16; }
 @media (min-width: 48rem) { .story-chapter p { max-width: none; text-align: justify; hyphens: auto; } }
 
 /* Case studies: essay layout */
-.case { --font-case: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif; max-width: 44rem; margin: var(--space-xl, 2.2rem) auto var(--space-2xl, 3rem); }
+.case { --font-case: var(--font-body); max-width: 44rem; margin: var(--space-xl, 2.2rem) auto var(--space-2xl, 3rem); }
 .case-head { margin-bottom: var(--space-lg); }
 .case-kicker { font-size: var(--text-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent); margin: 0 0 var(--space-sm); font-weight: 600; }
 .case-title { font-family: var(--font-display); font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.025em; margin: 0 0 var(--space-md); max-width: none; text-wrap: balance; }

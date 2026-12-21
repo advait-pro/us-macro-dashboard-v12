@@ -863,7 +863,7 @@ function households(root, ctx) {
   // asset mix, a bar for each year
   let mode = params.get('m') === 'usd' ? 'usd' : 'share';
   let span = params.get('y') === 'all' ? 'all' : '1990';
-  const mixP = panel('What households own, by kind of asset', 'Federal Reserve Z.1, table B.101, via FRED; fourth quarter of each year');
+  const mixP = panel('What households own, by kind of asset', 'Federal Reserve Z.1, table B.101; fourth quarter of each year');
   mixP.head.after(legend(A.map((a) => ({ name: a.name, color: col[a.key], box: true }))));
   mixP.body.classList.add('tall');
   const drawMix = () => {
@@ -901,20 +901,20 @@ function households(root, ctx) {
 
   // over time
   const g = chartGrid([
-    { title: 'Net worth, $ trillions', src: 'Federal Reserve Z.1, B.101, via FRED', freq: 'q', yFmt: (v) => `$${v.toFixed(0)}T`, tipFmt: (v) => `$${v.toFixed(1)}T`, series: [
+    { title: 'Net worth, $ trillions', src: 'Federal Reserve Z.1, B.101', freq: 'q', yFmt: (v) => `$${v.toFixed(0)}T`, tipFmt: (v) => `$${v.toFixed(1)}T`, series: [
       { name: 'Net worth', color: C.s1, points: S(hh.networth).map(([t, v]) => [t, v / 1000]) }] },
-    { title: 'Net worth as a multiple of disposable income', src: 'Federal Reserve Z.1, B.101, via FRED', freq: 'q', yFmt: (v) => `${v.toFixed(1)}×`, tipFmt: (v) => `${v.toFixed(2)}×`, series: [
+    { title: 'Net worth as a multiple of disposable income', src: 'Federal Reserve Z.1, B.101', freq: 'q', yFmt: (v) => `${v.toFixed(1)}×`, tipFmt: (v) => `${v.toFixed(2)}×`, series: [
       { name: 'Net worth ÷ disposable income', color: C.accent, points: S(hh.nw_dpi).map(([t, v]) => [t, v / 100]) }] },
-    { title: 'Household debt by kind, $ trillions', src: 'Federal Reserve Z.1, B.101, via FRED; other debts are calculated', freq: 'q', yFmt: (v) => `$${v.toFixed(0)}T`, tipFmt: (v) => `$${v.toFixed(2)}T`, series:
+    { title: 'Household debt by kind, $ trillions', src: 'Federal Reserve Z.1, B.101; other debts are calculated', freq: 'q', yFmt: (v) => `$${v.toFixed(0)}T`, tipFmt: (v) => `$${v.toFixed(2)}T`, series:
       hh.liabs.map((l, i) => ({ name: l.name, color: [C.s1, C.accent, C.ok][i % 3], points: S(l.values).map(([t, v]) => [t, v / 1000]) })) },
-    { title: 'Debt as a share of assets, % (calculated)', src: 'Federal Reserve Z.1, B.101, via FRED', freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
+    { title: 'Debt as a share of assets, % (calculated)', src: 'Federal Reserve Z.1, B.101', freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
       { name: 'Liabilities ÷ assets', color: C.bad, points: ratio(hh.total_liabs, hh.total_assets) }] },
-    { title: 'Stocks as a share of financial assets, % (calculated)', src: 'Federal Reserve Z.1, B.101 and B.101.e, via FRED', freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
+    { title: 'Stocks as a share of financial assets, % (calculated)', src: 'Federal Reserve Z.1, B.101 and B.101.e', freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
       { name: 'Directly and indirectly held', color: C.s1, points: eqShare },
       { name: 'Held directly', color: C.accent, points: ratio(byKey.stocks.values, hh.fin) }] },
     { title: 'Personal saving rate, % of disposable income', src: 'BEA personal income and outlays, via FRED', freq: 'm', yFmt: pc(0), tipFmt: pc(1), series: [
       { name: 'Saving rate', color: C.ok, points: sav }] },
   ], null);
   root.append(...section('Over time', 'Quarterly since 1952, except the saving rate, which is monthly since 1990.'), g.node);
-  root.append(note('Source: Federal Reserve Financial Accounts of the United States (Z.1), table B.101, "Balance sheet of households and nonprofit organizations", read through FRED. Nonprofits such as charities and universities are included because the Fed does not publish them separately every quarter. Real estate, stocks, mutual funds and private business equity are at market value. Pensions and retirement plans cover employer pension entitlements and retirement accounts the Fed counts as pensions; retirement money invested in mutual funds may be counted under mutual funds. Private business equity is owners\' stakes in businesses that are not corporations, such as partnerships and sole proprietorships. "Other assets" and "other debts" are calculated as the total less the lines shown. Dollar figures are not adjusted for inflation.'));
+  root.append(note('Source: Federal Reserve Financial Accounts of the United States (Z.1), table B.101, "Balance sheet of households and nonprofit organizations", from the Federal Reserve\'s data download. Nonprofits such as charities and universities are included because the Fed does not publish them separately every quarter. Real estate, stocks, mutual funds and private business equity are at market value. Pensions and retirement plans cover employer pension entitlements and retirement accounts the Fed counts as pensions; retirement money invested in mutual funds may be counted under mutual funds. Private business equity is owners\' stakes in businesses that are not corporations, such as partnerships and sole proprietorships. "Other assets" and "other debts" are calculated as the total less the lines shown. Dollar figures are not adjusted for inflation.'));
 }

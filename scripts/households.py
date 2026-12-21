@@ -1,8 +1,9 @@
 """Household wealth: what American households (and nonprofits) own and owe, every quarter since 1952.
 
 Source: Federal Reserve Z.1 Financial Accounts of the United States, table B.101 (Balance Sheet of Households
-and Nonprofit Organizations), read through FRED, which republishes every Z.1 series as BOGZ1<code>Q. Values
-are end-of-quarter amounts in $ millions; FRED dates each quarter by its first day.
+and Nonprofit Organizations). FRED does not carry these lines, so they are read from the Fed's Data Download
+Program package when a new quarter is due and kept in archive/series (files named BOGZ1<code>Q.csv). Values
+are end-of-quarter amounts in $ millions, dated by the first day of the quarter.
 
 The asset mix uses the B.101 lines a saver would recognise. 'Other' is total assets minus the named lines
 (loans made by households, miscellaneous assets, hedge and private debt fund shares, and nonprofits' own
@@ -13,7 +14,7 @@ import datetime as dt
 import common as C
 
 START = '1952-01-01'
-FRED = lambda code: f'BOGZ1{code}Q'  # noqa: E731
+FRED = lambda code: f'BOGZ1{code}Q'  # noqa: E731  archive file name (FRED-style), though the data come from the Fed directly
 
 # key, Z.1 code, name, group
 ASSETS = [
@@ -47,10 +48,53 @@ def _q(d):
     return dt.date(d.year, 3 * ((d.month - 1) // 3) + 1, 1)
 
 
-def build(offline, fetch):
+DDP = 'https://www.federalreserve.gov/datadownload/Output.aspx?rel=Z1&filetype=zip'
+
+
+def _ddp(codes):
+    """Every quarterly value of the given Z.1 series from the Fed's Data Download Program package
+    (a zip of one large SDMX XML file, read as a stream). Returns {code: {quarter start: $ millions}}."""
+    import io
+    import zipfile
+    from xml.etree.ElementTree import iterparse
+    want = {f'{c}.Q': c for c in codes}
+    out = {c: {} for c in codes}
+    z = zipfile.ZipFile(io.BytesIO(C.http_get(DDP, timeout=300)))
+    name = next(n for n in z.namelist() if n.lower().endswith('_data.xml'))
+    with z.open(name) as f:
+        for _, el in iterparse(f, events=('end',)):
+            if el.tag.endswith('}Series'):
+                c = want.get(el.get('SERIES_NAME'))
+                if c:
+                    for o in el:
+                        if o.tag.endswith('Obs') and o.get('OBS_VALUE') not in (None, '', 'ND', 'NA'):
+                            d = dt.date.fromisoformat(o.get('TIME_PERIOD'))
+                            out[c][_q(d)] = float(o.get('OBS_VALUE'))
+                el.clear()
+    return out
+
+
+def build(offline, fetch=None):
+    """fetch is unused (kept for the caller's signature): FRED does not carry these B.101 lines, so the
+    archive is refreshed from the Fed's own download when a newer quarter should have been published."""
     codes = [c for _, c, *_ in ASSETS] + [c for _, c, _ in LIABS] + list(TOTALS.values())
-    data = fetch([FRED(c) for c in codes], offline, kind='Z.1', start=START)
-    ser = {c: {_q(d): v for d, v in (data.get(FRED(c)) or {}).items() if v is not None} for c in codes}
+    ser = {c: {_q(d): v for d, v in C.read_series(FRED(c)).items() if v is not None} for c in codes}
+    have = max(ser[TOTALS['assets']], default=None)
+    today = C.now_utc().date()
+    # Z.1 comes out about ten weeks after a quarter ends: expect the latest quarter that ended 80+ days ago
+    ends = [dt.date(today.year - k, m, 1) for k in (0, 1) for m in (10, 7, 4, 1)]
+    expect = next(q for q in sorted(ends, reverse=True) if (dt.date(q.year + (q.month == 10), (q.month + 2) % 12 + 1, 1) - dt.timedelta(days=1)) <= today - dt.timedelta(days=80))
+    if not offline and (have is None or have < expect):
+        try:
+            new = _ddp(codes)
+            for c in codes:
+                if new[c]:
+                    C.merge_series(FRED(c), new[c])
+            got = max(new[TOTALS['assets']], default=None)
+            C.log('Z.1', 'Fed data download', 'ok' if got and got >= expect else 'stale', f'latest {got}, expected {expect}')
+            ser = {c: {_q(d): v for d, v in C.read_series(FRED(c)).items() if v is not None} for c in codes}
+        except Exception as e:
+            C.log('Z.1', 'Fed data download', 'FAILED', f'{type(e).__name__}: {e}; using archive to {have}')
     if not ser[TOTALS['assets']]:
         C.log('Z.1', 'households.json', 'FAILED', 'no total-assets data')
         return None
@@ -71,7 +115,7 @@ def build(offline, fetch):
     saving = C.read_series('PSAVERT')  # personal saving rate, archived by the FRED step
     out = {
         'generated': C.now_utc().isoformat(timespec='minutes'),
-        'source': 'Federal Reserve Z.1 Financial Accounts, table B.101 (households and nonprofit organizations), via FRED',
+        'source': 'Federal Reserve Z.1 Financial Accounts, table B.101 (households and nonprofit organizations); Federal Reserve data download',
         'quarters': [q.isoformat() for q in qs],
         'assets': assets,
         'liabs': liabs,

@@ -292,17 +292,17 @@
    "lessons": [
     {
      "title": "An inverted curve is one of the most reliable recession signals we have",
-     "body": "When short-term rates rise above long-term rates, a recession has usually followed within one to two years. Researchers found the spread between 10-year and 3-month yields predicted US recessions better than most other financial or economic indicators.",
+     "body": "When short-term rates rise above long-term rates, a recession has usually followed within about two years. Researchers found the spread between 10-year and 3-month yields predicted US recessions better than most other financial or economic indicators.",
      "cite": "Estrella and Hardouvelis (1991), *The Term Structure as a Predictor of Real Economic Activity*, Journal of Finance; Estrella and Mishkin (1998), *Predicting U.S. Recessions: Financial Variables as Leading Indicators*, Review of Economics and Statistics."
     },
     {
      "title": "Long rates are a forecast of short rates",
-     "body": "A 10-year yield is roughly the average short rate investors expect over ten years, plus a term premium for tying money up. When markets expect the Fed to cut because the economy will weaken, long yields fall below short ones. Tight policy also squeezes banks, which borrow short and lend long.",
+     "body": "A 10-year yield is roughly the average short rate investors expect over ten years, plus a term premium for tying money up. When markets expect the Fed to cut because the economy will weaken, long yields fall below short ones. The wait has ranged from about 6 to 24 months, so an inversion is a warning, not a date, and an unusually low term premium can make one easier to trigger.",
      "cite": "Bauer and Mertens (2018), *Economic Forecasts with the Yield Curve*, FRBSF Economic Letter."
     },
     {
-     "title": "A signal, not a law",
-     "body": "The lag from inversion to recession has varied, and when the term premium is unusually low, as after years of central-bank bond buying, the curve can invert more easily. The research's advice is to treat inversion as a raised probability, not a date.",
+     "title": "Even professionals underuse the signal",
+     "body": "Economists surveyed by the Philadelphia Fed were worse at predicting a recession a few quarters ahead than a simple model using only the yield curve. The signal was public, free and decades old, and forecasters still gave it too little weight.",
      "cite": "Rudebusch and Williams (2009), *Forecasting Recessions: The Puzzle of the Enduring Power of the Yield Curve*, Journal of Business and Economic Statistics."
     }
    ]
@@ -857,7 +857,7 @@
     },
     {
      "title": "Output and unemployment move together",
-     "body": "Okun's law: when output falls below its potential, unemployment rises, historically by around half a point for each percentage point of lost output. The ratio is a rule of thumb, but it explains why a sudden, deep fall in output, as in 2020, sends unemployment up so fast.",
+     "body": "Okun's law: when output falls below its potential, unemployment rises, by about a third of a point for each percentage point of lost output in his original estimate, and nearer half a point in later ones. The ratio is a rule of thumb, but it explains why a sudden, deep fall in output, as in 2020, sends unemployment up so fast.",
      "cite": "Okun (1962), *Potential GNP: Its Measurement and Significance*, Proceedings of the American Statistical Association."
     }
    ]
@@ -1007,8 +1007,8 @@
      "cite": "Aaronson et al. (2014), as above; the BLS publishes the prime-age series monthly."
     },
     {
-     "title": "Long slumps can leave lasting damage, strong markets can repair it",
-     "body": "Hysteresis: when people stay out of work for long, their skills and job networks fade and some never return. The flip side is that a strong job market draws people back in, which is part of why participation recovered faster after 2020 than after 2008.",
+     "title": "Long slumps can leave lasting damage",
+     "body": "Hysteresis: when people stay out of work for long, their skills and job networks fade and some never return. The idea came from Europe in the 1980s, where unemployment rose and stayed high; how strongly it applies to the US is still debated.",
      "cite": "Blanchard and Summers (1986), *Hysteresis and the European Unemployment Problem*, NBER Macroeconomics Annual."
     }
    ]
@@ -1147,7 +1147,7 @@
    "lessons": [
     {
      "title": "Regions rise and fall with their main industry",
-     "body": "Places specialise, so a shock to one industry hits one region hard. Local labour markets more exposed to Chinese import competition after 2001 lost more manufacturing jobs and saw lasting falls in employment and wages.",
+     "body": "Places specialise, so a shock to one industry hits one region hard. Local labour markets more exposed to Chinese import competition between 1990 and 2007 lost more manufacturing jobs, and saw higher unemployment and lower wages.",
      "cite": "Autor, Dorn and Hanson (2013), *The China Syndrome: Local Labor Market Effects of Import Competition in the United States*, American Economic Review."
     },
     {
@@ -1298,7 +1298,7 @@
     },
     {
      "title": "Government spending does more in a slump",
-     "body": "Estimates of the fiscal multiplier, the extra output from each dollar of government spending, are larger in recessions than in expansions, when spare workers and capacity are available.",
+     "body": "Estimates of the fiscal multiplier, the extra output from each dollar of government spending, are larger in recessions than in expansions, when spare workers and capacity are available. Not every study agrees: the size of the gap is still debated.",
      "cite": "Auerbach and Gorodnichenko (2012), *Measuring the Output Responses to Fiscal Policy*, American Economic Journal: Economic Policy."
     },
     {
@@ -2140,8 +2140,8 @@
      "cite": "Allcott and Keniston (2018), *Dutch Disease or Agglomeration? The Local Economic Effects of Natural Resource Booms in Modern America*, Review of Economic Studies."
     },
     {
-     "title": "Producing more oil does not set the price",
-     "body": "Oil is traded worldwide, so US prices follow the world price even when the US produces more than it uses. Shale mostly changed who supplies the world market, and it narrowed some regional price gaps within the US.",
+     "title": "Cheaper US crude did not mean cheaper gasoline",
+     "body": "After 2010 US crude sold at a persistent discount to world prices, because exports were banned and pipelines and refineries could not keep up with the new supply. That discount did not reach drivers: US gasoline prices did not fall with it.",
      "cite": "Kilian (2016), *The Impact of the Shale Oil Revolution on U.S. Oil and Gasoline Prices*, Review of Environmental Economics and Policy."
     }
    ]
