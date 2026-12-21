@@ -16,6 +16,8 @@ import * as overlay from './views/overlay.js';
 import * as guide from './views/guide.js';
 import * as banking from './views/banking.js';
 import * as oilgas from './views/oilgas.js';
+import { cover } from './cover.js';
+import { COVERSET, COVER_KICKER } from './coverset.js';
 
 const FLUID = new Set(['banking']); // trial of the smoother, more presented layout
 const VIEWS = { overview, outlook, economy, fiscal, states, demographics, energy, rates, liquidity, external, banking, oilgas, overlay, guide, sources };
@@ -78,6 +80,15 @@ async function route() {
     if (cur && subNav.scrollWidth > subNav.clientWidth) subNav.scrollLeft = cur.offsetLeft - subNav.clientWidth / 2 + cur.offsetWidth / 2;
   }
   const subLabel = subs ? subs.find(([id]) => id === sub)[1] : '';
+  // an illustrated cover under the heading (Banking and Oil and gas draw their own)
+  const cs = COVERSET[view]?.[sub || '_'];
+  if (cs && token === renderToken && !root.querySelector('.cover')) {
+    try {
+      const node = cover({ kicker: `${COVER_KICKER[view]}${subLabel ? ` · ${subLabel}` : ''}`, title: cs.title, sub: cs.sub, old: [], now: [], cap: null, scene: cs.scene, seed: cs.seed ?? (sub || view).length * 7 + 3 });
+      const at = subNav?.isConnected ? subNav : root.querySelector('.view-head');
+      if (at) at.after(node); else root.prepend(node);
+    } catch (e) { console.error(e); }
+  }
   document.title = `${root.querySelector('h1')?.textContent || 'Overview'}${subLabel ? `: ${subLabel}` : ''} | US Macro Mindmap`;
   if (subNav && FLUID.has(view)) {
     const title = root.querySelector('h1')?.textContent?.replace(/\s*Beta\s*$/, '');

@@ -14,7 +14,11 @@ export async function render(root, params, ctx) {
   const { setParam, sub } = ctx;
   const sink = document.createElement('div');
   const R = (id) => (sub === id ? root : sink);
-  root.append(viewHead('Energy', 'Crude and gas prices through the day, the futures curve on any date, ten years of spot prices, and where US energy comes from and goes.'));
+  const eh = viewHead('Energy', 'Crude and gas prices through the day, the futures curve on any date, ten years of spot prices, and where US energy comes from and goes.');
+  // the industry behind the prices lives in Oil and gas; point to the sub-tab that matches this one
+  const og = { prices: ['markets', 'Markets'], curves: ['markets', 'Markets'], flows: ['trade', 'LNG and trade'] }[sub] || ['snapshot', 'the industry'];
+  eh.querySelector('p')?.append(' For basins, wells, pipelines, refineries and LNG terminals, see ', h('a', { href: '#oilgas?s=snapshot' }, 'Oil and gas'), ...(og[0] !== 'snapshot' ? [', or go straight to its ', h('a', { href: `#oilgas?s=${og[0]}` }, og[1]), ' tab'] : []), '.');
+  root.append(eh);
   const liveBox = h('div', { class: 'panels readings' }, loading());
   R('prices').append(liveBox);
   const keys = [['wti', 'WTI crude, front month', (v) => fmt.usd(v)], ['brent', 'Brent crude, front month', (v) => fmt.usd(v)], ['ng', 'Henry Hub gas, front month', (v) => fmt.usd(v, 3)], ['rbob', 'RBOB gasoline, front month', (v) => fmt.usd(v, 4)]];

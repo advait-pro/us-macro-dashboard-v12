@@ -8,6 +8,8 @@ import { load, T, at, fmt } from '../data.js';
 import { viewHead, section, failed, panel, panels, readingCell, note, table, seg, control, select } from '../ui.js';
 import { rangeControl, controls } from './common.js';
 import { chartGrid } from './grid.js';
+import { sankey } from '../sankey.js';
+import { cover } from '../cover.js';
 
 export const SUBS = [['snapshot', 'Snapshot'], ['map', 'Infrastructure map'], ['basins', 'Basins'], ['wells', 'Well decline curves'],
   ['refining', 'Refining'], ['trade', 'LNG and trade'], ['markets', 'Markets']];
@@ -38,10 +40,13 @@ const padd = (p) => `PADD ${p} (${ROMAN[p] || ''})`;
 export async function render(root, params, { setParam, sub }) {
   const head = viewHead('', 'The US oil and natural gas industry from basin to export: where the pipelines, refineries and terminals are, what each basin produces and holds in reserve, how wells decline, and the market numbers that move prices.');
   head.querySelector('h1').replaceWith(h('h1', {}, 'Oil and gas ', h('span', { class: 'beta' }, 'Beta')));
+  const en = { trade: ['flows', 'Energy flows'] }[sub] || ['prices', 'live prices'];
+  head.querySelector('p')?.append(' For crude and gas prices through the day, futures curves and US energy flows, see ', h('a', { href: '#energy?s=prices' }, 'Energy'), ...(en[0] !== 'prices' ? [', or go straight to its ', h('a', { href: `#energy?s=${en[0]}` }, en[1]), ' tab'] : []), '.');
   root.append(head);
   let o;
   try { o = await load('oilgas.json'); } catch (e) { root.append(failed('Oil and gas data', e)); return; }
   const ctx = { o, params, setParam };
+  try { root.append(cover(OG_COVERS[sub] ? OG_COVERS[sub](o) : OG_COVERS.snapshot(o))); } catch (e) { console.error(e); }
   const draw = { snapshot, map: mapSub, basins, wells, refining, trade, markets }[sub] || snapshot;
   await draw(root, ctx);
   root.append(note('Labels: Reported = as published by the agency. Calculated = our arithmetic on reported numbers (shares, growth, ratios, sums). EIA estimate = EIA\'s modelled figure where nothing is reported yet (basin output, weekly production). Forecast = EIA Short-Term Energy Outlook projection. Nothing on these pages is filled in where data are missing. This section is in beta: tell us what is missing or wrong.'));
@@ -447,6 +452,108 @@ async function mapSub(root, { o, params, setParam }) {
 const SHORT = { permian: 'Permian', bakken: 'Bakken', eagleford: 'Eagle Ford', appalachia: 'Appalachia', haynesville: 'Haynesville', anadarko: 'Anadarko', dj: 'DJ (Niobrara)', powder: 'Powder River', gom: 'Gulf (federal)' };
 const OIL_RES = { permian: 'Permian', bakken: 'Williston', eagleford: 'Western Gulf', appalachia: 'Appalachian', anadarko: 'Anadarko', dj: 'Denver-Julesburg' };
 const GAS_RES = { permian: 'Permian', bakken: 'Williston', eagleford: 'Western Gulf', appalachia: 'Appalachian', haynesville: 'Texas-Louisiana Salt', anadarko: 'Anadarko' };
+
+
+// ---------------------------------------------------------------- covers: an original illustration and a line from the data
+const OG_COVERS = {
+  snapshot: (o) => { const c = lastOf(steo(o, 'crude_PUS').hist); return { kicker: 'Oil and gas · Snapshot', title: ['From the well ', 'to the world'], scene: 'oilfield', seed: 11,
+    sub: c ? `The US pumps about ${Number(c[1]).toFixed(1)} million barrels of crude a day (EIA estimate, ${fmt.month(T(iso(c[0])))}).` : 'The US oil and gas industry from basin to export.' }; },
+  map: () => ({ kicker: 'Oil and gas · Infrastructure map', title: ['The pipes, plants ', 'and ports'], scene: 'pipeline', seed: 5,
+    sub: 'Every major pipeline, refinery, processing plant, storage field and export terminal, on one map.' }),
+  basins: (o) => ({ kicker: 'Oil and gas · Basins', title: ['What lies ', 'beneath'], scene: 'strata', seed: 3,
+    sub: `${(o.basins || []).length} basins, from the Permian to the Gulf of Mexico: where they are, what they produce and how much they hold.` }),
+  wells: () => ({ kicker: 'Oil and gas · Well decline curves', title: ['How fast ', 'wells fade'], scene: 'wells', seed: 29,
+    sub: 'A shale well gives most of its oil in its first two years. Pennsylvania\'s well-by-well records show the curve.' }),
+  refining: (o) => { const cap = (o.refineries?.sites || []).reduce((a, s2) => a + (s2.oper || 0), 0); return { kicker: 'Oil and gas · Refining', title: ['Crude in, ', 'fuel out'], scene: 'refinery', seed: 13,
+    sub: `${(cap / 1e6).toFixed(1)} million barrels a day of crude distillation capacity at ${(o.refineries?.sites || []).filter((s2) => s2.oper > 0).length} refineries (${o.refineries?.asof}).` }; },
+  trade: (o) => { const l = lastOf(o.trade?.lng_total); return { kicker: 'Oil and gas · LNG and trade', title: ['Shipped ', 'abroad'], scene: 'harbor', seed: 17,
+    sub: l ? `US LNG exports ran at ${Number(l[1]).toFixed(1)} Bcf a day in ${fmt.month(T(iso(l[0])))} (EIA).` : 'Where US crude, gas and LNG go.' }; },
+  markets: () => ({ kicker: 'Oil and gas · Markets', title: ['Stocks, rigs ', 'and runs'], scene: 'tankfarm', seed: 23,
+    sub: 'The weekly numbers traders watch: inventories, rig counts, refinery runs and prices.' }),
+};
+
+// ---------------------------------------------------------------- small maps for the Basins and Refining tabs
+const centre = (d) => { // average of a path's vertices: good enough to place a label
+  const n = (d.match(/-?\d+(\.\d+)?/g) || []).map(Number); let x = 0, y = 0, k = 0;
+  for (let i = 0; i + 1 < n.length; i += 2) { x += n[i]; y += n[i + 1]; k++; }
+  return k ? [x / k, y / k] : [0, 0];
+};
+function miniMap(container, g, paint) {
+  const W = g.frame?.[0] || 975, H = g.frame?.[1] || 610;
+  const tip = h('div', { class: 'tooltip', hidden: true });
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' });
+  for (const st of g.states || []) el('path', { d: st.d, class: 'st' }, svg);
+  const show = (e, lines) => {
+    tip.hidden = false; tip.replaceChildren(...lines.map((l, i) => h(i ? 'div' : 'strong', {}, l)));
+    const r = container.getBoundingClientRect();
+    tip.style.left = `${Math.min(e.clientX - r.left + 12, r.width - 230)}px`; tip.style.top = `${e.clientY - r.top + 14}px`;
+  };
+  const hide = () => { tip.hidden = true; };
+  paint(svg, { show, hide, W, H });
+  container.append(svg, tip);
+}
+async function basinMap(root, o, B) {
+  const p = panel('Where the basins are', 'EIA sedimentary basin and shale play boundaries (U.S. Energy Atlas) · Reported; output EIA, see the scorecard below');
+  p.body.className = 'og-mini';
+  root.append(panels(1, p.node));
+  let g;
+  try { g = await load('oilgas-map.json'); } catch (e) { p.body.append(failed('Map layers', e)); return; }
+  const byPoly = Object.fromEntries(Object.entries(BASIN_MAP).map(([k, v]) => [v, B.find((b) => b.key === k)]).filter(([, b]) => b));
+  miniMap(p.body, g, (svg, { show, hide, W }) => {
+    const labels = [];
+    for (const f of g.basins?.features || []) {
+      const b = byPoly[f.name];
+      const path = el('path', { d: f.d, class: `bz${b ? ' key' : ''}`, style: b ? `fill:${b.color};stroke:${b.color}` : '' }, svg);
+      const [x, y] = centre(f.d);
+      if (b) {
+        labels.push({ x, y, t: b.short, key: true });
+        const txt = [`${b.name}`, `EIA basin outline: ${f.name}`,
+          b.c != null ? `Crude ${b.c.toFixed(2)} million b/d (${fmt.month(b.cT)})` : 'Crude: no EIA series', b.g != null ? `Gas ${b.g.toFixed(1)} Bcf/d (${fmt.month(b.gT)})` : 'Gas: no EIA series', b.src];
+        path.addEventListener('mousemove', (e) => show(e, txt)); path.addEventListener('mouseleave', hide);
+      } else {
+        labels.push({ x, y, t: f.name, key: false });
+        path.addEventListener('mousemove', (e) => show(e, [`${f.name} basin`, 'Not one of the basins tracked here'])); path.addEventListener('mouseleave', hide);
+      }
+    }
+    for (const f of g.plays?.features || []) el('path', { d: f.d, class: 'play' }, svg);
+    // key basins labelled in bold; the rest in small grey type where they do not collide
+    const placed = [];
+    for (const l of labels.sort((a, b) => b.key - a.key)) {
+      const w = l.t.length * (l.key ? 7 : 5.4), box = [l.x - w / 2, l.y - 9, l.x + w / 2, l.y + 4];
+      if (placed.some((q) => !(box[2] < q[0] || box[0] > q[2] || box[3] < q[1] || box[1] > q[3]))) continue;
+      placed.push(box);
+      el('text', { x: Math.min(Math.max(l.x, w / 2 + 2), W - w / 2 - 2), y: l.y, 'text-anchor': 'middle', class: `blab${l.key ? '' : ' minor'}` }, svg).textContent = l.t;
+    }
+  });
+  p.body.after(note('Coloured: the basins tracked on this page, in the scorecard\'s colours. Grey: other US sedimentary basins. Dashed outlines: EIA\'s shale and tight plays. Eagle Ford sits in the Western Gulf basin and Haynesville in the Texas-Louisiana-Mississippi Salt basin; the federal Gulf of Mexico is offshore and not drawn. Hover a basin for its latest output.'));
+}
+async function refineryMap(root, o) {
+  const sites = (o.refineries?.sites || []).filter((s) => s.oper > 0);
+  const places = o.places?.refineries || {};
+  const p = panel(`Every operating US refinery, sized by crude distillation capacity, ${o.refineries?.asof}`, `EIA Refinery Capacity Report; locations EIA U.S. Energy Atlas · Reported`);
+  p.body.className = 'og-mini';
+  root.append(panels(1, p.node));
+  let g;
+  try { g = await load('oilgas-map.json'); } catch (e) { p.body.append(failed('Map layers', e)); return; }
+  const pc = (k) => P[(+k - 1) % P.length];
+  p.head.after(legend(['1', '2', '3', '4', '5'].map((k) => ({ name: padd(k), color: pc(k), box: true }))));
+  const R = (v) => 1.2 + Math.sqrt(v / 1000) * 1.0; // area proportional to capacity
+  let missing = 0;
+  miniMap(p.body, g, (svg, { show, hide, W, H }) => {
+    const pts2 = sites.map((s) => ({ ...s, xy: places[`${s.corp}|${s.site}|${s.state}`]?.xy })).filter((s) => { if (!s.xy) missing++; return s.xy; }).sort((a, b) => b.oper - a.oper);
+    for (const s of pts2) {
+      const c = el('circle', { cx: s.xy[0], cy: s.xy[1], r: R(s.oper), class: 'ref', style: `fill:${pc(s.padd)}` }, svg);
+      const txt = [`${s.co}`, `${s.site}, ${s.state} · ${padd(s.padd)}`, `${n0(s.oper)} b/cd crude distillation${s.idle ? `, ${n0(s.idle)} idle` : ''}`, s.status];
+      c.addEventListener('mousemove', (e) => show(e, txt)); c.addEventListener('mouseleave', hide);
+    }
+    const key = el('g', { class: 'size-key', transform: `translate(${W - 150},${H - 70})` }, svg);
+    let x = 0;
+    for (const v of [50000, 250000, 500000]) { const r = R(v); el('circle', { cx: x + r, cy: 40 - r, r }, key); el('text', { x: x + r, y: 54, 'text-anchor': 'middle' }, key).textContent = `${v / 1000}k`; x += 2 * r + 14; }
+    el('text', { x: 0, y: 0 }, key).textContent = 'b/cd';
+  });
+  p.body.after(note(`Circle area is proportional to operating crude distillation capacity (barrels per calendar day). ${missing ? `${missing} small sites with no matched location are left off the map but are in the table below. ` : ''}Hover a circle for the refinery.`));
+}
+
 function basinData(o) {
   const sumRows = (rows, pre) => { const xs = (rows || []).filter((r) => pre && r.basin.startsWith(pre)); return xs.length ? { prod: xs.reduce((a, r) => a + r.prod, 0), res: xs.reduce((a, r) => a + r.res, 0), prod_prev: xs.reduce((a, r) => a + r.prod_prev, 0), res_prev: xs.reduce((a, r) => a + r.res_prev, 0), plays: xs.map((r) => r.play).join('; ') } : null; };
   const usC = steo(o, 'crude_PUS').hist;
@@ -486,6 +593,8 @@ function basins(root, ctx) {
   const { o, params, setParam } = ctx;
   const B = basinData(o);
   const yr0 = o.reserves?.year;
+  root.append(...section('Where the basins are', 'The basins tracked here, on the map. Hover one for its latest crude and gas output.'));
+  basinMap(root, o, B);
   root.append(...section('Basin scorecard', `Latest crude (million b/d) and marketed gas (Bcf/d) output, growth on a year earlier, share of the US total, and proved (1P) reserves in each basin's shale and tight plays at end-${yr0}, with reserves divided by that year's production (R/P, years).`));
   root.append(table([
     { label: 'Basin', get: (b) => h('span', { class: 'swname', title: b.name }, h('i', { class: 'sw', style: `background:${b.color}` }), b.short) },
@@ -655,6 +764,8 @@ function refining(root, ctx) {
     cell('Utilisation, monthly', R.util?.US, (v) => `${v.toFixed(1)}%`, { chg: 'abs', unit: ' pts' }),
     cell('Utilisation, weekly', o.market?.util_w, (v) => `${v.toFixed(1)}%`, { when: 'd', chg: 'abs', unit: ' pts' }),
   ));
+  root.append(...section('Where the refineries are', 'Each circle is a refinery, coloured by region (PADD) and sized by how much crude it can distill a day. Most capacity sits on the Gulf Coast.'));
+  const mapBox = h('div'); root.append(mapBox); refineryMap(mapBox, o);
   // capacity by state and PADD from the site list
   const byState = {}, byPadd = {};
   for (const s of sites) { byState[s.state] = (byState[s.state] || 0) + (s.oper || 0); byPadd[s.padd] = (byPadd[s.padd] || 0) + (s.oper || 0); }
@@ -700,6 +811,69 @@ function refining(root, ctx) {
   draw();
 }
 
+
+// ---------------------------------------------------------------- Sankey diagrams for the LNG and trade tab
+const REGION = {
+  Europe: ['Netherlands', 'United Kingdom', 'Spain', 'Italy', 'France', 'Germany', 'Poland', 'Belgium', 'Turkiye', 'Turkey', 'Greece', 'Portugal', 'Lithuania', 'Croatia', 'Malta', 'Finland', 'Norway', 'Sweden', 'Denmark', 'Ireland', 'Romania', 'Bulgaria', 'Latvia', 'Estonia', 'Albania', 'Gibraltar'],
+  Asia: ['Korea', 'South Korea', 'Japan', 'India', 'Taiwan', 'Thailand', 'Singapore', 'China', 'Bangladesh', 'Pakistan', 'Philippines', 'Indonesia', 'Malaysia', 'Vietnam', 'Hong Kong', 'Australia'],
+  'Middle East and Africa': ['Egypt', 'Nigeria', 'Kuwait', 'Jordan', 'Israel', 'United Arab Emirates', 'Saudi Arabia', 'Iraq', 'Libya', 'Ghana', 'Angola', 'Morocco', 'Algeria', 'South Africa', 'Senegal', 'Cameroon', 'Ivory Coast', 'Cote d\'Ivoire'],
+  Americas: ['Canada', 'Mexico', 'Brazil', 'Chile', 'Argentina', 'Colombia', 'Panama', 'Dominican Republic', 'Jamaica', 'Puerto Rico', 'Peru', 'Ecuador', 'Guyana', 'Venezuela', 'Trinidad and Tobago', 'Trinidad And Tobago', 'El Salvador', 'Guatemala', 'Bahamas', 'Barbados', 'Uruguay'],
+};
+const regionOf = (c) => Object.keys(REGION).find((r) => REGION[r].includes(c)) || null;
+const REG_COL = { Europe: 'var(--series-1)', Asia: 'var(--ind-trade)', 'Middle East and Africa': 'var(--ind-mfg)', Americas: 'var(--ind-health)', 'Other countries': 'var(--series-ref)' };
+const avg12 = (arr) => { const l = lastOf(arr); if (!l) return 0; const t1 = T(iso(l[0])), t0 = t1 - 365 * 864e5; const xs = arr.filter(([d]) => T(iso(d)) > t0); return xs.reduce((a, p) => a + (p[1] || 0), 0) / 12; };
+// US -> region -> country, from a {country: monthly series} map; "Other" is EIA's remainder and stays unassigned
+function exportFlows(by, top = 12) {
+  const rows = Object.entries(by || {}).map(([c, a]) => ({ c, v: avg12(a) })).filter((r) => r.v > 0).sort((a, b) => b.v - a.v);
+  const named = rows.filter((r) => r.c !== 'Other' && regionOf(r.c));
+  const keep = named.slice(0, top), rest = rows.filter((r) => !keep.includes(r));
+  const nodes = [{ id: 'us', label: 'United States', col: 0, color: 'var(--color-accent)' }], links = [];
+  const regs = {};
+  for (const r of keep) { const g = regionOf(r.c); regs[g] = (regs[g] || 0) + r.v; nodes.push({ id: `c:${r.c}`, label: r.c, col: 2, color: REG_COL[g] }); links.push({ from: `r:${g}`, to: `c:${r.c}`, v: r.v }); }
+  const restV = rest.reduce((a, r) => a + r.v, 0);
+  if (restV > 0) { regs['Other countries'] = (regs['Other countries'] || 0) + restV; nodes.push({ id: 'c:rest', label: 'All others', col: 2, color: REG_COL['Other countries'] }); links.push({ from: 'r:Other countries', to: 'c:rest', v: restV }); }
+  const order = ['Europe', 'Asia', 'Middle East and Africa', 'Americas', 'Other countries'].filter((g) => regs[g]);
+  for (const g of order) { nodes.push({ id: `r:${g}`, label: g, col: 1, color: REG_COL[g] }); links.push({ from: 'us', to: `r:${g}`, v: regs[g] }); }
+  // countries grouped under their region, largest first
+  const cn = nodes.filter((n) => n.col === 2).sort((a, b) => order.indexOf(links.find((l) => l.to === a.id).from.slice(2)) - order.indexOf(links.find((l) => l.to === b.id).from.slice(2)) || links.find((l) => l.to === b.id).v - links.find((l) => l.to === a.id).v);
+  return { nodes: [...nodes.filter((n) => n.col < 2).sort((a, b) => a.col - b.col || order.indexOf(a.label) - order.indexOf(b.label)), ...cn], links };
+}
+function tradeSankeys(root, o) {
+  const t = o.trade || {};
+  const last = mon(t.lng_total);
+  root.append(...section('Where the flows go', `Average flows over the latest 12 months (to ${last}), from EIA's monthly trade data. Bands are proportional to volume; hover one for its size. Countries are grouped into regions by this site; the country figures are EIA's.`));
+  const mk = (title, srcTxt, cfg) => { const p = panel(title, srcTxt, { chartCls: 'sk' }); root.append(panels(1, p.node)); sankey(p.body, cfg); return p; };
+  const lf = exportFlows(t.lng_by, 14);
+  mk(`LNG exports by destination, Bcf a day, 12-month average to ${last}`, `EIA U.S. Natural Gas Exports by country · Reported; 12-month average and regions calculated`, { ...lf, fmt: (v) => v.toFixed(2), label: 'LNG exports from the US by region and country' });
+  const cf = exportFlows(t.exp_by, 12);
+  mk(`Crude oil exports by destination, thousand b/d, 12-month average to ${mon(t.crude_exp)}`, `EIA U.S. Exports of Crude Oil by destination · Reported; 12-month average and regions calculated`, { ...cf, fmt: n0, label: 'US crude exports by region and country' });
+  // imports: origin country -> region of entry, from port-level data
+  const pi = o.ports_imp;
+  if (pi?.ports?.length) {
+    const agg = new Map(), tot = new Map();
+    for (const pt of pi.ports) for (const [c, v] of pt.by) { const k = `${c}|${pt.padd}`; agg.set(k, (agg.get(k) || 0) + v); tot.set(c, (tot.get(c) || 0) + v); }
+    const top = [...tot].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([c]) => c);
+    const nodes = [], links = [];
+    for (const c of top) nodes.push({ id: `o:${c}`, label: c.replace(' And ', ' and '), col: 0, color: REG_COL[regionOf(c.replace(' And ', ' and ')) || 'Other countries'] });
+    const hasRest = [...tot.keys()].some((c) => !top.includes(c));
+    if (hasRest) nodes.push({ id: 'o:rest', label: 'All others', col: 0, color: REG_COL['Other countries'] });
+    for (const k of ['1', '2', '3', '4', '5']) nodes.push({ id: `p:${k}`, label: padd(k), col: 1, color: P[(+k - 1) % P.length] });
+    for (const [k, v] of agg) { const [c, pd] = k.split('|'); links.push({ from: top.includes(c) ? `o:${c}` : 'o:rest', to: `p:${pd}`, v }); }
+    mk(`Crude oil imports by origin and the region where they land, thousand b/d, ${pi.from} to ${pi.to}`, `EIA company-level imports, by port of entry · Reported; averages and regions calculated`,
+      { nodes, links, fmt: n0, label: 'US crude imports by origin and region of entry' });
+  }
+  // crude moved by pipeline between regions
+  const mv = (o.padd_moves || []).map((m) => ({ ...m, v: avg12(m.pts) })).filter((m) => m.v > 1);
+  if (mv.length) {
+    const nodes = [], links = [];
+    for (const k of ['1', '2', '3', '4', '5']) { nodes.push({ id: `f:${k}`, label: padd(k), col: 0, color: P[(+k - 1) % P.length] }); nodes.push({ id: `t:${k}`, label: padd(k), col: 1, color: P[(+k - 1) % P.length] }); }
+    for (const m of mv) links.push({ from: `f:${m.from}`, to: `t:${m.to}`, v: m.v });
+    mk(`Crude oil moved by pipeline between regions, thousand b/d, 12-month average to ${mon(o.padd_moves?.[0]?.pts)}`, `EIA movements by pipeline between PADDs · Reported; 12-month average calculated`,
+      { nodes, links, fmt: n0, label: 'Crude moved by pipeline between regions' });
+  }
+  root.append(note('Sankey bands show reported flows only. EIA does not publish which basin\'s crude or which terminal\'s gas goes to which country, so no basin-to-country or terminal-to-country flows are drawn. LNG destinations are where cargoes were first delivered; a cargo can be resold afterwards. "All others" is EIA\'s remainder plus the smaller named partners.'));
+}
+
 // ---------------------------------------------------------------- LNG and trade
 function trade(root, ctx) {
   const { o } = ctx;
@@ -742,6 +916,7 @@ function trade(root, ctx) {
     { title: 'Average LNG export price, $ per Mcf', src: src('EIA', 'r', mon(t.lng_price)), series: [{ name: 'Export price', color: P[2], points: pts(t.lng_price) }, { name: 'Henry Hub (monthly avg of daily, calculated)', color: 'var(--series-ref)', points: monthlyAvg(pts(o.market?.hh)) }], yFmt: usd(0) },
   ], '10Y');
   void g;
+  tradeSankeys(root, o);
   root.append(note('Stacked bars show the top 10 partners over the latest 12 months, with the rest summed as "Other" (calculated). Country totals add up to the US total. EIA\'s monthly LNG figures by destination record where cargoes were delivered; a cargo can be resold afterwards.'));
   // terminals table
   const projects = {};

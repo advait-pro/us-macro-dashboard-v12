@@ -6,6 +6,7 @@ import { load, T, yoy, last, at, fmt } from '../data.js';
 import { viewHead, section, failed, panel, panels, readingCell, note, table, seg, control, select } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
 import { chartGrid } from './grid.js';
+import { cover } from '../cover.js';
 import { tileMap, scale } from './demographics.js';
 import { GRID } from './states.js';
 
@@ -60,9 +61,61 @@ export async function render(root, params, { setParam, sub }) {
   const ny = (page, col) => (b.hhdc?.pages?.[page]?.[col] || []).map(([d, v]) => [T(d), v]);
   const ctx = { b, f, F, q, r, fr, ny, tq, params, setParam };
   const draw = { snapshot, loans, deposits, pricing, profit, rates, cards, quality, mortgages, ib }[sub] || snapshot;
+  const cv = COVERS[sub] || COVERS.snapshot;
+  try { const c = cv(ctx); root.append(cover({ ...c, old: [], now: [], scene: SCENE_OF[sub] || 'skyline', seed: (sub || 'x').length * 7 + 3, cap: null })); } catch (e) { console.error(e); }
   draw(root, ctx);
   root.append(note(`Bank totals are summed from the quarterly call reports of every FDIC-insured bank and savings institution (${(f.banks || []).slice(-1)[0]?.toLocaleString('en-US') || 'about 4,300'} institutions in the latest quarter); dollar figures are not adjusted for inflation. Ratios that use a quarter's income are annualised and divide by the average of the quarter's opening and closing balance. This section is in beta: tell us what is missing or wrong.`));
 }
+
+
+// ---------------------------------------------------------------- covers: one per sub-tab, its own history behind the title
+const pctYoY = (pts) => { const a = lastV(pts), b2 = a && ago(pts, a[0], 12); return a && b2 ? ((a[1] / b2[1]) - 1) * 100 : null; };
+const lastN = (pts, d = 2) => { const a = lastV(pts); return a ? a[1].toFixed(d) : 'n/a'; };
+const SCENE_OF = { snapshot: 'skyline', loans: 'build', deposits: 'reservoir', pricing: 'balance', profit: 'profits', rates: 'savings', cards: 'street', quality: 'storm', mortgages: 'suburb', ib: 'river' };
+const COVERS = {
+  snapshot: ({ q, r }) => ({ kicker: 'Banking · Snapshot', title: ['US banks, ', 'at a glance'],
+    sub: `${tn(2)(lastV(q('loans'))[1])} of loans, ${tn(2)(lastV(q('deposits'))[1])} of deposits and a ${lastN(r('nim'))}% net interest margin across every insured bank.`,
+    cap: 'Behind this text: every loan and deposit category since 2015, with total loans in orange.',
+    old: [...LOAN_TYPES, ...DEP_TYPES].map(([k]) => q(k)), now: q('loans') }),
+  loans: ({ q }) => ({ kicker: 'Banking · Loans', title: ['Who banks ', 'lend to'],
+    sub: `Bank lending ${pctYoY(q('loans')) >= 0 ? 'grew' : 'shrank'} ${Math.abs(pctYoY(q('loans'))).toFixed(1)}% in the past year, to ${tn(2)(lastV(q('loans'))[1])}.`,
+    cap: 'Behind this text: each kind of loan since 2015, with all loans in orange.', old: LOAN_TYPES.map(([k]) => q(k)), now: q('loans') }),
+  deposits: ({ q }) => ({ kicker: 'Banking · Deposits and funding', title: ['Where the ', 'money sits'],
+    sub: `Insured banks hold ${tn(2)(lastV(q('deposits'))[1])} of deposits, ${pctYoY(q('deposits')) >= 0 ? 'up' : 'down'} ${Math.abs(pctYoY(q('deposits'))).toFixed(1)}% in a year.`,
+    cap: 'Behind this text: each kind of deposit since 2015, with all deposits in orange.', old: [...DEP_TYPES.map(([k]) => q(k)), q('d_unins'), q('d_ins'), q('d_bro')], now: q('deposits') }),
+  pricing: ({ r }) => ({ kicker: 'Banking · Yields and costs', title: ['What banks ', 'earn and pay'], shared: true,
+    sub: `Loans yield ${lastN(r('loan_yield'))}%, deposits cost ${lastN(r('dep_cost'))}%, and the net interest margin is ${lastN(r('nim'))}%.`,
+    cap: 'Behind this text: yields and funding costs since 2015, with the margin in orange.', old: ['loan_yield', 'ea_yield', 'dep_cost', 'dep_cost_ib', 'fund_cost'].map(r), now: r('nim') }),
+  profit: ({ q, r }) => ({ kicker: 'Banking · Profitability', title: ['How much banks ', 'make'],
+    sub: `A ${lastN(r('roa'))}% return on assets and ${lastN(r('roe'), 1)}% on equity, spending ${lastN(r('eff'), 0)} cents for each dollar of revenue.`,
+    cap: 'Behind this text: income, costs and returns since 2015, with return on equity in orange.', old: [q('nii'), q('nonii'), q('nonix'), q('prov'), q('netinc'), r('roa'), r('eff')], now: r('roe') }),
+  rates: ({ fr }) => ({ kicker: 'Banking · Deposit rates', title: ['What savers ', 'are paid'], shared: true,
+    sub: `The average savings account pays ${lastN(fr('r_sav'))}%; the Fed funds rate is ${lastN(fr('ffr'))}%.`,
+    cap: 'Behind this text: national rates on savings, checking, money market and CDs, with the Fed funds rate in orange.',
+    old: ['r_sav', 'r_chk', 'r_mm', 'r_cd1', 'r_cd3', 'r_cd6', 'r_cd12', 'r_cd24'].map((k) => fr(k)), now: fr('ffr').filter((p) => p[0] >= (fr('r_sav')[0]?.[0] ?? 0)) }),
+  cards: ({ fr, r }) => ({ kicker: 'Banking · Credit cards', title: ['The credit card ', 'book'],
+    sub: `${lastN(fr('dq_card'))}% of card balances at commercial banks are delinquent, and insured banks write off ${lastN(r('card_nco'))}% a year.`,
+    cap: 'Behind this text: card balances, limits, rates and arrears, with delinquency in orange.',
+    old: ['revol', 'apr_all', 'apr_int', 'co_card', 'pf_cli', 'pf_dpd30', 'pf_nco', 'pf_util90', 'sloos_card'].map((k) => fr(k)), now: fr('dq_card') }),
+  quality: ({ fr, r }) => ({ kicker: 'Banking · Asset quality', title: ['Who is ', 'falling behind'], shared: true,
+    sub: `${lastN(r('pd30_rate'))}% of bank loans are 30 days or more past due, and ${lastN(r('nco_rate'))}% are written off a year.`,
+    cap: 'Behind this text: delinquency and charge-off rates by kind of loan, with all loans in orange.',
+    old: ['dq_mtg', 'dq_cre', 'dq_bus', 'dq_cons', 'co_mtg', 'co_cre', 'co_bus', 'co_cons'].map((k) => fr(k)), now: fr('dq_all') }),
+  mortgages: ({ fr }) => ({ kicker: 'Banking · Mortgages', title: ['Mortgages and ', 'house prices'],
+    sub: `A new 30-year fixed mortgage costs ${lastN(fr('mort30'))}%; house prices are ${(yoy(fr('hpi_m')).slice(-1)[0]?.[1] ?? 0).toFixed(1)}% higher than a year ago.`,
+    cap: 'Behind this text: house prices, mortgage debt and rates, with the 30-year rate in orange.',
+    old: [fr('hpi_m'), fr('hpi_q'), fr('mtg_debt'), fr('h8_resid'), fr('h8_heloc')], now: fr('mort30') }),
+  ib: ({ b }) => {
+    const I = b.ib?.banks || {};
+    const pts = (bk) => (I[bk]?.series?.adv || []).map(([y, v]) => {
+      const t = ['ecm', 'dcm', 'uw'].map((k) => (I[bk].series[k] || []).find((p) => p[0] === y)?.[1]).filter((x) => x != null);
+      return [Date.UTC(+y, 0, 1), v + t.reduce((a2, c) => a2 + c, 0)];
+    });
+    const five = pts('JPM').map(([t], i) => [t, ['JPM', 'GS', 'MS', 'BAC', 'C'].reduce((a2, bk) => a2 + (pts(bk)[i]?.[1] || 0), 0)]);
+    return { kicker: 'Banking · Investment banking', title: ['Investment banking, ', 'boom and bust'], sub: null, cap: null,
+      old: Object.keys(I).map(pts), now: five };
+  },
+};
 
 // ---------------------------------------------------------------- helpers
 const lastV = (pts) => (pts.length ? pts[pts.length - 1] : null);
@@ -638,13 +691,15 @@ function ib(root, ctx) {
   const c1 = chg(all5(yN), all5(yN - 1));
   const headline = `Big five IB fees ${c1 >= 0 ? 'rose' : 'fell'} ${Math.abs(c1).toFixed(0)}% to $${(all5(yN) / 1000).toFixed(1)}\u00a0billion in ${yN}${peakY === yN ? ', a ten-year high' : `, still ${Math.abs(chg(all5(yN), all5(peakY))).toFixed(0)}% short of ${peakY}`}`;
   const dek = `JPMorgan, Goldman Sachs, Morgan Stanley, Bank of America and Citi earned $${(all5(yN) / 1000).toFixed(1)} billion in investment banking fees${peakY === yN ? '' : `, against $${(all5(peakY) / 1000).toFixed(1)} billion at the ${peakY} peak`}. ${IB_SHORT[rank[0]]} led the ${banks.length} banks tracked here with ${bnM(1)(tot(rank[0], yN))}; ${IB_SHORT[growth[0].bk]} grew fastest, ${growth[0].g.toFixed(0)}% a year since ${growth[0].from}. Advisory made up ${advSh(yN).toFixed(0)}% of the big five's fees, against ${advSh(y0).toFixed(0)}% in ${y0}.`;
-  root.append(h('header', { class: 'story-head' }, h('span', { class: 'kicker' }, 'Banking · IB details'), h('p', { class: 'headline' }, headline), h('p', { class: 'dek' }, dek)));
+  const ct = root.querySelector('.cover-text'); // the headline goes on the cover; the detail sits under it
+  if (ct) ct.append(h('p', { class: 'cover-sub' }, `${headline}.`));
+  root.append(h('p', { class: 'story-dek' }, dek));
   // ---- B2: one hero chart
   const NOTES = [{ t: yrT(2020), label: 'Pandemic bond rush' }, { t: yrT(2021), label: 'Record IPOs' }, { t: yrT(2022), label: 'Rate hikes' }];
   const heroPts = (bk) => years.map((y) => [yrT(y), tot(bk, y)]).filter((p) => p[1] != null).map(([t, v]) => [t, v / 1000]);
   root.append(chartGrid([{ hero: true, span: 2, title: `Ten years of investment banking fees, $ billions a year: the big five US banks in colour, ${banks.length - 5} others in grey`, src: srcC, freq: 'y', x1: yrT(yN),
     yFmt: bF, tipFmt: (v) => `$${v.toFixed(2)}B`, endLabels: true, endFmt: (v) => `$${v.toFixed(1)}B`, notes: NOTES, animate: true, noLegendRow: true,
-    series: banks.map((bk) => ({ name: IB_SHORT[bk], short: IB_TINY[bk], color: bankCol[bk], points: heroPts(bk), thin: !IB_FIVE.includes(bk) })) }], null, 1).node);
+    series: banks.map((bk) => ({ name: IB_SHORT[bk], short: IB_TINY[bk], color: bankCol[bk], points: heroPts(bk), thin: !IB_FIVE.includes(bk), labelColor: IB_FIVE.includes(bk) ? null : 'var(--color-muted)' })) }], null, 1).node);
   // ---- headline numbers (count up, B4)
   root.append(panels(4,
     readingCell({ label: `Big five IB fees, ${yN}`, value: bnM(1)(all5(yN)), delta: all5(yN) - all5(yN - 1), deltaText: `${sg(1)(chg(all5(yN), all5(yN - 1)))}% on ${yN - 1}`, when: `FY${yN}` }),
@@ -670,7 +725,7 @@ function ib(root, ctx) {
     const den = (y) => (act === 'all' ? all5(y) : sum5(act, y));
     trendBox.replaceChildren(chartGrid([
       { title: `${nm} by bank, $ billions a year`, src: srcC, freq: 'y', x1: yrT(yN), yFmt: bF, tipFmt: (v) => `$${v.toFixed(2)}B`, endLabels: true, animate: true,
-        series: banks.map((bk) => ({ name: IB_SHORT[bk], short: IB_TINY[bk], color: bankCol[bk], thin: !IB_FIVE.includes(bk), points: years.map((y) => [yrT(y), val(bk, y)]).filter((p) => p[1] != null).map(([t, v]) => [t, v / 1000]) })) },
+        series: banks.map((bk) => ({ name: IB_SHORT[bk], short: IB_TINY[bk], color: bankCol[bk], thin: !IB_FIVE.includes(bk), labelColor: IB_FIVE.includes(bk) ? null : 'var(--color-muted)', points: years.map((y) => [yrT(y), val(bk, y)]).filter((p) => p[1] != null).map(([t, v]) => [t, v / 1000]) })) },
       { title: `Each big-five bank's share of the five's ${nml}, %`, src: `${SRCB} · Calculated`, freq: 'y', x1: yrT(yN), yFmt: pc(0), tipFmt: pc(1), endLabels: true, animate: true,
         series: IB_FIVE.map((bk) => ({ name: IB_SHORT[bk], short: IB_TINY[bk], color: bankCol[bk], points: years.map((y) => [yrT(y), val(bk, y) != null && den(y) ? (val(bk, y) / den(y)) * 100 : null]).filter((p) => p[1] != null) })) },
     ], null).node);
@@ -721,7 +776,7 @@ function ib(root, ctx) {
   const mOrder = mkBanks.slice().sort((x, y) => ((ser(y, 'fic')[yN] || 0) + (ser(y, 'eqm')[yN] || 0)) - ((ser(x, 'fic')[yN] || 0) + (ser(x, 'eqm')[yN] || 0)));
   barChart(pMkB.body, { cats: mOrder.map((bk) => IB_TINY[bk]), stacked: true, animate: true, series: IB_MK.map(([k, n], i) => ({ name: n, color: mkCol[i], values: Object.fromEntries(mOrder.map((bk) => [IB_TINY[bk], ser(bk, k)[yN] != null ? ser(bk, k)[yN] / 1000 : null])) })), yFmt: (v) => `$${v.toFixed(0)}B`, label: 'Markets revenue by bank', allLabels: true });
   root.append(chartGrid(IB_MK.map(([k, n]) => ({ title: `${n} revenue by bank, $ billions a year`, src: srcC, freq: 'y', x1: yrT(yN), yFmt: bF, tipFmt: (v) => `$${v.toFixed(2)}B`, endLabels: true, animate: true,
-    series: mkBanks.filter((bk) => Object.keys(ser(bk, k)).length).map((bk) => ({ name: IB_SHORT[bk], short: IB_TINY[bk], color: bankCol[bk], thin: !IB_FIVE.includes(bk), points: Object.entries(ser(bk, k)).filter(([y, v]) => v != null && +y >= y0).map(([y, v]) => [yrT(y), v / 1000]) })) })), null).node);
+    series: mkBanks.filter((bk) => Object.keys(ser(bk, k)).length).map((bk) => ({ name: IB_SHORT[bk], short: IB_TINY[bk], color: bankCol[bk], thin: !IB_FIVE.includes(bk), labelColor: IB_FIVE.includes(bk) ? null : 'var(--color-muted)', points: Object.entries(ser(bk, k)).filter(([y, v]) => v != null && +y >= y0).map(([y, v]) => [yrT(y), v / 1000]) })) })), null).node);
   // ---- noninterest income of all insured banks (call reports)
   const NI = [['ni_trd', 'Trading revenue'], ['ni_ib', 'Investment banking, advisory, brokerage and underwriting fees'], ['ni_fid', 'Fiduciary (trust and custody) income'],
     ['ni_svc', 'Service charges on deposit accounts'], ['ni_srv', 'Loan servicing and securitization income'], ['ni_ins', 'Insurance commissions and underwriting'],

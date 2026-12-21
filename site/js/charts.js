@@ -297,7 +297,7 @@ export function timeChart(container, cfg) {
       for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 12) labs[i].y = labs[i - 1].y + 12;
       const over = labs.length ? labs[labs.length - 1].y - (H - m.b) : 0;
       if (over > 0) labs.forEach((l) => { l.y -= over; });
-      for (const l of labs) el('text', { class: 'end-label', x: l.x + 6, y: l.y + 4, style: `fill:${l.s.color}`, 'data-name': l.s.name }, svg).textContent = `${l.s.short || l.s.name}${endFmt ? ` ${endFmt(l.v)}` : ''}`;
+      for (const l of labs) el('text', { class: 'end-label', x: l.x + 6, y: l.y + 4, style: `fill:${l.s.labelColor || l.s.color}`, 'data-name': l.s.name }, svg).textContent = `${l.s.short || l.s.name}${endFmt ? ` ${endFmt(l.v)}` : ''}`;
     }
     firstDraw = false;
     // hover
