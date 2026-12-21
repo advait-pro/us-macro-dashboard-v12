@@ -1,4 +1,4 @@
-# Full data update each weekday evening, plus a redeploy whenever the site or scripts change.
+# Full data update each weekday evening, plus a redeploy whenever the site or scripts change. 
 # Secrets (Settings > Secrets and variables > Actions): FRED_API_KEY, CENSUS_API_KEY, EIA_API_KEY
 # One-time setting: Settings > Pages > Build and deployment > Source: GitHub Actions
 name: Full update
