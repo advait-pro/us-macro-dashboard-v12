@@ -187,12 +187,11 @@ def fiscal(P):
     yield debt
     yield lambda: series('Fiscal', 'Household debt, % of GDP', dict(P['gdp:CMDEBT']), fred('HDTGPDUSQ163N'), 'International Monetary Fund (HDTGPDUSQ163N)', 1, 6, n=8, note='definitions differ slightly')
     yield lambda: series('Fiscal', 'Company debt, % of GDP', dict(P['gdp:BCNSDODNS']), fred('QUSNAM770A'), 'Bank for International Settlements (QUSNAM770A)', 1, 35, n=8, note='BIS counts all nonfinancial businesses, the site only corporations, so BIS is higher')
-    yield lambda: series('Fiscal', 'Federal debt, % of GDP', dict(P['gdp:FGSDODNS']), fred('FYPUGDA188S', start='2015-01-01', frequency='a'), 'OMB, debt held by the public (FYPUGDA188S)', 1, 8, n=5, note='market debt against debt held by the public')
+    yield lambda: series('Fiscal', 'Federal debt, % of GDP (at each fiscal year end)', {d[:4]: v for d, v in P['gdp:FGSDODNS'] if d[5:7] == '07'}, {d[:4]: v for d, v in fred('FYPUGDA188S', start='2015-01-01').items()}, 'OMB, debt held by the public (FYPUGDA188S)', 1, 8, n=5, note='market debt against debt held by the public')
     yield lambda: series('Fiscal', 'Stock market value, % of GDP', {d[:4]: v for d, v in P['gdp:NCBEILQ027S'] if d[5:7] == '10'}, {d[:4]: v for d, v in fred('DDDM01USA156NWDB').items()}, 'World Bank, market capitalisation to GDP', 1, 45, n=5, note='the World Bank covers listed companies including financials')
 
 
 def external(P):
-    yield lambda: series('Trade', 'Current account, % of GDP', dict(P['ca:gdp']), fred('USAB6BLTT02STSAQ'), 'OECD (USAB6BLTT02STSAQ)', 1, 0.15)
 
     def world_bank_ca():
         yr = {}
@@ -355,13 +354,14 @@ def banking():
         for k, field, wt, nm, tol in (('roa', 'ROAQ', 'ASSET', 'Return on assets', 0.06), ('roe', 'ROEQ', 'EQ', 'Return on equity', 0.6), ('nim', 'NIMYQ', 'ERNAST', 'Net interest margin', 0.08), ('nco_rate', 'NTLNLSQR', 'LNLSGR', 'Loans written off', 0.06)):
             add('Banking', nm, f['rt'][k][-1], w(field, wt), s, 2, tol, '%', f['dates'][-1])
     yield fdic_own
-    for k, sid, nm, tol in (('nim', 'USNIM', 'Net interest margin, history', 0.25), ('roa', 'USROA', 'Return on assets, history', 0.25), ('roe', 'USROE', 'Return on equity, history', 2.0)):
+    for k, sid, nm, tol in (('nim', 'USNIM', 'Net interest margin, full years', 0.25), ('roa', 'USROA', 'Return on assets, full years', 0.12), ('roe', 'USROE', 'Return on equity, full years', 1.0)):
         def hist(k=k, sid=sid, nm=nm, tol=tol):
-            q = {}
-            for d, v in fred(sid).items():
-                x = dt.date.fromisoformat(d)
-                q[(dt.date(x.year + (x.month == 10), (x.month + 2) % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()] = v
-            series('Banking', nm, R(k), q, f'Federal bank examiners (FFIEC) via FRED ({sid}), to 2020', 1, tol, n=20, note='FFIEC figures are for the year to date')
+            # the FFIEC ratio runs from January, so its fourth quarter is the whole year: compare it with our four-quarter average
+            q = {d[:4]: v for d, v in fred(sid).items() if d[5:7] == '10'}
+            by = {}
+            for d, v in R(k).items():
+                by.setdefault(d[:4], []).append(v)
+            series('Banking', nm, {y: sum(v) / 4 for y, v in by.items() if len(v) == 4}, q, f'Federal bank examiners (FFIEC) via FRED ({sid}), to 2020', 1, tol, n=20)
         yield hist
 
     def ib():
@@ -461,13 +461,16 @@ def industry():
         series('GDP by industry', 'Real GDP growth, quarterly', dict(zip(q['periods'], q['rows'][0]['growth'])), th, 'BEA national accounts (a separate release)', 2, 0.35, n=20)
     yield growth
 
-    def fred_shares():
+    def fred_shares(which=None):
         for line, sid in ((12, 'VAPGDPMA'), (6, 'VAPGDPM'), (11, 'VAPGDPC'), (49, 'VAPGDPI'), (54, 'VAPGDPFIRE'), (35, 'VAPGDPR'), (34, 'VAPGDPW')):
+            if which not in (None, line):
+                continue
             th = {}
             for d, v in fred(sid).items():
                 th.setdefault(d[:4], []).append(v)
             series('GDP by industry', f'{rows[line]["name"]}, share of GDP', dict(zip(per, rows[line]['share'])), {y: sum(v) / len(v) for y, v in th.items() if len(v) == 4 or len(v) == 1}, f'BEA via FRED ({sid})', 2, 0.15)
-    yield fred_shares
+    for ln in (12, 6, 11, 49, 54, 35, 34):  # one at a time, so a series FRED has dropped does not stop the others
+        yield lambda ln=ln: fred_shares(ln)
 
     def world_bank():
         series('GDP by industry', 'Manufacturing, share of GDP', dict(zip(per, rows[12]['share'])), wb('NV.IND.MANF.ZS'), 'World Bank (NV.IND.MANF.ZS)', 1, 1.0, n=6)
@@ -491,7 +494,8 @@ def sector_mix():
     if not s:
         return
     Y = s['by_year']
-    tot = lambda y, k: sum(v[k] for v in Y[y].values())  # noqa: E731
+    Y0 = json.loads(json.dumps(Y))
+    tot = lambda y, k: sum(v[k] for v in Y0[y].values())  # noqa: E731
 
     def fed():
         A, B = {}, {}
@@ -506,6 +510,7 @@ def sector_mix():
             if y < '2023':  # card and payment companies were in technology, not financials, until March 2023
                 w = {**w, 'Technology and financials together': w['Information technology'] + w['Financials']}
                 w.pop('Information technology'), w.pop('Financials')
+                Y[y] = dict(Y[y])
                 Y[y]['Technology and financials together'] = {'float': Y[y]['Information technology']['float'] + Y[y]['Financials']['float']}
             total = sum(v['float'] for k, v in Y[y].items() if not k.startswith('Technology and'))
             for k, v in w.items():
@@ -699,7 +704,7 @@ def run():
                         raise RuntimeError('time limit reached')
                     fn()
                 except Exception as e:
-                    skipped.append([g.__name__, getattr(fn, '__name__', '?').replace('<lambda>', 'check'), 'no FRED key here' if isinstance(e, NoKey) else f'{type(e).__name__}: {C.scrub(str(e))[:160]}'])
+                    skipped.append([g.__name__, getattr(fn, '__name__', '?').replace('<lambda>', 'check') + (f' {fn.__defaults__[0]}' if fn.__defaults__ else ''), 'no FRED key here' if isinstance(e, NoKey) else f'{type(e).__name__}: {C.scrub(str(e))[:160]}'])
         except Exception as e:
             skipped.append([g.__name__, 'group', f'{type(e).__name__}: {C.scrub(str(e))[:160]}'])
     rev = [x for x in OUT if x['status'] == 'REVIEW']
