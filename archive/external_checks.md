@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-21T22:28+00:00 UTC. 245 numbers compared: 138 with an independent source, 104 with the publisher's own figure, 3 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-21T22:48+00:00 UTC. 250 numbers compared: 143 with an independent source, 104 with the publisher's own figure, 3 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -20,6 +20,7 @@ None.
 - Banking: Big-five fee shares. shares of five banks chosen by this site; each bank's fee total is checked
 - Global markets: Lines rebased to 100. plain rescaling of prices; the price changes are checked
 - Stories: Differences and extremes quoted in the text. taken from series on the site by code; the calculated series behind them (growth rates, spreads, state shares) are checked
+- Global trade: Balance with a single partner. sellers and buyers record different countries for goods that pass through, so official balances differ too; exports, imports and their sum are checked
 - States: Budget balance and debt as % of state GDP. no agency publishes the ratio by state; tax receipts and state GDP, two of its inputs, are checked
 
 ## All checks
@@ -181,7 +182,7 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 98.8266 | 100.0 | % of Fed rate | JPY 2025-12-19 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 98.8326 | 100.0 | % of Fed rate | JPY 2025-12-19 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7764.5642 | 7764.7 | points | 2026-09-21 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7472.4555 | 7472.79 | points | 2026-06-22 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6834.5206 | 6834.5 | points | 2025-12-19 | SP500 via FRED (index owner) | 2 | ok |
@@ -246,6 +247,7 @@ None.
 | Global markets | WTI crude: price a year ago | 56.659 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
 | Global markets | Brent crude: price a year ago | 60.4716 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago | 3.984 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | Cocoa: price a year ago | 5821.1974 | 5814.8569 | $/tonne | 2025-12-19 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | Energy | Energy production by source adds up to the total | 97.652 | 97.651 | quads | 2019 | EIA, published total | 2 | ok |
 | Energy | Energy use by sector adds up to the total | 94.268 | 94.478 | quads | 2015 | EIA, published total | 2 | ok |
 | Oil and gas | Crude imports by country add up to the US total | 6259.0 | 6257.0 |  | 2026-04-01 | EIA, published total | 2 | ok |
@@ -263,11 +265,15 @@ None.
 | Global trade | US crude imports from Canada | 2880.5896 | 3169.0833 | thousand b/d | 2015 | EIA | 1 | ok |
 | Global trade | US crude imports from Saudi Arabia | 531.3748 | 455.6667 | thousand b/d | 2022 | EIA | 1 | ok |
 | Global trade | US crude imports from Mexico | 855.7022 | 733.25 | thousand b/d | 2023 | EIA | 1 | ok |
+| Global trade | US goods exports plus imports: all partners | 5042.598 | 5326.9 | $bn | 2024 | Census Bureau | 1 | ok |
+| Global trade | US goods exports plus imports: China | 697.387 | 655.69 | $bn | 2021 | Census Bureau | 1 | ok |
+| Global trade | US goods exports plus imports: Mexico | 743.744 | 837.6 | $bn | 2024 | Census Bureau | 1 | ok |
+| Global trade | US goods exports plus imports: Canada | 662.659 | 762.38 | $bn | 2024 | Census Bureau | 1 | ok |
 | Global trade | US goods exports | 1872.136 | 2063.0 | $bn | 2024 | Census Bureau | 1 | ok |
 | Global trade | US goods exports: China | 143.581 | 120.28 | $bn | 2018 | Census Bureau | 1 | ok |
 | Global trade | US goods exports: Mexico | 250.496 | 334.49 | $bn | 2024 | Census Bureau | 1 | ok |
 | Global trade | US goods exports: Canada | 262.649 | 350.61 | $bn | 2024 | Census Bureau | 1 | ok |
-| Global trade | US goods imports | 3170.465 | 3263.9 | $bn | 2024 | Census Bureau | 1 | ok |
+| Global trade | US goods imports | 3170.462 | 3263.9 | $bn | 2024 | Census Bureau | 1 | ok |
 | Global trade | US goods imports: China | 533.379 | 504.25 | $bn | 2021 | Census Bureau | 1 | ok |
 | Global trade | US goods imports: Mexico | 372.424 | 382.57 | $bn | 2021 | Census Bureau | 1 | ok |
 | Global trade | US goods imports: Canada | 286.643 | 299.07 | $bn | 2017 | Census Bureau | 1 | ok |

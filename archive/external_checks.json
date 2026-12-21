@@ -1,8 +1,8 @@
 {
-"generated": "2026-12-21T22:28+00:00",
+"generated": "2026-12-21T22:48+00:00",
 "counts": {
-"checked": 245,
-"independent": 138,
+"checked": 250,
+"independent": 143,
 "published": 104,
 "recalculated": 3,
 "review": 0,
@@ -2180,9 +2180,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 98.8266,
+"ours": 98.8326,
 "theirs": 100.0,
-"gap": -1.1734,
+"gap": -1.1674,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -3088,6 +3088,20 @@
 "note": "futures against spot; 2026-12-21"
 },
 {
+"area": "Global markets",
+"name": "Cocoa: price a year ago",
+"ours": 5821.1974,
+"theirs": 5814.8569,
+"gap": 6.3405,
+"tol": 697.7828,
+"source": "IMF monthly average cocoa price (PCOCOUSDM)",
+"level": 1,
+"status": "ok",
+"asof": "2025-12-19",
+"unit": "$/tonne",
+"note": "one futures contract against a month's average"
+},
+{
 "area": "Energy",
 "name": "Energy production by source adds up to the total",
 "ours": 97.652,
@@ -3327,6 +3341,62 @@
 },
 {
 "area": "Global trade",
+"name": "US goods exports plus imports: all partners",
+"ours": 5042.598,
+"theirs": 5326.9,
+"gap": -284.302,
+"tol": 639.228,
+"source": "Census Bureau",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "$bn",
+"note": "BACI reconciles both sides and leaves out shipping costs; worst of 9 dates to 2024"
+},
+{
+"area": "Global trade",
+"name": "US goods exports plus imports: China",
+"ours": 697.387,
+"theirs": 655.69,
+"gap": 41.697,
+"tol": 98.3535,
+"source": "Census Bureau",
+"level": 1,
+"status": "ok",
+"asof": "2021",
+"unit": "$bn",
+"note": "BACI reconciles both sides and leaves out shipping costs; worst of 9 dates to 2024"
+},
+{
+"area": "Global trade",
+"name": "US goods exports plus imports: Mexico",
+"ours": 743.744,
+"theirs": 837.6,
+"gap": -93.856,
+"tol": 125.64,
+"source": "Census Bureau",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "$bn",
+"note": "BACI reconciles both sides and leaves out shipping costs; worst of 9 dates to 2024"
+},
+{
+"area": "Global trade",
+"name": "US goods exports plus imports: Canada",
+"ours": 662.659,
+"theirs": 762.38,
+"gap": -99.721,
+"tol": 114.357,
+"source": "Census Bureau",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "$bn",
+"note": "BACI reconciles both sides and leaves out shipping costs; worst of 9 dates to 2024"
+},
+{
+"area": "Global trade",
 "name": "US goods exports",
 "ours": 1872.136,
 "theirs": 2063.0,
@@ -3384,9 +3454,9 @@
 {
 "area": "Global trade",
 "name": "US goods imports",
-"ours": 3170.465,
+"ours": 3170.462,
 "theirs": 3263.9,
-"gap": -93.435,
+"gap": -93.438,
 "tol": 391.668,
 "source": "Census Bureau",
 "level": 1,
@@ -3493,6 +3563,11 @@
 "Stories",
 "Differences and extremes quoted in the text",
 "taken from series on the site by code; the calculated series behind them (growth rates, spreads, state shares) are checked"
+],
+[
+"Global trade",
+"Balance with a single partner",
+"sellers and buyers record different countries for goods that pass through, so official balances differ too; exports, imports and their sum are checked"
 ],
 [
 "States",
