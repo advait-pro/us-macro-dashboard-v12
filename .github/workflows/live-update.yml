@@ -1,5 +1,8 @@
 # Fresh quotes and futures curves every 15 minutes in US trading hours (13:07-21:52 UTC, Monday-Friday). 
 # It publishes only site/data/live.json on top of the live site and does not commit, so the history stays clean.
+# GitHub has not been firing the schedule, so one run keeps going: it refreshes every 15 minutes for up to 4 hours 20
+# minutes in trading hours, and the site's 4-hourly check starts the next one (workflow_dispatch). A new run replaces
+# the one before it. Outside trading hours a run refreshes once and stops.
 # Minutes 7/22/37/52: GitHub delays or drops many scheduled runs at :00 and :15, when most schedules fire.
 name: Live quotes
 
@@ -20,16 +23,26 @@ concurrency:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 280
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - name: Download quotes
-        run: python3 scripts/fetch_live.py --quiet
-      - name: Publish the site
+      - name: Refresh and publish quotes
         env:
           SITE_DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
           SITE_DEPLOY_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
           SITE_REPO: ${{ vars.SITE_REPO || 'advait-pro/us-macro-mindmap' }}
-        run: bash scripts/publish_live.sh
+        run: |
+          stop=$(( $(date +%s) + 260 * 60 ))
+          good=0
+          while :; do
+            t0=$(date +%s)
+            # one failed refresh (a site that does not answer) must not end the run
+            if timeout 300 python3 scripts/fetch_live.py --quiet && timeout 240 bash scripts/publish_live.sh; then good=$((good + 1)); else echo "::warning::refresh failed at $(date -u +%H:%M) UTC"; fi
+            day=$(date -u +%u); now=$(date -u +%H%M | sed 's/^0*//'); now=${now:-0}
+            if [ "$day" -gt 5 ] || [ "$now" -lt 1250 ] || [ "$now" -ge 2150 ] || [ "$(date +%s)" -ge "$stop" ]; then break; fi
+            sleep $(( 900 - ($(date +%s) - t0) > 0 ? 900 - ($(date +%s) - t0) : 1 ))
+          done
+          echo "$good refreshes published"
+          [ "$good" -gt 0 ]
