@@ -11,3 +11,18 @@ published live quotes during US trading hours). The report also collects every p
 so it can be read through for logic errors.
 
 Needs Node 18+ and Playwright with Chromium (`npm i playwright && npx playwright install chromium`).
+
+## External checks
+
+`scripts/external_checks.py` runs at the end of every full update and compares the numbers the site calculates
+with figures published elsewhere (Fed, BEA, Census, FDIC, FHFA, World Bank, OECD, BIS, IMF, CDC, SEC, Nasdaq).
+Results: `archive/external_checks.md` (readable) and `archive/external_checks.json`. Each result gives its level:
+1 an independent source, 2 the publisher's own version of the number, 3 a recalculation because none is published.
+
+- **REVIEW** means outside tolerance. Find out why before changing anything: fix the code if ours is wrong; if the
+  two measure different things, say so in the check's note. Never widen a tolerance just to clear a flag.
+- **Not run** lists sources that failed; a wrong series ID shows here.
+- When you add a calculated number to the site, add a check for it, or add it to `UNCOVERED` with the reason.
+
+`archive/sector_mix_review.json` lists company values in the US sector mix that look odd but may be real. Read the
+company's 10-K cover before adding a value to `BAD_FLOAT` or `READ_BY_HAND` in `scripts/sectormix.py`.

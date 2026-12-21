@@ -1,0 +1,681 @@
+"""Compare the numbers this site calculates with figures published by someone else.
+
+Every check states how independent it is:
+  1 independent   another organisation, or a separate survey or dataset, measuring the same thing
+  2 published     the publisher's own version of the number (a rate or total it calculates itself)
+  3 recalculated  no published version exists: the parts are re-added or the sum is done another way
+Level 1 comparisons rarely match exactly, so each has a tolerance that reflects the known difference in coverage.
+
+Writes archive/external_checks.json (every result) and archive/external_checks.md (readable summary).
+A failed check never stops the update. Run on its own: python3 scripts/external_checks.py
+FRED, World Bank and Nasdaq checks need FRED_API_KEY or open network access, so some are skipped locally.
+"""
+import csv
+import datetime as dt
+import html
+import io
+import json
+import os
+import re
+import subprocess
+import time
+import urllib.parse
+import zipfile
+
+import common as C
+
+KEY = os.environ.get('FRED_API_KEY', '').strip()
+SEC_UA = 'us-macro-dashboard research bot admin@example.org'
+OUT = []
+_cache = {}
+
+# numbers with no outside equivalent, and why
+UNCOVERED = [
+    ('Liquidity', 'Net liquidity (Fed assets less Treasury cash and reverse repo)', 'a market convention; no agency publishes it. The three inputs are Fed and Treasury figures as published'),
+    ('Oil and gas', 'Regional groupings of trade partners', 'the groups are defined by this site; country figures add up to the EIA total, which is checked'),
+    ('Oil and gas', 'Pennsylvania well totals', 'the state publishes wells, not a statewide unconventional total by month'),
+    ('Banking', 'Incremental loan-to-deposit ratio', 'defined by this site; its loan and deposit inputs are checked'),
+    ('Banking', 'Big-five fee shares', 'shares of five banks chosen by this site; each bank\'s fee total is checked'),
+    ('Global markets', 'Lines rebased to 100', 'plain rescaling of prices; the price changes are checked'),
+    ('Stories', 'Differences and extremes quoted in the text', 'taken from series on the site by code; the calculated series behind them (growth rates, spreads, state shares) are checked'),
+    ('States', 'Budget balance and debt as % of state GDP', 'no agency publishes the ratio by state; tax receipts and state GDP, two of its inputs, are checked'),
+]
+
+
+def add(area, name, ours, theirs, source, level, tol, unit='%', asof='', rel=False, note=''):
+    """tol is absolute in the unit, or a fraction of theirs when rel is True."""
+    if ours is None or theirs is None:
+        OUT.append(dict(area=area, name=name, ours=ours, theirs=theirs, source=source, level=level, status='no data', asof=asof, unit=unit, note=note))
+        return
+    gap = ours - theirs
+    lim = abs(theirs) * tol if rel else tol
+    OUT.append(dict(area=area, name=name, ours=round(ours, 4), theirs=round(theirs, 4), gap=round(gap, 4), tol=round(lim, 4), source=source,
+                    level=level, status='ok' if abs(gap) <= lim + 1e-9 else 'REVIEW', asof=str(asof), unit=unit, note=note))
+
+
+def series(area, name, ours, theirs, source, level, tol, unit='%', rel=False, n=12, note=''):
+    """Compare two {date: value} series on their last n common dates and report the worst one."""
+    days = sorted(d for d in set(ours) & set(theirs) if ours[d] is not None and theirs[d] is not None)[-n:]
+    if not days:
+        return add(area, name, None, None, source, level, tol, unit, note='no common dates')
+    f = lambda d: abs(ours[d] - theirs[d]) / ((abs(theirs[d]) or 1) if rel else 1)  # noqa: E731
+    w = max(days, key=f)
+    add(area, name, ours[w], theirs[w], source, level, tol, unit, w, rel, (note + '; ' if note else '') + f'worst of {len(days)} dates to {days[-1]}')
+
+
+def get(url, ua=None, timeout=90):
+    if url not in _cache:
+        _cache[url] = C.http_get(url, timeout=timeout, headers={'User-Agent': ua} if ua else {'User-Agent': 'Mozilla/5.0', 'Accept': '*/*'})
+    return _cache[url]
+
+
+class NoKey(Exception):
+    pass
+
+
+def fred(sid, units='lin', start='2010-01-01', **kw):
+    if not KEY:
+        raise NoKey('needs FRED_API_KEY')
+    time.sleep(0.55)
+    q = dict(series_id=sid, units=units, observation_start=start, file_type='json', api_key=KEY, **kw)
+    d = json.loads(C.http_get('https://api.stlouisfed.org/fred/series/observations?' + urllib.parse.urlencode(q)))
+    return {o['date']: float(o['value']) for o in d['observations'] if o['value'] != '.'}
+
+
+def text(b):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', b.decode('utf-8', 'replace')))).replace('\u2212', '-')
+
+
+def J(name):
+    return C.read_json(name) or {}
+
+
+# ------------------------------------------------------------------ economy, rates, fiscal, external
+def growth_rates(P):
+    names = {'CPIAUCSL': 'CPI inflation', 'CPILFESL': 'Core CPI inflation', 'PCEPI': 'PCE inflation', 'PCEPILFE': 'Core PCE inflation', 'INDPRO': 'Industrial production growth',
+             'TOTALSL': 'Consumer credit growth', 'RSAFS': 'Retail sales growth', 'PCEC96': 'Real consumption growth', 'NEWORDER': 'Core capital goods orders growth', 'DSPIC96': 'Real disposable income growth',
+             'CUSR0000SETA01': 'New vehicle prices', 'CUSR0000SETA02': 'Used vehicle prices', 'CSUSHPINSA': 'Case-Shiller home prices', 'CES0500000003': 'Hourly earnings growth', 'M2SL': 'M2 growth',
+             'OPHNFB': 'Productivity growth', 'ECIWAG': 'Employment cost index growth', 'ULCNFB': 'Unit labour cost growth', 'PNFIC1': 'Business investment growth', 'GDP': 'Nominal GDP growth', 'GDPC1': 'Real GDP growth on a year'}
+    for sid, nm in names.items():
+        yield lambda sid=sid, nm=nm: series('Economy', f'{nm}, % on a year', dict(P[f'yoy:{sid}']), fred(sid, 'pc1'), f'FRED\'s own percent-change calculation ({sid})', 2, 0.06)
+    yield lambda: series('Economy', 'Monthly change in payrolls', dict(P['chg:PAYEMS']), fred('PAYEMS', 'chg'), 'FRED\'s own change calculation (PAYEMS)', 2, 0.6, 'thousand')
+    yield lambda: series('Economy', 'Real GDP growth on a year (BEA)', dict(P['yoy:GDPC1']), fred('A191RO1Q156NBEA'), 'BEA, published growth on a year (A191RO1Q156NBEA)', 2, 0.06)
+
+    def cpi_bls():
+        body = json.loads(get('https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0').decode())
+        v = {f"{x['year']}-{x['period'][1:]}-01": float(x['value']) for x in body['Results']['series'][0]['data'] if x['period'] != 'M13' and x['value'] not in ('-', '')}
+        th = {d: (v[d] / v[f'{int(d[:4]) - 1}{d[4:]}'] - 1) * 100 for d in v if f'{int(d[:4]) - 1}{d[4:]}' in v}
+        series('Economy', 'CPI inflation against the headline (unadjusted) rate', dict(P['yoy:CPIAUCSL']), th, 'BLS public API, unadjusted CPI', 2, 0.15, note='the site uses the seasonally adjusted index')
+    yield cpi_bls
+
+
+def rates(P):
+    yield lambda: series('Rates', '10-year minus 2-year spread', dict(P['spread:10y2y']), fred('T10Y2Y', start='2020-01-01'), 'St. Louis Fed, published spread (T10Y2Y)', 2, 0.011, 'pts', n=1000)
+    yield lambda: series('Rates', '10-year minus 3-month spread', dict(P['spread:10y3m']), fred('T10Y3M', start='2020-01-01'), 'St. Louis Fed, published spread (T10Y3M)', 2, 0.011, 'pts', n=1000)
+
+    def treasury():
+        y = C.now_utc().year
+        th2, th3 = {}, {}
+        for yy in (y - 1, y):
+            u = (f'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{yy}/all'
+                 f'?type=daily_treasury_yield_curve&field_tdr_date_value={yy}&page&_format=csv')
+            for r in csv.DictReader(io.StringIO(get(u).decode())):
+                d = dt.datetime.strptime(r['Date'], '%m/%d/%Y').date().isoformat()
+                if r.get('10 Yr') and r.get('2 Yr'):
+                    th2[d] = float(r['10 Yr']) - float(r['2 Yr'])
+                if r.get('10 Yr') and r.get('3 Mo'):
+                    th3[d] = float(r['10 Yr']) - float(r['3 Mo'])
+        series('Rates', '10-year minus 2-year spread, from the Treasury', dict(P['spread:10y2y']), th2, 'US Treasury daily par yields', 2, 0.011, 'pts', n=400)
+        series('Rates', '10-year minus 3-month spread, from the Treasury', dict(P['spread:10y3m']), th3, 'US Treasury daily par yields', 2, 0.011, 'pts', n=400)
+    yield treasury
+
+    def sep():
+        m = J('sep.json')['meetings'][-1]
+        yrs, t = m['dots']['years'], m['table']['ffr']
+        for i, y in enumerate(yrs):
+            v = sorted(x for r, k, n in m['dots']['points'] if k == i for x in [r] * n)
+            if v:
+                med = (v[(len(v) - 1) // 2] + v[len(v) // 2]) / 2
+                add('Economy', f'Median Fed funds dot, {"longer run" if y == "LR" else y}', med, t['median'][t['years'].index(y)], 'Federal Reserve, published median in the projections table', 2, 0.051, '%', m['date'])
+    yield sep
+
+
+def fiscal(P):
+    fy = {k: {d[:4]: v for d, v in P[f'fy:{k}']} for k in 'rod'}
+    yr = lambda s, k=1e-3, sg=1: {d[:4]: sg * v * k for d, v in s.items()}  # noqa: E731
+    yield lambda: series('Fiscal', 'Fiscal-year deficit', fy['d'], yr(fred('FYFSD'), sg=-1), 'OMB budget history (FYFSD)', 1, 0.01, '$bn', True)
+    yield lambda: series('Fiscal', 'Fiscal-year receipts', fy['r'], yr(fred('FYFR')), 'OMB budget history (FYFR)', 1, 0.005, '$bn', True)
+    yield lambda: series('Fiscal', 'Fiscal-year outlays', fy['o'], yr(fred('FYONET')), 'OMB budget history (FYONET)', 1, 0.005, '$bn', True)
+
+    def share():
+        th = {d[:4]: -v for d, v in fred('FYFSGDA188S').items()}
+        series('Fiscal', 'Deficit over 12 months, % of GDP (at each fiscal year end)', {d[:4]: v for d, v in P['deficit12:gdp'] if d[5:7] == '09'}, th, 'OMB / St. Louis Fed (FYFSGDA188S)', 1, 0.35, note='the site divides by the latest quarter\'s GDP, OMB by the fiscal year\'s')
+    yield share
+
+    def mix():
+        m = J('fiscal.json')['mix']
+        for side, nm in (('rev', 'Receipts'), ('out', 'Outlays')):
+            ours = {c['date'][:4]: m[side]['total'][i] for i, c in enumerate(m['cols']) if not c['partial']}
+            parts = {c['date'][:4]: sum(m[side]['vals'][i]) for i, c in enumerate(m['cols']) if not c['partial']}
+            series('Fiscal', f'{nm} by category add up to the total', parts, ours, 'Treasury Monthly Statement totals', 3, 0.001, '$bn', True)
+            if KEY:
+                series('Fiscal', f'{nm} by category, total against OMB', ours, yr(fred('FYFR' if side == 'rev' else 'FYONET')), 'OMB budget history', 1, 0.005, '$bn', True)
+    yield mix
+
+    def debt():
+        d = {x[0]: x[1] for x in J('fiscal.json')['debt']}
+        th = {}
+        for k, v in fred('GFDEBTN').items():  # quarter start -> last day of that quarter
+            q = dt.date.fromisoformat(k)
+            end = (dt.date(q.year + (q.month == 10), (q.month + 2) % 12 + 1, 1) - dt.timedelta(days=1))
+            near = [(end - dt.timedelta(days=i)).isoformat() for i in range(5)]
+            hit = next((n for n in near if n in d), None)
+            if hit:
+                th[hit] = v / 1e6
+        series('Fiscal', 'Total public debt at quarter ends', d, th, 'Treasury Bulletin via FRED (GFDEBTN)', 2, 0.002, '$tn', True)
+    yield debt
+    yield lambda: series('Fiscal', 'Household debt, % of GDP', dict(P['gdp:CMDEBT']), fred('HDTGPDUSQ163N'), 'International Monetary Fund (HDTGPDUSQ163N)', 1, 6, n=8, note='definitions differ slightly')
+    yield lambda: series('Fiscal', 'Company debt, % of GDP', dict(P['gdp:BCNSDODNS']), fred('QUSNAM770A'), 'Bank for International Settlements (QUSNAM770A)', 1, 35, n=8, note='BIS counts all nonfinancial businesses, the site only corporations, so BIS is higher')
+    yield lambda: series('Fiscal', 'Federal debt, % of GDP', dict(P['gdp:FGSDODNS']), fred('FYPUGDA188S', start='2015-01-01', frequency='a'), 'OMB, debt held by the public (FYPUGDA188S)', 1, 8, n=5, note='market debt against debt held by the public')
+    yield lambda: series('Fiscal', 'Stock market value, % of GDP', {d[:4]: v for d, v in P['gdp:NCBEILQ027S'] if d[5:7] == '10'}, {d[:4]: v for d, v in fred('DDDM01USA156NWDB').items()}, 'World Bank, market capitalisation to GDP', 1, 45, n=5, note='the World Bank covers listed companies including financials')
+
+
+def external(P):
+    yield lambda: series('Trade', 'Current account, % of GDP', dict(P['ca:gdp']), fred('USAB6BLTT02STSAQ'), 'OECD (USAB6BLTT02STSAQ)', 1, 0.15)
+
+    def world_bank_ca():
+        yr = {}
+        for d, v in P['ca:gdp']:
+            yr.setdefault(d[:4], []).append(v)
+        series('Trade', 'Current account, % of GDP, yearly', {y: sum(v) / 4 for y, v in yr.items() if len(v) == 4}, wb('BN.CAB.XOKA.GD.ZS'), 'World Bank', 1, 0.2, n=8)
+    yield world_bank_ca
+
+    def country_tables():
+        h = J('trade.json')['history']
+        for code, nm in (('2010', 'Mexico'), ('1220', 'Canada'), ('5700', 'China'), ('5880', 'Japan'), ('4280', 'Germany'), ('4120', 'United Kingdom'), ('5830', 'Taiwan'), ('5800', 'South Korea')):
+            t = text(get(f'https://www.census.gov/foreign-trade/balance/c{code}.html'))
+            th = {m[0]: tuple(float(x.replace(',', '')) / 1000 for x in m[1:]) for m in re.findall(r'TOTAL (\d{4}) ([\d,.]+) ([\d,.]+) (-?[\d,.]+)', t)}
+            for i, side in enumerate(('exports to', 'imports from')):
+                series('Trade', f'Goods {side} {nm}', {y: h[y][code][i] for y in h if code in h[y]}, {y: v[i] for y, v in th.items()}, 'Census Bureau, published country tables', 2, 0.01, '$bn', True)
+            series('Trade', f'Goods balance with {nm}', {y: h[y][code][0] - h[y][code][1] for y in h if code in h[y]}, {y: v[2] for y, v in th.items()}, 'Census Bureau, published country tables', 2, 0.02, '$bn', True)
+    yield country_tables
+
+    def total():
+        h, m = J('trade.json')['history'], J('macro.json')['series']['IEABCG']
+        yr = {}
+        for d, v in m:
+            yr.setdefault(d[:4], []).append(v / 1000)
+        series('Trade', 'Goods balance, all countries', {y: h[y]['_total'][0] - h[y]['_total'][1] for y in h}, {y: sum(v) for y, v in yr.items() if len(v) == 4}, 'BEA balance of payments (a separate accounting basis)', 1, 0.05, '$bn', True)
+    yield total
+
+
+def wb(ind, iso='USA'):
+    d = json.loads(get(f'https://api.worldbank.org/v2/country/{iso}/indicator/{ind}?format=json&per_page=80').decode())
+    return {x['date']: x['value'] for x in d[1] if x['value'] is not None}
+
+
+# ------------------------------------------------------------------ states and people
+def states():
+    def gdp():
+        z = zipfile.ZipFile(io.BytesIO(get('https://apps.bea.gov/regional/zip/SAGDP.zip', timeout=180)))
+        nm = next(n for n in z.namelist() if n.startswith('SAGDP2__ALL_AREAS'))
+        bea, us = {}, {}
+        for r in csv.DictReader(io.StringIO(z.read(nm).decode('latin1'))):
+            if (r.get('LineCode') or '').strip() != '1':
+                continue
+            name = r['GeoName'].replace('*', '').strip()
+            v = {y: float(r[y]) / 1000 for y in r if y and y.isdigit() and r[y] not in ('', '(NA)')}
+            (us if name == 'United States' else bea.setdefault(name, {})).update(v)
+        s = J('states.json')
+        rows, names = s['rows'], s['names']
+        A, B, a, b = {}, {}, {}, {}
+        for y in s['years']:
+            tot = sum(rows[c][y]['gsp'] for c in names if rows[c].get(y, {}).get('gsp'))
+            for c, n in names.items():
+                v = rows[c].get(y, {}).get('gsp')
+                if v and y in bea.get(n, {}):
+                    A[f'{n} {y}'], B[f'{n} {y}'] = v, bea[n][y]
+                    a[f'{n} {y}'], b[f'{n} {y}'] = v / tot * 100, bea[n][y] / us[y] * 100
+        series('States', 'State GDP, every state and year', A, B, 'BEA regional accounts, direct download', 2, 0.005, '$bn', True, n=9999)
+        series('States', 'State share of US GDP, every state and year', a, b, 'BEA state GDP over BEA\'s US total', 2, 0.12, 'pts', n=9999, note='BEA\'s US total includes overseas activity (about 0.6%) that belongs to no state; the site divides by the sum of the states')
+        th = {y: us[y] for y in s['years'] if y in us}
+        series('States', 'Sum of state GDP', {y: sum(rows[c][y].get('gsp') or 0 for c in names) for y in th}, th, 'BEA, published US total', 2, 0.008, '$bn', True, note='BEA\'s total includes overseas activity, about 0.6%')
+    yield gdp
+
+    def taxes():
+        s = J('states.json')
+        A, B = {}, {}
+        for c in ('CA', 'TX', 'NY', 'FL', 'IL', 'PA', 'OH', 'MI', 'GA', 'WA'):
+            th = fred(f'{c}TOTLTAX', start='2015-01-01')
+            for d, v in th.items():
+                o = s['rows'][c].get(d[:4], {}).get('taxesB')
+                if o:
+                    A[f'{c} {d[:4]}'], B[f'{c} {d[:4]}'] = o, v / 1e6
+        series('States', 'State tax receipts, ten largest states', A, B, 'Census Annual Survey of State Tax Collections (a separate survey)', 1, 0.06, '$bn', True, n=9999)
+    yield taxes
+
+
+def people():
+    M = J('demo.json')['metrics']
+    U = lambda k: {y: v for y, v in M[k]['US'].items()}  # noqa: E731
+    for k, ind, nm, tol in (('growth', 'SP.POP.GROW', 'Population growth', 0.35), ('old', 'SP.POP.65UP.TO.ZS', 'Share aged 65 and over', 0.8), ('young', 'SP.POP.0014.TO.ZS', 'Share under 15', 0.8),
+                            ('working', 'SP.POP.1564.TO.ZS', 'Working-age share', 1.0), ('oadr', 'SP.POP.DPND.OL', 'People 65+ per 100 of working age', 1.2), ('birthrate', 'SP.DYN.CBRT.IN', 'Birth rate per 1,000', 0.4)):
+        yield lambda k=k, ind=ind, nm=nm, tol=tol: series('Demographics', nm, U(k), wb(ind), f'World Bank ({ind}, from UN estimates)', 1, tol, n=8)
+    yield lambda: series('Demographics', 'Population density, people per square mile', U('density'), {y: v * 2.58999 for y, v in wb('EN.POP.DNST').items()}, 'World Bank (EN.POP.DNST)', 1, 0.03, '', True, n=5)
+    yield lambda: series('Demographics', 'US population (sum of states)', U('pop'), {d[:4]: v * 1000 for d, v in fred('POPTHM').items() if d[5:7] == '07'}, 'BEA monthly population, July (POPTHM)', 1, 0.012, 'people', True, n=6)
+
+    def cdc():
+        rows = json.loads(get("https://data.cdc.gov/resource/76vv-a7x8.json?$limit=5000").decode())
+        th = {}
+        for r in rows:
+            if 'fertility' in (r.get('topic', '') + r.get('topic_subgroup', '') + r.get('indicator', '')).lower() and 'general' in (r.get('topic', '') + r.get('topic_subgroup', '') + r.get('indicator', '')).lower() \
+                    and r.get('race_ethnicity', '').lower().startswith('all') and r['year_and_quarter'].endswith('Q2'):
+                th[r['year_and_quarter'][:4]] = float(r['rate'])
+        series('Demographics', 'Births per 1,000 women aged 15 to 44', U('gfr'), th, 'CDC National Vital Statistics, year ending in June', 1, 1.5, '', n=4)
+    yield cdc
+
+    def state_pop():
+        A, B = {}, {}
+        for c in ('CA', 'TX', 'FL', 'NY', 'WY', 'UT'):
+            for d, v in fred(f'{c}POP', start='2015-01-01').items():
+                if M['pop'][c].get(d[:4]):
+                    A[f'{c} {d[:4]}'], B[f'{c} {d[:4]}'] = M['pop'][c][d[:4]], v * 1000
+        series('Demographics', 'State populations, six states', A, B, 'Census via FRED (separate release)', 2, 0.012, 'people', True, n=999)
+    yield state_pop
+
+
+# ------------------------------------------------------------------ banking and households
+def fed_table(url):
+    """Fed charge-off and delinquency tables -> {quarter end: [numbers]}"""
+    out = {}
+    for y, q, rest in re.findall(r'(\d{4}):([1-4])((?: -?\d+\.\d+){11})', text(get(url))):
+        out.setdefault(f"{y}-{('03-31', '06-30', '09-30', '12-31')[int(q) - 1]}", [float(x) for x in rest.split()])
+    return out
+
+
+def banking():
+    b = J('banking.json')
+    f = b['fdic']
+    R = lambda *ks: {d: sum(f['rt'][k][i] for k in ks) for i, d in enumerate(f['dates']) if all(f['rt'][k][i] is not None for k in ks)}  # noqa: E731
+
+    def fed():
+        co = fed_table('https://www.federalreserve.gov/releases/chargeoff/chgallsa.htm')
+        dq = fed_table('https://www.federalreserve.gov/releases/chargeoff/delallsa.htm')
+        s = 'Federal Reserve, charge-off and delinquency rates at commercial banks'
+        series('Banking', 'Loans written off, all loans', R('nco_rate'), {d: v[10] for d, v in co.items()}, s, 1, 0.12, note='the Fed adjusts for the season and leaves out savings institutions')
+        series('Banking', 'Loans written off, credit cards', R('card_nco'), {d: v[5] for d, v in co.items()}, s, 1, 0.6)
+        series('Banking', 'Loans 30+ days late or not accruing', R('pd30_rate', 'pd90_rate', 'nonacc_rate'), {d: v[10] for d, v in dq.items()}, s, 1, 0.2)
+        series('Banking', 'Card balances 30+ days late', R('card_pd30', 'card_pd90'), {d: v[5] for d, v in dq.items()}, s, 1, 0.35)
+    yield fed
+
+    def h8():
+        for k, h, nm in (('loans', 'h8_loans', 'Total bank loans'), ('deposits', 'h8_dep', 'Total bank deposits'), ('l_ci', 'h8_ci', 'Business loans'), ('l_card', 'h8_card', 'Credit card loans')):
+            wk = {d[:7]: v for d, v in b['fred'][h]}
+            series('Banking', f'{nm} (sum of all insured banks)', {d: v for d, v in zip(f['dates'], f['lv'][k])}, {d: wk[d[:7]] for d in f['dates'] if d[:7] in wk}, 'Federal Reserve H.8 survey of banks', 1, 0.2, '$bn', True, note='H.8 covers domestic offices of commercial banks and US branches of foreign banks')
+    yield h8
+
+    def fdic_own():
+        d = f['dates'][-1].replace('-', '')
+        rows, off = [], 0
+        while True:
+            q = urllib.parse.urlencode(dict(filters=f'REPDTE:{d}', fields='ASSET,ERNAST,EQ,LNLSGR,ROAQ,ROEQ,NIMYQ,NTLNLSQR,EEFFQR,NONIIQ,NIMQ,ASSET2,EQ2', limit=10000, offset=off, format='json'))
+            j = json.loads(get(f'https://api.fdic.gov/banks/financials?{q}').decode())
+            rows += [x['data'] for x in j['data']]
+            off += 10000
+            if off >= j['meta']['total']:
+                break
+        w = lambda k, wt: sum((r.get(k) or 0) * (r.get(wt) or 0) for r in rows) / sum(r.get(wt) or 0 for r in rows if r.get(k) is not None)  # noqa: E731
+        s = 'FDIC\'s own ratio for each bank, averaged by size'
+        for k, field, wt, nm, tol in (('roa', 'ROAQ', 'ASSET', 'Return on assets', 0.06), ('roe', 'ROEQ', 'EQ', 'Return on equity', 0.6), ('nim', 'NIMYQ', 'ERNAST', 'Net interest margin', 0.08), ('nco_rate', 'NTLNLSQR', 'LNLSGR', 'Loans written off', 0.06)):
+            add('Banking', nm, f['rt'][k][-1], w(field, wt), s, 2, tol, '%', f['dates'][-1])
+    yield fdic_own
+    for k, sid, nm, tol in (('nim', 'USNIM', 'Net interest margin, history', 0.25), ('roa', 'USROA', 'Return on assets, history', 0.25), ('roe', 'USROE', 'Return on equity, history', 2.0)):
+        def hist(k=k, sid=sid, nm=nm, tol=tol):
+            q = {}
+            for d, v in fred(sid).items():
+                x = dt.date.fromisoformat(d)
+                q[(dt.date(x.year + (x.month == 10), (x.month + 2) % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()] = v
+            series('Banking', nm, R(k), q, f'Federal bank examiners (FFIEC) via FRED ({sid}), to 2020', 1, tol, n=20, note='FFIEC figures are for the year to date')
+        yield hist
+
+    def ib():
+        tag = {}
+        for y in range(2018, C.now_utc().year):
+            for t in ('InvestmentBankingRevenue',):
+                try:
+                    for x in json.loads(get(f'https://data.sec.gov/api/xbrl/frames/us-gaap/{t}/USD/CY{y}.json', SEC_UA).decode())['data']:
+                        tag[(x['cik'], str(y))] = x['val'] / 1e6
+                except Exception:
+                    pass
+        for bk, cik in (('JPM', 19617), ('GS', 886982), ('MS', 895421), ('BAC', 70858), ('C', 831001)):
+            S = b['ib']['banks'][bk]['series']
+            d = {k: {str(y): v for y, v in S.get(k, [])} for k in ('adv', 'ecm', 'dcm', 'uw')}
+            ours = {y: v + (d['ecm'].get(y, 0) + d['dcm'].get(y, 0) or d['uw'].get(y, 0)) for y, v in d['adv'].items()}
+            series('Banking', f'{b["ib"]["banks"][bk]["name"]}: investment banking fees (advisory + underwriting)', ours, {y: v for (c, y), v in tag.items() if c == cik}, 'The bank\'s own tagged total in its SEC filing', 2, 0.1, '$m', True, note='the tag covers the whole firm; the site shows the investment-banking division')
+    yield ib
+
+    def hpi():
+        rows = list(csv.reader(io.StringIO(get('https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_state.csv').decode())))
+        S = {}
+        for r in rows:
+            if len(r) >= 4 and r[1].isdigit():
+                S.setdefault(r[0], {})[(int(r[1]), int(r[2]))] = float(r[3])
+        A, B = {}, {}
+        for st, o in b['hpiState'].items():
+            y, q = int(o['date'][:4]), (int(o['date'][5:7]) + 2) // 3
+            if (y, q) in S.get(st, {}) and (y - 1, q) in S[st]:
+                A[st], B[st] = o['yoy'], (S[st][(y, q)] / S[st][(y - 1, q)] - 1) * 100
+        series('Banking', 'House price growth by state, all states', A, B, 'FHFA index, direct download', 2, 0.15, n=99)
+    yield hpi
+
+
+def households():
+    h = J('households.json')
+    qs = h['quarters']
+    ours = lambda a: {q: v for q, v in zip(qs, a)}  # noqa: E731
+    A = {a['key']: a['values'] for a in h['assets']}
+    L = {a['key']: a['values'] for a in h['liabs']}
+
+    def dfa():
+        z = zipfile.ZipFile(io.BytesIO(get('https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip')))
+        T = {}
+        for r in csv.DictReader(io.StringIO(z.read('dfa-networth-levels.csv').decode())):
+            y, q = r['Date'].split(':Q')
+            k = f'{y}-{int(q) * 3 - 2:02d}-01'
+            for c, v in r.items():
+                if c not in ('Date', 'Category') and v:
+                    T.setdefault(c, {}).setdefault(k, 0)
+                    T[c][k] += float(v) / 1000
+        s = 'Fed Distributional Financial Accounts, all wealth groups added up'
+        nt = 'these accounts leave out nonprofits, the site\'s totals include them'
+        series('Household wealth', 'Net worth', ours(h['networth']), T['Net worth'], s, 1, 0.09, '$bn', True, note=nt)
+        series('Household wealth', 'Total assets', ours(h['total_assets']), T['Assets'], s, 1, 0.09, '$bn', True, note=nt)
+        series('Household wealth', 'Home mortgages', ours(L['mortgages']), T['Home mortgages'], s, 1, 0.03, '$bn', True)
+        series('Household wealth', 'Consumer credit', ours(L['consumer']), T['Consumer credit'], s, 1, 0.03, '$bn', True)
+        rs = lambda n, d: {q: n[q] / d[q] * 100 for q in n if d.get(q)}  # noqa: E731
+        series('Household wealth', 'Real estate, share of assets', rs(ours(A['realestate']), ours(h['total_assets'])), rs(T['Real estate'], T['Assets']), s, 1, 3, note=nt)
+        series('Household wealth', 'Stocks and mutual funds, share of assets', rs({q: a + c for q, a, c in zip(qs, A['stocks'], A['funds'])}, ours(h['total_assets'])), rs(T['Corporate equities and mutual fund shares'], T['Assets']), s, 1, 3, note=nt)
+        series('Household wealth', 'Debt, share of assets', rs(ours(h['total_liabs']), ours(h['total_assets'])), rs(T['Liabilities'], T['Assets']), s, 1, 1.2, note=nt)
+    yield dfa
+    yield lambda: series('Household wealth', 'Net worth against disposable income', ours(h['nw_dpi']), fred('HNONWPDPI'), 'St. Louis Fed (HNONWPDPI)', 2, 0.01, '%', True)
+
+    def nyfed():
+        p = J('banking.json')['hhdc']['pages']['debt']
+        q = lambda s: {f'{d[:4]}-{((int(d[5:7]) - 1) // 3) * 3 + 1:02d}-01': v * 1000 for d, v in s}  # noqa: E731
+        series('Household wealth', 'Home mortgage debt against credit reports', ours(L['mortgages']), {k: v + q(p['HE Revolving']).get(k, 0) for k, v in q(p['Mortgage']).items()}, 'New York Fed panel of credit reports', 1, 0.07, '$bn', True)
+        tot = q(p['Total'])
+        parts = {}
+        for k, s in p.items():
+            if k != 'Total':
+                for d, v in q(s).items():
+                    parts[d] = parts.get(d, 0) + v
+        series('Household wealth', 'Household debt by type adds up to the total', parts, tot, 'New York Fed, published total', 2, 0.01, '$bn', True)
+    yield nyfed
+
+
+# ------------------------------------------------------------------ GDP by industry, sector mix
+def industry():
+    g = J('gdp_industry.json')
+    A = g['annual']
+    rows = {r['line']: r for r in A['rows']}
+    per = A['periods']
+
+    def shares():
+        sec = [r for r in A['rows'] if r['level'] == 2]
+        series('GDP by industry', 'Sector shares add up to 100%', {y: sum(r['share'][i] for r in sec) for i, y in enumerate(per)}, {y: 100.0 for y in per}, 'Definition', 3, 0.35, n=99)
+        q = g['quarterly']
+        S = [r for r in q['rows'] if r['level'] == 2]
+        series('GDP by industry', 'Sector contributions add up to real GDP growth', {p: sum(r['contrib'][i] or 0 for r in S) for i, p in enumerate(q['periods']) if S[0]['contrib'][i] is not None},
+               {p: v for p, v in zip(q['periods'], q['rows'][0]['growth']) if v is not None}, 'BEA, published real GDP growth', 2, 0.15, 'pts', n=99)
+    yield shares
+
+    def growth():
+        q = g['quarterly']
+        th = {f'{d[:4]}Q{(int(d[5:7]) + 2) // 3}': v for d, v in J('macro.json')['series']['A191RL1Q225SBEA']}
+        series('GDP by industry', 'Real GDP growth, quarterly', dict(zip(q['periods'], q['rows'][0]['growth'])), th, 'BEA national accounts (a separate release)', 2, 0.35, n=20)
+    yield growth
+
+    def fred_shares():
+        for line, sid in ((12, 'VAPGDPMA'), (6, 'VAPGDPM'), (11, 'VAPGDPC'), (49, 'VAPGDPI'), (54, 'VAPGDPFIRE'), (35, 'VAPGDPR'), (34, 'VAPGDPW')):
+            th = {}
+            for d, v in fred(sid).items():
+                th.setdefault(d[:4], []).append(v)
+            series('GDP by industry', f'{rows[line]["name"]}, share of GDP', dict(zip(per, rows[line]['share'])), {y: sum(v) / len(v) for y, v in th.items() if len(v) == 4 or len(v) == 1}, f'BEA via FRED ({sid})', 2, 0.15)
+    yield fred_shares
+
+    def world_bank():
+        series('GDP by industry', 'Manufacturing, share of GDP', dict(zip(per, rows[12]['share'])), wb('NV.IND.MANF.ZS'), 'World Bank (NV.IND.MANF.ZS)', 1, 1.0, n=6)
+        series('GDP by industry', 'Farming, share of GDP', dict(zip(per, rows[3]['share'])), wb('NV.AGR.TOTL.ZS'), 'World Bank (NV.AGR.TOTL.ZS)', 1, 0.4, n=6)
+    yield world_bank
+
+
+# S&P 500 sector weights at 30 June as reported to the SEC by Vanguard's 500 Index Fund (accession number)
+INDEX_WEIGHTS = {
+    '2020': ('0001104659-20-100524', {'Communication services': 10.8, 'Consumer discretionary': 10.8, 'Consumer staples': 7.0, 'Energy': 2.8, 'Financials': 10.0, 'Health care': 14.7, 'Industrials': 8.0,
+                                      'Information technology': 27.5, 'Materials': 2.5, 'Real estate': 2.8, 'Utilities': 3.1}),
+    '2025': ('0001104659-25-083923', {'Communication services': 9.8, 'Consumer discretionary': 10.4, 'Consumer staples': 5.5, 'Energy': 3.0, 'Financials': 13.9, 'Health care': 9.3, 'Industrials': 8.6,
+                                      'Information technology': 33.1, 'Materials': 1.9, 'Real estate': 2.0, 'Utilities': 2.4}),
+}
+# Fed Z.1 LM883164115, public corporate equities issued by all US sectors, $ trillions at 30 June
+FED_EQUITIES = {'2015': 26.7, '2016': 26.1, '2017': 30.2, '2018': 33.9, '2019': 35.7, '2020': 37.3, '2021': 54.8, '2022': 46.7, '2023': 53.6, '2024': 64.6, '2025': 74.7}
+
+
+def nasdaq():
+    d = json.loads(get('https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&download=true').decode())
+    out = {}
+    for r in d['data']['rows']:
+        try:
+            out[r['symbol'].strip().replace('/', '.')] = (float(r['marketCap'] or 0) / 1e9, r.get('sector') or '')
+        except ValueError:
+            continue
+    return out
+
+
+def sector_mix():
+    s = J('sector_mix.json')
+    if not s:
+        return
+    Y = s['by_year']
+    tot = lambda y, k: sum(v[k] for v in Y[y].values())  # noqa: E731
+
+    def fed():
+        A, B = {}, {}
+        for y, v in FED_EQUITIES.items():
+            if y in Y:
+                A[y], B[y] = tot(y, 'float') / 1000 / v * 100, 82.0
+        series('US sector mix', 'Our total market value as % of the Fed\'s total for US-listed shares', A, B, 'Federal Reserve Z.1, public corporate equities', 1, 8, n=99, note='float leaves out insider holdings, so a steady 74-90% is expected')
+    yield fed
+
+    def weights():
+        for y, (acc, w) in INDEX_WEIGHTS.items():
+            if y < '2023':  # card and payment companies were in technology, not financials, until March 2023
+                w = {**w, 'Technology and financials together': w['Information technology'] + w['Financials']}
+                w.pop('Information technology'), w.pop('Financials')
+                Y[y]['Technology and financials together'] = {'float': Y[y]['Information technology']['float'] + Y[y]['Financials']['float']}
+            total = sum(v['float'] for k, v in Y[y].items() if not k.startswith('Technology and'))
+            for k, v in w.items():
+                add('US sector mix', f'{k}, share of market value {y}', Y[y][k]['float'] / total * 100, v, f'S&P 500 index fund report to the SEC, {acc}', 1, 3.5, '%', f'{y}-06-30', note='the S&P 500 covers the 500 largest companies only')
+    yield weights
+
+    def profits():
+        A, B = {}, {}
+        yr = {}
+        for d, v in fred('CPATAX').items():
+            yr.setdefault(d[:4], []).append(v)
+        for y in Y:
+            if len(yr.get(y, [])) == 4:
+                A[y], B[y] = tot(y, 'ni') / (sum(yr[y]) / 4) * 100, 62.0
+        series('US sector mix', 'Listed companies\' net income as % of all US corporate profits', A, B, 'BEA corporate profits after tax (CPATAX)', 1, 22, n=99, note='BEA includes private companies and only US activity')
+    yield profits
+
+    def caps():
+        N = nasdaq()
+        A, B = {}, {}
+        y = max(s['top'])
+        for sec, rows in s['top'][y].items():
+            for r in rows[:4]:
+                if r['ticker'] in N and N[r['ticker']][0] > 0:
+                    A[r['name']], B[r['name']] = r['float'], N[r['ticker']][0]
+        for k in A:
+            add('US sector mix', f'{k}: float against today\'s market value', A[k], B[k], 'Nasdaq stock screener', 1, 0.75, '$bn', y, True, note='dates differ by up to 18 months; this catches errors of scale')
+    yield caps
+
+
+# ------------------------------------------------------------------ markets
+H10 = {'EUR': 'eu', 'JPY': 'ja', 'GBP': 'uk', 'CNY': 'ch', 'CAD': 'ca', 'AUD': 'al', 'MXN': 'mx', 'CHF': 'sz', 'INR': 'in', 'KRW': 'ko', 'BRL': 'bz', 'SEK': 'sd', 'NOK': 'no', 'NZD': 'nz', 'SGD': 'si', 'ZAR': 'sf', 'TWD': 'ta', 'HKD': 'hk', 'THB': 'th', 'DKK': 'dn'}
+
+
+def markets():
+    H = J('markets.json').get('heat', {})
+
+    def fx():
+        A, B = {}, {}
+        for x in H['forex']['items']:
+            code = H10.get(x['c'])
+            if not code:
+                continue
+            t = text(get(f'https://www.federalreserve.gov/releases/h10/hist/dat00_{code}.htm'))
+            v = {dt.datetime.strptime(d.title(), '%d-%b-%y').date().isoformat(): float(n) for d, n in re.findall(r'(\d{1,2}-[A-Za-z]{3}-\d{2}) (\d+\.\d+)', t)}
+            for h in ('m3', 'm6', 'y1'):
+                day = x.get(f'{h}_from')
+                if day in v and x.get(h) is not None:
+                    quoted_usd = x['symbol'].endswith('USD=X')
+                    base = x['px'] / (1 + x[h] / 100) if quoted_usd else x['px'] * (1 + x[h] / 100)
+                    A[f'{x["c"]} {day}'], B[f'{x["c"]} {day}'] = base, v[day]
+        ratio = {k: A[k] / B[k] * 100 for k in A}
+        series('Global markets', 'Exchange rates behind the 3, 6 and 12-month changes', ratio, {k: 100.0 for k in ratio}, 'Federal Reserve H.10 noon rates', 1, 1.6, '% of Fed rate', n=999, note='close against noon rate')
+    yield fx
+
+    def indexes():
+        W = {x['symbol']: x for x in H['world']['items']}
+        for sym, sid, nm in (('^GSPC', 'SP500', 'S&P 500'), ('^N225', 'NIKKEI225', 'Nikkei 225'), ('^IXIC', 'NASDAQCOM', 'Nasdaq Composite')):
+            x = W.get(sym)
+            if not x:
+                continue
+            th = fred(sid, start=(C.now_utc().date() - dt.timedelta(days=500)).isoformat())
+            for h, w in (('m3', '3 months'), ('m6', '6 months'), ('y1', '12 months')):
+                if x[f'{h}_from'] in th:
+                    last = max(d for d in th if d <= x['asof'])
+                    base = x['px'] / (1 + x[h] / 100)
+                    add('Global markets', f'{nm}: level at the start of the {w} change', base, th[x[f'{h}_from']], f'{sid} via FRED (index owner)', 2, 0.002, 'points', x[f'{h}_from'], True, note=f'FRED has data to {last}')
+    yield indexes
+
+    def caps():
+        N = nasdaq()
+        A, B = {}, {}
+        for x in H['equities']['items']:
+            t = x['t'].replace('-', '.')
+            if t in N and N[t][0] > 0:
+                A[x['name']], B[x['name']] = x['cap'], N[t][0]
+        for k in A:
+            add('Global markets', f'{k}: market value', A[k], B[k], 'Nasdaq stock screener', 1, 0.08, '$bn', H['equities']['asof'], True, note='share classes are counted differently for a few companies')
+    yield caps
+
+    def treasuries():
+        r = json.loads(get('https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_1?sort=-record_date&page%5Bsize%5D=60').decode())['data']
+        day = H['rates']['asof']
+        th = sum(float(x['total_mil_amt']) / 1000 for x in r if x['record_date'] == day and x.get('security_type_desc') == 'Marketable' and x.get('security_class_desc') in ('Bills', 'Notes', 'Bonds'))
+        add('Global markets', 'Treasury bills, notes and bonds, all maturities', sum(H['rates']['bn'].values()), th or None, 'Treasury, published total', 2, 0.02, '$bn', day, True)
+    yield treasuries
+
+    def commodities():
+        X = {x['symbol']: x for x in H['commodities']['items']}
+        now = C.now_utc().date().isoformat()
+        for sym, sid, nm in (('CL=F', 'DCOILWTICO', 'WTI crude'), ('BZ=F', 'DCOILBRENTEU', 'Brent crude'), ('NG=F', 'DHHNGSP', 'Natural gas')):
+            x = X.get(sym)
+            if x and x.get('y1') is not None:
+                th = {d: v for d, v in J('macro.json')['series'][sid]}
+                day = x['y1_from']
+                add('Global markets', f'{nm}: price a year ago', x['px'] / (1 + x['y1'] / 100), th.get(day), 'EIA spot price', 1, 0.12, '$', day, True, note=f'futures against spot; {now}')
+    yield commodities
+
+
+# ------------------------------------------------------------------ energy
+def energy():
+    o = J('oilgas.json')
+    e = J('energy.json')['years']
+    YR = {y: v for y, v in e.items()}
+
+    def balance():
+        tot = {y: v['TEPRBUS'] for y, v in YR.items()}
+        series('Energy', 'Energy production by source adds up to the total', {y: sum(v[k] for k in ('CLPRBUS', 'NGPRBUS', 'PAPRBUS', 'NLPRBUS', 'NUETBUS', 'REPRBUS')) for y, v in YR.items()}, tot, 'EIA, published total', 2, 0.005, 'quads', True)
+        series('Energy', 'Energy use by sector adds up to the total', {y: v['CLTCBUS'] + v['NNTCBUS'] + v['PMTCBUS'] + v['NUETBUS'] + v['RETCBUS'] for y, v in YR.items()}, {y: v['TETCBUS'] for y, v in YR.items()}, 'EIA, published total', 2, 0.012, 'quads', True, note='the total also counts net electricity imports')
+    yield balance
+
+    def partners():
+        for k, t, nm in (('imp_by', 'crude_imp', 'Crude imports'), ('exp_by', 'crude_exp', 'Crude exports'), ('lng_by', 'lng_total', 'LNG exports')):
+            s = {}
+            for c in o['trade'][k].values():
+                for d, v in c:
+                    s[d] = s.get(d, 0) + (v or 0)
+            series('Oil and gas', f'{nm} by country add up to the US total', s, dict(o['trade'][t]), 'EIA, published total', 2, 0.02, '', True)
+    yield partners
+
+    def spot():
+        for k, sid, nm in (('wti', 'MCOILWTICO', 'WTI'), ('brent', 'MCOILBRENTEU', 'Brent'), ('hh', 'MHHNGSP', 'Henry Hub')):
+            by = {}
+            for d, v in J('macro.json')['series'][{'wti': 'DCOILWTICO', 'brent': 'DCOILBRENTEU', 'hh': 'DHHNGSP'}[k]]:
+                by.setdefault(d[:7] + '-01', []).append(v)
+            series('Oil and gas', f'{nm}: monthly average of daily prices', {d: sum(v) / len(v) for d, v in list(by.items())[1:-1]}, fred(sid), f'EIA, published monthly average ({sid})', 2, 0.01, '$', True, n=24)
+    yield spot
+
+    def production():
+        c = o['prod']['crude']
+        us = dict(c['US'])
+        s = {}
+        for k, v in c.items():
+            if k != 'US':
+                for d, x in v:
+                    s[d] = s.get(d, 0) + (x or 0)
+        series('Oil and gas', 'Crude output by state adds up to the US total', s, us, 'EIA, published total', 2, 0.01, 'thousand b/d', True)
+    yield production
+
+    def curves():
+        for m, sid, nm in (('wti', 'DCOILWTICO', 'WTI'), ('brent', 'DCOILBRENTEU', 'Brent'), ('ng', 'DHHNGSP', 'Henry Hub gas')):
+            f = J(f'futures-{m}.json')['curves']
+            near = lambda d, c: (int(c[:4]) - int(d[:4])) * 12 + int(c[5:7]) - int(d[5:7]) <= (2 if m == 'brent' else 1)  # noqa: E731  true front month only
+            series('Energy', f'{nm} futures curve: nearest contract', {d: v[0][1] for d, v in f.items() if v and near(d, v[0][0])}, dict(J('macro.json')['series'][sid]), 'EIA spot price', 1, 0.5 if m == 'ng' else 0.12, '$', True, n=60, note='futures against spot')
+    yield curves
+
+
+def run():
+    del OUT[:]
+    try:
+        P = {k: [tuple(x) for x in v] for k, v in json.loads(subprocess.run(['node', 'tools/qa/page_numbers.mjs'], cwd=C.ROOT, capture_output=True, check=True, timeout=120).stdout).items()}
+    except Exception as e:
+        P = {}
+        C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
+    skipped = []
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (industry, ()), (sector_mix, ()), (markets, ()), (energy, ())]
+    for g, a in groups:
+        try:
+            for fn in g(*a):
+                try:
+                    fn()
+                except Exception as e:
+                    skipped.append([g.__name__, getattr(fn, '__name__', '?').replace('<lambda>', 'check'), 'no FRED key here' if isinstance(e, NoKey) else f'{type(e).__name__}: {C.scrub(str(e))[:160]}'])
+        except Exception as e:
+            skipped.append([g.__name__, 'group', f'{type(e).__name__}: {C.scrub(str(e))[:160]}'])
+    rev = [x for x in OUT if x['status'] == 'REVIEW']
+    lv = {k: sum(1 for x in OUT if x['level'] == k and x['status'] != 'no data') for k in (1, 2, 3)}
+    res = {'generated': C.now_utc().isoformat(timespec='minutes'), 'counts': {'checked': sum(lv.values()), 'independent': lv[1], 'published': lv[2], 'recalculated': lv[3], 'review': len(rev), 'not_run': len(skipped)},
+           'checks': OUT, 'not_run': skipped, 'uncovered': UNCOVERED}
+    with open(os.path.join(C.ROOT, 'archive', 'external_checks.json'), 'w') as f:
+        json.dump(res, f, indent=0, ensure_ascii=False)
+    c = res['counts']
+    md = ['# External checks', '', f'Run {res["generated"]} UTC. {c["checked"]} numbers compared: {c["independent"]} with an independent source, {c["published"]} with the publisher\'s own figure, {c["recalculated"]} recalculated. '
+          f'{c["review"]} outside tolerance, {c["not_run"]} not run.', '', '## Outside tolerance', '']
+    md += [f'- **{x["area"]}: {x["name"]}**: ours {x["ours"]}, theirs {x["theirs"]} {x["unit"]} ({x["asof"]}; {x["source"]}; allowed gap {x["tol"]}). {x["note"]}' for x in rev] or ['None.']
+    md += ['', '## Not run', ''] + ([f'- {a}, {b}: {e}' for a, b, e in skipped] or ['None.'])
+    md += ['', '## No outside figure exists', ''] + [f'- {a}: {b}. {w}' for a, b, w in UNCOVERED]
+    md += ['', '## All checks', '', '| Area | Number | Ours | Theirs | Unit | Date | Source | Level | Result |', '|---|---|---|---|---|---|---|---|---|']
+    md += [f'| {x["area"]} | {x["name"]} | {x["ours"]} | {x["theirs"]} | {x["unit"]} | {x["asof"]} | {x["source"]} | {x["level"]} | {x["status"]} |' for x in OUT]
+    with open(os.path.join(C.ROOT, 'archive', 'external_checks.md'), 'w') as f:
+        f.write('\n'.join(md) + '\n')
+    C.log('Checks', 'external_checks', 'ok' if not rev else 'review', f'{c["checked"]} compared, {len(rev)} outside tolerance, {len(skipped)} not run')
+    return res
+
+
+if __name__ == '__main__':
+    r = run()
+    print(open(os.path.join(C.ROOT, 'archive', 'external_checks.md')).read())

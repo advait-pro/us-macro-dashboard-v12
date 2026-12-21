@@ -111,10 +111,11 @@ STATES = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'C
 BY_NAME = {v.upper(): k for k, v in STATES.items()}
 
 
-def state_of(desc):
-    """'Texas Field Production of Crude Oil' -> 'TX'."""
+def state_of(desc, then=''):
+    """'Texas Field Production of Crude Oil' -> 'TX'. 'then' is the text that must follow the name, so that
+    a part of a state ('Alaska South Field Production...') is not taken for the whole state."""
     for name, ab in sorted(BY_NAME.items(), key=lambda x: -len(x[0])):
-        if desc.upper().startswith(name + ' '):
+        if desc.upper().startswith(f'{name} {then}'.upper()):
             return ab
     return None
 
@@ -133,7 +134,7 @@ def production_by_state():
         elif 'Federal Offshore--Gulf' in desc:
             out['crude']['GOM'] = rnd(monthly(pts), 0)
         else:
-            st = state_of(desc)
+            st = state_of(desc, 'Field Production of Crude Oil')
             if st:
                 out['crude'][st] = rnd(monthly(pts), 0)
     for key, (desc, pts) in gas.items():

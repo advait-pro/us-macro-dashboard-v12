@@ -1,0 +1,1748 @@
+{
+ "generated": "2026-12-21T20:20+00:00",
+ "columns": [
+  "year",
+  "cik",
+  "name",
+  "why",
+  "value_bn"
+ ],
+ "rows": [
+  [
+   2025,
+   1751008,
+   "AppLovin Corporation",
+   "market value over 3.5x its neighbouring years",
+   102.7
+  ],
+  [
+   2025,
+   1807794,
+   "CREDO TECHNOLOGY GROUP HOLDING LTD",
+   "market value over 3.5x its neighbouring years",
+   30.0
+  ],
+  [
+   2025,
+   1755672,
+   "Corteva, Inc.",
+   "market value over 3.5x its neighbouring years",
+   50.6
+  ],
+  [
+   2025,
+   935703,
+   "DOLLAR TREE, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2025,
+   1633978,
+   "Lumentum Holdings Inc.",
+   "market value over 3.5x its neighbouring years",
+   16.5
+  ],
+  [
+   2025,
+   63754,
+   "McCORMICK\u00a0& COMPANY, INCORPORATED",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2025,
+   1682852,
+   "Moderna, Inc.",
+   "market value under a third of its neighbouring years",
+   9.9
+  ],
+  [
+   2025,
+   922224,
+   "PPL Corp",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2025,
+   1321655,
+   "Palantir Technologies Inc.",
+   "market value over 3.5x its neighbouring years",
+   299.3
+  ],
+  [
+   2025,
+   1783879,
+   "Robinhood Markets, Inc.",
+   "market value over 3.5x its neighbouring years",
+   71.3
+  ],
+  [
+   2025,
+   1315098,
+   "Roblox Corporation",
+   "market value over 3.5x its neighbouring years",
+   65.5
+  ],
+  [
+   2025,
+   1050446,
+   "STRATEGY INC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2025,
+   21076,
+   "THE CLOROX COMPANY",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2025,
+   1980994,
+   "iShares Bitcoin Trust ETF",
+   "market value over 3.5x its neighbouring years",
+   74.2
+  ],
+  [
+   2024,
+   2035989,
+   "Amrize Ltd",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2024,
+   1722482,
+   "Avantor, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2024,
+   1596783,
+   "CATALENT, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2024,
+   1876042,
+   "CIRCLE INTERNET GROUP, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2024,
+   1769628,
+   "CoreWeave, Inc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2024,
+   1404655,
+   "HubSpot, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2024,
+   51434,
+   "INTERNATIONAL PAPER COMPANY",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2024,
+   1413447,
+   "NXP Semiconductors N.V.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2024,
+   64040,
+   "S&P Global Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2024,
+   1050446,
+   "STRATEGY INC",
+   "market value over 3.5x its neighbouring years",
+   23.5
+  ],
+  [
+   2024,
+   1137789,
+   "Seagate Technology Holdings plc",
+   "market value over 3.5x its neighbouring years",
+   65.0
+  ],
+  [
+   2024,
+   2005951,
+   "Smurfit Westrock plc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2024,
+   1000697,
+   "Waters Corporation",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2024,
+   1980994,
+   "iShares Bitcoin Trust ETF",
+   "market value under a third of its neighbouring years",
+   19.4
+  ],
+  [
+   2023,
+   6769,
+   "APACHE CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   1467373,
+   "Accenture plc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   2035989,
+   "Amrize Ltd",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   1937926,
+   "BROOKFIELD ASSET MANAGEMENT LTD.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   2012383,
+   "BlackRock, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   1876042,
+   "CIRCLE INTERNET GROUP, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   1769628,
+   "CoreWeave, Inc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   935703,
+   "DOLLAR TREE, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   2011641,
+   "Ferguson Enterprises Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   1852317,
+   "Fidelity\u00ae Wise Origin\u00ae Bitcoin Fund",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   1635327,
+   "Flutter Entertainment plc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   1996810,
+   "GE Vernova Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   1404655,
+   "HubSpot, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   1944048,
+   "Kenvue Inc.",
+   "market value under a third of its neighbouring years",
+   5.3
+  ],
+  [
+   2023,
+   36270,
+   "M&T BANK CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   1713445,
+   "Reddit, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   1594805,
+   "SHOPIFY INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   1137789,
+   "Seagate Technology Holdings plc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2023,
+   2005951,
+   "Smurfit Westrock plc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   6769,
+   "APACHE CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   885725,
+   "BOSTON SCIENTIFIC CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   808362,
+   "Baker Hughes Holdings LLC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   2012383,
+   "BlackRock, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   849395,
+   "CRH public limited company",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   712515,
+   "ELECTRONIC ARTS INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   2011641,
+   "Ferguson Enterprises Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   1635327,
+   "Flutter Entertainment plc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   1932393,
+   "GE HEALTHCARE TECHNOLOGIES INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   1996810,
+   "GE Vernova Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   1404655,
+   "HubSpot, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   54480,
+   "KANSAS CITY SOUTHERN",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   1944048,
+   "Kenvue Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   36270,
+   "M&T BANK CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   1096343,
+   "MARKEL GROUP INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   77476,
+   "PepsiCo, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   1713445,
+   "Reddit, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   1594805,
+   "SHOPIFY INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   2005951,
+   "Smurfit Westrock plc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   1967680,
+   "VERALTO CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2022,
+   1000697,
+   "Waters Corporation",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   1411579,
+   "AMC ENTERTAINMENT HOLDINGS,\u00a0INC.",
+   "market value over 3.5x its neighbouring years",
+   29.1
+  ],
+  [
+   2021,
+   6769,
+   "APACHE CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   1858681,
+   "APOLLO GLOBAL MANAGEMENT, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   1820953,
+   "Affirm Holdings, Inc.",
+   "market value over 3.5x its neighbouring years",
+   20.9
+  ],
+  [
+   2021,
+   1650372,
+   "Atlassian Corporation",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   808362,
+   "Baker Hughes Holdings LLC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   1868275,
+   "CONSTELLATION ENERGY CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   1807794,
+   "CREDO TECHNOLOGY GROUP HOLDING LTD",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   849395,
+   "CRH public limited company",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   1679788,
+   "Coinbase Global, Inc.",
+   "market value over 3.5x its neighbouring years",
+   33.5
+  ],
+  [
+   2021,
+   1832433,
+   "Ferguson plc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   1932393,
+   "GE HEALTHCARE TECHNOLOGIES INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   1944048,
+   "Kenvue Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   1506293,
+   "Pinterest, Inc.",
+   "market value over 3.5x its neighbouring years",
+   40.9
+  ],
+  [
+   2021,
+   1783879,
+   "Robinhood Markets, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   1428439,
+   "Roku, Inc.",
+   "market value over 3.5x its neighbouring years",
+   53.2
+  ],
+  [
+   2021,
+   1594805,
+   "SHOPIFY INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   96021,
+   "Sysco Corporation",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   1967680,
+   "VERALTO CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2021,
+   1136869,
+   "ZIMMER BIOMET HOLDINGS, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1858681,
+   "APOLLO GLOBAL MANAGEMENT, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1820953,
+   "Affirm Holdings, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1559720,
+   "Airbnb, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1751008,
+   "AppLovin Corporation",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   808362,
+   "Baker Hughes Holdings LLC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1868275,
+   "CONSTELLATION ENERGY CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1834584,
+   "COUPANG, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1807794,
+   "CREDO TECHNOLOGY GROUP HOLDING LTD",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1679788,
+   "Coinbase Global, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1561550,
+   "Datadog, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1161154,
+   "Energy Transfer Operating, L.P.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1832433,
+   "Ferguson plc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1381197,
+   "INTERACTIVE BROKERS GROUP, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   896878,
+   "INTUIT INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1835632,
+   "MARVELL TECHNOLOGY, INC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1639825,
+   "Peloton Interactive, Inc.",
+   "market value over 3.5x its neighbouring years",
+   39.7
+  ],
+  [
+   2020,
+   1783879,
+   "Robinhood Markets, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1315098,
+   "Roblox Corporation",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1594805,
+   "SHOPIFY INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1650164,
+   "TOAST, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1734722,
+   "UiPath, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2020,
+   1136869,
+   "ZIMMER BIOMET HOLDINGS, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1411579,
+   "AMC ENTERTAINMENT HOLDINGS,\u00a0INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   354190,
+   "ARTHUR J. GALLAGHER & CO.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1820953,
+   "Affirm Holdings, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1559720,
+   "Airbnb, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1751008,
+   "AppLovin Corporation",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   14693,
+   "BROWN-FORMAN CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   808362,
+   "Baker Hughes Holdings LLC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1783180,
+   "CARRIER GLOBAL CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1834584,
+   "COUPANG, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1807794,
+   "CREDO TECHNOLOGY GROUP HOLDING LTD",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1091667,
+   "Charter Communications, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1679788,
+   "Coinbase Global, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1792789,
+   "DOORDASH, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1666700,
+   "DUPONT DE NEMOURS, INC.",
+   "market value under a third of its neighbouring years",
+   0.0
+  ],
+  [
+   2019,
+   1161154,
+   "Energy Transfer Operating, L.P.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   920148,
+   "LABCORP HOLDINGS INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1835632,
+   "MARVELL TECHNOLOGY, INC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1781335,
+   "OTIS WORLDWIDE CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1321655,
+   "Palantir Technologies Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1639825,
+   "Peloton Interactive, Inc.",
+   "market value under a third of its neighbouring years",
+   6.3
+  ],
+  [
+   2019,
+   1783879,
+   "Robinhood Markets, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1315098,
+   "Roblox Corporation",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1594805,
+   "SHOPIFY INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1640147,
+   "SNOWFLAKE INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1650164,
+   "TOAST, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1552033,
+   "TransUnion",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1734722,
+   "UiPath, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1067701,
+   "United Rentals, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1744489,
+   "WALT DISNEY CO/",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2019,
+   1585521,
+   "Zoom Communications, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1748790,
+   "AMCOR PLC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1722482,
+   "Avantor, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1786352,
+   "BILL HOLDINGS, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   808362,
+   "Baker Hughes Holdings LLC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1783180,
+   "CARRIER GLOBAL CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1535527,
+   "CROWDSTRIKE HOLDINGS, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1477333,
+   "Cloudflare, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1755672,
+   "Corteva, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1792789,
+   "DOORDASH, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   29915,
+   "DOW CHEMICAL CO /DE/",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1561550,
+   "Datadog, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1751788,
+   "Dow Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   833444,
+   "JOHNSON CONTROLS INTERNATIONAL PLC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1413447,
+   "NXP Semiconductors N.V.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1781335,
+   "OTIS WORLDWIDE CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1321655,
+   "Palantir Technologies Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1639825,
+   "Peloton Interactive, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1506293,
+   "Pinterest, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1428439,
+   "Roku, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1594805,
+   "SHOPIFY INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1640147,
+   "SNOWFLAKE INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   93556,
+   "STANLEY BLACK\u00a0& DECKER, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1543151,
+   "UBER TECHNOLOGIES, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2018,
+   1585521,
+   "Zoom Communications, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1748790,
+   "AMCOR PLC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   820027,
+   "AMERIPRISE FINANCIAL, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1722482,
+   "Avantor, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   808362,
+   "Baker Hughes Holdings LLC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1730168,
+   "Broadcom Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1535527,
+   "CROWDSTRIKE HOLDINGS, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1477333,
+   "Cloudflare, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1261333,
+   "DOCUSIGN, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   29915,
+   "DOW CHEMICAL CO /DE/",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1561550,
+   "Datadog, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1751788,
+   "Dow Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1478242,
+   "IQVIA HOLDINGS INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1707925,
+   "LINDE PLC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1489393,
+   "LyondellBasell Industries N.V.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1682852,
+   "Moderna, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1413447,
+   "NXP Semiconductors N.V.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   77476,
+   "PepsiCo, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1506293,
+   "Pinterest, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1428439,
+   "Roku, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1594805,
+   "SHOPIFY INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1757898,
+   "STERIS plc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1739940,
+   "The Cigna Group",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1543151,
+   "UBER TECHNOLOGIES, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1705696,
+   "VICI Properties Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1674101,
+   "Vertiv Holdings Co",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1744489,
+   "WALT DISNEY CO/",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1713683,
+   "ZSCALER, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2017,
+   1585521,
+   "Zoom Communications, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1701605,
+   "Baker Hughes Company",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1730168,
+   "Broadcom Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1690820,
+   "CARVANA CO.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1261333,
+   "DOCUSIGN, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1666700,
+   "DUPONT DE NEMOURS, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1688568,
+   "DXC TECHNOLOGY CO",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1571996,
+   "Dell Technologies Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1751788,
+   "Dow Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1699150,
+   "Ingersoll Rand Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1687229,
+   "Invitation Homes Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   53669,
+   "JOHNSON CONTROLS INC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1707925,
+   "LINDE PLC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1441816,
+   "MONGODB, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1682852,
+   "Moderna, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1413447,
+   "NXP Semiconductors N.V.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1660134,
+   "Okta, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1428439,
+   "Roku, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1594805,
+   "SHOPIFY INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1564408,
+   "SNAP INC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1757898,
+   "STERIS plc",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   818686,
+   "TEVA PHARMACEUTICAL INDUSTRIES LIMITED",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1671933,
+   "TRADE DESK, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1739940,
+   "The Cigna Group",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1674101,
+   "Vertiv Holdings Co",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   11544,
+   "W. R. BERKLEY CORP",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1744489,
+   "WALT DISNEY CO/",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1673358,
+   "Yum China Holdings, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2016,
+   1713683,
+   "ZSCALER, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1512673,
+   "BLOCK, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1701605,
+   "Baker Hughes Company",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   885590,
+   "Bausch Health Companies Inc.",
+   "market value over 3.5x its neighbouring years",
+   75.4
+  ],
+  [
+   2015,
+   1649338,
+   "Broadcom Ltd",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1690820,
+   "CARVANA CO.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1385867,
+   "COUPA SOFTWARE INC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1091667,
+   "Charter Communications, Inc.",
+   "market value under a third of its neighbouring years",
+   13.9
+  ],
+  [
+   2015,
+   1666700,
+   "DUPONT DE NEMOURS, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1688568,
+   "DXC TECHNOLOGY CO",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1571996,
+   "Dell Technologies Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1593034,
+   "Endo International plc",
+   "market value over 3.5x its neighbouring years",
+   16.6
+  ],
+  [
+   2015,
+   1659166,
+   "FORTIVE CORPORATION",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1645590,
+   "HEWLETT PACKARD ENTERPRISE COMPANY",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1598014,
+   "IHS MARKIT LTD.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1699150,
+   "Ingersoll Rand Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1687229,
+   "Invitation Homes Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1637459,
+   "Kraft Heinz Co",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1441816,
+   "MONGODB, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1413447,
+   "NXP Semiconductors N.V.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1660134,
+   "Okta, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1633917,
+   "PayPal Holdings, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1428439,
+   "Roku, Inc.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1594805,
+   "SHOPIFY INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1564408,
+   "SNAP INC",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   818686,
+   "TEVA PHARMACEUTICAL INDUSTRIES LIMITED",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1671933,
+   "TRADE DESK, INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1447669,
+   "TWILIO INC.",
+   "large company with no market value this year",
+   null
+  ],
+  [
+   2015,
+   1673358,
+   "Yum China Holdings, Inc.",
+   "large company with no market value this year",
+   null
+  ]
+ ]
+}

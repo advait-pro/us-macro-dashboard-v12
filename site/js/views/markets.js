@@ -1,6 +1,7 @@
 // Global markets: three heatmaps (US equities, Treasuries, currencies). Tile area is market size,
 // tile colour is the move over 1 day, 3, 6 or 12 months. Index, gold and dollar history sit below.
 import { h } from '../charts.js';
+import { sectorMix } from './sectormix.js';
 import { load, T, fmt } from '../data.js';
 import { viewHead, section, failed, note, seg, control } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
@@ -8,7 +9,7 @@ import { chartGrid } from './grid.js';
 import { liveCells } from './overview.js';
 import { treemap, heatKey } from '../treemap.js';
 
-export const SUBS = [['equities', 'Equities'], ['world', 'World indexes'], ['commodities', 'Commodities'], ['rates', 'Rates'], ['forex', 'Forex']];
+export const SUBS = [['equities', 'Equities'], ['sectormix', 'US sector mix'], ['world', 'World indexes'], ['commodities', 'Commodities'], ['rates', 'Rates'], ['forex', 'Forex']];
 
 const SHORT = { 'Consumer discretionary': 'Discretionary', 'Consumer staples': 'Staples', 'Communication services': 'Comms', 'Health care': 'Health' };
 const HZ = [['d1', '1 day'], ['m3', '3 months'], ['m6', '6 months'], ['y1', '1 year']];
@@ -72,6 +73,7 @@ export async function render(root, params, ctx) {
   const head = viewHead('Global markets', 'Heatmaps of the largest US stocks and sectors, world stock indexes, the Treasury curve and the main currencies against the dollar. Tile size is how big each market is; colour is how far it has moved.');
   head.querySelector('h1').replaceChildren('Global markets ', h('span', { class: 'beta' }, 'Beta'));
   root.append(head);
+  if (sub === 'sectormix') { await sectorMix(root, params, setParam); return; }
   let mk, macro;
   try {
     mk = await load('markets.json');

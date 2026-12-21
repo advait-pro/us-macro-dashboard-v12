@@ -41,6 +41,8 @@ import demo as DEMO  # noqa: E402
 import banking as BANK  # noqa: E402
 import households as HH  # noqa: E402
 import gdpind as GDPIND  # noqa: E402
+import sectormix as SECMIX  # noqa: E402
+import external_checks as CHECKS  # noqa: E402
 import oilgas as OG  # noqa: E402
 from common import log, http_get, get_json, clean  # noqa: E402
 
@@ -1069,8 +1071,9 @@ SOURCES = [
     ('Census', 'US Census Bureau: Annual Survey of State Government Finances and international trade', 'https://www.census.gov'),
     ('Demographics', 'Census Bureau population estimates (state totals, births, migration, single-year age, 2000 onwards), 2020 gazetteer land area and 2010/2020 urban counts; CDC/NCHS state life tables (life expectancy, 2018 onwards); via FRED: Census CPS median household income, SAIPE poverty, ACS educational attainment, BLS LAUS participation and BLS CES jobs by supersector', 'https://www.census.gov/programs-surveys/popest.html'),
     ('Banking', 'FDIC call reports for all insured banks (BankFind Suite API); FDIC national deposit rates, Fed H.8 bank credit, G.19 revolving credit and card APRs, delinquency and charge-off rates, the senior loan officer survey, Philadelphia Fed large-bank card data and FHFA house prices, via FRED; New York Fed Household Debt and Credit report; CFPB Consumer Credit Trends and the 2025 credit card market report; HMDA data browser; FHFA National Mortgage Database', 'https://banks.data.fdic.gov/'),
+    ('US-listed companies by sector', 'SEC EDGAR XBRL frames from 10-K filings: public float (market value of shares held by non-affiliates), revenue and net income for every company reporting a public float, annual since 2015; sectors grouped from SEC SIC codes', 'https://www.sec.gov/search-filings/edgar-application-programming-interfaces'),
     ('GDP by industry', 'U.S. Bureau of Economic Analysis, GDP by industry: value added, share of GDP, real growth and contributions to real GDP growth for 97 industries, annual since 1997 and quarterly since 2005', 'https://www.bea.gov/data/gdp/gdp-industry'),
-    ('Household wealth', 'Federal Reserve Z.1 Financial Accounts of the United States, table B.101: balance sheet of households and nonprofit organizations, quarterly since 1952, via FRED; personal saving rate (BEA, via FRED)', 'https://www.federalreserve.gov/releases/z1/'),
+    ('Household wealth', 'Federal Reserve Z.1 Financial Accounts of the United States, table B.101: balance sheet of households and nonprofit organizations, quarterly since 1952, from the Federal Reserve data download; personal saving rate (BEA, via FRED)', 'https://www.federalreserve.gov/releases/z1/'),
     ('Investment banking', 'Annual reports (10-K) of JPMorgan Chase, Goldman Sachs, Morgan Stanley, Bank of America and Citigroup on SEC EDGAR: investment banking fees by activity and markets revenue', 'https://www.sec.gov/edgar/search/'),
     ('Oil and gas', 'EIA: spot prices, weekly petroleum and gas storage reports, monthly production, imports and exports by country, refinery capacity report, refinery utilisation, PADD pipeline movements, company-level crude imports, U.S. crude oil and natural gas proved reserves, Short-Term Energy Outlook regional production, Drilling Productivity Report (to June 2024), U.S. liquefaction capacity, state-to-state gas pipeline capacity and EIA public map layers; Census Gazetteer files for place locations; Pennsylvania DEP oil and gas production reports for well-level data', 'https://www.eia.gov/'),
     ('Markets', 'Yahoo Finance daily closes (unofficial) for the S&P 500, Nasdaq-100, Nikkei 225, KOSPI, VIX, COMEX gold and the ICE dollar index, ten years', 'https://finance.yahoo.com'),
@@ -1221,6 +1224,10 @@ def main():
         gi = GDPIND.build(a.offline)
         if gi:
             C.write_json('gdp_industry.json', gi)
+    if run('sectors'):
+        sm = SECMIX.build(a.offline)
+        if sm:
+            C.write_json('sector_mix.json', sm)
     if run('markets'):
         mk = build_markets(a.offline)
         if mk:
@@ -1268,6 +1275,11 @@ def main():
             log('Z.1', 'households.json', 'FAILED', f'{type(e).__name__}: {e}')
     if run('oil'):
         build_oil(a.offline)
+    if run('checks') and not a.offline:
+        try:
+            CHECKS.run()
+        except Exception as e:
+            log('Checks', 'external_checks', 'FAILED', f'{type(e).__name__}: {e}')
     build_status()
     C.write_log()
     failed = [f'{k} {n}' for _, k, n, s, _ in C.LOG if s == 'FAILED']
