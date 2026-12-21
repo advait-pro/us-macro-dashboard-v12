@@ -30,6 +30,7 @@ export const COVERSET = {
   markets: {
     equities: { title: ['Who is up, ', 'who is down'], scene: 'tickerboard', sub: 'The largest US companies sized by market value, or the 11 sectors, coloured by how far their shares have moved, with the S&P 500, Nasdaq-100, Nikkei 225 and KOSPI below.' },
     world: { title: ['Around the world ', 'in 30 markets'], scene: 'tickerboard', seed: 41, sub: 'Thirty stock indexes from Tokyo to São Paulo, grouped by region and coloured by how far they have moved in their own currency.' },
+    commodities: { title: ['Gold, copper, ', 'oil and wheat'], scene: 'tickerboard', seed: 57, sub: 'Commodity futures, from metals to grains and livestock, coloured by how far their prices have moved, with ten years of prices below.' },
     rates: { title: ['The Treasury curve, ', 'step by step'], scene: 'bondladder', sub: 'Each point on the curve sized by the Treasuries outstanding there and coloured by how far its yield has moved.' },
     forex: { title: ['The dollar against ', 'the world'], scene: 'exchange', sub: 'Major currencies sized by how much they trade against the dollar and coloured by how far they have moved, with gold and the dollar index below.' },
   },

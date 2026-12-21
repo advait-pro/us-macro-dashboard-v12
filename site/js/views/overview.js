@@ -12,7 +12,7 @@ const LIVE = [
 // where each quote's history is charted: a reading links to that sub-tab
 const CHART_OF = {
   spx: '#markets?s=equities', ndx: '#markets?s=equities', n225: '#markets?s=equities', kospi: '#markets?s=equities', vix: '#markets?s=equities',
-  gold: '#markets?s=forex', dxy: '#markets?s=forex',
+  gold: '#markets?s=commodities', dxy: '#markets?s=forex',
   ust13w: '#rates?s=yields', ust5y: '#rates?s=yields', ust10y: '#rates?s=yields', ust30y: '#rates?s=yields',
   wti: '#energy?s=prices', brent: '#energy?s=prices', ng: '#energy?s=prices', rbob: '#energy?s=prices',
 };

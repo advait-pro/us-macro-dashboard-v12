@@ -145,6 +145,24 @@ SECTORS = [('XLK', 'Technology'), ('XLF', 'Financials'), ('XLV', 'Health care'),
            ('XLC', 'Communication services'), ('XLI', 'Industrials'), ('XLP', 'Consumer staples'), ('XLE', 'Energy'),
            ('XLU', 'Utilities'), ('XLRE', 'Real estate'), ('XLB', 'Materials')]
 
+# Commodity futures (front month, continuous contract on Yahoo): symbol, label, name, group, price unit
+COMMODITIES = [
+    ('GC=F', 'Gold', 'Gold, COMEX', 'Metals', '$/troy oz'), ('SI=F', 'Silver', 'Silver, COMEX', 'Metals', '$/troy oz'),
+    ('PL=F', 'Platinum', 'Platinum, NYMEX', 'Metals', '$/troy oz'), ('PA=F', 'Palladium', 'Palladium, NYMEX', 'Metals', '$/troy oz'),
+    ('HG=F', 'Copper', 'Copper, COMEX', 'Metals', '$/lb'), ('ALI=F', 'Aluminium', 'Aluminium, COMEX', 'Metals', '$/tonne'),
+    ('TIO=F', 'Iron ore', 'Iron ore 62% Fe, COMEX', 'Metals', '$/dry tonne'),
+    ('CL=F', 'WTI crude', 'WTI crude oil, NYMEX', 'Energy', '$/bbl'), ('BZ=F', 'Brent crude', 'Brent crude oil, ICE', 'Energy', '$/bbl'),
+    ('NG=F', 'Natural gas', 'Henry Hub natural gas, NYMEX', 'Energy', '$/MMBtu'), ('RB=F', 'Gasoline', 'RBOB gasoline, NYMEX', 'Energy', '$/gal'),
+    ('HO=F', 'Heating oil', 'ULSD heating oil, NYMEX', 'Energy', '$/gal'),
+    ('ZC=F', 'Corn', 'Corn, CBOT', 'Agriculture', 'cents/bu'), ('ZW=F', 'Wheat', 'Wheat, CBOT', 'Agriculture', 'cents/bu'),
+    ('ZS=F', 'Soybeans', 'Soybeans, CBOT', 'Agriculture', 'cents/bu'), ('KC=F', 'Coffee', 'Arabica coffee, ICE', 'Agriculture', 'cents/lb'),
+    ('SB=F', 'Sugar', 'Raw sugar No. 11, ICE', 'Agriculture', 'cents/lb'), ('CC=F', 'Cocoa', 'Cocoa, ICE', 'Agriculture', '$/tonne'),
+    ('CT=F', 'Cotton', 'Cotton No. 2, ICE', 'Agriculture', 'cents/lb'),
+    ('LE=F', 'Live cattle', 'Live cattle, CME', 'Livestock', 'cents/lb'), ('HE=F', 'Lean hogs', 'Lean hogs, CME', 'Livestock', 'cents/lb'),
+]
+
+THIN = {'ALI=F', 'TIO=F', 'PL=F', 'PA=F'}
+
 # Treasury par-curve tenor (FRED id) and its remaining-maturity bucket in years
 TENORS = [('DGS1MO', '1M', 1 / 12), ('DGS3MO', '3M', .25), ('DGS6MO', '6M', .5), ('DGS1', '1Y', 1),
           ('DGS2', '2Y', 2), ('DGS3', '3Y', 3), ('DGS5', '5Y', 5), ('DGS7', '7Y', 7),
@@ -419,8 +437,32 @@ def sectors(prev):
             'src': 'Select Sector SPDR funds (each holds one S&P 500 sector), daily closes and volumes from Yahoo Finance (unofficial).'}
 
 
+def commodities(prev):
+    pc = {i['symbol']: i for i in (prev or {}).get('items', [])}
+    items = []
+    for sym, lab, name, group, unit in COMMODITIES:
+        try:
+            pts = closes(sym)
+            # thinly traded contracts: an intraday print can be one small trade, so use settlements only
+            if sym in THIN and pts and pts[-1][0] >= dt.date.today().isoformat():
+                pts = pts[:-1]
+            if len(pts) < 30:
+                raise ValueError(f'only {len(pts)} closes')
+            items.append({'symbol': sym, 't': lab, 'name': name, 'group': group, 'unit': unit, 'thin': sym in THIN,
+                          'px': round(pts[-1][1], 4), 'asof': pts[-1][0], **changes(pts)})
+        except Exception as e:
+            if sym in pc:
+                items.append(pc[sym])
+            C.log('Heatmap', lab, 'FAILED', f'{type(e).__name__}: {e}')
+        time.sleep(0.25)
+    return {'items': items, 'asof': max((i['asof'] for i in items), default=None),
+            'size': 'Equal tiles, grouped by type',
+            'src': 'Front-month futures, daily settlement or last price, from Yahoo Finance (unofficial). The front month rolls to the next contract near expiry, so moves across a roll mix two contracts.'}
+
+
 def build(prev):
     prev = prev or {}
     return {'equities': equities(prev.get('equities')), 'forex': fx(prev.get('forex')),
             'world': world(prev.get('world')), 'sectors': sectors(prev.get('sectors')),
+            'commodities': commodities(prev.get('commodities')),
             'rates': treasury_buckets(prev.get('rates')), 'tenors': [[i, lab] for i, lab, _ in TENORS]}

@@ -8,7 +8,7 @@ import { chartGrid } from './grid.js';
 import { liveCells } from './overview.js';
 import { treemap, heatKey } from '../treemap.js';
 
-export const SUBS = [['equities', 'Equities'], ['world', 'World indexes'], ['rates', 'Rates'], ['forex', 'Forex']];
+export const SUBS = [['equities', 'Equities'], ['world', 'World indexes'], ['commodities', 'Commodities'], ['rates', 'Rates'], ['forex', 'Forex']];
 
 const SHORT = { 'Consumer discretionary': 'Discretionary', 'Consumer staples': 'Staples', 'Communication services': 'Comms', 'Health care': 'Health' };
 const HZ = [['d1', '1 day'], ['m3', '3 months'], ['m6', '6 months'], ['y1', '1 year']];
@@ -17,6 +17,7 @@ const HZ_DAYS = { m3: 91, m6: 182, y1: 365 };
 const CAP = {
   equities: { d1: 3, m3: 15, m6: 20, y1: 30 },
   world: { d1: 3, m3: 15, m6: 20, y1: 30 },
+  commodities: { d1: 3, m3: 20, m6: 30, y1: 40 },
   forex: { d1: 1, m3: 5, m6: 8, y1: 10 },
   rates: { d1: 10, m3: 40, m6: 60, y1: 100 },
 };
@@ -24,6 +25,7 @@ const CAP = {
 const LIVE = {
   equities: [['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['ndx', 'Nasdaq-100', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)]],
   world: [['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)], ['dxy', 'Dollar index', (v) => fmt.num(v, 2)]],
+  commodities: [['gold', 'Gold', (v) => fmt.usd(v, 0)], ['wti', 'WTI crude', (v) => fmt.usd(v, 2)], ['brent', 'Brent crude', (v) => fmt.usd(v, 2)], ['ng', 'Henry Hub gas', (v) => fmt.usd(v, 2)]],
   rates: [['ust13w', '3-month bill', (v) => fmt.pct(v, 2)], ['ust5y', '5-year', (v) => fmt.pct(v, 2)], ['ust10y', '10-year', (v) => fmt.pct(v, 2)], ['ust30y', '30-year', (v) => fmt.pct(v, 2)]],
   forex: [['dxy', 'Dollar index', (v) => fmt.num(v, 2)], ['gold', 'Gold', (v) => fmt.usd(v, 0)], ['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['vix', 'VIX', (v) => fmt.num(v, 2)]],
 };
@@ -106,6 +108,20 @@ export async function render(root, params, ctx) {
         heatKey(cap, (v) => `${sgn(v, Number.isInteger(v) ? 0 : 1)}%`, 'Fall', 'Rise'),
         movers(items, hzName(), pct, (d) => `${d.label} (${d.sub})`, ['Best sectors', 'Worst sectors']),
         note(`${S.size}. Trading volume, not sector size: busy funds such as financials can show larger than their share of the index. ${S.src} Moves leave out dividends.`));
+    } else if (sub === 'commodities') {
+      const K = heat.commodities;
+      if (!K?.items?.length) { mapBox.replaceChildren(failed('Commodity heatmap', new Error('no data'))); return; }
+      const px = (d) => (/cents/.test(d.unit) ? `${fmt.num(d.px, 2)}¢` : `$${fmt.num(d.px, d.px >= 100 ? 2 : 3)}`);
+      const items = K.items.map((d) => ({
+        id: d.symbol, label: d.t, sub: '', kind: d.group, group: d.group, v: 1, c: d[hz] ?? null,
+        tip: [['Move', d[hz] == null ? 'n/a' : pct(d[hz])], ['Since', since(d)], ['Contract', `${d.name}, front month`], ['Last price', `${px(d)} ${d.unit.replace(/^(\$|cents)\//, 'per ')} (${day(d.asof)})`]],
+      }));
+      mapBox.replaceChildren(
+        ...section(`Commodities: ${K.items.length} futures`, `Colour: price change of the front-month futures contract over ${hzName()}, to ${day(K.asof)}. Tiles are the same size; grouped by type.`),
+        treemap({ items, groups: true, sort: false, cap, fmt: pct, aspect: 0.55, label: `Heatmap of commodity futures, coloured by ${hzName()} price change` }),
+        heatKey(cap, (v) => `${sgn(v, Number.isInteger(v) ? 0 : 1)}%`, 'Fall', 'Rise'),
+        movers(items, hzName(), pct, (d) => `${d.label} (${d.kind.toLowerCase()})`),
+        note(`${K.src} Platinum, palladium, aluminium and iron ore trade thinly in New York, so they show the last settlement price, not intraday trades. Prices are in US dollars or US cents.`));
     } else if (sub === 'world') {
       const W = heat.world;
       if (!W?.items?.length) { mapBox.replaceChildren(failed('World index heatmap', new Error('no data'))); return; }
@@ -181,7 +197,19 @@ export async function render(root, params, ctx) {
   const draw = (x0) => blocks.forEach(([box, specs, cols]) => box.replaceChildren(chartGrid(specs(x0), x0, cols).node));
   const rc = rangeControl(params, setParam, draw, '5Y');
   const block = (specs, cols = 2) => { const box = h('div', {}); blocks.push([box, specs, cols]); return box; };
-  if (sub === 'equities') {
+  if (sub === 'commodities') {
+    const MET = [['gold', 'Gold', C.accent], ['silver', 'Silver', C.cool], ['copper', 'Copper', C.bad], ['aluminium', 'Aluminium', C.s1], ['ironore', 'Iron ore', C.ok]];
+    const NRG = [['crude', 'WTI crude', C.s1], ['wheat', 'Wheat', C.accent], ['corn', 'Corn', C.ok]];
+    const one = ([k, n, c], money) => ({ title: mk.meta?.[k]?.name || n, src: src(k), freq: 'd', yFmt: money, tipFmt: money, series: [{ name: `${n}, ${mk.meta?.[k]?.unit || ''}`, color: c, points: pts(mk, k) }] });
+    const usd = (d) => (v) => `$${fmt.num(v, d)}`, cents = (v) => `${fmt.num(v, 0)}¢`;
+    root.append(...section('Prices over time', 'Rebased lines set each price to 100 on the first day of the range, so they show percentage moves on one scale (calculated). Below, each price on its own.'), controls(rc.node),
+      block((x0) => [
+        { title: 'Metals, rebased to 100', src: 'Calculated from daily closes', freq: 'd', tall: true, ...r100, series: MET.map(([k, n, c]) => ({ name: n, color: c, points: rebased(pts(mk, k), x0) })) },
+        { title: 'Oil and grains, rebased to 100', src: 'Calculated from daily closes', freq: 'd', tall: true, ...r100, series: NRG.map(([k, n, c]) => ({ name: n, color: c, points: rebased(pts(mk, k).filter(([, v]) => v > 0), x0) })) },
+      ]),
+      block(() => [one(MET[0], usd(0)), one(MET[1], usd(2)), one(MET[2], usd(2)), one(MET[3], usd(0)), one(MET[4], usd(0)), one(NRG[0], usd(0)), one(NRG[1], cents), one(NRG[2], cents)]));
+    root.append(note('All series are front-month futures from Yahoo Finance (unofficial), which roll to the next contract near expiry. WTI settled below zero on 20 April 2020; the rebased oil line leaves that day out because a negative price cannot be rebased. For oil and gas futures curves, see Energy.'));
+  } else if (sub === 'equities') {
     root.append(...section('Stock indexes', 'The S&P 500, Nasdaq-100, Nikkei 225 and KOSPI, set to 100 on the first day of the range so the lines show percentage moves in local currency.'), controls(rc.node),
       block((x0) => [{ title: 'Four stock markets, rebased to 100', src: 'Calculated from each index\'s daily close', span: true, tall: true, freq: 'd', ...r100, series: IDX.map(([k, n, c]) => ({ name: n, color: c, points: rebased(pts(mk, k), x0) })) }], 1),
       block(() => [
