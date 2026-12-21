@@ -1,9 +1,9 @@
 {
-"generated": "2026-12-21T22:48+00:00",
+"generated": "2026-12-21T23:10+00:00",
 "counts": {
-"checked": 250,
+"checked": 254,
 "independent": 143,
-"published": 104,
+"published": 108,
 "recalculated": 3,
 "review": 0,
 "not_run": 0
@@ -2180,9 +2180,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 98.8326,
+"ours": 98.8273,
 "theirs": 100.0,
-"gap": -1.1674,
+"gap": -1.1727,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -3506,6 +3506,62 @@
 "asof": "2017",
 "unit": "$bn",
 "note": "worst of 9 dates to 2024"
+},
+{
+"area": "Global trade",
+"name": "US goods exports, 2025: product groups added up",
+"ours": 2179.892,
+"theirs": 2179.9,
+"gap": -0.008,
+"tol": 10.8995,
+"source": "Census Bureau, total over all countries",
+"level": 2,
+"status": "ok",
+"asof": "2025",
+"unit": "$bn",
+"note": ""
+},
+{
+"area": "Global trade",
+"name": "US goods exports, 2025: Mexico",
+"ours": 337.28,
+"theirs": 337.28,
+"gap": 0.0,
+"tol": 1.6864,
+"source": "Census Bureau, total for the country",
+"level": 2,
+"status": "ok",
+"asof": "2025",
+"unit": "$bn",
+"note": ""
+},
+{
+"area": "Global trade",
+"name": "US goods imports, 2025: product groups added up",
+"ours": 3414.514,
+"theirs": 3414.5,
+"gap": 0.014,
+"tol": 17.0725,
+"source": "Census Bureau, total over all countries",
+"level": 2,
+"status": "ok",
+"asof": "2025",
+"unit": "$bn",
+"note": ""
+},
+{
+"area": "Global trade",
+"name": "US goods imports, 2025: Mexico",
+"ours": 534.314,
+"theirs": 534.31,
+"gap": 0.004,
+"tol": 2.6715,
+"source": "Census Bureau, total for the country",
+"level": 2,
+"status": "ok",
+"asof": "2025",
+"unit": "$bn",
+"note": ""
 },
 {
 "area": "Global trade",

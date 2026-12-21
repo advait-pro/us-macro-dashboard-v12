@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-21T22:48+00:00 UTC. 250 numbers compared: 143 with an independent source, 104 with the publisher's own figure, 3 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-21T23:10+00:00 UTC. 254 numbers compared: 143 with an independent source, 108 with the publisher's own figure, 3 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -182,7 +182,7 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 98.8326 | 100.0 | % of Fed rate | JPY 2025-12-19 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 98.8273 | 100.0 | % of Fed rate | JPY 2025-12-19 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7764.5642 | 7764.7 | points | 2026-09-21 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7472.4555 | 7472.79 | points | 2026-06-22 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6834.5206 | 6834.5 | points | 2025-12-19 | SP500 via FRED (index owner) | 2 | ok |
@@ -277,4 +277,8 @@ None.
 | Global trade | US goods imports: China | 533.379 | 504.25 | $bn | 2021 | Census Bureau | 1 | ok |
 | Global trade | US goods imports: Mexico | 372.424 | 382.57 | $bn | 2021 | Census Bureau | 1 | ok |
 | Global trade | US goods imports: Canada | 286.643 | 299.07 | $bn | 2017 | Census Bureau | 1 | ok |
+| Global trade | US goods exports, 2025: product groups added up | 2179.892 | 2179.9 | $bn | 2025 | Census Bureau, total over all countries | 2 | ok |
+| Global trade | US goods exports, 2025: Mexico | 337.28 | 337.28 | $bn | 2025 | Census Bureau, total for the country | 2 | ok |
+| Global trade | US goods imports, 2025: product groups added up | 3414.514 | 3414.5 | $bn | 2025 | Census Bureau, total over all countries | 2 | ok |
+| Global trade | US goods imports, 2025: Mexico | 534.314 | 534.31 | $bn | 2025 | Census Bureau, total for the country | 2 | ok |
 | Global trade | World goods trade | 22885.0 | 24656.2176 | $bn | 2024 | World Bank, merchandise exports (from the WTO) | 1 | ok |
