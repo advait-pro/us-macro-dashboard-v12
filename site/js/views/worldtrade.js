@@ -155,11 +155,12 @@ async function energy(root, params, { setParam }) {
 // ---------------------------------------------------------------- goods
 const bn = (m) => (Math.abs(m) >= 1e6 ? `$${(m / 1e6).toFixed(2)}T` : `$${(m / 1000).toFixed(Math.abs(m) < 10000 ? 1 : 0)}B`);
 const GC = ['var(--ind-prof)', 'var(--ind-mine)', 'var(--ind-gov)', 'var(--ind-leis)', 'var(--ind-health)', 'var(--ind-other)', 'var(--ind-cons)', 'var(--ind-fin)', 'var(--ind-leis)', 'var(--ind-mine)', 'var(--ind-trade)', 'var(--ind-info)', 'var(--ind-mfg)', 'var(--ind-gov)', 'var(--ind-other)'];
+const SHORT = { 'Food and farm goods': 'Food', 'Ores and minerals': 'Ores', 'Oil, gas and other fuels': 'Fuels', 'Plastics and rubber': 'Plastics', 'Wood, paper and leather': 'Wood, paper', 'Clothing, textiles and shoes': 'Clothing', 'Gold, gems and jewellery': 'Gold, gems', 'Metals, glass and stone': 'Metals, glass', 'Machinery and computers': 'Machinery', 'Electronics and electrical': 'Electronics', 'Cars and other vehicles': 'Cars, vehicles', 'Planes, ships and trains': 'Planes, ships', 'Instruments, furniture and other': 'Instruments, other' };
 async function goods(root, params, { setParam, isCurrent }) {
   let ix;
   try { ix = await load('trade/index.json'); } catch (x) { root.append(failed('World trade data', x)); return; }
   const years = ix.years.map(String), yN = years[years.length - 1], G = ix.groups, N = ix.names, ids = ix.countries.map((c) => c[0]);
-  let c = ids.includes(params.get('c')) ? params.get('c') : 'USA', year = years.includes(params.get('y')) ? params.get('y') : yN, dir = params.get('d') === 'imp' ? 'imp' : 'exp';
+  let c = ids.includes(params.get('c')) ? params.get('c') : 'USA', year = years.includes(params.get('y')) ? params.get('y') : yN, dir = ['imp', 'both'].includes(params.get('d')) ? params.get('d') : 'exp';
   const wg = ix.worldGroups[yN], top = G.map((g, i) => [g[1], wg[i]]).sort((a, b) => b[1] - a[1]);
   root.append(cover({ kicker: 'Global trade · Goods by country', title: ['Who trades ', 'what with whom'], scene: 'port', seed: 5,
     sub: `Countries sold each other $${(ix.world[yN] / 1000).toFixed(1)} trillion of goods in ${yN}. ${top[0][0]} and ${top[1][0].toLowerCase()} were the largest groups.` }));
@@ -167,7 +168,7 @@ async function goods(root, params, { setParam, isCurrent }) {
   const cSel = select(ix.countries.map(([k, n]) => [k, n]), c, (v) => { c = v; setParam('c', v === 'USA' ? null : v); draw(); }, 'Country');
   root.append(...section('Pick a country', `The ${ix.countries.length} largest trading countries, ${years[0]} to ${yN}.`), controls(control('Country', cSel),
     control('Year', select(years.slice().reverse().map((y) => [y, y]), year, (v) => { year = v; setParam('y', v === yN ? null : v); draw(); }, 'Year')),
-    control('Show', seg([['exp', 'Exports'], ['imp', 'Imports']], dir, (v) => { dir = v; setParam('d', v === 'exp' ? null : v); draw(); }, 'Show'))), box);
+    control('Show', seg([['exp', 'Exports'], ['imp', 'Imports'], ['both', 'Both']], dir, (v) => { dir = v; setParam('d', v === 'exp' ? null : v); draw(); }, 'Show'))), box);
   const sum = (a) => a.reduce((s, x) => s + x, 0), tot = (Y, d) => sum(Object.values(Y?.[d] || {}).map(sum));
   let token = 0;
   async function draw() {
@@ -175,8 +176,9 @@ async function goods(root, params, { setParam, isCurrent }) {
     let D;
     try { D = await load(`trade/${c}.json`); } catch (x) { box.replaceChildren(failed('Trade by country', x)); return; }
     if (mine !== token || !isCurrent()) return;
+    if (dir === 'both') { both(D); return; }
     const Y = D.years[year], P = D.years[String(+year - 1)], S = Y[dir], sell = dir === 'exp', T1 = tot(Y, dir), name = (k) => (k === '_' ? 'All others' : N[k]);
-    const ps = Object.keys(S).filter((k) => k !== '_').sort((a, b) => sum(S[b]) - sum(S[a])), show = ps.slice(0, 10), rest = Object.keys(S).filter((k) => !show.includes(k));
+    const ps = Object.keys(S).filter((k) => k !== '_').sort((a, b) => sum(S[b]) - sum(S[a])).slice(0, 20), show = ps.slice(0, 10), rest = Object.keys(S).filter((k) => !show.includes(k));
     const X = tot(Y, 'exp'), M = tot(Y, 'imp'), chg = (d) => (P ? (tot(Y, d) / tot(P, d) - 1) * 100 : null), g = G.map((_, i) => sum(Object.values(S).map((v) => v[i]))), gi = g.map((v, i) => i).sort((a, b) => g[b] - g[a]);
     const cell = (label, v, d) => readingCell({ label, value: bn(v), delta: chg(d), deltaText: chg(d) == null ? null : `${sg(chg(d))} on ${+year - 1}`, when: year });
     const tiles = panels(3, cell(`${D.name}: goods sold abroad`, X, 'exp'), cell(`${D.name}: goods bought abroad`, M, 'imp'), readingCell({ label: X >= M ? 'Goods surplus' : 'Goods deficit', value: bn(Math.abs(X - M)), deltaText: P ? `${bn(Math.abs(tot(P, 'exp') - tot(P, 'imp')))} ${tot(P, 'exp') >= tot(P, 'imp') ? 'surplus' : 'deficit'} in ${+year - 1}` : null, when: year }));
@@ -202,13 +204,57 @@ async function goods(root, params, { setParam, isCurrent }) {
     sankey(sk.body, { nodes, links, fmt: (v) => `$${v >= 10 ? v.toFixed(0) : v.toFixed(1)}B`, label: `${D.name} ${sell ? 'exports' : 'imports'} by product and partner, ${year}` });
     const prevS = P?.[dir];
     box.append(...section(sell ? 'Largest customers' : 'Largest suppliers', `${year}. The main product is the largest of ${G.length} product groups.`, table([
-      { label: 'Country', get: (k) => (ids.includes(k) ? h('a', { href: `#worldtrade?s=goods&c=${k}` }, N[k]) : N[k]) }, { label: 'Value', num: true, get: (k) => bn(sum(S[k])) }, { label: 'Share', num: true, get: (k) => pc((sum(S[k]) / T1) * 100, 1) },
+      { label: 'Country', get: (k) => (ids.includes(k) ? h('a', { href: `#worldtrade?s=goods&c=${k}${sell ? '' : '&d=imp'}` }, N[k]) : N[k]) }, { label: 'Value', num: true, get: (k) => bn(sum(S[k])) }, { label: 'Share', num: true, get: (k) => pc((sum(S[k]) / T1) * 100, 1) },
       { label: `On ${+year - 1}`, num: true, get: (k) => (prevS?.[k] ? sg((sum(S[k]) / sum(prevS[k]) - 1) * 100) : 'n/a'), tone: (k) => (prevS?.[k] ? (sum(S[k]) > sum(prevS[k]) ? 'up' : 'down') : '') },
       { label: 'Main product', get: (k) => { const i = S[k].indexOf(Math.max(...S[k])); return `${G[i][1]} (${pc((S[k][i] / sum(S[k])) * 100)})`; } }], ps.slice(0, 15))));
     const t = (y) => Date.UTC(+y, 6, 1), COLS = ['var(--color-accent)', 'var(--series-1)', 'var(--color-ok)', 'var(--ind-info)', 'var(--ind-leis)'];
     box.append(...section('Over time', `${years[0]} to ${yN}, not adjusted for inflation.`, chartGrid([
       { title: `${D.name}: exports and imports of goods, $ billions`, src: ix.source, freq: 'y', zero: true, yFmt: (v) => fmt.num(v), tipFmt: (v) => `$${fmt.num(v)}B`, series: [{ name: 'Exports', color: 'var(--color-accent)', points: years.map((y) => [t(y), tot(D.years[y], 'exp') / 1000]) }, { name: 'Imports', color: 'var(--series-1)', points: years.map((y) => [t(y), tot(D.years[y], 'imp') / 1000]) }] },
       { title: `Share of ${sell ? 'exports' : 'imports'}: today's largest partners, %`, src: ix.source, freq: 'y', zero: true, yFmt: (v) => `${v.toFixed(0)}%`, tipFmt: (v) => pc(v, 1), series: ps.slice(0, 5).map((k, i) => ({ name: N[k], color: COLS[i], points: years.filter((y) => D.years[y][dir][k]).map((y) => [t(y), (sum(D.years[y][dir][k]) / tot(D.years[y], dir)) * 100]) })) }], null).node));
+  }
+  // Exports and imports together: suppliers, product groups, the country, product groups, customers; then each partner's total and balance.
+  function both(D) {
+    const Y = D.years[year], P = D.years[String(+year - 1)], v = (Q, d, k) => (Q?.[d]?.[k] ? sum(Q[d][k]) : 0), two = (Q, k) => v(Q, 'exp', k) + v(Q, 'imp', k), bal = (Q, k) => v(Q, 'exp', k) - v(Q, 'imp', k);
+    const X = tot(Y, 'exp'), M = tot(Y, 'imp'), T = X + M, PX = P && tot(P, 'exp'), PM = P && tot(P, 'imp'), Name = the(D.name).replace(/^t/, 'T'), sbn = (x) => (x < 0 ? `−${bn(-x)}` : `+${bn(x)}`);
+    const ps = [...new Set([...Object.keys(Y.exp), ...Object.keys(Y.imp)])].filter((k) => k !== '_').sort((a, b) => two(Y, b) - two(Y, a)).slice(0, 20);
+    const cell = (label, a, b) => readingCell({ label, value: bn(a), delta: b ? a - b : null, deltaText: b ? `${sg((a / b - 1) * 100)} on ${+year - 1}` : null, when: year });
+    const tiles = panels(4, cell(`${D.name}: exports plus imports`, T, P && PX + PM), cell('Goods sold abroad', X, PX), cell('Goods bought abroad', M, PM),
+      readingCell({ label: X >= M ? 'Goods surplus' : 'Goods deficit', value: bn(Math.abs(X - M)), deltaText: P ? `${bn(Math.abs(PX - PM))} ${PX >= PM ? 'surplus' : 'deficit'} in ${+year - 1}` : null, when: year }));
+
+    // One scale for both halves, so the taller side is the larger one. A narrow screen has no room for the product columns.
+    const slim = innerWidth < 640, nodes = [{ id: 'me', label: D.name, col: slim ? 1 : 2, color: 'var(--color-accent)', quiet: true, tip: `${D.name}: bought ${bn(M)}, sold ${bn(X)}` }], links = [];
+    for (const d of ['imp', 'exp']) {
+      const S = Y[d], buy = d === 'imp', T1 = buy ? M : X, link = (a, b, w, color) => links.push({ from: buy ? a : b, to: buy ? b : a, v: w / 1000, color });
+      const show = Object.keys(S).filter((k) => k !== '_').sort((a, b) => sum(S[b]) - sum(S[a])).slice(0, 8), rest = Object.keys(S).filter((k) => !show.includes(k)), pcol = buy ? 0 : slim ? 2 : 4;
+      nodes.push(...show.map((k) => ({ id: `${d}:${k}`, label: N[k], col: pcol, color: rc(k) })), { id: `${d}:rest`, label: 'All others', col: pcol, color: 'var(--color-rule-2)' });
+      if (slim) { for (const k of show) link(`${d}:${k}`, 'me', sum(S[k]), rc(k)); link(`${d}:rest`, 'me', sum(rest.map((k) => sum(S[k]))), 'var(--color-rule-2)'); continue; }
+      const g = G.map((_, i) => sum(Object.values(S).map((a) => a[i]))), order = g.map((_, i) => i).sort((a, b) => g[b] - g[a]), keep = order.filter((i) => g[i] / T1 > 0.05), small = order.filter((i) => !keep.includes(i));
+      for (const [id, is, label, color] of [...keep.map((i) => [`${d}g${i}`, [i], G[i][1], GC[i]]), ...(small.length ? [[`${d}gx`, small, 'Everything else', 'var(--color-rule-2)']] : [])]) {
+        nodes.push({ id, label: SHORT[label] || label, col: buy ? 1 : 3, color, bare: true });
+        link(id, 'me', sum(is.map((i) => g[i])), color);
+        for (const k of show) link(`${d}:${k}`, id, sum(is.map((i) => S[k][i])), color);
+        link(`${d}:rest`, id, sum(rest.map((k) => sum(is.map((i) => S[k][i])))), color);
+      }
+    }
+    const sk = panel(`What ${the(D.name)} buys (left) and sells (right), ${year}`, `${ix.source}; $ billions, both sides on one scale; hover for values`, { chartCls: 'sk' });
+    const byBal = ps.slice().sort((a, b) => bal(Y, b) - bal(Y, a)), hi = byBal[0], lo = byBal[byBal.length - 1];
+    const gb = G.map((x, i) => [x[1], sum(Object.values(Y.exp).map((a) => a[i])) - sum(Object.values(Y.imp).map((a) => a[i]))]).sort((a, b) => b[1] - a[1]), gp = gb[0], gn = gb[gb.length - 1];
+    box.replaceChildren(tiles,
+      h('ul', { class: 'insights' },
+        h('li', {}, `${Name} traded most with ${list(ps.slice(0, 3).map((k) => `${the(N[k])} (${pc((two(Y, k) / T) * 100)})`))} in ${year}, counting exports and imports together.`),
+        h('li', {}, [bal(Y, hi) > 0 ? `Its largest surplus was with ${the(N[hi])} (${bn(bal(Y, hi))})` : null, bal(Y, lo) < 0 ? `${bal(Y, hi) > 0 ? 'its' : 'Its'} largest deficit with ${the(N[lo])} (${bn(-bal(Y, lo))})` : null].filter(Boolean).join(' and ') + ', among its 20 largest partners.'),
+        gp[1] > 0 && gn[1] < 0 ? h('li', {}, `By product, it earned the most from ${gp[0].toLowerCase()} (${bn(gp[1])} more sold than bought) and relied most on others for ${gn[0].toLowerCase()} (${bn(-gn[1])} more bought than sold).`) : null),
+      panels(1, sk.node));
+    sankey(sk.body, { nodes, links, fmt: (x) => `$${x >= 10 ? x.toFixed(0) : x.toFixed(1)}B`, label: `${D.name}: imports and exports by product and partner, ${year}`, firstLabels: true });
+    const nm = (k) => (ids.includes(k) ? h('a', { href: `#worldtrade?s=goods&c=${k}&d=both` }, N[k]) : N[k]), tone = (x) => (x >= 0 ? 'up' : 'down');
+    box.append(...section('Largest trading partners', `${year}, by exports plus imports. A plus sign means ${the(D.name)} sold more than it bought (all calculated from the source's figures).`, table([
+      { label: 'Country', get: nm }, { label: 'Total', num: true, get: (k) => bn(two(Y, k)) }, { label: 'Share', num: true, get: (k) => pc((two(Y, k) / T) * 100, 1) }, { label: 'Sold to', num: true, get: (k) => bn(v(Y, 'exp', k)) }, { label: 'Bought from', num: true, get: (k) => bn(v(Y, 'imp', k)) },
+      { label: 'Balance', num: true, get: (k) => sbn(bal(Y, k)), tone: (k) => tone(bal(Y, k)) }, { label: `Total on ${+year - 1}`, num: true, get: (k) => (two(P, k) ? sg((two(Y, k) / two(P, k) - 1) * 100) : 'n/a'), tone: (k) => (two(P, k) ? tone(two(Y, k) - two(P, k)) : '') }], ps)),
+      note('Balances with single partners can differ a lot from a country\'s own figures, because many buyers record where goods were made, not where they were shipped from. ', D.iso === 'USA' ? h('span', {}, 'Mexico and Canada do not count goods the US only passes on, so the US deficit with each looks larger here than in the Census Bureau\'s figures, which are under ', h('a', { href: '#external' }, 'Balance of payments and trade'), '.') : ''));
+    const t = (y) => Date.UTC(+y, 6, 1), COLS = ['var(--color-accent)', 'var(--series-1)', 'var(--color-ok)', 'var(--ind-info)', 'var(--ind-leis)'], at = (y, d) => tot(D.years[y], d) / 1000;
+    box.append(...section('Over time', `${years[0]} to ${yN}, not adjusted for inflation.`, chartGrid([
+      { title: `${D.name}: exports plus imports, and the balance, $ billions`, src: ix.source, freq: 'y', zero: true, yFmt: (x) => fmt.num(x), tipFmt: (x) => `${x < 0 ? '−' : ''}$${fmt.num(Math.abs(x))}B`, series: [{ name: 'Exports plus imports', color: 'var(--color-accent)', points: years.map((y) => [t(y), at(y, 'exp') + at(y, 'imp')]) }, { name: 'Balance', color: 'var(--series-1)', points: years.map((y) => [t(y), at(y, 'exp') - at(y, 'imp')]) }] },
+      { title: 'Share of all goods trade: today\'s largest partners, %', src: ix.source, freq: 'y', zero: true, yFmt: (x) => `${x.toFixed(0)}%`, tipFmt: (x) => pc(x, 1), series: ps.slice(0, 5).map((k, i) => ({ name: N[k], color: COLS[i], points: years.filter((y) => D.years[y].exp[k] && D.years[y].imp[k]).map((y) => [t(y), (two(D.years[y], k) / (tot(D.years[y], 'exp') + tot(D.years[y], 'imp'))) * 100]) })) }], null).node));
   }
   await draw();
   root.append(note(`Source: ${ix.source}, under the Etalab Open Licence 2.0. BACI matches what the seller and the buyer each reported to customs, removes shipping costs from import values and settles the difference, so totals differ a little from each country's own figures. Services are not included. Goods that pass through a port on the way, for example Hong Kong, Singapore or the Netherlands, can be counted there. ${yN} is the latest year and some countries are still incomplete. For US trade month by month see `, h('a', { href: '#external' }, 'Balance of payments and trade'), '.'));

@@ -1,9 +1,11 @@
 // A small Sankey diagram: nodes in columns, links drawn as bands whose width is the flow.
-// sankey(container, { nodes: [{id, label, col, color}], links: [{from, to, v}], fmt, unit, label })
+// sankey(container, { nodes: [{id, label, col, color}], links: [{from, to, v}], fmt, unit, label, firstLabels })
+// A node may carry `tip` (its hover text) and `quiet: true` (no label beside it, for a node the title already names)
+// or `bare: true` (its label leaves out the value, which stays in the hover text).
 // Columns run left to right. Nodes keep the order given within a column. Hover a band or node for its value.
 import { el, h } from './charts.js';
 
-export function sankey(container, { nodes, links, fmt = (v) => v.toFixed(0), unit = '', label = 'Flows' }) {
+export function sankey(container, { nodes, links, fmt = (v) => v.toFixed(0), unit = '', label = 'Flows', firstLabels = false }) {
   const tip = h('div', { class: 'tooltip sk-tip', hidden: true });
   container.style.position = 'relative';
   const draw = () => {
@@ -51,16 +53,17 @@ export function sankey(container, { nodes, links, fmt = (v) => v.toFixed(0), uni
     for (const n of Object.values(N)) {
       if (n.x == null) continue;
       const r = el('rect', { x: n.x, y: n.y, width: nw, height: n.h, rx: 2, class: 'sk-node', style: `fill:${n.color || 'var(--color-ink-2)'}` }, svg);
-      const t = `${n.label}: ${fmt(val(n))}${unit}`;
+      const t = n.tip || `${n.label}: ${fmt(val(n))}${unit}`;
       r.addEventListener('mousemove', (e) => { svg.classList.add('hl'); svg.querySelectorAll(`[data-from="${CSS.escape(n.id)}"],[data-to="${CSS.escape(n.id)}"]`).forEach((x) => x.classList.add('on')); show(e, t); });
       r.addEventListener('mouseleave', hide);
       const left = n.col === 0, right = n.col === cols - 1;
       const outside = !narrow;
       const toLeft = outside ? left : !left; // on a phone, labels sit just left of their node (the first column's to the right)
       const tx = toLeft ? n.x - 6 : n.x + nw + 6;
-      if ((n.h >= 9 || !narrow) && !(narrow && left && cols > 2)) { // on a phone, a three-column diagram's source is named in the title
-        const txt = el('text', { x: tx, y: n.y + n.h / 2 + 4, 'text-anchor': toLeft ? 'end' : 'start', class: `sk-label${narrow ? ' halo' : ''}` }, svg);
+      if ((n.h >= 9 || !narrow) && !n.quiet && !(narrow && left && cols > 2 && !firstLabels)) { // on a phone, a three-column diagram's source is usually named in the title
+        const txt = el('text', { x: tx, y: n.y + n.h / 2 + 4, 'text-anchor': toLeft ? 'end' : 'start', class: `sk-label${narrow || n.bare ? ' halo' : ''}` }, svg);
         txt.append(document.createTextNode(n.label));
+        if (n.bare) continue;
         const s2 = el('tspan', { class: 'sk-val' }, txt); s2.textContent = ` ${fmt(val(n))}`;
       }
     }

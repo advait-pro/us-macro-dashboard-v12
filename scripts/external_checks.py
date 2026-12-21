@@ -41,6 +41,7 @@ UNCOVERED = [
     ('Banking', 'Big-five fee shares', 'shares of five banks chosen by this site; each bank\'s fee total is checked'),
     ('Global markets', 'Lines rebased to 100', 'plain rescaling of prices; the price changes are checked'),
     ('Stories', 'Differences and extremes quoted in the text', 'taken from series on the site by code; the calculated series behind them (growth rates, spreads, state shares) are checked'),
+    ('Global trade', 'Balance with a single partner', 'sellers and buyers record different countries for goods that pass through, so official balances differ too; exports, imports and their sum are checked'),
     ('States', 'Budget balance and debt as % of state GDP', 'no agency publishes the ratio by state; tax receipts and state GDP, two of its inputs, are checked'),
 ]
 
@@ -703,6 +704,9 @@ def world_trade():
     def census():
         h = J('trade.json')['history']
         U = J('trade/USA.json')['years']
+        both = lambda y, c=None: sum(sum(v) for s in ('exp', 'imp') for k, v in U[y][s].items() if c in (None, k)) / 1000  # noqa: E731
+        for c, code, n in ((None, '_total', 'all partners'), ('CHN', '5700', 'China'), ('MEX', '2010', 'Mexico'), ('CAN', '1220', 'Canada')):
+            series('Global trade', f'US goods exports plus imports: {n}', {y: both(y, c) for y in U}, {y: sum(h[y][code]) for y in h}, 'Census Bureau', 1, 0.12 if c is None else 0.15, '$bn', True, note='BACI reconciles both sides and leaves out shipping costs')
         for side, i, nm in (('exp', 0, 'exports'), ('imp', 1, 'imports')):
             # Mexico and Canada record imports by where goods were made, so goods the US only passes on are not counted as American
             series('Global trade', f'US goods {nm}', {y: sum(sum(v) for v in U[y][side].values()) / 1000 for y in U}, {y: h[y]['_total'][i] for y in h}, 'Census Bureau', 1, 0.12, '$bn', True, note='BACI reconciles both sides and leaves out shipping costs')

@@ -119,16 +119,20 @@ def main(baci, atlas):
         o = {'iso': iso[c], 'name': names[iso[c]], 'years': {}}
         for y in years:
             yo = {}
+            sides = {}
             for side, me, other in (('exp', 'i', 'j'), ('imp', 'j', 'i')):
-                s = G.filter((pl.col('y') == y) & (pl.col(me) == c))
-                p = s.group_by(other).agg(pl.col('v').sum()).sort('v', descending=True)
-                top = p.head(N_PARTNERS)[other].to_list()
+                sides[side] = G.filter((pl.col('y') == y) & (pl.col(me) == c)).select(pl.col(other).alias('p'), 'g', 'v')
+            # the same partners on both sides, so that exports and imports can be added up partner by partner: the largest
+            # customers, the largest suppliers and the largest by both together
+            rank = lambda t: t.group_by('p').agg(pl.col('v').sum()).sort('v', descending=True).head(N_PARTNERS)['p'].to_list()  # noqa: E731
+            top = {*rank(sides['exp']), *rank(sides['imp']), *rank(pl.concat(list(sides.values())))}
+            for side, s in sides.items():
                 m = {}
                 for r in s.iter_rows(named=True):
-                    k = iso[r[other]] if r[other] in top else '_'
+                    k = iso[r['p']] if r['p'] in top else '_'
                     m.setdefault(k, [0.0] * len(gk))[gk.index(r['g'])] += r['v']
                 # partner -> $ millions by product group, largest partner first, the rest under "_"
-                yo[side] = {k: [round(x / 1000) for x in m[k]] for k in [iso[t] for t in top] + (['_'] if '_' in m else [])}
+                yo[side] = {k: [round(x / 1000) for x in m[k]] for k in [*sorted((k for k in m if k != '_'), key=lambda k: -sum(m[k])), *(['_'] if '_' in m else [])]}
             o['years'][str(y)] = yo
         write(f'trade/{iso[c]}.json', o)
         index.append([iso[c], names[iso[c]], round(v / 1e6)])
