@@ -714,6 +714,18 @@ def world_trade():
                 series('Global trade', f'US goods {nm}: {n}', {y: sum(U[y][side].get(c, [0])) / 1000 for y in U}, {y: h[y][code][i] for y in h}, 'Census Bureau', 1, 0.3 if side == 'exp' and c != 'CHN' else 0.25, '$bn', True, note='Census counts goods the US passes on to its neighbours as exports; BACI mostly does not' if side == 'exp' and c != 'CHN' else '')
     yield census
 
+    def newer():
+        t, N = J('trade.json'), J('trade/USA-census.json')
+        if not N:
+            return
+        y = str(t['fullYear'])
+        for side, i, nm in (('exp', 0, 'exports'), ('imp', 1, 'imports')):
+            f = lambda k, c=None: sum(sum(v) for p, v in N['years'][k][side].items() if c in (None, p)) / 1000  # noqa: E731
+            if y in N['years']:
+                add('Global trade', f'US goods {nm}, {y}: product groups added up', f(y), t['history'][y]['_total'][i], 'Census Bureau, total over all countries', 2, 0.005, '$bn', y, True)
+                add('Global trade', f'US goods {nm}, {y}: Mexico', f(y, 'MEX'), t['history'][y]['2010'][i], 'Census Bureau, total for the country', 2, 0.005, '$bn', y, True)
+    yield newer
+
     def world():
         ix = J('trade/index.json')
         th = {y: v / 1e9 for y, v in wb('TX.VAL.MRCH.CD.WT', 'WLD').items()}

@@ -29,7 +29,7 @@ GROUPS = [('food', 'Food and farm goods', range(1, 25)), ('ores', 'Ores and mine
           ('cars', 'Cars and other vehicles', [87]), ('transport', 'Planes, ships and trains', [86, 88, 89]), ('other', 'Instruments, furniture and other', range(90, 100))]
 FUELS = {'crude': ['270900'], 'products': None, 'lng': ['271111']}  # products: every code under 2710
 N_COUNTRIES, N_PARTNERS = 70, 20
-NAMES = {'CUW': 'Curaçao', 'DEU': 'Germany', 'BEL': 'Belgium', 'SDN': 'Sudan', 'LUX': 'Luxembourg', 'USA': 'United States', 'KOR': 'South Korea', 'RUS': 'Russia', 'VNM': 'Vietnam', 'IRN': 'Iran', 'S19': 'Taiwan', 'TWN': 'Taiwan', 'GBR': 'United Kingdom', 'VEN': 'Venezuela', 'BOL': 'Bolivia', 'TZA': 'Tanzania',
+NAMES = {'CUW': 'Curaçao', 'BLM': 'Saint Barthélemy', 'DEU': 'Germany', 'BEL': 'Belgium', 'SDN': 'Sudan', 'LUX': 'Luxembourg', 'USA': 'United States', 'KOR': 'South Korea', 'RUS': 'Russia', 'VNM': 'Vietnam', 'IRN': 'Iran', 'S19': 'Taiwan', 'TWN': 'Taiwan', 'GBR': 'United Kingdom', 'VEN': 'Venezuela', 'BOL': 'Bolivia', 'TZA': 'Tanzania',
          'COD': 'DR Congo', 'COG': 'Congo', 'LAO': 'Laos', 'SYR': 'Syria', 'MDA': 'Moldova', 'BRN': 'Brunei', 'TUR': 'Türkiye', 'CZE': 'Czechia', 'ARE': 'United Arab Emirates', 'NLD': 'Netherlands', 'HKG': 'Hong Kong', 'MAC': 'Macao', 'CIV': "Côte d'Ivoire",
          'PRK': 'North Korea', 'DOM': 'Dominican Republic', 'MKD': 'North Macedonia', 'BIH': 'Bosnia and Herzegovina', 'PNG': 'Papua New Guinea', 'TTO': 'Trinidad and Tobago', 'SAU': 'Saudi Arabia', 'CHN': 'China', 'PSE': 'Palestine'}
 

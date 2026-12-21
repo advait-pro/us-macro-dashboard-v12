@@ -1256,6 +1256,12 @@ def main():
         t = update_trade(a.offline)
         if t:
             C.write_json('trade.json', t)
+        if t and not a.offline and CENSUS_API_KEY:
+            try:
+                import ustrade
+                ustrade.update(census, is_country, t['latest'])
+            except Exception as e:
+                log('Census', 'US trade by partner and product', 'FAILED', f'{type(e).__name__}: {C.scrub(str(e))}; keeping the last file')
     if run('energy'):
         e = build_energy(update_energy(a.offline))
         if e:

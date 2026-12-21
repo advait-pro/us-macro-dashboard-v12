@@ -160,15 +160,22 @@ async function goods(root, params, { setParam, isCurrent }) {
   let ix;
   try { ix = await load('trade/index.json'); } catch (x) { root.append(failed('World trade data', x)); return; }
   const years = ix.years.map(String), yN = years[years.length - 1], G = ix.groups, N = ix.names, ids = ix.countries.map((c) => c[0]);
-  let c = ids.includes(params.get('c')) ? params.get('c') : 'USA', year = years.includes(params.get('y')) ? params.get('y') : yN, dir = ['imp', 'both'].includes(params.get('d')) ? params.get('d') : 'exp';
+  const cen = await load('trade/USA-census.json').catch(() => null); // newer US figures from the Census Bureau, monthly
+  const newer = cen ? Object.keys(cen.years).filter((k) => cen.prev[k] && (+k > +yN || k.endsWith('ytd'))).sort().reverse() : [];
+  let c = ids.includes(params.get('c')) ? params.get('c') : 'USA', year = years.includes(params.get('y')) || (c === 'USA' && newer.includes(params.get('y'))) ? params.get('y') : yN, dir = ['imp', 'both'].includes(params.get('d')) ? params.get('d') : 'exp';
   const wg = ix.worldGroups[yN], top = G.map((g, i) => [g[1], wg[i]]).sort((a, b) => b[1] - a[1]);
   root.append(cover({ kicker: 'Global trade · Goods by country', title: ['Who trades ', 'what with whom'], scene: 'port', seed: 5,
     sub: `Countries sold each other $${(ix.world[yN] / 1000).toFixed(1)} trillion of goods in ${yN}. ${top[0][0]} and ${top[1][0].toLowerCase()} were the largest groups.` }));
   const box = h('div');
-  const cSel = select(ix.countries.map(([k, n]) => [k, n]), c, (v) => { c = v; setParam('c', v === 'USA' ? null : v); draw(); }, 'Country');
+  const cSel = select(ix.countries.map(([k, n]) => [k, n]), c, (v) => { c = v; setParam('c', v === 'USA' ? null : v); if (c !== 'USA' && !years.includes(year)) { year = yN; setParam('y', null); } fillYears(); draw(); }, 'Country');
+  // the US has newer years than the other countries, from a different source
+  const ySel = select([[yN, yN]], yN, (v) => { year = v; setParam('y', v === yN ? null : v); draw(); }, 'Year');
+  const fillYears = () => { ySel.replaceChildren(...(c === 'USA' ? newer.map((k) => [k, `${cen.labels[k]} (Census Bureau)`]) : []).concat(years.slice().reverse().map((y) => [y, y])).map(([v, l]) => h('option', { value: v }, l))); ySel.value = year; };
+  fillYears();
+  const latest = h('p', { class: 'note' }), sayLatest = () => { latest.replaceChildren(...(c === 'USA' && newer.length ? [`World figures stop at ${yN}: they are published once a year. For the US, the Year list goes on to ${cen.labels[newer[0]]}, from the Census Bureau.`] : [`${yN} is the latest year: these figures are published once a year, and ${+yN + 1} is due in early ${+yN + 2}. Only the US has newer figures here.`])); };
   root.append(...section('Pick a country', `The ${ix.countries.length} largest trading countries, ${years[0]} to ${yN}.`), controls(control('Country', cSel),
-    control('Year', select(years.slice().reverse().map((y) => [y, y]), year, (v) => { year = v; setParam('y', v === yN ? null : v); draw(); }, 'Year')),
-    control('Show', seg([['exp', 'Exports'], ['imp', 'Imports'], ['both', 'Both']], dir, (v) => { dir = v; setParam('d', v === 'exp' ? null : v); draw(); }, 'Show'))), box);
+    control('Year', ySel),
+    control('Show', seg([['exp', 'Exports'], ['imp', 'Imports'], ['both', 'Both']], dir, (v) => { dir = v; setParam('d', v === 'exp' ? null : v); draw(); }, 'Show'))), latest, box);
   const sum = (a) => a.reduce((s, x) => s + x, 0), tot = (Y, d) => sum(Object.values(Y?.[d] || {}).map(sum));
   let token = 0;
   async function draw() {
@@ -176,12 +183,15 @@ async function goods(root, params, { setParam, isCurrent }) {
     let D;
     try { D = await load(`trade/${c}.json`); } catch (x) { box.replaceChildren(failed('Trade by country', x)); return; }
     if (mine !== token || !isCurrent()) return;
-    if (dir === 'both') { both(D); return; }
-    const Y = D.years[year], P = D.years[String(+year - 1)], S = Y[dir], sell = dir === 'exp', T1 = tot(Y, dir), name = (k) => (k === '_' ? 'All others' : N[k]);
+    sayLatest();
+    // newer US periods come from the Census file; everything else, and the charts over time, from BACI
+    const C = years.includes(year) ? null : cen, V = C ? { Y: C.years[year], P: C.years[C.prev[year]], now: C.labels[year], was: C.labels[C.prev[year]], src: C.source } : { Y: D.years[year], P: D.years[String(+year - 1)], now: year, was: String(+year - 1), src: ix.source };
+    if (dir === 'both') { both(D, V); return; }
+    const { Y, P, now, was, src } = V, S = Y[dir], sell = dir === 'exp', T1 = tot(Y, dir), name = (k) => (k === '_' ? 'All others' : N[k]);
     const ps = Object.keys(S).filter((k) => k !== '_').sort((a, b) => sum(S[b]) - sum(S[a])).slice(0, 20), show = ps.slice(0, 10), rest = Object.keys(S).filter((k) => !show.includes(k));
     const X = tot(Y, 'exp'), M = tot(Y, 'imp'), chg = (d) => (P ? (tot(Y, d) / tot(P, d) - 1) * 100 : null), g = G.map((_, i) => sum(Object.values(S).map((v) => v[i]))), gi = g.map((v, i) => i).sort((a, b) => g[b] - g[a]);
-    const cell = (label, v, d) => readingCell({ label, value: bn(v), delta: chg(d), deltaText: chg(d) == null ? null : `${sg(chg(d))} on ${+year - 1}`, when: year });
-    const tiles = panels(3, cell(`${D.name}: goods sold abroad`, X, 'exp'), cell(`${D.name}: goods bought abroad`, M, 'imp'), readingCell({ label: X >= M ? 'Goods surplus' : 'Goods deficit', value: bn(Math.abs(X - M)), deltaText: P ? `${bn(Math.abs(tot(P, 'exp') - tot(P, 'imp')))} ${tot(P, 'exp') >= tot(P, 'imp') ? 'surplus' : 'deficit'} in ${+year - 1}` : null, when: year }));
+    const cell = (label, v, d) => readingCell({ label, value: bn(v), delta: chg(d), deltaText: chg(d) == null ? null : `${sg(chg(d))} on ${was}`, when: now });
+    const tiles = panels(3, cell(`${D.name}: goods sold abroad`, X, 'exp'), cell(`${D.name}: goods bought abroad`, M, 'imp'), readingCell({ label: X >= M ? 'Goods surplus' : 'Goods deficit', value: bn(Math.abs(X - M)), deltaText: P ? `${bn(Math.abs(tot(P, 'exp') - tot(P, 'imp')))} ${tot(P, 'exp') >= tot(P, 'imp') ? 'surplus' : 'deficit'} in ${was}` : null, when: now }));
     // country -> product groups -> partners (for imports the other way round); small product groups are joined
     const keep = gi.filter((i) => g[i] / T1 > 0.025), small = gi.filter((i) => !keep.includes(i));
     const nodes = [{ id: 'me', label: D.name, col: sell ? 0 : 2, color: 'var(--color-accent)' }, ...keep.map((i) => ({ id: `g${i}`, label: G[i][1], col: 1, color: GC[i] })), ...(small.length ? [{ id: 'gx', label: 'Everything else', col: 1, color: 'var(--color-rule-2)' }] : []),
@@ -193,33 +203,33 @@ async function goods(root, params, { setParam, isCurrent }) {
       for (const k of show) link(id, k, sum(is.map((i) => S[k][i])), color);
       link(id, 'rest', sum(rest.map((k) => sum(is.map((i) => S[k][i])))), color);
     }
-    const sk = panel(sell ? `What ${the(D.name)} sells, and to whom, ${year}` : `What ${the(D.name)} buys, and from whom, ${year}`, `${ix.source}; $ billions`, { chartCls: 'sk' });
+    const sk = panel(sell ? `What ${the(D.name)} sells, and to whom, ${now}` : `What ${the(D.name)} buys, and from whom, ${now}`, `${src}; $ billions`, { chartCls: 'sk' });
     const first = years[0], F0 = D.years[first][dir], T0 = tot(D.years[first], dir), sh0 = (k) => (F0[k] ? (sum(F0[k]) / T0) * 100 : null);
     const moved = ps.filter((k) => sh0(k) != null).map((k) => ({ k, d: (sum(S[k]) / T1) * 100 - sh0(k) })).sort((a, b) => b.d - a.d);
     box.replaceChildren(tiles,
       h('ul', { class: 'insights' },
-        h('li', {}, `${the(D.name).replace(/^t/, 'T')} ${sell ? 'sold most to' : 'bought most from'} ${list(ps.slice(0, 3).map((k) => `${the(N[k])} (${pc((sum(S[k]) / T1) * 100)})`))} in ${year}. ${G[gi[0]][1]} ${sell ? 'was the largest export' : 'was the largest import'}, at ${pc((g[gi[0]] / T1) * 100)}, then ${G[gi[1]][1].toLowerCase()} at ${pc((g[gi[1]] / T1) * 100)}.`),
-        year !== first && moved.length > 1 ? h('li', {}, `Since ${first}, ${the(N[moved[0].k])} gained the most share (${moved[0].d >= 0 ? '+' : '−'}${Math.abs(moved[0].d).toFixed(1)} pts) and ${the(N[moved[moved.length - 1].k])} lost the most (${moved[moved.length - 1].d >= 0 ? '+' : '−'}${Math.abs(moved[moved.length - 1].d).toFixed(1)} pts), among today's 20 largest partners.`) : null),
+        h('li', {}, `${the(D.name).replace(/^t/, 'T')} ${sell ? 'sold most to' : 'bought most from'} ${list(ps.slice(0, 3).map((k) => `${the(N[k])} (${pc((sum(S[k]) / T1) * 100)})`))} in ${now}. ${G[gi[0]][1]} ${sell ? 'was the largest export' : 'was the largest import'}, at ${pc((g[gi[0]] / T1) * 100)}, then ${G[gi[1]][1].toLowerCase()} at ${pc((g[gi[1]] / T1) * 100)}.`),
+        !C && year !== first && moved.length > 1 ? h('li', {}, `Since ${first}, ${the(N[moved[0].k])} gained the most share (${moved[0].d >= 0 ? '+' : '−'}${Math.abs(moved[0].d).toFixed(1)} pts) and ${the(N[moved[moved.length - 1].k])} lost the most (${moved[moved.length - 1].d >= 0 ? '+' : '−'}${Math.abs(moved[moved.length - 1].d).toFixed(1)} pts), among today's 20 largest partners.`) : null),
       panels(1, sk.node));
-    sankey(sk.body, { nodes, links, fmt: (v) => `$${v >= 10 ? v.toFixed(0) : v.toFixed(1)}B`, label: `${D.name} ${sell ? 'exports' : 'imports'} by product and partner, ${year}` });
+    sankey(sk.body, { nodes, links, fmt: (v) => `$${v >= 10 ? v.toFixed(0) : v.toFixed(1)}B`, label: `${D.name} ${sell ? 'exports' : 'imports'} by product and partner, ${now}` });
     const prevS = P?.[dir];
-    box.append(...section(sell ? 'Largest customers' : 'Largest suppliers', `${year}. The main product is the largest of ${G.length} product groups.`, table([
+    box.append(...section(sell ? 'Largest customers' : 'Largest suppliers', `${now}. The main product is the largest of ${G.length} product groups.`, table([
       { label: 'Country', get: (k) => (ids.includes(k) ? h('a', { href: `#worldtrade?s=goods&c=${k}${sell ? '' : '&d=imp'}` }, N[k]) : N[k]) }, { label: 'Value', num: true, get: (k) => bn(sum(S[k])) }, { label: 'Share', num: true, get: (k) => pc((sum(S[k]) / T1) * 100, 1) },
-      { label: `On ${+year - 1}`, num: true, get: (k) => (prevS?.[k] ? sg((sum(S[k]) / sum(prevS[k]) - 1) * 100) : 'n/a'), tone: (k) => (prevS?.[k] ? (sum(S[k]) > sum(prevS[k]) ? 'up' : 'down') : '') },
+      { label: `On ${was}`, num: true, get: (k) => (prevS?.[k] ? sg((sum(S[k]) / sum(prevS[k]) - 1) * 100) : 'n/a'), tone: (k) => (prevS?.[k] ? (sum(S[k]) > sum(prevS[k]) ? 'up' : 'down') : '') },
       { label: 'Main product', get: (k) => { const i = S[k].indexOf(Math.max(...S[k])); return `${G[i][1]} (${pc((S[k][i] / sum(S[k])) * 100)})`; } }], ps.slice(0, 15))));
     const t = (y) => Date.UTC(+y, 6, 1), COLS = ['var(--color-accent)', 'var(--series-1)', 'var(--color-ok)', 'var(--ind-info)', 'var(--ind-leis)'];
-    box.append(...section('Over time', `${years[0]} to ${yN}, not adjusted for inflation.`, chartGrid([
+    box.append(...section('Over time', `${years[0]} to ${yN}, not adjusted for inflation.${C ? ' These lines use the yearly world figures, which run a little differently from the Census Bureau\'s.' : ''}`, chartGrid([
       { title: `${D.name}: exports and imports of goods, $ billions`, src: ix.source, freq: 'y', zero: true, yFmt: (v) => fmt.num(v), tipFmt: (v) => `$${fmt.num(v)}B`, series: [{ name: 'Exports', color: 'var(--color-accent)', points: years.map((y) => [t(y), tot(D.years[y], 'exp') / 1000]) }, { name: 'Imports', color: 'var(--series-1)', points: years.map((y) => [t(y), tot(D.years[y], 'imp') / 1000]) }] },
       { title: `Share of ${sell ? 'exports' : 'imports'}: today's largest partners, %`, src: ix.source, freq: 'y', zero: true, yFmt: (v) => `${v.toFixed(0)}%`, tipFmt: (v) => pc(v, 1), series: ps.slice(0, 5).map((k, i) => ({ name: N[k], color: COLS[i], points: years.filter((y) => D.years[y][dir][k]).map((y) => [t(y), (sum(D.years[y][dir][k]) / tot(D.years[y], dir)) * 100]) })) }], null).node));
   }
   // Exports and imports together: suppliers, product groups, the country, product groups, customers; then each partner's total and balance.
-  function both(D) {
-    const Y = D.years[year], P = D.years[String(+year - 1)], v = (Q, d, k) => (Q?.[d]?.[k] ? sum(Q[d][k]) : 0), two = (Q, k) => v(Q, 'exp', k) + v(Q, 'imp', k), bal = (Q, k) => v(Q, 'exp', k) - v(Q, 'imp', k);
+  function both(D, { Y, P, now, was, src }) {
+    const C = !years.includes(year), v = (Q, d, k) => (Q?.[d]?.[k] ? sum(Q[d][k]) : 0), two = (Q, k) => v(Q, 'exp', k) + v(Q, 'imp', k), bal = (Q, k) => v(Q, 'exp', k) - v(Q, 'imp', k);
     const X = tot(Y, 'exp'), M = tot(Y, 'imp'), T = X + M, PX = P && tot(P, 'exp'), PM = P && tot(P, 'imp'), Name = the(D.name).replace(/^t/, 'T'), sbn = (x) => (x < 0 ? `−${bn(-x)}` : `+${bn(x)}`);
     const ps = [...new Set([...Object.keys(Y.exp), ...Object.keys(Y.imp)])].filter((k) => k !== '_').sort((a, b) => two(Y, b) - two(Y, a)).slice(0, 20);
-    const cell = (label, a, b) => readingCell({ label, value: bn(a), delta: b ? a - b : null, deltaText: b ? `${sg((a / b - 1) * 100)} on ${+year - 1}` : null, when: year });
+    const cell = (label, a, b) => readingCell({ label, value: bn(a), delta: b ? a - b : null, deltaText: b ? `${sg((a / b - 1) * 100)} on ${was}` : null, when: now });
     const tiles = panels(4, cell(`${D.name}: exports plus imports`, T, P && PX + PM), cell('Goods sold abroad', X, PX), cell('Goods bought abroad', M, PM),
-      readingCell({ label: X >= M ? 'Goods surplus' : 'Goods deficit', value: bn(Math.abs(X - M)), deltaText: P ? `${bn(Math.abs(PX - PM))} ${PX >= PM ? 'surplus' : 'deficit'} in ${+year - 1}` : null, when: year }));
+      readingCell({ label: X >= M ? 'Goods surplus' : 'Goods deficit', value: bn(Math.abs(X - M)), deltaText: P ? `${bn(Math.abs(PX - PM))} ${PX >= PM ? 'surplus' : 'deficit'} in ${was}` : null, when: now }));
 
     // One scale for both halves, so the taller side is the larger one. A narrow screen has no room for the product columns.
     const slim = innerWidth < 640, nodes = [{ id: 'me', label: D.name, col: slim ? 1 : 2, color: 'var(--color-accent)', quiet: true, tip: `${D.name}: bought ${bn(M)}, sold ${bn(X)}` }], links = [];
@@ -236,23 +246,23 @@ async function goods(root, params, { setParam, isCurrent }) {
         link(`${d}:rest`, id, sum(rest.map((k) => sum(is.map((i) => S[k][i])))), color);
       }
     }
-    const sk = panel(`What ${the(D.name)} buys (left) and sells (right), ${year}`, `${ix.source}; $ billions, both sides on one scale; hover for values`, { chartCls: 'sk' });
+    const sk = panel(`What ${the(D.name)} buys (left) and sells (right), ${now}`, `${src}; $ billions, both sides on one scale; hover for values`, { chartCls: 'sk' });
     const byBal = ps.slice().sort((a, b) => bal(Y, b) - bal(Y, a)), hi = byBal[0], lo = byBal[byBal.length - 1];
     const gb = G.map((x, i) => [x[1], sum(Object.values(Y.exp).map((a) => a[i])) - sum(Object.values(Y.imp).map((a) => a[i]))]).sort((a, b) => b[1] - a[1]), gp = gb[0], gn = gb[gb.length - 1];
     box.replaceChildren(tiles,
       h('ul', { class: 'insights' },
-        h('li', {}, `${Name} traded most with ${list(ps.slice(0, 3).map((k) => `${the(N[k])} (${pc((two(Y, k) / T) * 100)})`))} in ${year}, counting exports and imports together.`),
+        h('li', {}, `${Name} traded most with ${list(ps.slice(0, 3).map((k) => `${the(N[k])} (${pc((two(Y, k) / T) * 100)})`))} in ${now}, counting exports and imports together.`),
         h('li', {}, [bal(Y, hi) > 0 ? `Its largest surplus was with ${the(N[hi])} (${bn(bal(Y, hi))})` : null, bal(Y, lo) < 0 ? `${bal(Y, hi) > 0 ? 'its' : 'Its'} largest deficit with ${the(N[lo])} (${bn(-bal(Y, lo))})` : null].filter(Boolean).join(' and ') + ', among its 20 largest partners.'),
         gp[1] > 0 && gn[1] < 0 ? h('li', {}, `By product, it earned the most from ${gp[0].toLowerCase()} (${bn(gp[1])} more sold than bought) and relied most on others for ${gn[0].toLowerCase()} (${bn(-gn[1])} more bought than sold).`) : null),
       panels(1, sk.node));
-    sankey(sk.body, { nodes, links, fmt: (x) => `$${x >= 10 ? x.toFixed(0) : x.toFixed(1)}B`, label: `${D.name}: imports and exports by product and partner, ${year}`, firstLabels: true });
+    sankey(sk.body, { nodes, links, fmt: (x) => `$${x >= 10 ? x.toFixed(0) : x.toFixed(1)}B`, label: `${D.name}: imports and exports by product and partner, ${now}`, firstLabels: true });
     const nm = (k) => (ids.includes(k) ? h('a', { href: `#worldtrade?s=goods&c=${k}&d=both` }, N[k]) : N[k]), tone = (x) => (x >= 0 ? 'up' : 'down');
-    box.append(...section('Largest trading partners', `${year}, by exports plus imports. A plus sign means ${the(D.name)} sold more than it bought (all calculated from the source's figures).`, table([
+    box.append(...section('Largest trading partners', `${now}, by exports plus imports. A plus sign means ${the(D.name)} sold more than it bought (all calculated from the source's figures).`, table([
       { label: 'Country', get: nm }, { label: 'Total', num: true, get: (k) => bn(two(Y, k)) }, { label: 'Share', num: true, get: (k) => pc((two(Y, k) / T) * 100, 1) }, { label: 'Sold to', num: true, get: (k) => bn(v(Y, 'exp', k)) }, { label: 'Bought from', num: true, get: (k) => bn(v(Y, 'imp', k)) },
-      { label: 'Balance', num: true, get: (k) => sbn(bal(Y, k)), tone: (k) => tone(bal(Y, k)) }, { label: `Total on ${+year - 1}`, num: true, get: (k) => (two(P, k) ? sg((two(Y, k) / two(P, k) - 1) * 100) : 'n/a'), tone: (k) => (two(P, k) ? tone(two(Y, k) - two(P, k)) : '') }], ps)),
-      note('Balances with single partners can differ a lot from a country\'s own figures, because many buyers record where goods were made, not where they were shipped from. ', D.iso === 'USA' ? h('span', {}, 'Mexico and Canada do not count goods the US only passes on, so the US deficit with each looks larger here than in the Census Bureau\'s figures, which are under ', h('a', { href: '#external' }, 'Balance of payments and trade'), '.') : ''));
+      { label: 'Balance', num: true, get: (k) => sbn(bal(Y, k)), tone: (k) => tone(bal(Y, k)) }, { label: `Total on ${was}`, num: true, get: (k) => (two(P, k) ? sg((two(Y, k) / two(P, k) - 1) * 100) : 'n/a'), tone: (k) => (two(P, k) ? tone(two(Y, k) - two(P, k)) : '') }], ps)),
+      C ? note('Census Bureau figures: exports at the port of departure, imports before shipping and duties, by the country goods came from. "Instruments, furniture and other" includes goods returned to the US and small parcels.') : note('Balances with single partners can differ a lot from a country\'s own figures, because many buyers record where goods were made, not where they were shipped from. ', D.iso === 'USA' ? h('span', {}, 'Mexico and Canada do not count goods the US only passes on, so the US deficit with each looks larger here than in the Census Bureau\'s figures, which are under ', h('a', { href: '#external' }, 'Balance of payments and trade'), '.') : ''));
     const t = (y) => Date.UTC(+y, 6, 1), COLS = ['var(--color-accent)', 'var(--series-1)', 'var(--color-ok)', 'var(--ind-info)', 'var(--ind-leis)'], at = (y, d) => tot(D.years[y], d) / 1000;
-    box.append(...section('Over time', `${years[0]} to ${yN}, not adjusted for inflation.`, chartGrid([
+    box.append(...section('Over time', `${years[0]} to ${yN}, not adjusted for inflation.${C ? ' These lines use the yearly world figures, which run a little differently from the Census Bureau\'s.' : ''}`, chartGrid([
       { title: `${D.name}: exports plus imports, and the balance, $ billions`, src: ix.source, freq: 'y', zero: true, yFmt: (x) => fmt.num(x), tipFmt: (x) => `${x < 0 ? '−' : ''}$${fmt.num(Math.abs(x))}B`, series: [{ name: 'Exports plus imports', color: 'var(--color-accent)', points: years.map((y) => [t(y), at(y, 'exp') + at(y, 'imp')]) }, { name: 'Balance', color: 'var(--series-1)', points: years.map((y) => [t(y), at(y, 'exp') - at(y, 'imp')]) }] },
       { title: 'Share of all goods trade: today\'s largest partners, %', src: ix.source, freq: 'y', zero: true, yFmt: (x) => `${x.toFixed(0)}%`, tipFmt: (x) => pc(x, 1), series: ps.slice(0, 5).map((k, i) => ({ name: N[k], color: COLS[i], points: years.filter((y) => D.years[y].exp[k] && D.years[y].imp[k]).map((y) => [t(y), (two(D.years[y], k) / (tot(D.years[y], 'exp') + tot(D.years[y], 'imp'))) * 100]) })) }], null).node));
   }

@@ -11,3 +11,6 @@ January. They are built by hand, not in the nightly update, because the download
 
 Tonnes that are impossible for the price paid (under a fifth or over eight times the year's typical price) are worked
 out from the value instead; the share of trade this affects is stored as `fixed` and shown under the map.
+
+For the US, newer figures than BACI's come from the Census Bureau in the nightly update (`scripts/ustrade.py` writes
+`site/data/trade/USA-census.json`). Once a new BACI release covers a year, that year's Census figures drop out of the list.
