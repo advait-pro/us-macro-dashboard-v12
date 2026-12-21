@@ -28,6 +28,8 @@ KEY = os.environ.get('FRED_API_KEY', '').strip()
 SEC_UA = 'us-macro-dashboard research bot admin@example.org'
 OUT = []
 _cache = {}
+_down = set()  # sites that failed to answer: not asked again in this run
+BUDGET = 300  # seconds; checks not started by then are listed as not run
 
 # numbers with no outside equivalent, and why
 UNCOVERED = [
@@ -65,8 +67,16 @@ def series(area, name, ours, theirs, source, level, tol, unit='%', rel=False, n=
 
 
 def get(url, ua=None, timeout=90):
+    host = urllib.parse.urlsplit(url).netloc
+    if host in _down:
+        raise C.SiteSkipped(f'{host} did not answer earlier in this run')
     if url not in _cache:
-        _cache[url] = C.http_get(url, timeout=timeout, headers={'User-Agent': ua} if ua else {'User-Agent': 'Mozilla/5.0', 'Accept': '*/*'})
+        try:
+            _cache[url] = C.http_get(url, tries=1, timeout=min(timeout, 40 if 'gov' in host else 15), headers={'User-Agent': ua} if ua else {'User-Agent': 'Mozilla/5.0', 'Accept': '*/*'})
+        except (TimeoutError, OSError) as e:
+            if getattr(e, 'code', None) not in (400, 404):  # a missing page is not a dead site
+                _down.add(host)
+            raise
     return _cache[url]
 
 
@@ -79,7 +89,7 @@ def fred(sid, units='lin', start='2010-01-01', **kw):
         raise NoKey('needs FRED_API_KEY')
     time.sleep(0.55)
     q = dict(series_id=sid, units=units, observation_start=start, file_type='json', api_key=KEY, **kw)
-    d = json.loads(C.http_get('https://api.stlouisfed.org/fred/series/observations?' + urllib.parse.urlencode(q)))
+    d = json.loads(C.http_get('https://api.stlouisfed.org/fred/series/observations?' + urllib.parse.urlencode(q), tries=2, timeout=15))
     return {o['date']: float(o['value']) for o in d['observations'] if o['value'] != '.'}
 
 
@@ -641,6 +651,7 @@ def energy():
 
 def run():
     del OUT[:]
+    t0 = time.time()
     try:
         P = {k: [tuple(x) for x in v] for k, v in json.loads(subprocess.run(['node', 'tools/qa/page_numbers.mjs'], cwd=C.ROOT, capture_output=True, check=True, timeout=120).stdout).items()}
     except Exception as e:
@@ -652,6 +663,8 @@ def run():
         try:
             for fn in g(*a):
                 try:
+                    if time.time() - t0 > BUDGET:
+                        raise RuntimeError('time limit reached')
                     fn()
                 except Exception as e:
                     skipped.append([g.__name__, getattr(fn, '__name__', '?').replace('<lambda>', 'check'), 'no FRED key here' if isinstance(e, NoKey) else f'{type(e).__name__}: {C.scrub(str(e))[:160]}'])

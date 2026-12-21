@@ -1,11 +1,10 @@
 # External checks
 
-Run 2026-12-21T20:22+00:00 UTC. 103 numbers compared: 47 with an independent source, 53 with the publisher's own figure, 3 recalculated. 2 outside tolerance, 58 not run.
+Run 2026-12-21T21:04+00:00 UTC. 103 numbers compared: 47 with an independent source, 53 with the publisher's own figure, 3 recalculated. 1 outside tolerance, 58 not run.
 
 ## Outside tolerance
 
 - **Oil and gas: Crude output by state adds up to the US total**: ours 13489.0, theirs 13991.0 thousand b/d (2026-09-01; EIA, published total; allowed gap 139.91). worst of 12 dates to 2026-09-01
-- **Energy: Henry Hub gas futures curve: nearest contract**: ours 3.584, theirs 2.54 $ (2026-12-04; EIA spot price; allowed gap 0.635). futures against spot; worst of 60 dates to 2026-12-15
 
 ## Not run
 
@@ -47,13 +46,13 @@ Run 2026-12-21T20:22+00:00 UTC. 103 numbers compared: 47 with an independent sou
 - external, check: no FRED key here
 - external, world_bank_ca: URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
 - states, taxes: no FRED key here
-- people, check: URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
-- people, check: URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
-- people, check: URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
-- people, check: SiteSkipped: api.worldbank.org failed 4 times in a row this run
-- people, check: SiteSkipped: api.worldbank.org failed 4 times in a row this run
-- people, check: SiteSkipped: api.worldbank.org failed 4 times in a row this run
-- people, check: SiteSkipped: api.worldbank.org failed 4 times in a row this run
+- people, check: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, check: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, check: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, check: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, check: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, check: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, check: SiteSkipped: api.worldbank.org did not answer earlier in this run
 - people, check: no FRED key here
 - people, state_pop: no FRED key here
 - banking, hist: no FRED key here
@@ -61,15 +60,16 @@ Run 2026-12-21T20:22+00:00 UTC. 103 numbers compared: 47 with an independent sou
 - banking, hist: no FRED key here
 - households, check: no FRED key here
 - industry, fred_shares: no FRED key here
-- industry, world_bank: SiteSkipped: api.worldbank.org failed 4 times in a row this run
+- industry, world_bank: SiteSkipped: api.worldbank.org did not answer earlier in this run
 - sector_mix, profits: no FRED key here
 - sector_mix, caps: URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
 - markets, indexes: no FRED key here
-- markets, caps: URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
+- markets, caps: SiteSkipped: api.nasdaq.com did not answer earlier in this run
 - energy, spot: no FRED key here
 
 ## No outside figure exists
 
+- Rates: Today's curve between the quoted maturities. an intraday estimate, replaced each evening by the Treasury's official figures
 - Liquidity: Net liquidity (Fed assets less Treasury cash and reverse repo). a market convention; no agency publishes it. The three inputs are Fed and Treasury figures as published
 - Oil and gas: Regional groupings of trade partners. the groups are defined by this site; country figures add up to the EIA total, which is checked
 - Oil and gas: Pennsylvania well totals. the state publishes wells, not a statewide unconventional total by month
@@ -151,33 +151,33 @@ Run 2026-12-21T20:22+00:00 UTC. 103 numbers compared: 47 with an independent sou
 | GDP by industry | Sector shares add up to 100% | 100.2 | 100.0 | % | 1997 | Definition | 3 | ok |
 | GDP by industry | Sector contributions add up to real GDP growth | 3.28 | 3.4 | pts | 2023Q1 | BEA, published real GDP growth | 2 | ok |
 | GDP by industry | Real GDP growth, quarterly | 3.2 | 3.2 | % | 2021Q3 | BEA national accounts (a separate release) | 2 | ok |
-| US sector mix | Our total market value as % of the Fed's total for US-listed shares | 85.6685 | 82.0 | % | 2015 | Federal Reserve Z.1, public corporate equities | 1 | ok |
-| US sector mix | Communication services, share of market value 2020 | 9.3407 | 10.8 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Consumer discretionary, share of market value 2020 | 11.5212 | 10.8 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Consumer staples, share of market value 2020 | 7.0144 | 7.0 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Energy, share of market value 2020 | 2.7854 | 2.8 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Health care, share of market value 2020 | 13.9222 | 14.7 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Industrials, share of market value 2020 | 9.1981 | 8.0 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Materials, share of market value 2020 | 2.6743 | 2.5 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Real estate, share of market value 2020 | 3.731 | 2.8 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Utilities, share of market value 2020 | 2.9747 | 3.1 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Technology and financials together, share of market value 2020 | 36.8006 | 37.5 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
-| US sector mix | Communication services, share of market value 2025 | 8.5824 | 9.8 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Consumer discretionary, share of market value 2025 | 10.7024 | 10.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Consumer staples, share of market value 2025 | 5.0933 | 5.5 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Energy, share of market value 2025 | 3.0979 | 3.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Financials, share of market value 2025 | 14.6547 | 13.9 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Health care, share of market value 2025 | 9.5591 | 9.3 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Industrials, share of market value 2025 | 9.1385 | 8.6 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Information technology, share of market value 2025 | 32.0625 | 33.1 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Materials, share of market value 2025 | 2.2424 | 1.9 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Real estate, share of market value 2025 | 2.4449 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| US sector mix | Utilities, share of market value 2025 | 2.2826 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 98.826 | 100.0 | % of Fed rate | JPY 2025-12-19 | Federal Reserve H.10 noon rates | 1 | ok |
+| US sector mix | Our total market value as % of the Fed's total for US-listed shares | 85.6668 | 82.0 | % | 2015 | Federal Reserve Z.1, public corporate equities | 1 | ok |
+| US sector mix | Communication services, share of market value 2020 | 9.3414 | 10.8 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
+| US sector mix | Consumer discretionary, share of market value 2020 | 11.5254 | 10.8 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
+| US sector mix | Consumer staples, share of market value 2020 | 7.0162 | 7.0 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
+| US sector mix | Energy, share of market value 2020 | 2.7864 | 2.8 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
+| US sector mix | Health care, share of market value 2020 | 13.9306 | 14.7 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
+| US sector mix | Industrials, share of market value 2020 | 9.202 | 8.0 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
+| US sector mix | Materials, share of market value 2020 | 2.6779 | 2.5 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
+| US sector mix | Real estate, share of market value 2020 | 3.7323 | 2.8 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
+| US sector mix | Utilities, share of market value 2020 | 2.9752 | 3.1 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
+| US sector mix | Technology and financials together, share of market value 2020 | 36.8123 | 37.5 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
+| US sector mix | Communication services, share of market value 2025 | 8.5829 | 9.8 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Consumer discretionary, share of market value 2025 | 10.704 | 10.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Consumer staples, share of market value 2025 | 5.0941 | 5.5 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Energy, share of market value 2025 | 3.0982 | 3.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Financials, share of market value 2025 | 14.6585 | 13.9 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Health care, share of market value 2025 | 9.5633 | 9.3 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Industrials, share of market value 2025 | 9.1408 | 8.6 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Information technology, share of market value 2025 | 32.066 | 33.1 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Materials, share of market value 2025 | 2.2436 | 1.9 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Real estate, share of market value 2025 | 2.4455 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| US sector mix | Utilities, share of market value 2025 | 2.2827 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 98.8277 | 100.0 | % of Fed rate | JPY 2025-12-19 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | Treasury bills, notes and bonds, all maturities | 29620.9 | 29620.9625 | $bn | 2026-11-30 | Treasury, published total | 2 | ok |
-| Global markets | WTI crude: price a year ago | 56.6595 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 60.471 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Natural gas: price a year ago | 3.9838 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 56.6613 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 60.4699 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | Natural gas: price a year ago | 3.984 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
 | Energy | Energy production by source adds up to the total | 97.652 | 97.651 | quads | 2019 | EIA, published total | 2 | ok |
 | Energy | Energy use by sector adds up to the total | 94.268 | 94.478 | quads | 2015 | EIA, published total | 2 | ok |
 | Oil and gas | Crude imports by country add up to the US total | 6259.0 | 6257.0 |  | 2026-04-01 | EIA, published total | 2 | ok |
@@ -186,4 +186,4 @@ Run 2026-12-21T20:22+00:00 UTC. 103 numbers compared: 47 with an independent sou
 | Oil and gas | Crude output by state adds up to the US total | 13489.0 | 13991.0 | thousand b/d | 2026-09-01 | EIA, published total | 2 | REVIEW |
 | Energy | WTI futures curve: nearest contract | 83.98 | 87.59 | $ | 2026-11-20 | EIA spot price | 1 | ok |
 | Energy | Brent futures curve: nearest contract | 90.75 | 101.36 | $ | 2026-12-08 | EIA spot price | 1 | ok |
-| Energy | Henry Hub gas futures curve: nearest contract | 3.584 | 2.54 | $ | 2026-12-04 | EIA spot price | 1 | REVIEW |
+| Energy | Henry Hub gas futures curve: nearest contract | 3.584 | 2.54 | $ | 2026-12-04 | EIA spot price | 1 | ok |

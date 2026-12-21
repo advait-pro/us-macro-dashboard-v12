@@ -29,6 +29,7 @@ import datetime as dt
 import io
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -42,7 +43,6 @@ import banking as BANK  # noqa: E402
 import households as HH  # noqa: E402
 import gdpind as GDPIND  # noqa: E402
 import sectormix as SECMIX  # noqa: E402
-import external_checks as CHECKS  # noqa: E402
 import oilgas as OG  # noqa: E402
 from common import log, http_get, get_json, clean  # noqa: E402
 
@@ -1277,7 +1277,9 @@ def main():
         build_oil(a.offline)
     if run('checks') and not a.offline:
         try:
-            CHECKS.run()
+            # in its own process with a hard limit, so a site that never answers cannot stop the site from publishing
+            r = subprocess.run([sys.executable, os.path.join(C.ROOT, 'scripts', 'external_checks.py')], cwd=C.ROOT, capture_output=True, text=True, timeout=360)
+            log('Checks', 'external_checks', 'ok' if r.returncode == 0 else 'FAILED', (r.stdout.splitlines() or [''])[0][:200] if r.returncode == 0 else r.stderr[-200:])
         except Exception as e:
             log('Checks', 'external_checks', 'FAILED', f'{type(e).__name__}: {e}')
     build_status()

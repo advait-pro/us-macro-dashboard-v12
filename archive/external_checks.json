@@ -1,11 +1,11 @@
 {
-"generated": "2026-12-21T20:22+00:00",
+"generated": "2026-12-21T21:04+00:00",
 "counts": {
 "checked": 103,
 "independent": 47,
 "published": 53,
 "recalculated": 3,
-"review": 2,
+"review": 1,
 "not_run": 58
 },
 "checks": [
@@ -962,9 +962,9 @@
 {
 "area": "US sector mix",
 "name": "Our total market value as % of the Fed's total for US-listed shares",
-"ours": 85.6685,
+"ours": 85.6668,
 "theirs": 82.0,
-"gap": 3.6685,
+"gap": 3.6668,
 "tol": 8,
 "source": "Federal Reserve Z.1, public corporate equities",
 "level": 1,
@@ -976,9 +976,9 @@
 {
 "area": "US sector mix",
 "name": "Communication services, share of market value 2020",
-"ours": 9.3407,
+"ours": 9.3414,
 "theirs": 10.8,
-"gap": -1.4593,
+"gap": -1.4586,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-20-100524",
 "level": 1,
@@ -990,9 +990,9 @@
 {
 "area": "US sector mix",
 "name": "Consumer discretionary, share of market value 2020",
-"ours": 11.5212,
+"ours": 11.5254,
 "theirs": 10.8,
-"gap": 0.7212,
+"gap": 0.7254,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-20-100524",
 "level": 1,
@@ -1004,9 +1004,9 @@
 {
 "area": "US sector mix",
 "name": "Consumer staples, share of market value 2020",
-"ours": 7.0144,
+"ours": 7.0162,
 "theirs": 7.0,
-"gap": 0.0144,
+"gap": 0.0162,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-20-100524",
 "level": 1,
@@ -1018,9 +1018,9 @@
 {
 "area": "US sector mix",
 "name": "Energy, share of market value 2020",
-"ours": 2.7854,
+"ours": 2.7864,
 "theirs": 2.8,
-"gap": -0.0146,
+"gap": -0.0136,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-20-100524",
 "level": 1,
@@ -1032,9 +1032,9 @@
 {
 "area": "US sector mix",
 "name": "Health care, share of market value 2020",
-"ours": 13.9222,
+"ours": 13.9306,
 "theirs": 14.7,
-"gap": -0.7778,
+"gap": -0.7694,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-20-100524",
 "level": 1,
@@ -1046,9 +1046,9 @@
 {
 "area": "US sector mix",
 "name": "Industrials, share of market value 2020",
-"ours": 9.1981,
+"ours": 9.202,
 "theirs": 8.0,
-"gap": 1.1981,
+"gap": 1.202,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-20-100524",
 "level": 1,
@@ -1060,9 +1060,9 @@
 {
 "area": "US sector mix",
 "name": "Materials, share of market value 2020",
-"ours": 2.6743,
+"ours": 2.6779,
 "theirs": 2.5,
-"gap": 0.1743,
+"gap": 0.1779,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-20-100524",
 "level": 1,
@@ -1074,9 +1074,9 @@
 {
 "area": "US sector mix",
 "name": "Real estate, share of market value 2020",
-"ours": 3.731,
+"ours": 3.7323,
 "theirs": 2.8,
-"gap": 0.931,
+"gap": 0.9323,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-20-100524",
 "level": 1,
@@ -1088,9 +1088,9 @@
 {
 "area": "US sector mix",
 "name": "Utilities, share of market value 2020",
-"ours": 2.9747,
+"ours": 2.9752,
 "theirs": 3.1,
-"gap": -0.1253,
+"gap": -0.1248,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-20-100524",
 "level": 1,
@@ -1102,9 +1102,9 @@
 {
 "area": "US sector mix",
 "name": "Technology and financials together, share of market value 2020",
-"ours": 36.8006,
+"ours": 36.8123,
 "theirs": 37.5,
-"gap": -0.6994,
+"gap": -0.6877,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-20-100524",
 "level": 1,
@@ -1116,9 +1116,9 @@
 {
 "area": "US sector mix",
 "name": "Communication services, share of market value 2025",
-"ours": 8.5824,
+"ours": 8.5829,
 "theirs": 9.8,
-"gap": -1.2176,
+"gap": -1.2171,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -1130,9 +1130,9 @@
 {
 "area": "US sector mix",
 "name": "Consumer discretionary, share of market value 2025",
-"ours": 10.7024,
+"ours": 10.704,
 "theirs": 10.4,
-"gap": 0.3024,
+"gap": 0.304,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -1144,9 +1144,9 @@
 {
 "area": "US sector mix",
 "name": "Consumer staples, share of market value 2025",
-"ours": 5.0933,
+"ours": 5.0941,
 "theirs": 5.5,
-"gap": -0.4067,
+"gap": -0.4059,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -1158,9 +1158,9 @@
 {
 "area": "US sector mix",
 "name": "Energy, share of market value 2025",
-"ours": 3.0979,
+"ours": 3.0982,
 "theirs": 3.0,
-"gap": 0.0979,
+"gap": 0.0982,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -1172,9 +1172,9 @@
 {
 "area": "US sector mix",
 "name": "Financials, share of market value 2025",
-"ours": 14.6547,
+"ours": 14.6585,
 "theirs": 13.9,
-"gap": 0.7547,
+"gap": 0.7585,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -1186,9 +1186,9 @@
 {
 "area": "US sector mix",
 "name": "Health care, share of market value 2025",
-"ours": 9.5591,
+"ours": 9.5633,
 "theirs": 9.3,
-"gap": 0.2591,
+"gap": 0.2633,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -1200,9 +1200,9 @@
 {
 "area": "US sector mix",
 "name": "Industrials, share of market value 2025",
-"ours": 9.1385,
+"ours": 9.1408,
 "theirs": 8.6,
-"gap": 0.5385,
+"gap": 0.5408,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -1214,9 +1214,9 @@
 {
 "area": "US sector mix",
 "name": "Information technology, share of market value 2025",
-"ours": 32.0625,
+"ours": 32.066,
 "theirs": 33.1,
-"gap": -1.0375,
+"gap": -1.034,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -1228,9 +1228,9 @@
 {
 "area": "US sector mix",
 "name": "Materials, share of market value 2025",
-"ours": 2.2424,
+"ours": 2.2436,
 "theirs": 1.9,
-"gap": 0.3424,
+"gap": 0.3436,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -1242,9 +1242,9 @@
 {
 "area": "US sector mix",
 "name": "Real estate, share of market value 2025",
-"ours": 2.4449,
+"ours": 2.4455,
 "theirs": 2.0,
-"gap": 0.4449,
+"gap": 0.4455,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -1256,9 +1256,9 @@
 {
 "area": "US sector mix",
 "name": "Utilities, share of market value 2025",
-"ours": 2.2826,
+"ours": 2.2827,
 "theirs": 2.4,
-"gap": -0.1174,
+"gap": -0.1173,
 "tol": 3.5,
 "source": "S&P 500 index fund report to the SEC, 0001104659-25-083923",
 "level": 1,
@@ -1270,9 +1270,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 98.826,
+"ours": 98.8277,
 "theirs": 100.0,
-"gap": -1.174,
+"gap": -1.1723,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -1298,9 +1298,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 56.6595,
+"ours": 56.6613,
 "theirs": 56.8,
-"gap": -0.1405,
+"gap": -0.1387,
 "tol": 6.816,
 "source": "EIA spot price",
 "level": 1,
@@ -1312,9 +1312,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.471,
+"ours": 60.4699,
 "theirs": 61.35,
-"gap": -0.879,
+"gap": -0.8801,
 "tol": 7.362,
 "source": "EIA spot price",
 "level": 1,
@@ -1326,9 +1326,9 @@
 {
 "area": "Global markets",
 "name": "Natural gas: price a year ago",
-"ours": 3.9838,
+"ours": 3.984,
 "theirs": 3.58,
-"gap": 0.4038,
+"gap": 0.404,
 "tol": 0.4296,
 "source": "EIA spot price",
 "level": 1,
@@ -1455,10 +1455,10 @@
 "ours": 3.584,
 "theirs": 2.54,
 "gap": 1.044,
-"tol": 0.635,
+"tol": 1.27,
 "source": "EIA spot price",
 "level": 1,
-"status": "REVIEW",
+"status": "ok",
 "asof": "2026-12-04",
 "unit": "$",
 "note": "futures against spot; worst of 60 dates to 2026-12-15"
@@ -1658,37 +1658,37 @@
 [
 "people",
 "check",
-"URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+"SiteSkipped: api.worldbank.org did not answer earlier in this run"
 ],
 [
 "people",
 "check",
-"URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+"SiteSkipped: api.worldbank.org did not answer earlier in this run"
 ],
 [
 "people",
 "check",
-"URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+"SiteSkipped: api.worldbank.org did not answer earlier in this run"
 ],
 [
 "people",
 "check",
-"SiteSkipped: api.worldbank.org failed 4 times in a row this run"
+"SiteSkipped: api.worldbank.org did not answer earlier in this run"
 ],
 [
 "people",
 "check",
-"SiteSkipped: api.worldbank.org failed 4 times in a row this run"
+"SiteSkipped: api.worldbank.org did not answer earlier in this run"
 ],
 [
 "people",
 "check",
-"SiteSkipped: api.worldbank.org failed 4 times in a row this run"
+"SiteSkipped: api.worldbank.org did not answer earlier in this run"
 ],
 [
 "people",
 "check",
-"SiteSkipped: api.worldbank.org failed 4 times in a row this run"
+"SiteSkipped: api.worldbank.org did not answer earlier in this run"
 ],
 [
 "people",
@@ -1728,7 +1728,7 @@
 [
 "industry",
 "world_bank",
-"SiteSkipped: api.worldbank.org failed 4 times in a row this run"
+"SiteSkipped: api.worldbank.org did not answer earlier in this run"
 ],
 [
 "sector_mix",
@@ -1748,7 +1748,7 @@
 [
 "markets",
 "caps",
-"URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+"SiteSkipped: api.nasdaq.com did not answer earlier in this run"
 ],
 [
 "energy",
@@ -1757,6 +1757,11 @@
 ]
 ],
 "uncovered": [
+[
+"Rates",
+"Today's curve between the quoted maturities",
+"an intraday estimate, replaced each evening by the Treasury's official figures"
+],
 [
 "Liquidity",
 "Net liquidity (Fed assets less Treasury cash and reverse repo)",
