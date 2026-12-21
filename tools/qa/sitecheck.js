@@ -70,6 +70,8 @@ function inspect(phone) {
   for (let i = 0; i < leaves.length && out.overlaps.length < 12; i++) {
     for (let j = i + 1; j < leaves.length; j++) {
       const a = leaves[i], b = leaves[j];
+      // words in the same line of prose: a wrapped inline element's outer box covers its neighbours without touching them
+      if (leaves[i].e.parentElement === leaves[j].e.parentElement && [leaves[i], leaves[j]].every((x) => getComputedStyle(x.e).display === 'inline')) continue;
       if (a.e.contains(b.e) || b.e.contains(a.e)) continue;
       const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
       if (x <= 2 || y <= 2) continue;

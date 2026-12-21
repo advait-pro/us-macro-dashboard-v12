@@ -21,6 +21,7 @@ QUOTES = {
     'NG=F': ('ng', 'Henry Hub gas, front month', '$/MMBtu'),
     'RB=F': ('rbob', 'RBOB gasoline, front month', '$/gal'),
     '^IRX': ('ust13w', '13-week Treasury bill yield', '%'),
+    '2YY=F': ('ust2y', '2-year Treasury yield, front-month futures', '%'),
     '^FVX': ('ust5y', '5-year Treasury yield', '%'),
     '^TNX': ('ust10y', '10-year Treasury yield', '%'),
     '^TYX': ('ust30y', '30-year Treasury yield', '%'),

@@ -5,9 +5,8 @@ import { rangeControl, controls, C } from './common.js';
 import { chartGrid, combinePanel } from './grid.js';
 import { explorer } from './explorer.js';
 import { liveCells } from './overview.js';
+import { TENORS, liveCurve } from '../livecurve.js';
 
-const TENORS = [['DGS1MO', '1M', 1 / 12], ['DGS3MO', '3M', 0.25], ['DGS6MO', '6M', 0.5], ['DGS1', '1Y', 1], ['DGS2', '2Y', 2], ['DGS3', '3Y', 3],
-  ['DGS5', '5Y', 5], ['DGS7', '7Y', 7], ['DGS10', '10Y', 10], ['DGS20', '20Y', 20], ['DGS30', '30Y', 30]];
 
 export const SUBS = [['yields', 'Live yields and the curve'], ['history', 'Policy, spreads and credit']];
 
@@ -29,13 +28,22 @@ export async function render(root, params, ctx) {
   // the curve on any date from the daily constant-maturity series
   const byTenor = Object.fromEntries(TENORS.map(([id]) => [id, new Map((m.series[id] || []).map(([d, v]) => [d, v]))]));
   const dates = [...byTenor.DGS10.keys()].filter((d) => byTenor.DGS2.has(d)).sort();
-  const curveOn = (d) => ({ values: Object.fromEntries(TENORS.map(([id, lab]) => [lab, byTenor[id].get(d) ?? null])) });
-  const ex = explorer({
-    title: 'Treasury yield curve', src: 'Treasury constant-maturity yields, daily close', key: 'yc',
+  // today's live curve goes on the end until the official close for the day is in
+  let now = null;
+  try { now = liveCurve(m, await load('live.json', { fresh: true })); } catch (e) { /* the official curve still draws */ }
+  if (!ctx.isCurrent()) return;
+  if (now) dates.push(now.date);
+  const liveNote = () => `Live, ${now.time} Chicago time. ${now.quoted.join(', ')} are market quotes (Yahoo Finance; the 2-year is a futures contract); the other maturities are estimated from the last official close plus the move at the nearest quoted ones. The Treasury's official figures replace these after the close.`;
+  const curveOn = (d) => (now && d === now.date ? { values: now.values, partial: liveNote() } : { values: Object.fromEntries(TENORS.map(([id, lab]) => [lab, byTenor[id].get(d) ?? null])) });
+  let ex = null;
+  const onCurve = (e) => { if (!ctx.isCurrent()) { window.removeEventListener('live', onCurve); return; } const c = liveCurve(m, e.detail); if (now && c && c.date === now.date) { now = c; ex?.redraw(); } };
+  window.addEventListener('live', onCurve);
+  ex = explorer({ levels: true, compare: '3,6,12', liveLabel: now ? 'Today, live' : undefined,
+    title: 'Treasury yield curve', src: now ? 'Today: live quotes; earlier dates: Treasury official daily close' : 'Treasury constant-maturity yields, daily close', key: 'yc',
     dates, curveOn, catsOf: () => TENORS.map((t) => t[1]), catFmt: Object.assign((c) => c, { header: 'Maturity' }),
     yFmt: (v) => `${v.toFixed(2)}%`, diffFmt: (v) => `${v > 0 ? '+' : '−'}${Math.abs(v * 100).toFixed(0)} bp`, params, setParam,
   });
-  R('yields').append(...section('Yield curve', 'Pick any date. The orange line is that day; the others are the same curve 1, 3, 6 and 12 months before it.', panels(1, ex.node)));
+  R('yields').append(...section('Yield curve', 'Today\'s yields against 3 months, 6 months and a year ago: the table gives each yield and the change since. Pick any other date to see the curve on that day.', panels(1, ex.node)));
 
   const grids = [];
   const rc = rangeControl(params, setParam, (x0) => grids.forEach((g) => g.draw(x0)));
@@ -78,5 +86,5 @@ export async function render(root, params, ctx) {
     { title: 'S&P 500', yFmt: (v) => fmt.num(v), freq: 'd', series: [{ name: 'S&P 500', points: S(m, 'SP500') }] },
   ], rc.x0, { pick: [2, 3] });
   if (cp) { grids.push(cp); root.append(...section('Put them together', 'Any two to four of these on one chart.', cp.node)); }
-  root.append(note('Live yields above are CBOE Treasury yield indexes through Yahoo Finance; the curve and history use the Treasury\'s official daily close, published the next morning.'));
+  root.append(note('Live yields above are CBOE Treasury yield indexes through Yahoo Finance; the curve and history use the Treasury\'s official daily close, published each evening.'));
 }

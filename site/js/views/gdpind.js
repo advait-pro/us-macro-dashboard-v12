@@ -9,7 +9,7 @@ import { controls, C } from './common.js';
 import { chartGrid } from './grid.js';
 
 // BEA sectors grouped into the eleven supersectors used for jobs elsewhere on the site, with the same colours
-const GROUPS = [
+export const GROUPS = [
   ['fin', 'Finance, insurance and real estate', 'var(--ind-fin)'],
   ['prof', 'Professional and business services', 'var(--ind-prof)'],
   ['trade', 'Trade, transport and utilities', 'var(--ind-trade)'],
@@ -22,7 +22,7 @@ const GROUPS = [
   ['other', 'Other services', 'var(--ind-other)'],
   ['gov', 'Government', 'var(--ind-gov)'],
 ];
-const GROUP_OF = { 3: 'mine', 6: 'mine', 10: 'trade', 11: 'cons', 12: 'mfg', 34: 'trade', 35: 'trade', 40: 'trade', 49: 'info', 54: 'fin', 65: 'prof', 74: 'health', 81: 'leis', 88: 'other', 90: 'gov', 95: 'gov' };
+export const GROUP_OF = { 3: 'mine', 6: 'mine', 10: 'trade', 11: 'cons', 12: 'mfg', 34: 'trade', 35: 'trade', 40: 'trade', 49: 'info', 54: 'fin', 65: 'prof', 74: 'health', 81: 'leis', 88: 'other', 90: 'gov', 95: 'gov' };
 const GNAME = Object.fromEntries(GROUPS.map(([k, n]) => [k, n]));
 const GCOL = Object.fromEntries(GROUPS.map(([k, , c]) => [k, c]));
 const SRC = 'BEA, GDP by industry';
@@ -41,6 +41,8 @@ const short = (name) => name.replace(/, except government$/, '').replace(/^Finan
   .replace(/^Data processing, internet publishing, and other information services$/, 'Data processing and internet')
   .replace(/^Performing arts, spectator sports, museums, and related activities$/, 'Performing arts and sports')
   .replace(/^Rental and leasing services and lessors of intangible assets$/, 'Rental and leasing').replace(/^Miscellaneous professional, scientific, and technical services$/, 'Other professional services');
+
+export const shortIndustry = short;
 
 export async function industrySection(root, params, setParam) {
   let d;

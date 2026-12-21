@@ -1,7 +1,7 @@
 import { h } from './charts.js';
 import { load } from './data.js';
 import { viewHead } from './ui.js';
-import { GOATCOUNTER_CODE, LIVE_POLL_MINUTES, AUTHOR, AUTHOR_LINK, AUTHOR_LINK_TEXT, SUBSTACK } from './config.js';
+import { GOATCOUNTER_CODE, LIVE_POLL_MINUTES, AUTHOR, SUBSTACK } from './config.js';
 import * as overview from './views/overview.js';
 import * as economy from './views/economy.js';
 import * as fiscal from './views/fiscal.js';
@@ -18,12 +18,13 @@ import * as guide from './views/guide.js';
 import * as banking from './views/banking.js';
 import * as oilgas from './views/oilgas.js';
 import * as markets from './views/markets.js';
+import { econhome, usmarkets, globalmarkets, industries } from './views/groups.js';
 import { cover } from './cover.js';
 import { STORY_TABS, TAB_NAMES, renderStories } from './stories.js';
 import { COVERSET, COVER_KICKER } from './coverset.js';
 
 const FLUID = new Set(['banking']); // trial of the smoother, more presented layout
-const VIEWS = { overview, outlook, economy, fiscal, states, demographics, energy, rates, liquidity, markets, external, banking, oilgas, overlay, guide, sources };
+const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, rates, liquidity, markets, external, banking, oilgas, overlay, guide, sources };
 const main = document.getElementById('main');
 
 // ---- URL state: #view?key=value&key=value ----
@@ -172,11 +173,10 @@ function themeButton() {
 async function footer() {
   const foot = document.getElementById('foot');
   const left = h('div', { class: 'foot-credit' },
-    h('span', { class: 'foot-name' }, AUTHOR),
-    h('a', { href: AUTHOR_LINK, target: '_blank', rel: 'noopener' }, AUTHOR_LINK_TEXT));
+    h('span', { class: 'foot-by' }, 'Created by ', h('span', { class: 'foot-name' }, AUTHOR)));
   const mid = h('span', { class: 'foot-src' }, 'Public data from FRED, BLS, BEA, Census, the Federal Reserve, US Treasury and EIA; market quotes via Yahoo Finance; bank outlooks from public summaries. Not investment advice.');
   const right = h('span', { id: 'visits' });
-  left.append(h('button', { type: 'button', class: 'btn foot-sub', onclick: () => subscribe.open('footer') }, 'Subscribe'));
+  left.append(h('button', { type: 'button', class: 'btn foot-sub', onclick: () => subscribe.open('footer') }, 'Subscribe to Substack'));
   foot.replaceChildren(left, mid, right);
   if (!GOATCOUNTER_CODE) return;
   const base = `https://${GOATCOUNTER_CODE}.goatcounter.com`;

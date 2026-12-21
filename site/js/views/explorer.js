@@ -7,11 +7,11 @@ import { C } from './common.js';
 export const OFFSETS = [[1, '1 month earlier', C.s2], [3, '3 months earlier', C.s1], [6, '6 months earlier', C.s3], [12, '1 year earlier', C.ref]];
 
 // dates: sorted ISO dates with data; curveOn(iso) -> {values: {cat: v}}; cats(curves) -> ordered labels
-export function explorer({ title, src, dates, curveOn, catsOf, catFmt, yFmt, diffFmt, params, setParam, key, liveLabel, extraControls = [], onDate }) {
+export function explorer({ title, src, dates, curveOn, catsOf, catFmt, yFmt, diffFmt, params, setParam, key, liveLabel, levels = false, compare = '1,3,6,12', extraControls = [], onDate }) {
   const minD = dates[0], maxD = dates[dates.length - 1];
   let sel = params.get(`${key}d`);
   if (!sel || sel < minD || sel > maxD) sel = maxD;
-  let on = new Set((params.get(`${key}c`) || '1,3,6,12').split(',').filter(Boolean).map(Number));
+  let on = new Set((params.get(`${key}c`) || compare).split(',').filter(Boolean).map(Number));
 
   const p = panel(title, src, { cls: 'span-all', chartCls: 'tall' });
   const dateIn = h('input', { type: 'date', min: minD, max: maxD, value: sel, 'aria-label': 'Curve date' });
@@ -21,7 +21,7 @@ export function explorer({ title, src, dates, curveOn, catsOf, catFmt, yFmt, dif
     b.addEventListener('click', () => {
       if (on.has(n)) on.delete(n); else on.add(n);
       b.setAttribute('aria-pressed', String(on.has(n)));
-      setParam(`${key}c`, [...on].sort((a, b_) => a - b_).join(',') || '0');
+      const c = [...on].sort((a, b_) => a - b_).join(',') || '0'; setParam(`${key}c`, c === compare ? null : c);
       draw();
     });
     return b;
@@ -58,10 +58,10 @@ export function explorer({ title, src, dates, curveOn, catsOf, catFmt, yFmt, dif
     const main = curves[0];
     tableBox.replaceChildren(table([
       { label: 'Contract', get: (c) => catFmt(c, true) },
-      { label: fmt.date(T(main.date)), num: true, get: (c) => (main.curve.values[c] != null ? yFmt(main.curve.values[c]) : 'n/a') },
-      ...curves.slice(1).map((cv) => ({ label: `vs ${cv.short}`, num: true,
+      { label: levels && main.date === maxD && liveLabel ? 'Today' : fmt.date(T(main.date)), num: true, get: (c) => (main.curve.values[c] != null ? yFmt(main.curve.values[c]) : 'n/a') },
+      ...curves.slice(1).flatMap((cv) => [...(levels ? [{ label: cv.short.replace('earlier', 'ago'), num: true, get: (c) => (cv.curve.values[c] != null ? yFmt(cv.curve.values[c]) : 'n/a') }] : []), { label: levels ? 'Change' : `vs ${cv.short}`, num: true,
         tone: (c) => { const a = main.curve.values[c], b = cv.curve.values[c]; return a == null || b == null ? '' : a - b > 0 ? 'pos' : a - b < 0 ? 'neg' : ''; },
-        get: (c) => { const a = main.curve.values[c], b = cv.curve.values[c]; return a == null || b == null ? 'n/a' : diffFmt(a - b); } })),
+        get: (c) => { const a = main.curve.values[c], b = cv.curve.values[c]; return a == null || b == null ? 'n/a' : diffFmt(a - b); } }]),
     ], cats));
     tableBox.firstChild.firstChild.querySelector('th').textContent = catFmt.header || 'Point';
     const partial = curves.filter((c) => c.curve.partial);
