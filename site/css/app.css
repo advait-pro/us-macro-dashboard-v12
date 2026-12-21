@@ -493,7 +493,10 @@ td.up { color: var(--color-ok); } td.down { color: var(--color-bad); }
 .source-row a { overflow-wrap: anywhere; }
 
 /* ---- presentation trial (Banking): fluid sub-tabs, headlines, hero charts, annotations, motion ---- */
-.fluid .subtabs { transition: box-shadow var(--dur-micro) var(--ease-out), padding var(--dur-micro) var(--ease-out); align-items: center; }
+.fluid .subtabs { transition: box-shadow var(--dur-micro) var(--ease-out); align-items: center; }
+.subtabs-mark { height: 0; }
+/* the sticky sub-tab row changes height when it compacts; stop the browser re-anchoring the scroll position to it */
+html { overflow-anchor: none; }
 .fluid .subtabs .subtabs-title { display: none; font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); color: var(--color-ink); padding-right: var(--space-sm); margin-right: var(--space-2xs); border-right: var(--rule-hair) solid var(--color-rule); white-space: nowrap; }
 .fluid .subtabs.stuck { box-shadow: 0 6px 12px -10px rgb(0 0 0 / .35); padding-top: var(--space-2xs); padding-bottom: var(--space-2xs); }
 .fluid .subtabs.stuck .subtabs-title { display: inline-flex; }

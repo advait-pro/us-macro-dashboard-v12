@@ -100,7 +100,12 @@ async function route() {
   if (subNav && FLUID.has(view)) {
     const title = root.querySelector('h1')?.textContent?.replace(/\s*Beta\s*$/, '');
     if (title) subNav.prepend(h('span', { class: 'subtabs-title', 'aria-hidden': 'true' }, title));
-    const onScroll = () => { if (!subNav.isConnected) { window.removeEventListener('scroll', onScroll); return; } const was = subNav.classList.contains('stuck'), now = subNav.getBoundingClientRect().top <= 58;
+    // decide "stuck" from a marker placed just before the row, not from the row itself: the compact stuck row is
+    // shorter, and measuring the row would let that height change flip the state back and forth (a flicker)
+    const mark = h('div', { class: 'subtabs-mark', 'aria-hidden': 'true' });
+    subNav.before(mark);
+    const mt = parseFloat(getComputedStyle(subNav).marginTop) || 0;
+    const onScroll = () => { if (!subNav.isConnected) { window.removeEventListener('scroll', onScroll); return; } const was = subNav.classList.contains('stuck'), now = mark.getBoundingClientRect().top + mt <= 57.5;
       if (was === now) return;
       subNav.classList.toggle('stuck', now);
       const cur = subNav.querySelector('[aria-current]'); // a compact row can scroll sideways: keep the current sub-tab in view
