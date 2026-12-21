@@ -64,7 +64,9 @@ function movers(items, hz, fmtV, name, [up, down] = ['Biggest gains', 'Biggest l
 export async function render(root, params, ctx) {
   const { setParam } = ctx;
   const sub = SUBS.some(([k]) => k === ctx.sub) ? ctx.sub : 'equities';
-  root.append(viewHead('Global markets', 'Heatmaps of the largest US stocks, the Treasury curve and the main currencies against the dollar. Tile size is how big each market is; colour is how far it has moved.'));
+  const head = viewHead('Global markets', 'Heatmaps of the largest US stocks, the Treasury curve and the main currencies against the dollar. Tile size is how big each market is; colour is how far it has moved.');
+  head.querySelector('h1').replaceChildren('Global markets ', h('span', { class: 'beta' }, 'Beta'));
+  root.append(head);
   let mk, macro;
   try {
     mk = await load('markets.json');

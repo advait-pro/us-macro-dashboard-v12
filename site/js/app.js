@@ -96,7 +96,7 @@ async function route() {
   }
   // the home page keeps the full title search engines show; other views name themselves first
   document.title = view === 'overview' ? 'US Macro Mindmap by Advait Date | Live US economy and markets dashboard'
-    : `${root.querySelector('h1')?.textContent || 'Overview'}${subLabel ? `: ${subLabel}` : ''} | US Macro Mindmap by Advait Date`;
+    : `${root.querySelector('h1')?.textContent?.replace(/\s*Beta\s*$/, '') || 'Overview'}${subLabel ? `: ${subLabel}` : ''} | US Macro Mindmap by Advait Date`;
   if (subNav && FLUID.has(view)) {
     const title = root.querySelector('h1')?.textContent?.replace(/\s*Beta\s*$/, '');
     if (title) subNav.prepend(h('span', { class: 'subtabs-title', 'aria-hidden': 'true' }, title));
