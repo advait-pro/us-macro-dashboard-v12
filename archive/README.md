@@ -35,5 +35,6 @@ products) is too large for this repository; it is at https://www.cepii.fr/CEPII/
 (`BACI_HS12_V202601.zip`, SHA-256 `2dd0dd6174f11e9fc33b9bacf001d50c1913dbfeed9cba30876a1668b2b75bf9`).
 `tools/trade/condense_baci.py` makes the two Parquet files from it. Run it with each yearly release.
 
-The Fed retires its Data Download Program on 31 March 2027. Save a last copy of the Z.1 file after the release in
-early March 2027.
+The Fed ends its Data Download Program packages on 31 March 2027. The site no longer uses them: household wealth
+comes from the tables published with each Z.1 release. The full history of every Z.1 series stays available as
+CSV and XML files on https://www.federalreserve.gov/releases/z1/.
