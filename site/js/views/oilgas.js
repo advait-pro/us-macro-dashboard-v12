@@ -10,6 +10,7 @@ import { rangeControl, controls } from './common.js';
 import { chartGrid } from './grid.js';
 import { sankey } from '../sankey.js';
 import { cover } from '../cover.js';
+import { liveCells } from './overview.js';
 
 export const SUBS = [['snapshot', 'Snapshot'], ['map', 'Infrastructure map'], ['basins', 'Basins'], ['wells', 'Well decline curves'],
   ['refining', 'Refining'], ['trade', 'LNG and trade'], ['markets', 'Markets']];
@@ -140,10 +141,24 @@ function xyChart(container, { series, xFmt = (x) => x, yFmt = (y) => y, log = fa
 function snapshot(root, { o, params, setParam }) {
   const m = o.market || {}, tr = o.trade || {};
   const crudeUS = steo(o, 'crude_PUS');
-  root.append(panels(4,
-    cell('WTI crude, $ a barrel', m.wti, usd(2), { when: 'd' }),
+  // prices: the latest front-month futures quotes (15-minute updates); EIA's spot prices, which EIA posts about
+  // a week late, stand in until the quotes load or if they cannot
+  const spot = [cell('WTI crude, $ a barrel', m.wti, usd(2), { when: 'd' }),
     cell('Brent crude, $ a barrel', m.brent, usd(2), { when: 'd' }),
-    cell('Henry Hub gas, $ per MMBtu', m.hh, usd(2), { when: 'd' }),
+    cell('Henry Hub gas, $ per MMBtu', m.hh, usd(2), { when: 'd' })];
+  const LIVEK = [['wti', 'WTI crude, $ a barrel', usd(2)], ['brent', 'Brent crude, $ a barrel', usd(2)], ['ng', 'Henry Hub gas, $ per MMBtu', usd(3)]];
+  let slots = spot;
+  const putLive = (l) => {
+    if (!slots[0].isConnected) return false;
+    const cells = liveCells(l, LIVEK);
+    cells.forEach((c, i) => { if (l?.quotes?.[LIVEK[i][0]]?.price != null) { slots[i].replaceWith(c); slots[i] = c; } });
+    return true;
+  };
+  load('live.json', { fresh: true }).then(putLive).catch(() => {});
+  const onLive = (e) => { if (!putLive(e.detail)) window.removeEventListener('live', onLive); };
+  window.addEventListener('live', onLive);
+  root.append(panels(4,
+    ...spot,
     cell('Crude output, million b/d (monthly)', (o.prod?.crude?.US || []).map(([d, v]) => [d, v / 1000]), mbd.bind(null), {}),
     cell('Marketed gas output, Bcf/d', o.prod?.gas?.US, bcf, {}),
     cell('Oil rigs (Baker Hughes, via EIA)', m.rigs_oil, n0, {}),
