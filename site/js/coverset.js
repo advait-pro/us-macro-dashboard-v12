@@ -31,8 +31,8 @@ export const COVERSET = {
     equities: { title: ['Who is up, ', 'who is down'], scene: 'tickerboard', sub: 'The largest US companies sized by market value, or the 11 sectors, coloured by how far their shares have moved, with the S&P 500, Nasdaq-100, Nikkei 225 and KOSPI below.' },
     world: { title: ['Around the world ', 'in 30 markets'], scene: 'tickerboard', seed: 41, sub: 'Thirty stock indexes from Tokyo to São Paulo, grouped by region and coloured by how far they have moved in their own currency.' },
     commodities: { title: ['Gold, copper, ', 'oil and wheat'], scene: 'tickerboard', seed: 57, sub: 'Commodity futures, from metals to grains and livestock, coloured by how far their prices have moved, with ten years of prices below.' },
-    rates: { title: ['The Treasury curve, ', 'step by step'], scene: 'bondladder', sub: 'Each point on the curve sized by the Treasuries outstanding there and coloured by how far its yield has moved.' },
-    forex: { title: ['The dollar against ', 'the world'], scene: 'exchange', sub: 'Major currencies sized by how much they trade against the dollar and coloured by how far they have moved, with gold and the dollar index below.' },
+    rates: { title: ['What governments pay, ', 'country by country'], scene: 'bondladder', sub: 'How far 10-year government bond yields have moved around the world, and ten years of central bank policy rates.' },
+    forex: { title: ['The dollar against ', 'the world'], scene: 'exchange', sub: 'The dollar index and USD/INR, then major currencies sized by how much they trade against the dollar and coloured by how far they have moved.' },
   },
   liquidity: {
     _: { title: ['How much money ', 'is sloshing around'], scene: 'waterfall', sub: 'The Fed\'s balance sheet, bank reserves, the Treasury\'s cash account and reverse repos, rolled into one net liquidity number.' },

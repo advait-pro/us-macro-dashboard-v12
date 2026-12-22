@@ -45,7 +45,7 @@ export function heatColor(t) {
   return `color-mix(in oklab, ${t >= 0 ? 'var(--hm-pos)' : 'var(--hm-neg)'} ${p}%, var(--hm-mid))`;
 }
 
-// cfg: {items:[{id,label,sub,v,c,tip:[[k,v]...],group}], groups:bool, cap, fmt, sort, aspect, label}
+// cfg: {items:[{id,label,sub,v,c,tip:[[k,v]...],group}], groups:bool, cap, fmt, sort, aspect, height (px, fixed), label}
 export function treemap(cfg) {
   const { items, cap, fmt, sort = true, groups = false, label = 'Heatmap' } = cfg;
   const box = h('div', { class: 'treemap', role: 'img', 'aria-label': label });
@@ -84,8 +84,9 @@ export function treemap(cfg) {
   const draw = () => {
     const W = box.clientWidth;
     if (!W) return;
-    const H = Math.round(Math.max(320, Math.min(W * (W < 640 ? 1.35 : (cfg.aspect ?? 0.6)), 760)));
+    const H = cfg.height ?? Math.round(Math.max(320, Math.min(W * (W < 640 ? 1.35 : (cfg.aspect ?? 0.6)), 760)));
     box.style.height = `${H}px`;
+    if (cfg.height) box.style.minHeight = '0';
     const kids = [];
     const pos = items.filter((d) => d.v > 0);
     if (groups) {

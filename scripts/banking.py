@@ -32,7 +32,7 @@ import ib as IB
 from common import log, http_get
 
 CACHE = os.path.join(C.ARCH, 'bank_cache.json')
-FIRST_Q = '20141231'  # one year before the ten-year window, so growth rates start on time
+FIRST_Q = '20051231'  # one year before the twenty-year window, so growth rates start on time
 START = '2005-01-01'
 FDIC = 'https://api.fdic.gov/banks/financials'
 
@@ -131,9 +131,11 @@ def build_fdic(rows):
     put('l_farmre', lambda x: g(x, 'LNREAG'))
     put('l_ci', lambda x: g(x, 'LNCI'))
     put('l_card', lambda x: g(x, 'LNCRCD'))
-    put('l_auto', lambda x: g(x, 'LNAUTO'))
+    # auto loans are reported on their own from March 2011 and loans to nonbank lenders from March 2010; before that
+    # they sit inside other consumer loans and everything else, so they are blank here, not zero
+    put('l_auto', lambda x: g(x, 'LNAUTO') or None)
     put('l_ocons', lambda x: g(x, 'LNCON') - g(x, 'LNCRCD') - g(x, 'LNAUTO'))
-    put('l_nondep', lambda x: g(x, 'LNNDEPD'))
+    put('l_nondep', lambda x: g(x, 'LNNDEPD') or None)
     put('l_other', lambda x: g(x, 'LNLSGR') - g(x, 'LNRERES') - g(x, 'LNRECONS') - g(x, 'LNREMULT') - g(x, 'LNRENRES')
         - g(x, 'LNREAG') - g(x, 'LNCI') - g(x, 'LNCON') - g(x, 'LNNDEPD'))
     put('deposits', lambda x: g(x, 'DEP'))
@@ -181,7 +183,13 @@ def build_fdic(rows):
     def ratio(name, num, den_key=None, den_fn=None, ann=True, avg_den=True):
         out = []
         for i in range(n):
+            if avg_den and i == 0:  # no earlier quarter to average with
+                out.append(None)
+                continue
             d = avg(den_key, i, den_fn) if avg_den else (den_fn(rows[i]) if den_fn else g(rows[i], den_key))
+            if den_key == 'LNCRCD' and rows[i]['REPDTE'] == '20100331':
+                # securitised cards came onto bank balance sheets on 1 January 2010, so the balance at the end of 2009 is not comparable
+                d = g(rows[i], den_key)
             v = num(rows[i]) * (4 if ann else 1)
             out.append(r(v / d * 100) if d else None)
         rt[name] = out

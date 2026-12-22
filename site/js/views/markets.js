@@ -1,7 +1,8 @@
-// Global markets: three heatmaps (US equities, Treasuries, currencies). Tile area is market size,
+// Global markets: heatmaps of US equities, world indexes, commodities and currencies (rates: worldrates.js). Tile area is market size,
 // tile colour is the move over 1 day, 3, 6 or 12 months. Index, gold and dollar history sit below.
 import { h } from '../charts.js';
 import { sectorMix } from './sectormix.js';
+import { worldRates } from './worldrates.js';
 import { load, T, fmt } from '../data.js';
 import { viewHead, section, failed, note, seg, control } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
@@ -13,21 +14,18 @@ export const SUBS = [['equities', 'Equities'], ['sectormix', 'US sector mix'], [
 
 const SHORT = { 'Consumer discretionary': 'Discretionary', 'Consumer staples': 'Staples', 'Communication services': 'Comms', 'Health care': 'Health' };
 const HZ = [['d1', '1 day'], ['m3', '3 months'], ['m6', '6 months'], ['y1', '1 year']];
-const HZ_DAYS = { m3: 91, m6: 182, y1: 365 };
 // colour scale: the move at which a tile reaches full colour
 const CAP = {
   equities: { d1: 3, m3: 15, m6: 20, y1: 30 },
   world: { d1: 3, m3: 15, m6: 20, y1: 30 },
   commodities: { d1: 3, m3: 20, m6: 30, y1: 40 },
   forex: { d1: 1, m3: 5, m6: 8, y1: 10 },
-  rates: { d1: 10, m3: 40, m6: 60, y1: 100 },
 };
 
 const LIVE = {
   equities: [['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['ndx', 'Nasdaq-100', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)]],
   world: [['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)], ['dxy', 'Dollar index', (v) => fmt.num(v, 2)]],
   commodities: [['gold', 'Gold', (v) => fmt.usd(v, 0)], ['wti', 'WTI crude', (v) => fmt.usd(v, 2)], ['brent', 'Brent crude', (v) => fmt.usd(v, 2)], ['ng', 'Henry Hub gas', (v) => fmt.usd(v, 2)]],
-  rates: [['ust13w', '3-month bill', (v) => fmt.pct(v, 2)], ['ust5y', '5-year', (v) => fmt.pct(v, 2)], ['ust10y', '10-year', (v) => fmt.pct(v, 2)], ['ust30y', '30-year', (v) => fmt.pct(v, 2)]],
   forex: [['dxy', 'Dollar index', (v) => fmt.num(v, 2)], ['gold', 'Gold', (v) => fmt.usd(v, 0)], ['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['vix', 'VIX', (v) => fmt.num(v, 2)]],
 };
 const IDX = [['spx', 'S&P 500', C.accent], ['ndx', 'Nasdaq-100', C.s1], ['n225', 'Nikkei 225', C.s3], ['kospi', 'KOSPI', C.s2]];
@@ -39,24 +37,8 @@ const r100 = { yFmt: (v) => v.toFixed(0), tipFmt: (v) => v.toFixed(1) };
 
 const sgn = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`;
 const pct = (v) => `${sgn(v, Math.abs(v) < 10 ? 2 : 1)}%`;
-const bp = (v) => `${sgn(v, 0)} bp`;
 const day = (s) => (s ? new Date(`${s}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '');
 const bn = (v) => (v >= 1000 ? `$${(v / 1000).toFixed(2)} tn` : `$${v.toFixed(0)} bn`);
-
-// change in a yield series (bp) from the reading on or before each horizon to the latest
-function yieldMoves(ser) {
-  const p = (ser || []).filter(([, v]) => v != null);
-  if (p.length < 2) return {};
-  const [ld, lv] = p[p.length - 1];
-  const out = { last: lv, asof: ld };
-  out.d1 = Math.round((lv - p[p.length - 2][1]) * 1000) / 10; out.d1_from = p[p.length - 2][0];
-  for (const [k, n] of Object.entries(HZ_DAYS)) {
-    const cut = new Date(Date.parse(`${ld}T00:00:00Z`) - n * 864e5).toISOString().slice(0, 10);
-    const b = [...p].reverse().find(([d]) => d <= cut);
-    if (b) { out[k] = Math.round((lv - b[1]) * 1000) / 10; out[`${k}_from`] = b[0]; }
-  }
-  return out;
-}
 
 function movers(items, hz, fmtV, name, [up, down] = ['Biggest gains', 'Biggest losses']) {
   const ok = items.filter((d) => d.c != null).sort((a, b) => b.c - a.c);
@@ -70,14 +52,14 @@ function movers(items, hz, fmtV, name, [up, down] = ['Biggest gains', 'Biggest l
 export async function render(root, params, ctx) {
   const { setParam } = ctx;
   const sub = SUBS.some(([k]) => k === ctx.sub) ? ctx.sub : 'equities';
-  const head = viewHead('Global markets', 'Heatmaps of the largest US stocks and sectors, world stock indexes, the Treasury curve and the main currencies against the dollar. Tile size is how big each market is; colour is how far it has moved.');
+  const head = viewHead('Global markets', 'Heatmaps of the largest US stocks and sectors, world stock indexes, 10-year government bond yields and policy rates around the world, and the main currencies against the dollar. Colour is how far each has moved.');
   head.querySelector('h1').replaceChildren('Global markets ', h('span', { class: 'beta' }, 'Beta'));
   root.append(head);
   if (sub === 'sectormix') { await sectorMix(root, params, setParam); return; }
-  let mk, macro;
+  if (sub === 'rates') { await worldRates(root, params, ctx); return; }
+  let mk;
   try {
     mk = await load('markets.json');
-    if (sub === 'rates') macro = await load('macro.json');
   } catch (e) { root.append(failed('Market data', e)); return; }
   const heat = mk.heat || {};
 
@@ -159,31 +141,20 @@ export async function render(root, params, ctx) {
         tip: [['Against the dollar', d[hz] == null ? 'n/a' : pct(d[hz])], ['Since', since(d)], ['Quote', `${d.symbol.replace('=X', '')} ${fmt.num(d.px, 4)} (${day(d.asof)})`],
           ['Daily turnover vs USD', d.vol ? `$${fmt.num(d.vol / 1000, 1)} bn` : 'n/a']],
       }));
+      // the dollar itself, quoted the usual way: up means a stronger dollar
+      const D = (heat.dollar || []).map((d) => ({
+        id: d.c, label: d.c, sub: `${fmt.num(d.px, 2)} · ${d.c === 'DXY' ? 'dollar index' : 'rupees per dollar'}`, v: 1, c: d[hz] ?? null,
+        tip: [['Move', d[hz] == null ? 'n/a' : pct(d[hz])], ['Since', since(d)], ['Last quote', `${fmt.num(d.px, 2)} (${day(d.asof)})`], ['What it is', d.name]],
+      }));
       mapBox.replaceChildren(
-        ...section('Currencies against the US dollar', `Size: average daily turnover against the dollar. Colour: change in the currency's value in dollars over ${hzName()}; green means the currency gained on the dollar.`),
+        ...(D.length ? [...section('The dollar: DXY and USD/INR', `Colour: change over ${hzName()}. Green means the dollar rose. The two tiles are the same size, because neither has a comparable turnover figure.`),
+          treemap({ items: D, sort: false, cap, fmt: pct, height: 130, label: `Heatmap of the dollar index and the dollar against the Indian rupee, coloured by ${hzName()} change` }),
+          heatKey(cap, (v) => `${sgn(v, Number.isInteger(v) ? 0 : 1)}%`, 'Dollar down', 'Dollar up')] : []),
+        ...section('Currencies against the US dollar', `Size: average daily turnover against the dollar. Colour: change in the currency's value in dollars over ${hzName()}; green means the currency gained on the dollar, the opposite way round to the two tiles above.`),
         treemap({ items, cap, fmt: pct, aspect: 0.55, label: `Heatmap of currencies against the dollar, coloured by ${hzName()} change` }),
         heatKey(cap, (v) => `${sgn(v, Number.isInteger(v) ? 0 : 1)}%`, 'Weaker vs $', 'Stronger vs $'),
         movers(items, hzName(), pct, (d) => `${d.sub} (${d.label})`),
         note(`${F.size} (${F.survey}). ${F.src} Rates quoted as dollars per unit (EUR, GBP, AUD, NZD) and as units per dollar (the rest) are both turned into the currency's value in dollars, so the colours compare. The latest rate is Yahoo Finance's last daily quote and can be from the current trading day.`));
-    } else {
-      const R = heat.rates;
-      const tens = heat.tenors || [];
-      const items = tens.map(([id, lab]) => {
-        const m = yieldMoves(macro.series?.[id]);
-        return {
-          id: lab, label: lab, sub: m.last != null ? `${m.last.toFixed(2)}%` : '', v: R?.bn?.[lab] || 0, c: m[hz] == null ? null : -m[hz],
-          tip: [['Yield change', m[hz] == null ? 'n/a' : bp(m[hz])], ['Since', m[`${hz}_from`] ? day(m[`${hz}_from`]) : ''], ['Yield', m.last != null ? `${m.last.toFixed(2)}% (${day(m.asof)})` : 'n/a'],
-            ['Outstanding', R?.bn?.[lab] ? `${bn(R.bn[lab])} (${day(R.asof)})` : 'n/a']],
-        };
-      });
-      const asof = tens.length ? yieldMoves(macro.series?.[tens[0][0]]).asof : '';
-      mapBox.replaceChildren(
-        ...section('US Treasury curve', `Size: marketable Treasuries outstanding that mature closest to each point on the curve. Colour: change in the par yield over ${hzName()}, to ${day(asof)}. Red means yields rose, so prices fell.`),
-        treemap({ items, sort: false, cap, fmt: (v) => bp(-v), aspect: 0.5, label: `Heatmap of Treasury yields, coloured by ${hzName()} change` }),
-        heatKey(cap, (v) => `${sgn(-v, 0)}`, 'Yields up (bp)', 'Yields down (bp)'),
-        movers(items, hzName(), (v) => bp(-v), (d) => `${d.label} Treasury`, ['Biggest yield falls', 'Biggest yield rises']),
-        note(`${R?.size || ''}. Outstanding: ${R?.src || 'U.S. Treasury'}, as of ${day(R?.asof)}. Yields: Treasury par yield curve (FRED, with the latest days from Treasury's daily file). For the full curve and its history, see Rates and credit.`),
-        h('p', {}, h('a', { href: '#rates?s=yields' }, 'Open the yield curve charts →')));
     }
   };
   root.append(controls(
@@ -193,7 +164,7 @@ export async function render(root, params, ctx) {
   drawMap();
 
   // history charts under Equities (indexes) and Forex (gold and the dollar)
-  if (sub === 'rates' || sub === 'world') return;
+  if (sub === 'world') return;
   const src = (k) => `${mk.meta?.[k]?.src || 'Yahoo Finance'}, daily close`;
   const blocks = [];
   const draw = (x0) => blocks.forEach(([box, specs, cols]) => box.replaceChildren(chartGrid(specs(x0), x0, cols).node));
@@ -220,11 +191,12 @@ export async function render(root, params, ctx) {
       ]));
     root.append(note('Index levels are in local-currency points: the Nikkei 225 in yen, KOSPI in won. Tokyo and Seoul close before New York opens, so their latest quote is the Asian session.'));
   } else {
-    root.append(...section('Gold and the dollar', 'Gold is priced in dollars, so a stronger dollar tends to weigh on it. For the Fed\'s broad trade-weighted dollar, see Liquidity.'), controls(rc.node),
+    root.append(...section('Gold, the dollar and the rupee', 'Gold is priced in dollars, so a stronger dollar tends to weigh on it. For the Fed\'s broad trade-weighted dollar, see Liquidity.'), controls(rc.node),
       block((x0) => [
         { title: 'Gold, $ per troy ounce', src: src('gold'), span: true, tall: true, freq: 'd', yFmt: (v) => fmt.usd(v, 0), tipFmt: (v) => fmt.usd(v, 1), series: [{ name: 'Gold, front-month futures', color: C.accent, points: pts(mk, 'gold') }] },
         { title: 'US dollar index (ICE)', src: src('dxy'), freq: 'd', yFmt: (v) => v.toFixed(0), tipFmt: (v) => v.toFixed(2), series: [{ name: 'Dollar index', color: C.s1, points: pts(mk, 'dxy') }] },
-        { title: 'Gold and the dollar, rebased to 100', src: 'Calculated from daily closes', freq: 'd', ...r100, series: [
+        { title: 'USD/INR, Indian rupees per dollar', src: src('usdinr'), freq: 'd', yFmt: (v) => v.toFixed(0), tipFmt: (v) => `₹${v.toFixed(2)}`, series: [{ name: 'Rupees per dollar', color: C.s3, points: pts(mk, 'usdinr') }] },
+        { title: 'Gold and the dollar, rebased to 100', span: true, src: 'Calculated from daily closes', freq: 'd', ...r100, series: [
           { name: 'Gold', color: C.accent, points: rebased(pts(mk, 'gold'), x0) }, { name: 'Dollar index', color: C.s1, points: rebased(pts(mk, 'dxy'), x0) }] },
       ]));
     root.append(note('Gold is the front-month COMEX futures contract (Yahoo Finance GC=F), which rolls to the next active month near expiry. The ICE dollar index weighs the dollar against six currencies, mostly the euro; the Fed\'s broad index on the Liquidity page covers 26.'));

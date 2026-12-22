@@ -182,7 +182,7 @@ function value(sm) {
 const rank = (items, k, name = (x) => x.t || x.name) => { const r = items.filter((x) => x[k] != null).sort((a, b) => b[k] - a[k]); return { best: r.slice(0, 5), worst: r.slice(-5), name, all: r }; };
 const ends = (r, k) => [...r.best, ...r.worst].filter((x, i, a) => a.indexOf(x) === i).map((x) => ({ label: r.name(x), v: x[k] }));
 export const globalmarkets = { async render(root, params, ctx) {
-  const [mk, m, live, sm, we] = await Promise.all([load('markets.json'), load('macro.json'), get('live.json', { fresh: true }), get('sector_mix.json'), get('world-energy.json')]);
+  const [mk, wr, live, sm, we] = await Promise.all([load('markets.json'), get('worldrates.json'), get('live.json', { fresh: true }), get('sector_mix.json'), get('world-energy.json')]);
   const H = mk.heat, W = rank(H.world.items, 'y1', (x) => x.t), up = W.all.filter((x) => x.y1 > 0).length;
   page(root, { title: 'Global markets', beta: true, intro: 'World stock markets, US sectors, commodities, interest rates, currencies and the oil trade: who is up, who is down, and by how much.', scene: 'globe', kicker: 'Global markets · Overview',
     head: ['The world\'s markets, ', 'side by side'], sub: `${up} of ${W.all.length} stock indexes are higher than a year ago. Scroll for the story, written from the latest closes.` });
@@ -201,10 +201,14 @@ export const globalmarkets = { async render(root, params, ctx) {
         body: [`${n} of ${C.all.length} commodities cost more than a year ago. ${C.best[0].t} rose most (${sg(C.best[0].y1)}) and ${lc(C.all[C.all.length - 1].t)} fell most (${sg(C.all[C.all.length - 1].y1)}).`,
           gold ? `Gold trades at ${fmt.usd(gold.px, 0)} an ounce, ${move(gold.y1)} on a year.` : ''],
         link: ['#markets?s=commodities', 'Commodities'], chartTitle: 'Best and worst commodities over a year, %', rows: ends(C, 'y1'), rowFmt: pct }; },
-    () => { const d2 = S(m, 'DGS2'), d10 = S(m, 'DGS10'), t = last(d10)[0], lc_ = liveCurve(m, live), a = [d2, d10].map((s) => at(s, yearBefore(lc_ ? T(lc_.date) : t))), b = lc_ ? [[0, lc_.values['2Y']], [0, lc_.values['10Y']]] : [last(d2), last(d10)], mv = [(b[0][1] - a[0][1]) * 100, (b[1][1] - a[1][1]) * 100], k = curveMove(...mv);
-      return { kicker: 'Rates', title: mv[1] > 25 ? 'US borrowing costs are higher' : mv[1] < -25 ? 'US borrowing costs are lower' : 'US long rates are little changed',
-        body: [`US yields set the price of money for the world. The 10-year is at ${pc(b[1][1], 2)}, ${mv[1] >= 0 ? 'up' : 'down'} ${Math.abs(mv[1]).toFixed(0)} basis points on a year, and the 2-year at ${pc(b[0][1], 2)}, ${mv[0] >= 0 ? 'up' : 'down'} ${Math.abs(mv[0]).toFixed(0)}: ${k.article} ${k.name}.`],
-        link: ['#markets?s=rates', 'Rates'], chartTitle: 'US Treasury yields, %', chart: { freq: 'd', x0: yearsAgo(5), yFmt: (v) => `${v.toFixed(0)}%`, tipFmt: (v) => pc(v, 2), series: [{ name: '10-year', color: A, points: d10 }, { name: '2-year', color: B, points: d2 }] } }; },
+    () => { if (!wr) return null;
+      const ks = ['US', 'GB', 'DE', 'JP', 'IN'], mv = Object.entries(wr.yields).map(([k, y]) => ({ k, n: y.name, ...yieldMoves(y) })), g = (k) => mv.find((x) => x.k === k), n = mv.filter((x) => x.y1 > 0).length, top = mv.slice().sort((a, b) => b.y1 - a.y1)[0];
+      const P = Object.values(wr.policy).map((p) => { const s = p.steps, old = s.filter(([d]) => T(d) <= Date.now() - Y).pop(); return old ? s[s.length - 1][1] - old[1] : 0; }), hi = P.filter((x) => x > 0).length, lo = P.filter((x) => x < 0).length;
+      const the = (x) => (/^(United|Euro)/.test(x) ? `the ${x.replace('Euro', 'euro')}` : x);
+      return { kicker: 'Rates', title: n > mv.length * 0.7 ? 'Governments pay more to borrow' : n < mv.length * 0.3 ? 'Governments pay less to borrow' : 'Government borrowing costs are split',
+        body: [`10-year yields are higher than a year ago in ${n} of ${mv.length} markets, with the largest move in ${the(top.n)} (${top.y1 >= 0 ? '+' : '−'}${Math.abs(top.y1).toFixed(0)} basis points). The US pays ${pc(g('US').last, 2)}, Germany ${pc(g('DE').last, 2)}, Japan ${pc(g('JP').last, 2)} and India ${pc(g('IN').last, 2)}.`,
+          `Of ${P.length} central banks, ${hi} have a higher policy rate than a year ago and ${lo} a lower one.`],
+        link: ['#markets?s=rates', 'Rates'], chartTitle: '10-year government bond yields, %', chart: { freq: 'd', x0: yearsAgo(10), yFmt: (v) => `${v.toFixed(0)}%`, tipFmt: (v) => pc(v, 2), series: ks.map((k, i) => ({ name: wr.yields[k].name, color: [A, G, B, D, 'var(--ind-prof)'][i], points: wr.yields[k].points.map(([d, v]) => [T(d), v]) })) } }; },
     () => { const F = rank(H.forex.items, 'y1', (x) => x.name), n = F.all.filter((x) => x.y1 > 0).length, dx = (mk.series.dxy || []).map(([d, v]) => [T(d), v]), l = last(dx), c = (l[1] / at(dx, l[0] - Y)[1] - 1) * 100;
       return { kicker: 'Currencies', title: c > 2 ? 'The dollar is stronger' : c < -2 ? 'The dollar is weaker' : 'The dollar is steady',
         body: [`The dollar index is at ${l[1].toFixed(1)}, ${move(c)} on a year. ${n} of ${F.all.length} currencies gained against the dollar.`,
@@ -215,7 +219,7 @@ export const globalmarkets = { async render(root, params, ctx) {
       return { kicker: 'Oil trade', title: `${N[im[0][0]]} buys ${pc((im[0][1] / C[y].total) * 100, 0)} of the crude that crosses borders`, body: [`In ${y}, ${list(ex.slice(0, 3).map(([c]) => N[c]))} sold the most crude; ${list(im.slice(0, 3).map(([c]) => N[c]))} bought the most.`, 'The map shows every large flow, year by year.'],
         link: ['#worldtrade', 'Global trade'], chartTitle: 'Crude oil bought from abroad, million tonnes', chart: { freq: 'y', zero: true, yFmt: (v) => v.toFixed(0), tipFmt: (v) => `${v.toFixed(0)} Mt`, series: im.slice(0, 4).map(([c], i) => ({ name: N[c], color: cols[i], points: ys.map((q) => [Date.UTC(+q, 6, 1), C[q].imports[c] || 0]) })) } }; }]));
   root.append(...pageCards([['#markets?s=equities', 'Equities', 'Heatmap of the largest US stocks and the 11 sectors'], ['#markets?s=sectormix', 'US sector mix', 'Market value, revenue and profit by sector since 2015'], ['#markets?s=world', 'World indexes', 'Thirty stock indexes on one map'],
-    ['#markets?s=commodities', 'Commodities', 'Energy, metals and farm futures'], ['#markets?s=rates', 'Rates', 'The Treasury market by maturity'], ['#markets?s=forex', 'Forex', 'Nineteen currencies against the dollar'], ['#worldtrade', 'Global trade', 'Oil and gas flows on a map, and goods trade for 70 countries']]));
+    ['#markets?s=commodities', 'Commodities', 'Energy, metals and farm futures'], ['#markets?s=rates', 'Rates', '10-year yields and policy rates around the world'], ['#markets?s=forex', 'Forex', 'The dollar index, USD/INR and 19 currencies'], ['#worldtrade', 'Global trade', 'Oil and gas flows on a map, and goods trade for 70 countries']]));
 } };
 
 // ---------------------------------------------------------------- Industries

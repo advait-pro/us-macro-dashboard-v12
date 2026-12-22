@@ -1,0 +1,6 @@
+[
+  {"area": "IN", "date": "2026-12-04", "rate": 6.0, "note": "Reserve Bank of India raised the repo rate by 0.50 point", "url": "https://taxguru.in/rbi/rbi-raises-repo-rate-6-percent-december-2026-mpc-meeting.html"},
+  {"area": "ID", "date": "2026-12-16", "rate": 6.25, "note": "Bank Indonesia raised the BI-Rate by 0.25 point", "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/default.aspx"},
+  {"area": "JP", "date": "2026-12-21", "rate": 1.5, "note": "Bank of Japan raised its guideline rate by 0.25 point, decided on 18 December", "url": "https://jen.jiji.com/business/economy/2026121800671/"},
+  {"area": "XM", "date": "2026-12-23", "rate": 2.75, "note": "European Central Bank raised the deposit rate by 0.25 point, decided on 17 December", "url": "https://stockanalysis.com/news/ecb-raises-rates-december-2026/"}
+]

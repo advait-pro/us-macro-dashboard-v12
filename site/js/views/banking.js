@@ -2,7 +2,7 @@
 // asset quality and mortgages, from call reports and the main public statistical releases.
 import { h, legend, legendHighlight, countUp } from '../charts.js';
 import { barChart } from '../bars.js';
-import { load, T, yoy, last, at, fmt } from '../data.js';
+import { load, T, yoy, last, at, fmt, startOf } from '../data.js';
 import { viewHead, section, failed, panel, panels, readingCell, note, table, seg, control, select } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
 import { chartGrid } from './grid.js';
@@ -151,9 +151,18 @@ const nearest = (pts, t) => { // the observation closest in time, within about a
   for (const p of pts) if (!best || Math.abs(p[0] - t) < Math.abs(best[0] - t)) best = p;
   return best && Math.abs(best[0] - t) < 50 * 864e5 ? best[1] : null;
 };
+// the first date a chart has anything to show
+const firstOf = (spec) => Math.min(...spec.series.filter((x) => x.points?.length).map((x) => x.points[0][0]));
+const RANGE_YEARS = [['3Y', 3], ['5Y', 5], ['10Y', 10], ['20Y', 20]];
 function grid(root, ctx, specs, def = '10Y') {
   const gs = [];
-  const rc = rangeControl(ctx.params, ctx.setParam, (x0) => gs.forEach((g) => g.draw(x0)), def, [['3Y', '3Y'], ['5Y', '5Y'], ['10Y', '10Y'], ['20Y', '20Y']]);
+  // offer a range only when at least half of the page's charts have data that far back; a chart that starts
+  // later begins at its own first date and says so
+  const firsts = specs.map(firstOf), slack = 120 * 864e5;
+  const opts = RANGE_YEARS.filter(([k]) => firsts.filter((t) => t <= startOf(k) + slack).length >= firsts.length / 2).map(([k]) => [k, k]);
+  if (opts.length < 3) opts.push(['Max', `Since ${new Date(Math.min(...firsts)).getUTCFullYear()}`]);
+  specs = specs.map((s, i) => ({ ...s, minX: s.minX ?? firsts[i], src: firsts[i] > startOf('20Y') + 366 * 864e5 && opts.some(([k]) => k === '20Y') ? `${s.src} · from ${fmt.month(firsts[i])}` : s.src }));
+  const rc = rangeControl(ctx.params, ctx.setParam, (x0) => gs.forEach((g) => g.draw(x0)), def, opts);
   root.append(controls(rc.node));
   const g = chartGrid(specs, rc.x0);
   gs.push(g);
@@ -188,6 +197,13 @@ function mixTable(ctx, types, totalKey) {
     { label: 'Share of 10-yr growth', num: true, get: (x) => (x.contrib == null ? 'n/a' : pc(0)(x.contrib)) },
   ], rows.sort((a, b2) => b2.v - a.v));
   return { tbl, rows, y10, yN };
+}
+
+// each type's share of the total, as a chart stacked to 100% (calculated)
+function shareSpec(ctx, title, types) {
+  const { f, tq } = ctx, tot = tq.map((_, i) => types.reduce((a, [k]) => a + (f.lv[k][i] || 0), 0));
+  return { title, src: `${SRC.fdic} · Calculated`, span: true, tall: true, freq: 'q', yFmt: pc(0), tipFmt: pc(1), legend: true,
+    series: types.map(([k, name], i) => ({ name, color: P[i], type: 'bar', stack: true, points: tq.map((t, j) => [t, f.lv[k][j] == null ? null : (f.lv[k][j] / tot[j]) * 100]).filter((p) => p[1] != null) })) };
 }
 
 // ---------------------------------------------------------------- snapshot
@@ -241,15 +257,17 @@ function loans(root, ctx) {
   const specs = [
     { title: 'Loans by type, $ trillions', src: SRC.fdic, span: true, tall: true, freq: 'q', yFmt: tn(0), tipFmt: tn(2), legend: true,
       series: LOAN_TYPES.map(([k, name], i) => ({ name, color: P[i], type: 'bar', stack: true, points: q(k) })) },
+    shareSpec(ctx, 'Loans by type, % of all loans', LOAN_TYPES),
     { title: 'Loan growth, % over a year', src: `${SRC.fdic}; ${SRC.h8}`, freq: 'q', yFmt: pc(0), tipFmt: pc(1), zero: true, series: [
       { name: 'All insured banks (quarterly)', color: C.s1, type: 'bar', points: yoy(loansQ) },
       { name: 'Commercial banks, H.8 (monthly)', color: C.accent, points: yoy(fr('h8_loans')) }] },
     { title: 'Growth by type, % over a year (H.8, monthly)', src: SRC.h8, freq: 'm', yFmt: pc(0), tipFmt: pc(1), zero: true, series: [
       { name: 'Business (C&I)', color: P[2], points: yoy(fr('h8_ci')) }, { name: 'Commercial real estate', color: P[1], points: yoy(fr('h8_cre')) },
-      { name: 'Residential (closed-end)', color: P[0], points: yoy(fr('h8_resid')) }, { name: 'Credit cards', color: P[4], points: yoy(fr('h8_card')) },
+      { name: 'Residential (closed-end)', color: P[0], points: yoy(fr('h8_resid')) }, { name: 'Credit cards', color: P[4], points: yoy(fr('h8_card')).filter(([t]) => t < Date.UTC(2010, 2, 1) || t > Date.UTC(2011, 2, 31)) },
       { name: 'Auto', color: P[5], points: yoy(fr('h8_auto')) }, { name: 'Nonbank financial firms', color: P[3], points: yoy(fr('h8_nondep')) }] },
   ];
   const g = grid(root, ctx, specs);
+  root.append(note('Banks have reported car loans on their own only since March 2011 and loans to nonbank financial firms since March 2010. Before that they are inside "Other consumer loans" and "Everything else". Credit cards jump in March 2010 because an accounting change brought about $300 billion of securitised card loans back onto banks\' books. That also lifts total loan growth in the year to March 2011, and card growth is left blank for that year. H.8 is the Federal Reserve\'s weekly survey of what commercial banks own and owe, published through FRED, the St. Louis Fed\'s database; "Business (C&I)" is commercial and industrial loans, which banks make to companies for uses other than property. In the H.8, car loans and loans to nonbanks start in 2015.'));
   const mix = mixTable(ctx, LOAN_TYPES, 'loans');
   const contrib = panel(`Where ten years of loan growth went, ${mix.y10} to ${mix.yN}`, SRC.fdic);
   const sorted = mix.rows.slice().sort((a, b2) => b2.contrib - a.contrib);
@@ -279,6 +297,7 @@ function deposits(root, ctx) {
   const g = grid(root, ctx, [
     { title: 'Deposits by type, $ trillions', src: SRC.fdic, span: true, tall: true, freq: 'q', yFmt: tn(0), tipFmt: tn(2), legend: true,
       series: DEP_TYPES.map(([k, name], i) => ({ name, color: P[i], type: 'bar', stack: true, points: q(k) })) },
+    shareSpec(ctx, 'Deposits by type, % of all deposits', DEP_TYPES),
     { title: 'Deposit growth, % over a year', src: `${SRC.fdic}; ${SRC.h8}`, freq: 'q', yFmt: pc(0), tipFmt: pc(1), zero: true, series: [
       { name: 'All insured banks (quarterly)', color: C.s1, type: 'bar', points: yoy(q('deposits')) },
       { name: 'Commercial banks, H.8 (monthly)', color: C.accent, points: yoy(fr('h8_dep')) }] },
@@ -297,7 +316,7 @@ function deposits(root, ctx) {
       { name: 'Uninsured', color: C.s1, points: r('unins_share') },
       { name: 'Brokered', color: C.accent, points: ctx.tq.map((t, i) => [t, (f.lv.d_bro[i] / f.lv.deposits[i]) * 100]) }] },
   ]);
-  root.append(note('The incremental ratio compares the change in loans with the change in deposits over the same four quarters. Above 100 means lending grew faster than deposits; when deposits fell or grew by less than 2% over the year (2022 to 2023) the ratio has no useful meaning and is left blank; the chart beside it shows the two changes instead. The jump in checking (transaction) deposits in 2020 and 2021 is partly a relabelling: the Fed dropped the six-a-month limit on savings withdrawals in April 2020, and many banks then reported savings accounts as transaction accounts.'));
+  root.append(note('The incremental ratio compares the change in loans with the change in deposits over the same four quarters. Above 100 means lending grew faster than deposits; when deposits fell or grew by less than 2% over the year (2022 to 2023) the ratio has no useful meaning and is left blank; the chart beside it shows the two changes instead. The jump in checking (transaction) deposits in 2020 and 2021 is partly a relabelling: the Fed dropped the six-a-month limit on savings withdrawals in April 2020, and many banks then reported savings accounts as transaction accounts. The uninsured share drops in 2009, when banks began reporting against the higher $250,000 insurance limit, and again from late 2010 to the end of 2012, when interest-free accounts had unlimited insurance.'));
   const mix = mixTable(ctx, DEP_TYPES, 'deposits');
   root.append(...section('The deposit base, then and now', 'Domestic deposits by account type, plus deposits held in banks\' foreign offices.', panels(1, h('section', { class: 'panel' }, mix.tbl))));
   void g;
@@ -314,19 +333,23 @@ function pricing(root, ctx) {
     cell('Yield on all earning assets', ea, { f: pc(2) }),
     cell('Cost of interest-bearing deposits', dc, { f: pc(2) }),
     cell('Cost of all interest-bearing funding', fc, { f: pc(2) })));
-  // deposit beta: how much of the Fed's moves reached deposit costs
-  const tAt = (y, qn) => Date.UTC(y, qn * 3 - 1, 30);
-  const v = (pts, t) => nearest(pts, t);
-  const t0 = tAt(2021, 4), tPk = ffQ.reduce((a, p) => (p[1] > a[1] ? p : a), ffQ[0])[0];
-  const tN = last(dc)[0];
-  const beta = (pts, a, b2) => { const dF = v(ffQ, b2) - v(ffQ, a); return dF ? ((v(pts, b2) - v(pts, a)) / dF) * 100 : null; };
-  const betaUp = beta(dc, t0, tPk), betaDn = tN > tPk ? beta(dc, tPk, tN) : null;
-  const lyUp = beta(ly, t0, tPk);
-  root.append(...section('How much of the Fed\'s moves reached banks', 'A "beta" is the change in a bank rate as a share of the change in the Fed funds rate over the same quarters.',
-    panels(3,
-      readingCell({ label: `Deposit beta, rate rises (Q4 2021 to ${yrQ(tPk)})`, value: betaUp == null ? 'n/a' : pc(0)(betaUp), when: `deposit cost ${sg(2)(v(dc, tPk) - v(dc, t0))} pts, Fed funds ${sg(2)(v(ffQ, tPk) - v(ffQ, t0))} pts` }),
-      readingCell({ label: `Loan-yield beta, rate rises`, value: lyUp == null ? 'n/a' : pc(0)(lyUp), when: `loan yield ${sg(2)(v(ly, tPk) - v(ly, t0))} pts` }),
-      readingCell({ label: `Deposit beta since the peak (${yrQ(tPk)} to ${yrQ(tN)})`, value: betaDn == null ? 'n/a' : pc(0)(betaDn), when: betaDn == null ? '' : `deposit cost ${sg(2)(v(dc, tN) - v(dc, tPk))} pts, Fed funds ${sg(2)(v(ffQ, tN) - v(ffQ, tPk))} pts` }))));
+  // betas: how much of a change in the Fed funds rate reached what banks charge and pay, over fixed periods to the latest quarter
+  const tN = last(dc)[0], yq = new Date(tN), qEnd = (y, m) => Date.UTC(y, m + 1, 0);
+  const span = (a, b2, label) => {
+    const d = (pts) => nearest(pts, b2) - nearest(pts, a), ff = d(ffQ), dd = d(dc), dl = d(ly);
+    const beta = (x) => (Math.abs(ff) >= 0.25 ? pc(0)((x / ff) * 100) : 'n/a');
+    return { label, from: a, to: b2, ff, dd, dl, bd: beta(dd), bl: beta(dl) };
+  };
+  const peak = ffQ.filter((p) => p[0] > Date.UTC(2021, 11, 1)).reduce((a, p) => (p[1] > a[1] ? p : a))[0];
+  const rows = [...[1, 3, 5, 10].map((n) => span(qEnd(yq.getUTCFullYear() - n, yq.getUTCMonth()), tN, `${n} year${n > 1 ? 's' : ''}`)), span(Date.UTC(2021, 11, 31), peak, 'While the Fed raised rates')];
+  const pts2 = (x) => `${sg(2)(x)} pts`, r1 = rows[0];
+  root.append(...section('How much of the Fed\'s moves reached banks', `Beta is the change in a bank rate as a share of the change in the Fed funds rate over the same period. Over the past year the Fed funds rate moved ${pts2(r1.ff)} and the rate banks pay on deposits ${pts2(r1.dd)}${r1.bd === 'n/a' ? '' : `, a deposit beta of ${r1.bd}`}.`,
+    panels(1, h('section', { class: 'panel' }, table([
+      { label: 'Period', get: (x) => x.label }, { label: 'Quarters', get: (x) => `${yrQ(x.from)} to ${yrQ(x.to)}` },
+      { label: 'Deposit beta', num: true, get: (x) => h('strong', {}, x.bd) }, { label: 'Loan beta', num: true, get: (x) => h('strong', {}, x.bl) },
+      { label: 'Fed funds', num: true, get: (x) => pts2(x.ff) }, { label: 'Deposit cost', num: true, get: (x) => pts2(x.dd) }, { label: 'Loan yield', num: true, get: (x) => pts2(x.dl) },
+    ], rows)))));
+  root.append(note('Deposit cost is what banks pay on interest-bearing deposits; loan yield is what they earn on all loans. Only the first and last quarters of each period count, so a period that starts near zero rates and one that starts at the peak give different betas. Loan betas are low over short periods because many loans, such as fixed-rate mortgages, keep the rate they were made at. If the Fed funds rate moved less than a quarter point, the beta has no useful meaning and is left blank.'));
   const g = grid(root, ctx, [
     { title: 'What banks earn and pay, % a year', src: `${SRC.fdic}; Fed funds via FRED`, span: true, tall: true, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: [
       { name: 'Yield on loans', color: C.s1, points: ly }, { name: 'Yield on earning assets', color: P[1], points: ea },
@@ -392,6 +415,13 @@ function rates(root, ctx) {
       { name: 'Fed funds minus national savings rate', color: C.accent, points: gap }] },
   ], '5Y');
   void g;
+  const gN = last(gap), at10k = gN ? Math.round(gN[1] * 10) * 10 : 0;
+  if (gN) root.append(...section('Why the gap matters', null, bullet([
+    'The Fed funds rate is what banks charge each other to lend spare cash overnight. The Federal Reserve steers it, and most other short-term rates follow it.',
+    'Banks earn close to it on cash they keep at the Fed. Money market funds and Treasury bills pay savers close to it. Most savings accounts do not.',
+    `The gap is roughly what a saver gives up by leaving money in an average savings account. At ${gN[1].toFixed(2)} points (${fmt.month(gN[0])}) that is about $${at10k} a year on $10,000, before tax.`,
+    'For banks the same gap is income: the wider it is, the cheaper savings deposits are next to other ways of raising money.',
+  ])));
   const ladder = panel('Deposit rates now and a year earlier', SRC.nr);
   const now = Object.fromEntries(P2.map(([k, name]) => [name, last(fr(k))?.[1]]));
   const yr = Object.fromEntries(P2.map(([k, name]) => { const s = fr(k); const l = last(s); return [name, l ? nearest(s, l[0] - 365 * 864e5) : null]; }));
@@ -409,7 +439,7 @@ function cards(root, ctx) {
   const T1 = (v) => `$${v.toFixed(2)}T`;
   root.append(panels(4,
     cell('Credit card balances (all lenders)', ny('debt', 'Credit Card'), { f: T1, chg: 'pct' }),
-    cell('Revolving consumer credit (G.19)', fr('revol', 1e-6), { f: T1, chg: 'pct', when: 'm' }),
+    cell('Revolving credit: cards, overdrafts and credit lines (G.19)', fr('revol', 1e-6), { f: T1, chg: 'pct', when: 'm' }),
     cell('Credit card limits', lim, { f: T1, chg: 'pct' }),
     cell('Utilization: balances / limits', util, { f: pc(1), dec: 1 }),
     cell('Interest rate, accounts paying interest (G.19)', fr('apr_int'), { f: pc(2), when: 'q' }),
@@ -419,7 +449,7 @@ function cards(root, ctx) {
   const specs = [
     { title: 'Card balances, $ trillions', src: `${SRC.nyfed}; ${SRC.g19}; ${SRC.h8}`, freq: 'q', yFmt: (x) => `$${x.toFixed(1)}T`, tipFmt: T1, series: [
       { name: 'Credit card debt, all lenders (NY Fed)', color: C.s1, points: ny('debt', 'Credit Card') },
-      { name: 'Revolving credit incl. securitised (G.19)', color: C.accent, points: fr('revol', 1e-6) },
+      { name: 'Revolving credit: cards, overdrafts and lines (G.19)', color: C.accent, points: fr('revol', 1e-6) },
       { name: 'Card loans on bank books (H.8)', color: P[1], points: fr('h8_card', 1e-3) }] },
     { title: 'Limits, balances and utilization', src: SRC.nyfed, freq: 'q', yFmt: (x) => `$${x.toFixed(0)}T`, tipFmt: T1, y2Fmt: pc(0), series: [
       { name: 'Credit limit', color: C.ref, type: 'bar', points: lim }, { name: 'Balance', color: C.s1, type: 'bar', points: bal },
@@ -458,7 +488,7 @@ function cards(root, ctx) {
   barChart(fees.body, { cats: ['Interest charged', 'All fees', 'Late fees'], series: [
     { name: '2022', color: C.ref, values: { 'Interest charged': cr.interest?.['2022'], 'All fees': cr.fees?.['2022'] } },
     { name: '2024', color: C.s1, values: { 'Interest charged': cr.interest?.['2024'], 'All fees': cr.fees?.['2024'], 'Late fees': cr.late_fees?.['2024'] } }], yFmt: bn(0), label: 'Card interest and fees' });
-  root.append(note('Balance measures differ: the New York Fed counts all card debt on credit files, the G.19 adds cards that banks have securitised, and the H.8 counts card loans that commercial banks hold. The New York Fed figures are not seasonally adjusted. The Philadelphia Fed data cover the largest banks that report to the Fed\'s stress tests, most of the card market. The CFPB indexes are relative to the average of their first years.'));
+  root.append(note('Balance measures differ: the New York Fed counts only credit card balances, from a sample of people\'s credit files. Revolving credit (G.19) is higher because it is mostly cards but also takes in other open-ended borrowing such as overdrafts and personal credit lines, and it is built from lenders\' reports and adjusted for the season. The H.8 counts card loans that commercial banks hold. The New York Fed figures are not seasonally adjusted. The Philadelphia Fed data cover the largest banks that report to the Fed\'s stress tests, most of the card market. The CFPB indexes are relative to the average of their first years.'));
 }
 
 // ---------------------------------------------------------------- asset quality

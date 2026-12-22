@@ -38,7 +38,9 @@ UNCOVERED = [
     ('Oil and gas', 'Regional groupings of trade partners', 'the groups are defined by this site; country figures add up to the EIA total, which is checked'),
     ('Oil and gas', 'Pennsylvania well totals', 'the state publishes wells, not a statewide unconventional total by month'),
     ('Banking', 'Incremental loan-to-deposit ratio', 'defined by this site; its loan and deposit inputs are checked'),
+    ('Banking', 'Deposit and loan betas', 'every analyst picks different dates and rates; the deposit cost, loan yield and Fed funds rate behind them are published or checked'),
     ('Banking', 'Big-five fee shares', 'shares of five banks chosen by this site; each bank\'s fee total is checked'),
+    ('World rates', 'Policy rate decisions added by hand', 'newer than the BIS file; each carries its source on the page and gives way to the BIS figure when it arrives'),
     ('Global markets', 'Lines rebased to 100', 'plain rescaling of prices; the price changes are checked'),
     ('Stories', 'Differences and extremes quoted in the text', 'taken from series on the site by code; the calculated series behind them (growth rates, spreads, state shares) are checked'),
     ('Global trade', 'Balance with a single partner', 'sellers and buyers record different countries for goods that pass through, so official balances differ too; exports, imports and their sum are checked'),
@@ -391,12 +393,13 @@ def banking():
     yield fdic_own
     for k, sid, nm, tol in (('nim', 'USNIM', 'Net interest margin, full years', 0.25), ('roa', 'USROA', 'Return on assets, full years', 0.12), ('roe', 'USROE', 'Return on equity, full years', 1.0)):
         def hist(k=k, sid=sid, nm=nm, tol=tol):
+            # from 2012: before that our totals include large savings institutions, which the FFIEC leaves out
             # the FFIEC ratio runs from January, so its fourth quarter is the whole year: compare it with our four-quarter average
             q = {d[:4]: v for d, v in fred(sid).items() if d[5:7] == '10'}
             by = {}
             for d, v in R(k).items():
                 by.setdefault(d[:4], []).append(v)
-            series('Banking', nm, {y: sum(v) / 4 for y, v in by.items() if len(v) == 4}, q, f'Federal bank examiners (FFIEC) via FRED ({sid}), to 2020', 1, tol, n=20)
+            series('Banking', nm, {y: sum(v) / 4 for y, v in by.items() if len(v) == 4 and y >= '2012'}, q, f'Federal bank examiners (FFIEC) via FRED ({sid}), to 2020', 1, tol, n=20)
         yield hist
 
     def ib():
@@ -617,13 +620,6 @@ def markets():
                 add('Global markets', f'{x["name"]}: market value against its reported public float', x['cap'], f, f'The company\'s 10-K, {y}', 1, 2.0, '$bn', H['equities']['asof'], True, note='dates differ and float leaves out insiders; this catches errors of scale')
     yield caps
 
-    def treasuries():
-        r = json.loads(get('https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_1?sort=-record_date&page%5Bsize%5D=60').decode())['data']
-        day = H['rates']['asof']
-        th = sum(float(x['total_mil_amt']) / 1000 for x in r if x['record_date'] == day and x.get('security_type_desc') == 'Marketable' and x.get('security_class_desc') in ('Bills', 'Notes', 'Bonds'))
-        add('Global markets', 'Treasury bills, notes and bonds, all maturities', sum(H['rates']['bn'].values()), th or None, 'Treasury, published total', 2, 0.02, '$bn', day, True)
-    yield treasuries
-
     def commodities():
         X = {x['symbol']: x for x in H['commodities']['items']}
         now = C.now_utc().date().isoformat()
@@ -642,6 +638,43 @@ def markets():
             th = {str(d)[:7]: v for d, v in dict(fred('PCOCOUSDM')).items()}
             add('Global markets', 'Cocoa: price a year ago', x['px'] / (1 + x['y1'] / 100), th.get(day[:7]), 'IMF monthly average cocoa price (PCOCOUSDM)', 1, 0.12, '$/tonne', day, True, note='one futures contract against a month\'s average')
     yield cocoa
+
+
+def world_rates():
+    W = J('worldrates.json')
+    if not W:
+        return
+    monthly = {'US': 'United States', 'DE': 'Germany', 'GB': 'United Kingdom', 'JP': 'Japan', 'CA': 'Canada', 'AU': 'Australia'}
+    for a, nm in monthly.items():
+        def avg(a=a, nm=nm):
+            by = {}
+            for d, v in C.read_series(f'WORLD10Y_{a}').items():
+                by.setdefault(d.isoformat()[:7] + '-01', []).append(v)
+            end = a == 'JP'  # the OECD's figure for Japan is the last of the month, not an average
+            series('World rates', f'{nm}: 10-year yield, {"last" if end else "average"} of the month', {d: v[-1] if end else sum(v) / len(v) for d, v in list(by.items())[1:-1]}, fred(f'IRLTLT01{a}M156N', start='2015-12-01'),
+                   f'OECD via FRED (IRLTLT01{a}M156N)', 1, 0.2, n=132, note='the OECD may use a different benchmark bond')
+        yield avg
+
+    def on(a):
+        steps, out, r = W['policy'][a]['steps'], {}, None
+        day, end = dt.date.fromisoformat(steps[0][0]), dt.date.fromisoformat(W['policy'][a]['asof'])
+        ch = dict(steps)
+        while day <= end:
+            r = ch.get(day.isoformat(), r)
+            out[day.isoformat()] = r
+            day += dt.timedelta(days=1)
+        return out
+
+    def fed_target():
+        up, lo = fred('DFEDTARU', start='2015-12-01'), fred('DFEDTARL', start='2015-12-01')
+        # the BIS dates a change to the day of the decision or the day after, so compare month ends
+        ends = lambda s: {d: v for d, v in s.items() if d[8:] == '28'}  # noqa: E731
+        series('World rates', 'Fed policy rate (middle of the target range)', ends(on('US')), ends({d: (up[d] + lo[d]) / 2 for d in up if d in lo}), 'Federal Reserve via FRED (DFEDTARU, DFEDTARL)', 2, 0.001, n=200)
+    yield fed_target
+
+    def ecb_rate():
+        series('World rates', 'ECB deposit facility rate', on('XM'), fred('ECBDFR', start='2015-12-01'), 'ECB via FRED (ECBDFR)', 2, 0.001, n=5000)
+    yield ecb_rate
 
 
 # ------------------------------------------------------------------ energy
@@ -757,7 +790,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (industry, ()), (sector_mix, ()), (markets, ()), (energy, ()), (world_trade, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (energy, ()), (world_trade, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

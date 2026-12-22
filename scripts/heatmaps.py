@@ -9,6 +9,7 @@ Everything here is public data:
     turnover survey (Federal Reserve Bank of New York)
 Sector groupings of the stocks are assigned by this site, not taken from a licensed classification.
 """
+import functools
 import datetime as dt
 import io
 import json
@@ -165,11 +166,6 @@ COMMODITIES = [
 CONTRACTS = {'CC=F': ('CC', 'NYB', {3: 'H', 5: 'K', 7: 'N', 9: 'U', 12: 'Z'})}
 THIN = {'ALI=F', 'TIO=F', 'PL=F', 'PA=F'}
 
-# Treasury par-curve tenor (FRED id) and its remaining-maturity bucket in years
-TENORS = [('DGS1MO', '1M', 1 / 12), ('DGS3MO', '3M', .25), ('DGS6MO', '6M', .5), ('DGS1', '1Y', 1),
-          ('DGS2', '2Y', 2), ('DGS3', '3Y', 3), ('DGS5', '5Y', 5), ('DGS7', '7Y', 7),
-          ('DGS10', '10Y', 10), ('DGS20', '20Y', 20), ('DGS30', '30Y', 30)]
-
 HORIZONS = [('d1', 1), ('m3', 91), ('m6', 182), ('y1', 365)]
 
 
@@ -178,6 +174,7 @@ def _sec(url):
                                  headers={'User-Agent': SEC_UA, 'Accept-Encoding': 'identity'}))
 
 
+@functools.lru_cache(maxsize=None)  # a symbol used twice shows the same price in both places
 def closes(sym, rng='2y', vol=False):
     url = f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range={rng}&interval=1d'
     r = C.get_json(url, tries=3, timeout=30)['chart']['result'][0]
@@ -366,37 +363,19 @@ def fx_turnover(prev):
         return {i['c']: i.get('vol') for i in p.get('items', [])}, p.get('survey', 'FX Committee turnover survey')
 
 
-def treasury_buckets(prev):
-    """Marketable nominal Treasuries outstanding (bills, notes, bonds), USD bn, by nearest par-curve tenor."""
-    try:
-        api = 'https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_3_market'
-        last = C.get_json(api + '?sort=-record_date&page%5Bsize%5D=1&fields=record_date')['data'][0]['record_date']
-        rows = C.get_json(api + f'?filter=record_date:eq:{last}&page%5Bsize%5D=10000'
-                          '&fields=security_class1_desc,security_class2_desc,maturity_date,outstanding_amt')['data']
-        asof = dt.date.fromisoformat(last)
-        out = {lab: 0.0 for _, lab, _ in TENORS}
-        for r in rows:
-            if r['security_class1_desc'] not in ('Bills Maturity Value', 'Notes', 'Bonds'):
-                continue
-            if not re.fullmatch(r'[0-9A-Z]{9}', r['security_class2_desc'] or ''):
-                continue
-            try:
-                amt = float(r['outstanding_amt'])
-                yrs = (dt.date.fromisoformat(r['maturity_date']) - asof).days / 365.25
-            except (TypeError, ValueError):
-                continue
-            if yrs <= 0:
-                continue
-            lab = min(TENORS, key=lambda t: abs(t[2] - yrs))[1]
-            out[lab] += amt / 1000
-        out = {k: round(v, 1) for k, v in out.items()}
-        C.log('Heatmap', 'Treasury buckets', 'ok', f'{last}, {round(sum(out.values()) / 1000, 2)} tn')
-        return {'asof': last, 'bn': out,
-                'size': 'Marketable Treasury bills, notes and bonds outstanding, grouped by remaining maturity to the nearest curve point (TIPS and floating-rate notes excluded)',
-                'src': 'Monthly Statement of the Public Debt, table 3, U.S. Treasury Fiscal Data'}
-    except Exception as e:
-        C.log('Heatmap', 'Treasury buckets', 'FAILED', f'{type(e).__name__}: {e}')
-        return (prev or {}) or None
+def dollar(prev):
+    """The dollar itself: the ICE dollar index, and rupees per dollar. Up means a stronger dollar."""
+    pc = {i['c']: i for i in prev or []}
+    out = []
+    for c, name, sym in (('DXY', 'US dollar index (ICE)', 'DX-Y.NYB'), ('USD/INR', 'Indian rupees per US dollar', 'INR=X')):
+        try:
+            pts = closes(sym)
+            out.append({'c': c, 'name': name, 'symbol': sym, 'px': round(pts[-1][1], 4), 'asof': pts[-1][0], **changes(pts)})
+        except Exception as e:
+            if c in pc:
+                out.append(pc[c])
+            C.log('Heatmap', c, 'FAILED', f'{type(e).__name__}: {e}')
+    return out
 
 
 def world(prev):
@@ -485,4 +464,4 @@ def build(prev):
     return {'equities': equities(prev.get('equities')), 'forex': fx(prev.get('forex')),
             'world': world(prev.get('world')), 'sectors': sectors(prev.get('sectors')),
             'commodities': commodities(prev.get('commodities')),
-            'rates': treasury_buckets(prev.get('rates')), 'tenors': [[i, lab] for i, lab, _ in TENORS]}
+            'dollar': dollar(prev.get('dollar'))}
