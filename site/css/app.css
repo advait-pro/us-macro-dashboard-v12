@@ -733,3 +733,18 @@ svg .band.chapter.active { opacity: .16; }
 .more-table { margin-top: var(--space-sm); }
 .more-table summary { cursor: pointer; font-size: var(--text-sm); padding: var(--space-xs) 0; }
 .panels + .controls, .panels + .note { margin-top: var(--space-md); }
+
+/* Transport: lanes, chokepoints and ports */
+.tmap .tport { fill: var(--color-ink-2); fill-opacity: .55; stroke: none; }
+.tmap .dot:hover .tport, .tmap .tport.on { fill: var(--color-accent); fill-opacity: 1; stroke: var(--color-ink); stroke-width: 1; }
+.tmap .tchoke { stroke: var(--color-paper-2); stroke-width: 1; }
+.tmap .tchoke.on { stroke: var(--color-ink); stroke-width: 2; }
+.tag-free, .tag-paid { display: inline-block; padding: 0 var(--space-xs); border: 1px solid currentColor; border-radius: 999px; font-size: var(--text-sm); white-space: nowrap; }
+.tag-free { color: var(--color-ok); } .tag-paid { color: var(--color-muted); }
+.chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: var(--space-xs); }
+.chip-lab { min-width: 6.5rem; font-size: var(--text-sm); color: var(--color-ink-2); }
+.nowrap { white-space: nowrap; }
+.wmap.tmap.hl .arc:not(.on) path { opacity: .32; } .wmap.tmap.hl .arc:not(.on) .hit { opacity: 1; }
+.wmap-h { max-width: none; }
+.controls + .cover { margin-top: var(--space-md); }
+.table-wrap + .note, .panels + .note, .wmap-box + .note, .panels + .controls, .table-wrap + .controls, .note + .controls, .chip-row + .panels { margin-top: var(--space-sm); }

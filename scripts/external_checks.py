@@ -33,6 +33,8 @@ BUDGET = 300  # seconds; checks not started by then are listed as not run
 
 # numbers with no outside equivalent, and why
 UNCOVERED = [
+    ('Transport', 'Ships through chokepoints, weekly and four-week averages', 'sums of IMF PortWatch daily counts; no other free source counts the same ships. The sums are checked against PortWatch\'s own totals'),
+    ('Transport', 'Tanker and dry bulk futures prices', 'calculated from the holdings of two funds; the exchanges\' own prices are licensed. The Gulf to China price is read against the Shanghai Shipping Exchange spot rate shown beside it'),
     ('Rates', 'Today\'s curve between the quoted maturities', 'an intraday estimate, replaced each evening by the Treasury\'s official figures'),
     ('Liquidity', 'Net liquidity (Fed assets less Treasury cash and reverse repo)', 'a market convention; no agency publishes it. The three inputs are Fed and Treasury figures as published'),
     ('Oil and gas', 'Regional groupings of trade partners', 'the groups are defined by this site; country figures add up to the EIA total, which is checked'),
@@ -445,6 +447,27 @@ def banking():
     yield hpi
 
 
+def transport():
+    def calls():
+        ck, L = J('transport-chokes.json'), {}
+        ids = ('1', '2', '4', '5', '6', '7')
+        txt = get('https://hub.arcgis.com/api/v3/datasets/3da2b9ca97684916b75c4013f95d18ab_0/downloads/data?format=csv&spatialRefId=4326&where=1%3D1', timeout=90).decode('utf-8-sig')
+        for r in csv.DictReader(io.StringIO(txt)):
+            i = r['portid'].replace('chokepoint', '')
+            if i in ids:
+                L[(i, r['date'].replace('/', '-')[:10])] = float(r['n_total'] or 0)
+        W = ck['weeks'][-8:]
+        A, B = {}, {}
+        for i in ids:
+            for k, w in enumerate(W):
+                e = dt.date.fromisoformat(w)
+                A[f'{ck["c"][i]["name"]} {w}'] = sum(t[len(ck['weeks']) - 8 + k] or 0 for t in ck['c'][i]['n'])
+                B[f'{ck["c"][i]["name"]} {w}'] = sum(L.get((i, (e - dt.timedelta(j)).isoformat()), 0) for j in range(7))
+        series('Transport', 'Ships a week at six chokepoints, five types added up', A, B, 'IMF PortWatch, its own daily total', 2, 0.02, 'ships', True, n=99)
+    yield calls
+    yield lambda: series('Transport', 'Containers handled at the world\'s ports', {str(y): v for y, v in J('transport-unctad.json')['teu']['world']}, {y: v / 1e6 for y, v in wb('IS.SHP.GOOD.TU', 'WLD').items()}, 'World Bank (IS.SHP.GOOD.TU)', 2, 0.05, 'm TEU', True, n=6)
+
+
 def households():
     h = J('households.json')
     qs = h['quarters']
@@ -802,7 +825,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (energy, ()), (world_trade, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (energy, ()), (world_trade, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

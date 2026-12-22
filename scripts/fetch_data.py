@@ -1082,6 +1082,13 @@ SOURCES = [
     ('Heatmap', 'Global markets heatmaps: Yahoo Finance daily closes for 75 large US stocks, 30 world stock indexes, the 11 Select Sector SPDR funds (with their volumes), 21 commodity futures and 19 currencies; shares outstanding from each company\'s latest SEC filing (EDGAR); the ICE dollar index; currency turnover from the New York Fed\'s North American FX Committee survey', 'https://www.newyorkfed.org/fxc/volumesurvey'),
     ('History', 'Stories: monthly history since 1990 of the FRED series above, plus the effective fed funds rate, NBER recession dates, Moody\'s Baa spread and the 10-year minus 2-year spread (FRED); the S&P 500 monthly close (Yahoo Finance, unofficial); EIA monthly crude oil production, imports and exports and marketed gas production; each state\'s share of the sum of state GDPs (BEA via FRED, calculated); US share prices since 1957 (OECD via FRED); and real home prices since 1970 (BIS via FRED)', 'https://fred.stlouisfed.org'),
     ('Outlook', 'Bank 2027 outlooks: compiled by hand from public summaries and press coverage of each bank\'s published outlook; links on the 2027 outlook tab', 'https://advait-pro.github.io/us-macro-mindmap/#outlook?s=houses'),
+    ('PortWatch', 'IMF PortWatch: ships through chokepoints and calls at ports, from ship transponder signals. Source: International Monetary Fund', 'https://portwatch.imf.org'),
+    ('UNCTAD', 'UNCTADstat: world fleet, shipping connectivity, time in port, container throughput and seaborne trade', 'https://unctadstat.unctad.org'),
+    ('Freight rates', 'Shanghai Shipping Exchange: SCFI, CCFI, SCFIS, CTFI, CDFI and FDI, the readings shown without a login', 'https://en.sse.net.cn'),
+    ('Freight rates', 'Freightos Baltic Index (FBX) and Freightos Air Index (FAX), latest public values', 'https://terminal.freightos.com'),
+    ('Freight futures', 'Shanghai International Energy Exchange: container freight futures, daily settlement prices', 'https://www.ine.cn/eng/'),
+    ('Freight futures', 'Amplify ETFs: published holdings of BWET and BDRY; prices are calculated from value and quantity', 'https://amplifyetfs.com'),
+    ('Air cargo', 'IATA Air Cargo Market Analysis, headline growth and load factors', 'https://www.iata.org/en/publications/economics/'),
 ]
 
 
@@ -1297,6 +1304,12 @@ def main():
                 C.write_json('households.json', hh)
         except Exception as e:
             log('Z.1', 'households.json', 'FAILED', f'{type(e).__name__}: {e}')
+    if run('transport'):
+        try:
+            import transport
+            transport.build(a.offline, update_fred_ids, budget=100)
+        except Exception as e:
+            log('Transport', 'transport files', 'FAILED', f'{type(e).__name__}: {e}; last files kept')
     if run('oil'):
         build_oil(a.offline)
     if run('checks') and not a.offline:

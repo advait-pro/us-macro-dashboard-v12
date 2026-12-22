@@ -7,8 +7,9 @@ import { controls } from './common.js';
 import { chartGrid } from './grid.js';
 import { sankey } from '../sankey.js';
 import { cover } from '../cover.js';
+import { transport } from './transport.js';
 
-export const SUBS = [['energy', 'Oil and gas flows'], ['goods', 'Goods by country']];
+export const SUBS = [['energy', 'Oil and gas flows'], ['goods', 'Goods by country'], ['transport', 'Transport']];
 
 const FUEL = { crude: ['Crude oil', 'crude oil'], products: ['Refined products', 'refined products'], lng: ['LNG', 'liquefied gas'] };
 const REGIONS = [['me', 'Middle East', 'var(--ind-health)'], ['cis', 'Russia and Central Asia', 'var(--ind-info)'], ['na', 'North America', 'var(--ind-mfg)'], ['af', 'Africa', 'var(--ind-prof)'],
@@ -30,10 +31,10 @@ const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', '
 const the = (n) => (/^(United|Netherlands|Philippines|Bahamas|Czech|Dominican Rep)/.test(n) ? `the ${n}` : n);
 
 export async function render(root, params, ctx) {
-  const hd = viewHead('Global trade', ctx.sub === 'goods' ? 'Pick a country and a year to see what it sells and buys, and who is on the other side.' : 'Every large flow of crude oil, fuel and liquefied gas between countries, year by year.');
+  const hd = viewHead('Global trade', ctx.sub === 'transport' ? 'Ships, chokepoints and ports, what freight costs, and what futures say it will cost.' : ctx.sub === 'goods' ? 'Pick a country and a year to see what it sells and buys, and who is on the other side.' : 'Every large flow of crude oil, fuel and liquefied gas between countries, year by year.');
   hd.querySelector('h1').append(' ', h('span', { class: 'beta' }, 'Beta'));
   root.append(hd);
-  await (ctx.sub === 'goods' ? goods : energy)(root, params, ctx);
+  await (ctx.sub === 'goods' ? goods : ctx.sub === 'transport' ? transport : energy)(root, params, { ...ctx, reg });
 }
 
 // ---------------------------------------------------------------- the map
