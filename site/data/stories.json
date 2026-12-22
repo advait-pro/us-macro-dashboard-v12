@@ -4056,6 +4056,394 @@
     }
    ],
    "sources": "BEA (balance on goods, quarterly and seasonally adjusted; light vehicle sales), Census Bureau (new orders for durable goods), BLS (unemployment), EIA (WTI spot price, crude oil imports), Federal Reserve (broad dollar index), NBER (recession dates). Oil and dollar figures are monthly averages. Percentage changes are calculated from the published series and are not adjusted for inflation."
+  },
+  {
+   "kind": "case",
+   "id": "april-2000",
+   "tab": "demographics",
+   "kicker": "Demographics",
+   "title": "In April 2000 a bigger share of prime-age Americans had a job than ever before. Or since.",
+   "dek": "Take everyone aged 25 to 54, old enough to have finished school and too young to retire, and ask one question: do they have a job? In April 2000 the answer was yes for {v:LNS12300060@2000-04|pct1}. A quarter of a century, three recessions and two long booms later, that number still hasn't been matched. The unemployment rate would never have told you.",
+   "from": "1990-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:LNS12300060@2000-04|pct1}",
+     "label": "of 25 to 54-year-olds had a job in April 2000, the record"
+    },
+    {
+     "value": "{min:LNS12300060@2008-01..2012-12|pct1}",
+     "label": "at the low after the financial crisis, first reached in {mind:LNS12300060@2008-01..2012-12}"
+    },
+    {
+     "value": "{max:LNS12300060@2021-01..2026-11|pct1}",
+     "label": "best reading since the pandemic, {maxd:LNS12300060@2021-01..2026-11}"
+    },
+    {
+     "value": "{v:LNS12300060@2026-11|pct1}",
+     "label": "in November 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A better question than unemployment",
+     "body": [
+      "The unemployment rate counts only people who are looking for work. Someone who gives up looking drops out of it, and the rate can fall because of that. The share of people with a job has no such loophole. You have one or you don't.",
+      "Counting only ages 25 to 54 also removes the most common excuse. The share of all adults in work has been falling for years partly because the country is getting older. That can't explain much about people in the middle of their working lives."
+     ],
+     "chart": {
+      "title": "Share of 25 to 54-year-olds with a job",
+      "from": "1990-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "LNS12300060",
+        "name": "Employed, % of people aged 25 to 54",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2000-04",
+        "label": "The record"
+       },
+       {
+        "at": "2007-01",
+        "label": "2007 peak"
+       },
+       {
+        "at": "2009-12",
+        "label": "Low"
+       },
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Look at the peaks, not the falls. The recovery of the 2000s stopped well short of the old record. The next one took more than a decade. The peak on the left is still the highest point on the chart.",
+      "link": [
+       "#demographics?s=income",
+       "Demographics: work and income"
+      ]
+     }
+    },
+    {
+     "title": "The recovery that stopped short",
+     "body": [
+      "The recession of 2001 was mild. The unemployment rate never went above {max:UNRATE@2001-01..2004-12|pct1}. But the share of prime-age people in work fell to {min:LNS12300060@2001-01..2004-12|pct1} by {mind:LNS12300060@2001-01..2004-12}, and the best it managed in the boom that followed was {max:LNS12300060@2004-01..2008-06|pct1} in {maxd:LNS12300060@2004-01..2008-06}.",
+      "Those were the years when millions of factory jobs disappeared. A review of the research puts competition from Chinese imports and the spread of robots at the top of the list of measurable causes. Construction hired many workers during the housing boom, and that was about to end."
+     ]
+    },
+    {
+     "title": "Twelve years to get back to second best",
+     "body": [
+      "The financial crisis took the share down to {min:LNS12300060@2008-01..2012-12|pct1}. What came next was long rather than deep. The economy was growing again by the middle of 2009, yet the share was still {v:LNS12300060@2013-04|pct1} in April 2013. It took until October 2019 to equal the {v:LNS12300060@2007-01|pct1} of January 2007.",
+      "The unemployment rate told a happier story. In April 2015 it was {v:UNRATE@2015-04|pct1}, a little lower than in April 1996, when it was {v:UNRATE@1996-04|pct1}. By that measure the two job markets were equally good. But {v:LNS12300060@1996-04|pct1} of prime-age people had jobs in 1996 and only {v:LNS12300060@2015-04|pct1} in 2015. There are well over a hundred million Americans in this age group, so each percentage point is more than a million people."
+     ],
+     "quote": "The unemployment rate asks who is looking. The better question is who is working.",
+     "chart": {
+      "title": "Two measures of the same job market",
+      "from": "1994-01",
+      "to": "2019-12",
+      "series": [
+       {
+        "id": "LNS12300060",
+        "name": "Employed, % of people aged 25 to 54",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "1996-04",
+        "label": "April 1996"
+       },
+       {
+        "at": "2015-04",
+        "label": "April 2015"
+       }
+      ],
+      "caption": "Compare the two dotted lines. The blue line is at about the same height at both dates. The orange line is almost three points lower at the second. The difference is people who were neither working nor looking, whom the unemployment rate leaves out.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: labour"
+      ]
+     }
+    },
+    {
+     "title": "The fast one",
+     "body": [
+      "In April 2020 the share fell to {v:LNS12300060@2020-04|pct1}, lower than at any point after the financial crisis. Had it taken as long as the last one, the recovery would have run into the 2030s. Instead it took about two years to get back to 80%, and by {maxd:LNS12300060@2021-01..2026-11} it was {max:LNS12300060@2021-01..2026-11|pct1}, the highest since 2001.",
+      "Two things were different. Most of the jobs lost in the spring of 2020 were suspended rather than destroyed, so people could be called back. And government support kept households spending. Demand for workers returned before people had time to drift away from work for good."
+     ],
+     "chart": {
+      "title": "After the crisis and after the pandemic",
+      "from": "2007-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "LNS12300060",
+        "name": "Employed, % of people aged 25 to 54",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-12",
+        "label": "Low"
+       },
+       {
+        "at": "2019-10",
+        "label": "Back to the 2007 peak"
+       },
+       {
+        "at": "2020-04",
+        "label": "Pandemic low"
+       }
+      ],
+      "caption": "The first dip is half as deep and takes a decade to climb out of. The second is a deep, narrow V. How long people stay out of work can matter more than how many lose it at first.",
+      "link": [
+       "#demographics?s=income",
+       "Demographics: work and income"
+      ]
+     }
+    },
+    {
+     "title": "Close, and stuck",
+     "body": [
+      "The share was {v:LNS12300060@2026-11|pct1} in November 2026. It has stayed between {min:LNS12300060@2023-04..2026-11|pct1} and {max:LNS12300060@2023-04..2026-11|pct1} since the spring of 2023. That is a strong job market by the standards of the past twenty years, and still {d:LNS12300060@2000-04..2026-11|pp1a} short of April 2000.",
+      "Is the old record the right target? Perhaps not. The boom of 2000 was unusually hot, and some people have good reasons not to work, such as study, illness or caring for family. But the gap is a useful check on any claim that everyone who wants a job already has one."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Fewer jobs on offer mattered more than less willingness to work",
+     "body": "A broad review of why the share of Americans in work fell between 1999 and 2018 finds that weaker demand for workers was the biggest measurable cause, led by import competition from China and by robots. Disability benefits played a smaller part. For child care, opioids and other suspects, the evidence was not yet settled.",
+     "cite": "Abraham and Kearney (2020), *Explaining the Decline in the US Employment-to-Population Ratio: A Review of the Evidence*, Journal of Economic Literature."
+    },
+    {
+     "title": "Long slumps leave marks",
+     "body": "People living in places hit harder by the 2007–09 recession were still less likely to have a job in 2015, even though unemployment rates had come back together. The study estimates that the recession's lasting effect accounts for more than half of the fall in employment over those years, after allowing for age.",
+     "cite": "Yagan (2019), *Employment Hysteresis from the Great Recession*, Journal of Political Economy."
+    },
+    {
+     "title": "Health is part of the story, but cause and effect are hard to untangle",
+     "body": "Nearly half of prime-age men outside the labour force reported taking pain medication every day, and participation fell more in counties where more opioids were prescribed. That is a link, not proof: poor health and poor job prospects can each lead to the other. The same study puts most of the overall decline since 2007 down to ageing and older trends.",
+     "cite": "Krueger (2017), *Where Have All the Workers Gone? An Inquiry into the Decline of the U.S. Labor Force Participation Rate*, Brookings Papers on Economic Activity."
+    }
+   ],
+   "sources": "BLS (employment-population ratio for ages 25 to 54 and unemployment rate, both monthly and seasonally adjusted), NBER (recession dates). The record is for this BLS series, which begins in 1948; the charts here start in 1990. The survey has a margin of error, so moves of a tenth or two from month to month mean little."
+  },
+  {
+   "kind": "case",
+   "id": "export-ban",
+   "tab": "oilgas",
+   "kicker": "Oil and gas",
+   "title": "For forty years it was illegal to export most American oil. Ending the ban changed little, at first.",
+   "dek": "In 1975 Congress all but banned exports of American crude, and for decades nobody minded, because there was none to spare. Then shale arrived, oil piled up in Oklahoma, and the law looked like the culprit. It was repealed in December 2015. A year later exports were still tiny. Today America ships more than four million barrels a day. The missing piece was not a law.",
+   "from": "2005-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:EIA_CRUDE_EXP@2015-12|mb1}",
+     "label": "barrels of crude exported a day in December 2015, when the ban ended"
+    },
+    {
+     "value": "{v:EIA_CRUDE_EXP@2016-12|mb1}",
+     "label": "a year later"
+    },
+    {
+     "value": "{v:EIA_CRUDE_EXP@2019-12|mb1}",
+     "label": "in December 2019"
+    },
+    {
+     "value": "{max:EIA_CRUDE_EXP@2015-12..2026-09|mb1}",
+     "label": "the record month, {maxd:EIA_CRUDE_EXP@2015-12..2026-09}"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A law written for shortage",
+     "body": [
+      "The ban was a child of the 1973 Arab oil embargo, which had drivers queuing for fuel. The Energy Policy and Conservation Act of 1975 told the president to keep American crude at home, with a few exceptions. The one that mattered most was Canada.",
+      "For a generation it cost nothing. Production was falling and refineries took every barrel. In June 2008 the country pumped {v:EIA_CRUDE_PROD@2008-06|mb1} barrels a day and imported {v:EIA_CRUDE_IMP@2008-06|mb1}."
+     ],
+     "chart": {
+      "title": "US crude production and exports",
+      "from": "2005-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "EIA_CRUDE_PROD",
+        "name": "Production, million barrels a day",
+        "fmt": "num1",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       },
+       {
+        "id": "EIA_CRUDE_EXP",
+        "name": "Exports, million barrels a day",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-01",
+        "label": "Shale boom"
+       },
+       {
+        "at": "2015-12",
+        "label": "Export ban ends"
+       }
+      ],
+      "caption": "Both lines are on the same axis. Orange turns up around 2011, and blue stays near zero until well after the ban goes. The blue line's real climb starts in 2017, and it follows orange.",
+      "link": [
+       "#oilgas?s=trade",
+       "Oil and gas: trade"
+      ]
+     }
+    },
+    {
+     "title": "The glut in Oklahoma",
+     "body": [
+      "WTI, the American benchmark, is priced at Cushing, a small Oklahoma town full of storage tanks. Brent, from the North Sea, is the world's. The two oils are similar and used to cost about the same. In December 2010 WTI averaged {v:DCOILWTICO@2010-12|usd0} and Brent {v:DCOILBRENTEU@2010-12|usd0}.",
+      "By September 2011 WTI was {v:DCOILWTICO@2011-09|usd0} and Brent {v:DCOILBRENTEU@2011-09|usd0}. New oil from North Dakota and Texas, and more from Canada, was pouring into Cushing. The pipelines had been built to bring oil in from the coast, not to take it out. Trains and trucks filled some of the gap, at a price. In May 2012 the Seaway pipeline was turned round to carry oil from Cushing down to the coast, and more capacity followed."
+     ],
+     "chart": {
+      "title": "American and world oil prices",
+      "from": "2008-01",
+      "to": "2016-12",
+      "series": [
+       {
+        "id": "DCOILBRENTEU",
+        "name": "Brent crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DCOILWTICO",
+        "name": "WTI crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-09",
+        "label": "Widest gap"
+       },
+       {
+        "at": "2012-05",
+        "label": "Seaway pipeline reversed"
+       },
+       {
+        "at": "2015-12",
+        "label": "Export ban ends"
+       }
+      ],
+      "caption": "The gap between the lines opens in early 2011 and is mostly closed by the middle of 2014. That is well over a year before the ban was lifted. By the third dotted line there is almost no discount left to remove.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: prices"
+      ]
+     }
+    },
+    {
+     "title": "Who pocketed the difference",
+     "body": [
+      "Cheap crude in the Midwest should have meant cheap gasoline in the Midwest. It didn't. The region still needed some fuel from the Gulf Coast, made from oil at world prices, and that last expensive gallon set the price for all of them.",
+      "So the discount went to refiners who could buy at the Oklahoma price and sell at the national one. The ban covered crude but not refined products. A barrel couldn't legally leave as oil, but it could leave as diesel."
+     ]
+    },
+    {
+     "title": "The law goes, and little happens",
+     "body": [
+      "Oil producers wanted the ban gone. Many refiners wanted it kept. In December 2015 Congress ended it as part of a spending deal, and President Obama signed it on the 18th.",
+      "Exports were {v:EIA_CRUDE_EXP@2015-12|mb1} barrels a day that month and {v:EIA_CRUDE_EXP@2016-12|mb1} a year later, and never more than {max:EIA_CRUDE_EXP@2016-01..2016-12|mb1} in between. What did change was the destination: cargoes no longer had to go to Canada. The timing was poor. Prices had collapsed, WTI averaged {v:DCOILWTICO@2016-02|usd0} in February 2016, and production was shrinking. The Oklahoma glut had already found its way to the coast, so WTI cost almost as much as Brent and there was little profit in shipping it abroad."
+     ],
+     "quote": "The ban said American oil could not leave. For a while the pipelines said it more firmly."
+    },
+    {
+     "title": "Then the pipes and ports caught up",
+     "body": [
+      "What changed after 2016 was oil and steel. Output in the Permian basin of West Texas took off, new pipelines ran from there to Corpus Christi and Houston, and Gulf ports were adapted to load big tankers. Exports went from {v:EIA_CRUDE_EXP@2017-06|mb1} barrels a day in June 2017 to {v:EIA_CRUDE_EXP@2018-06|mb1} a year later and {v:EIA_CRUDE_EXP@2019-06|mb1} the year after that.",
+      "Hardly any of it would have been legal under the old law. That is the fair verdict: ending the ban was necessary, but it was not enough. It opened a door that took another two years to reach."
+     ],
+     "chart": {
+      "title": "US crude exports and imports",
+      "from": "2005-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "EIA_CRUDE_EXP",
+        "name": "Exports, million barrels a day",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       },
+       {
+        "id": "EIA_CRUDE_IMP",
+        "name": "Imports, million barrels a day",
+        "fmt": "num1",
+        "color": "var(--color-bad)",
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2015-12",
+        "label": "Export ban ends"
+       },
+       {
+        "at": "2026-05",
+        "label": "Record exports"
+       }
+      ],
+      "caption": "Imports fall by more than a third from their level in 2005 but never disappear. America now does both at once: it sells light shale oil and buys the heavier kind many of its refineries were built for.",
+      "link": [
+       "#oilgas?s=trade",
+       "Oil and gas: trade"
+      ]
+     }
+    },
+    {
+     "title": "What it means now",
+     "body": [
+      "In 2026, with Brent above $100 a barrel, exports jumped to {max:EIA_CRUDE_EXP@2026-01..2026-09|mb1} barrels a day in {maxd:EIA_CRUDE_EXP@2026-01..2026-09}. They were {v:EIA_CRUDE_EXP@2026-09|mb1} in September. When oil is dear, somebody usually asks whether America should stop selling it.",
+      "The years before 2015 are the best evidence on that. Keeping crude at home made it cheaper for refiners. The evidence from the Midwest is that it did little for drivers, because gasoline was still priced off world oil."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Cheap crude doesn't mean cheap gasoline",
+     "body": "When Midwest crude sold at a deep discount, wholesale gasoline and diesel prices there did not fall relative to the Gulf Coast. The last gallon still came from elsewhere, made from oil at the higher price. Midwest refiners gained, not Midwest drivers.",
+     "cite": "Borenstein and Kellogg (2014), *The Incidence of an Oil Glut: Who Benefits from Cheap Crude Oil in the Midwest?*, The Energy Journal."
+    },
+    {
+     "title": "The bottleneck was mostly inside the country",
+     "body": "Many people blamed the export ban for the gap between American and world oil prices. A later study compared explanations and concluded that the ban's short-run damage may have been exaggerated, with a shortage of transport inside the United States doing much more of the work.",
+     "cite": "Agerton and Upton (2019), *Decomposing Crude Price Differentials: Domestic Shipping Constraints or the Crude Oil Export Ban?*, The Energy Journal."
+    },
+    {
+     "title": "Even so, ending it made the market work better",
+     "body": "Economists at the Kansas City Fed find that the ban, together with the shale boom, distorted where oil went and what it cost, with most exports forced towards Canada. After the repeal, trade increased and the market became more efficient, even with production falling and price gaps small.",
+     "cite": "Çakır Melek and Ojeda (2017), *Lifting the U.S. Crude Oil Export Ban: Prospects for Increasing Oil Market Efficiency*, Federal Reserve Bank of Kansas City Economic Review."
+    }
+   ],
+   "sources": "EIA (crude oil production, exports and imports; WTI and Brent spot prices), Energy Policy and Conservation Act of 1975, Consolidated Appropriations Act of 2016. Prices are monthly averages of daily figures, calculated here. Exports are crude oil only and leave out refined products such as gasoline and diesel."
   }
  ]
 }

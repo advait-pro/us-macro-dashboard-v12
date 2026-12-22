@@ -418,9 +418,15 @@ def sectors(prev):
             'src': 'Select Sector SPDR funds (each holds one S&P 500 sector), daily closes and volumes from Yahoo Finance (unofficial).'}
 
 
+def last_quote(sym):
+    url = f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=1d&interval=1d'
+    return C.get_json(url, tries=2, timeout=30)['chart']['result'][0]['meta'].get('regularMarketPrice')
+
+
 def by_contract(sym, px):
     """Daily closes of the single contract behind a front-month symbol that Yahoo keeps no history for: the
-    nearest one whose latest price equals the front-month price."""
+    nearest one whose latest close or last quote equals the front-month price. The two differ after settlement,
+    when the daily close is the settlement price and the front month still shows the last trade."""
     root, exch, months = CONTRACTS[sym]
     today = dt.date.today()
     names = [(y, m) for y in (today.year, today.year + 1) for m in sorted(months) if (y, m) >= (today.year, today.month)]
@@ -429,7 +435,8 @@ def by_contract(sym, px):
             pts = closes(f'{root}{months[m]}{y % 100:02d}.{exch}')
         except Exception:
             continue
-        if len(pts) >= 30 and abs(pts[-1][1] / px - 1) < 0.001:
+        same = lambda v: v and abs(v / px - 1) < 0.001  # noqa: E731
+        if len(pts) >= 30 and (same(pts[-1][1]) or same(last_quote(f'{root}{months[m]}{y % 100:02d}.{exch}'))):
             return pts, f'{months[m]}{y % 100:02d}'
     raise ValueError(f'no single contract matches the front-month price {px}')
 
