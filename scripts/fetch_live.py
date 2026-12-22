@@ -63,15 +63,25 @@ def main():
     # Futures: quote the named front-month contract, not Yahoo's rolling symbol. The rolling symbol can move
     # to the next contract early while its "previous close" still belongs to the old one, which makes the
     # daily change mix two contracts. A named contract's previous close is always its own.
-    from fetch_data import front_month  # noqa: E402
+    from fetch_data import add_months, front_month  # noqa: E402
     today = dt.date.today()
-    named, label = {}, {}
+    named, label, following, first = {}, {}, {}, {}
     for gen, (mkt, root) in {'CL=F': ('wti', 'CL'), 'BZ=F': ('brent', 'BZ'), 'NG=F': ('ng', 'NG'), 'RB=F': ('rbob', 'RB')}.items():
         y, m = front_month(mkt, today)
         named[gen] = f'{root}{MONTH_CODES[m - 1]}{str(y)[2:]}.NYM'
         label[gen] = dt.date(y, m, 1).strftime('%b %Y')
+        first[mkt] = f'{y:04d}-{m:02d}'
+        ny, nm = add_months(y, m, 1)
+        following[gen] = (f'{root}{MONTH_CODES[nm - 1]}{str(ny)[2:]}.NYM', dt.date(ny, nm, 1).strftime('%b %Y'), mkt, f'{ny:04d}-{nm:02d}')
     try:
-        data = spark(list(QUOTES) + list(named.values()))
+        data = spark(list(QUOTES) + list(named.values()) + [f[0] for f in following.values()])
+        # Safety net for a last trading day the calendar gets wrong: if the next contract has traded more than
+        # 12 hours after the named one last did, the named one has expired, so quote the next.
+        traded = lambda s: ((data.get(s) or {}).get('meta') or {}).get('regularMarketTime') or 0
+        for gen, (nxt, lab, mkt, ym) in following.items():
+            if traded(named[gen]) and traded(nxt) - traded(named[gen]) > 12 * 3600:
+                log('Live', f'{mkt} front month', 'ok', f'{named[gen]} has stopped trading; quoting {nxt}')
+                named[gen], label[gen], first[mkt] = nxt, lab, ym
         for sym, (key, name, unit) in QUOTES.items():
             r = data.get(named.get(sym)) if named.get(sym) in data else data.get(sym)
             if not r:
@@ -100,7 +110,6 @@ def main():
         log('Live', 'quotes', 'FAILED', f'{type(e).__name__}: {e}')
 
     for mkt, root in CURVES.items():
-        first = '%04d-%02d' % front_month(mkt, today) if mkt in ('wti', 'ng') else ''
         syms, labels = [], {}
         y, m = today.year, today.month
         for _ in range(MONTHS_AHEAD):
@@ -122,7 +131,7 @@ def main():
                 t = meta.get('regularMarketTime')
                 if p is None or not t:
                     continue
-                if (time.time() - t) > 10 * 86400 or labels[s] < first:
+                if (time.time() - t) > 10 * 86400 or labels[s] < first[mkt]:
                     continue  # expired, or past its last trading day
                 pts.append([labels[s], C.clean(p, 3), C.clean(meta.get('chartPreviousClose'), 3)])
                 latest = max(latest or 0, t)

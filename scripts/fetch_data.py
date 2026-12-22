@@ -26,6 +26,7 @@ Usage:
 import argparse
 import csv
 import datetime as dt
+import functools
 import io
 import json
 import os
@@ -602,38 +603,79 @@ def migrate_futures_labels(rows):
     return out
 
 
-def business_days_before(d, n):
+@functools.lru_cache(maxsize=None)
+def futures_holidays(year, london=False):
+    """Weekdays that don't count as business days when working out a contract's last trading day."""
+    def nth_monday(m, n):
+        d = dt.date(year, m, 1)
+        return d + dt.timedelta(days=(7 - d.weekday()) % 7 + 7 * (n - 1))
+
+    def last_monday(m):
+        d = dt.date(year, m, 31)
+        return d - dt.timedelta(days=d.weekday())
+
+    # Easter Sunday (anonymous Gregorian method); Good Friday is two days earlier
+    a, b, c = year % 19, year // 100, year % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    k = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    q = h + k - 7 * ((a + 11 * h + 22 * k) // 451) + 114
+    out = {dt.date(year, q // 31, q % 31 + 1) - dt.timedelta(days=2)}
+    fixed = [(1, 1), (12, 25)]
+    if london:
+        out |= {last_monday(5), last_monday(8)}
+    else:
+        thanksgiving = dt.date(year, 11, 1) + dt.timedelta(days=(3 - dt.date(year, 11, 1).weekday()) % 7 + 21)
+        out |= {nth_monday(1, 3), nth_monday(2, 3), last_monday(5), nth_monday(9, 1), thanksgiving}
+        fixed += [(7, 4)] + ([(6, 19)] if year >= 2022 else [])
+    for m, day in fixed:
+        d = dt.date(year, m, day)
+        if d.weekday() == 5:
+            if (m, day) == (1, 1) or london:
+                continue  # a Saturday New Year's Day is not moved to the Friday
+            d -= dt.timedelta(days=1)
+        elif d.weekday() == 6:
+            d += dt.timedelta(days=1)
+        out.add(d)
+    return frozenset(out)
+
+
+def is_business_day(d, london=False):
+    return d.weekday() < 5 and d not in futures_holidays(d.year, london)
+
+
+def business_days_before(d, n, london=False):
     while n > 0:
         d -= dt.timedelta(days=1)
-        if d.weekday() < 5:
+        if is_business_day(d, london):
             n -= 1
     return d
 
 
-def last_business_day(y, m):
-    d = dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
-    while d.weekday() >= 5:
-        d -= dt.timedelta(days=1)
-    return d
+def last_business_day(y, m, london=False):
+    return business_days_before(dt.date(y + (m == 12), m % 12 + 1, 1), 1, london)
 
 
 def front_month(mkt, d):
-    """The contract month that is front month on date d (exchange holidays ignored, so rarely off by a day)."""
+    """The contract month that is front month on date d, from the exchange's last-trading-day rules."""
     y, m = d.year, d.month
     if mkt in ('brent', 'rbob'):
-        # Brent: trading ends on the last business day of the second month before delivery;
-        # RBOB: on the last business day of the month before delivery
+        # Brent: trading ends on the last London business day of the second month before delivery (for the
+        # February contract, the one before that); RBOB: on the last business day of the month before delivery
         lag = 2 if mkt == 'brent' else 1
-        if d > last_business_day(y, m):
+        last = last_business_day(y, m, mkt == 'brent')
+        if mkt == 'brent' and m == 12:
+            last = business_days_before(last, 1, True)
+        if d > last:
             y, m = (y, m + 1) if m < 12 else (y + 1, 1)
         t = y * 12 + (m - 1) + lag
         return t // 12, t % 12 + 1
     for _ in range(3):
         ny, nm = (y, m + 1) if m < 12 else (y + 1, 1)  # delivery month candidate
         if mkt == 'wti':
-            # trading ends 3 business days before the 25th of the month before delivery
+            # trading ends 3 business days before the 25th of the month before delivery, or before the
+            # last business day ahead of the 25th when the 25th is a weekend or holiday
             t25 = dt.date(y, m, 25)
-            while t25.weekday() >= 5:
+            while not is_business_day(t25):
                 t25 -= dt.timedelta(days=1)
             last = business_days_before(t25, 3)
         else:
@@ -666,6 +708,10 @@ def update_eia_front(rows, offline):
         for k, sid in enumerate(series):
             try:
                 pts = eia_route(route, {'frequency': 'daily', 'data[0]': 'value', 'facets[series][]': sid, 'start': start})
+                # drop this series' earlier rows for the same dates, so a corrected contract month leaves no stray behind
+                again = {p['period'][:10] for p in pts if num(p.get('value')) is not None}
+                for key in [x for x, r in rows.items() if r.get('ticker') == sid and x[0] in again]:
+                    del rows[key]
                 for p in pts:
                     d = dt.date.fromisoformat(p['period'][:10])
                     v = num(p.get('value'))

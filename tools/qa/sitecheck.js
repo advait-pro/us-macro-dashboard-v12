@@ -132,6 +132,9 @@ async function staleness() {
     const age = (now - Date.parse(live.generated)) / 60000, d = new Date(now), mins = d.getUTCHours() * 60 + d.getUTCMinutes();
     const open = d.getUTCDay() >= 1 && d.getUTCDay() <= 5 && mins >= 13 * 60 + 40 && mins <= 21 * 60 + 30;
     if (open && age > 45) out.push(`Published live quotes are ${Math.round(age)} minutes old during US trading hours (generated ${live.generated})`);
+    // the energy futures trade the same hours, so one that lags the others is probably an expired contract
+    const fut = ['wti', 'brent', 'ng', 'rbob'].map((k) => live.quotes?.[k]).filter((q) => q?.time), newest = Math.max(...fut.map((q) => Date.parse(q.time + 'Z')));
+    for (const q of fut) if (newest - Date.parse(q.time + 'Z') > 12 * 3600e3) out.push(`Live quote ${q.name} (${q.symbol}) last traded ${q.time}, more than 12 hours behind the other energy futures`);
   } catch (e) { out.push(`Could not read the published live.json: ${e.message}`); }
   return out;
 }
