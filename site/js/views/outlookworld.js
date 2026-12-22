@@ -19,7 +19,7 @@ const fmtOf = (m) => (v) => (m.unit === '%' ? `${num(v, m.dec)}%` : m.unit === '
 const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
 
 // today's level for a measure, where the site has one
-function today(key, mk, wr) {
+function today(key, mk, wr, live) {
   if (!key) return null;
   const [k, ref] = [key.split(':')[0], key.slice(key.indexOf(':') + 1)];
   const heat = mk?.heat || {}, by = (g, f) => { const i = (heat[g]?.items || heat[g] || []).find(f); return i ? { v: i.px, d: i.asof } : null; };
@@ -27,6 +27,8 @@ function today(key, mk, wr) {
   if (k === 'yield') { const p = last(wr?.yields?.[ref]?.points || []); return p ? { v: p[1], d: p[0] } : null; }
   if (k === 'idx') return by('world', (i) => i.symbol === ref);
   if (k === 'fx') return by('forex', (i) => (i.name ?? i.t) === ref);
+  const lq = { 'Brent crude': 'brent', 'WTI crude': 'wti' }[ref], q = lq && live?.quotes?.[lq]; // the same quote as the US page
+  if (k === 'cm' && q?.price) return { v: q.price, d: q.time.slice(0, 10) };
   if (k === 'cm') return by('commodities', (i) => i.t === ref);
   if (k === 'cu') { const c = by('commodities', (i) => i.t === 'Copper'); return c ? { v: c.v * LB_PER_TONNE, d: c.d } : null; }
   if (k === 'q') return by('outlook', (i) => i.c === ref);
@@ -34,13 +36,13 @@ function today(key, mk, wr) {
 }
 
 export async function worldOutlook(root, params, setParam, id) {
-  let w, mk, wr;
+  let w, mk, wr, live;
   try { w = await load('outlook_world.json'); } catch (e) { root.append(failed('Country outlooks', e)); return; }
-  [mk, wr] = await Promise.all(['markets.json', 'worldrates.json'].map((f) => load(f).catch(() => null)));
+  [mk, wr, live] = await Promise.all(['markets.json', 'worldrates.json', 'live.json'].map((f) => load(f).catch(() => null)));
   const P = w.pages[id], avg = id === 'commodities' && params.get('h') === 'avg';
   const { metrics, f, refs } = avg ? P.avg : P;
   const keys = Object.keys(metrics), src = w.sources;
-  const now = Object.fromEntries(keys.map((k) => [k, today(metrics[k].now, mk, wr)]));
+  const now = Object.fromEntries(keys.map((k) => [k, today(metrics[k].now, mk, wr, live)]));
   const banks = BANKS.filter(([b]) => f[b]), silent = BANKS.filter(([b]) => !f[b]).map(([, n]) => n);
   // medians use only forecasts made on the column's own basis; others are shown but left out
   const med = Object.fromEntries(keys.map((k) => {
