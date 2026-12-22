@@ -29,9 +29,8 @@ async function shared(names) {
   return { m, f, live, pick: Object.fromEntries(names.map((n) => [n, all[n]])) };
 }
 
-function page(root, { title, beta, intro, scene, kicker, head, sub }) {
+function page(root, { title, intro, scene, kicker, head, sub }) {
   const hd = viewHead(title, intro);
-  if (beta) hd.querySelector('h1').append(' ', h('span', { class: 'beta' }, 'Beta'));
   root.append(hd, cover({ kicker, title: head, sub, scene, seed: title.length * 7 + 3 }));
 }
 
@@ -185,7 +184,7 @@ const ends = (r, k) => [...r.best, ...r.worst].filter((x, i, a) => a.indexOf(x) 
 export const globalmarkets = { async render(root, params, ctx) {
   const [mk, wr, live, sm, we] = await Promise.all([load('markets.json'), get('worldrates.json'), get('live.json', { fresh: true }), get('sector_mix.json'), get('world-energy.json')]);
   const H = mk.heat, W = rank(H.world.items, 'y1', (x) => x.t), up = W.all.filter((x) => x.y1 > 0).length;
-  page(root, { title: 'Global markets', beta: true, intro: 'World stock markets, US sectors, commodities, interest rates, currencies and the oil trade: who is up, who is down, and by how much.', scene: 'globe', kicker: 'Global markets · Overview',
+  page(root, { title: 'Global markets', intro: 'World stock markets, US sectors, commodities, interest rates, currencies and the oil trade: who is up, who is down, and by how much.', scene: 'globe', kicker: 'Global markets · Overview',
     head: ['The world\'s markets, ', 'side by side'], sub: `${up} of ${W.all.length} stock indexes are higher than a year ago. Scroll for the story, written from the latest closes.` });
   liveRow(root, ctx, live, ['spx', 'ndx', 'n225', 'kospi', 'gold', 'brent', 'dxy', 'ust10y']);
   const pct = (v) => sg(v, 0);
@@ -300,7 +299,7 @@ export const industries = {
     const it = INDUSTRIES.find((x) => x.id === sub);
     if (it) {
       const d = await it.load();
-      page(root, { title: 'Industries', beta: true, intro: `${it.name}: the main points, each with a link to the full page.`, scene: it.scene, kicker: `Industries · ${it.name}`, head: it.head, sub: it.sub(d) });
+      page(root, { title: 'Industries', intro: `${it.name}: the main points, each with a link to the full page.`, scene: it.scene, kicker: `Industries · ${it.name}`, head: it.head, sub: it.sub(d) });
       let chs = [];
       try { chs = it.write(d).filter(Boolean); } catch (e) { console.error(e); root.append(failed(it.name, e)); }
       if (chs.length) renderScroll(root, chs);
@@ -311,7 +310,7 @@ export const industries = {
     const { an, n, rows, list: L } = sectorsOf(g), y1 = an.periods[n], by = L.slice().sort((a, b) => b.va - a.va);
     const cagr = (r, k) => { let x = 1; for (let i = n - k + 1; i <= n; i++) x *= 1 + r.growth[i] / 100; return (x ** (1 / k) - 1) * 100; };
     const real = rows.filter((r) => r.line < 89).map((r) => ({ r, g1: r.growth[n], g10: cagr(r, 10) })), hot = real.slice().sort((a, b) => b.g1 - a.g1), long = real.slice().sort((a, b) => b.g10 - a.g10);
-    page(root, { title: 'Industries', beta: true, intro: 'Every US industry side by side, then a closer read of the ones built out so far. More are on the way.', scene: 'industries', kicker: 'Industries · Overview',
+    page(root, { title: 'Industries', intro: 'Every US industry side by side, then a closer read of the ones built out so far. More are on the way.', scene: 'industries', kicker: 'Industries · Overview',
       head: ['Every industry, ', 'side by side'], sub: `${by[0].name} is the largest at ${pc(by[0].share)} of GDP; ${lc(shortIndustry(hot[0].r.name))} grew fastest in ${y1} (${sg(hot[0].g1)} after inflation).` });
     const nice = (x) => shortIndustry(x.r.name);
     renderScroll(root, write([() => makes(g),

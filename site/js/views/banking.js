@@ -46,7 +46,7 @@ const LOAN_TYPES = [
 const DEP_TYPES = [['d_trn', 'Transaction (checking)'], ['d_sav', 'Savings and money market'], ['d_time', 'Time deposits (CDs)'], ['d_for', 'Held in foreign offices']];
 
 export async function render(root, params, { setParam, sub }) {
-  const title = h('h1', {}, 'Banking ', h('span', { class: 'beta' }, 'Beta'));
+  const title = h('h1', {}, 'Banking');
   const head = viewHead('', 'How much US banks lend and borrow, what they earn and pay, how their borrowers are doing, and the mortgage and credit card markets.');
   head.querySelector('h1').replaceWith(title);
   root.append(head);

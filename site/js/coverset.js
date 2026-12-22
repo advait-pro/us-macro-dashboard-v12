@@ -53,8 +53,6 @@ export const COVERSET = {
   },
   outlook: {
     glance: { title: ['What the banks ', 'see for 2027'], scene: 'telescope', sub: 'The big banks\' year-ahead calls for growth, rates, inflation and stocks, against the Fed and the CBO.' },
-    matrix: { title: ['The forecasts, ', 'side by side'], scene: 'banks', sub: 'Every bank\'s numbers in one table, shaded against the median.' },
-    houses: { title: ['Bank by ', 'bank'], scene: 'river', seed: 19, sub: 'Each bank\'s headline view, its key numbers and where they came from.' },
     eu: { title: ['Europe ', 'in 2027'], scene: 'banks', seed: 7, sub: 'The euro area\'s growth, inflation, ECB rate, Bund yield, STOXX 600 and euro, bank by bank.' },
     uk: { title: ['The UK ', 'in 2027'], scene: 'lighthouse', seed: 11, sub: 'Growth, inflation, Bank Rate, gilt yields, the FTSE 100 and the pound, bank by bank.' },
     india: { title: ['India ', 'in 2027'], scene: 'river', seed: 23, sub: 'Growth, inflation, the repo rate, the Nifty 50 and the rupee, bank by bank.' },

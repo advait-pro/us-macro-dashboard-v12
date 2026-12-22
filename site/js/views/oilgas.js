@@ -40,7 +40,7 @@ const padd = (p) => `PADD ${p} (${ROMAN[p] || ''})`;
 
 export async function render(root, params, { setParam, sub }) {
   const head = viewHead('', 'The US oil and natural gas industry from basin to export: where the pipelines, refineries and terminals are, what each basin produces and holds in reserve, how wells decline, and the market numbers that move prices.');
-  head.querySelector('h1').replaceWith(h('h1', {}, 'Oil and gas ', h('span', { class: 'beta' }, 'Beta')));
+  head.querySelector('h1').replaceWith(h('h1', {}, 'Oil and gas'));
   const en = { trade: ['flows', 'Energy flows'] }[sub] || ['prices', 'live prices'];
   head.querySelector('p')?.append(' For crude and gas prices through the day, futures curves and US energy flows, see ', h('a', { href: '#energy?s=prices' }, 'Energy'), ...(en[0] !== 'prices' ? [', or go straight to its ', h('a', { href: `#energy?s=${en[0]}` }, en[1]), ' tab'] : []), '.');
   root.append(head);

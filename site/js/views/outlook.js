@@ -6,7 +6,7 @@ import { dotRows } from '../bars.js';
 import { tenYear } from '../livecurve.js';
 import { PAGES, worldOutlook } from './outlookworld.js';
 
-export const SUBS = [['glance', 'United States'], ['matrix', 'US side by side'], ['houses', 'US bank by bank'], ...PAGES];
+export const SUBS = [['glance', 'United States'], ...PAGES];
 
 const ORDER = ['spx', 'ust10', 'ffr', 'gdp', 'infl', 'unemp', 'gold', 'brent', 'wti'];
 const mid = (f) => (f == null ? null : f.v ?? (f.lo != null && f.hi != null ? (f.lo + f.hi) / 2 : null));
@@ -73,46 +73,7 @@ export async function render(root, params, { sub, setParam }) {
     });
     root.append(...section('Every call, measure by measure', 'Grey italic rows are the Fed\'s own median projection, the CBO and the Street median. The orange line is today\'s value where there is one.', (() => { const g = panels(2, ...grid); g.classList.add('fill-last'); return g; })()),
       note(o.note));
-  }
-
-  if (sub === 'matrix') {
-    const cols = metrics;
-    const md = Object.fromEntries(cols.map((k) => [k, median(houses.map((x) => mid(x.f[k])))]));
-    const cell = (x, k) => {
-      const meta = o.metrics[k], f = fmtFor(meta), r = x.f[k];
-      if (!r) return h('td', { class: 'na' }, '');
-      const v = mid(r);
-      if (v == null) return h('td', { class: 'text', title: r.note || '' }, 'view only');
-      const txt = r.lo != null && r.hi != null ? `${f(r.lo)} to ${f(r.hi)}` : f(v);
-      const dev = md[k] != null && md[k] !== 0 ? (v - md[k]) / Math.abs(md[k]) : 0;
-      const cls = Math.abs(dev) < 0.01 ? 'mid' : dev > 0 ? 'hi' : 'lo';
-      return h('td', { class: `num ${cls}`, title: r.note || '' }, txt);
-    };
-    const tbl = h('div', { class: 'table-wrap' }, h('table', { class: 'data matrix' },
-      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'House'), cols.map((k) => h('th', { class: 'num', scope: 'col' }, o.metrics[k].label.replace(', end-2027', '').replace(', 2027', ''))))),
-      h('tbody', {},
-        houses.map((x) => h('tr', {}, h('th', { scope: 'row' }, x.name, h('small', {}, fmt.date(Date.parse(x.date)))), cols.map((k) => cell(x, k)))),
-        h('tr', { class: 'median-row' }, h('th', { scope: 'row' }, 'Median of banks'), cols.map((k) => h('td', { class: 'num' }, md[k] == null ? '' : fmtFor(o.metrics[k])(md[k])))),
-        anchors.map((x) => h('tr', { class: 'anchor-row' }, h('th', { scope: 'row' }, x.name), cols.map((k) => cell(x, k)))),
-        h('tr', { class: 'anchor-row' }, h('th', { scope: 'row' }, 'Today'), cols.map((k) => h('td', { class: 'num' }, now[k] == null ? '' : fmtFor(o.metrics[k])(now[k])))))));
-    root.append(...section('Banks against each other', 'Shading shows whether a bank sits above or below the median of the banks. Hover a cell for the bank\'s own caveats. "View only" means the bank gave a direction but no number.', tbl), note(o.note));
-  }
-
-  if (sub === 'houses') {
-    const cards = houses.map((x) => {
-      const rows = metrics.filter((k) => x.f[k]).map((k) => {
-        const meta = o.metrics[k], f = fmtFor(meta), r = x.f[k], v = mid(r);
-        const txt = v == null ? r.note : r.lo != null && r.hi != null ? `${f(r.lo)} to ${f(r.hi)}` : f(v);
-        const extra = [r.bear != null ? `bear ${f(r.bear)}` : null, r.bull != null ? `bull ${f(r.bull)}` : null, v != null ? r.note : null].filter(Boolean).join('; ');
-        return h('tr', {}, h('th', { scope: 'row' }, meta.label.replace(', end-2027', '').replace(', 2027', '')), h('td', { class: v == null ? '' : 'num' }, txt), h('td', { class: 'muted' }, extra));
-      });
-      return h('article', { class: 'panel house' },
-        h('div', { class: 'panel-head' }, h('h3', {}, x.name), h('span', { class: 'src' }, `as of ${fmt.date(Date.parse(x.date))}`)),
-        h('p', { class: 'house-line' }, x.headline),
-        h('table', { class: 'data compact' }, h('tbody', {}, rows)),
-        x.extra ? h('p', { class: 'note' }, x.extra) : null,
-        h('ul', { class: 'src-list' }, x.src.map(([t, u]) => h('li', {}, h('a', { href: u, target: '_blank', rel: 'noopener' }, t)))));
-    });
-    root.append((() => { const g = panels(2, ...cards); g.classList.add('fill-last'); return g; })(), note(o.note));
+    root.append(...section('Sources', 'Compiled by hand from each bank\'s public outlook pages and from press coverage of the ones it sells to clients.',
+      h('ul', { class: 'src-list cols' }, houses.map((x) => h('li', {}, `${x.name}, ${fmt.date(Date.parse(x.date))}: `, x.src.flatMap(([t, u], i) => [i ? '; ' : '', h('a', { href: u, target: '_blank', rel: 'noopener' }, t)]))))));
   }
 }
