@@ -1,9 +1,9 @@
 {
-"generated": "2026-12-22T03:37+00:00",
+"generated": "2026-12-22T03:57+00:00",
 "counts": {
-"checked": 257,
-"independent": 145,
-"published": 108,
+"checked": 264,
+"independent": 151,
+"published": 109,
 "recalculated": 4,
 "review": 1,
 "not_run": 0
@@ -1477,7 +1477,7 @@
 "status": "ok",
 "asof": "2017",
 "unit": "%",
-"note": "worst of 5 dates to 2019"
+"note": "worst of 8 dates to 2019"
 },
 {
 "area": "Banking",
@@ -1491,7 +1491,7 @@
 "status": "ok",
 "asof": "2017",
 "unit": "%",
-"note": "worst of 5 dates to 2019"
+"note": "worst of 8 dates to 2019"
 },
 {
 "area": "Banking",
@@ -1505,7 +1505,7 @@
 "status": "ok",
 "asof": "2017",
 "unit": "%",
-"note": "worst of 5 dates to 2019"
+"note": "worst of 8 dates to 2019"
 },
 {
 "area": "Banking",
@@ -2222,14 +2222,14 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 100.7973,
+"ours": 99.2652,
 "theirs": 100.0,
-"gap": 0.7973,
+"gap": -0.7348,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
 "status": "ok",
-"asof": "INR 2025-12-19",
+"asof": "NZD 2025-12-22",
 "unit": "% of Fed rate",
 "note": "close against noon rate; worst of 51 dates to ZAR 2026-09-22"
 },
@@ -3075,24 +3075,10 @@
 },
 {
 "area": "Global markets",
-"name": "Treasury bills, notes and bonds, all maturities",
-"ours": 29620.9,
-"theirs": 29620.9625,
-"gap": -0.0625,
-"tol": 592.4193,
-"source": "Treasury, published total",
-"level": 2,
-"status": "ok",
-"asof": "2026-11-30",
-"unit": "$bn",
-"note": ""
-},
-{
-"area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 56.6581,
+"ours": 56.6606,
 "theirs": 56.8,
-"gap": -0.1419,
+"gap": -0.1394,
 "tol": 6.816,
 "source": "EIA spot price",
 "level": 1,
@@ -3104,9 +3090,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.4704,
+"ours": 60.4705,
 "theirs": 61.35,
-"gap": -0.8796,
+"gap": -0.8795,
 "tol": 7.362,
 "source": "EIA spot price",
 "level": 1,
@@ -3118,9 +3104,9 @@
 {
 "area": "Global markets",
 "name": "Natural gas: price a year ago",
-"ours": 3.9842,
+"ours": 3.984,
 "theirs": 3.58,
-"gap": 0.4042,
+"gap": 0.404,
 "tol": 0.4296,
 "source": "EIA spot price",
 "level": 1,
@@ -3142,6 +3128,118 @@
 "asof": "2025-12-19",
 "unit": "$/tonne",
 "note": "one futures contract against a month's average"
+},
+{
+"area": "World rates",
+"name": "United States: 10-year yield, average of the month",
+"ours": 1.465,
+"theirs": 1.47,
+"gap": -0.005,
+"tol": 0.2,
+"source": "OECD via FRED (IRLTLT01USM156N)",
+"level": 1,
+"status": "ok",
+"asof": "2021-12-01",
+"unit": "%",
+"note": "the OECD may use a different benchmark bond; worst of 131 dates to 2026-11-01"
+},
+{
+"area": "World rates",
+"name": "Germany: 10-year yield, average of the month",
+"ours": -0.3445,
+"theirs": -0.4514,
+"gap": 0.1068,
+"tol": 0.2,
+"source": "OECD via FRED (IRLTLT01DEM156N)",
+"level": 1,
+"status": "ok",
+"asof": "2021-07-01",
+"unit": "%",
+"note": "the OECD may use a different benchmark bond; worst of 131 dates to 2026-11-01"
+},
+{
+"area": "World rates",
+"name": "United Kingdom: 10-year yield, average of the month",
+"ours": 1.5109,
+"theirs": 1.5108,
+"gap": 0.0001,
+"tol": 0.2,
+"source": "OECD via FRED (IRLTLT01GBM156N)",
+"level": 1,
+"status": "ok",
+"asof": "2018-04-01",
+"unit": "%",
+"note": "the OECD may use a different benchmark bond; worst of 131 dates to 2026-11-01"
+},
+{
+"area": "World rates",
+"name": "Japan: 10-year yield, last of the month",
+"ours": 2.71,
+"theirs": 2.64,
+"gap": 0.07,
+"tol": 0.2,
+"source": "OECD via FRED (IRLTLT01JPM156N)",
+"level": 1,
+"status": "ok",
+"asof": "2026-11-01",
+"unit": "%",
+"note": "the OECD may use a different benchmark bond; worst of 131 dates to 2026-11-01"
+},
+{
+"area": "World rates",
+"name": "Canada: 10-year yield, average of the month",
+"ours": 3.8825,
+"theirs": 3.9167,
+"gap": -0.0342,
+"tol": 0.2,
+"source": "OECD via FRED (IRLTLT01CAM156N)",
+"level": 1,
+"status": "ok",
+"asof": "2026-09-01",
+"unit": "%",
+"note": "the OECD may use a different benchmark bond; worst of 131 dates to 2026-11-01"
+},
+{
+"area": "World rates",
+"name": "Australia: 10-year yield, average of the month",
+"ours": 4.4236,
+"theirs": 4.423,
+"gap": 0.0006,
+"tol": 0.2,
+"source": "OECD via FRED (IRLTLT01AUM156N)",
+"level": 1,
+"status": "ok",
+"asof": "2025-02-01",
+"unit": "%",
+"note": "the OECD may use a different benchmark bond; worst of 131 dates to 2026-11-01"
+},
+{
+"area": "World rates",
+"name": "Fed policy rate (middle of the target range)",
+"ours": 0.375,
+"theirs": 0.375,
+"gap": 0.0,
+"tol": 0.001,
+"source": "Federal Reserve via FRED (DFEDTARU, DFEDTARL)",
+"level": 2,
+"status": "ok",
+"asof": "2015-12-28",
+"unit": "%",
+"note": "worst of 132 dates to 2026-11-28"
+},
+{
+"area": "World rates",
+"name": "ECB deposit facility rate",
+"ours": -0.2,
+"theirs": -0.2,
+"gap": 0.0,
+"tol": 0.001,
+"source": "ECB via FRED (ECBDFR)",
+"level": 2,
+"status": "ok",
+"asof": "2015-12-01",
+"unit": "%",
+"note": "worst of 4039 dates to 2026-12-21"
 },
 {
 "area": "Energy",
@@ -3649,8 +3747,18 @@
 ],
 [
 "Banking",
+"Deposit and loan betas",
+"every analyst picks different dates and rates; the deposit cost, loan yield and Fed funds rate behind them are published or checked"
+],
+[
+"Banking",
 "Big-five fee shares",
 "shares of five banks chosen by this site; each bank's fee total is checked"
+],
+[
+"World rates",
+"Policy rate decisions added by hand",
+"newer than the BIS file; each carries its source on the page and gives way to the BIS figure when it arrives"
 ],
 [
 "Global markets",
