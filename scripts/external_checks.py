@@ -36,6 +36,7 @@ UNCOVERED = [
     ('Commodities', 'Stocks against usual, price against five years, and the link between them', 'the comparison is this site\'s own. The stocks, use and prices that go into it are checked'),
     ('Commodities', 'Years of oil, gas, coal and metal reserves', 'one USGS or EIA figure divided by another; they print neither the ratio nor a second estimate'),
     ('Transport', 'Ships through chokepoints, weekly and four-week averages', 'sums of IMF PortWatch daily counts; no other free source counts the same ships. The sums are checked against PortWatch\'s own totals'),
+    ('Transport', 'Length of each sea route and the days it takes', 'calculated along a published shipping-lane network at an example speed; real distances depend on the ports and the path taken'),
     ('Transport', 'Tanker and dry bulk futures prices', 'calculated from the holdings of two funds; the exchanges\' own prices are licensed. The Gulf to China price is read against the Shanghai Shipping Exchange spot rate shown beside it'),
     ('Rates', 'Today\'s curve between the quoted maturities', 'an intraday estimate, replaced each evening by the Treasury\'s official figures'),
     ('Liquidity', 'Net liquidity (Fed assets less Treasury cash and reverse repo)', 'a market convention; no agency publishes it. The three inputs are Fed and Treasury figures as published'),

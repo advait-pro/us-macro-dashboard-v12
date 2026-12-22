@@ -61,7 +61,7 @@ def proj(lon, lat):
                 p * (1.007226 + q * (0.015085 + q ** 3 * (-0.044475 + 0.028874 * q - 0.005916 * q * q))))
     k = 1000 / (2 * f(180, 0)[0])
     x, y = f(lon, lat)
-    return [round(500 + x * k, 1), round((f(0, 84)[1] - y) * k, 1)]
+    return [round(500 + x * k, 2), round((f(0, 84)[1] - y) * k, 2)]
 
 
 def rows_of(name):
