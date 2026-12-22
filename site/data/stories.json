@@ -4444,6 +4444,442 @@
     }
    ],
    "sources": "EIA (crude oil production, exports and imports; WTI and Brent spot prices), Energy Policy and Conservation Act of 1975, Consolidated Appropriations Act of 2016. Prices are monthly averages of daily figures, calculated here. Exports are crude oil only and leave out refined products such as gasoline and diesel."
+  },
+  {
+   "kind": "case",
+   "id": "greenspan-conundrum",
+   "tab": "rates",
+   "kicker": "Rates",
+   "title": "The Fed raised rates seventeen times. Long-term rates shrugged.",
+   "dek": "Between June 2004 and June 2006 the Federal Reserve raised its policy rate at seventeen meetings in a row. That is supposed to make every kind of borrowing dearer. A year in, the ten-year Treasury yield was lower than when it started, and so was the mortgage rate. Alan Greenspan called it a conundrum. The answer matters again now, because lately the puzzle has run backwards.",
+   "from": "1993-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{d:FEDFUNDS@2004-05..2006-07|pp1}",
+     "label": "change in the Fed funds rate, May 2004 to July 2006"
+    },
+    {
+     "value": "{d:DGS10@2004-05..2006-07|pp1}",
+     "label": "change in the 10-year Treasury yield over the same months"
+    },
+    {
+     "value": "{d:DGS30@2004-05..2006-07|pp1}",
+     "label": "change in the 30-year Treasury yield"
+    },
+    {
+     "value": "{d:DGS10@1994-01..1995-02|pp1}",
+     "label": "change in the 10-year yield when the Fed raised rates in 1994–95"
+    }
+   ],
+   "sections": [
+    {
+     "title": "How it was meant to go",
+     "body": [
+      "The Fed controls one interest rate, for loans that last a night. Almost nobody borrows overnight. What matters for houses, factories and governments is the rate for ten or thirty years, and markets set that.",
+      "Normally the short rate pulls the long rate along. In February 1994 the Fed began raising rates and within a year the funds rate had gone from {v:FEDFUNDS@1994-01|pct1} to {v:FEDFUNDS@1995-02|pct1}. The 10-year yield went from {v:DGS10@1994-01|pct1} to {v:DGS10@1995-02|pct1}, after averaging {v:DGS10@1994-11|pct1} in November 1994. Bond investors remember it as a massacre. In 2004 they were braced for another."
+     ],
+     "chart": {
+      "title": "The Fed funds rate and the 10-year Treasury yield",
+      "from": "1993-01",
+      "to": "2007-06",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1994-02",
+        "label": "1994 increases begin"
+       },
+       {
+        "at": "2004-06",
+        "label": "2004 increases begin"
+       },
+       {
+        "at": "2006-06",
+        "label": "The seventeenth"
+       }
+      ],
+      "caption": "Both lines share one axis. In 1994 blue climbs and orange jumps with it. In 2004 blue climbs like a staircase and orange stays almost flat, until the two meet in 2006.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "The word that stuck",
+     "body": [
+      "The Fed moved in June 2004 and kept going, a quarter of a point at a time. By February 2005 it had raised rates by a point and a half. The 10-year yield averaged {v:DGS10@2005-02|pct2} that month, down from {v:DGS10@2004-05|pct2} the May before.",
+      "Greenspan, then in his last year as chairman, told Congress that the behaviour of long-term rates was a \"conundrum\". By June 2005 the yield was {v:DGS10@2005-06|pct2}. Only in the spring of 2006 did it get back above 5%, and it didn't stay there long."
+     ]
+    },
+    {
+     "title": "Taking a long rate apart",
+     "body": [
+      "A ten-year rate has two parts. One is what investors expect short rates to average over the ten years. The other is a bonus for tying money up that long, called the **term premium**. The Fed has a lot of influence over the first part and much less over the second.",
+      "Economists at the Fed estimate the split with a model. It says the first part edged up. But the term premium fell from {v:THREEFYTP10@2004-05|pct2} in May 2004 to {v:THREEFYTP10@2005-06|pct2} in June 2005, which more than cancelled it out. Investors were asking for less and less extra pay to hold long bonds."
+     ],
+     "quote": "The Fed sets the price of money for a night. For ten years, it can only make suggestions.",
+     "chart": {
+      "title": "The 10-year yield and its term premium",
+      "from": "2003-06",
+      "to": "2007-06",
+      "series": [
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "THREEFYTP10",
+        "name": "Term premium, estimated",
+        "fmt": "pct1",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2004-06",
+        "label": "Increases begin"
+       },
+       {
+        "at": "2005-02",
+        "label": "\"Conundrum\""
+       }
+      ],
+      "caption": "Watch green after the first dotted line. It drops through the first year of increases and drags orange down with it. After that it drifts, while orange recovers as the Fed keeps going.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "The suspects",
+     "body": [
+      "The best-known explanation came from abroad. America's goods deficit had reached {v:IEABCG@2005-04|bm0a} a quarter, and countries such as China and the oil exporters put many of the dollars they earned into US bonds. More buyers means a higher price and a lower yield. Ben Bernanke, who would take over the Fed in 2006, called it a global saving glut.",
+      "Others pointed at calm. Inflation had been low for years and markets had become less jumpy, so a long bond felt less risky to own. Economists still disagree about how much each cause mattered."
+     ]
+    },
+    {
+     "title": "Why anyone outside Wall Street should care",
+     "body": [
+      "The 30-year mortgage follows the ten-year yield, not the Fed. When the increases began it was {v:MORTGAGE30US@2004-06|pct2}. After a year of increases it was {v:MORTGAGE30US@2005-06|pct2}. The Fed was pressing the brake, and for home buyers with fixed-rate loans the car went slightly faster.",
+      "House prices were {v:CSUSHPINSA:yoy@2005-09|pct1} higher than a year earlier in September 2005. Low long-term rates were not the only cause of that boom. Loose lending did a great deal of harm. But a tool that was meant to cool borrowing wasn't reaching the biggest loan most families ever take."
+     ],
+     "chart": {
+      "title": "The Fed funds rate and the 30-year mortgage",
+      "from": "2003-06",
+      "to": "2007-06",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "MORTGAGE30US",
+        "name": "30-year fixed mortgage rate",
+        "fmt": "pct1",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2004-06",
+        "label": "Increases begin"
+       },
+       {
+        "at": "2006-06",
+        "label": "The seventeenth"
+       }
+      ],
+      "caption": "Blue rises by more than four points. Red ends less than half a point from where it was when the increases began. The gap between them shrinks from more than five points to less than one and a half.",
+      "link": [
+       "#economy?s=housing",
+       "Economy: housing"
+      ]
+     }
+    },
+    {
+     "title": "The conundrum in reverse",
+     "body": [
+      "In 2022 and 2023 the old link came back: the Fed raised rates by more than five points and the 10-year yield rose by {d:DGS10@2022-02..2023-08|pp1a}. Then came the mirror image of 2005. The Fed began cutting in September 2024 and the funds rate went from {v:FEDFUNDS@2024-08|pct2} to {v:FEDFUNDS@2026-05|pct2} by May 2026. The 10-year yield went up, from {v:DGS10@2024-09|pct2} to {v:DGS10@2026-05|pct2}.",
+      "The term premium was {v:THREEFYTP10@2024-09|pct2} in September 2024 and {v:THREEFYTP10@2026-12|pct2} in December 2026. It is the same machinery working the other way: investors now want more pay to lend for a long time. If you are waiting for the Fed to make mortgages cheap, this is the number to watch."
+     ],
+     "chart": {
+      "title": "Since 2021: the link returns, then breaks",
+      "from": "2021-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-03",
+        "label": "Increases begin"
+       },
+       {
+        "at": "2024-09",
+        "label": "Cuts begin"
+       },
+       {
+        "at": "2026-09",
+        "label": "Increases again"
+       }
+      ],
+      "caption": "On the left both lines climb together. From the second dotted line blue steps down and orange goes the other way. In 2005 the long rate ignored a rising Fed; in 2025 it ignored a falling one.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "The extra pay for lending long can move on its own",
+     "body": "Two Fed economists split long-term yields into expected short rates and a term premium. Their model puts a large part of the fall in long yields after the middle of 2004 down to a lower term premium. These splits are estimates, and other models give different sizes.",
+     "cite": "Kim and Wright (2005), *An Arbitrage-Free Three-Factor Term Structure Model and the Recent Behavior of Long-Term Yields and Distant-Horizon Forward Rates*, Federal Reserve Board FEDS working paper."
+    },
+    {
+     "title": "Foreign money lowers US rates, but how much is disputed",
+     "body": "One study finds that foreign buying of US bonds held long-term rates down by a large amount in the mid-2000s. Another, looking at the conundrum itself, finds that purchases by foreign governments explain little or none of it, and gives some of the credit to calmer bond markets.",
+     "cite": "Warnock and Warnock (2009), *International Capital Flows and U.S. Interest Rates*, Journal of International Money and Finance; Rudebusch, Swanson and Wu (2006), *The Bond Yield \"Conundrum\" from a Macro-Finance Perspective*, Monetary and Economic Studies."
+    },
+    {
+     "title": "Usually, the Fed does move long-term rates",
+     "body": "Research covering more recent years finds that Fed announcements have surprisingly strong effects even on rates for the distant future, more than standard theory allows. The effect seems to work through the term premium. So 2004 to 2006 was unusual, and what made it unusual was the same part of the yield.",
+     "cite": "Hanson and Stein (2015), *Monetary Policy and Long-Term Real Rates*, Journal of Financial Economics."
+    }
+   ],
+   "sources": "Federal Reserve (Fed funds rate; the Kim-Wright term premium, a model estimate), US Treasury (10-year and 30-year yields), Freddie Mac (30-year mortgage rate), S&P Cotality Case-Shiller (home prices), BEA (goods balance), Alan Greenspan's testimony to Congress of 16 February 2005. All rates are monthly averages. The Fed's seventeen increases ran from 30 June 2004 to 29 June 2006."
+  },
+  {
+   "kind": "case",
+   "id": "stocks-and-bonds-2022",
+   "tab": "markets",
+   "kicker": "Markets",
+   "title": "2022: the year the safety net fell too",
+   "dek": "For twenty years there was a simple deal for anyone with savings. Own some shares and some government bonds, and when one goes down the other will go up. It worked in 2001, in 2008 and in 2020. In 2022 shares fell by a quarter and bonds had their worst year on record at the same time. The deal had a condition that most people had forgotten.",
+   "from": "1993-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{pch:SPX@2021-12..2022-09}",
+     "label": "S&P 500, end of December 2021 to end of September 2022"
+    },
+    {
+     "value": "{d:DGS10@2021-12..2022-09|pp1}",
+     "label": "change in the 10-year Treasury yield over the same months. Higher yields mean lower bond prices"
+    },
+    {
+     "value": "{d:DGS10@2007-10..2009-02|pp1}",
+     "label": "change in the 10-year yield while shares fell {pch:SPX@2007-10..2009-02|pct0a} in 2007–09"
+    },
+    {
+     "value": "{max:CPIAUCSL:yoy@2022-01..2022-12|pct1}",
+     "label": "peak inflation, {maxd:CPIAUCSL:yoy@2022-01..2022-12}"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The deal",
+     "body": [
+      "A bond pays a fixed amount. If new bonds start paying less, the old one is worth more. So when the yield falls, the price rises, and people who already own bonds make money.",
+      "That is what happened in each big stock market fall of the 2000s. Between August 2000 and September 2002 the S&P 500 lost {pch:SPX@2000-08..2002-09|pct0a} and the 10-year yield dropped from {v:DGS10@2000-08|pct1} to {v:DGS10@2002-09|pct1}. In the financial crisis shares lost {pch:SPX@2007-10..2009-02|pct0a} and the yield went from {v:DGS10@2007-10|pct1} to {v:DGS10@2009-02|pct1}. In early 2020 it happened again in two months. Bonds were insurance, and they paid you interest while you held them."
+     ],
+     "chart": {
+      "title": "Shares and the 10-year yield, 1998 to 2010",
+      "from": "1998-01",
+      "to": "2010-12",
+      "series": [
+       {
+        "id": "SPX",
+        "name": "S&P 500, month-end",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2000-08",
+        "label": "Shares peak"
+       },
+       {
+        "at": "2002-09",
+        "label": "Market low"
+       },
+       {
+        "at": "2007-10",
+        "label": "Shares peak"
+       },
+       {
+        "at": "2009-02",
+        "label": "Market low"
+       }
+      ],
+      "caption": "Follow both lines between the first and second dotted lines, then between the third and fourth. Orange falls and blue falls with it. A falling blue line means bond prices going up, just when shareholders needed it.",
+      "link": [
+       "#markets?s=equities",
+       "Global markets: equities"
+      ]
+     }
+    },
+    {
+     "title": "The year it broke",
+     "body": [
+      "From the end of December 2021 to the end of September 2022 the S&P 500 fell {pch:SPX@2021-12..2022-09|pct0a}. The 10-year yield should have fallen. It more than doubled, from {v:DGS10@2021-12|pct2} to {v:DGS10@2022-09|pct2}, and reached {v:DGS10@2022-10|pct2} in October.",
+      "The main index of American bonds lost about 13% over the year, its worst since it began in 1976. The previous worst was a loss of about 3%, in 1994. A saver with the classic mix, 60% shares and 40% bonds, lost around a sixth of their money. Cautious savers, who held more bonds, got far less protection than they had been led to expect."
+     ],
+     "chart": {
+      "title": "Shares and the 10-year yield, 2021 to 2023",
+      "from": "2021-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "SPX",
+        "name": "S&P 500, month-end",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-12",
+        "label": "Shares peak"
+       },
+       {
+        "at": "2022-03",
+        "label": "Fed starts raising rates"
+       },
+       {
+        "at": "2022-09",
+        "label": "Market low"
+       }
+      ],
+      "caption": "Now the lines are mirror images. As orange falls, blue climbs, so both shares and bonds were losing money. It is the opposite of the pattern in the chart above.",
+      "link": [
+       "#markets?s=equities",
+       "Global markets: equities"
+      ]
+     }
+    },
+    {
+     "title": "One cause for both",
+     "body": [
+      "In the earlier crashes the fear was recession. Recessions bring lower inflation and lower interest rates, which is bad for shares and good for bonds. In 2022 the fear was inflation itself. It was already {v:CPIAUCSL:yoy@2021-12|pct1} at the end of 2021 and peaked at {max:CPIAUCSL:yoy@2022-01..2022-12|pct1}.",
+      "The surprise is what kind of yield rose. The market's forecast of inflation over ten years hardly moved: {v:T10YIE@2021-12|pct2} in December 2021 and {v:T10YIE@2022-09|pct2} the next September. What rose was the real yield, the return after inflation, from {v:DFII10@2021-12|pct2} to {v:DFII10@2022-09|pct2}. Investors seemed to believe the Fed would beat inflation, but that it would take much higher rates to do it. Higher real rates make every future payment worth less today, whether it is a bond's interest or a company's profit."
+     ],
+     "quote": "Bonds protect you from a recession. They don't protect you from the cure for inflation.",
+     "chart": {
+      "title": "What made the 10-year yield rise",
+      "from": "2021-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "DFII10",
+        "name": "Real yield (after inflation)",
+        "fmt": "pct1",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "T10YIE",
+        "name": "Expected inflation, ten years",
+        "fmt": "pct1",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-03",
+        "label": "Fed starts raising rates"
+       },
+       {
+        "at": "2022-06",
+        "label": "Inflation peaks"
+       }
+      ],
+      "caption": "The ordinary 10-year yield is these two lines added together. Green stays within about a point all the way through. Red does nearly all the work, going from about minus one to above plus two.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "It used to be normal",
+     "body": [
+      "Older investors had seen this before. In 1994 the Fed raised rates to head off inflation. Between January and November the 10-year yield went from {v:DGS10@1994-01|pct1} to {v:DGS10@1994-11|pct1} and the S&P 500 slipped {pch:SPX@1994-01..1994-11|pct0a}. Shares and bonds had often fallen together in the 1970s and 1980s too, when inflation was the main worry.",
+      "So the happy arrangement of the 2000s was not a law of finance. It came with a particular world, one where inflation was low and the big danger was a slump."
+     ]
+    },
+    {
+     "title": "What to ask now",
+     "body": [
+      "Inflation was {v:CPIAUCSL:yoy@2026-11|pct1} in November 2026, well above the Fed's 2% target. The 10-year yield averaged {v:DGS10@2026-12|pct2} in December, so bonds at least pay a decent income again, which cushions a fall. At the start of 2022 they paid less than 2% and had almost no cushion at all.",
+      "Before counting on bonds to save a portfolio, ask what the next scare is likely to be. If it is a recession, the old deal should hold. If it is inflation, it may not."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Government bonds can hedge or hurt, depending on the times",
+     "body": "Bonds held through a deflation scare protect investors. Bonds held through a mix of weak growth and high inflation make things worse. Researchers show that this risk changes a lot over time, and that a fall in it after the early 1980s helped bring long-term yields down.",
+     "cite": "Campbell, Sunderam and Viceira (2017), *Inflation Bets or Deflation Hedges? The Changing Risks of Nominal Bonds*, Critical Finance Review."
+    },
+    {
+     "title": "The switch around 2000 came from inflation's link to growth",
+     "body": "One study dates the change to 2001. Before then higher inflation tended to come with a weaker economy, which hurt both bonds and shares. Afterwards it tended to come with a stronger one, so bonds and shares moved in opposite directions.",
+     "cite": "Campbell, Pflueger and Viceira (2020), *Macroeconomic Drivers of Bond and Equity Risks*, Journal of Political Economy."
+    },
+    {
+     "title": "Not everyone thinks the economy explains it",
+     "body": "Another team tested many economic forces and found they add little to explaining why shares and bonds move together at some times and apart at others. Measures of how easily assets can be traded, which dry up in a panic, did better. The question is still open.",
+     "cite": "Baele, Bekaert and Inghelbrecht (2010), *The Determinants of Stock and Bond Return Comovements*, Review of Financial Studies."
+    }
+   ],
+   "sources": "S&P Dow Jones Indices (S&P 500, month-end closes, without dividends), US Treasury (10-year yield), Federal Reserve and Federal Reserve Bank of St. Louis (10-year real yield and breakeven inflation), BLS (CPI). Yields are monthly averages. The 2022 bond index and 60/40 returns are as reported for the Bloomberg US Aggregate index. Percentage changes and inflation are calculated from the published series."
   }
  ]
 }

@@ -1,6 +1,7 @@
 """Render site/data/stories.json with site/data/history.json exactly as site/js/stories.js does, so every
 figure in a story can be read and checked before it is published. Usage: python3 tools/stories/check.py [tab]
 Exits 1 if any placeholder has no value or a story names a series history.json lacks."""
+from decimal import ROUND_HALF_UP, Decimal
 import json, os, re, sys, datetime as dt
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'site', 'data') + os.sep
 H = json.load(open(SITE + 'history.json'))
@@ -25,7 +26,7 @@ def value_at(pts, a):
     if best and (t - best[0]).days > 100: return None
     return best
 MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
-def num(v, d): return f'{v:,.{d}f}'
+def num(v, d): return f'{Decimal(repr(round(float(v), 10))).quantize(Decimal(1).scaleb(-d), ROUND_HALF_UP):,}'  # halves round up, as toLocaleString does in the browser
 def fmt(v, f='num1'):
     if f == 'mo': return v
     m = re.match(r'([a-z]+)(\d)?(a)?$', f or 'num1'); k, d = m.group(1), int(m.group(2) if m.group(2) is not None else 1)
