@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-22T04:48+00:00 UTC. 269 numbers compared: 151 with an independent source, 114 with the publisher's own figure, 4 recalculated. 1 outside tolerance, 0 not run.
+Run 2026-12-22T05:08+00:00 UTC. 271 numbers compared: 151 with an independent source, 116 with the publisher's own figure, 4 recalculated. 1 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -12,6 +12,8 @@ None.
 
 ## No outside figure exists
 
+- Transport: Ships through chokepoints, weekly and four-week averages. sums of IMF PortWatch daily counts; no other free source counts the same ships. The sums are checked against PortWatch's own totals
+- Transport: Tanker and dry bulk futures prices. calculated from the holdings of two funds; the exchanges' own prices are licensed. The Gulf to China price is read against the Shanghai Shipping Exchange spot rate shown beside it
 - Rates: Today's curve between the quoted maturities. an intraday estimate, replaced each evening by the Treasury's official figures
 - Liquidity: Net liquidity (Fed assets less Treasury cash and reverse repo). a market convention; no agency publishes it. The three inputs are Fed and Treasury figures as published
 - Oil and gas: Regional groupings of trade partners. the groups are defined by this site; country figures add up to the EIA total, which is checked
@@ -161,6 +163,8 @@ None.
 | Household wealth | Net worth against disposable income | 729.4 | 729.4489 | % | 2023-10-01 | St. Louis Fed (HNONWPDPI) | 2 | ok |
 | Household wealth | Home mortgage debt against credit reports | 13029.4 | 12612.0 | $bn | 2023-10-01 | New York Fed panel of credit reports | 1 | ok |
 | Household wealth | Household debt by type adds up to the total | 18775.7 | 18775.7 | $bn | 2025-10-01 | New York Fed, published total | 2 | ok |
+| Transport | Ships a week at six chokepoints, five types added up | 202 | 202.0 | ships | Bab el-Mandeb Strait 2026-10-25 | IMF PortWatch, its own daily total | 2 | ok |
+| Transport | Containers handled at the world's ports | 860.6 | 853.6116 | m TEU | 2023 | World Bank (IS.SHP.GOOD.TU) | 2 | ok |
 | GDP by industry | Sector shares add up to 100% | 100.2 | 100.0 | % | 1997 | Definition | 3 | ok |
 | GDP by industry | Sector contributions add up to real GDP growth | 3.28 | 3.4 | pts | 2023Q1 | BEA, published real GDP growth | 2 | ok |
 | GDP by industry | Real GDP growth, quarterly | 3.2 | 3.2 | % | 2021Q3 | BEA national accounts (a separate release) | 2 | ok |
@@ -196,13 +200,13 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 99.2619 | 100.0 | % of Fed rate | NZD 2025-12-22 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 99.2568 | 100.0 | % of Fed rate | NZD 2025-12-22 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7764.5642 | 7764.7 | points | 2026-09-21 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7472.4555 | 7472.79 | points | 2026-06-22 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6834.5206 | 6834.5 | points | 2025-12-19 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 3 months change | 65017.5525 | 65018.95 | points | 2026-09-18 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 6 months change | 69789.6193 | 69788.38 | points | 2026-06-23 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 12 months change | 50400.4128 | 50402.39 | points | 2025-12-22 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 3 months change | 65016.6809 | 65018.95 | points | 2026-09-18 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 6 months change | 69789.2294 | 69788.38 | points | 2026-06-23 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 12 months change | 50402.692 | 50402.39 | points | 2025-12-22 | NIKKEI225 via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 3 months change | 27121.9428 | 27122.09 | points | 2026-09-21 | NASDAQCOM via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 6 months change | 26165.9659 | 26166.6 | points | 2026-06-22 | NASDAQCOM via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 12 months change | 23306.5772 | 23307.62 | points | 2025-12-19 | NASDAQCOM via FRED (index owner) | 2 | ok |
@@ -257,9 +261,9 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 121.0 | 126.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.9 | 145.3 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 56.6606 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 60.4686 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Natural gas: price a year ago | 3.9839 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 56.6611 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 60.4693 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | Natural gas: price a year ago | 3.9841 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5821.1974 | 5814.8569 | $/tonne | 2025-12-19 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |

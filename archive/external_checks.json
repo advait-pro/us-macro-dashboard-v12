@@ -1,9 +1,9 @@
 {
-"generated": "2026-12-22T04:48+00:00",
+"generated": "2026-12-22T05:08+00:00",
 "counts": {
-"checked": 269,
+"checked": 271,
 "independent": 151,
-"published": 114,
+"published": 116,
 "recalculated": 4,
 "review": 1,
 "not_run": 0
@@ -1800,6 +1800,34 @@
 "note": "worst of 12 dates to 2026-07-01"
 },
 {
+"area": "Transport",
+"name": "Ships a week at six chokepoints, five types added up",
+"ours": 202,
+"theirs": 202.0,
+"gap": 0.0,
+"tol": 4.04,
+"source": "IMF PortWatch, its own daily total",
+"level": 2,
+"status": "ok",
+"asof": "Bab el-Mandeb Strait 2026-10-25",
+"unit": "ships",
+"note": "worst of 48 dates to Suez Canal 2026-12-13"
+},
+{
+"area": "Transport",
+"name": "Containers handled at the world's ports",
+"ours": 860.6,
+"theirs": 853.6116,
+"gap": 6.9884,
+"tol": 42.6806,
+"source": "World Bank (IS.SHP.GOOD.TU)",
+"level": 2,
+"status": "ok",
+"asof": "2023",
+"unit": "m TEU",
+"note": "worst of 6 dates to 2024"
+},
+{
 "area": "GDP by industry",
 "name": "Sector shares add up to 100%",
 "ours": 100.2,
@@ -2292,9 +2320,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.2619,
+"ours": 99.2568,
 "theirs": 100.0,
-"gap": -0.7381,
+"gap": -0.7432,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2348,9 +2376,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 3 months change",
-"ours": 65017.5525,
+"ours": 65016.6809,
 "theirs": 65018.95,
-"gap": -1.3975,
+"gap": -2.2691,
 "tol": 130.0379,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2362,9 +2390,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 6 months change",
-"ours": 69789.6193,
+"ours": 69789.2294,
 "theirs": 69788.38,
-"gap": 1.2393,
+"gap": 0.8494,
 "tol": 139.5768,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2376,9 +2404,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 12 months change",
-"ours": 50400.4128,
+"ours": 50402.692,
 "theirs": 50402.39,
-"gap": -1.9772,
+"gap": 0.302,
 "tol": 100.8048,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -3146,9 +3174,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 56.6592,
+"ours": 56.6611,
 "theirs": 56.8,
-"gap": -0.1408,
+"gap": -0.1389,
 "tol": 6.816,
 "source": "EIA spot price",
 "level": 1,
@@ -3160,9 +3188,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.4713,
+"ours": 60.4693,
 "theirs": 61.35,
-"gap": -0.8787,
+"gap": -0.8807,
 "tol": 7.362,
 "source": "EIA spot price",
 "level": 1,
@@ -3174,9 +3202,9 @@
 {
 "area": "Global markets",
 "name": "Natural gas: price a year ago",
-"ours": 3.9839,
+"ours": 3.9841,
 "theirs": 3.58,
-"gap": 0.4039,
+"gap": 0.4041,
 "tol": 0.4296,
 "source": "EIA spot price",
 "level": 1,
@@ -3790,6 +3818,16 @@
 ],
 "not_run": [],
 "uncovered": [
+[
+"Transport",
+"Ships through chokepoints, weekly and four-week averages",
+"sums of IMF PortWatch daily counts; no other free source counts the same ships. The sums are checked against PortWatch's own totals"
+],
+[
+"Transport",
+"Tanker and dry bulk futures prices",
+"calculated from the holdings of two funds; the exchanges' own prices are licensed. The Gulf to China price is read against the Shanghai Shipping Exchange spot rate shown beside it"
+],
 [
 "Rates",
 "Today's curve between the quoted maturities",
