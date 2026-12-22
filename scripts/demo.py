@@ -156,8 +156,8 @@ def totals():
                         y = k[len(pre):]
                         if name != 'pop' and y == '2010' and '2020' in path and 'nst-est2020' in path:
                             continue  # the 2010 components cover only April to July
-                        if name != 'pop' and y == '2020' and 'nst-est2020' in path:
-                            continue  # use the 2020s vintage for 2020
+                        if name != 'pop' and y == '2020' and 'nst-est2020' not in path:
+                            continue  # the 2020s files count only April to June 2020; the 2010s file has the full year to June
                         try:
                             out.setdefault(st, {}).setdefault(y, {})[name] = float(v)
                         except ValueError:

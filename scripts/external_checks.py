@@ -319,6 +319,20 @@ def people():
         series('Demographics', 'Births per 1,000 women aged 15 to 44', U('gfr'), th, 'CDC National Vital Statistics, year ending in June', 1, 1.5, '', n=4)
     yield cdc
 
+    def cdc_annual():
+        # calendar-year rates; our years end in June, so compare with the average of the two calendar years
+        r = {x['year']: float(x['general_fertility_rate']) for x in json.loads(get('https://data.cdc.gov/resource/e6fc-ccez.json?$order=year%20DESC&$limit=20').decode())}
+        th = {y: (v + r[str(int(y) - 1)]) / 2 for y, v in r.items() if str(int(y) - 1) in r}
+        series('Demographics', 'Births per 1,000 women aged 15 to 44, earlier years', U('gfr'), th, 'CDC National Vital Statistics, average of the two calendar years', 1, 1.5, '', n=99)
+    yield cdc_annual
+
+    def births_smooth():
+        # a year that covers only part of the births or moves stands far away from its neighbours
+        g = U('gfr')
+        mid = {y: (g[str(int(y) - 1)] + g[str(int(y) + 1)]) / 2 for y in g if str(int(y) - 1) in g and str(int(y) + 1) in g}
+        series('Demographics', 'Births per 1,000 women, each year against its two neighbours', g, mid, 'our own series, to catch a part-year count', 3, 3, '', n=99)
+    yield births_smooth
+
     def state_pop():
         A, B = {}, {}
         for c in ('CA', 'TX', 'FL', 'NY', 'WY', 'UT'):
