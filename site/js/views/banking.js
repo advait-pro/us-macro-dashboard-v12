@@ -199,6 +199,13 @@ function mixTable(ctx, types, totalKey) {
   return { tbl, rows, y10, yN };
 }
 
+// stacked bars restated as shares of their total at each date (calculated)
+function mixOf(series) {
+  const tot = new Map();
+  for (const x of series) for (const [t, v] of x.points) tot.set(t, (tot.get(t) || 0) + v);
+  return series.map((x) => ({ ...x, points: x.points.map(([t, v]) => [t, (v / tot.get(t)) * 100]) }));
+}
+
 // each type's share of the total, as a chart stacked to 100% (calculated)
 function shareSpec(ctx, title, types) {
   const { f, tq } = ctx, tot = tq.map((_, i) => types.reduce((a, [k]) => a + (f.lv[k][i] || 0), 0));
@@ -647,6 +654,8 @@ function mortgages(root, ctx) {
   // FHFA NMDB and house prices
   const lockGap = outRate.map(([t, v]) => { const n2 = nearest(newRate, t); return n2 == null ? null : [t, n2 - v]; }).filter(Boolean);
   const BUCK = [['PCT_INTRATE_LT_3', 'Under 3%'], ['PCT_INTRATE_3_4', '3% to 4%'], ['PCT_INTRATE_4_5', '4% to 5%'], ['PCT_INTRATE_5_6', '5% to 6%'], ['PCT_INTRATE_GE_6', '6% and over']];
+  const scoreBars = [['760+', '760 and over'], ['720-759', '720 to 759'], ['660-719', '660 to 719'], ['620-659', '620 to 659'], ['<620', 'Under 620']]
+      .map(([c, n2], i) => ({ name: n2, color: P[i], type: 'bar', stack: true, points: ny('mtg_orig', c) }));
   const g = grid(root, ctx, [
     { title: 'The lock-in: rate on new mortgages vs all outstanding, %', src: `${SRC.nmdb}; Freddie Mac via FRED`, span: true, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: [
       { name: 'New mortgages, average rate', color: C.accent, points: newRate }, { name: 'All outstanding mortgages, average rate', color: C.s1, points: outRate },
@@ -671,8 +680,8 @@ function mortgages(root, ctx) {
     { title: 'Mortgage debt outstanding, $ trillions', src: `${SRC.nyfed}; Federal Reserve Z.1 via FRED; ${SRC.nmdb}`, freq: 'q', yFmt: (x) => `$${x.toFixed(0)}T`, tipFmt: T2, zero: true, series: [
       { name: 'Mortgages on credit files (NY Fed)', color: C.s1, points: mtgDebt }, { name: 'Home equity lines (NY Fed)', color: P[1], points: heloc },
       { name: 'Household 1-4 family mortgages (Fed Z.1)', color: C.accent, points: fr('mtg_debt', 1e-6) }, { name: 'Outstanding first liens (FHFA)', color: C.ref, dash: true, points: NM('out', 'TOT_UPB').map(([t, v]) => [t, v / 1000]) }] },
-    { title: 'Mortgage originations by credit score, $ billions a quarter', src: SRC.nyfed, freq: 'q', yFmt: bn(0), tipFmt: bn(0), series: [['760+', '760 and over'], ['720-759', '720 to 759'], ['660-719', '660 to 719'], ['620-659', '620 to 659'], ['<620', 'Under 620']]
-      .map(([c, n2], i) => ({ name: n2, color: P[i], type: 'bar', stack: true, points: ny('mtg_orig', c) })) },
+    { title: 'Mortgage originations by credit score', src: `${SRC.nyfed}; mix calculated`, freq: 'q', yFmt: bn(0), tipFmt: bn(0), series: scoreBars,
+      views: [['Mix, %', { series: mixOf(scoreBars), yFmt: pc(0), tipFmt: pc(1) }], ['$ billions a quarter', {}]] },
     { title: 'House prices, % over a year', span: true, src: SRC.hpi, freq: 'm', yFmt: pc(0), tipFmt: pc(1), zero: true, series: [
       { name: 'Purchase-only index (monthly)', color: C.s1, points: hpiY }, { name: 'All-transactions index (quarterly)', color: C.accent, points: yoy(fr('hpi_q')) }] },
   ]);

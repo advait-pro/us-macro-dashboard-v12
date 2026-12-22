@@ -11,7 +11,7 @@ export function chartGrid(specs, x0, cols = 2) {
   const items = specs.map((s) => {
     const p = panel(s.title, s.src, { cls: `${s.span ? 'span-2' : ''}${s.hero ? ' hero-chart' : ''}`, chartCls: s.tall ? 'tall' : '' });
     if ((s.series.length > 1 || s.legend) && !s.noLegendRow) p.head.after(legend(s.legendItems || s.series.filter((x) => !x.noLegend).map((x) => ({ name: axisName(x), color: x.color, dash: x.dash, box: x.type === 'bar' }))));
-    const it = { s, p };
+    const it = { s: s.views?.length ? { ...s, ...s.views[0][1] } : s, p };
     if (s.views?.length > 1) p.body.before(h('div', { class: 'controls' }, control('Show', seg(s.views.map(([label], i) => [i, label]), 0, (i) => { it.s = { ...s, ...s.views[i][1] }; draw(from); }, `Show: ${s.title}`))));
     return it;
   });
