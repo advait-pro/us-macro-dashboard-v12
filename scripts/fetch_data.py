@@ -1235,7 +1235,7 @@ def build_markets(offline):
             gmt = (r.get('meta') or {}).get('gmtoffset', 0)
             closes = r['indicators']['quote'][0]['close']
             pts = []
-            for t, c in zip(r.get('timestamp') or [], closes):
+            for t, c in zip((r.get('timestamp') or [])[:C.closed_bars(r)], closes):
                 if c is None:
                     continue
                 d = dt.datetime.fromtimestamp(t + gmt, dt.timezone.utc).date().isoformat()

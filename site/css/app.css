@@ -776,6 +776,7 @@ svg .band.chapter.active { opacity: .16; }
 .verdict.no { color: var(--color-muted); font-weight: 400; }
 .verdict.open { color: var(--color-muted); font-style: italic; font-weight: 400; }
 .panels > .panel > .chart.dots { margin-top: 0; }
+.panels > .panel:has(> .chart.dots) > .panel-head .src { flex-basis: 100%; } /* always its own line, so charts in a row start level */
 
 /* transport map */
 .shipmap { --m-sea: #dbe8f0; --m-land: #f6f1e7; --m-edge: #b9ae9c; --m-coast: #8fa3b0; --m-grid: rgba(90,130,160,.16); --m-seatext: #6f93aa; --m-ink: #1d1a17; --m-muted: #6d675f; --m-halo: rgba(255,255,255,.92); --m-pick: #f6cdb8;

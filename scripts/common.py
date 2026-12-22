@@ -175,3 +175,12 @@ def clean(v, nd=4):
     if f != f or f in (float('inf'), float('-inf')):
         return None
     return round(f, nd)
+
+
+def closed_bars(r):
+    """How many of a Yahoo daily chart's bars are finished sessions. While a stock market is open its last bar is
+    a running price, not a close, so it is left out. Futures and currencies trade round the clock: all bars count."""
+    ts, m = r.get('timestamp') or [], r.get('meta') or {}
+    now = (m.get('currentTradingPeriod') or {}).get('regular') or {}
+    is_open = m.get('instrumentType') in ('INDEX', 'EQUITY', 'ETF') and now.get('start') and now['start'] <= time.time() < now['end']
+    return sum(t < now['start'] for t in ts) if is_open else len(ts)

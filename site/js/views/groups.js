@@ -10,7 +10,7 @@ import { liveCurve, tenYear } from '../livecurve.js';
 import { yieldMoves } from './worldrates.js';
 import { GROUPS as SECTORS, GROUP_OF, shortIndustry } from './gdpind.js';
 
-const Y = 365.25 * 864e5;
+const Y = 365 * 864e5; // the same step back as the market heatmaps, so the same change reads the same everywhere
 const yearBefore = (t) => { const d = new Date(t); return Date.UTC(d.getUTCFullYear() - 1, d.getUTCMonth(), d.getUTCDate()); };
 const yearsAgo = (n) => Date.UTC(new Date().getUTCFullYear() - n, 0, 1);
 const get = (f, o) => load(f, o).catch(() => null);

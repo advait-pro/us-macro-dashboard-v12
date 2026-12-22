@@ -181,7 +181,7 @@ def closes(sym, rng='2y', vol=False):
     gmt = (r.get('meta') or {}).get('gmtoffset', 0)
     pts = []
     q = r['indicators']['quote'][0]
-    for t, c, v in zip(r.get('timestamp') or [], q['close'], q.get('volume') or [None] * len(q['close'])):
+    for t, c, v in zip((r.get('timestamp') or [])[:C.closed_bars(r)], q['close'], q.get('volume') or [None] * len(q['close'])):
         if c is None:
             continue
         d = dt.datetime.fromtimestamp(t + gmt, dt.timezone.utc).date().isoformat()
