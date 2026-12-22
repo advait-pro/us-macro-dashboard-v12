@@ -451,7 +451,7 @@
     {
      "title": "Cuts, and a surprise",
      "body": [
-      "With inflation falling, the Fed began cutting in September 2024. The effective rate fell to {min:FEDFUNDS@2024-06..2026-11|pct2} by {mind:FEDFUNDS@2024-06..2026-11}. Then, with inflation stuck above target at {v:CPIAUCSL:yoy@2026-11|pct1}, it reversed course and raised the target range again in September 2026, to an upper bound of {v:DFEDTARU@2026-11|pct2}.",
+      "With inflation falling, the Fed began cutting in September 2024. The effective rate fell to {min:FEDFUNDS@2024-06..2026-11|pct2} by {mind:FEDFUNDS@2024-06..2026-11}. Then, with inflation stuck above target at {v:CPIAUCSL:yoy@2026-11|pct1}, it reversed course and raised the target range again in September 2026, to an upper bound of {v:DFEDTARU@2026-11|pct2}. A second increase followed in December.",
       "Long yields went the other way during the cutting: the 10-year was {v:DGS10@2024-09|pct2} when the cuts began and {v:DGS10@2026-11|pct2} in November 2026. Whatever the Fed does at the short end, the market has decided that the zero years are not coming back."
      ]
     }
@@ -2574,6 +2574,445 @@
     }
    ],
    "sources": "Federal Reserve (H.6 money stock, H.4.1 bank reserves), BLS (CPI), BEA (personal saving rate, real GDP). M2 is seasonally adjusted. Reserves are monthly averages of weekly figures. Yearly growth and inflation rates are calculated from the published levels."
+  },
+  {
+   "kind": "case",
+   "id": "gas-left-oil",
+   "tab": "energy",
+   "kicker": "Energy",
+   "title": "The year natural gas stopped following oil",
+   "dek": "For years, if you knew the price of oil you could make a decent guess at the price of natural gas. Then in 2009 oil recovered from the financial crisis and gas didn't. By April 2012 oil cost {v:DCOILWTICO@2012-04|usd0} a barrel and gas was at {v:DHHNGSP@2012-04|usd2}. The two fuels had come apart, and the reason was under Pennsylvania and Texas.",
+   "from": "1997-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:DHHNGSP@2008-06|usd2}",
+     "label": "gas price per million Btu, June 2008"
+    },
+    {
+     "value": "{v:DHHNGSP@2012-04|usd2}",
+     "label": "gas price in April 2012, with oil at {v:DCOILWTICO@2012-04|usd0} a barrel"
+    },
+    {
+     "value": "{pch:EIA_GAS_PROD@2005-06..2026-09|pct0a}",
+     "label": "rise in US gas production, June 2005 to September 2026"
+    },
+    {
+     "value": "{max:DHHNGSP@2021-01..2023-12|usd2}",
+     "label": "monthly high after Europe turned to American gas, {maxd:DHHNGSP@2021-01..2023-12}"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The old rule of thumb",
+     "body": [
+      "Oil and gas often come out of the same wells, and for decades many factories and power plants could burn either one. If gas got too expensive, they switched to oil products, and the prices pulled back together. Traders used simple rules, such as dividing the oil price by ten, to say what gas should cost.",
+      "The rules were rough, because gas has a life of its own. It is hard to store and demand jumps when it is cold. When hurricanes Katrina and Rita shut wells in the Gulf of Mexico in 2005, gas averaged {max:DHHNGSP@2005-08..2005-12|usd2} in {maxd:DHHNGSP@2005-08..2005-12} while oil slipped. But over the ten years to 2008 both went the same way: up, and by a lot."
+     ],
+     "chart": {
+      "title": "Oil and natural gas prices, 1997 to 2009",
+      "from": "1997-01",
+      "to": "2009-12",
+      "series": [
+       {
+        "id": "DCOILWTICO",
+        "name": "WTI crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DHHNGSP",
+        "name": "Henry Hub gas, $ per million Btu",
+        "fmt": "usd2",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2005-10",
+        "label": "After Katrina and Rita"
+       },
+       {
+        "at": "2008-06",
+        "label": "Gas peaks"
+       }
+      ],
+      "caption": "Each fuel has its own axis. The orange gas line is jumpier, but it climbs with blue until 2008, and both collapse together in the financial crisis. Look at the right edge: blue turns up in early 2009 while orange keeps falling until September.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: prices"
+      ]
+     }
+    },
+    {
+     "title": "2009: one recovers, the other doesn't",
+     "body": [
+      "In June 2008 oil averaged {v:DCOILWTICO@2008-06|usd0} a barrel and gas {v:DHHNGSP@2008-06|usd2}. By February 2009 oil was {v:DCOILWTICO@2009-02|usd0} and gas {v:DHHNGSP@2009-02|usd2}. So far, the old rule held.",
+      "Then demand came back, and oil with it: {v:DCOILWTICO@2009-12|usd0} by the end of 2009 and {v:DCOILWTICO@2011-04|usd0} in April 2011. On the old rules gas should have passed $10 again. It averaged {v:DHHNGSP@2011-04|usd2}. A year later it was below two dollars."
+     ],
+     "chart": {
+      "title": "Oil and natural gas prices, 2008 to 2016",
+      "from": "2008-01",
+      "to": "2016-12",
+      "series": [
+       {
+        "id": "DCOILWTICO",
+        "name": "WTI crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DHHNGSP",
+        "name": "Henry Hub gas, $ per million Btu",
+        "fmt": "usd2",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-02",
+        "label": "Oil's low"
+       },
+       {
+        "at": "2012-04",
+        "label": "Gas under $2"
+       },
+       {
+        "at": "2014-06",
+        "label": "Oil starts to fall"
+       }
+      ],
+      "caption": "Between 2009 and 2012 the lines part. Oil climbs back above $100 while gas wanders down to {min:DHHNGSP@2009-01..2012-12|usd2}. When oil crashes after mid-2014, gas has much less far to fall.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: prices"
+      ]
+     }
+    },
+    {
+     "title": "What changed: gas from rock",
+     "body": [
+      "Drillers had learned to combine horizontal wells with hydraulic fracturing, first in the Barnett shale in Texas and then in the Marcellus under Pennsylvania. US gas production had been flat for years, at {v:EIA_GAS_PROD@1997-06|num1} billion cubic feet a day in June 1997 and {v:EIA_GAS_PROD@2005-06|num1} in June 2005. By June 2012 it was {v:EIA_GAS_PROD@2012-06|num1}, and in September 2026 it was {v:EIA_GAS_PROD@2026-09|num1}.",
+      "Why did that sink the price of gas and not of oil? Oil goes on a ship and sells at a world price. Gas needs a pipeline, or a plant that chills it to a liquid, and in 2012 the lower 48 states had no large plant to export it that way. The extra gas was stuck in North America, so the price had to fall until Americans found a use for it. Power companies did: they burned more gas and less coal."
+     ],
+     "quote": "Oil has a world price because it can leave. Gas was cheap because it couldn't.",
+     "chart": {
+      "title": "US gas production and price",
+      "from": "1997-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "EIA_GAS_PROD",
+        "name": "Gas production, billion cubic feet a day",
+        "fmt": "num1",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "DHHNGSP",
+        "name": "Henry Hub gas, $ per million Btu",
+        "fmt": "usd2",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2005-10",
+        "label": "Scarce: price spikes"
+       },
+       {
+        "at": "2012-04",
+        "label": "Plentiful: under $2"
+       },
+       {
+        "at": "2022-08",
+        "label": "Export pull"
+       }
+      ],
+      "caption": "The green line is flat until about 2006 and then climbs for two decades. The highest orange peaks, in 2005 and 2008, come before the boom was in full flow. The 2022 spike is the exception, and the next section explains it.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: prices"
+      ]
+     }
+    },
+    {
+     "title": "2022: the world reaches in",
+     "body": [
+      "The walls came down slowly. The first cargo of liquefied gas from the lower 48 left Louisiana in February 2016, and more export plants followed. When Russia invaded Ukraine in 2022 and Europe scrambled to replace Russian pipeline gas, American cargoes were worth a fortune. The price at home rose to {max:DHHNGSP@2021-01..2023-12|usd2} in {maxd:DHHNGSP@2021-01..2023-12}, from {v:DHHNGSP@2021-04|usd2} in April 2021.",
+      "It didn't last. Export plants can only chill so much, and once they are full the rest of the gas stays home. When a fire shut the Freeport export plant in Texas in June 2022, the price in America fell sharply within weeks. Production kept growing, and by {mind:DHHNGSP@2023-01..2023-12} the price was back to {min:DHHNGSP@2023-01..2023-12|usd2}. In {mind:DHHNGSP@2024-01..2024-12} it averaged {min:DHHNGSP@2024-01..2024-12|usd2}, the lowest month in the series since it began in 1997."
+     ]
+    },
+    {
+     "title": "2026: the split, on display",
+     "body": [
+      "This year gave the cleanest test yet. Oil went from {v:DCOILWTICO@2025-12|usd0} a barrel in December 2025 to {v:DCOILWTICO@2026-05|usd0} in May 2026, a rise of {pch:DCOILWTICO@2025-12..2026-05|pct0a}. Over the same five months gas went the other way, from {v:DHHNGSP@2025-12|usd2} to {v:DHHNGSP@2026-05|usd2}. Its one big move of the year, to {v:DHHNGSP@2026-01|usd2} in January, came before oil's rise and was gone by March.",
+      "So a jump in oil prices no longer means a jump in American heating and power bills in the way it once might have. The thing to watch for gas is different: how fast export capacity grows compared with production. The more gas can leave, the more the price at home will answer to the rest of the world."
+     ],
+     "chart": {
+      "title": "Oil and natural gas prices since 2019",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "DCOILWTICO",
+        "name": "WTI crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DHHNGSP",
+        "name": "Henry Hub gas, $ per million Btu",
+        "fmt": "usd2",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-08",
+        "label": "Gas peaks"
+       },
+       {
+        "at": "2026-01",
+        "label": "Gas spikes alone"
+       },
+       {
+        "at": "2026-05",
+        "label": "Oil above $100"
+       }
+      ],
+      "caption": "Both were high in 2022, when Russia's invasion of Ukraine hit both markets. In 2026 they part again: orange has a one-month spike in January, then lies flat near $3 while blue climbs above $100.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: prices"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A link between two prices can be real and still shift",
+     "body": "Economists had found that oil and gas prices were tied together in the long run. A closer look confirmed the tie but found it weak: it leaves most of the short-term swings in gas unexplained, and the relationship itself moves over time. A rule of thumb that fits one decade can fail in the next.",
+     "cite": "Ramberg and Parsons (2012), *The Weak Tie Between Natural Gas and Oil Prices*, The Energy Journal."
+    },
+    {
+     "title": "Cheap energy has winners and losers",
+     "body": "One study estimates that the shale boom made US gas producers and consumers together about $48 billion a year better off between 2007 and 2013. Consumers gained more than that, while existing producers lost from lower prices. The authors stress that the environmental costs were too poorly measured to be counted fully.",
+     "cite": "Hausman and Kellogg (2015), *Welfare and Distributional Implications of Shale Gas*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "When a fuel can't travel, local industry benefits",
+     "body": "Because gas is hard to ship, the boom left it much cheaper in the United States than abroad. Research finds that this helped factories that use a lot of energy: it credits the price gap with raising US manufacturing exports by about 10 percent.",
+     "cite": "Arezki, Fetzer and Pisch (2017), *On the Comparative Advantage of U.S. Manufacturing: Evidence from the Shale Gas Revolution*, Journal of International Economics."
+    }
+   ],
+   "sources": "EIA (Henry Hub gas and WTI crude spot prices, marketed natural gas production, first export cargo and 2022 market reviews). Prices are monthly averages of daily figures, calculated here, so single days went higher and lower. Percentage changes are calculated from the published series."
+  },
+  {
+   "kind": "case",
+   "id": "michigan-comeback",
+   "tab": "states",
+   "kicker": "States",
+   "title": "The car industry came back. Michigan's place in the economy didn't.",
+   "dek": "In 2009 General Motors and Chrysler went bankrupt and American car output fell by half. Six years later the factories were busier than before the crash. You would expect the home of the car industry to have bounced back with them. Its share of the US economy never did, and most of the damage was done before the crisis began.",
+   "from": "1997-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "{v:MI_GDP_SHARE@1999-01|pct1}",
+     "label": "Michigan's share of US GDP in 1999"
+    },
+    {
+     "value": "{v:MI_GDP_SHARE@2025-01|pct1}",
+     "label": "its share in 2025"
+    },
+    {
+     "value": "{pch:IPG3361T3S@2009-06..2015-07}",
+     "label": "change in US motor vehicle and parts output, June 2009 to July 2015"
+    },
+    {
+     "value": "{min:TOTALSA@2008-01..2010-12|num1} million",
+     "label": "yearly pace of car and light truck sales in {mind:TOTALSA@2008-01..2010-12}, the low of the crisis"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The high point",
+     "body": [
+      "In the late 1990s Detroit was rich. Gasoline was cheap, pickups and SUVs were selling as fast as they could be built, and they earned far more per vehicle than small cars. Americans bought cars and light trucks at a yearly pace of {v:TOTALSA@2000-01|num1} million in January 2000.",
+      "Michigan produced {v:MI_GDP_SHARE@1999-01|pct2} of US GDP in 1999. For comparison, Washington state, with Boeing and Microsoft, produced {v:WA_GDP_SHARE@1999-01|pct2}."
+     ]
+    },
+    {
+     "title": "The decline that came first",
+     "body": [
+      "It is easy to blame what followed on the financial crisis. The dates don't fit. By 2007, before the recession, Michigan's share had already fallen to {v:MI_GDP_SHARE@2007-01|pct2}. That is {d:MI_GDP_SHARE@1999-01..2007-01|pp2a} lost in eight years, against {d:MI_GDP_SHARE@2007-01..2009-01|pp2a} in the two years of the crash.",
+      "Americans had not stopped buying cars. They were buying them from other companies. Toyota, Honda and others took customers from Detroit's three carmakers, and foreign-owned firms built nearly all their US plants outside Michigan, many of them in the South: Nissan in Tennessee and Mississippi, BMW in South Carolina, Mercedes, Honda and Hyundai in Alabama."
+     ],
+     "chart": {
+      "title": "Michigan's share of US GDP and US car sales",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "MI_GDP_SHARE",
+        "name": "Michigan, share of US GDP, % (yearly)",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "TOTALSA",
+        "name": "Car and light truck sales, millions a year",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "1999-01",
+        "label": "Michigan's peak"
+       },
+       {
+        "at": "2009-02",
+        "label": "Sales hit bottom"
+       }
+      ],
+      "caption": "Compare the lines from 1999 to 2007. Blue is bumpy but level: the country is buying as many cars as ever. Orange slides almost without a break. Then compare them after 2009. Blue recovers and orange doesn't.",
+      "link": [
+       "#states?s=gdp",
+       "States: share of US GDP"
+      ]
+     }
+    },
+    {
+     "title": "2009: the floor gives way",
+     "body": [
+      "Then the buyers vanished too. Sales fell from a pace of {v:TOTALSA@2007-01|num1} million in January 2007 to {v:TOTALSA@2009-02|num1} million in February 2009. Output of vehicles and parts dropped {pch:IPG3361T3S@2007-07..2009-06|pct0a} between July 2007 and June 2009. Chrysler filed for bankruptcy in April 2009 and General Motors in June, both with government loans to keep them running while they shed debts, brands, plants and jobs.",
+      "By 2009 Michigan's share of the economy was {v:MI_GDP_SHARE@2009-01|pct2}."
+     ],
+     "quote": "A rescue can save the companies. It can't bring back the years when one state was the industry."
+    },
+    {
+     "title": "A comeback that didn't come home",
+     "body": [
+      "The industry did recover. Output was back above its July 2007 level by 2014 and stood {pch:IPG3361T3S@2007-07..2015-07|pct0a} above it in July 2015. Sales reached a pace of {v:TOTALSA@2015-07|num1} million.",
+      "Michigan stopped falling, which was no small thing. Its share was {v:MI_GDP_SHARE@2016-01|pct2} in 2016, a touch higher than in 2009. But the lost ground was not regained, and then the slide resumed, more gently, to {v:MI_GDP_SHARE@2025-01|pct2} in 2025. The recovery was shared with plants in other states, and the rest of the US economy was growing too."
+     ],
+     "chart": {
+      "title": "US vehicle output and Michigan's share of GDP",
+      "from": "2005-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "IPG3361T3S",
+        "name": "US motor vehicle and parts output, index",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "MI_GDP_SHARE",
+        "name": "Michigan, share of US GDP, % (yearly)",
+        "fmt": "pct2",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-06",
+        "label": "GM files for bankruptcy"
+       },
+       {
+        "at": "2020-04",
+        "label": "Pandemic shutdown"
+       }
+      ],
+      "caption": "The green line falls by half and comes all the way back by 2014. The orange line falls with it, levels off for a few years and then drifts lower. In April 2020 the plants nearly all closed, and output was back within months.",
+      "link": [
+       "#economy?s=autos",
+       "Economy: autos"
+      ]
+     }
+    },
+    {
+     "title": "Not every car state lost",
+     "body": [
+      "Michigan's neighbours slipped as well, but by less. Ohio's share of the economy fell {pch:OH_GDP_SHARE@1999-01..2025-01|pct0a} between 1999 and 2025 and Indiana's {pch:IN_GDP_SHARE@1999-01..2025-01|pct0a}. Michigan's fell {pch:MI_GDP_SHARE@1999-01..2025-01|pct0a}. Tennessee, which won a good part of the new car plants and grew in other ways too, went up {pch:TN_GDP_SHARE@1999-01..2025-01|pct0a}.",
+      "The lesson is about eggs and baskets. All four states make cars. Michigan was the one that leaned hardest on the same three companies, for its head offices and engineers as well as its factories."
+     ],
+     "chart": {
+      "title": "Four car-making states, share of US GDP",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "MI_GDP_SHARE",
+        "name": "Michigan",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "OH_GDP_SHARE",
+        "name": "Ohio",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "IN_GDP_SHARE",
+        "name": "Indiana",
+        "fmt": "pct2",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "TN_GDP_SHARE",
+        "name": "Tennessee",
+        "fmt": "pct2",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-06",
+        "label": "GM files for bankruptcy"
+       }
+      ],
+      "caption": "Michigan starts close to Ohio and ends closer to Tennessee. In 1997 it was {v:MI_GDP_SHARE@1997-01|pct2} against Ohio's {v:OH_GDP_SHARE@1997-01|pct2}. In 2025 it was {v:MI_GDP_SHARE@2025-01|pct2} against {v:OH_GDP_SHARE@2025-01|pct2}.",
+      "link": [
+       "#states?s=gdp",
+       "States: share of US GDP"
+      ]
+     }
+    },
+    {
+     "title": "What a falling share does and doesn't mean",
+     "body": [
+      "A smaller share is not a smaller economy. The whole country's output more than tripled in dollars between 1999 and 2025, before adjusting for inflation, so Michigan's still more than doubled. It grew, but others grew faster.",
+      "The slow version of decline is also the one that is easiest to miss. The crash of 2009 had bailouts, hearings and headlines. The larger loss came in the years before it, when car sales were strong and nothing looked like an emergency."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "States adjust by people moving, not by jobs returning",
+     "body": "A classic study of forty years of state booms and slumps found that after a bad shock a state's unemployment rate and wages eventually return to normal. Employment does not go back to its old path. The state ends up permanently smaller than it would have been, because people leave.",
+     "cite": "Blanchard and Katz (1992), *Regional Evolutions*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "When factories go, the harm lasts",
+     "body": "Comparing local areas across the US, researchers found that places where manufacturing shrank in the 2000s had large and lasting falls in employment, hours and wages. Competition from China explains only part of the decline in manufacturing in those years.",
+     "cite": "Charles, Hurst and Schwartz (2019), *The Transformation of Manufacturing and the Decline in US Employment*, NBER Macroeconomics Annual."
+    },
+    {
+     "title": "A rescue can work and still leave the old problem",
+     "body": "Two economists who took part in the decision looked back six years later and judged the outcome of the car rescue favourably: both companies had survived and rebounded. They were insiders, so read it as informed testimony. The study is about the companies and the industry, not about restoring any one state's position.",
+     "cite": "Goolsbee and Krueger (2015), *A Retrospective Look at Rescuing and Restructuring General Motors and Chrysler*, Journal of Economic Perspectives."
+    }
+   ],
+   "sources": "BEA (state GDP in current dollars; national GDP; light vehicle sales), Federal Reserve (industrial production, motor vehicles and parts), Federal Reserve Bank of Chicago (research on where car plants are built). Each state's share is of the total of the 50 states and DC, calculated here; shares are yearly and dated to January. Vehicle output counts all US plants, foreign-owned ones included, and is adjusted for quality, so it is not a count of cars."
   }
  ]
 }
