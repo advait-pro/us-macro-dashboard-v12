@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-22T21:38+00:00",
+"generated": "2026-12-22T22:09+00:00",
 "counts": {
-"checked": 279,
+"checked": 278,
 "independent": 151,
-"published": 121,
+"published": 120,
 "recalculated": 7,
 "review": 0,
-"not_run": 0
+"not_run": 1
 },
 "checks": [
 {
@@ -357,7 +357,7 @@
 "status": "ok",
 "asof": "2023-09-12",
 "unit": "pts",
-"note": "worst of 1000 dates to 2026-12-21"
+"note": "worst of 1000 dates to 2026-12-22"
 },
 {
 "area": "Rates",
@@ -371,7 +371,7 @@
 "status": "ok",
 "asof": "2023-08-14",
 "unit": "pts",
-"note": "worst of 1000 dates to 2026-12-21"
+"note": "worst of 1000 dates to 2026-12-22"
 },
 {
 "area": "Rates",
@@ -1646,20 +1646,6 @@
 "note": "worst of 10 dates to 2025"
 },
 {
-"area": "Banking",
-"name": "House price growth by state, all states",
-"ours": 5.86,
-"theirs": 5.8551,
-"gap": 0.0049,
-"tol": 0.15,
-"source": "FHFA index, direct download",
-"level": 2,
-"status": "ok",
-"asof": "WI",
-"unit": "%",
-"note": "worst of 51 dates to WY"
-},
-{
 "area": "Household wealth",
 "name": "Net worth",
 "ours": 155430.6,
@@ -2684,9 +2670,9 @@
 {
 "area": "Global markets",
 "name": "Eli Lilly: market value against its reported public float",
-"ours": 1243.6,
+"ours": 1243.4,
 "theirs": 807.9,
-"gap": 435.7,
+"gap": 435.5,
 "tol": 1615.8,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2712,9 +2698,9 @@
 {
 "area": "Global markets",
 "name": "JPMorgan Chase: market value against its reported public float",
-"ours": 816.9,
+"ours": 816.6,
 "theirs": 794.4,
-"gap": 22.5,
+"gap": 22.2,
 "tol": 1588.8,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2726,9 +2712,9 @@
 {
 "area": "Global markets",
 "name": "Visa: market value against its reported public float",
-"ours": 756.5,
+"ours": 756.6,
 "theirs": 601.1,
-"gap": 155.4,
+"gap": 155.5,
 "tol": 1202.2,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2740,9 +2726,9 @@
 {
 "area": "Global markets",
 "name": "Johnson & Johnson: market value against its reported public float",
-"ours": 612.3,
+"ours": 612.5,
 "theirs": 367.0,
-"gap": 245.3,
+"gap": 245.5,
 "tol": 734.0,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2754,9 +2740,9 @@
 {
 "area": "Global markets",
 "name": "Mastercard: market value against its reported public float",
-"ours": 583.4,
+"ours": 583.6,
 "theirs": 505.0,
-"gap": 78.4,
+"gap": 78.6,
 "tol": 1010.0,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2824,9 +2810,9 @@
 {
 "area": "Global markets",
 "name": "Chevron: market value against its reported public float",
-"ours": 409.5,
+"ours": 409.4,
 "theirs": 247.4,
-"gap": 162.1,
+"gap": 162.0,
 "tol": 494.8,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2866,9 +2852,9 @@
 {
 "area": "Global markets",
 "name": "Oracle: market value against its reported public float",
-"ours": 370.5,
+"ours": 370.6,
 "theirs": 346.8,
-"gap": 23.7,
+"gap": 23.8,
 "tol": 693.6,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2880,9 +2866,9 @@
 {
 "area": "Global markets",
 "name": "GE Aerospace: market value against its reported public float",
-"ours": 359.4,
+"ours": 359.5,
 "theirs": 270.2,
-"gap": 89.2,
+"gap": 89.3,
 "tol": 540.4,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2908,9 +2894,9 @@
 {
 "area": "Global markets",
 "name": "Home Depot: market value against its reported public float",
-"ours": 329.6,
+"ours": 329.7,
 "theirs": 371.8,
-"gap": -42.2,
+"gap": -42.1,
 "tol": 743.6,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2922,9 +2908,9 @@
 {
 "area": "Global markets",
 "name": "Bank of America: market value against its reported public float",
-"ours": 321.2,
+"ours": 321.1,
 "theirs": 351.9,
-"gap": -30.7,
+"gap": -30.8,
 "tol": 703.8,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2936,9 +2922,9 @@
 {
 "area": "Global markets",
 "name": "UnitedHealth: market value against its reported public float",
-"ours": 308.4,
+"ours": 308.3,
 "theirs": 281.9,
-"gap": 26.5,
+"gap": 26.4,
 "tol": 563.8,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -2992,9 +2978,9 @@
 {
 "area": "Global markets",
 "name": "Caterpillar: market value against its reported public float",
-"ours": 262.9,
+"ours": 262.8,
 "theirs": 180.9,
-"gap": 82.0,
+"gap": 81.9,
 "tol": 361.8,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -3034,9 +3020,9 @@
 {
 "area": "Global markets",
 "name": "Wells Fargo: market value against its reported public float",
-"ours": 235.1,
+"ours": 235.0,
 "theirs": 257.3,
-"gap": -22.2,
+"gap": -22.3,
 "tol": 514.6,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -3076,9 +3062,9 @@
 {
 "area": "Global markets",
 "name": "Verizon: market value against its reported public float",
-"ours": 209.0,
+"ours": 208.9,
 "theirs": 182.4,
-"gap": 26.6,
+"gap": 26.5,
 "tol": 364.8,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -3132,9 +3118,9 @@
 {
 "area": "Global markets",
 "name": "Abbott: market value against its reported public float",
-"ours": 183.5,
+"ours": 183.6,
 "theirs": 232.2,
-"gap": -48.7,
+"gap": -48.6,
 "tol": 464.4,
 "source": "The company's 10-K, 2025",
 "level": 1,
@@ -3286,9 +3272,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.0096,
+"ours": 58.0114,
 "theirs": 58.18,
-"gap": -0.1704,
+"gap": -0.1686,
 "tol": 6.9816,
 "source": "EIA spot price",
 "level": 1,
@@ -3300,9 +3286,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.068,
+"ours": 62.0692,
 "theirs": 62.22,
-"gap": -0.152,
+"gap": -0.1508,
 "tol": 7.4664,
 "source": "EIA spot price",
 "level": 1,
@@ -3928,7 +3914,13 @@
 "note": "worst of 12 dates to 2024"
 }
 ],
-"not_run": [],
+"not_run": [
+[
+"banking",
+"hpi",
+"URLError: <urlopen error timed out>"
+]
+],
 "uncovered": [
 [
 "Commodities",
