@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-22T00:07+00:00",
+"generated": "2026-12-22T00:22+00:00",
 "counts": {
 "checked": 254,
 "independent": 143,
@@ -2180,16 +2180,16 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 98.825,
+"ours": 100.7973,
 "theirs": 100.0,
-"gap": -1.175,
+"gap": 0.7973,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
 "status": "ok",
-"asof": "JPY 2025-12-19",
+"asof": "INR 2025-12-19",
 "unit": "% of Fed rate",
-"note": "close against noon rate; worst of 51 dates to ZAR 2026-09-21"
+"note": "close against noon rate; worst of 51 dates to ZAR 2026-09-22"
 },
 {
 "area": "Global markets",

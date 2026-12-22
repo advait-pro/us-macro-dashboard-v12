@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-22T00:07+00:00 UTC. 254 numbers compared: 143 with an independent source, 108 with the publisher's own figure, 3 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-22T00:22+00:00 UTC. 254 numbers compared: 143 with an independent source, 108 with the publisher's own figure, 3 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -182,7 +182,7 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 98.825 | 100.0 | % of Fed rate | JPY 2025-12-19 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.7973 | 100.0 | % of Fed rate | INR 2025-12-19 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7764.5642 | 7764.7 | points | 2026-09-21 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7472.4555 | 7472.79 | points | 2026-06-22 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6834.5206 | 6834.5 | points | 2025-12-19 | SP500 via FRED (index owner) | 2 | ok |
@@ -244,7 +244,7 @@ None.
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.9 | 145.3 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Treasury bills, notes and bonds, all maturities | 29620.9 | 29620.9625 | $bn | 2026-11-30 | Treasury, published total | 2 | ok |
-| Global markets | WTI crude: price a year ago | 56.6602 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 56.659 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
 | Global markets | Brent crude: price a year ago | 60.4703 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago | 3.984 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5821.1974 | 5814.8569 | $/tonne | 2025-12-19 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
