@@ -11,6 +11,16 @@ import { chartGrid } from './grid.js';
 import { liveCells } from './overview.js';
 import { treemap, heatKey } from '../treemap.js';
 
+// the line under the page heading, one for each tab
+const HEAD = {
+  equities: 'How US shares are doing: a heatmap of the 75 largest companies or the 11 sectors, over a day, 3 months, 6 months or a year, and how the S&P 500, Nasdaq-100, Nikkei 225 and KOSPI compare over time.',
+  sectormix: 'Which industries make up the US stock market: each sector\'s share of listed companies\' revenue, profit and market value, and how the balance has shifted over ten years.',
+  world: 'How stock markets are doing outside and inside the US: 30 national indexes in the Americas, Europe, Asia, the Middle East and Africa, each in its own currency.',
+  commodities: 'What raw materials cost: futures prices for energy, metals, crops and livestock, which have risen and fallen most, and how they have moved over ten years.',
+  inventories: 'How much oil, gas, grain and metal is in storage, how much more could be produced, how much is left in the ground, and how each has gone with the price.',
+  rates: 'What it costs governments to borrow: 10-year bond yields country by country, the rate each central bank sets, and how both have moved over ten years.',
+  forex: 'How strong the dollar is: its moves against 19 currencies, the dollar index, the Indian rupee, and gold, which is priced in dollars.',
+};
 export const SUBS = [['equities', 'Equities'], ['sectormix', 'US sector mix'], ['world', 'World indexes'], ['commodities', 'Commodities'], ['rates', 'Rates'], ['forex', 'Forex']];
 
 const SHORT = { 'Consumer discretionary': 'Discretionary', 'Consumer staples': 'Staples', 'Communication services': 'Comms', 'Health care': 'Health' };
@@ -53,7 +63,7 @@ function movers(items, hz, fmtV, name, [up, down] = ['Biggest gains', 'Biggest l
 export async function render(root, params, ctx) {
   const { setParam } = ctx;
   const sub = SUBS.some(([k]) => k === ctx.sub) ? ctx.sub : 'equities';
-  const head = viewHead('Global markets', 'Heatmaps of the largest US stocks and sectors, world stock indexes, 10-year government bond yields and policy rates around the world, and the main currencies against the dollar. Colour is how far each has moved.');
+  const head = viewHead('Global markets', HEAD[sub === 'commodities' && params.get('t') === 'inventories' ? 'inventories' : sub]);
   head.querySelector('h1').replaceChildren('Global markets ', h('span', { class: 'beta' }, 'Beta'));
   root.append(head);
   if (sub === 'sectormix') { await sectorMix(root, params, setParam); return; }
@@ -62,7 +72,7 @@ export async function render(root, params, ctx) {
     const inv = params.get('t') === 'inventories';
     root.append(h('nav', { class: 'subtabs', 'aria-label': 'Commodities' }, [['', 'Prices'], ['&t=inventories', 'Inventories and reserves']].map(([q, t]) =>
       h('a', { href: `#markets?s=commodities${q}`, 'aria-current': !!q === inv ? 'page' : null }, t))));
-    if (inv) { head.querySelector('p').textContent = 'How much oil, gas, grain and metal the world holds in storage, how much more could be produced, how much is left in the ground, and how each has gone with the price.'; await inventories(root, params, ctx); return; }
+    if (inv) { await inventories(root, params, ctx); return; }
   }
   let mk;
   try {
