@@ -5977,6 +5977,362 @@
     }
    ],
    "sources": "EIA (WTI and Brent spot prices, US crude output, retail gasoline, storage at Cushing), Commodity Futures Trading Commission (interim staff report on 20 April 2020), CME Group (settlement price and contract terms), OPEC (April 2020 agreement). Prices in the charts are monthly averages of daily figures, calculated here."
+  },
+  {
+   "kind": "case",
+   "id": "quiet-austerity",
+   "tab": "fiscal",
+   "kicker": "Federal fiscal and debt",
+   "title": "America cut its deficit by two-thirds and hardly anyone noticed",
+   "dek": "In 2011 the federal deficit was {v:FYFSGDA188S@2011-01|pct1a} of GDP, a rating agency took away America's top grade, and serious people warned of a debt crisis. Four years later the deficit was {v:FYFSGDA188S@2015-01|pct1a}. That is a faster repair than the famous one of the 1990s. There was no crisis and no celebration. There was a cost, though, and an awkward surprise about the debt.",
+   "from": "2007-01",
+   "to": "2019-12",
+   "stats": [
+    {
+     "value": "{v:FYFSGDA188S@2011-01|pct1a}",
+     "label": "deficit as a share of GDP, fiscal 2011"
+    },
+    {
+     "value": "{v:FYFSGDA188S@2015-01|pct1a}",
+     "label": "deficit as a share of GDP, fiscal 2015"
+    },
+    {
+     "value": "{v:GFDEGDQ188S@2011-10|pct0} to {v:GFDEGDQ188S@2015-10|pct0}",
+     "label": "federal debt as a share of GDP, end of 2011 and end of 2015"
+    },
+    {
+     "value": "{v:DGS10@2012-07|pct2}",
+     "label": "10-year Treasury yield, July 2012, a year after the downgrade"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The summer of panic",
+     "body": [
+      "The financial crisis blew a hole in the budget. Tax receipts collapsed, spending on benefits and rescue measures jumped, and the deficit reached {v:FYFSGDA188S@2009-01|pct1a} of GDP in fiscal 2009. Two years later it was still {v:FYFSGDA188S@2011-01|pct1a}. Total federal debt had reached {v:GFDEGDQ188S@2011-01|pct0} of GDP.",
+      "A widely quoted study had suggested that growth drops sharply once government debt passes 90% of GDP. In August 2011, after a long fight in Congress over the debt limit, Standard & Poor's cut the United States from its top rating for the first time. Investors were supposed to demand higher interest. They did the reverse. The 10-year Treasury yield averaged {v:DGS10@2011-07|pct2} in July 2011 and {v:DGS10@2012-07|pct2} a year later."
+     ],
+     "chart": {
+      "title": "The federal deficit and the 10-year yield",
+      "from": "2007-01",
+      "to": "2019-12",
+      "series": [
+       {
+        "id": "FYFSGDA188S",
+        "name": "Budget balance, % of GDP (fiscal year)",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-08",
+        "label": "Downgrade"
+       }
+      ],
+      "caption": "Below zero is a deficit, so orange rising means the gap is closing. Blue is the interest rate that was supposed to jump. It falls to a low in 2012, when the debt was at its most frightening.",
+      "link": [
+       "#fiscal",
+       "Federal fiscal and debt"
+      ]
+     }
+    },
+    {
+     "title": "How it was done",
+     "body": [
+      "There was no grand bargain. There was a string of deals made at the last minute. The law that ended the 2011 fight put caps on yearly spending. At the start of 2013 a temporary cut in payroll tax ran out and top income tax rates went up. That March, automatic cuts called the sequester began, a threat so blunt it had been designed never to be used.",
+      "The rest came from recovery. More people had jobs and paid tax, and fewer needed help. Fannie Mae and Freddie Mac, the mortgage companies rescued in 2008, made large payments to the Treasury. As a share of the economy, taxes rose by about three points between 2011 and 2015 and spending fell by about three."
+     ],
+     "chart": {
+      "title": "The budget and unemployment",
+      "from": "2007-01",
+      "to": "2019-12",
+      "series": [
+       {
+        "id": "FYFSGDA188S",
+        "name": "Budget balance, % of GDP (fiscal year)",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct1",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2013-03",
+        "label": "Sequester"
+       },
+       {
+        "at": "2015-10",
+        "label": "Smallest gap"
+       }
+      ],
+      "caption": "From 2011 to 2015 orange climbs as green falls, which is the normal pattern. After 2015 they part. Unemployment keeps falling and the deficit starts to grow again.",
+      "link": [
+       "#fiscal",
+       "Federal fiscal and debt"
+      ]
+     }
+    },
+    {
+     "title": "What it cost",
+     "body": [
+      "Cutting a deficit takes money out of people's pockets. In early 2013 the Congressional Budget Office reckoned that the year's tax rises and spending cuts would take about one and a half percentage points off growth.",
+      "The economy grew {v:GDPC1:yoy@2013-10|pct1} over the four quarters of 2013, and unemployment went on falling, from {v:UNRATE@2013-01|pct1} in January to {v:UNRATE@2013-12|pct1} in December. That looks like proof that the cuts were harmless. It isn't. The Federal Reserve was buying bonds and holding rates near zero to push the other way, and nobody can observe the recovery that might have happened without the cuts."
+     ],
+     "quote": "The deficit was falling, the debt was rising, and both statements were true."
+    },
+    {
+     "title": "The awkward surprise",
+     "body": [
+      "Many people heard that the deficit had been cut by two-thirds and assumed the debt was falling. It wasn't. A deficit is what you add to the pile each year. Cutting it means the pile grows more slowly.",
+      "Federal debt was {v:GFDEGDQ188S@2011-10|pct0} of GDP at the end of 2011 and {v:GFDEGDQ188S@2015-10|pct0} at the end of 2015. All that effort bought a levelling off. To bring the ratio down you need either a deficit small enough for the economy to outgrow it, for many years, or no deficit at all."
+     ],
+     "chart": {
+      "title": "Federal debt as a share of GDP",
+      "from": "2007-01",
+      "to": "2019-12",
+      "series": [
+       {
+        "id": "GFDEGDQ188S",
+        "name": "Federal debt, % of GDP",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-08",
+        "label": "Spending caps"
+       },
+       {
+        "at": "2015-10",
+        "label": "Smallest gap"
+       }
+      ],
+      "caption": "Between the two dotted lines the deficit fell faster than it had in the 1990s. The line still ends higher than it began. It wobbles around 100% from 2013, partly because fights over the debt limit held borrowing back and then released it, and it never comes down for good.",
+      "link": [
+       "#fiscal",
+       "Federal fiscal and debt"
+      ]
+     }
+    },
+    {
+     "title": "And then it stopped",
+     "body": [
+      "Once the fear went, so did the discipline. Congress loosened the caps several times. The deficit grew every year from 2016, and by fiscal 2019, after the tax cut of 2017, it was {v:FYFSGDA188S@2019-01|pct1a} of GDP with unemployment at {v:UNRATE@2019-09|pct1}.",
+      "In fiscal 2025 the deficit was {v:FYFSGDA188S@2025-01|pct1a} of GDP. The 10-year yield was {v:DGS10@2026-11|pct2} in November 2026, more than three times its level in July 2012. The years when borrowing was cheapest were the years when Washington worried about it most."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "The famous 90% line didn't hold up",
+     "body": "Three researchers redid the study behind the warning and found coding errors, missing data and an odd way of averaging. Countries with debt above 90% of GDP had grown by about 2.2% a year on average, not shrunk. The link between debt and growth varies a great deal between countries and periods.",
+     "cite": "Herndon, Ash and Pollin (2014), *Does High Public Debt Consistently Stifle Economic Growth? A Critique of Reinhart and Rogoff*, Cambridge Journal of Economics."
+    },
+    {
+     "title": "Cutting in a slump hurts more than cutting in a boom",
+     "body": "Early in the crisis, advanced economies that planned bigger budget cuts grew by less than forecasters expected. The authors take this as a sign that forecasters had underestimated how much cuts would hurt. The link was weaker in later years, so the damage may have been smaller by then.",
+     "cite": "Blanchard and Leigh (2013), *Growth Forecast Errors and Fiscal Multipliers*, American Economic Review."
+    },
+    {
+     "title": "Don't blame the budget for the whole slow recovery",
+     "body": "A study of why output grew so slowly after 2009 puts nearly all of the shortfall down to two things: weak growth in productivity and a shrinking share of people in the workforce. The authors argue that both were under way before the recession.",
+     "cite": "Fernald, Hall, Stock and Watson (2017), *The Disappointing Recovery of Output after 2009*, Brookings Papers on Economic Activity."
+    }
+   ],
+   "sources": "OMB and Federal Reserve Bank of St. Louis (federal balance, receipts and outlays as a share of GDP, by fiscal year ending in September; total federal debt as a share of GDP), US Treasury (10-year yield, monthly average), BEA (real GDP), BLS (unemployment), Congressional Budget Office (February 2013 estimate of fiscal tightening; monthly budget reviews). The fiscal-year balance is plotted at January of each year. Total debt includes what the government owes its own trust funds."
+  },
+  {
+   "kind": "case",
+   "id": "tariff-rush",
+   "tab": "external",
+   "kicker": "Balance of payments and trade",
+   "title": "The biggest trade deficit in history was caused by the plan to shrink it",
+   "dek": "In early 2025 American companies knew that tariffs were coming and did the sensible thing. They bought early. In a single quarter the goods deficit went from {v:IEABCG@2024-10|bm0a} to {v:IEABCG@2025-01|bm0a}, in dollars the largest on record. The economy was reported to have shrunk. A quarter later the deficit had fallen by two-fifths and growth was {v:A191RL1Q225SBEA@2025-04|pct1}. Almost none of it meant what it seemed to.",
+   "from": "2018-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:IEABCG@2025-01|bm0a}",
+     "label": "goods deficit, first quarter of 2025, a record in dollars"
+    },
+    {
+     "value": "{v:IEABCG@2025-04|bm0a}",
+     "label": "goods deficit one quarter later"
+    },
+    {
+     "value": "{v:A191RL1Q225SBEA@2025-01|pct1}",
+     "label": "growth in the first quarter of 2025, at an annual rate, as now estimated"
+    },
+    {
+     "value": "{v:IEABCG@2026-07|bm0a}",
+     "label": "goods deficit, third quarter of 2026, the second largest"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Beat the clock",
+     "body": [
+      "A tariff is a tax paid when goods enter the country. If you know it starts in April, you bring in as much as you can in March. Importers filled warehouses. Traders flew in gold bars, in case gold was taxed too.",
+      "Tariffs on China, Canada and Mexico were announced within weeks of the new president taking office, and a much wider set on 2 April. The rush was over almost as soon as that second set was out. The goods deficit was {v:IEABCG@2025-01|bm0a} in the first quarter and {v:IEABCG@2025-04|bm0a} in the second."
+     ],
+     "chart": {
+      "title": "America's goods balance",
+      "from": "2018-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "IEABCG",
+        "name": "Goods balance, $ billion a quarter",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2025-01",
+        "label": "Tariff rush"
+       },
+       {
+        "at": "2026-07",
+        "label": "AI"
+       }
+      ],
+      "caption": "Below zero is a deficit, so the deeper the line, the bigger the gap. There are two deep troughs near the right-hand edge. They look alike and have quite different causes. These are plain dollars. Measured against the size of the economy, the gaps of 2005 and 2006 were about as large as the one in early 2025.",
+      "link": [
+       "#external",
+       "Balance of payments and trade"
+      ]
+     }
+    },
+    {
+     "title": "The recession that wasn't",
+     "body": [
+      "At the end of April 2025 the government's first estimate said the economy had shrunk in the first quarter. The reason given was the surge in imports. The headlines were grim. After later revisions the same quarter shows growth of {v:A191RL1Q225SBEA@2025-01|pct1} at an annual rate, and the next one {v:A191RL1Q225SBEA@2025-04|pct1}.",
+      "How can buying things from abroad shrink the American economy? It can't. GDP counts what is made here. Statisticians add up everything that is bought and then take away imports, so that foreign goods aren't counted by mistake. If you import a car and park it on a dealer's lot, it is added once under stocks and taken away once under imports. The effect should be nil.",
+      "In practice the two halves are measured by different surveys at different speeds. In a normal quarter the errors are small. When imports leap, one side shows up before the other, and the total goes wrong for a while."
+     ],
+     "chart": {
+      "title": "Growth and the goods balance",
+      "from": "2023-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "A191RL1Q225SBEA",
+        "name": "GDP growth, annual rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "IEABCG",
+        "name": "Goods balance, $ billion a quarter",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.001,
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2025-01",
+        "label": "Rush"
+       },
+       {
+        "at": "2025-04",
+        "label": "Payback"
+       },
+       {
+        "at": "2026-07",
+        "label": "AI"
+       }
+      ],
+      "caption": "In early 2025 both lines plunge together and then bounce together. If bigger deficits meant slower growth, that would be the pattern every time. Look at the right-hand edge, where orange plunges again and blue goes up.",
+      "link": [
+       "#economy",
+       "Economy: growth, jobs and prices"
+      ]
+     },
+     "quote": "Imports are subtracted from GDP for the same reason you subtract the weight of the plate."
+    },
+    {
+     "title": "The dollar didn't read the script",
+     "body": [
+      "Many economists expected tariffs to push the dollar up. If Americans buy less from abroad they need less foreign money, so the dollar should gain, and that would cancel part of the tariff. The broad dollar index did climb to {v:DTWEXBGS@2025-01|num1} in January 2025. Then it fell to {v:DTWEXBGS@2025-07|num1} by July, a drop of {pch:DTWEXBGS@2025-01..2025-07|pct0a}.",
+      "One common explanation is that investors abroad grew uneasy about American policy and protected themselves against a weaker dollar. Whatever the cause, the usual cushion wasn't there."
+     ],
+     "chart": {
+      "title": "The dollar against other currencies",
+      "from": "2024-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "DTWEXBGS",
+        "name": "Broad dollar index",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2025-04",
+        "label": "Wide tariffs"
+       }
+      ],
+      "caption": "Green peaks in January 2025, before the main tariffs arrive, and falls for six months as they are announced and imposed. It has regained a good part of the loss since the summer of 2026.",
+      "link": [
+       "#external",
+       "Balance of payments and trade"
+      ]
+     }
+    },
+    {
+     "title": "Did the deficit shrink in the end?",
+     "body": [
+      "A little, for about a year. In the first quarter of 2026 the goods deficit was {v:IEABCG@2026-01|bm0a}, against {v:IEABCG@2024-01|bm0a} in the same quarter of 2024. The rules kept moving. In February 2026 the Supreme Court struck down the tariffs that had been imposed under emergency powers, and a temporary replacement ran out in July.",
+      "Then the gap widened again, to {v:IEABCG@2026-07|bm0a} in the third quarter. This time the goods pouring in were mainly computers and chips for artificial intelligence. Business spending on equipment grew at an annual rate of {v:Y033RL1Q225SBEA@2026-07|pct0} in the quarter, and the whole economy at {v:A191RL1Q225SBEA@2026-07|pct1}."
+     ]
+    },
+    {
+     "title": "Two troughs, two stories",
+     "body": [
+      "So here are the two largest goods deficits America has ever recorded, in dollars. The first came from firms hurrying to avoid a tax. The second came from firms building something. In one the economy seemed to stall and in the other it sped up.",
+      "Anyone who tells you what a trade deficit means without asking what was in the boxes is guessing."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Announce a tariff and trade moves before it does",
+     "body": "When North America phased out tariffs in the 1990s on a published timetable, importers held back just before each cut and bought more just after. Because of this shifting, simple estimates make trade look more sensitive to tariffs than it really is. In 2025 the same thing happened in the other direction.",
+     "cite": "Khan and Khederlarian (2021), *How Does Trade Respond to Anticipated Tariff Changes? Evidence from NAFTA*, Journal of International Economics."
+    },
+    {
+     "title": "In 2018 and 2019 Americans paid the tariffs",
+     "body": "Tracking prices at the border, researchers found that nearly the whole cost of the earlier tariffs, mostly on Chinese goods, fell on American importers and not on foreign sellers. Shop prices rose by much less, which suggests that retailers took part of the hit in lower profit.",
+     "cite": "Cavallo, Gopinath, Neiman and Tang (2021), *Tariff Pass-Through at the Border and at the Store: Evidence from US Trade Policy*, American Economic Review: Insights."
+    },
+    {
+     "title": "Tariffs do little for the trade balance",
+     "body": "A study of 151 countries over half a century finds that raising tariffs tends to be followed by lower output and productivity and a stronger currency, with only small effects on the trade balance. The dollar's fall in 2025 shows that averages don't settle every case.",
+     "cite": "Furceri, Hannan, Ostry and Rose (2022), *The Macroeconomy After Tariffs*, World Bank Economic Review."
+    }
+   ],
+   "sources": "BEA (goods balance on a balance of payments basis, quarterly since 1999 in this data; real GDP growth; investment in equipment; first estimate of GDP for the first quarter of 2025, published 30 April 2025), Federal Reserve (broad dollar index, monthly average), Supreme Court (February 2026 ruling), press reports of BEA's December 2026 release (computers and chips). Deficits are in current dollars, not adjusted for inflation or the size of the economy. Figures are revised, so growth rates differ from those first published."
   }
  ]
 }
