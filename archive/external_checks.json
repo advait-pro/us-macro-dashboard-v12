@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-22T11:18+00:00",
+"generated": "2026-12-22T11:37+00:00",
 "counts": {
 "checked": 279,
 "independent": 151,
@@ -2432,9 +2432,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.2491,
+"ours": 99.2575,
 "theirs": 100.0,
-"gap": -0.7509,
+"gap": -0.7425,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -3286,9 +3286,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.0104,
+"ours": 58.011,
 "theirs": 58.18,
-"gap": -0.1696,
+"gap": -0.169,
 "tol": 6.9816,
 "source": "EIA spot price",
 "level": 1,
@@ -3300,9 +3300,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.0697,
+"ours": 62.0699,
 "theirs": 62.22,
-"gap": -0.1503,
+"gap": -0.1501,
 "tol": 7.4664,
 "source": "EIA spot price",
 "level": 1,
@@ -3328,9 +3328,9 @@
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 5839.2839,
+"ours": 5839.0411,
 "theirs": 5814.8569,
-"gap": 24.427,
+"gap": 24.1842,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
