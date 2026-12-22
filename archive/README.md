@@ -28,6 +28,7 @@ Saved 21 December 2026. None of these is read by the nightly update.
 | `fed_h15_ddp_2026-12-18.tar.xz` | Interest rates (H.15), full history | Federal Reserve Board, Data Download Program |
 | `fhfa_nmdb_2026-09-24.tar.xz` | National Mortgage Database: new and outstanding mortgages, and performance | FHFA |
 | `consumer_credit_2026-12-20.zip` | Household debt report data (second and third quarters of 2026), credit card trends, 2025 credit card market report | New York Fed, CFPB |
+| `cdc_state_life_expectancy_2018_2024.csv` | Life expectancy at birth by state and sex, 2018 to 2024; used by the site if CDC does not answer | CDC National Center for Health Statistics |
 | `world-atlas-2.0.2.tgz` | Country outlines for the maps | Natural Earth, via npm |
 
 BACI is under the Etalab Open Licence 2.0: free to reuse with credit to CEPII. The full BACI file (1.27 GB, all 5,000

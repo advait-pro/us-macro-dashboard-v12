@@ -291,6 +291,7 @@ def people():
     for k, ind, nm, tol in (('growth', 'SP.POP.GROW', 'Population growth', 0.35), ('old', 'SP.POP.65UP.TO.ZS', 'Share aged 65 and over', 1.2), ('young', 'SP.POP.0014.TO.ZS', 'Share under 15', 0.8),
                             ('working', 'SP.POP.1564.TO.ZS', 'Working-age share', 1.0), ('oadr', 'SP.POP.DPND.OL', 'People 65+ per 100 of working age', 2.0), ('birthrate', 'SP.DYN.CBRT.IN', 'Birth rate per 1,000', 0.4)):
         yield lambda k=k, ind=ind, nm=nm, tol=tol: series('Demographics', nm, U(k), wb(ind), f'World Bank ({ind}, from UN estimates)', 1, tol, n=8, note='Census raised its count of older people in its 2025 release; the UN figures predate that' if k in ('old', 'oadr') else '')
+    yield lambda: series('Demographics', 'Life expectancy at birth', U('life'), wb('SP.DYN.LE00.IN'), 'World Bank (SP.DYN.LE00.IN)', 1, 0.6, 'years', n=99)
     yield lambda: series('Demographics', 'Population density, people per square mile', U('density'), {y: v * 2.58999 for y, v in wb('EN.POP.DNST').items()}, 'World Bank (EN.POP.DNST)', 1, 0.03, '', True, n=5)
     yield lambda: series('Demographics', 'US population (sum of states)', U('pop'), {d[:4]: v * 1000 for d, v in fred('POPTHM').items() if d[5:7] == '07'}, 'BEA monthly population, July (POPTHM)', 1, 0.012, 'people', True, n=6)
 

@@ -250,9 +250,10 @@ def urban():
     return out
 
 
-# CDC/NCHS state life tables, one dataset a year (life expectancy at birth, both sexes)
-CDC_LE = {'2018': 'a5a8-jsrq', '2019': 'ncvk-7amm', '2020': 'ss2j-8ajj', '2021': 'it4f-frdc'}
-US_LE = {'2020': 77.0, '2021': 76.4}  # NCHS national figures (Data Briefs 427 and 456); the 2020-21 state files have no US row
+# CDC/NCHS life expectancy at birth by state, one file for every year from 2018; the file name ends in the newest year
+LIFE = 'https://www.cdc.gov/nchs/data-visualization/state-life-expectancy/data/USLT_State_2018_{}.csv'
+BOT = {'User-Agent': 'us-macro-dashboard research bot admin@example.org'}
+LIFE_COPY = os.path.join(C.ROOT, 'archive', 'source', 'cdc_state_life_expectancy_2018_2024.csv')  # used if CDC does not answer
 NAMES = {'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'California': 'CA', 'Colorado': 'CO', 'Connecticut': 'CT',
          'Delaware': 'DE', 'District of Columbia': 'DC', 'Florida': 'FL', 'Georgia': 'GA', 'Hawaii': 'HI', 'Idaho': 'ID', 'Illinois': 'IL',
          'Indiana': 'IN', 'Iowa': 'IA', 'Kansas': 'KS', 'Kentucky': 'KY', 'Louisiana': 'LA', 'Maine': 'ME', 'Maryland': 'MD',
@@ -265,21 +266,29 @@ NAMES = {'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'Ca
 
 
 def life_expectancy():
-    out = {}
-    for y, ds in CDC_LE.items():
-        rows = json.loads(http_get(f'https://data.cdc.gov/resource/{ds}.json?$limit=500', timeout=60))
-        for r in rows:
-            if r.get('sex') != 'Total':
+    """{state: {year: years}}, both sexes, including the national figure."""
+    now = dt.date.today().year
+    for last in range(now - 1, 2023, -1):
+        try:
+            txt = http_get(LIFE.format(last), timeout=60, tries=1, headers=BOT).decode('utf-8-sig')
+        except Exception:  # not published yet (or no answer): try the year before
+            if last > 2024:
                 continue
-            st = NAMES.get((r.get('state') or r.get('area') or '').strip())
-            v = r.get('leb') or r.get('le')
-            if st and v:
-                out.setdefault(st, {})[y] = float(v)
-        out.setdefault('US', {})
-        if y not in out['US'] and y in US_LE:
-            out['US'][y] = US_LE[y]
-        log('Demographics', f'CDC life expectancy {y}', 'ok', f'{sum(1 for k in out if y in out[k])} areas')
-    return out
+            with open(LIFE_COPY, encoding='utf-8-sig') as f:
+                txt = f.read()
+        out = {}
+        for r in csv.DictReader(io.StringIO(txt)):
+            st = NAMES.get((r.get('Location') or r.get('State') or '').strip())  # CDC renamed the columns in 2026
+            if st and r.get('Sex') == 'Total':
+                try:
+                    out.setdefault(st, {})[r['Year']] = float(r.get('Life Expectancy') or r.get('LEB') or '')
+                except ValueError:
+                    pass
+        years = sorted({y for v in out.values() for y in v})
+        if len(out) < 52 or not years:
+            raise ValueError(f'{len(out)} areas in the file, expected 52')
+        log('Demographics', 'CDC life expectancy', 'ok', f'{len(out)} areas, {years[0]} to {years[-1]}')
+        return out
 
 
 AGE_BANDS = [('0-14', 0, 14), ('15-24', 15, 24), ('25-44', 25, 44), ('45-64', 45, 64), ('65-79', 65, 79), ('80+', 80, 85)]
