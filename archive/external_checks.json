@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-22T03:57+00:00",
+"generated": "2026-12-22T04:14+00:00",
 "counts": {
 "checked": 264,
 "independent": 151,
@@ -2222,9 +2222,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.2652,
+"ours": 99.2489,
 "theirs": 100.0,
-"gap": -0.7348,
+"gap": -0.7511,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2278,9 +2278,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 3 months change",
-"ours": 65019.9006,
+"ours": 65020.8219,
 "theirs": 65018.95,
-"gap": 0.9506,
+"gap": 1.8719,
 "tol": 130.0379,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2292,9 +2292,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 6 months change",
-"ours": 69786.9935,
+"ours": 69788.1778,
 "theirs": 69788.38,
-"gap": -1.3865,
+"gap": -0.2022,
 "tol": 139.5768,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2306,9 +2306,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 12 months change",
-"ours": 50401.082,
+"ours": 50400.3448,
 "theirs": 50402.39,
-"gap": -1.308,
+"gap": -2.0452,
 "tol": 100.8048,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -3090,9 +3090,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.4705,
+"ours": 60.4686,
 "theirs": 61.35,
-"gap": -0.8795,
+"gap": -0.8814,
 "tol": 7.362,
 "source": "EIA spot price",
 "level": 1,
@@ -3749,6 +3749,11 @@
 "Banking",
 "Deposit and loan betas",
 "every analyst picks different dates and rates; the deposit cost, loan yield and Fed funds rate behind them are published or checked"
+],
+[
+"Banking",
+"Card limits and balances per adult in today's dollars",
+"no agency publishes them; they divide New York Fed totals by the BLS adult population and restate them with the CPI, all as published"
 ],
 [
 "Banking",

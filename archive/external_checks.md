@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-22T03:57+00:00 UTC. 264 numbers compared: 151 with an independent source, 109 with the publisher's own figure, 4 recalculated. 1 outside tolerance, 0 not run.
+Run 2026-12-22T04:14+00:00 UTC. 264 numbers compared: 151 with an independent source, 109 with the publisher's own figure, 4 recalculated. 1 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -18,6 +18,7 @@ None.
 - Oil and gas: Pennsylvania well totals. the state publishes wells, not a statewide unconventional total by month
 - Banking: Incremental loan-to-deposit ratio. defined by this site; its loan and deposit inputs are checked
 - Banking: Deposit and loan betas. every analyst picks different dates and rates; the deposit cost, loan yield and Fed funds rate behind them are published or checked
+- Banking: Card limits and balances per adult in today's dollars. no agency publishes them; they divide New York Fed totals by the BLS adult population and restate them with the CPI, all as published
 - Banking: Big-five fee shares. shares of five banks chosen by this site; each bank's fee total is checked
 - World rates: Policy rate decisions added by hand. newer than the BIS file; each carries its source on the page and gives way to the BIS figure when it arrives
 - Global markets: Lines rebased to 100. plain rescaling of prices; the price changes are checked
@@ -187,13 +188,13 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 99.2652 | 100.0 | % of Fed rate | NZD 2025-12-22 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 99.2489 | 100.0 | % of Fed rate | NZD 2025-12-22 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7764.5642 | 7764.7 | points | 2026-09-21 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7472.4555 | 7472.79 | points | 2026-06-22 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6834.5206 | 6834.5 | points | 2025-12-19 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 3 months change | 65019.9006 | 65018.95 | points | 2026-09-18 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 6 months change | 69786.9935 | 69788.38 | points | 2026-06-23 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 12 months change | 50401.082 | 50402.39 | points | 2025-12-22 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 3 months change | 65020.8219 | 65018.95 | points | 2026-09-18 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 6 months change | 69788.1778 | 69788.38 | points | 2026-06-23 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 12 months change | 50400.3448 | 50402.39 | points | 2025-12-22 | NIKKEI225 via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 3 months change | 27121.9428 | 27122.09 | points | 2026-09-21 | NASDAQCOM via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 6 months change | 26165.9659 | 26166.6 | points | 2026-06-22 | NASDAQCOM via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 12 months change | 23306.5772 | 23307.62 | points | 2025-12-19 | NASDAQCOM via FRED (index owner) | 2 | ok |
@@ -248,8 +249,8 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 121.0 | 126.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.9 | 145.3 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 56.6606 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 60.4705 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 56.6581 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 60.4686 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago | 3.984 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5821.1974 | 5814.8569 | $/tonne | 2025-12-19 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
