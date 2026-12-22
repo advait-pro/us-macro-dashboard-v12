@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-22T07:17+00:00",
+"generated": "2026-12-22T09:20+00:00",
 "counts": {
-"checked": 279,
+"checked": 276,
 "independent": 151,
 "published": 121,
-"recalculated": 7,
+"recalculated": 4,
 "review": 0,
-"not_run": 0
+"not_run": 1
 },
 "checks": [
 {
@@ -1898,48 +1898,6 @@
 "note": "Ours is read between two weekly surveys.; worst of 6 dates to 202609"
 },
 {
-"area": "Commodities",
-"name": "World corn left over at the end of the season",
-"ours": 314965,
-"theirs": 314965.0,
-"gap": 0.0,
-"tol": 629.93,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
-"area": "Commodities",
-"name": "World wheat left over at the end of the season",
-"ours": 298612,
-"theirs": 298612.0,
-"gap": 0.0,
-"tol": 597.224,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
-"area": "Commodities",
-"name": "World soybeans left over at the end of the season",
-"ours": 95214,
-"theirs": 95214.0,
-"gap": 0.0,
-"tol": 190.428,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
 "area": "GDP by industry",
 "name": "Sector shares add up to 100%",
 "ours": 100.2,
@@ -2432,9 +2390,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.2619,
+"ours": 99.2603,
 "theirs": 100.0,
-"gap": -0.7381,
+"gap": -0.7397,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -3286,9 +3244,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.0104,
+"ours": 58.0109,
 "theirs": 58.18,
-"gap": -0.1696,
+"gap": -0.1691,
 "tol": 6.9816,
 "source": "EIA spot price",
 "level": 1,
@@ -3300,9 +3258,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.0697,
+"ours": 62.0709,
 "theirs": 62.22,
-"gap": -0.1503,
+"gap": -0.1491,
 "tol": 7.4664,
 "source": "EIA spot price",
 "level": 1,
@@ -3314,9 +3272,9 @@
 {
 "area": "Global markets",
 "name": "Natural gas: price a year ago",
-"ours": 3.9651,
+"ours": 3.9648,
 "theirs": 3.67,
-"gap": 0.2951,
+"gap": 0.2948,
 "tol": 0.4404,
 "source": "EIA spot price",
 "level": 1,
@@ -3328,9 +3286,9 @@
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 5821.1846,
+"ours": 5800.1005,
 "theirs": 5814.8569,
-"gap": 6.3277,
+"gap": -14.7565,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
@@ -3928,7 +3886,13 @@
 "note": "worst of 12 dates to 2024"
 }
 ],
-"not_run": [],
+"not_run": [
+[
+"inventories",
+"crops",
+"URLError: <urlopen error timed out>"
+]
+],
 "uncovered": [
 [
 "Commodities",
