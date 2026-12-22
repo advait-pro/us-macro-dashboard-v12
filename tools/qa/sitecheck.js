@@ -3,11 +3,12 @@
 //   - script errors, horizontal overflow, elements running off a phone screen
 //   - text boxes that overlap each other, text cut off without an ellipsis
 //   - charts side by side whose plots don't line up
+//   - chart lettering hidden under its own outline
 //   - broken values in text (NaN, undefined, null, Infinity, Invalid Date, [object ...])
 //   - the same reading (same label) showing different values on different pages
 //   - stale data: published quotes, the Treasury curve, market closes, each source's last update
 // It also saves screenshots and the explanatory text of every page for a read-through.
-// Usage: node tools/qa/sitecheck.js [outDir]     (needs Playwright with Chromium)
+// Usage: node tools/qa/sitecheck.js [outDir] [only]     only: a pattern for the pages to open, e.g. 'story=' (needs Playwright with Chromium)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -49,6 +50,8 @@ function inspect(phone) {
     if (skip(e) || !vis(e)) continue;
     const own = [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).map((n) => n.textContent.trim()).join(' ');
     if (!own) continue;
+    // an outline drawn over the letters hides them: chart text may have a stroke only behind its fill
+    if (e instanceof SVGElement) { const s = getComputedStyle(e); if (s.stroke !== 'none' && parseFloat(s.strokeWidth) > 0 && +s.strokeOpacity > 0 && s.stroke !== s.fill && !/^stroke/.test(s.paintOrder)) out.bad.push(`outline over text: "${own.slice(0, 60)}"`); }
     if (BADRE.test(own)) out.bad.push(`${e.tagName.toLowerCase()}: "${own.slice(0, 80)}"`);
     // the part of the element actually on show: clip by every ancestor that hides its overflow (scrolling tables, panels)
     const full = e.getBoundingClientRect();
@@ -116,7 +119,11 @@ async function routesOf(page) {
     const subs = await page.$$eval('.subtabs a[href^="#"]', (as) => as.map((a) => a.getAttribute('href').slice(1)));
     if (subs.length) routes.push(...subs); else routes.push(v);
   }
-  return [...new Set(routes)];
+  // the menu leads to each tab's list of stories, not into one: open the newest story of every tab too
+  const newest = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'stories.json'), 'utf8')).stories.map((x) => [x.tab, x.id]));
+  routes.push(...Object.entries(newest).map(([tab, id]) => `${tab}?s=stories&story=${id}`));
+  const only = process.argv[3] && new RegExp(process.argv[3]);
+  return [...new Set(routes)].filter((r) => !only || only.test(r));
 }
 
 async function staleness() {

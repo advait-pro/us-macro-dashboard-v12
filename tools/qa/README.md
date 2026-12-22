@@ -1,8 +1,9 @@
 # Site check
 
 `node tools/qa/sitecheck.js <outDir>` serves `site/` locally and opens every page (found from the menu and
-each page's sub-tabs) on a laptop and a phone, in light and dark mode. It writes `report.md`,
+each page's sub-tabs, plus the newest story of each tab) on a laptop and a phone, in light and dark mode. It writes `report.md`,
 `report.json` and full-page screenshots to `<outDir>` (default `qa-out/`, which is not committed).
+A second argument limits the run to pages that match it, such as `'story='`.
 
 It flags script errors, pages wider than the screen, text running off a phone screen, overlapping or
 cut-off text, side-by-side charts whose plots don't line up, broken values (NaN, undefined, null, Invalid Date), the same reading showing different

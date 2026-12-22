@@ -524,7 +524,6 @@ html { overflow-anchor: none; }
 svg .end-label { cursor: default; font-size: 12px; font-weight: 600; text-rendering: geometricPrecision; }
 svg .note-rule { stroke: var(--color-muted); stroke-width: 1; stroke-dasharray: 2 3; opacity: .7; }
 svg .note-label { font-size: 11px; fill: var(--color-muted); }
-.case-figure svg .note-label { stroke: var(--color-paper-2); }
 .panel.hl svg [data-name]:not(.on) { opacity: .14; transition: opacity .15s; }
 .panel.hl .legend li:not(.on) { opacity: .45; }
 .legend li[data-name] { cursor: pointer; }
