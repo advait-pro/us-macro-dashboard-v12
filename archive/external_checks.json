@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-22T04:31+00:00",
+"generated": "2026-12-22T04:48+00:00",
 "counts": {
 "checked": 269,
 "independent": 151,
@@ -2292,9 +2292,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.2596,
+"ours": 99.2619,
 "theirs": 100.0,
-"gap": -0.7404,
+"gap": -0.7381,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2348,9 +2348,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 3 months change",
-"ours": 65016.0714,
+"ours": 65017.5525,
 "theirs": 65018.95,
-"gap": -2.8786,
+"gap": -1.3975,
 "tol": 130.0379,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2362,9 +2362,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 6 months change",
-"ours": 69785.6475,
+"ours": 69789.6193,
 "theirs": 69788.38,
-"gap": -2.7325,
+"gap": 1.2393,
 "tol": 139.5768,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2376,9 +2376,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 12 months change",
-"ours": 50401.3843,
+"ours": 50400.4128,
 "theirs": 50402.39,
-"gap": -1.0057,
+"gap": -1.9772,
 "tol": 100.8048,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2399,7 +2399,7 @@
 "status": "ok",
 "asof": "2026-09-21",
 "unit": "points",
-"note": "FRED has data to 2026-12-18"
+"note": "FRED has data to 2026-12-21"
 },
 {
 "area": "Global markets",
@@ -2413,7 +2413,7 @@
 "status": "ok",
 "asof": "2026-06-22",
 "unit": "points",
-"note": "FRED has data to 2026-12-18"
+"note": "FRED has data to 2026-12-21"
 },
 {
 "area": "Global markets",
@@ -2427,7 +2427,7 @@
 "status": "ok",
 "asof": "2025-12-19",
 "unit": "points",
-"note": "FRED has data to 2026-12-18"
+"note": "FRED has data to 2026-12-21"
 },
 {
 "area": "Global markets",
