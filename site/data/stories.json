@@ -3677,6 +3677,385 @@
     }
    ],
    "sources": "Federal Reserve Financial Accounts of the United States (Z.1), households and nonprofit organizations, end of quarter, not adjusted for inflation. Ratios are calculated by this site; debt against income uses the Fed's own ratio of net worth to disposable income. Assets include homes, cars and other durable goods, deposits, securities, pensions and private businesses. Nonprofit organizations are included because the Fed does not separate them in this table. The calculator holds debt constant and lowers every asset by the same percentage, which no real crisis does. Quarterly data are dated to the start of the quarter."
+  },
+  {
+   "kind": "case",
+   "id": "surplus-of-the-nineties",
+   "tab": "fiscal",
+   "kicker": "Fiscal",
+   "title": "How America balanced its budget, and lost it again in two years",
+   "dek": "In 1992 the federal deficit was {v:FYFSGDA188S@1992-01|pct1a} of GDP and a businessman ran for president largely on that number. By 2000 the government was taking in more than it spent and people argued over what to do when the debt was gone. By 2002 it was borrowing again. Both parties have claimed the credit and traded the blame. The data gives a good share of both to something neither controlled.",
+   "from": "1990-01",
+   "to": "2006-12",
+   "stats": [
+    {
+     "value": "{v:FYFSGDA188S@1992-01|pct1a}",
+     "label": "deficit as a share of GDP, fiscal 1992"
+    },
+    {
+     "value": "{v:FYFSGDA188S@2000-01|pct1a}",
+     "label": "surplus as a share of GDP, fiscal 2000"
+    },
+    {
+     "value": "{v:FYFSGDA188S@2003-01|pct1a}",
+     "label": "deficit as a share of GDP, fiscal 2003"
+    },
+    {
+     "value": "{pch:SPX@1994-12..1999-12|pct0a}",
+     "label": "rise in the S&P 500, end of 1994 to end of 1999"
+    }
+   ],
+   "sections": [
+    {
+     "title": "1992: the deficit becomes the issue",
+     "body": [
+      "The 1990–91 recession left the budget in poor shape. Unemployment climbed to {max:UNRATE@1991-01..1993-12|pct1} in {maxd:UNRATE@1991-01..1993-12}, which cut tax receipts, and the deficit reached {v:FYFSD@1992-10|bm0a}. Ross Perot, a Texas billionaire, bought half-hours of television to show voters charts of the national debt and won almost a fifth of the vote.",
+      "Congress had already started to act. A 1990 budget deal, signed by President George H. W. Bush at great political cost, raised taxes, put caps on part of federal spending and required new tax cuts or benefits to be paid for. In 1993 President Clinton's budget raised the top income tax rate and extended the caps. It passed the Senate on the vice-president's tie-breaking vote."
+     ],
+     "chart": {
+      "title": "The federal budget balance and unemployment",
+      "from": "1990-01",
+      "to": "2006-12",
+      "series": [
+       {
+        "id": "FYFSGDA188S",
+        "name": "Budget balance, % of GDP (fiscal years)",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "1993-08",
+        "label": "1993 budget passes"
+       },
+       {
+        "at": "1998-01",
+        "label": "First surplus"
+       },
+       {
+        "at": "2001-03",
+        "label": "Recession begins"
+       }
+      ],
+      "caption": "The lines are close to mirror images. Through the 1990s the budget improves year after year as unemployment falls, and it turns when unemployment turns. A budget balance is partly a policy and partly a thermometer.",
+      "link": [
+       "#fiscal?s=budget",
+       "Fiscal: budget"
+      ]
+     }
+    },
+    {
+     "title": "What Washington did",
+     "body": [
+      "The rules and the taxes mattered. They stopped new promises from being added without paying for them, and with the Cold War over, defence took a smaller share of the economy. The deficit was already down to {v:FYFSGDA188S@1996-01|pct1a} of GDP by 1996.",
+      "In 1997 a Republican Congress and a Democratic president agreed on a plan to balance the budget by 2002. The budget didn't wait for it. The surplus arrived the next year, {v:FYFSD@1998-10|bm0} in fiscal 1998, the first since 1969."
+     ]
+    },
+    {
+     "title": "What the boom did",
+     "body": [
+      "Nobody had planned for the late 1990s. The economy grew more than 4% a year from 1997 to 1999. Unemployment fell to {min:UNRATE@1999-01..2000-12|pct1} in 2000. Output per hour worked rose {pch:OPHNFB@1995-10..2000-10|pct0a} in five years. And the stock market more than tripled in value between the end of 1994 and the end of 1999.",
+      "That last part poured money into the Treasury. When investors sell shares at a profit they owe capital gains tax, and staff paid in stock options owe income tax. The Congressional Budget Office later reported that capital gains taxes doubled over the decade as a share of federal tax receipts, from about 3% to about 6%."
+     ],
+     "quote": "The budget was balanced by hard votes and a soaring market. Only one of the two could be repeated on demand.",
+     "chart": {
+      "title": "The budget balance and the stock market",
+      "from": "1994-01",
+      "to": "2006-12",
+      "series": [
+       {
+        "id": "FYFSGDA188S",
+        "name": "Budget balance, % of GDP (fiscal years)",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "SPX",
+        "name": "S&P 500, month-end",
+        "fmt": "num0",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2000-03",
+        "label": "Dot-com peak"
+       },
+       {
+        "at": "2002-09",
+        "label": "Market low"
+       }
+      ],
+      "caption": "Orange and green rise together until 2000 and fall together afterwards. They part from 2003: stocks recover, but the budget stays in the red, because by then taxes had been cut and spending had gone up.",
+      "link": [
+       "#fiscal?s=budget",
+       "Fiscal: budget"
+      ]
+     }
+    },
+    {
+     "title": "Two years to undo it",
+     "body": [
+      "In January 2001 the Congressional Budget Office projected surpluses adding up to $5.6 trillion over ten years. That number shaped the debate: if the money was coming anyway, it could be given back. A large tax cut became law in June.",
+      "The recession had begun in March. The S&P 500 fell {pch:SPX@2000-08..2002-09|pct0a} between August 2000 and September 2002, and the capital gains went with it. After the attacks of 11 September 2001 came spending on security and two wars. The {v:FYFSD@2000-10|bm0} surplus of 2000 was a {v:FYFSD@2002-10|bm0a} deficit in 2002 and {v:FYFSD@2004-10|bm0a} in 2004."
+     ]
+    },
+    {
+     "title": "What was left behind",
+     "body": [
+      "The good years did leave something. Federal debt fell from {v:GFDEGDQ188S@1996-01|pct0} of GDP at the start of 1996 to {v:GFDEGDQ188S@2001-04|pct0} in the spring of 2001. That is the longest stretch of falling debt in the past three and a half decades. The budget hasn't been in surplus since.",
+      "The mistake of 2001 was not optimism about growth. It was treating a windfall as a salary. A forecast that takes the top of a boom and draws a straight line will promise money that depends on the boom never ending."
+     ],
+     "chart": {
+      "title": "Federal debt as a share of GDP",
+      "from": "1990-01",
+      "to": "2006-12",
+      "series": [
+       {
+        "id": "GFDEGDQ188S",
+        "name": "Total federal debt, % of GDP",
+        "fmt": "pct0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1998-01",
+        "label": "First surplus"
+       },
+       {
+        "at": "2001-06",
+        "label": "Tax cut signed"
+       }
+      ],
+      "caption": "Debt rises through the early 1990s, flattens as the deficit shrinks, and then falls for about five years. The low is in the middle of 2001, within weeks of the tax cut and just after the recession started.",
+      "link": [
+       "#fiscal?s=debt",
+       "Fiscal: debt"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Luck and policy both balanced the budget",
+     "body": "A review of the decade by three economists concludes that the swing to surplus came from both favourable economic conditions and deliberate choices: measures that cut the deficit, and then a decision, for a time, not to spend the surpluses.",
+     "cite": "Elmendorf, Liebman and Wilcox (2002), *Fiscal Policy and Social Security Policy during the 1990s*, in *American Economic Policy in the 1990s*, MIT Press."
+    },
+    {
+     "title": "Bigger expected deficits push up long-term interest rates",
+     "body": "Comparing long-range budget forecasts with interest rates expected far in the future, one study finds that each extra percentage point of GDP on the projected deficit goes with long-term rates about a quarter of a point higher. Using forecasts several years ahead helps separate this from the ups and downs of the business cycle.",
+     "cite": "Laubach (2009), *New Evidence on the Interest Rate Effects of Budget Deficits and Debt*, Journal of the European Economic Association."
+    },
+    {
+     "title": "Why a tax rises may matter as much as how much",
+     "body": "Reading decades of speeches and reports to sort tax changes by motive, two economists find that tax increases usually reduce output by a good deal. Increases passed to bring down an existing deficit appear to cost much less. There are few such cases, so that second finding is less certain than the first.",
+     "cite": "Romer and Romer (2010), *The Macroeconomic Effects of Tax Changes: Estimates Based on a New Measure of Fiscal Shocks*, American Economic Review."
+    }
+   ],
+   "sources": "OMB and Federal Reserve Bank of St. Louis (federal balance in dollars and as a share of GDP, by fiscal year ending in September; total federal debt as a share of GDP), BLS (unemployment, output per hour), S&P Dow Jones Indices (S&P 500, month-end), BEA (GDP), Congressional Budget Office (January 2001 projections; capital gains share of receipts), NBER (recession dates). Percentage changes are calculated from the published series. Total debt includes what the government owes its own trust funds."
+  },
+  {
+   "kind": "case",
+   "id": "great-trade-collapse",
+   "tab": "external",
+   "kicker": "Trade",
+   "title": "The trade deficit nearly halved in nine months. It was terrible news.",
+   "dek": "Politicians of both parties talk about the trade deficit as a score: smaller is better. So the winter of 2008 should have been a triumph. Between the third quarter of 2008 and the second quarter of 2009 America's goods deficit shrank by {pch:IEABCG@2008-07..2009-04|pct0a}, the largest percentage fall in this data, which starts in 1999. Unemployment went from {v:UNRATE@2008-07|pct1} to {v:UNRATE@2009-06|pct1} on the way.",
+   "from": "2005-01",
+   "to": "2012-12",
+   "stats": [
+    {
+     "value": "{v:IEABCG@2008-07|bm0a}",
+     "label": "goods deficit, third quarter of 2008"
+    },
+    {
+     "value": "{v:IEABCG@2009-04|bm0a}",
+     "label": "goods deficit, second quarter of 2009"
+    },
+    {
+     "value": "{pch:DGORDER@2007-12..2009-03}",
+     "label": "change in orders for durable goods, December 2007 to March 2009"
+    },
+    {
+     "value": "{d:UNRATE@2008-07..2009-06|pp1}",
+     "label": "change in unemployment, July 2008 to June 2009"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The best numbers in years",
+     "body": [
+      "In the mid-2000s the American trade gap was treated as a slow emergency. The country bought {v:IEABCG@2006-07|bm0a} more goods than it sold in the third quarter of 2006 alone, and economists argued about how it could ever be closed without a crash in the dollar.",
+      "Then it closed by itself, or half of it did. From {v:IEABCG@2008-07|bm0a} in the third quarter of 2008 the goods deficit fell to {v:IEABCG@2009-01|bm0a} in the first quarter of 2009 and {v:IEABCG@2009-04|bm0a} in the second."
+     ],
+     "chart": {
+      "title": "The goods balance and unemployment",
+      "from": "2005-01",
+      "to": "2012-12",
+      "series": [
+       {
+        "id": "IEABCG",
+        "name": "Goods balance, $ billion a quarter",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct1",
+        "color": "var(--color-bad)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-09",
+        "label": "Lehman Brothers fails"
+       },
+       {
+        "at": "2009-06",
+        "label": "Recession ends"
+       }
+      ],
+      "caption": "Blue is below zero because it is a deficit, so up means smaller. It leaps upward in the winter of 2008–09 at the same time as red. The trade balance had its best readings on this chart as jobs were disappearing.",
+      "link": [
+       "#external?s=bop",
+       "Trade: balance of payments"
+      ]
+     }
+    },
+    {
+     "title": "Why buying less looks like winning",
+     "body": [
+      "A trade balance is a subtraction: what we sell abroad, less what we buy. It can improve because the world wants more of our goods or because we can no longer afford theirs. In 2008–09 exports and imports both collapsed. Imports were much larger to begin with, so when both fell, so did the gap.",
+      "The things people stopped buying were the things that cross borders. You can put off a car, a fridge or a machine tool. You can't put off a haircut or the rent. New orders for durable goods fell {pch:DGORDER@2007-12..2009-03|pct0a} between December 2007 and March 2009, and car and light truck sales went from a yearly pace of {v:TOTALSA@2007-12|num1} million to {v:TOTALSA@2009-02|num1} million. Those goods are a small slice of spending and a large slice of trade."
+     ],
+     "quote": "A trade deficit can shrink because a country is competing better, or because it has stopped shopping. The number is the same.",
+     "chart": {
+      "title": "Durable goods orders and the goods balance",
+      "from": "2005-01",
+      "to": "2012-12",
+      "series": [
+       {
+        "id": "DGORDER",
+        "name": "New orders for durable goods, $ billion a month",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       },
+       {
+        "id": "IEABCG",
+        "name": "Goods balance, $ billion a quarter",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 0.001,
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-09",
+        "label": "Lehman Brothers fails"
+       },
+       {
+        "at": "2009-03",
+        "label": "Orders hit bottom"
+       }
+      ],
+      "caption": "Orange falls off a cliff and blue jumps, within months of each other. Then, as orders recover from 2010, the deficit grows back. Strong demand and a widening trade gap usually arrive together.",
+      "link": [
+       "#external?s=bop",
+       "Trade: balance of payments"
+      ]
+     }
+    },
+    {
+     "title": "The oil bill",
+     "body": [
+      "Part of the improvement was a price tag changing. America was importing about ten million barrels of crude a day. In July 2008 that oil cost about {v:DCOILWTICO@2008-07|usd0} a barrel; by February 2009 it cost {v:DCOILWTICO@2009-02|usd0}.",
+      "The volume changed far less: {v:EIA_CRUDE_IMP@2008-07|mb1} barrels a day in July 2008 and {v:EIA_CRUDE_IMP@2009-02|mb1} in February 2009, a drop of {pch:EIA_CRUDE_IMP@2008-07..2009-02|pct0a}. The country was buying nine-tenths as much foreign oil for less than a third of the price. That is a relief for drivers, but it says nothing about whether American industry had become more competitive."
+     ],
+     "chart": {
+      "title": "The price and the volume of imported oil",
+      "from": "2005-01",
+      "to": "2012-12",
+      "series": [
+       {
+        "id": "DCOILWTICO",
+        "name": "WTI crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "EIA_CRUDE_IMP",
+        "name": "US crude imports, million barrels a day",
+        "fmt": "num1",
+        "color": "var(--color-ok)",
+        "scale": 0.001,
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-07",
+        "label": "Oil peaks"
+       },
+       {
+        "at": "2009-02",
+        "label": "Oil's low"
+       }
+      ],
+      "caption": "The orange price line falls by more than two-thirds in seven months. The green volume line drifts down much more slowly. The sharp dip in September 2008 is hurricanes Gustav and Ike closing Gulf ports, not falling demand.",
+      "link": [
+       "#oilgas?s=trade",
+       "Oil and gas: trade"
+      ]
+     }
+    },
+    {
+     "title": "The dollar went the wrong way",
+     "body": [
+      "Textbooks say a trade deficit is cured by a weaker currency, which makes exports cheap and imports dear. In this episode the dollar rose. The broad dollar index went from {v:DTWEXBGS@2008-07|num1} in July 2008 to {v:DTWEXBGS@2009-03|num1} in March 2009, up {pch:DTWEXBGS@2008-07..2009-03|pct0a}, as frightened investors around the world bought the safest thing they knew.",
+      "A stronger dollar should have widened the gap. It narrowed anyway. For that one year, spending overwhelmed prices."
+     ]
+    },
+    {
+     "title": "The cure wears off",
+     "body": [
+      "As the economy healed, the deficit came back. It was {v:IEABCG@2010-04|bm0a} by the second quarter of 2010 and {v:IEABCG@2011-10|bm0a} by the end of 2011. Nobody celebrated that as a sign of recovery, though it was one.",
+      "The gap can also swing on timing alone. In early 2025 importers rushed goods in ahead of new tariffs and the deficit hit {v:IEABCG@2025-01|bm0a}. One quarter later it was {v:IEABCG@2025-04|bm0a}. In the third quarter of 2026 it was {v:IEABCG@2026-07|bm0a}. Before deciding whether a change is good news, ask what moved: exports or imports, volumes or prices, and whether people were buying more because they were doing well or less because they weren't."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Trade fell because spending on tradable things fell",
+     "body": "A survey of the research on 2008–09 concludes that the main cause was a collapse in spending, concentrated in durable goods, which are traded far more than most things people buy. Firms running down their stocks made the fall in trade larger still.",
+     "cite": "Bems, Johnson and Yi (2013), *The Great Trade Collapse*, Annual Review of Economics."
+    },
+    {
+     "title": "New trade barriers were not the culprit",
+     "body": "Using a model of 21 countries, another study asks which shocks could have produced the collapse. A shift in spending away from traded goods, mostly durables, accounts for most of it. Rising barriers and costs of trading played a minor part.",
+     "cite": "Eaton, Kortum, Neiman and Romalis (2016), *Trade and the Global Recession*, American Economic Review."
+    },
+    {
+     "title": "Whether banks made it worse is still argued over",
+     "body": "Exporters rely on banks to cover goods in transit. Evidence from Japan shows that when a firm's bank is in trouble, its exports suffer much more than its sales at home. But a study of American trade in 2008–09 found no sign that trade credit played a role.",
+     "cite": "Amiti and Weinstein (2011), *Exports and Financial Shocks*, Quarterly Journal of Economics; Levchenko, Lewis and Tesar (2010), *The Collapse of International Trade during the 2008–09 Crisis: In Search of the Smoking Gun*, IMF Economic Review."
+    }
+   ],
+   "sources": "BEA (balance on goods, quarterly and seasonally adjusted; light vehicle sales), Census Bureau (new orders for durable goods), BLS (unemployment), EIA (WTI spot price, crude oil imports), Federal Reserve (broad dollar index), NBER (recession dates). Oil and dollar figures are monthly averages. Percentage changes are calculated from the published series and are not adjusted for inflation."
   }
  ]
 }
