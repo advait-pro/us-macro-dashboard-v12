@@ -144,6 +144,7 @@ export function dotRows(container, cfg) {
       if (v != null) el('circle', { class: 'pt', cx: X(v), cy: y, r: 6 }, g);
       if (r.bear != null) el('circle', { class: 'case', cx: X(r.bear), cy: y, r: 3 }, g);
       if (r.bull != null) el('circle', { class: 'case', cx: X(r.bull), cy: y, r: 3 }, g);
+      if (cfg.onPick) { el('rect', { x: 0, y: y - rowH / 2, width: W, height: rowH, fill: 'transparent' }, g); g.style.cursor = 'pointer'; g.addEventListener('click', () => cfg.onPick(r)); }
       const t = el('title', {}, g);
       t.textContent = `${r.label}: ${r.lo != null ? `${fmt(r.lo)} to ${fmt(r.hi)}` : fmt(v)}${r.bear != null ? ` (bear ${fmt(r.bear)}, bull ${fmt(r.bull)})` : ''}${r.note ? `. ${r.note}` : ''}`;
     });

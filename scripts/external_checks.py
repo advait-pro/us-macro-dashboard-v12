@@ -54,7 +54,7 @@ UNCOVERED = [
     ('Stories', 'Differences and extremes quoted in the text', 'taken from series on the site by code; the calculated series behind them (growth rates, spreads, state shares) are checked'),
     ('Global trade', 'Balance with a single partner', 'sellers and buyers record different countries for goods that pass through, so official balances differ too; exports, imports and their sum are checked'),
     ('2027 outlook', 'Scorecard: which past forecasts count as right', 'the margins are this site\'s own. Every forecast links to its source, and each outcome is a published figure or a yearly average of daily closes'),
-    ('2027 outlook', 'Medians of bank forecasts, by country and for commodities', 'a plain median of the published figures listed in the table below each one, every one linked to its source; no agency publishes the same median'),
+    ('2027 outlook', 'Medians of bank forecasts, by country and for commodities', 'a plain median of the published figures shown in the charts below, every one linked to its source; no agency publishes the same median'),
     ('States', 'Budget balance and debt as % of state GDP', 'no agency publishes the ratio by state; tax receipts and state GDP, two of its inputs, are checked'),
 ]
 

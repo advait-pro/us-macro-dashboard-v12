@@ -1,8 +1,9 @@
 // Scorecard: ten years of year-ahead calls by bank and broker, each marked right or wrong against what happened.
 import { h } from '../charts.js';
 import { load, fmt } from '../data.js';
-import { section, note, readingCell, panels, seg, select, table, failed } from '../ui.js';
+import { section, note, readingCell, panel, panels, seg, select, table, failed } from '../ui.js';
 import { controls } from './common.js';
+import { dotRows } from '../bars.js';
 
 const TESTS = [['usual', 'Close'], ['tight', 'Very close'], ['dir', 'Right direction']];
 const DEAD = { pt: 0.1, rate: 0.1, px: 1 }; // moves this small count as no change
@@ -23,9 +24,16 @@ export function judge(s, cat, year, v, test) {
   return { a, miss, ok: Math.abs(miss) <= cat[2] * (test === 'tight' ? 0.5 : 1) + 1e-6 };
 }
 
-export async function scorecard(root, params, setParam) {
+export async function scorecard(host, params, putParam) {
   let d;
-  try { d = await load('scorecard.json'); } catch (e) { root.append(failed('The scorecard', e)); return; }
+  try { d = await load('scorecard.json'); } catch (e) { host.append(failed('The scorecard', e)); return; }
+  const box = h('div'); host.append(box);
+  // setParam only writes the address, so each choice also redraws the card and puts the cursor back where it was
+  const setParam = (k, v) => { putParam(k, v); if (v) params.set(k, v); else params.delete(k); const name = document.activeElement?.getAttribute?.('aria-label'), text = document.activeElement?.tagName === 'BUTTON' ? document.activeElement.textContent : null; box.replaceChildren(); draw(box, d, params, setParam); [...box.querySelectorAll('select, button')].find((x) => (text ? x.textContent === text : name && x.getAttribute('aria-label') === name))?.focus({ preventScroll: true }); };
+  draw(box, d, params, setParam);
+}
+
+function draw(root, d, params, setParam) {
   const who = d.houses.indexOf(params.get('h')), test = TESTS.some(([k]) => k === params.get('t')) ? params.get('t') : 'usual';
   const catOf = Object.fromEntries(d.cats.map((c) => [c[0], c]));
   const calls = d.calls.map(([hi, sk, year, v, src]) => { const s = d.series[sk]; return { hi, sk, s, cat: s.cat, year, v, src, ...judge(s, catOf[s.cat], year, v, test) }; });
@@ -34,7 +42,7 @@ export async function scorecard(root, params, setParam) {
   const count = (xs) => ({ n: xs.length, r: xs.filter((c) => c.ok).length, hi: xs.filter((c) => !c.ok && c.miss > 0).length, lo: xs.filter((c) => !c.ok && c.miss < 0).length });
   const cats = d.cats.filter(([k]) => mine.some((c) => c.cat === k));
 
-  const pick = h('select', { 'aria-label': 'House', onchange: (e) => setParam('h', e.target.value || null) },
+  const pick = h('select', { 'aria-label': 'House', onchange: (e) => { params.delete('c'); setParam('h', e.target.value || null); } },
     h('option', { value: '', selected: who < 0 }, `All ${d.houses.length} houses`),
     d.groups.map((g, i) => h('optgroup', { label: g }, d.houses.map((n, j) => (d.houseGroup[j] === i ? h('option', { value: n, selected: j === who }, n) : null)))));
   root.append(controls(h('label', { class: 'field' }, 'House ', pick), seg(TESTS, test, (v) => setParam('t', v === 'usual' ? null : v), 'What counts as right')));
@@ -78,14 +86,16 @@ export async function scorecard(root, params, setParam) {
         { label: 'Result', get: (c) => h('span', { class: `verdict ${c.open ? 'open' : c.ok ? 'ok' : 'no'}` }, c.open ? (c.a == null ? 'Not settled' : 'No base year') : c.ok ? 'Right' : 'Wrong') }], rows)));
   }
 
-  const rank = d.houses.map((n, i) => ({ n, i, all: count(done.filter((c) => c.hi === i)), by: ['growth', 'inflation', 'rates', 'index', 'gold'].map((k) => count(done.filter((c) => c.hi === i && c.cat === k))) }))
-    .filter((r) => r.all.n >= RANK_MIN).sort((a, b) => b.all.r / b.all.n - a.all.r / a.all.n || b.all.n - a.all.n);
-  const cell = (c) => (c.n < FEW ? '–' : pct(c.r, c.n));
-  root.append(...section('House against house', `Houses with at least ${RANK_MIN} checked calls; tap one to open its card. A dash means fewer than ${FEW} calls on that subject.`,
-    table([{ label: 'House', get: (r) => r.n }, { label: 'Checked', num: true, get: (r) => fmt.num(r.all.n) }, { label: 'Right', num: true, get: (r) => pct(r.all.r, r.all.n) },
-      ...['Growth', 'Inflation', 'Policy rates', 'Stock indexes', 'Gold'].map((l, k) => ({ label: l, num: true, get: (r) => cell(r.by[k]) }))],
-    rank, { onRow: (r) => { setParam('h', r.n); scrollTo({ top: 0 }); }, selected: rank.findIndex((r) => r.i === who) }),
+  // house against house, on one subject or all of them
+  const rs = d.cats.some(([k]) => k === params.get('r')) ? params.get('r') : '', least = rs ? FEW : RANK_MIN;
+  const rank = d.houses.map((n, i) => ({ n, i, c: count(done.filter((c) => c.hi === i && (!rs || c.cat === rs))) }))
+    .filter((r) => r.c.n >= least).sort((a, b) => b.c.r / b.c.n - a.c.r / a.c.n || b.c.n - a.c.n);
+  const avg = count(rs ? done.filter((c) => c.cat === rs) : done), rp = panel(rs ? `${catOf[rs][1]}: share of calls right` : 'Share of all calls right', 'Tap a house to open its card');
+  root.append(...section('House against house', `Houses with at least ${least} checked calls${rs ? ' on this subject' : ''}. The line is the average across all houses.`,
+    controls(h('label', { class: 'field' }, 'Subject ', select([['', 'All subjects'], ...d.cats.map((c) => [c[0], c[1]])], rs, (v) => setParam('r', v || null), 'Subject to compare on'))), panels(1, rp.node),
     note('Compare houses with care. Each covers a different mix of subjects and years, and some subjects are far easier than others, so a house that mostly forecasts UK unemployment will look better than one that mostly forecasts stock indexes.')));
+  dotRows(rp.body, { rows: rank.map((r) => ({ label: r.n, v: (100 * r.c.r) / r.c.n, note: `${r.c.r} of ${r.c.n} calls`, emphasis: r.i === who, id: r.n })), fmt: (v) => `${Math.round(v)}%`, refs: avg.n ? [{ v: (100 * avg.r) / avg.n, label: `Average ${pct(avg.r, avg.n)}` }] : [], label: 'Share of calls right by house',
+    onPick: (r) => { setParam('h', r.id); root.querySelector('select')?.scrollIntoView({ block: 'center' }); } });
 
   root.append(...section('How this is scored', '',
     note('Each call was published in October, November or December for the year ahead; the gold and silver averages come from the London Bullion Market Association\'s January survey, and the German year-end tables do not date each bank\'s figure. '
