@@ -139,11 +139,11 @@ export async function render(root, params, { setParam, sub }) {
       ], rows, { selected: si, onRow: (r) => { sel = sel === r[0] ? null : r[0]; setParam('tc', sel); drawTrade(); } }),
       note('Select a partner to see what the US trades with it.'));
     const name = sel ? rows.find((r) => r[0] === sel)?.[1] : null;
-    const prods = sel && tr.partnerProducts?.[sel] ? tr.partnerProducts[sel] : tr.products[period];
+    const prods = sel ? tr.partnerProducts?.[sel] : tr.products[period]; // never the all-country table under one partner's name
     productsP.replaceChildren(h('div', { class: 'panel-head' },
       h('h3', {}, name ? `What the US trades with ${name}, ${tr.fullYear}` : `What the US trades, ${periodLabel(period)}`),
       name ? h('button', { class: 'btn', type: 'button', onclick: () => { sel = null; setParam('tc', null); drawTrade(); } }, 'Show all partners') : h('span', { class: 'src' }, 'Largest chapters by total trade')),
-      productTable(prods));
+      prods ? productTable(prods) : note('The product figures for this partner could not be downloaded in the last update. They return with the next one.'));
     // history
     const ys = Object.keys(tr.history).sort();
     const pick = (i) => ys.map((y) => [Date.UTC(+y, 6, 1), sel ? tr.history[y][sel]?.[i] : tr.history[y]._total?.[i]]).filter((p) => p[1] != null);

@@ -1082,7 +1082,10 @@ def update_trade(offline):
             try:
                 out['partnerProducts'][k] = pack_products(by_product(f'{full_year}-12', k), 8)
             except Exception as e:
-                log('Census', f'trade products {k}', 'FAILED', f'{type(e).__name__}: {e}')
+                was = ((old or {}).get('partnerProducts') or {}).get(k) if (old or {}).get('fullYear') == full_year else None
+                if was:  # the same year's figures from an earlier update
+                    out['partnerProducts'][k] = was
+                log('Census', f'trade products {k}', 'FAILED', f'{type(e).__name__}: {e}' + ('; last figures kept' if was else ''))
             time.sleep(0.3)
         # Ten years of yearly totals for the top 20
         keys = [k for k, *_ in out['partners']['full']['rows']]
@@ -1093,7 +1096,10 @@ def update_trade(offline):
                 out['history'][str(y)]['_total'] = [round(sum(v['x'] for v in c.values()) / 1e9, 1),
                                                     round(sum(v['m'] for v in c.values()) / 1e9, 1)]
             except Exception as e:
-                log('Census', f'trade {y}', 'FAILED', f'{type(e).__name__}: {e}')
+                was = ((old or {}).get('history') or {}).get(str(y))
+                if was:
+                    out['history'][str(y)] = was
+                log('Census', f'trade {y}', 'FAILED', f'{type(e).__name__}: {e}' + ('; last figures kept' if was else ''))
             time.sleep(0.3)
         with open(path, 'w') as f:
             json.dump(out, f)
