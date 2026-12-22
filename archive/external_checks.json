@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-22T01:13+00:00",
+"generated": "2026-12-22T01:28+00:00",
 "counts": {
 "checked": 254,
 "independent": 143,
@@ -2236,9 +2236,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 3 months change",
-"ours": 65020.4422,
+"ours": 65016.2085,
 "theirs": 65018.95,
-"gap": 1.4922,
+"gap": -2.7415,
 "tol": 130.0379,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2250,9 +2250,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 6 months change",
-"ours": 69790.8832,
+"ours": 69786.6811,
 "theirs": 69788.38,
-"gap": 2.5032,
+"gap": -1.6989,
 "tol": 139.5768,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2264,9 +2264,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 12 months change",
-"ours": 50403.5682,
+"ours": 50400.5348,
 "theirs": 50402.39,
-"gap": 1.1782,
+"gap": -1.8552,
 "tol": 100.8048,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -3048,9 +3048,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 56.6588,
+"ours": 56.6604,
 "theirs": 56.8,
-"gap": -0.1412,
+"gap": -0.1396,
 "tol": 6.816,
 "source": "EIA spot price",
 "level": 1,
