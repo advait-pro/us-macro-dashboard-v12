@@ -213,6 +213,7 @@ export async function inventories(root, params, { setParam }) {
       ['LME warehouse stocks', 'Copper, aluminium, zinc, nickel, lead and tin held against futures, daily', 'London Metal Exchange', 'https://www.lme.com/en/market-data/reports-and-data/warehouse-and-stocks-reports'],
       ['COMEX vault stocks', 'Gold, silver and copper in New York vaults, daily. The table above has the year-end figure for silver', 'CME Group', 'https://www.cmegroup.com/markets/metals.html'],
       ['Shanghai warehouse stocks', 'Metals held in China, weekly', 'Shanghai Futures Exchange', 'https://www.shfe.com.cn/eng/'],
+      ['OPEC\'s oil and gas reserves', 'Newer reserves by country, once a year; free to read, but the site refuses automatic reading', 'OPEC Annual Statistical Bulletin', 'https://asb.opec.org/'],
       ['Oil at sea and in China\'s tanks', 'Estimated from satellites and ship tracking', 'Kpler', 'https://www.kpler.com/'],
       ['Metal supply and demand balances', 'World surplus or shortage of copper and other metals', 'International Copper Study Group', 'https://icsg.org/']]),
     note('Sources: ', link('https://www.eia.gov/outlooks/steo/', 'EIA Short-Term Energy Outlook'), ', ', link('https://www.eia.gov/petroleum/supply/weekly/', 'EIA weekly petroleum'), ' and ', link('https://www.eia.gov/naturalgas/storage/', 'gas storage'), ', ', link('https://www.jodidata.org/', 'JODI'), ', ', link('https://apps.fas.usda.gov/psdonline/', 'USDA Production, Supply and Distribution'), ', ', link('https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries', 'USGS Mineral Commodity Summaries'), ', IMF primary commodity prices through FRED.'));
@@ -243,7 +244,7 @@ function metals(root, params, setParam, d) {
   const draw = () => {
     const f = F.find(([k]) => k === cur);
     let name, rows, world, unit, src, res, prod, stocks = null;
-    if (f) { name = f[1]; const w = f[2].rows.find((r) => r[0] === 'World'); world = w; rows = f[2].rows.filter((r) => r[0] !== 'World'); unit = f[2].unit; src = `${f[2].src}, ${f[2].year}`; res = (v) => fmt.num(v, v < 10 ? 1 : 0); prod = res; } else {
+    if (f) { name = f[1]; const w = f[2].rows.find((r) => r[0] === 'World'); world = w; rows = f[2].rows.filter((r) => r[0] !== 'World'); unit = f[2].unit; src = `${f[2].src}, ${f[2].year}${f[2].outYear ? `; output EIA, ${f[2].outYear}` : ''}`; res = (v) => fmt.num(v, v < 100 ? 1 : 0); prod = (v) => (v < 0.1 ? v.toFixed(3) : v < 10 ? v.toFixed(2) : fmt.num(v)); } else {
       name = METAL.find(([k]) => k === cur)[1]; const m = M[cur], p = m.ore || m.prod; rows = big(m.res).map(([c, v]) => [c, v, p[c] ?? null]); world = ['World', m.res._, p._]; unit = 'tonnes'; src = `USGS, ${m.year}`; res = t; prod = t; stocks = m.stocks;
       if (m.cap?._) stocks = { ...stocks, 'World capacity to make it, end of year': { [m.year]: m.cap._ } };
     }
@@ -251,6 +252,7 @@ function metals(root, params, setParam, d) {
     pn.head.after(legend([{ name: 'Reserves', color: S1, box: true }, { name: 'Output', color: AC, box: true }]));
     const short = (c) => c.replace('United States', 'US').replace('Congo (Kinshasa)', 'DR Congo').replace('United Arab Emirates', 'UAE').replace('Saudi Arabia', 'Saudi');
     box.replaceChildren(panels(1, pn.node), h('div', { class: 'gap-top' }, table([{ label: 'Country', get: (r) => r[0] }, { label: `Reserves, ${unit}`, num: true, get: (r) => res(r[1]) }, { label: 'Share', num: true, get: (r) => `${((r[1] / world[1]) * 100).toFixed(0)}%` }, { label: 'Output a year', num: true, get: (r) => (r[2] == null ? 'n/a' : prod(r[2])) }, { label: 'Years left at that pace', num: true, get: (r) => (r[2] ? fmt.num(r[1] / r[2]) : 'n/a') }], [...top, world])));
+    if (f?.[2].outYear) box.append(note(`The EIA no longer publishes reserves by country in its open files, so these are its last figures, for ${f[2].year}. Reserves change slowly. Venezuela's count is large because it includes very heavy oil that is costly to produce.`));
     if (stocks && Object.keys(stocks).length) {
       const yrs = [...new Set(Object.values(stocks).flatMap((s) => Object.keys(s)))].sort();
       box.append(h('div', { class: 'gap-top' }, table([{ label: 'Stocks and capacity, thousand tonnes', get: ([n]) => `${/World/.test(n) ? '' : 'US: '}${n.replace(/^yearend: /, '')}` }, ...yrs.map((q) => ({ label: q, num: true, get: ([, s]) => (s[q] == null ? '' : fmt.num(s[q], s[q] < 100 ? 2 : 0)) }))], Object.entries(stocks))),

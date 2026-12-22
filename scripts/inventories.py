@@ -5,7 +5,7 @@
   JODI       month-end crude stocks reported by about 50 governments
   USDA PSD   stocks, use and output of grains, oilseeds, sugar, coffee and cotton, by country and crop year
   USGS       Mineral Commodity Summaries: mine output, capacity, reserves by country, US stocks
-  OPEC       proven crude oil and natural gas reserves by country (Annual Statistical Bulletin), when it answers
+  OWID       Our World in Data's copy of the EIA's proved oil and gas reserves by country (OPEC's own site refuses automated reading)
   FRED       monthly world prices (IMF) and US consumer prices, to express old prices in today's dollars
 LME, COMEX and Shanghai warehouse stocks are not read: those exchanges block automated reading of their pages.
 """
@@ -77,18 +77,39 @@ def steo():
     return {'published': upd, **out}
 
 
+def fuels(prod):
+    """proved oil (billion barrels) and gas (trillion cubic metres) reserves, with the EIA's output for each country"""
+    out = {}
+    for k, slug, div, unit in (('oil', 'oil-proved-reserves', 1e9 / 6.28981, 'bn barrels'), ('gas', 'natural-gas-proved-reserves', 1e12, 'tn cubic metres')):
+        t = get(f'https://ourworldindata.org/grapher/{slug}.csv?csvType=full&useColumnShortNames=true', timeout=60).decode()
+        rows = [r for r in csv.reader(io.StringIO(t))][1:]
+        y = max(int(r[2]) for r in rows if r[1] == 'OWID_WRL' and r[3])
+        v = []
+        for r in rows:
+            if int(r[2]) == y and r[3] and (len(r[1]) == 3 or r[1] == 'OWID_WRL') and float(r[3]) > 0:
+                p = prod[k].get('WORL' if r[1] == 'OWID_WRL' else r[1])
+                v.append([r[0], round(float(r[3]) / div, 3), round(p[1] * (0.365e-3 if k == 'oil' else 1e-3), 4) if p else None])
+        out[k] = {'year': y, 'unit': unit, 'src': 'EIA, through Our World in Data', 'outYear': prod[k]['WORL'][0], 'rows': sorted(v, key=lambda r: -r[1])[:26]}
+    C.log('Inventories', 'Oil and gas reserves', 'ok', f'{out["oil"]["year"]}, world {out["oil"]["rows"][0][1]:.0f} bn barrels')
+    return out
+
+
 def coal():
-    res, prod = {}, {}
-    for d in lines('https://www.eia.gov/opendata/bulk/INTL.zip', lambda i: re.match(r'INTL\.7-(6-\w+-MST|1-\w+-MT)\.A$', i)):
+    res, prod, liq = {}, {}, {'oil': {}, 'gas': {}}
+    for d in lines('https://www.eia.gov/opendata/bulk/INTL.zip', lambda i: re.match(r'INTL\.(7-(6-\w+-MST|1-\w+-MT)|57-1-\w+-TBPD|26-1-\w+-BCM)\.A$', i)):
         v = [[int(y), float(x)] for y, x in d['data'] if C.clean(x) is not None]
         if v:
             code = d['series_id'].split('-')[2]
+            fl = {'57': 'oil', '26': 'gas'}.get(d['series_id'].split('.')[1].split('-')[0])
+            if fl:
+                liq[fl][code] = v[0]
+                continue
             name = re.sub(r'^Coal (reserves|production), |, Annual$', '', d['name'])
             (res if '-6-' in d['series_id'] else prod)[code] = [name, v[0][0], v[0][1] * (0.90718474 if '-6-' in d['series_id'] else 0.001)]
     keep = [k for k in res if len(k) == 3 or k == 'WORL']
     out = sorted(([res[k][0], round(res[k][2]), round(prod[k][2], 1) if k in prod else None] for k in keep if res[k][2] > 0), key=lambda r: -r[1])
     C.log('Inventories', 'EIA coal reserves', 'ok', f'{len(out)} countries')
-    return {'year': res['WORL'][1], 'rows': out[:26]}
+    return {'year': res['WORL'][1], 'rows': out[:26], 'liq': liq}
 
 
 def jodi():
@@ -240,6 +261,11 @@ def build(offline=False, fred=None):
             out[key] = f()
         except Exception as e:
             C.log('Inventories', name, 'FAILED', f'{type(e).__name__}: {str(e)[:160]}; last figures kept')
+        if key == 'coal' and (liq := out.get('coal', {}).pop('liq', None)):
+            try:
+                out['fuels'] = fuels(liq)
+            except Exception as e:
+                C.log('Inventories', 'Oil and gas reserves', 'FAILED', f'{type(e).__name__}: {str(e)[:160]}; last figures kept')
     if fred:
         P = fred(list(PRICE.values()), False, 'Inventories', '1990-01-01')
         out['price'] = {k: [[d.isoformat()[:7], round(v, 4)] for d, v in sorted(P[s].items()) if v is not None and d.year >= 2000] for k, s in PRICE.items()}

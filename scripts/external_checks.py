@@ -34,7 +34,7 @@ BUDGET = 300  # seconds; checks not started by then are listed as not run
 # numbers with no outside equivalent, and why
 UNCOVERED = [
     ('Commodities', 'Stocks against usual, price against five years, and the link between them', 'the comparison is this site\'s own. The stocks, use and prices that go into it are checked'),
-    ('Commodities', 'Years of metal reserves', 'one USGS figure divided by another; USGS prints neither the ratio nor a second estimate'),
+    ('Commodities', 'Years of oil, gas, coal and metal reserves', 'one USGS or EIA figure divided by another; they print neither the ratio nor a second estimate'),
     ('Transport', 'Ships through chokepoints, weekly and four-week averages', 'sums of IMF PortWatch daily counts; no other free source counts the same ships. The sums are checked against PortWatch\'s own totals'),
     ('Transport', 'Tanker and dry bulk futures prices', 'calculated from the holdings of two funds; the exchanges\' own prices are licensed. The Gulf to China price is read against the Shanghai Shipping Exchange spot rate shown beside it'),
     ('Rates', 'Today\'s curve between the quoted maturities', 'an intraday estimate, replaced each evening by the Treasury\'s official figures'),
