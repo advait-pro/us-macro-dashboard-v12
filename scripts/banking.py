@@ -70,6 +70,8 @@ FRED = {
     'dq_cre': 'DRCRELEXFACBS', 'dq_mtg': 'DRSFRMACBS',
     'co_all': 'CORALACBS', 'co_card': 'CORCCACBS', 'co_cons': 'CORCACBS', 'co_bus': 'CORBLACBS',
     'co_cre': 'CORCREXFACBS', 'co_mtg': 'CORSFRMACBS',
+    # adults (civilian, 16 and over, thousands) and consumer prices, for card limits and balances per adult
+    'adults': 'CNP16OV', 'cpi': 'CPIAUCSL',
     # housing
     'mort30': 'MORTGAGE30US', 'hpi_m': 'HPIPONM226S', 'hpi_q': 'USSTHPI', 'mtg_debt': 'HHMSDODNS',
 }

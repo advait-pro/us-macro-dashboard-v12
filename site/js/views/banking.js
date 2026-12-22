@@ -437,6 +437,11 @@ function cards(root, ctx) {
   const bal = ny('limits', 'Credit Card Balance'), lim = ny('limits', 'Credit Card Limit');
   const util = bal.map(([t, v]) => { const l = nearest(lim, t); return l ? [t, (v / l) * 100] : null; }).filter(Boolean);
   const T1 = (v) => `$${v.toFixed(2)}T`;
+  // dollars per adult, at the prices of the latest CPI month (calculated)
+  const adults = fr('adults'), cpi = fr('cpi'), cpiN = last(cpi);
+  const perAdult = (pts) => pts.map(([t, v]) => { const n = nearest(adults, t), c = nearest(cpi, t); return n && c ? [t, (v * 1e9 / n) * (cpiN[1] / c)] : null; }).filter(Boolean);
+  const utilLine = { name: 'Utilization', color: C.accent, right: true, points: util, fmt: pc(1) }, usd = (v) => `$${fmt.num(v, 0)}`;
+  const limitSeries = (f2) => [{ name: 'Credit limit', color: C.ref, type: 'bar', points: f2(lim) }, { name: 'Balance', color: C.s1, type: 'bar', points: f2(bal) }, utilLine];
   root.append(panels(4,
     cell('Credit card balances (all lenders)', ny('debt', 'Credit Card'), { f: T1, chg: 'pct' }),
     cell('Revolving credit: cards, overdrafts and credit lines (G.19)', fr('revol', 1e-6), { f: T1, chg: 'pct', when: 'm' }),
@@ -451,19 +456,18 @@ function cards(root, ctx) {
       { name: 'Credit card debt, all lenders (NY Fed)', color: C.s1, points: ny('debt', 'Credit Card') },
       { name: 'Revolving credit: cards, overdrafts and lines (G.19)', color: C.accent, points: fr('revol', 1e-6) },
       { name: 'Card loans on bank books (H.8)', color: P[1], points: fr('h8_card', 1e-3) }] },
-    { title: 'Limits, balances and utilization', src: SRC.nyfed, freq: 'q', yFmt: (x) => `$${x.toFixed(0)}T`, tipFmt: T1, y2Fmt: pc(0), series: [
-      { name: 'Credit limit', color: C.ref, type: 'bar', points: lim }, { name: 'Balance', color: C.s1, type: 'bar', points: bal },
-      { name: 'Utilization', color: C.accent, right: true, points: util, fmt: pc(1) }] },
-    { title: 'Utilization of active accounts, large banks, %', src: `${SRC.philly}; CFPB card market report (average, general purpose)`, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
-      { name: 'Median account', color: C.s1, points: fr('pf_util50') }, { name: '75th percentile', color: P[1], points: fr('pf_util75') },
-      { name: '90th percentile', color: C.accent, points: fr('pf_util90') },
+    { title: 'Limits, balances and utilization', src: SRC.nyfed, freq: 'q', yFmt: (x) => `$${x.toFixed(0)}T`, tipFmt: T1, y2Fmt: pc(0), series: limitSeries((x) => x),
+      views: adults.length && cpi.length ? [['Total', {}], [`Per adult, ${new Date(cpiN[0]).getUTCFullYear()} dollars`, { yFmt: usd, tipFmt: usd, series: limitSeries(perAdult) }]] : null },
+    { title: 'How much of their card limit people use, %', src: `${SRC.philly}; CFPB card market report (average, general purpose)`, freq: 'q', yFmt: pc(0), tipFmt: pc(1), series: [
+      { name: 'Median: the middle account', color: C.s1, points: fr('pf_util50') }, { name: '75th percentile: three in four use less', color: P[1], points: fr('pf_util75') },
+      { name: '90th percentile: nine in ten use less', color: C.accent, points: fr('pf_util90') },
       { name: 'Average, all general-purpose cards (CFPB)', color: C.ref, dots: true, points: Object.entries(b.cfpbReport?.util || {}).map(([y, v]) => [Date.UTC(+y, 11, 31), v]) }] },
     { title: 'New card accounts', src: `${SRC.philly}; ${SRC.cfpb}`, freq: 'q', yFmt: (x) => `${x.toFixed(0)}M`, tipFmt: (x) => `${x.toFixed(2)}M`, series: [
       { name: 'Large banks, millions a quarter', color: C.s1, type: 'bar', points: fr('pf_newacc') },
       { name: 'All lenders (CFPB), millions a month', color: C.accent, points: (b.cfpb?.orig_n || []).map(([d, v]) => [T(d), v]) }] },
     { title: 'Card interest rates, %', src: `${SRC.g19}; ${SRC.philly}`, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: [
-      { name: 'Accounts paying interest (G.19)', color: C.accent, points: fr('apr_int') }, { name: 'All accounts (G.19)', color: C.s1, points: fr('apr_all') },
-      { name: 'Purchase APR, private label (large banks)', color: P[1], points: fr('pf_apr_pl') }, { name: 'Fed funds rate', color: C.ref, dash: true, points: fr('ffr') }] },
+      { name: 'Cards carrying a balance (G.19)', color: C.accent, points: fr('apr_int') }, { name: 'All cards (G.19)', color: C.s1, points: fr('apr_all') },
+      { name: 'Store cards, usable at one shop (large banks)', color: P[1], points: fr('pf_apr_pl') }, { name: 'Fed funds rate', color: C.ref, dash: true, points: fr('ffr') }] },
     { title: 'Card delinquency, %', src: `${SRC.dq}; ${SRC.nyfed}`, freq: 'q', yFmt: pc(0), tipFmt: pc(2), series: [
       { name: 'Banks: 30+ days late, % of balances', color: C.s1, points: fr('dq_card') },
       { name: 'Balances newly 30+ days late, % a year (NY Fed)', color: C.accent, points: ny('new_dq30', 'CC') },
@@ -488,6 +492,8 @@ function cards(root, ctx) {
   barChart(fees.body, { cats: ['Interest charged', 'All fees', 'Late fees'], series: [
     { name: '2022', color: C.ref, values: { 'Interest charged': cr.interest?.['2022'], 'All fees': cr.fees?.['2022'] } },
     { name: '2024', color: C.s1, values: { 'Interest charged': cr.interest?.['2024'], 'All fees': cr.fees?.['2024'], 'Late fees': cr.late_fees?.['2024'] } }], yFmt: bn(0), label: 'Card interest and fees' });
+  const ut = ['pf_util50', 'pf_util75', 'pf_util90'].map((k) => last(fr(k))?.[1]);
+  root.append(note(`Utilization is the share of a card's limit that is owed: $2,000 on a $10,000 limit is 20%. The account figures cover active cards at the largest banks${ut.every((x) => x != null) ? `: the middle account uses ${ut[0].toFixed(0)}% of its limit, while one in ten uses ${ut[2].toFixed(0)}% or more` : ''}. The average for all card debt is higher than the middle account because heavily used cards pull it up. Store cards ("private label") carry a shop's name and usually work only there; the line shows the yearly interest rate on purchases. Per-adult figures divide by everyone aged 16 and over, including people without a card, and are restated in ${cpiN ? fmt.month(cpiN[0]) : 'today\'s'} prices with the CPI (BLS, via FRED; calculated).`));
   root.append(note('Balance measures differ: the New York Fed counts only credit card balances, from a sample of people\'s credit files. Revolving credit (G.19) is higher because it is mostly cards but also takes in other open-ended borrowing such as overdrafts and personal credit lines, and it is built from lenders\' reports and adjusted for the season. The H.8 counts card loans that commercial banks hold. The New York Fed figures are not seasonally adjusted. The Philadelphia Fed data cover the largest banks that report to the Fed\'s stress tests, most of the card market. The CFPB indexes are relative to the average of their first years.'));
 }
 

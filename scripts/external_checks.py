@@ -39,6 +39,7 @@ UNCOVERED = [
     ('Oil and gas', 'Pennsylvania well totals', 'the state publishes wells, not a statewide unconventional total by month'),
     ('Banking', 'Incremental loan-to-deposit ratio', 'defined by this site; its loan and deposit inputs are checked'),
     ('Banking', 'Deposit and loan betas', 'every analyst picks different dates and rates; the deposit cost, loan yield and Fed funds rate behind them are published or checked'),
+    ('Banking', 'Card limits and balances per adult in today\'s dollars', 'no agency publishes them; they divide New York Fed totals by the BLS adult population and restate them with the CPI, all as published'),
     ('Banking', 'Big-five fee shares', 'shares of five banks chosen by this site; each bank\'s fee total is checked'),
     ('World rates', 'Policy rate decisions added by hand', 'newer than the BIS file; each carries its source on the page and gives way to the BIS figure when it arrives'),
     ('Global markets', 'Lines rebased to 100', 'plain rescaling of prices; the price changes are checked'),

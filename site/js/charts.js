@@ -86,6 +86,15 @@ function observe(container, draw) {
   draw();
 }
 
+// Axis labels that never misstate their line: when a format rounds 22.5% to 23%, show the decimal instead.
+function tickLabels(ticks, f) {
+  const txt = ticks.map(f), num = txt.map((s) => (/^[−-]?[\d.]+%?$/.test(s) ? parseFloat(s.replace('−', '-')) : NaN));
+  const off = ticks.map((v, i) => Math.abs(num[i] - v));
+  if (!off.some((d) => d > 1e-6) || !off.every((d) => d <= 0.5)) return txt;
+  const d = [1, 2, 3].find((k) => ticks.every((v) => Math.abs(+v.toFixed(k) - v) < 1e-6)) ?? 3;
+  return ticks.map((v, i) => `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}${txt[i].endsWith('%') ? '%' : ''}`);
+}
+
 export function legend(items) {
   return h('ul', { class: 'legend' }, items.map((s) => h('li', { 'data-name': s.key || s.name },
     h('span', { class: `sw${s.box ? ' box' : ''}${s.dash ? ' dash' : ''}`, style: s.dash ? `color:${s.color}` : `background:${s.color}` }),
@@ -208,7 +217,7 @@ export function timeChart(container, cfg) {
     if (yMax === undefined) hi += pad;
     const ticks = niceTicks(lo, hi, Math.max(3, Math.round(H / 60)));
     lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
-    m.l = Math.max(36, 10 + 6.5 * Math.max(...ticks.map((v) => yFmt(v).length)));
+    m.l = Math.max(36, 10 + 6.5 * Math.max(...tickLabels(ticks, yFmt).map((s) => s.length)));
     if (vals2.length) {
       let lo2 = Math.min(...vals2), hi2 = Math.max(...vals2);
       const pad2 = (hi2 - lo2) * 0.06 || 1;
@@ -229,7 +238,7 @@ export function timeChart(container, cfg) {
         a2 = Math.min(lo2, ticks2[0]); z2 = Math.max(hi2, ticks2[ticks2.length - 1]);
       }
       Y2 = (v) => m.t + (1 - (v - a2) / (z2 - a2)) * (H - m.t - m.b);
-      m.r = Math.max(36, 10 + 6.5 * Math.max(...ticks2.map((v) => y2Fmt(v).length)));
+      m.r = Math.max(36, 10 + 6.5 * Math.max(...tickLabels(ticks2, y2Fmt).map((s) => s.length)));
     }
     if (endLabels && !Y2) m.r = Math.max(m.r, 14 + 6.2 * Math.max(...vis.filter((s) => s.type !== 'bar' && s.pts.length).map((s) => (s.short || s.name).length + (endFmt ? endFmt(s.pts[s.pts.length - 1][1]).length + 1 : 0))));
     const X = (t) => m.l + ((t - t0) / Math.max(1, t1 - t0)) * (W - m.l - m.r);
@@ -240,9 +249,9 @@ export function timeChart(container, cfg) {
     const ax = el('g', { class: 'axis' }, svg);
     for (const v of ticks) {
       el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g);
-      el('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end' }, ax).textContent = yFmt(v);
+      el('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end' }, ax).textContent = tickLabels(ticks, yFmt)[ticks.indexOf(v)];
     }
-    if (Y2) for (const v of ticks2) el('text', { x: W - m.r + 6, y: Y2(v) + 4, 'text-anchor': 'start', class: 'y2' }, ax).textContent = y2Fmt(v);
+    if (Y2) for (const v of ticks2) el('text', { x: W - m.r + 6, y: Y2(v) + 4, 'text-anchor': 'start', class: 'y2' }, ax).textContent = tickLabels(ticks2, y2Fmt)[ticks2.indexOf(v)];
     // drop labels that would sit closer than they are wide (narrow screens)
     let lastX = -1e9;
     for (const [t, lab] of timeTicks(t0, t1)) {
@@ -374,14 +383,14 @@ export function categoryChart(container, cfg) {
     const pad = (hi - lo) * 0.08 || 0.5; lo -= pad; hi += pad;
     const ticks = niceTicks(lo, hi, Math.max(3, Math.round(H / 60)));
     lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
-    m.l = Math.max(36, 10 + 6.5 * Math.max(...ticks.map((v) => yFmt(v).length)));
+    m.l = Math.max(36, 10 + 6.5 * Math.max(...tickLabels(ticks, yFmt).map((s) => s.length)));
     const X = (i) => m.l + (cats.length > 1 ? (i / (cats.length - 1)) : 0.5) * (W - m.l - m.r);
     const Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
     const g = el('g', { class: 'grid' }, svg), ax = el('g', { class: 'axis' }, svg);
     for (const v of ticks) {
       el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g);
-      el('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end' }, ax).textContent = yFmt(v);
+      el('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end' }, ax).textContent = tickLabels(ticks, yFmt)[ticks.indexOf(v)];
     }
     const every = xLabelEvery || Math.max(1, Math.ceil(cats.length / Math.max(2, Math.floor(W / 64))));
     cats.forEach((c, i) => { if (i % every === 0) el('text', { x: X(i), y: H - 6, 'text-anchor': 'middle' }, ax).textContent = catFmt(c); });

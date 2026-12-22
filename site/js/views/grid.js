@@ -5,14 +5,18 @@ import { panel, panels, seg, control, note } from '../ui.js';
 
 const axisName = (x) => (x.right ? `${x.name} (right axis)` : x.name);
 
-// spec: {title, src, series: [{name, color, points, type, dash, right}], yFmt, y2Fmt, freq, span, tall}
+// spec: {title, src, series: [{name, color, points, type, dash, right}], yFmt, y2Fmt, freq, span, tall,
+//        views: [[label, {fields that replace the spec's own}]...] for a switch inside the panel}
 export function chartGrid(specs, x0, cols = 2) {
   const items = specs.map((s) => {
     const p = panel(s.title, s.src, { cls: `${s.span ? 'span-2' : ''}${s.hero ? ' hero-chart' : ''}`, chartCls: s.tall ? 'tall' : '' });
     if ((s.series.length > 1 || s.legend) && !s.noLegendRow) p.head.after(legend(s.legendItems || s.series.filter((x) => !x.noLegend).map((x) => ({ name: axisName(x), color: x.color, dash: x.dash, box: x.type === 'bar' }))));
-    return { s, p };
+    const it = { s, p };
+    if (s.views?.length > 1) p.body.before(h('div', { class: 'controls' }, control('Show', seg(s.views.map(([label], i) => [i, label]), 0, (i) => { it.s = { ...s, ...s.views[i][1] }; draw(from); }, `Show: ${s.title}`))));
+    return it;
   });
-  const draw = (start) => items.forEach(({ s, p }) => timeChart(p.body, { series: s.series, yFmt: s.yFmt, y2Fmt: s.y2Fmt, tipFmt: s.tipFmt, freq: s.freq, x0: s.minX && s.minX > (start ?? 0) ? s.minX : start, x1: s.x1 ?? Date.now(), zero: s.zero, label: s.title, endLabels: s.endLabels, endFmt: s.endFmt, notes: s.notes, animate: s.animate }));
+  let from = x0;
+  const draw = (start) => { from = start; items.forEach(({ s, p }) => timeChart(p.body, { series: s.series, yFmt: s.yFmt, y2Fmt: s.y2Fmt, tipFmt: s.tipFmt, freq: s.freq, x0: s.minX && s.minX > (start ?? 0) ? s.minX : start, x1: s.x1 ?? Date.now(), zero: s.zero, label: s.title, endLabels: s.endLabels, endFmt: s.endFmt, notes: s.notes, animate: s.animate })); };
   draw(x0);
   return { node: panels(cols, ...items.map((i) => i.p.node)), draw };
 }
