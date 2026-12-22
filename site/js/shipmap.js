@@ -3,7 +3,8 @@
 import { h } from './charts.js';
 import { load } from './data.js';
 
-const DPR = () => Math.min(3, window.devicePixelRatio || 1);
+const OVER = () => Math.min(3, window.devicePixelRatio || 1); // the layer with the lettering matches the screen exactly, so letters stay crisp
+const DPR = () => Math.min(3, Math.max(2, window.devicePixelRatio || 1)); // drawn at twice the size even on ordinary screens, for cleaner lines
 const RAD = Math.PI / 180;
 // Natural Earth projection, 1000 units wide: the same one scripts/transport.py uses for ports
 const PR = (lo, la) => { const x = lo * RAD, p = la * RAD, q = p * p; return [x * (0.8707 - 0.131979 * q + q ** 4 * (-0.013791 + q * (0.003971 - 0.001529 * q))), p * (1.007226 + q * (0.015085 + q ** 3 * (-0.044475 + 0.028874 * q - 0.005916 * q * q)))]; };
@@ -47,35 +48,30 @@ async function shapes(res) {
   return (geo[res] = out);
 }
 
-// ---------------------------------------------------------------- drawings, each made once and scaled
+// ---------------------------------------------------------------- drawings: one flat colour and one simple mark each
 const mem = new Map();
-const pic = (key, w, ht, fn) => { if (!mem.has(key)) { const c = document.createElement('canvas'); c.width = w * 3; c.height = ht * 3; const x = c.getContext('2d'); x.scale(3, 3); fn(x); mem.set(key, c); } return mem.get(key); };
-const box = (x, a, b, w, ht, f) => { x.fillStyle = f; x.fillRect(a, b, w, ht); };
-const hull = (x, f, deck) => { // seen from above, bow to the right; 48 by 14
-  for (const [c, i] of [['rgba(255,255,255,.95)', 0], [f, 0.7], [deck, 2.6]]) { x.fillStyle = c; x.beginPath(); x.moveTo(2 + i, i); x.lineTo(38 - i * 0.3, i); x.quadraticCurveTo(45 - i, 2.5 + i * 0.5, 48 - i * 1.6, 7); x.quadraticCurveTo(45 - i, 11.5 - i * 0.5, 38 - i * 0.3, 14 - i); x.lineTo(2 + i, 14 - i); x.quadraticCurveTo(i, 7, 2 + i, i); x.fill(); }
+const pic = (key, w, ht, px, fn) => { const k = Math.max(2, Math.ceil((px / w) * 4)) / 4, id = `${key}${k}`; if (!mem.has(id)) { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(ht * k); const x = c.getContext('2d'); x.scale(k, k); fn(x); mem.set(id, c); } return mem.get(id); }; // redrawn for each size, so small ones stay sharp
+const TINT = { container: '#2f6bd8', tanker: '#e0523a', gas: '#8257d6', dry_bulk: '#c08a16', cargo: '#1f8a8a', ferry: '#4b8fd6', other: '#7b8794' };
+const dots = (x, at, r) => { for (const a of at) { x.beginPath(); x.arc(a, 7, r, 0, 7); x.fill(); } };
+const bars = (x, at, w, ht) => { for (const a of at) { x.beginPath(); x.roundRect(a, 7 - ht / 2, w, ht, 0.8); x.fill(); } };
+const MARK = { // white, on a plain hull seen from above with the bow to the right; 48 by 14
+  container: (x) => bars(x, [8, 16, 24, 32], 6, 5.6), tanker: (x) => bars(x, [8], 29, 2.4), gas: (x) => dots(x, [12, 22, 32], 3), dry_bulk: (x) => bars(x, [8, 21], 10, 5.6), cargo: (x) => bars(x, [8], 12, 5.6), ferry: (x) => bars(x, [8], 26, 5.6), other: () => {},
 };
-const BOXES = ['#d9483b', '#2f6fb5', '#e0a32e', '#3b9a5f', '#8a5bb0', '#e8e4da'];
-const SHIP = {
-  container: (x) => { hull(x, '#23395d', '#3a5480'); for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) box(x, 9 + i * 5, 3.2 + j * 2.6, 4.4, 2.2, BOXES[(i * 5 + j * 2 + i * j) % 6]); box(x, 4, 3, 3.4, 8, '#f4f2ec'); },
-  tanker: (x) => { hull(x, '#a8321f', '#c9573f'); box(x, 11, 6.3, 27, 1.4, '#f0ddd6'); for (let i = 0; i < 4; i++) { box(x, 14 + i * 6, 3.6, 0.9, 6.8, '#f0ddd6'); } box(x, 4, 3, 4.4, 8, '#f4f2ec'); },
-  gas: (x) => { hull(x, '#5b3f8c', '#7a5fae'); for (let i = 0; i < 4; i++) { x.fillStyle = '#f7f3ea'; x.beginPath(); x.arc(15 + i * 7.2, 7, 3.3, 0, 7); x.fill(); x.fillStyle = 'rgba(0,0,0,.16)'; x.beginPath(); x.arc(15 + i * 7.2, 7, 1.1, 0, 7); x.fill(); } box(x, 4, 3, 4.4, 8, '#f4f2ec'); },
-  dry_bulk: (x) => { hull(x, '#7a5a12', '#b38a2c'); for (let i = 0; i < 5; i++) { box(x, 11 + i * 5.6, 3.8, 4.2, 6.4, '#efe3bd'); box(x, 13 + i * 5.6, 3.8, 0.5, 6.4, '#9c7a26'); } box(x, 4, 3, 4.4, 8, '#f4f2ec'); },
-  cargo: (x) => { hull(x, '#2d5d62', '#4c868c'); for (let i = 0; i < 3; i++) box(x, 12 + i * 8.6, 3.8, 7, 6.4, '#d9e7e6'); box(x, 4, 3, 4.6, 8, '#f4f2ec'); },
-  ferry: (x) => { hull(x, '#45679a', '#f4f6fa'); box(x, 9, 4, 24, 6, '#b9c9e2'); box(x, 35, 4.5, 3, 5, '#45679a'); },
-  other: (x) => { hull(x, '#5c6570', '#8d96a1'); box(x, 9, 4, 8, 6, '#f4f2ec'); },
+export const ship = (k, px = 144) => pic(`s${k}`, 48, 14, px, (x) => {
+  x.beginPath(); x.moveTo(4, 1); x.lineTo(33, 1); x.quadraticCurveTo(42, 1.4, 47, 7); x.quadraticCurveTo(42, 12.6, 33, 13); x.lineTo(4, 13); x.quadraticCurveTo(1, 13, 1, 10); x.lineTo(1, 4); x.quadraticCurveTo(1, 1, 4, 1); x.closePath();
+  x.fillStyle = TINT[k] || TINT.other; x.fill(); x.fillStyle = '#fff'; (MARK[k] || MARK.other)(x);
+});
+const GLYPH = { // white line marks on a plain disc, 20 by 20
+  container: ['container', (x) => { x.strokeRect(5.2, 7, 9.6, 6); x.beginPath(); x.moveTo(8.4, 7); x.lineTo(8.4, 13); x.moveTo(11.6, 7); x.lineTo(11.6, 13); x.stroke(); }],
+  tanker: ['tanker', (x) => { x.beginPath(); x.moveTo(10, 4.8); x.bezierCurveTo(12, 7.8, 13.6, 9.4, 13.6, 11.6); x.arc(10, 11.6, 3.6, 0, Math.PI); x.bezierCurveTo(6.4, 9.4, 8, 7.8, 10, 4.8); x.fill(); }],
+  dry_bulk: ['dry_bulk', (x) => { x.beginPath(); x.moveTo(10, 6); x.lineTo(15, 13.4); x.lineTo(5, 13.4); x.closePath(); x.fill(); }],
+  general_cargo: ['cargo', (x) => { x.strokeRect(6.2, 6.2, 7.6, 7.6); x.beginPath(); x.moveTo(6.2, 10); x.lineTo(13.8, 10); x.stroke(); }],
+  roro: ['ferry', (x) => { x.beginPath(); x.moveTo(5.4, 7.4); x.lineTo(14.6, 7.4); x.stroke(); x.beginPath(); x.arc(7.2, 11.8, 1.7, 0, 7); x.arc(12.8, 11.8, 1.7, 0, 7); x.fill(); }],
 };
-export const ship = (k) => pic(`s${k}`, 48, 14, SHIP[k] || SHIP.other);
-const GLYPH = { // 20 by 20, white on a coloured badge
-  container: ['#2f5fa8', (x) => { x.lineWidth = 1.5; x.beginPath(); x.moveTo(6, 16); x.lineTo(6, 5); x.moveTo(10.5, 16); x.lineTo(10.5, 5); x.moveTo(3.5, 5); x.lineTo(17, 5); x.moveTo(14.5, 5); x.lineTo(14.5, 9); x.stroke(); x.fillRect(12.2, 9, 4.8, 3); x.fillRect(12.2, 13, 4.8, 3); }],
-  tanker: ['#b5402c', (x) => { x.beginPath(); x.moveTo(10, 3.5); x.bezierCurveTo(13, 8, 15, 10, 15, 12.6); x.arc(10, 12.6, 5, 0, Math.PI); x.bezierCurveTo(5, 10, 7, 8, 10, 3.5); x.fill(); }],
-  dry_bulk: ['#94701a', (x) => { x.beginPath(); x.moveTo(3, 15.5); x.lineTo(8, 6.5); x.lineTo(11.3, 12); x.lineTo(13, 9.6); x.lineTo(17, 15.5); x.fill(); }],
-  general_cargo: ['#3d6f73', (x) => { x.lineWidth = 1.5; x.strokeRect(4.5, 6, 11, 9); x.beginPath(); x.moveTo(4.5, 10); x.lineTo(15.5, 10); x.moveTo(10, 6); x.lineTo(10, 10); x.stroke(); }],
-  roro: ['#6b56a3', (x) => { x.beginPath(); x.moveTo(3.5, 13.5); x.lineTo(3.5, 10.3); x.lineTo(6, 9.8); x.lineTo(7.8, 6.6); x.lineTo(13, 6.6); x.lineTo(15, 9.8); x.lineTo(16.5, 10.3); x.lineTo(16.5, 13.5); x.fill(); x.beginPath(); x.arc(6.7, 13.8, 1.7, 0, 7); x.arc(13.3, 13.8, 1.7, 0, 7); x.fill(); }],
-};
-export const badge = (k) => pic(`b${k}`, 20, 20, (x) => { const [c, f] = GLYPH[k]; x.fillStyle = '#fff'; x.beginPath(); x.roundRect(0, 0, 20, 20, 6); x.fill(); x.fillStyle = c; x.beginPath(); x.roundRect(1.2, 1.2, 17.6, 17.6, 5); x.fill(); x.fillStyle = x.strokeStyle = '#fff'; x.lineCap = x.lineJoin = 'round'; f(x); });
+export const badge = (k, px = 60) => pic(`b${k}`, 20, 20, px, (x) => { const [c, f] = GLYPH[k]; x.fillStyle = TINT[c]; x.beginPath(); x.arc(10, 10, 9.6, 0, 7); x.fill(); x.fillStyle = x.strokeStyle = '#fff'; x.lineWidth = 1.5; x.lineCap = x.lineJoin = 'round'; f(x); });
 export const icon = (src, w) => { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; c.getContext('2d').drawImage(src, 0, 0); c.style.cssText = `width:${w}px;height:${Math.round((w * src.height) / src.width)}px`; c.setAttribute('aria-hidden', 'true'); return c; };
 
-const SEAS = [['Pacific Ocean', -145, 8], ['Atlantic Ocean', -42, 28], ['Indian Ocean', 78, -20], ['South Atlantic', -14, -28], ['South Pacific', -118, -30], ['Arabian Sea', 64, 15], ['Bay of Bengal', 88.5, 13.5], ['South China Sea', 114, 13.5], ['Mediterranean Sea', 18.5, 34.2], ['Red Sea', 37.6, 21], ['Persian Gulf', 51.6, 27.4], ['Black Sea', 34.5, 43.2], ['Baltic Sea', 19.5, 57.2], ['North Sea', 3.2, 56.2], ['Caribbean Sea', -75.5, 14.6], ['Gulf of Mexico', -90.5, 25.3], ['Gulf of Aden', 48, 12.4], ['East China Sea', 125.3, 29.2], ['Java Sea', 111, -5]];
+const SEAS = [['Pacific Ocean', -145, 8], ['Atlantic Ocean', -42, 28], ['Indian Ocean', 80, -36], ['South Atlantic', -14, -28], ['South Pacific', -118, -30], ['Arabian Sea', 64, 15], ['Bay of Bengal', 88.5, 13.5], ['South China Sea', 114, 13.5], ['Mediterranean Sea', 18.5, 34.2], ['Red Sea', 37.6, 21], ['Persian Gulf', 51.6, 27.4], ['Black Sea', 34.5, 43.2], ['Baltic Sea', 19.5, 57.2], ['North Sea', 3.2, 56.2], ['Caribbean Sea', -75.5, 14.6], ['Gulf of Mexico', -90.5, 25.3], ['Gulf of Aden', 48, 12.4], ['East China Sea', 125.3, 29.2], ['Java Sea', 111, -5]];
 
 /* opts: { lanes: [{ id, type, pts }], ports(), chokes(), flow(lane) ships to draw, laneOn(lane), laneShown(lane), sel(), onPick(sel), tip(kind, id) -> [title, rows], label } */
 export function shipMap(opts) {
@@ -84,10 +80,11 @@ export function shipMap(opts) {
   const play = btn('❚❚', 'Stop the ships', () => { moving = !moving; sync(); wake(); });
   const root = h('div', { class: 'shipmap' }, base, top, over, h('div', { class: 'sm-btns' }, btn('+', 'Zoom in', () => zoomBy(1.8)), btn('−', 'Zoom out', () => zoomBy(1 / 1.8)), btn('⤢', 'Whole world', () => home(true)), play), tip, hint);
   let W = 0, H = 0, S = 1, cx = 500, cy = 200, minS = 1, res = '50m', land = null, moving = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = true, raf = 0, last = 0, dirty = true, hits = [], C = {}, live = [], placed = false, fly = null, hintT = 0;
+  if (root.requestFullscreen) root.querySelector('.sm-btns').append(btn('⛶', 'Full screen', () => { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen().catch(() => {}); }));
   const sync = () => { play.textContent = moving ? '❚❚' : '▶'; play.title = moving ? 'Stop the ships' : 'Start the ships'; play.setAttribute('aria-label', play.title); };
   sync();
   const zoom = () => S / minS;
-  const css = () => { const g = getComputedStyle(root); C = Object.fromEntries(['sea', 'land', 'edge', 'coast', 'grid', 'seatext', 'ink', 'muted', 'halo', 'pick', 'up', 'down', 'flat', 'container', 'tanker', 'gas', 'bulk'].map((k) => [k, g.getPropertyValue(`--m-${k}`).trim()])); C.font = getComputedStyle(document.body).fontFamily; };
+  const css = () => { const g = getComputedStyle(root); C = Object.fromEntries(['sea', 'land', 'edge', 'coast', 'seatext', 'ink', 'muted', 'pick', 'up', 'down', 'flat', 'container', 'tanker', 'gas', 'bulk'].map((k) => [k, g.getPropertyValue(`--m-${k}`).trim()])); C.font = getComputedStyle(document.body).fontFamily; };
   const X = (x) => (x - cx) * S + W / 2, Y = (y) => (y - cy) * S + H / 2;
   const clampView = () => {
     S = Math.max(minS, Math.min(90 * Math.max(1, minS), S));
@@ -98,8 +95,9 @@ export function shipMap(opts) {
   const visible = (b) => X(b[2]) > 0 && X(b[0]) < W && Y(b[3]) > 0 && Y(b[1]) < H;
 
   // lanes: each edge cut into short steps so it bends with the projection
-  const lanes = opts.lanes.map((l) => {
-    const segs = [[]], line = []; let total = 0, prev = null;
+  const round = (p) => { for (let t = 0; t < 3; t++) { const o = [p[0]]; for (let i = 1; i < p.length - 1; i++) { const cut = (q) => { const f = Math.min(0.25, 60 / (nm(p[i], q) || 1)); return [p[i][0] + (q[0] - p[i][0]) * f, p[i][1] + (q[1] - p[i][1]) * f]; }; o.push(cut(p[i - 1]), cut(p[i + 1])); } o.push(p[p.length - 1]); p = o; } return p; }; // soft corners
+  const lanes = opts.lanes.map((l0) => {
+    const l = { ...l0, pts: round(l0.pts) }, segs = [[]], line = []; let total = 0, prev = null;
     l.pts.forEach((p, i) => {
       if (!i) { prev = p; line.push([p, 0]); return; }
       const d = nm(prev, p), n = Math.max(1, Math.ceil(d / 90));
@@ -118,70 +116,69 @@ export function shipMap(opts) {
     const f = (d - p[a].d) / (p[b].d - p[a].d || 1); return [p[a].xy[0] + (p[b].xy[0] - p[a].xy[0]) * f, p[a].xy[1] + (p[b].xy[1] - p[a].xy[1]) * f];
   };
 
-  const text = (g, s, x, y, o = {}) => { g.font = `${o.w || 500} ${o.size || 11}px ${C.font}`; g.textAlign = o.align || 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 3; g.strokeStyle = C.halo; if (!o.bare) g.strokeText(s, x, y); g.fillStyle = o.color || C.ink; g.fillText(s, x, y); };
+  const text = (g, s, x, y, o = {}) => { g.font = `${o.w || 500} ${o.size || 11}px ${C.font}`; g.textAlign = o.align || 'left'; g.textBaseline = 'middle'; g.letterSpacing = o.track || '0px'; g.fillStyle = o.color || C.ink; const q = OVER(); g.fillText(s, Math.round(x * q) / q, Math.round(y * q) / q); g.letterSpacing = '0px'; };
   function drawBase() {
     const r = DPR(), z = zoom(); let g = base.getContext('2d');
     g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = C.sea; g.fillRect(0, 0, W, H);
     g.setTransform(r * S, 0, 0, r * S, r * (W / 2 - cx * S), r * (H / 2 - cy * S));
-    g.strokeStyle = C.grid; g.lineWidth = 0.6 / S;
-    const step = z > 12 ? 2 : z > 5 ? 5 : z > 2 ? 10 : 30;
-    g.beginPath();
-    for (let lo = -180; lo <= 180; lo += step) for (let la = -60; la <= 80; la += 5) { const p = proj(lo, la); if (la === -60) g.moveTo(...p); else g.lineTo(...p); }
-    for (let la = -60; la <= 80; la += step) { g.moveTo(...proj(-180, la)); g.lineTo(...proj(180, la)); }
-    g.stroke();
     if (land) {
       let edge = false; // clip to the map's outline only when it is in view; past 84 degrees north the projection folds back on itself
       for (let la = -62; la <= 84 && !edge; la += 2) { const [e, y] = proj(180, la); edge = Y(y) > -40 && Y(y) < H + 40 && (X(e) < W || X(1000 - e) > 0); }
       g.save(); g.beginPath(); if (edge) for (let la = -62; la <= 84; la += 2) g.lineTo(...proj(-180, la)); if (edge) for (let la = 84; la >= -62; la -= 2) g.lineTo(...proj(180, la)); if (edge) g.clip();
       const s = opts.sel();
       for (const c of land.land) if (visible(c.b)) { g.fillStyle = c.id && s === `n${c.id}` ? C.pick : C.land; g.fill(c.path, 'evenodd'); }
-      for (const [border, col, w] of [[true, C.edge, 0.7], [false, C.coast, 0.8]]) { g.strokeStyle = col; g.lineWidth = w / S; g.lineJoin = 'round'; for (const l of land.lines) if (l.border === border && visible(l.b)) g.stroke(l.path); }
+      for (const [border, col, w] of [[true, C.edge, z > 4 ? 1 : 0.7], [false, C.coast, z > 4 ? 0.9 : 0.5]]) { g.strokeStyle = col; g.lineWidth = w / S; g.lineJoin = 'round'; for (const l of land.lines) if (l.border === border && visible(l.b)) g.stroke(l.path); }
       g.restore();
     }
     g.setTransform(r, 0, 0, r, 0, 0);
-    const used = [], fits = (x, y, w, t) => x > 2 && x + w < W - 2 && y > 2 && y + t < H - 2 && !used.some((b) => x < b[0] + b[2] && x + w > b[0] && y < b[1] + b[3] && y + t > b[1]), wide = (s, size, w = 500) => { g.font = `${w} ${size}px ${C.font}`; return g.measureText(s).width; };
+    const used = [[W - 50, 0, 50, 205]], fits = (x, y, w, t) => x > 2 && x + w < W - 2 && y > 2 && y + t < H - 2 && !used.some((b) => x < b[0] + b[2] && x + w > b[0] && y < b[1] + b[3] && y + t > b[1]), wide = (s, size, w = 500) => { g.font = `${w} ${size}px ${C.font}`; return g.measureText(s).width; };
     hits = [];
     // lanes
     const shown = lanes.filter((l) => opts.laneShown(l)), any = shown.some((l) => opts.laneOn(l));
     for (const l of shown.slice().sort((a, b) => opts.laneOn(a) - opts.laneOn(b))) {
-      const on = opts.laneOn(l); g.strokeStyle = C[l.type === 'dry_bulk' ? 'bulk' : l.type]; g.globalAlpha = on ? 0.95 : any ? 0.22 : 0.5; g.lineWidth = on ? 2.6 : 1.3; g.lineCap = g.lineJoin = 'round';
+      const on = opts.laneOn(l); g.strokeStyle = C[l.type === 'dry_bulk' ? 'bulk' : l.type]; g.globalAlpha = on ? 1 : any ? 0.18 : 0.45; g.lineWidth = on ? 2.4 : 1.1; g.lineCap = g.lineJoin = 'round';
       g.beginPath(); for (const s of l.segs) s.forEach((p, i) => { if (i) g.lineTo(X(p.xy[0]), Y(p.xy[1])); else g.moveTo(X(p.xy[0]), Y(p.xy[1])); }); g.stroke();
     }
     g.globalAlpha = 1;
+    const cells = new Map(); // where the routes run, so labels can keep off them
+    for (const l of shown) for (const s of l.segs) for (let i = 1; i < s.length; i++) { const x0 = X(s[i - 1].xy[0]), y0 = Y(s[i - 1].xy[1]), x1 = X(s[i].xy[0]), y1 = Y(s[i].xy[1]); if (Math.max(x0, x1) < 0 || Math.min(x0, x1) > W || Math.max(y0, y1) < 0 || Math.min(y0, y1) > H) continue; const n = Math.min(400, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 6)) || 1; for (let k = 0; k <= n; k++) { const c = `${Math.round((x0 + ((x1 - x0) * k) / n) / 6)},${Math.round((y0 + ((y1 - y0) * k) / n) / 6)}`; cells.set(c, 1); } }
+    const crossed = (x, y, w, t) => { let n = 0; for (let a = Math.round(x / 6); a <= Math.round((x + w) / 6); a++) for (let b = Math.round(y / 6); b <= Math.round((y + t) / 6); b++) n += cells.has(`${a},${b}`); return n; };
+    const spotFor = (opt, w, t, max = 99) => opt.filter(([x, y]) => fits(x, y, w, t)).map((q, i) => [crossed(...q, w, t) + i * 0.4, q, i]).filter(([n, , i]) => n - i * 0.4 <= max).sort((a, b) => a[0] - b[0])[0]?.[1];
     // chokepoints first: they keep their place, ports fit around them
     const cs = opts.chokes().map((c) => ({ ...c, x: X(c.xy[0]), y: Y(c.xy[1]) })).filter((c) => c.x > -20 && c.x < W + 20 && c.y > -20 && c.y < H + 20);
     for (const c of cs) { c.r = Math.min(13, 4.5 + Math.sqrt(c.v) / 6 + Math.min(3, (z - 1) * 0.5)); used.push([c.x - c.r, c.y - c.r, c.r * 2, c.r * 2]); hits.push({ s: `c${c.id}`, x: c.x, y: c.y, r: c.r + 4 }); }
-    const later = [];
+    const later = []; tags = [];
     cs.sort((a, b) => b.on - a.on || b.main - a.main || b.v - a.v).forEach((c) => {
       if (!c.on && !c.main && z < 2.2) return;
-      const w = Math.max(wide(c.name, 11.5, 600), wide(c.sub, 10.5)) + 6, t = 28;
-      const spot = [[c.x + c.r + 5, c.y - t / 2], [c.x - c.r - 5 - w, c.y - t / 2], [c.x - w / 2, c.y + c.r + 3], [c.x - w / 2, c.y - c.r - 3 - t]].find(([x, y]) => fits(x, y, w, t));
-      if (spot) { used.push([...spot, w, t]); later.push(() => { text(g, c.name, spot[0], spot[1] + 8, { w: 600, size: 11.5 }); text(g, c.sub, spot[0], spot[1] + 21, { size: 10.5, color: C[c.tone] }); }); }
+      const w = Math.max(wide(c.name, 12.5, 600), wide(c.sub, 11.5)) + 6, t = 30;
+      const R = c.x + c.r + 6, Q = c.x - c.r - 6 - w, spot = spotFor([[R, c.y - t / 2], [Q, c.y - t / 2], [R, c.y - t], [R, c.y], [Q, c.y - t], [Q, c.y], [c.x - w / 2, c.y + c.r + 4], [c.x - w / 2, c.y - c.r - 4 - t], [R + 10, c.y + 12], [Q - 10, c.y + 12], [R + 10, c.y - t - 12], [Q - 10, c.y - t - 12]], w, t, c.on ? 99 : c.main ? 4 : 0);
+      if (spot) { used.push([...spot, w, t]); tags.push([...spot, w, t]); later.push(() => { text(g, c.name, spot[0], spot[1] + 8, { w: 600, size: 12.5 }); text(g, c.sub, spot[0], spot[1] + 23, { size: 11.5, color: C[c.tone] }); }); }
     });
     // ports: badges for the busiest that fit, dots for the rest
-    const list = opts.ports(), most = W < 600 ? 14 : 34, room = Math.min(live.length ? 60 : 260, Math.round(most * z ** 1.1)); let shownBadges = 0;
+    const list = opts.ports(), most = W < 600 ? 12 : 26, room = Math.min(live.length ? 60 : 260, Math.round(most * z ** 1.1)); let shownBadges = 0;
     list.forEach((p, i) => {
       const x = X(p.x), y = Y(p.y); if (x < -10 || x > W + 10 || y < -10 || y > H + 10) return;
-      const q = Math.round(Math.min(24, 12 + 6 * Math.sqrt(p.v / list[0].v) + Math.min(6, z * 0.5)));
+      const q = Math.round(Math.min(24, 11 + 5 * Math.sqrt(p.v / list[0].v) + Math.min(6, z * 0.5)));
       if (p.on || (shownBadges < room && !used.some((b) => x - q / 2 < b[0] + b[2] && x + q / 2 > b[0] && y - q / 2 < b[1] + b[3] && y + q / 2 > b[1]))) {
         shownBadges++; used.push([x - q / 2, y - q / 2, q, q]); hits.push({ s: `p${p.id}`, x, y, r: q / 2 + 2 });
-        later.push(() => { g.drawImage(badge(p.kind), x - q / 2, y - q / 2, q, q); if (p.on) { g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.roundRect(x - q / 2 - 2, y - q / 2 - 2, q + 4, q + 4, 7); g.stroke(); } });
-        if (p.on || z > 2.6) { const w = wide(p.name, 11) + 4, s = [[x + q / 2 + 3, y - 7], [x - q / 2 - 3 - w, y - 7], [x - w / 2, y + q / 2 + 1]].find(([a, b]) => fits(a, b, w, 14)); if (s) { used.push([...s, w, 14]); later.push(() => text(g, p.name, s[0], s[1] + 7)); } }
-      } else if (i < 60 * z ** 1.5) { hits.push({ s: `p${p.id}`, x, y, r: 5, low: true }); g.fillStyle = C.muted; g.globalAlpha = 0.65; g.beginPath(); g.arc(x, y, z > 4 ? 2.6 : 1.7, 0, 7); g.fill(); g.globalAlpha = 1; }
+        later.push(() => { g.drawImage(badge(p.kind, q * r), x - q / 2, y - q / 2, q, q); if (p.on) { g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.arc(x, y, q / 2 + 2.5, 0, 7); g.stroke(); } });
+        if (p.on || z > 2.6) { const w = wide(p.name, 11.5) + 4, s = spotFor([[x + q / 2 + 4, y - 7], [x - q / 2 - 4 - w, y - 7], [x - w / 2, y + q / 2 + 2], [x - w / 2, y - q / 2 - 16]], w, 14, p.on ? 99 : 0); if (s) { used.push([...s, w, 14]); tags.push([...s, w, 14]); later.push(() => text(g, p.name, s[0], s[1] + 7, { size: 11.5 })); } }
+      } else if (i < 60 * z ** 1.5 && !tags.some((b) => x > b[0] - 3 && x < b[0] + b[2] + 3 && y > b[1] - 3 && y < b[1] + b[3] + 3)) { hits.push({ s: `p${p.id}`, x, y, r: 5, low: true }); g.fillStyle = C.muted; g.globalAlpha = 0.65; g.beginPath(); g.arc(x, y, z > 4 ? 2.6 : 1.7, 0, 7); g.fill(); g.globalAlpha = 1; }
     });
     // names of seas and countries, only where nothing else is
-    for (const [s, lo, la] of SEAS) { const p = proj(lo, la), x = X(p[0]), y = Y(p[1]), sz = s.endsWith('Ocean') ? 13 : 11, w = wide(s, sz, 'italic 500'); if ((s.endsWith('Ocean') || z > 2) && fits(x - w / 2, y - 7, w, 14)) { used.push([x - w / 2, y - 7, w, 14]); text(g, s, x, y, { align: 'center', size: sz, w: 'italic 500', color: C.seatext, bare: true }); } }
-    if (land && z > 1.9) for (const c of land.land.filter((q) => q.id && q.mid && visible(q.b)).sort((a, b) => b.mid[2] - a.mid[2])) { const w = wide(c.name, 10.5), x = X(c.mid[0]), y = Y(c.mid[1]); if (c.mid[2] * S > w * 1.1 && fits(x - w / 2, y - 7, w, 14)) { used.push([x - w / 2, y - 7, w, 14]); text(g, c.name, x, y, { align: 'center', size: 10.5, color: C.muted, bare: true }); } }
-    g = over.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
+    for (const [s, lo, la] of SEAS) { const p = proj(lo, la), x = X(p[0]), y = Y(p[1]), sz = s.endsWith('Ocean') ? 13 : 11, w = wide(s, sz) * 1.1; if ((s.endsWith('Ocean') || z > 2) && fits(x - w / 2, y - 7, w, 14)) { used.push([x - w / 2, y - 7, w, 14]); later.push(() => text(g, s, x, y, { align: 'center', size: sz, track: '.04em', color: C.seatext })); } }
+    if (land && z > 1.9) for (const c of land.land.filter((q) => q.id && q.mid && visible(q.b)).sort((a, b) => b.mid[2] - a.mid[2])) { const w = wide(c.name, 11), x = X(c.mid[0]), y = Y(c.mid[1]); if (c.mid[2] * S > w * 1.1 && fits(x - w / 2, y - 7, w, 14)) { used.push([x - w / 2, y - 7, w, 14]); later.push(() => text(g, c.name, x, y, { align: 'center', size: 11, color: C.muted })); } }
+    g = over.getContext('2d'); g.setTransform(OVER(), 0, 0, OVER(), 0, 0); g.clearRect(0, 0, W, H);
     for (const f of later) f();
-    for (const c of cs) { g.save(); g.translate(c.x, c.y); g.rotate(Math.PI / 4); g.fillStyle = C[c.tone]; g.strokeStyle = c.on ? C.ink : '#fff'; g.lineWidth = c.on ? 2.5 : 1.5; const q = c.r * 0.72; g.beginPath(); g.roundRect(-q, -q, q * 2, q * 2, 2); g.fill(); g.stroke(); g.restore(); }
+    for (const c of cs) { const q = c.r * 0.72; g.fillStyle = C.land; g.strokeStyle = C[c.tone]; g.lineWidth = c.on ? 4 : 2.6; g.beginPath(); g.arc(c.x, c.y, q, 0, 7); g.fill(); g.stroke(); if (c.on) { g.fillStyle = C[c.tone]; g.beginPath(); g.arc(c.x, c.y, q * 0.4, 0, 7); g.fill(); } }
   }
 
-  let sprites = [];
+  let sprites = [], tags = [];
   function drawShips(dt) {
     const r = DPR(), g = top.getContext('2d'), z = zoom(); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); sprites = [];
-    const L = Math.min(40, (W < 600 ? 20 : 25) + 5 * Math.log2(Math.max(1, z))), any = lanes.some((l) => opts.laneShown(l) && opts.laneOn(l));
-    const put = (k, x, y, a, len, dim, tail) => { g.save(); g.translate(x, y); g.rotate(a); g.globalAlpha = dim ? 0.55 : 1; if (tail) { g.strokeStyle = C.halo; g.globalAlpha *= 0.8; g.lineWidth = 1; g.beginPath(); g.moveTo(-len / 2, -1.5); g.lineTo(-len * 0.95, -3.5); g.moveTo(-len / 2, 1.5); g.lineTo(-len * 0.95, 3.5); g.stroke(); g.globalAlpha = dim ? 0.55 : 1; } g.drawImage(ship(k), -len / 2, -len * 0.146, len, len * 0.292); g.restore(); };
+    const L = Math.min(36, (W < 600 ? 17 : 20) + 5 * Math.log2(Math.max(1, z))), any = lanes.some((l) => opts.laneShown(l) && opts.laneOn(l));
+    // a ship fades as it passes under a name
+    const put = (k, x, y, a, len, dim) => { g.save(); g.translate(x, y); g.rotate(a); g.globalAlpha = tags.some((b) => x > b[0] - 8 && x < b[0] + b[2] + 8 && y > b[1] - 5 && y < b[1] + b[3] + 5) ? 0.15 : dim ? 0.35 : 1; g.drawImage(ship(k, len * DPR()), -len / 2, -len * 0.146, len, len * 0.292); g.restore(); };
     for (const l of lanes) {
       if (!opts.laneShown(l)) continue;
       const n = opts.flow(l), dim = any && !opts.laneOn(l); l.at = (l.at + dt * 55 / Math.max(1, z * 0.8)) % l.total;
@@ -191,16 +188,16 @@ export function shipMap(opts) {
         const f = along(l, Math.min(l.total, d + gap * 12)), b = along(l, Math.max(0, d - gap * 12)); if (!f || !b) continue;
         const a = Math.atan2(f[1] - b[1], f[0] - b[0]) + (back ? Math.PI : 0), side = L * 0.2, x = X(p[0]) - Math.sin(a) * side, y = Y(p[1]) + Math.cos(a) * side;
         if (x < -L || x > W + L || y < -L || y > H + L) continue;
-        put(l.type, x, y, a, L, dim, moving); sprites.push({ s: `l${l.id}`, x, y, r: L * 0.4 });
+        put(l.type, x, y, a, L, dim); sprites.push({ s: `l${l.id}`, x, y, r: L * 0.4 });
       }
     }
     const now = Date.now(), Lv = Math.min(38, 7 + 4.2 * Math.log2(Math.max(1, z)));
     for (const v of live) {
       const h0 = v.t && v.sog > 0.4 && v.sog < 40 && v.cog < 360 ? (Math.min(now - v.t, 6e5) / 36e5) * v.sog : 0, la = v.la + (h0 / 60) * Math.cos(v.cog * RAD), lo = v.lo + ((h0 / 60) * Math.sin(v.cog * RAD)) / Math.cos(v.la * RAD), p = proj(lo, la), x = X(p[0]), y = Y(p[1]);
       if (x < -9 || x > W + 9 || y < -9 || y > H + 9) continue;
-      if (v.sog < 0.5) { const q = Math.min(4, 1.2 + 0.5 * Math.log2(Math.max(1, z))); g.globalAlpha = 0.85; g.fillStyle = { tanker: C.tanker, cargo: C.up, ferry: C.container }[v.kind] || C.flat; g.strokeStyle = C.halo; g.lineWidth = 1; g.beginPath(); g.arc(x, y, q, 0, 7); g.fill(); g.stroke(); g.globalAlpha = 1; sprites.push({ v, x, y, r: 6 }); continue; }
+      if (v.sog < 0.5) { const q = Math.min(4, 1.2 + 0.5 * Math.log2(Math.max(1, z))); g.globalAlpha = 0.85; g.fillStyle = { tanker: C.tanker, cargo: C.up, ferry: C.container }[v.kind] || C.flat; g.strokeStyle = C.sea; g.lineWidth = 1; g.beginPath(); g.arc(x, y, q, 0, 7); g.fill(); g.stroke(); g.globalAlpha = 1; sprites.push({ v, x, y, r: 6 }); continue; }
       const w = v.head < 360 ? v.head : v.cog < 360 ? v.cog : 90;
-      put(v.kind, x, y, (w - 90) * RAD, Lv, false, false); sprites.push({ v, x, y, r: Math.max(6, Lv * 0.4) });
+      put(v.kind, x, y, (w - 90) * RAD, Lv, false); sprites.push({ v, x, y, r: Math.max(6, Lv * 0.4) });
     }
   }
   const frame = (t) => {
@@ -213,10 +210,10 @@ export function shipMap(opts) {
   };
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const redraw = () => { dirty = true; wake(); };
-  const detailCheck = () => { const want = S > 5 ? '10m' : '50m'; if (geo[want]) land = geo[want]; else if (res !== want) { res = want; shapes(want).then(redraw, () => { res = '50m'; }); } };
+  const detailCheck = () => { const want = S > 2.6 ? '10m' : '50m'; if (geo[want]) land = geo[want]; else if (res !== want) { res = want; shapes(want).then(redraw, () => { res = '50m'; }); } };
   const size = () => {
     const w = root.clientWidth, ht = root.clientHeight; if (!w || !ht) return;
-    const z = zoom(), r = DPR(); W = w; H = ht; for (const c of [base, top, over]) { c.width = Math.round(W * r); c.height = Math.round(H * r); }
+    const z = zoom(), r = DPR(); W = w; H = ht; for (const [c, k] of [[base, r], [top, r], [over, OVER()]]) { c.width = Math.round(W * k); c.height = Math.round(H * k); }
     minS = Math.min(W / 1000, H / (HT - 20)); if (!placed) { placed = true; home(false); } else { S = minS * z; clampView(); }
     redraw();
   };

@@ -22,7 +22,7 @@ export function sankey(container, { nodes, links, fmt = (v) => v.toFixed(0), uni
     const H = Math.max(260, Math.min(620, 40 + maxN * (narrow ? 30 : 34)));
     const k = Math.min(...byCol.map((c) => (H - padT * 2 - gap * (c.length - 1)) / c.reduce((a, n) => a + val(n), 0)));
     const nw = 12;
-    // wide: labels sit outside the first and last columns, as wide as the longest needs; narrow: labels sit inside, over a halo
+    // wide: labels sit outside the first and last columns, as wide as the longest needs; narrow: labels sit inside, on a small plain plate
     const lw = (c) => Math.max(0, ...nodes.filter((n) => n.col === c).map((n) => (n.label.length + 1 + fmt(val(N[n.id])).length) * 6.4)) + 10;
     const labW0 = narrow ? 4 : lw(0), labW1 = narrow ? 4 : lw(cols - 1);
     const x0 = labW0, x1 = W - labW1;
@@ -58,16 +58,18 @@ export function sankey(container, { nodes, links, fmt = (v) => v.toFixed(0), uni
       r.addEventListener('mouseleave', hide);
       const left = n.col === 0, right = n.col === cols - 1;
       const outside = !narrow;
-      const toLeft = outside ? left : !left; // on a phone, labels sit just left of their node (the first column's to the right)
+      const toLeft = outside ? !right : !left; // on a phone, labels sit just left of their node (the first column's to the right)
       const tx = toLeft ? n.x - 6 : n.x + nw + 6;
       if ((n.h >= 9 || !narrow) && !n.quiet && !(narrow && left && cols > 2 && !firstLabels)) { // on a phone, a three-column diagram's source is usually named in the title
-        const txt = el('text', { x: tx, y: n.y + n.h / 2 + 4, 'text-anchor': toLeft ? 'end' : 'start', class: `sk-label${narrow || n.bare ? ' halo' : ''}` }, svg);
+        const txt = el('text', { x: tx, y: n.y + n.h / 2 + 4, 'text-anchor': toLeft ? 'end' : 'start', class: `sk-label${narrow || n.bare || (!left && !right) ? ' plate' : ''}` }, svg);
         txt.append(document.createTextNode(n.label));
         if (n.bare) continue;
         const s2 = el('tspan', { class: 'sk-val' }, txt); s2.textContent = ` ${fmt(val(n))}`;
       }
     }
     container.prepend(svg);
+    svg.querySelectorAll('.sk-label.plate').forEach((t) => { if (t.getBBox().x < 4) t.querySelector('.sk-val')?.remove(); const b = t.getBBox(); // a label too long for a phone drops its figure
+      if (b.width) { const r = el('rect', { x: b.x - 4, y: b.y - 0.5, width: b.width + 8, height: b.height + 1, rx: 4, class: 'sk-plate' }, svg); t.before(r); } });
   };
   container.append(tip);
   draw();
