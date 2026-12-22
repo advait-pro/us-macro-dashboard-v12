@@ -63,8 +63,8 @@ function movers(items, hz, fmtV, name, [up, down] = ['Biggest gains', 'Biggest l
 export async function render(root, params, ctx) {
   const { setParam } = ctx;
   const sub = SUBS.some(([k]) => k === ctx.sub) ? ctx.sub : 'equities';
-  const head = viewHead('Global markets', HEAD[sub === 'commodities' && params.get('t') === 'inventories' ? 'inventories' : sub]);
-  head.querySelector('h1').replaceChildren('Global markets ', h('span', { class: 'beta' }, 'Beta'));
+  const head = viewHead('', HEAD[sub === 'commodities' && params.get('t') === 'inventories' ? 'inventories' : sub]);
+  head.querySelector('h1').replaceChildren(`${SUBS.find(([k]) => k === sub)[1]} `, h('span', { class: 'beta' }, 'Beta'));
   root.append(head);
   if (sub === 'sectormix') { await sectorMix(root, params, setParam); return; }
   if (sub === 'rates') { await worldRates(root, params, ctx); return; }

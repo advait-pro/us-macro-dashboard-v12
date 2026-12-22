@@ -82,7 +82,7 @@ async function route() {
   }
   try {
     if (sub === 'stories') {
-      root.append(viewHead(TAB_NAMES[view] || view, 'Case studies: what happened, why, and what the data showed at the time. Every number in the text is calculated from the charts when the page loads; each chart links to its full version on the site.'));
+      root.append(viewHead(view === 'markets' ? 'Stories' : TAB_NAMES[view] || view, 'Case studies: what happened, why, and what the data showed at the time. Every number in the text is calculated from the charts when the page loads; each chart links to its full version on the site.'));
       await renderStories(root, view, params, setParam);
     } else await mod.render(root, params, { setParam, sub, isCurrent: () => token === renderToken });
   } catch (e) {
@@ -106,6 +106,7 @@ async function route() {
   }
   // the home page keeps the full title search engines show; other views name themselves first
   document.title = view === 'overview' ? 'US Macro Mindmap by Advait Date | Live US economy and markets dashboard'
+    : view === 'markets' ? `Global markets: ${subLabel} | US Macro Mindmap by Advait Date` // its pages are menu items, so each h1 is the page's own name
     : `${root.querySelector('h1')?.textContent?.replace(/\s*Beta\s*$/, '') || 'Overview'}${subLabel ? `: ${subLabel}` : ''} | US Macro Mindmap by Advait Date`;
   if (subNav && FLUID.has(view)) {
     const title = root.querySelector('h1')?.textContent?.replace(/\s*Beta\s*$/, '');
