@@ -755,3 +755,8 @@ svg .band.chapter.active { opacity: .16; }
 .linkish:hover { text-decoration-color: currentColor; }
 .wide-cell { display: block; min-width: 250px; }
 .panel.spaced p + p { margin-top: var(--space-sm); }
+.calls td small { display: block; font-family: var(--font-body, inherit); font-size: var(--text-xs); color: var(--color-muted); line-height: 1.3; white-space: normal; }
+.calls td a { color: inherit; text-decoration-color: var(--color-rule-2); text-underline-offset: 3px; }
+.calls td { min-width: 6.5rem; }
+.calls tbody th, .calls tbody td { vertical-align: top; }
+@media (min-width: 900px) { .src-list.cols { grid-template-columns: 1fr 1fr; column-gap: var(--space-lg, 2rem); } }

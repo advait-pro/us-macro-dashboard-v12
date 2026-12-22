@@ -4,8 +4,9 @@ import { load, S, yoy, last, fmt } from '../data.js';
 import { viewHead, section, failed, panel, panels, note, readingCell } from '../ui.js';
 import { dotRows } from '../bars.js';
 import { tenYear } from '../livecurve.js';
+import { PAGES, worldOutlook } from './outlookworld.js';
 
-export const SUBS = [['glance', 'At a glance'], ['matrix', 'Side by side'], ['houses', 'Bank by bank']];
+export const SUBS = [['glance', 'United States'], ['matrix', 'US side by side'], ['houses', 'US bank by bank'], ...PAGES];
 
 const ORDER = ['spx', 'ust10', 'ffr', 'gdp', 'infl', 'unemp', 'gold', 'brent', 'wti'];
 const mid = (f) => (f == null ? null : f.v ?? (f.lo != null && f.hi != null ? (f.lo + f.hi) / 2 : null));
@@ -34,11 +35,17 @@ function nowValues(live, m) {
 }
 const NOW_LABEL = { spx: 'S&P 500, latest', ust10: '10-year yield, latest', ffr: 'Fed funds, target midpoint', gdp: 'Real GDP, last four quarters', infl: 'Core PCE inflation, latest', unemp: 'Unemployment, latest', brent: 'Brent, front month', wti: 'WTI, front month' };
 
-export async function render(root, params, { sub }) {
+export async function render(root, params, { sub, setParam }) {
+  if (PAGES.some(([k]) => k === sub)) {
+    root.append(viewHead('2027 outlook', sub === 'commodities' ? 'Where the big banks see oil, gold, silver, copper and Bitcoin in 2027, against today\'s prices.'
+      : `What the big banks forecast for ${{ eu: 'the euro area', uk: 'the UK' }[sub] ?? PAGES.find(([k]) => k === sub)[1]} in 2027: growth, inflation, interest rates, bond yields, stocks and the currency.`));
+    await worldOutlook(root, params, setParam, sub);
+    return;
+  }
   let o, live, m;
   try { [o, m] = await Promise.all([load('outlook.json'), load('macro.json')]); } catch (e) { root.append(viewHead('2027 outlook'), failed('Outlooks', e)); return; }
   try { live = await load('live.json', { fresh: true }); } catch (e) { live = null; }
-  root.append(viewHead('2027 outlook', 'What the big banks expect for the economy, rates and markets by the end of 2027, set against the Fed, the CBO and where things stand today.'));
+  root.append(viewHead('2027 outlook', 'What the big banks expect for the US economy, rates and markets by the end of 2027, set against the Fed, the CBO and where things stand today.'));
   const now = nowValues(live, m);
   const metrics = ORDER.filter((k) => o.metrics[k]);
   const houses = o.houses, anchors = o.anchors;

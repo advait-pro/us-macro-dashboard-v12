@@ -55,6 +55,15 @@ export const COVERSET = {
     glance: { title: ['What the banks ', 'see for 2027'], scene: 'telescope', sub: 'The big banks\' year-ahead calls for growth, rates, inflation and stocks, against the Fed and the CBO.' },
     matrix: { title: ['The forecasts, ', 'side by side'], scene: 'banks', sub: 'Every bank\'s numbers in one table, shaded against the median.' },
     houses: { title: ['Bank by ', 'bank'], scene: 'river', seed: 19, sub: 'Each bank\'s headline view, its key numbers and where they came from.' },
+    eu: { title: ['Europe ', 'in 2027'], scene: 'banks', seed: 7, sub: 'The euro area\'s growth, inflation, ECB rate, Bund yield, STOXX 600 and euro, bank by bank.' },
+    uk: { title: ['The UK ', 'in 2027'], scene: 'lighthouse', seed: 11, sub: 'Growth, inflation, Bank Rate, gilt yields, the FTSE 100 and the pound, bank by bank.' },
+    india: { title: ['India ', 'in 2027'], scene: 'river', seed: 23, sub: 'Growth, inflation, the repo rate, the Nifty 50 and the rupee, bank by bank.' },
+    china: { title: ['China ', 'in 2027'], scene: 'port', seed: 5, sub: 'Growth, inflation, policy cuts, the CSI 300 and the yuan, bank by bank.' },
+    japan: { title: ['Japan ', 'in 2027'], scene: 'tickerboard', seed: 29, sub: 'Growth, inflation, the Bank of Japan, bond yields, the TOPIX and the yen, bank by bank.' },
+    brazil: { title: ['Brazil ', 'in 2027'], scene: 'port', seed: 31, sub: 'Growth, inflation, the Selic rate, the Ibovespa and the real, bank by bank.' },
+    argentina: { title: ['Argentina ', 'in 2027'], scene: 'exchange', seed: 13, sub: 'Growth, inflation, interest rates and the peso in an election year, bank by bank.' },
+    canada: { title: ['Canada ', 'in 2027'], scene: 'telescope', seed: 17, sub: 'Growth, inflation and the Canadian dollar, from UBS and the Bank of Canada.' },
+    commodities: { title: ['Oil, metals ', 'and Bitcoin in 2027'], scene: 'tankfarm', seed: 3, sub: 'Brent, WTI, gold, silver, copper and Bitcoin: end-of-year targets and yearly averages, bank by bank.' },
   },
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook' };

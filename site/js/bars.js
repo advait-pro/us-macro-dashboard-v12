@@ -103,6 +103,8 @@ export function dotRows(container, cfg) {
     let ticks = niceTicks(vmin - pad, vmax + pad, 8); // generous grid; labels are thinned below if they would touch
     const lo = Math.min(ticks[0], vmin - pad), hi = Math.max(ticks[ticks.length - 1], vmax + pad);
     ticks = ticks.filter((t) => t >= lo && t <= hi);
+    const exact = ticks.filter((t) => Math.abs(Number(fmt(t).replace(/[^\d.-]/g, '')) - t) < 1e-6); // a gridline at 77.5 must not be labelled 78
+    if (exact.length > 1) ticks = exact;
     const seen = new Set();
     ticks = ticks.filter((t) => { const k = fmt(t); if (seen.has(k)) return false; seen.add(k); return true; });
     const X = (v) => m.l + ((v - lo) / (hi - lo || 1)) * (W - m.l - m.r);
@@ -119,7 +121,8 @@ export function dotRows(container, cfg) {
     }
     if (now != null) {
       el('line', { class: 'nowline', x1: X(now), x2: X(now), y1: m.t, y2: H - m.b }, svg);
-      el('text', { class: 'reflabel now', x: X(now) + 4, y: H - m.b - 4 }, svg).textContent = `Now ${fmt(now)}`;
+      const t = `Now ${fmt(now)}`, flip = X(now) + 8 + t.length * 6.6 > W; // near the right edge the label goes on the left of the line
+      el('text', { class: 'reflabel now', x: X(now) + (flip ? -4 : 4), y: H - m.b - 4, 'text-anchor': flip ? 'end' : 'start' }, svg).textContent = t;
     }
     rows.forEach((r, i) => {
       const y = m.t + i * rowH + rowH / 2;

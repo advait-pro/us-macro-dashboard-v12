@@ -459,9 +459,25 @@ def commodities(prev):
             'src': 'Front-month futures, daily settlement or last price, from Yahoo Finance (unofficial). The front month rolls to the next contract near expiry, so moves across a roll mix two contracts. Cocoa is the exception: Yahoo keeps no front-month history for it, so its moves follow the one contract that is now nearest.'}
 
 
+def outlook_quotes(prev):
+    """Today's level for the measures on the 2027 outlook tab that no other page carries."""
+    pc = {i['c']: i for i in prev or []}
+    out = []
+    for c, name, sym in (('STOXX600', 'STOXX Europe 600', '^STOXX'), ('CSI300', 'CSI 300', '000300.SS'),
+                         ('USD/ARS', 'Argentine pesos per US dollar, official', 'ARS=X'), ('BTC', 'Bitcoin, US dollars', 'BTC-USD')):
+        try:
+            pts = closes(sym, '1mo')
+            out.append({'c': c, 'name': name, 'symbol': sym, 'px': round(pts[-1][1], 2), 'asof': pts[-1][0]})
+        except Exception as e:
+            if c in pc:
+                out.append(pc[c])
+            C.log('Heatmap', c, 'FAILED', f'{type(e).__name__}: {e}')
+    return out
+
+
 def build(prev):
     prev = prev or {}
     return {'equities': equities(prev.get('equities')), 'forex': fx(prev.get('forex')),
             'world': world(prev.get('world')), 'sectors': sectors(prev.get('sectors')),
             'commodities': commodities(prev.get('commodities')),
-            'dollar': dollar(prev.get('dollar'))}
+            'dollar': dollar(prev.get('dollar')), 'outlook': outlook_quotes(prev.get('outlook'))}
