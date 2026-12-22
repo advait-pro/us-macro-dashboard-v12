@@ -5,8 +5,9 @@ import { viewHead, section, failed, panel, panels, note, readingCell } from '../
 import { dotRows } from '../bars.js';
 import { tenYear } from '../livecurve.js';
 import { PAGES, worldOutlook } from './outlookworld.js';
+import { scorecard } from './scorecard.js';
 
-export const SUBS = [['glance', 'United States'], ...PAGES];
+export const SUBS = [['glance', 'United States'], ...PAGES, ['scorecard', 'Scorecard']];
 
 const ORDER = ['spx', 'ust10', 'ffr', 'gdp', 'infl', 'unemp', 'gold', 'brent', 'wti'];
 const mid = (f) => (f == null ? null : f.v ?? (f.lo != null && f.hi != null ? (f.lo + f.hi) / 2 : null));
@@ -36,9 +37,14 @@ function nowValues(live, m) {
 const NOW_LABEL = { spx: 'S&P 500, latest', ust10: '10-year yield, latest', ffr: 'Fed funds, target midpoint', gdp: 'Real GDP, last four quarters', infl: 'Core PCE inflation, latest', unemp: 'Unemployment, latest', brent: 'Brent, front month', wti: 'WTI, front month' };
 
 export async function render(root, params, { sub, setParam }) {
+  if (sub === 'scorecard') {
+    root.append(viewHead('2027 outlook', 'How ten years of year-ahead calls turned out: pick a bank or broker and count what it got right and wrong.'));
+    await scorecard(root, params, setParam);
+    return;
+  }
   if (PAGES.some(([k]) => k === sub)) {
-    root.append(viewHead('2027 outlook', sub === 'commodities' ? 'Where the big banks see oil, gold, silver, copper and Bitcoin in 2027, against today\'s prices.'
-      : `What the big banks forecast for ${{ eu: 'the euro area', uk: 'the UK' }[sub] ?? PAGES.find(([k]) => k === sub)[1]} in 2027: growth, inflation, interest rates, bond yields, stocks and the currency.`));
+    root.append(viewHead('2027 outlook', sub === 'commodities' ? 'Where banks and brokers see oil, gold, silver, copper and Bitcoin in 2027, against today\'s prices.'
+      : `What global and local banks forecast for ${{ eu: 'the euro area', uk: 'the UK' }[sub] ?? PAGES.find(([k]) => k === sub)[1]} in 2027: growth, inflation, interest rates, bond yields, stocks and the currency.`));
     await worldOutlook(root, params, setParam, sub);
     return;
   }

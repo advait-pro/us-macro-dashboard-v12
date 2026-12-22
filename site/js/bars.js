@@ -87,7 +87,7 @@ export function barChart(container, cfg) {
 export function dotRows(container, cfg) {
   const { rows, fmt = (v) => v.toFixed(1), refs = [], label, now } = cfg;
   container.replaceChildren();
-  container.setAttribute('role', 'img');
+  container.setAttribute('role', 'img'); container.classList.add('dots');
   if (label) container.setAttribute('aria-label', label);
   const vals = rows.flatMap((r) => [r.v, r.lo, r.hi, r.bull, r.bear]).concat(refs.map((r) => r.v), now != null ? [now] : []).filter((v) => v != null);
   if (!vals.length) { container.append(empty('No published figures.')); return; }

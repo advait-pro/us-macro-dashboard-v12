@@ -253,6 +253,7 @@ noscript p { padding: var(--space-xl); }
 .matrix td.lo { background: var(--color-accent-soft, oklch(94% 0.04 38)); }
 .matrix td.na { background: var(--color-paper); }
 .matrix td.text { color: var(--color-muted); font-style: italic; font-size: var(--text-xs); }
+.matrix .group-row th { font-size: 12px; font-weight: 600; color: var(--color-ink-2); padding-top: 14px; text-align: left; }
 .matrix .median-row th, .matrix .median-row td { font-weight: 600; border-top: 2px solid var(--color-rule-2); }
 .matrix .anchor-row th, .matrix .anchor-row td { color: var(--color-muted); font-style: italic; }
 .house .house-line { color: var(--color-ink-2); margin: 0 0 var(--space-sm); max-width: 60ch; }
@@ -760,3 +761,18 @@ svg .band.chapter.active { opacity: .16; }
 .calls td { min-width: 6.5rem; }
 .calls tbody th, .calls tbody td { vertical-align: top; }
 @media (min-width: 900px) { .src-list.cols { grid-template-columns: 1fr 1fr; column-gap: var(--space-lg, 2rem); } }
+
+/* outlook scorecard */
+.rw { min-width: 120px; width: 22%; }
+.rw-bar { display: flex; height: 10px; gap: 2px; }
+.rw-bar i { display: block; border-radius: 2px; }
+.rw-bar .r { background: var(--color-cool); }
+.rw-bar .w { background: var(--color-rule-2); }
+.matrix.yr { min-width: 0; }
+.matrix.yr th, .matrix.yr td { padding-left: 6px; padding-right: 8px; min-width: 56px; }
+.what { display: inline-block; min-width: 150px; }
+.matrix.yr .rate { background: color-mix(in srgb, var(--color-cool) var(--k), transparent); }
+.verdict { font-weight: 600; }
+.verdict.no { color: var(--color-muted); font-weight: 400; }
+.verdict.open { color: var(--color-muted); font-style: italic; font-weight: 400; }
+.panels > .panel > .chart.dots { margin-top: 0; }

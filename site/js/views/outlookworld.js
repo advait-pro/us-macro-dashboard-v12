@@ -43,10 +43,12 @@ export async function worldOutlook(root, params, setParam, id) {
   const { metrics, f, refs } = avg ? P.avg : P;
   const keys = Object.keys(metrics), src = w.sources;
   const now = Object.fromEntries(keys.map((k) => [k, today(metrics[k].now, mk, wr, live)]));
-  const banks = BANKS.filter(([b]) => f[b]), silent = BANKS.filter(([b]) => !f[b]).map(([, n]) => n);
-  // medians use only forecasts made on the column's own basis; others are shown but left out
+  const groups = [['Global banks', BANKS], ['Local banks, brokers and research houses', P.local], ['Other houses', P.other]]
+    .map(([t, g]) => [t, (g || []).filter(([b]) => f[b])]).filter(([, g]) => g.length);
+  const banks = groups.flatMap(([, g]) => g), silent = BANKS.filter(([b]) => !f[b]).map(([, n]) => n);
+  // medians use only forecasts made on the column's own basis: b marks a different one, y a nearby date (shown in the charts with a star)
   const med = Object.fromEntries(keys.map((k) => {
-    const vs = banks.map(([b, n]) => [n, f[b][k]]).filter(([, c]) => c && !c.b && mid(c) != null);
+    const vs = banks.map(([b, n]) => [n, f[b][k]]).filter(([, c]) => c && !c.b && !c.y && mid(c) != null);
     return [k, { v: median(vs.map(([, c]) => mid(c))), n: vs.length, who: vs[0]?.[0] }];
   }));
 
@@ -54,7 +56,7 @@ export async function worldOutlook(root, params, setParam, id) {
     root.append(controls(seg([['end', 'End of 2027'], ['avg', '2027 average']], avg ? 'avg' : 'end', (v) => setParam('h', v === 'end' ? null : v), 'Forecast for')));
   }
 
-  root.append(panels(3, ...keys.map((k) => {
+  root.append(panels(3, ...keys.filter((k) => metrics[k].card !== 0).map((k) => {
     const m = metrics[k], g = fmtOf(m), { v, n, who } = med[k], t = now[k];
     const others = banks.filter(([b]) => f[b][k]).length;
     let gap = null;
@@ -64,7 +66,7 @@ export async function worldOutlook(root, params, setParam, id) {
     }
     return readingCell({
       label: m.label, value: v == null ? (others ? 'See table' : 'None found') : g(v), deltaText: gap,
-      when: v == null ? (others ? 'No bank gives a level on this basis' : 'No public figure found from any bank') : n === 1 ? `${who} only` : `Median of ${n} banks`,
+      when: v == null ? (others ? 'No house gives a level on this basis' : 'No public figure found from any house') : n === 1 ? `${who} only` : `Median of ${n} houses`,
     });
   })));
 
@@ -73,32 +75,33 @@ export async function worldOutlook(root, params, setParam, id) {
     const g = fmtOf(metrics[k]), s = src[c.s];
     const txt = c.txt ?? (c.lo != null ? `${g(c.lo)} to ${g(c.hi)}` : g(c.v));
     const tip = [c.note, c.bull != null ? `Bull case ${g(c.bull)}` : null, c.bear != null ? `Worst case ${g(c.bear)}` : null, `Source: ${s[0]}`].filter(Boolean).join('. ');
-    return h('td', { class: 'num' }, h('a', { href: s[1], target: '_blank', rel: 'noopener', title: tip }, txt), c.b ? h('small', {}, c.b) : null);
+    return h('td', { class: 'num' }, h('a', { href: s[1], target: '_blank', rel: 'noopener', title: tip }, txt), c.b || c.y ? h('small', {}, c.b || c.y) : null);
   };
   const row = (name, fs, cls = '') => h('tr', { class: cls }, h('th', { scope: 'row' }, name), keys.map((k) => cell(fs[k], k)));
   const tbl = h('div', { class: 'table-wrap' }, h('table', { class: 'data matrix calls' },
-    h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Bank'), keys.map((k) => h('th', { class: 'num', scope: 'col' }, metrics[k].short)))),
-    h('tbody', {}, banks.map(([b, n]) => row(n, f[b])),
-      h('tr', { class: 'median-row' }, h('th', { scope: 'row' }, 'Median of banks'), keys.map((k) => h('td', { class: 'num' }, med[k].v == null ? '–' : fmtOf(metrics[k])(med[k].v)))),
+    h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'House'), keys.map((k) => h('th', { class: 'num', scope: 'col' }, metrics[k].short)))),
+    h('tbody', {}, groups.flatMap(([t, g]) => [groups.length > 1 ? h('tr', { class: 'group-row' }, h('th', { colspan: keys.length + 1, scope: 'rowgroup' }, t)) : null, ...g.map(([b, n]) => row(n, f[b]))]),
+      h('tr', { class: 'median-row' }, h('th', { scope: 'row' }, 'Median of houses'), keys.map((k) => h('td', { class: 'num' }, med[k].v == null ? '–' : fmtOf(metrics[k])(med[k].v)))),
       refs.map((r) => row(r.name, r.f, 'anchor-row')),
       keys.some((k) => now[k]) ? h('tr', { class: 'anchor-row' }, h('th', { scope: 'row' }, 'Latest'), keys.map((k) => h('td', { class: 'num' }, now[k] ? [fmtOf(metrics[k])(now[k].v), h('small', {}, fmt.date(Date.parse(now[k].d)))] : '–'))) : null)));
-  root.append(...section(`Each bank on ${P.name}`, 'Every number links to where it was published. A dash means no public figure was found, not that the bank has no view.', tbl,
+  root.append(...section(`House by house on ${P.name}`, 'Every number links to where it was published. A dash means no public figure was found, not that the house has no view.', tbl,
     note(`${silent.length ? `No public ${avg ? '2027 averages' : '2027 forecasts'} found from ${list(silent)}. ` : ''}Small text under a number marks a different date or measure from the rest of its column; those are left out of the median. ${P.note}`)));
 
   // one dot panel per measure that has at least two figures to compare
   const dots = keys.map((k) => {
     const m = metrics[k], g = fmtOf(m);
-    const pick = (n, c, anchor) => (c && !c.b && mid(c) != null ? [{ label: n, v: c.v ?? null, lo: c.lo, hi: c.hi, bull: c.bull, bear: c.bear, note: c.note, anchor }] : []);
-    const rows = [...banks.flatMap(([b, n]) => pick(n, f[b][k])), ...refs.flatMap((r) => pick(r.name, r.f[k], true))];
+    const pick = (n, c, anchor) => (c && !c.b && mid(c) != null ? [{ label: c.y ? `${n}*` : n, v: c.v ?? null, lo: c.lo, hi: c.hi, bull: c.bull, bear: c.bear, note: [c.y, c.note].filter(Boolean).join('. ') || null, anchor }] : []);
+    const at = (r) => r.v ?? (r.lo + r.hi) / 2;
+    const rows = [...banks.flatMap(([b, n]) => pick(n, f[b][k])).sort((p, q) => at(q) - at(p)), ...refs.flatMap((r) => pick(r.name, r.f[k], true))];
     if (rows.length < 2) return null;
-    const cases = rows.some((r) => r.bull != null || r.bear != null);
-    const p = panel(m.label, cases ? 'Small circles are a bank\'s high and low cases' : 'Dots are forecasts, bars are ranges');
+    const star = rows.some((r) => r.label.endsWith('*')), cases = rows.some((r) => r.bull != null || r.bear != null);
+    const p = panel(m.label, cases ? 'Small circles are a house\'s high and low cases' : star ? '* A nearby date or fiscal year; tap for which' : 'Dots are forecasts, bars are ranges');
     dotRows(p.body, { rows, fmt: g, now: now[k]?.v, label: m.label });
     return p.node;
   }).filter(Boolean);
   if (dots.length) {
     const grid = panels(2, ...dots); grid.classList.add('fill-last');
-    root.append(...section('How far apart they are', 'The orange line is the latest level, where there is one. Grey italic rows are surveys, central banks and other forecasters, for comparison.', grid));
+    root.append(...section('Every call, measure by measure', 'Highest at the top. The orange line is the latest level, where there is one. Grey italic rows are surveys and central banks, for comparison.', grid));
   }
 
   const used = [...new Set([...banks.flatMap(([b]) => Object.values(f[b])), ...refs.flatMap((r) => Object.values(r.f))].map((c) => c.s))];
