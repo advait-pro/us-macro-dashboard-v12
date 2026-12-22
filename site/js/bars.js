@@ -33,8 +33,9 @@ export function barChart(container, cfg) {
     const W = container.clientWidth || 600, H = container.clientHeight || 280;
     const anim = animate && firstDraw && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     firstDraw = false;
-    const crowded = allLabels && (W - 62) / cats.length < Math.max(...cats.map((c) => String(catFmt(c)).length)) * 6.6 + 8;
-    const m = { l: 52, r: 10, t: 10, b: crowded ? 46 : 34 };
+    // crowded names take turns on two rows, or three when two would still touch
+    const rows = allLabels ? Math.min(3, Math.ceil((Math.max(...cats.map((c) => String(catFmt(c)).length)) * 6.6 + 8) / ((W - 62) / cats.length))) : 1;
+    const m = { l: 52, r: 10, t: 10, b: rows > 1 ? 14 + 16 * rows : 34 };
     const ticks = niceTicks(Math.min(...vals), Math.max(...vals), 5);
     const stp = ticks.length > 1 ? ticks[1] - ticks[0] : 1;
     while (ticks[ticks.length - 1] < Math.max(...vals) - 1e-9) ticks.push(+(ticks[ticks.length - 1] + stp).toFixed(10)); // the axis must cover the tallest bar
@@ -52,7 +53,7 @@ export function barChart(container, cfg) {
     const every = allLabels ? 1 : Math.ceil(cats.length / Math.max(1, Math.floor((W - m.l) / 70)));
     cats.forEach((c, i) => {
       const x0 = m.l + i * cw + cw * 0.14, bw = cw * 0.72;
-      if (i % every === 0) el('text', { class: 'tick', x: m.l + i * cw + cw / 2, y: H - (crowded && i % 2 ? 8 : crowded ? 24 : 12), 'text-anchor': 'middle' }, svg).textContent = catFmt(c); // crowded names alternate between two rows
+      if (i % every === 0) el('text', { class: 'tick', x: m.l + i * cw + cw / 2, y: H - (rows > 1 ? 8 + 16 * (rows - 1 - (i % rows)) : 12), 'text-anchor': 'middle' }, svg).textContent = catFmt(c);
       const dim = highlight && !highlight(c);
       if (stacked) {
         let p = 0, n = 0;

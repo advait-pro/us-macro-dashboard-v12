@@ -40,7 +40,7 @@ const CONFIGS = [
 // runs in the page: layout and text checks
 function inspect(phone) {
   const main = document.querySelector('main') || document.body;
-  const vis = (e) => { const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity === 0) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const vis = (e) => { if (!e.checkVisibility()) return false; /* inside a closed <details> */ const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity === 0) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const skip = (e) => e.closest('.cover-art, .tooltip, .tm-tip, .touch-tip, [hidden], [aria-hidden="true"], .sr-only, .treemap, .spark');
   const out = { overflow: document.documentElement.scrollWidth - innerWidth, offscreen: [], overlaps: [], clipped: [], bad: [], readings: [], text: [] };
   // text-bearing leaves: elements with their own non-empty text
