@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-22T03:21+00:00 UTC. 256 numbers compared: 144 with an independent source, 108 with the publisher's own figure, 4 recalculated. 1 outside tolerance, 0 not run.
+Run 2026-12-22T03:37+00:00 UTC. 257 numbers compared: 145 with an independent source, 108 with the publisher's own figure, 4 recalculated. 1 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -109,6 +109,7 @@ None.
 | Demographics | Working-age share | 64.5 | 65.3801 | % | 2021 | World Bank (SP.POP.1564.TO.ZS, from UN estimates) | 1 | ok |
 | Demographics | People 65+ per 100 of working age | 26.9 | 25.1969 | % | 2021 | World Bank (SP.POP.DPND.OL, from UN estimates) | 1 | ok |
 | Demographics | Birth rate per 1,000 | 11.4 | 10.9 | % | 2020 | World Bank (SP.DYN.CBRT.IN, from UN estimates) | 1 | REVIEW |
+| Demographics | Life expectancy at birth | 79.0 | 78.8902 | years | 2024 | World Bank (SP.DYN.LE00.IN) | 1 | ok |
 | Demographics | Population density, people per square mile | 94.5 | 94.5673 |  | 2022 | World Bank (EN.POP.DNST) | 1 | ok |
 | Demographics | US population (sum of states) | 342294771.0 | 342909000.0 | people | 2026 | BEA monthly population, July (POPTHM) | 1 | ok |
 | Demographics | Share aged 65 and over, against the national file | 18.97 | 18.9058 | % | 2025 | Census national estimates (a separate file, all residents) | 2 | ok |
@@ -246,9 +247,9 @@ None.
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.9 | 145.3 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Treasury bills, notes and bonds, all maturities | 29620.9 | 29620.9625 | $bn | 2026-11-30 | Treasury, published total | 2 | ok |
-| Global markets | WTI crude: price a year ago | 56.6618 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 60.4699 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Natural gas: price a year ago | 3.9841 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 56.6581 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 60.4704 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | Natural gas: price a year ago | 3.9842 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5821.1974 | 5814.8569 | $/tonne | 2025-12-19 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | Energy | Energy production by source adds up to the total | 97.652 | 97.651 | quads | 2019 | EIA, published total | 2 | ok |
 | Energy | Energy use by sector adds up to the total | 94.268 | 94.478 | quads | 2015 | EIA, published total | 2 | ok |

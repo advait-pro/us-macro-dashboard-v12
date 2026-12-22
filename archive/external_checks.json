@@ -1,8 +1,8 @@
 {
-"generated": "2026-12-22T03:21+00:00",
+"generated": "2026-12-22T03:37+00:00",
 "counts": {
-"checked": 256,
-"independent": 144,
+"checked": 257,
+"independent": 145,
 "published": 108,
 "recalculated": 4,
 "review": 1,
@@ -1156,6 +1156,20 @@
 "asof": "2020",
 "unit": "%",
 "note": "worst of 8 dates to 2024"
+},
+{
+"area": "Demographics",
+"name": "Life expectancy at birth",
+"ours": 79.0,
+"theirs": 78.8902,
+"gap": 0.1098,
+"tol": 0.6,
+"source": "World Bank (SP.DYN.LE00.IN)",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "years",
+"note": "worst of 7 dates to 2024"
 },
 {
 "area": "Demographics",
@@ -3076,9 +3090,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 56.6618,
+"ours": 56.6581,
 "theirs": 56.8,
-"gap": -0.1382,
+"gap": -0.1419,
 "tol": 6.816,
 "source": "EIA spot price",
 "level": 1,
@@ -3090,9 +3104,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.4699,
+"ours": 60.4704,
 "theirs": 61.35,
-"gap": -0.8801,
+"gap": -0.8796,
 "tol": 7.362,
 "source": "EIA spot price",
 "level": 1,
@@ -3104,9 +3118,9 @@
 {
 "area": "Global markets",
 "name": "Natural gas: price a year ago",
-"ours": 3.9841,
+"ours": 3.9842,
 "theirs": 3.58,
-"gap": 0.4041,
+"gap": 0.4042,
 "tol": 0.4296,
 "source": "EIA spot price",
 "level": 1,
