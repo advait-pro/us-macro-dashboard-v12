@@ -4880,6 +4880,397 @@
     }
    ],
    "sources": "S&P Dow Jones Indices (S&P 500, month-end closes, without dividends), US Treasury (10-year yield), Federal Reserve and Federal Reserve Bank of St. Louis (10-year real yield and breakeven inflation), BLS (CPI). Yields are monthly averages. The 2022 bond index and 60/40 returns are as reported for the Bloomberg US Aggregate index. Percentage changes and inflation are calculated from the published series."
+  },
+  {
+   "kind": "case",
+   "id": "debt-ceiling-plumbing",
+   "tab": "liquidity",
+   "kicker": "Liquidity",
+   "title": "Where the money goes when Washington fights over the debt ceiling",
+   "dek": "Every few years Congress refuses to raise the limit on federal borrowing, and the news is about default. Something else is happening that hardly anyone reports. The Treasury runs down its bank account by hundreds of billions of dollars, then fills it up again in a few months. That money has to come from somewhere. In 2023 it came from a pile of spare cash. In 2025 the pile was nearly gone.",
+   "from": "2021-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:WTREGEN@2023-05|bm0}",
+     "label": "the Treasury's cash in May 2023, on the eve of a deal"
+    },
+    {
+     "value": "{v:WTREGEN@2023-10|bm0}",
+     "label": "five months later"
+    },
+    {
+     "value": "{v:RRPONTSYD@2023-05|tb1}",
+     "label": "cash that money funds had parked at the Fed in May 2023"
+    },
+    {
+     "value": "${v:RRPONTSYD@2025-07|num0} billion",
+     "label": "parked there in July 2025, when the next refill began"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The government has a bank account",
+     "body": [
+      "The Treasury keeps its money at the Federal Reserve, in what is called the Treasury General Account. Taxes and the proceeds of bond sales go in. Pensions, salaries and interest come out.",
+      "The account matters because of what it does to everybody else. When you pay your taxes, your bank sends dollars from its own account at the Fed to the Treasury's. Those dollars leave the banking system. When the Treasury spends, they come back. Most of the time the flows roughly cancel. In a debt-ceiling fight they don't."
+     ]
+    },
+    {
+     "title": "Phase one: the account drains",
+     "body": [
+      "When the limit is reached the Treasury can't add to the debt, but the bills keep coming. It uses accounting manoeuvres to make room, and it spends its savings. The United States hit the limit in January 2023. By May the account averaged {v:WTREGEN@2023-05|bm0}, down from {v:WTREGEN@2023-02|bm0} in February.",
+      "For markets this phase feels pleasant. Government money is flowing out to people and banks, and few new Treasury bills are being sold to soak it up. The nerves show up in one small corner. In May 2023 one-month bills, which might have fallen due on the wrong day, yielded {v:DGS1MO@2023-05|pct2} on average. In April it had been {v:DGS1MO@2023-04|pct2}."
+     ],
+     "chart": {
+      "title": "Short-term Treasury yields around the 2023 fight",
+      "from": "2022-10",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "DGS1MO",
+        "name": "1-month Treasury bill",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DGS3MO",
+        "name": "3-month Treasury bill",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-06",
+        "label": "Debt limit suspended"
+       }
+      ],
+      "caption": "The two lines normally move together. In April 2023 orange dips, as investors crowd into bills that would be repaid before the money ran out. In May it leaps above blue, when one-month bills were the ones at risk.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "Phase two: the refill",
+     "body": [
+      "Then comes the deal, and the direction reverses. The Treasury wants its cushion back, so it sells a great many bills at once. In 2023 the account went from {v:WTREGEN@2023-05|bm0} in May to {v:WTREGEN@2023-10|bm0} in October.",
+      "Many analysts expected trouble. Pulling that much cash out of banks so quickly might have caused a squeeze like the one of September 2019, when overnight lending rates jumped. It didn't happen. Bank reserves were {v:WRESBAL@2023-05|tm2} in May and {v:WRESBAL@2023-10|tm2} in October."
+     ],
+     "chart": {
+      "title": "2023: who paid for the refill",
+      "from": "2022-10",
+      "to": "2024-03",
+      "series": [
+       {
+        "id": "WTREGEN",
+        "name": "Treasury's cash at the Fed, $ billion",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       },
+       {
+        "id": "WRESBAL",
+        "name": "Bank reserves, $ billion",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       },
+       {
+        "id": "RRPONTSYD",
+        "name": "Reverse repo, $ billion",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-06",
+        "label": "Limit suspended"
+       }
+      ],
+      "caption": "All three lines are in billions on one axis. After the dotted line orange rises, blue barely moves, and red falls steeply. Money funds took cash out of the red pile to buy the new bills, so the banks were spared.",
+      "link": [
+       "#liquidity",
+       "Liquidity: the Fed's balance sheet"
+      ]
+     }
+    },
+    {
+     "title": "The spare tank",
+     "body": [
+      "What saved the banks was the Fed's **reverse repo** facility, where money market funds could park cash overnight and earn interest. It held {v:RRPONTSYD@2023-05|tb1} in May 2023, money left over from the pandemic years. When the Treasury offered bills that paid a little more, the funds moved.",
+      "The facility worked like the spare tank on an old car. You could run it down for a long time without the engine noticing. By July 2025 it was down to ${v:RRPONTSYD@2025-07|num0} billion."
+     ],
+     "quote": "A debt-ceiling deal is reported as the end of the story. For the banks' cash, it is the beginning."
+    },
+    {
+     "title": "2025: the same play with a nearly empty tank",
+     "body": [
+      "The limit came back at the start of 2025 and the account ran down again, to {v:WTREGEN@2025-07|bm0} on average in July. Congress raised the limit that month as part of a large tax and spending law. By November the account held {v:WTREGEN@2025-11|bm0}.",
+      "This time bank reserves fell from {v:WRESBAL@2025-07|tm2} to {v:WRESBAL@2025-11|tm2}. Not all of that was the Treasury's doing, because the Fed was also letting its bond holdings shrink. But the pile at the Fed was too small to take the strain. It went from ${v:RRPONTSYD@2025-07|num0} billion to ${v:RRPONTSYD@2025-11|num0} billion, and the banks had to supply most of the rest. The Fed stopped shrinking at the end of the year and began buying Treasury bills to keep reserves from falling further."
+     ],
+     "chart": {
+      "title": "2025: the tank runs dry",
+      "from": "2025-01",
+      "to": "2026-06",
+      "series": [
+       {
+        "id": "WTREGEN",
+        "name": "Treasury's cash at the Fed, $ billion",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       },
+       {
+        "id": "WRESBAL",
+        "name": "Bank reserves, $ billion",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 0.001,
+        "right": true
+       },
+       {
+        "id": "RRPONTSYD",
+        "name": "Reverse repo, $ billion",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2025-07",
+        "label": "Limit raised"
+       },
+       {
+        "at": "2025-12",
+        "label": "Fed stops shrinking"
+       }
+      ],
+      "caption": "Bank reserves are on the right-hand axis here, to make the change visible. After the first dotted line orange climbs and blue falls almost in step. Red starts low and is close to zero by the autumn.",
+      "link": [
+       "#liquidity",
+       "Liquidity: the Fed's balance sheet"
+      ]
+     }
+    },
+    {
+     "title": "What to watch next time",
+     "body": [
+      "The Treasury now keeps far more cash than it used to: {v:WTREGEN@2026-11|bm0} on average in November 2026, against {v:WTREGEN@2014-01|bm0} in January 2014. A bigger account means bigger swings when it empties and fills.",
+      "Congress's own auditors put the extra interest from the standoffs between 2011 and 2023 at between $107 million and $161 million in 2024 dollars. That is small change next to the federal budget, though they warn it leaves out the harder-to-measure cost of shaken confidence. For markets, the more useful number is how much spare cash is lying around when the refill starts."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It matters which banks have the cash",
+     "body": "A study of the September 2019 squeeze finds that lending rates jump when reserves run low at the handful of large banks most active in these markets, and that payments arriving late in the day are an early warning. A total that looks comfortable can hide a shortage where it counts.",
+     "cite": "Copeland, Duffie and Yang (2025), *Reserves Were Not So Ample After All*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "The Treasury's account can move interest rates by accident",
+     "body": "An older study used surprises in the Treasury's balance as a natural experiment and found that an unexpected loss of bank reserves pushed the overnight rate up. Later researchers showed that the result leaned on a few extreme days, and the Fed runs things differently now, so take the principle rather than the size.",
+     "cite": "Hamilton (1997), *Measuring the Liquidity Effect*, American Economic Review."
+    },
+    {
+     "title": "A shortage of Treasury bills can matter as much as a shortage of cash",
+     "body": "Money market funds can hold bills or lend overnight, but rules make it costly for banks to pass their own spare cash on to them. In a model built on that idea, the supply of bills is the main force behind gaps between short-term rates, and it matches how much funds have parked at the Fed since 2010.",
+     "cite": "d'Avernas and Vandeweyer (2024), *Treasury Bill Shortages and the Pricing of Short-Term Assets*, Journal of Finance."
+    }
+   ],
+   "sources": "Federal Reserve (Treasury General Account and bank reserves, monthly averages of weekly figures; overnight reverse repo, monthly average of daily figures), US Treasury (bill yields), Government Accountability Office (cost of debt-limit impasses, report GAO-26-107872). Monthly averages hide sharper moves on single days."
+  },
+  {
+   "kind": "case",
+   "id": "used-car-inflation",
+   "tab": "economy",
+   "kicker": "Economy",
+   "title": "The used car that fooled the Fed",
+   "dek": "A car is supposed to lose value the moment you drive it away. In 2021 millions of them did the opposite. Used car prices rose {max:CUSR0000SETA02:yoy@2021-01..2021-12|pct0} in a year, and for a while one corner of the shopping basket was driving America's inflation. Officials said it would pass, and for cars they were right. The trouble was the rest of the basket.",
+   "from": "2019-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{max:CUSR0000SETA02:yoy@2021-01..2021-12|spct1}",
+     "label": "used car prices on a year earlier, {maxd:CUSR0000SETA02:yoy@2021-01..2021-12}"
+    },
+    {
+     "value": "{min:CUSR0000SETA02:yoy@2022-01..2023-12|spct1}",
+     "label": "and at the other end, {mind:CUSR0000SETA02:yoy@2022-01..2023-12}"
+    },
+    {
+     "value": "{v:CPIAUCSL:yoy@2023-02|spct1}",
+     "label": "all consumer prices in that same month"
+    },
+    {
+     "value": "{pch:CUSR0000SETA02@2019-12..2026-11}",
+     "label": "used car prices, December 2019 to November 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A price that never went anywhere",
+     "body": [
+      "For a quarter of a century used cars were the last place to look for inflation. The official index, which adjusts for age and quality, stood at {v:CUSR0000SETA02@1995-06|num0} in June 1995 and {v:CUSR0000SETA02@2019-06|num0} in June 2019. Everything else got dearer. Used cars, on this measure, got {pch:CUSR0000SETA02@1995-06..2019-06|pct0a} cheaper.",
+      "Two things kept it that way. Factories turned out plenty of new cars, and rental companies sold their nearly new ones by the hundred thousand every year. In 2020 both stopped."
+     ]
+    },
+    {
+     "title": "How to break a market in four steps",
+     "body": [
+      "First, the factories closed. Output of vehicles and parts fell {pch:IPG3361T3S@2020-02..2020-04|pct0a} between February and April 2020. Second, rental companies, with no travellers, sold off large parts of their fleets to raise cash. Third, people wanted cars again sooner than anyone expected, with relief payments in the bank and little wish to take a bus.",
+      "Fourth came the chips. Carmakers had cancelled orders for semiconductors, and when they came back the chips had gone to laptops and phones. US output of vehicles and parts slid from an index of {v:IPG3361T3S@2020-12|num0} in December 2020 to {v:IPG3361T3S@2021-09|num0} in September 2021. People who couldn't get a new car bought a used one, and so did rental companies rebuilding their fleets."
+     ],
+     "chart": {
+      "title": "Car production and used car prices",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "IPG3361T3S",
+        "name": "US motor vehicle and parts output, index",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "CUSR0000SETA02",
+        "name": "Used car prices, index",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-04",
+        "label": "Chip shortage"
+       }
+      ],
+      "caption": "Ignore the plunge of April 2020 and look at 2021. Green sags through the summer as chips run out, while orange makes its steepest climb. Once green is back to normal in 2022, orange turns down.",
+      "link": [
+       "#economy?s=autos",
+       "Economy: autos"
+      ]
+     }
+    },
+    {
+     "title": "A small item with a big shadow",
+     "body": [
+      "Used cars and trucks are only a few per cent of what a typical household spends. But when a small thing moves by enough it can move the total. In June 2021 used cars accounted for about a third of that month's entire rise in consumer prices.",
+      "So there was a sensible case for patience. Inflation was {v:CPIAUCSL:yoy@2021-06|pct1}, and much of it could be traced to a few odd markets that would surely return to normal. The word of the season was \"transitory\"."
+     ],
+     "chart": {
+      "title": "Used cars and everything",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "CUSR0000SETA02",
+        "name": "Used car prices, % on a year earlier",
+        "fmt": "pct0",
+        "color": "var(--color-accent)",
+        "t": "yoy"
+       },
+       {
+        "id": "CPIAUCSL",
+        "name": "All consumer prices, % on a year earlier",
+        "fmt": "pct0",
+        "color": "var(--color-cool)",
+        "t": "yoy"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-06",
+        "label": "First peak"
+       },
+       {
+        "at": "2022-02",
+        "label": "Second peak"
+       },
+       {
+        "at": "2023-02",
+        "label": "Falling fast"
+       }
+      ],
+      "caption": "Both lines use one axis, which shows how wild orange is. The important part is after February 2022. Orange dives and goes below zero before the year is out. Blue keeps rising until June and takes far longer to come down.",
+      "link": [
+       "#economy?s=inflation",
+       "Economy: inflation"
+      ]
+     }
+    },
+    {
+     "title": "Right about cars",
+     "body": [
+      "The patient view of used cars was correct. The index peaked in {maxd:CUSR0000SETA02@2021-01..2023-12}. By {mind:CUSR0000SETA02:yoy@2022-01..2023-12} prices were {min:CUSR0000SETA02:yoy@2022-01..2023-12|pct1a} lower than a year earlier.",
+      "In that same month consumer prices as a whole were {v:CPIAUCSL:yoy@2023-02|pct1} higher than a year before, and prices excluding food and energy {v:CPILFESL:yoy@2023-02|pct1} higher. The thing that was supposed to explain inflation was now pulling it down, and inflation was still there. It had moved on to rents, repairs, insurance and restaurant meals."
+     ],
+     "quote": "They found the culprit, and they were right about the culprit. It just wasn't working alone."
+    },
+    {
+     "title": "A new normal, one step up",
+     "body": [
+      "Used cars didn't go back to the old price. In November 2026 the index was {v:CUSR0000SETA02@2026-11|num0}, down {pch:CUSR0000SETA02@2022-02..2026-11|pct0a} from the peak and still {pch:CUSR0000SETA02@2019-12..2026-11|pct0a} above December 2019. New cars were {pch:CUSR0000SETA01@2019-12..2026-11|pct0a} dearer over the same time, and all consumer prices {pch:CPIAUCSL@2019-12..2026-11|pct0a}.",
+      "In other words, used cars have ended up close to where general inflation would have put them. That is how a price shock usually ends. The strange price settles down. What decides whether you remember it as a blip is what the rest of the prices did in the meantime."
+     ],
+     "chart": {
+      "title": "New and used car prices",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "CUSR0000SETA02",
+        "name": "Used cars, index",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "CUSR0000SETA01",
+        "name": "New vehicles, index",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-06",
+        "label": "Used cars surge"
+       },
+       {
+        "at": "2022-02",
+        "label": "Used prices peak"
+       }
+      ],
+      "caption": "Orange shoots up and comes part of the way back. Blue climbs more slowly, stops in 2023 and stays there. Both lines are roughly flat at the right-hand edge, and both are well above where they started.",
+      "link": [
+       "#economy?s=autos",
+       "Economy: autos"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Supply and demand both pushed",
+     "body": "One way to sort them is to see whether people were buying more or less of a thing as its price rose. On that test, supply problems explained about half of the extra inflation up to the spring of 2022 and strong demand about a third. The rest couldn't be assigned.",
+     "cite": "Shapiro (2022), *How Much Do Supply and Demand Drive Inflation?*, Federal Reserve Bank of San Francisco Economic Letter."
+    },
+    {
+     "title": "Odd price jumps can leak into everything else",
+     "body": "Separating typical price changes from the extreme ones, researchers find that the shocks in particular markets later passed through into underlying inflation. A very tight job market did much of the rest, above all in 2022. So a one-off jump is not always as harmless as it looks.",
+     "cite": "Ball, Leigh and Mishra (2022), *Understanding US Inflation during the COVID-19 Era*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "Why a nearly new car usually sells for so much less",
+     "body": "A famous paper starts from this very puzzle. The seller knows whether the car is a bad one and the buyer doesn't, so buyers pay less for all of them, and owners of good cars hold on to them. In 2021 the shortage was so severe that it swamped the usual discount.",
+     "cite": "Akerlof (1970), *The Market for \"Lemons\": Quality Uncertainty and the Market Mechanism*, Quarterly Journal of Economics."
+    }
+   ],
+   "sources": "BLS (consumer price indexes for used cars and trucks, new vehicles, all items, and all items less food and energy, seasonally adjusted), Federal Reserve (industrial production of motor vehicles and parts). The June 2021 share is as reported from the BLS release of 13 July 2021. Yearly and total percentage changes are calculated from the published indexes, so they can differ slightly from the unadjusted headline rates."
   }
  ]
 }
