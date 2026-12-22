@@ -1,10 +1,10 @@
 # External checks
 
-Run 2026-12-22T05:08+00:00 UTC. 271 numbers compared: 151 with an independent source, 116 with the publisher's own figure, 4 recalculated. 1 outside tolerance, 0 not run.
+Run 2026-12-22T05:27+00:00 UTC. 279 numbers compared: 151 with an independent source, 121 with the publisher's own figure, 7 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
-- **Demographics: Birth rate per 1,000**: ours 11.4, theirs 10.9 % (2020; World Bank (SP.DYN.CBRT.IN, from UN estimates); allowed gap 0.4). worst of 8 dates to 2024
+None.
 
 ## Not run
 
@@ -12,6 +12,8 @@ None.
 
 ## No outside figure exists
 
+- Commodities: Stocks against usual, price against five years, and the link between them. the comparison is this site's own. The stocks, use and prices that go into it are checked
+- Commodities: Years of oil, gas, coal and metal reserves. one USGS or EIA figure divided by another; they print neither the ratio nor a second estimate
 - Transport: Ships through chokepoints, weekly and four-week averages. sums of IMF PortWatch daily counts; no other free source counts the same ships. The sums are checked against PortWatch's own totals
 - Transport: Tanker and dry bulk futures prices. calculated from the holdings of two funds; the exchanges' own prices are licensed. The Gulf to China price is read against the Shanghai Shipping Exchange spot rate shown beside it
 - Rates: Today's curve between the quoted maturities. an intraday estimate, replaced each evening by the Treasury's official figures
@@ -29,6 +31,7 @@ None.
 - Global markets: Lines rebased to 100. plain rescaling of prices; the price changes are checked
 - Stories: Differences and extremes quoted in the text. taken from series on the site by code; the calculated series behind them (growth rates, spreads, state shares) are checked
 - Global trade: Balance with a single partner. sellers and buyers record different countries for goods that pass through, so official balances differ too; exports, imports and their sum are checked
+- 2027 outlook: Medians of bank forecasts, by country and for commodities. a plain median of the published figures listed in the table below each one, every one linked to its source; no agency publishes the same median
 - States: Budget balance and debt as % of state GDP. no agency publishes the ratio by state; tax receipts and state GDP, two of its inputs, are checked
 
 ## All checks
@@ -116,7 +119,7 @@ None.
 | Demographics | Share under 15 | 17.29 | 17.099 | % | 2025 | World Bank (SP.POP.0014.TO.ZS, from UN estimates) | 1 | ok |
 | Demographics | Working-age share | 64.5 | 65.3801 | % | 2021 | World Bank (SP.POP.1564.TO.ZS, from UN estimates) | 1 | ok |
 | Demographics | People 65+ per 100 of working age | 26.9 | 25.1969 | % | 2021 | World Bank (SP.POP.DPND.OL, from UN estimates) | 1 | ok |
-| Demographics | Birth rate per 1,000 | 11.4 | 10.9 | % | 2020 | World Bank (SP.DYN.CBRT.IN, from UN estimates) | 1 | REVIEW |
+| Demographics | Birth rate per 1,000 | 11.4 | 11.15 | % | 2020 | World Bank (SP.DYN.CBRT.IN, from UN estimates), average of the two calendar years | 1 | ok |
 | Demographics | Life expectancy at birth | 79.0 | 78.8902 | years | 2024 | World Bank (SP.DYN.LE00.IN) | 1 | ok |
 | Demographics | Population density, people per square mile | 94.5 | 94.5673 |  | 2022 | World Bank (EN.POP.DNST) | 1 | ok |
 | Demographics | US population (sum of states) | 342294771.0 | 342909000.0 | people | 2026 | BEA monthly population, July (POPTHM) | 1 | ok |
@@ -165,6 +168,14 @@ None.
 | Household wealth | Household debt by type adds up to the total | 18775.7 | 18775.7 | $bn | 2025-10-01 | New York Fed, published total | 2 | ok |
 | Transport | Ships a week at six chokepoints, five types added up | 202 | 202.0 | ships | Bab el-Mandeb Strait 2026-10-25 | IMF PortWatch, its own daily total | 2 | ok |
 | Transport | Containers handled at the world's ports | 860.6 | 853.6116 | m TEU | 2023 | World Bank (IS.SHP.GOOD.TU) | 2 | ok |
+| Commodities | US gas stocks at month end | 2956.9 | 2996.971 | bn cu ft | 202606 | EIA monthly statistics | 2 | ok |
+| Commodities | US spr stocks at month end | 393.4 | 394.524 | m barrels | 202604 | EIA monthly statistics | 2 | ok |
+| Commodities | US crude stocks at month end | 424.3 | 416.392 | m barrels | 202608 | EIA monthly statistics | 2 | ok |
+| Commodities | US gasoline stocks at month end | 212.9 | 219.4411 | m barrels | 202606 | EIA monthly statistics | 2 | ok |
+| Commodities | US distillate stocks at month end | 102.2 | 106.3018 | m barrels | 202605 | EIA monthly statistics | 2 | ok |
+| Commodities | World corn left over at the end of the season | 314965 | 314965.0 | k tonnes | 2019 | USDA PSD, rebuilt from opening stocks, crop, trade and use | 3 | ok |
+| Commodities | World wheat left over at the end of the season | 298612 | 298612.0 | k tonnes | 2019 | USDA PSD, rebuilt from opening stocks, crop, trade and use | 3 | ok |
+| Commodities | World soybeans left over at the end of the season | 95214 | 95214.0 | k tonnes | 2019 | USDA PSD, rebuilt from opening stocks, crop, trade and use | 3 | ok |
 | GDP by industry | Sector shares add up to 100% | 100.2 | 100.0 | % | 1997 | Definition | 3 | ok |
 | GDP by industry | Sector contributions add up to real GDP growth | 3.28 | 3.4 | pts | 2023Q1 | BEA, published real GDP growth | 2 | ok |
 | GDP by industry | Real GDP growth, quarterly | 3.2 | 3.2 | % | 2021Q3 | BEA national accounts (a separate release) | 2 | ok |
@@ -200,13 +211,13 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 99.2568 | 100.0 | % of Fed rate | NZD 2025-12-22 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 99.2675 | 100.0 | % of Fed rate | NZD 2025-12-22 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7764.5642 | 7764.7 | points | 2026-09-21 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7472.4555 | 7472.79 | points | 2026-06-22 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6834.5206 | 6834.5 | points | 2025-12-19 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 3 months change | 65016.6809 | 65018.95 | points | 2026-09-18 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 6 months change | 69789.2294 | 69788.38 | points | 2026-06-23 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 12 months change | 50402.692 | 50402.39 | points | 2025-12-22 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 3 months change | 65017.7858 | 65018.95 | points | 2026-09-18 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 6 months change | 69785.3119 | 69788.38 | points | 2026-06-23 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 12 months change | 50403.377 | 50402.39 | points | 2025-12-22 | NIKKEI225 via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 3 months change | 27121.9428 | 27122.09 | points | 2026-09-21 | NASDAQCOM via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 6 months change | 26165.9659 | 26166.6 | points | 2026-06-22 | NASDAQCOM via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 12 months change | 23306.5772 | 23307.62 | points | 2025-12-19 | NASDAQCOM via FRED (index owner) | 2 | ok |
@@ -261,9 +272,9 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 121.0 | 126.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.9 | 145.3 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 56.6611 | 56.8 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 60.4693 | 61.35 | $ | 2025-12-19 | EIA spot price | 1 | ok |
-| Global markets | Natural gas: price a year ago | 3.9841 | 3.58 | $ | 2025-12-19 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.0091 | 58.18 | $ | 2025-12-22 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.0687 | 62.22 | $ | 2025-12-22 | EIA spot price | 1 | ok |
+| Global markets | Natural gas: price a year ago | 3.9649 | 3.67 | $ | 2025-12-22 | EIA spot price | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5821.1974 | 5814.8569 | $/tonne | 2025-12-19 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
