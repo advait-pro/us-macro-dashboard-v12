@@ -267,7 +267,13 @@ function loans(root, ctx) {
       { name: 'Auto', color: P[5], points: yoy(fr('h8_auto')) }, { name: 'Nonbank financial firms', color: P[3], points: yoy(fr('h8_nondep')) }] },
   ];
   const g = grid(root, ctx, specs);
-  root.append(note('Banks have reported car loans on their own only since March 2011 and loans to nonbank financial firms since March 2010. Before that they are inside "Other consumer loans" and "Everything else". Credit cards jump in March 2010 because an accounting change brought about $300 billion of securitised card loans back onto banks\' books. That also lifts total loan growth in the year to March 2011, and card growth is left blank for that year. H.8 is the Federal Reserve\'s weekly survey of what commercial banks own and owe, published through FRED, the St. Louis Fed\'s database; "Business (C&I)" is commercial and industrial loans, which banks make to companies for uses other than property. In the H.8, car loans and loans to nonbanks start in 2015.'));
+  root.append(...section('What the loan terms mean', null, bullet([
+    'H.8 is the Federal Reserve\'s weekly report on what US commercial banks own and owe. It is newer than the FDIC\'s quarterly call reports but covers fewer kinds of bank.',
+    'Business (C&I) means commercial and industrial loans: money lent to companies for equipment, inventory and day-to-day costs, not for property.',
+    'Nonbank financial firms are lenders that do not take deposits, such as private credit funds, mortgage lenders and finance companies.',
+    'FRED is the St. Louis Fed\'s free database, where the H.8 figures are downloaded from.',
+  ])));
+  root.append(note('Banks have reported car loans on their own only since March 2011 and loans to nonbank financial firms since March 2010. Before that they are inside "Other consumer loans" and "Everything else". Credit cards jump in March 2010 because an accounting change brought about $300 billion of securitised card loans back onto banks\' books. That also lifts total loan growth in the year to March 2011, and card growth is left blank for that year. In the H.8, car loans and loans to nonbanks start in 2015.'));
   const mix = mixTable(ctx, LOAN_TYPES, 'loans');
   const contrib = panel(`Where ten years of loan growth went, ${mix.y10} to ${mix.yN}`, SRC.fdic);
   const sorted = mix.rows.slice().sort((a, b2) => b2.contrib - a.contrib);
@@ -485,6 +491,14 @@ function cards(root, ctx) {
   ];
   const g = grid(root, ctx, specs);
   void g; void f;
+  const ut = ['pf_util50', 'pf_util75', 'pf_util90'].map((k) => last(fr(k))?.[1]), store = last(fr('pf_apr_pl'))?.[1];
+  root.append(...section('What the card terms mean', null, bullet([
+    `Utilization is the share of a card's limit that is owed: $2,000 on a $10,000 limit is 20%.${ut.every((x) => x != null) ? ` At the largest banks the middle account uses ${ut[0].toFixed(0)}% of its limit, while one in ten uses ${ut[2].toFixed(0)}% or more; heavily used cards pull the overall average up.` : ''}`,
+    'Revolving credit (G.19) is higher than credit card balances because it also takes in other open-ended borrowing, such as overdrafts and personal credit lines. The G.19 is the Federal Reserve\'s monthly report on consumer credit, built from lenders\' reports and adjusted for the season; the New York Fed counts only card balances, from a sample of people\'s credit files.',
+    'Card loans on bank books (H.8) come from the Federal Reserve\'s weekly report on what commercial banks own and owe. They leave out cards from other lenders.',
+    `Store cards, or "private label" cards, carry a shop's name and usually work only there. The line shows the yearly interest rate on purchases${store != null ? `, now ${store.toFixed(1)}% at the largest banks` : ''}.`,
+    'FRED is the St. Louis Fed\'s free database, where many of these series are downloaded from.',
+  ])));
   const cr = b.cfpbReport || {};
   const fees = panel('What cardholders paid in interest and fees, $ billions', 'CFPB, The Consumer Credit Card Market (2025)');
   root.append(...section('Interest and fees', 'The CFPB reports these every two years from the largest issuers\' data. These figures are from its 2025 report and are entered by hand, as the CFPB publishes them only in the report; the next edition is expected in 2027.', panels(1, fees.node)));
@@ -492,9 +506,7 @@ function cards(root, ctx) {
   barChart(fees.body, { cats: ['Interest charged', 'All fees', 'Late fees'], series: [
     { name: '2022', color: C.ref, values: { 'Interest charged': cr.interest?.['2022'], 'All fees': cr.fees?.['2022'] } },
     { name: '2024', color: C.s1, values: { 'Interest charged': cr.interest?.['2024'], 'All fees': cr.fees?.['2024'], 'Late fees': cr.late_fees?.['2024'] } }], yFmt: bn(0), label: 'Card interest and fees' });
-  const ut = ['pf_util50', 'pf_util75', 'pf_util90'].map((k) => last(fr(k))?.[1]);
-  root.append(note(`Utilization is the share of a card's limit that is owed: $2,000 on a $10,000 limit is 20%. The account figures cover active cards at the largest banks${ut.every((x) => x != null) ? `: the middle account uses ${ut[0].toFixed(0)}% of its limit, while one in ten uses ${ut[2].toFixed(0)}% or more` : ''}. The average for all card debt is higher than the middle account because heavily used cards pull it up. Store cards ("private label") carry a shop's name and usually work only there; the line shows the yearly interest rate on purchases. Per-adult figures divide by everyone aged 16 and over, including people without a card, and are restated in ${cpiN ? fmt.month(cpiN[0]) : 'today\'s'} prices with the CPI (BLS, via FRED; calculated).`));
-  root.append(note('Balance measures differ: the New York Fed counts only credit card balances, from a sample of people\'s credit files. Revolving credit (G.19) is higher because it is mostly cards but also takes in other open-ended borrowing such as overdrafts and personal credit lines, and it is built from lenders\' reports and adjusted for the season. The H.8 counts card loans that commercial banks hold. The New York Fed figures are not seasonally adjusted. The Philadelphia Fed data cover the largest banks that report to the Fed\'s stress tests, most of the card market. The CFPB indexes are relative to the average of their first years.'));
+  root.append(note(`Per-adult figures divide by everyone aged 16 and over, including people without a card, and are restated in ${cpiN ? fmt.month(cpiN[0]) : 'today\'s'} prices with the CPI (BLS, via FRED; calculated). The New York Fed figures are not seasonally adjusted. The Philadelphia Fed data cover the largest banks that report to the Fed\'s stress tests, most of the card market. The CFPB indexes are relative to the average of their first years.`));
 }
 
 // ---------------------------------------------------------------- asset quality
