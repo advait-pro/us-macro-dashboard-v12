@@ -109,7 +109,7 @@ function inspect(phone) {
 
 async function routesOf(page) {
   await page.goto(`http://localhost:${PORT}/#overview`); await page.waitForTimeout(1500);
-  const views = await page.$$eval('.sidebar a[href^="#"]', (as) => [...new Set(as.map((a) => a.getAttribute('href').slice(1).split('?')[0]))]);
+  const views = await page.$$eval('.sidebar a[href^="#"]', (as) => [...new Set(as.map((a) => a.getAttribute('href').slice(1)))]);
   const routes = [];
   for (const v of views) {
     await page.goto(`http://localhost:${PORT}/#${v}`); await page.waitForTimeout(1300);

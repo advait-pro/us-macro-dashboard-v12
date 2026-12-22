@@ -59,9 +59,11 @@ async function route() {
   const subs = STORY_TABS.includes(view) ? [...(mod.SUBS || [['main', 'Charts']]), ['stories', 'Stories']] : (mod.SUBS || null);
   let sub = subs ? params.get('s') : null;
   if (subs && !subs.some(([id]) => id === sub)) sub = subs[0][0];
+  // a view whose sub-tabs are all in the left-hand menu does not repeat them across the top
+  const inMenu = subs && subs.every(([id]) => document.querySelector(`.sidebar a[href="#${view}?s=${id}"]`));
   // Sections in the presentation trial: moving between their sub-tabs keeps your place and fades the new one in
   const prev = main.querySelector(':scope > .view');
-  const smooth = FLUID.has(view) && subs && prev?.dataset.view === view;
+  const smooth = FLUID.has(view) && subs && !inMenu && prev?.dataset.view === view;
   // the sub-tab row is sticky, so measure from the heading above it, which is not
   const headEnd = (r) => { const hd = r?.querySelector('.view-head'); return hd ? hd.getBoundingClientRect().bottom + window.scrollY : 0; };
   const wasBelow = smooth ? window.scrollY > headEnd(prev) - 70 : false;
@@ -70,7 +72,7 @@ async function route() {
   const root = h('div', { class: `view${FLUID.has(view) ? ' fluid' : ''}${smooth ? ' enter' : ''}`, 'data-view': view, 'data-sub': sub || '' });
   main.replaceChildren(root);
   // sub-tabs sit directly under the view heading
-  const subNav = subs ? h('nav', { class: 'subtabs', 'aria-label': 'Sections' }, subs.map(([id, label]) =>
+  const subNav = subs && !inMenu ? h('nav', { class: 'subtabs', 'aria-label': 'Sections' }, subs.map(([id, label]) =>
     h('a', { href: `#${view}?s=${id}`, 'aria-current': id === sub ? 'page' : null }, label))) : null;
   if (subNav) {
     new MutationObserver((_, obs) => {
