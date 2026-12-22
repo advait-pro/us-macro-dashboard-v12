@@ -10,6 +10,8 @@ import statistics
 import urllib.parse
 
 import common as C
+import subprime
+import wealth
 
 START = dt.date(1990, 1, 1)
 # extra FRED series used only by stories: id -> (title, units, source)
@@ -92,6 +94,25 @@ def build(F, catalogue, offline, fetch, states=None):
             out['series'][sid] = pts
             out['meta'][sid] = meta
     prev = C.read_json('history.json') or {}
+    # series and regression results worked out for the case studies; if one fails, its last results stay
+    out['stats'] = dict(prev.get('stats') or {})
+    long = fetch(list(wealth.FRED), offline, kind='FRED', start=wealth.START)
+    for name, make in (('Low scores and late mortgages', lambda: subprime.build(C.read_json('banking.json'))),
+                       ('Household wealth, prices and debt', lambda: wealth.build(C.read_json('households.json'), long))):
+        try:
+            got, stats = make()
+            if not got:
+                raise ValueError('inputs missing')
+            for sid, (pts, meta) in got.items():
+                out['series'][sid], out['meta'][sid] = pts, meta
+            out['stats'].update(stats)
+            C.log('History', name, 'ok', f'{len(got)} series')
+        except Exception as e:
+            C.log('History', name, 'FAILED', f'{type(e).__name__}: {e}; last results kept')
+    for sid in ('MTG_SUB620', 'MTG_NEW90', 'MTG_FIT', 'MTG_FIT09', 'HH_EQ_SHARE', 'HH_RE_SHARE', 'HH_DEBT_ASSETS', 'HH_DEBT_INCOME',
+                'HH_DEBT', 'HH_ASSETS', 'REAL_STOCKS', 'REAL_HOMES', 'STOCKS_10Y', 'HOMES_10Y'):
+        if sid not in out['series'] and sid in (prev.get('series') or {}):
+            out['series'][sid], out['meta'][sid] = prev['series'][sid], prev['meta'][sid]
     try:
         if offline:
             raise RuntimeError('offline')

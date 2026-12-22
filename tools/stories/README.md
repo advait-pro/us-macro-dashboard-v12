@@ -92,6 +92,13 @@ The older format (`series` + `chapters`, no `kind`) still renders, but new stori
 | `max`, `min` | highest / lowest monthly value in A..B |
 | `maxd`, `mind` | the month of it (format `yr` for annual series, `q` for quarterly) |
 
+`{s:NAME|format}` prints a regression result from `history.json` `stats` (built by `scripts/subprime.py`).
+
+A chart may set `kind`: `lab` (reader picks the lag and the loans; scatter plus predicted against actual) or
+`lags` (fit at each lag); both read `x`, `y` (series ids) and `lag`. `stress` lets the reader cut asset values and see debt
+as a share of assets (`x` ratio, `y` assets). `lab: {...}` replaces the wording of a `lab` chart (see `o` in `lagChart`), `lab.fixed`
+hides the delay slider, and `pairs` offers other `x` and `y` series. All still need `series` for the source line.
+
 Formats: `pct0-2`, `spct0-2` (signed %), `pp0-2` (points, signed), `bp`, `num0-2`, `usd0-2`, `k0`
 (thousands), `mb1` (thousands as millions), `tm1` ($ millions as trillions), `bm0` ($ millions as
 billions), `tb1` ($ billions as trillions), `x1`. Add `a` for the absolute value, for text such as

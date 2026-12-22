@@ -3013,6 +3013,670 @@
     }
    ],
    "sources": "BEA (state GDP in current dollars; national GDP; light vehicle sales), Federal Reserve (industrial production, motor vehicles and parts), Federal Reserve Bank of Chicago (research on where car plants are built). Each state's share is of the total of the 50 states and DC, calculated here; shares are yearly and dated to January. Vehicle output counts all US plants, foreign-owned ones included, and is adjusted for quality, so it is not a count of cars."
+  },
+  {
+   "kind": "case",
+   "id": "subprime-four-year-fuse",
+   "tab": "banking",
+   "kicker": "Banking",
+   "title": "The four-year fuse",
+   "dek": "In early 2007, {v:MTG_SUB620@2007-01|pct0} of new US mortgage dollars went to people with credit scores under 620. Mortgage trouble that quarter still looked modest. Compare the two lines on the same date and there is no link at all. Shift one by four years and it looks like a forecast. It nearly is one, and the reasons it isn't are the interesting part.",
+   "from": "2003-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{max:MTG_SUB620@2003-01..2026-12|pct1}",
+     "label": "of new mortgage dollars went to scores under 620 at the peak, {maxd:MTG_SUB620@2003-01..2026-12|q}"
+    },
+    {
+     "value": "{max:MTG_NEW90@2003-01..2026-12|pct1}",
+     "label": "of mortgage balances fell seriously behind in the year to {maxd:MTG_NEW90@2003-01..2026-12|q}, the worst on record here"
+    },
+    {
+     "value": "{s:SUB_R2|pct0}",
+     "label": "of the movement in new serious delinquency is explained by the under-620 share four years earlier"
+    },
+    {
+     "value": "{s:SUB_R2_NEW|pct0}",
+     "label": "is explained when only loans made since 2010 are counted"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The loans came first",
+     "body": [
+      "A credit score sums up how someone has handled debt. Under 620 is the weak end, where missed payments are most likely. From 2004 to early 2007 these borrowers took more than a tenth of all new mortgage dollars, reaching {max:MTG_SUB620@2003-01..2008-12|pct1} in {maxd:MTG_SUB620@2003-01..2008-12|q}.",
+      "Then the lending stopped. New Century, one of the biggest subprime lenders, filed for bankruptcy in April 2007. By the end of 2010 the share was down to {v:MTG_SUB620@2010-10|pct1}. But the loans already made were still out there, and the share of balances falling seriously behind kept climbing until {maxd:MTG_NEW90@2003-01..2026-12|q}."
+     ],
+     "chart": {
+      "title": "Risky lending and serious mortgage trouble, 2003–2026",
+      "from": "2003-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "MTG_SUB620",
+        "name": "Share of new mortgages to scores under 620",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "MTG_NEW90",
+        "name": "Mortgage balances newly 90+ days late",
+        "fmt": "pct2",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2007-04",
+        "label": "New Century fails"
+       },
+       {
+        "at": "2008-09",
+        "label": "Lehman"
+       },
+       {
+        "at": "2020-03",
+        "label": "Payment pauses"
+       }
+      ],
+      "caption": "The orange hump comes first and the red one follows. By the time late payments peaked, new lending to weak borrowers had already shrunk by more than two-thirds.",
+      "link": [
+       "#banking?s=mortgages",
+       "Banking: mortgages"
+      ]
+     }
+    },
+    {
+     "title": "Same quarter, no signal. Four years later, a strong one.",
+     "body": [
+      "A lagged regression asks a simple question: if I know the under-620 share today, how much does it tell me about late payments some quarters from now? In the same quarter the answer is {s:SUB_R2_0|pct0}. The link then grows with every year of delay and is strongest at {s:SUB_BESTLAG|num0} quarters, where it explains {s:SUB_R2|pct0} of the movement.",
+      "The delay has a plain explanation. A borrower who runs into trouble while prices are rising can sell or refinance. When prices fall, that exit closes, and weak loans from several earlier years go bad together."
+     ],
+     "quote": "A risky loan does not look risky on the day it is made. It looks like growth.",
+     "chart": {
+      "title": "How much of later delinquency the under-620 share explains, by delay",
+      "kind": "lags",
+      "from": "2003-01",
+      "to": "2026-12",
+      "x": "MTG_SUB620",
+      "y": "MTG_NEW90",
+      "lag": 16,
+      "series": [
+       {
+        "id": "MTG_SUB620",
+        "name": "Share of new mortgages to scores under 620",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "MTG_NEW90",
+        "name": "Mortgage balances newly 90+ days late",
+        "fmt": "pct2",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "caption": "The link is close to nothing at the left edge, peaks near four years and then fades.",
+      "link": [
+       "#banking?s=mortgages",
+       "Banking: mortgages"
+      ]
+     }
+    },
+    {
+     "title": "Try it: pick the delay yourself",
+     "body": [
+      "At four years, each extra percentage point of under-620 lending went with {s:SUB_SLOPE|num2} points more new serious delinquency. Move the slider to change the delay, then switch between loans made before and after 2010."
+     ],
+     "chart": {
+      "title": "The lagged regression, with your choice of delay",
+      "kind": "lab",
+      "from": "2003-01",
+      "to": "2030-12",
+      "x": "MTG_SUB620",
+      "y": "MTG_NEW90",
+      "lag": 16,
+      "series": [
+       {
+        "id": "MTG_SUB620",
+        "name": "Share of new mortgages to scores under 620",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "MTG_NEW90",
+        "name": "Mortgage balances newly 90+ days late",
+        "fmt": "pct2",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "caption": "At four years the orange dots climb with the line while the blue ones sit in a cluster near the bottom. Choose *Made since 2010* and the pattern disappears. The dashed line runs past today because loans already made feed predictions four years out.",
+      "link": [
+       "#banking?s=mortgages",
+       "Banking: mortgages"
+      ]
+     }
+    },
+    {
+     "title": "Would it have worked at the time?",
+     "body": [
+      "Not in 2007. The data begin in 2003, so with a four-year delay there was not one complete pair of observations until that year. Nobody could have fitted this line before the crash.",
+      "By the end of 2009 it could be done, so here is the fair test: fit the line on data up to then and let it predict everything after. Its average miss was {s:SUB_MISS|num1} points, against {s:SUB_MISS_NAIVE|num1} for assuming nothing changes in four years. It got the direction of the long decline right and two things wrong. It called for a peak of {max:MTG_FIT09@2010-01..2015-12|pct1} in {maxd:MTG_FIT09@2010-01..2015-12|q}, when new trouble was already easing, and it later predicted less than zero, which cannot happen."
+     ],
+     "chart": {
+      "title": "Predicted using only data to the end of 2009, against what happened",
+      "from": "2007-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "MTG_NEW90",
+        "name": "Mortgage balances newly 90+ days late",
+        "fmt": "pct2",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "MTG_FIT09",
+        "name": "Predicted, fitted on data to end-2009",
+        "fmt": "pct2",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2010-01",
+        "label": "Prediction starts"
+       },
+       {
+        "at": "2020-03",
+        "label": "Payment pauses"
+       }
+      ],
+      "caption": "The prediction peaks well after the real thing, then follows it down. From the mid-2010s on it drops below zero, a sign that a line fitted to a crisis does not describe normal times.",
+      "link": [
+       "#banking?s=mortgages",
+       "Banking: mortgages"
+      ]
+     }
+    },
+    {
+     "title": "One crisis is not a law",
+     "body": [
+      "The regression uses {s:SUB_N|num0} quarters, which sounds like plenty. But neighbouring quarters are nearly copies of each other, and almost all the signal comes from one boom and one bust. Keep only loans made since 2010 and the under-620 share explains {s:SUB_R2_NEW|pct0} of what followed. Rules written after the crisis made lenders check that borrowers can repay, and with the share stuck in the low single digits there is little left to predict with.",
+      "House prices matter too. On their own, price changes over the past year explain {s:SUB_R2_HP|pct0} of the movement in delinquency. Put both in and the fit rises to {s:SUB_R2_BOTH|pct0}, but the effect of each extra point of weak lending falls from {s:SUB_SLOPE|num2} to {s:SUB_SLOPE_BOTH|num2}. Part of what looked like credit scores was falling prices."
+     ]
+    },
+    {
+     "title": "What it says now",
+     "body": [
+      "In the third quarter of 2026, {v:MTG_SUB620@2026-07|pct1} of new mortgage dollars went to scores under 620, about a fifth of the 2007 peak. The formula turns that into {v:MTG_FIT@2030-07|pct1} newly delinquent in 2030. Treat that as arithmetic, not a forecast: for the third quarter of 2026 it pointed to {v:MTG_FIT@2026-07|pct1} and the actual figure was {v:MTG_NEW90@2026-07|pct1}.",
+      "The useful lesson is about where to look. Late payments tell you about loans made years ago. If the next mortgage problem builds the same way, it will show up first in who is being lent to."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Rising prices hid worsening loans",
+     "body": "Loan quality got worse for six years in a row before the crisis, even after adjusting for borrowers and the economy. Fast house price growth covered it up, because struggling borrowers could refinance or sell.",
+     "cite": "Demyanyk and Van Hemert (2011), *Understanding the Subprime Mortgage Crisis*, Review of Financial Studies."
+    },
+    {
+     "title": "Owing more than the home is worth is rarely enough on its own",
+     "body": "Most borrowers who owe more than their home is worth keep paying. Default usually takes two things at once: negative equity and a shock such as a lost job. That helps explain why weak loans can sit quietly for years.",
+     "cite": "Foote, Gerardi and Willen (2008), *Negative Equity and Foreclosure: Theory and Evidence*, Journal of Urban Economics."
+    },
+    {
+     "title": "It was not only subprime",
+     "body": "Economists still argue about this one. Some work stresses credit flowing to weaker borrowers; other work finds that middle-income and higher-score borrowers made up a growing share of the defaults once prices fell. A single measure such as the under-620 share cannot capture the whole crisis.",
+     "cite": "Mian and Sufi (2009), *The Consequences of Mortgage Credit Expansion*, Quarterly Journal of Economics; Adelino, Schoar and Severino (2016), *Loan Originations and Defaults in the Mortgage Crisis: The Role of the Middle Class*, Review of Financial Studies."
+    }
+   ],
+   "sources": "Federal Reserve Bank of New York, Household Debt and Credit Report (mortgage originations by credit score, and the share of mortgage balances newly 90 or more days late, a four-quarter sum), and the FHFA house price index via FRED. Scores are the Equifax Risk Score at the time of the loan, which is not the same as FICO, and originations include refinancing. The regression is ordinary least squares, calculated by this site. The late payments cover all mortgages outstanding, not only the loans made four years earlier, and the four-year delay was picked because it fits best, which flatters the result. A link in the data does not prove cause. Quarterly data are dated to the start of the quarter."
+  },
+  {
+   "kind": "case",
+   "id": "everyone-in-one-asset",
+   "tab": "markets",
+   "kicker": "Global markets",
+   "title": "When everyone owns the same thing",
+   "dek": "American households now keep {v:HH_EQ_SHARE@2026-07|pct0} of their financial assets in stocks, more than at the top of the dot-com boom. Crowding like this has come before some of the worst decades investors have known. It has also been wrong for years at a time, and the current boom is the best example.",
+   "from": "1952-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{max:HH_EQ_SHARE@1995-01..2002-12|pct0}",
+     "label": "of financial assets in stocks at the dot-com peak, {maxd:HH_EQ_SHARE@1995-01..2002-12|q}"
+    },
+    {
+     "value": "{max:HH_RE_SHARE@1952-01..2026-12|pct0}",
+     "label": "of all household assets in real estate at the housing peak, {maxd:HH_RE_SHARE@1952-01..2026-12|q}"
+    },
+    {
+     "value": "{s:WL_S68|pct0}",
+     "label": "real fall in share prices after the 1968 peak in stock ownership, to {s:WL_S68_LOW|y0}"
+    },
+    {
+     "value": "{v:HH_EQ_SHARE@2026-07|pct0}",
+     "label": "of financial assets in stocks in Q3 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Three crowds",
+     "body": [
+      "Since 1952 households have piled into one asset three times. Stocks reached {v:HH_EQ_SHARE@1968-10|pct0} of financial assets at the end of 1968, then {max:HH_EQ_SHARE@1995-01..2002-12|pct0} in {maxd:HH_EQ_SHARE@1995-01..2002-12|q}. After that crash the money and the mood moved to houses, and real estate climbed to {max:HH_RE_SHARE@2002-01..2010-12|pct0} of everything households owned in {maxd:HH_RE_SHARE@2002-01..2010-12|q}.",
+      "Each time the case for the crowded asset sounded sensible: growth companies in the 1960s, the internet in the 1990s, and the idea in the 2000s that house prices do not fall nationwide."
+     ],
+     "chart": {
+      "title": "What households crowded into, 1952–2026",
+      "from": "1952-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "HH_EQ_SHARE",
+        "name": "Stocks, share of financial assets",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "HH_RE_SHARE",
+        "name": "Real estate, share of all assets",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1968-10",
+        "label": "1968"
+       },
+       {
+        "at": "2000-01",
+        "label": "Dot-com"
+       },
+       {
+        "at": "2005-10",
+        "label": "Housing"
+       }
+      ],
+      "caption": "The blue line has had three big peaks before now and the orange line one. After the first two blue peaks, stocks took decades to win back the same share.",
+      "link": [
+       "#banking?s=households",
+       "Banking: household wealth"
+      ]
+     }
+    },
+    {
+     "title": "What came next",
+     "body": [
+      "After the 1968 peak, share prices lost {s:WL_S68|pct0a} of their value after inflation, a slide that did not end until {s:WL_S68_LOW|y0}. After 2000 they lost {s:WL_S00|pct0a}, and after 2007 {s:WL_S07|pct0a}. After the housing peak, home prices fell {s:WL_H05|pct0a} after inflation by {s:WL_H05_LOW|y0}.",
+      "Not every crowd ended that way. Real estate was also a large share of household wealth in the late 1980s, at about {max:HH_RE_SHARE@1986-01..1990-12|pct0}, and home prices then slipped {s:WL_H89|pct0a} after inflation by {s:WL_H89_LOW|y0}. That was a slow leak, not a crash. So a crowded asset is a warning about the odds. It does not tell you the outcome."
+     ],
+     "chart": {
+      "title": "Prices after inflation (first quarter of 2000 = 100)",
+      "from": "1957-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "REAL_STOCKS",
+        "name": "Share prices after inflation",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "REAL_HOMES",
+        "name": "Home prices after inflation",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1968-10",
+        "label": "1968"
+       },
+       {
+        "at": "2000-01",
+        "label": "Dot-com"
+       },
+       {
+        "at": "2005-10",
+        "label": "Housing"
+       }
+      ],
+      "caption": "Share prices went nowhere for decades after 1968. Home prices took from the mid-2000s until about 2021 to get back to their old high after inflation.",
+      "link": [
+       "#markets?s=equities",
+       "Global markets: equities"
+      ]
+     }
+    },
+    {
+     "title": "Which causes which?",
+     "body": [
+      "It is tempting to say that crowding causes the bubble. The arithmetic runs mostly the other way. When share prices double, stocks become a bigger part of everyone's wealth even if nobody buys a single share. A record share is largely the bubble's footprint.",
+      "The crowd still matters, because rising prices draw in people who expect more of the same, and their buying pushes prices higher. And once most households already own plenty, there are fewer new buyers left, while a fall in price hurts far more people."
+     ],
+     "quote": "Concentration doesn't light the fire. It tells you how much of the house is made of wood."
+    },
+    {
+     "title": "Test it: the crowd today, the next ten years",
+     "body": [
+      "Take the share in each quarter and compare it with how prices did over the following ten years, after inflation. For stocks since 1957, each extra 10 points of ownership went with about {s:WL_S_SLOPE10|num1} points a year less growth. That explains {s:WL_S_R2|pct0} of the differences between decades, and {s:WL_S_R2_90|pct0} if you count only starting points since 1990. For homes since 1970 it explains {s:WL_H_R2|pct0}."
+     ],
+     "chart": {
+      "title": "Ownership share and the ten years that followed",
+      "kind": "lab",
+      "from": "1957-01",
+      "to": "2026-12",
+      "x": "HH_EQ_SHARE",
+      "y": "STOCKS_10Y",
+      "lag": 40,
+      "series": [
+       {
+        "id": "HH_EQ_SHARE",
+        "name": "Stocks, share of financial assets",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "HH_RE_SHARE",
+        "name": "Real estate, share of all assets",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "REAL_STOCKS",
+        "name": "Share prices after inflation",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "REAL_HOMES",
+        "name": "Home prices after inflation",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "pairs": [
+       {
+        "name": "Stocks",
+        "x": "HH_EQ_SHARE",
+        "y": "STOCKS_10Y",
+        "xName": "Stocks as a share of financial assets",
+        "xRow": "Stocks’ share",
+        "each": "Each extra point in stocks went with"
+       },
+       {
+        "name": "Homes",
+        "x": "HH_RE_SHARE",
+        "y": "HOMES_10Y",
+        "xName": "Real estate as a share of all assets",
+        "xRow": "Real estate’s share",
+        "each": "Each extra point in real estate went with"
+       }
+      ],
+      "lab": {
+       "fixed": true,
+       "pastOnly": true,
+       "cut": "1990-01",
+       "pick": "Starting points",
+       "eras": [
+        "All",
+        "Before 1990",
+        "Since 1990"
+       ],
+       "dots": [
+        "Started before 1990",
+        "Started since 1990"
+       ],
+       "at": "Start:",
+       "yRow": "Growth a year to",
+       "what": "percentage points a year in real price growth over the next ten years",
+       "scatter": "Real price growth a year over the next ten years, against the share at the start",
+       "time": "Predicted against actual, real price growth a year over the past ten years"
+      },
+      "caption": "Dots further right start from a more crowded market and mostly sit lower. In the bottom chart, look at the last few years for stocks: actual growth ran far above the prediction. It also missed how bad the 1970s were.",
+      "link": [
+       "#banking?s=households",
+       "Banking: household wealth"
+      ]
+     }
+    },
+    {
+     "title": "The boom that broke the rule",
+     "body": [
+      "Stock ownership passed its 2007 high in {s:WL_PASS07|y0}. Anyone who sold then because of this signal missed a further {pch:REAL_STOCKS@2017-07..2026-07|pct0} after inflation. It passed the dot-com record in {s:WL_PASS00|y0}, and prices are up {pch:REAL_STOCKS@2021-01..2026-07|pct0} since the start of that year, even counting the 2022 slump.",
+      "Ten years ago the share was {v:HH_EQ_SHARE@2016-07|pct0}, close to its 2007 level. The rule pointed to a weak decade. Real share prices instead grew {v:STOCKS_10Y@2026-07|pct1} a year. There are fair reasons the normal level may have risen, such as workplace retirement plans that buy shares every month and cheap index funds. People also had reasons in 1968 and 2000."
+     ]
+    },
+    {
+     "title": "Where the crowd is now",
+     "body": [
+      "The latest reading of {v:HH_EQ_SHARE@2026-07|pct0} is well above any starting point we can test, so no line fitted to the past can say much about it. Real estate, at {v:HH_RE_SHARE@2026-07|pct0} of all assets, is far below its 2005 peak.",
+      "What the number does show is exposure. In early 2009, stocks were {v:HH_EQ_SHARE@2009-01|pct0} of household financial assets. A fall of the same size today would reach far more of what people own."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A sharp run-up raises the odds of a crash, not the certainty",
+     "body": "Across many industries and countries, a steep price rise did not reliably mean poor returns afterwards. It did make a crash much more likely. Knowing that something is a bubble and knowing when it ends are different problems.",
+     "cite": "Greenwood, Shleifer and You (2019), *Bubbles for Fama*, Journal of Financial Economics."
+    },
+    {
+     "title": "People expect the most after prices have already risen",
+     "body": "Surveys of investors show optimism is highest after strong returns and near market highs. Future returns have tended to be lower at exactly those times.",
+     "cite": "Greenwood and Shleifer (2014), *Expectations of Returns and Expected Returns*, Review of Financial Studies."
+    },
+    {
+     "title": "Bubbles feed on their own past",
+     "body": "When some buyers expect recent gains to continue, a run of good news can push prices far above what the asset earns. Trading then rises, and prices fall once new buying slows.",
+     "cite": "Barberis, Greenwood, Jin and Shleifer (2018), *Extrapolation and Bubbles*, Journal of Financial Economics."
+    }
+   ],
+   "sources": "Federal Reserve Financial Accounts of the United States (Z.1), households and nonprofit organizations; shares calculated by this site. Stocks include those held through mutual funds, pensions and insurance, and are a share of financial assets; real estate is a share of all assets, so the two lines are not parts of one total. Share prices are the OECD index for the US, quarterly averages, adjusted with the CPI (BLS); home prices are the BIS real index, both via FRED. Neither counts dividends or rent, so an investor's full return was higher. The ten-year periods overlap heavily, so there are only a handful of truly separate decades behind the fit. This is history, not investment advice."
+  },
+  {
+   "kind": "case",
+   "id": "outgrew-the-debt",
+   "tab": "banking",
+   "kicker": "Banking",
+   "title": "Households barely paid down their debt. They outgrew it.",
+   "dek": "In early 2009 American households owed {max:HH_DEBT_ASSETS@1952-01..2026-12|pct1} of everything they owned, the most since records began in 1952. Today it is {v:HH_DEBT_ASSETS@2026-07|pct1}, close to the lowest since the early 1960s. It looks like a great national repayment. The dollars tell a different story.",
+   "from": "1952-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{max:HH_DEBT_ASSETS@1952-01..2026-12|pct1}",
+     "label": "debt as a share of household assets at the peak, {maxd:HH_DEBT_ASSETS@1952-01..2026-12|q}"
+    },
+    {
+     "value": "{v:HH_DEBT_ASSETS@2026-07|pct1}",
+     "label": "in Q3 2026"
+    },
+    {
+     "value": "{pch:HH_DEBT@2009-01..2026-07|spct0}",
+     "label": "change in the debt itself since that peak"
+    },
+    {
+     "value": "{pch:HH_ASSETS@2009-01..2026-07|spct0}",
+     "label": "change in what households own"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Fifty years of borrowing a little more",
+     "body": [
+      "The ratio is simple: everything households owe divided by everything they own. In 1952 it was {v:HH_DEBT_ASSETS@1952-01|pct1}. Mortgages, car loans and credit cards spread, and by 1990 it was {v:HH_DEBT_ASSETS@1990-01|pct1}. Then it stayed near there for a decade.",
+      "The housing boom broke that calm. From early 2001 to the third quarter of 2007 debt grew {pch:HH_DEBT@2001-01..2007-07|pct0} while assets grew {pch:HH_ASSETS@2001-01..2007-07|pct0}. House prices were soaring, and households were still borrowing faster than they were getting richer."
+     ],
+     "chart": {
+      "title": "Household debt as a share of assets, 1952–2026",
+      "from": "1952-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "HH_DEBT_ASSETS",
+        "name": "Debt as a share of assets",
+        "fmt": "pct1",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2001-01",
+        "label": "Boom starts"
+       },
+       {
+        "at": "2009-01",
+        "label": "Peak"
+       }
+      ],
+      "caption": "A slow climb, a flat 1990s, a steep rise and then a fall that wiped out nearly fifty years of increase.",
+      "link": [
+       "#banking?s=households",
+       "Banking: household wealth"
+      ]
+     }
+    },
+    {
+     "title": "The worst came without new borrowing",
+     "body": [
+      "From the end of 2007 to early 2009 the ratio jumped from {v:HH_DEBT_ASSETS@2007-10|pct1} to {v:HH_DEBT_ASSETS@2009-01|pct1}. Households did not borrow their way there. Their debt changed by {pch:HH_DEBT@2007-10..2009-01|spct0}. The value of their assets changed by {pch:HH_ASSETS@2007-10..2009-01|spct0}.",
+      "That is how debt does its damage. What you own can lose value in a week. What you owe stays the same. So the ratio peaks in the middle of a crisis, which makes it a poor alarm bell. It is better at showing how much of a shock households could take before one arrives."
+     ],
+     "quote": "Prices fall. Debts don’t."
+    },
+    {
+     "title": "How the ratio really fell",
+     "body": [
+      "After the crash households did cut back, but not by much: total debt went from {max:HH_DEBT@2007-01..2009-12|tb1} to a low of {min:HH_DEBT@2009-01..2015-12|tb1}. Some of that was default, not repayment. Then it began to grow again, and it now stands at {v:HH_DEBT@2026-07|tb1}.",
+      "Assets did the rest. They went from {v:HH_ASSETS@2009-01|tb0} to {v:HH_ASSETS@2026-07|tb0} as stocks and homes rose in price. The ratio fell by almost half while the debt grew by half."
+     ],
+     "chart": {
+      "title": "What households own and owe, $ trillions",
+      "from": "1995-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "HH_ASSETS",
+        "name": "Assets, $ trillions",
+        "fmt": "num0",
+        "color": "var(--color-ok)",
+        "scale": 0.001
+       },
+       {
+        "id": "HH_DEBT",
+        "name": "Debt, $ trillions",
+        "fmt": "num1",
+        "color": "var(--color-bad)",
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-01",
+        "label": "Ratio peaks"
+       }
+      ],
+      "caption": "The gap between the lines is net worth. Almost all of the improvement since 2009 comes from the green line going up, not the red one going down.",
+      "link": [
+       "#banking?s=households",
+       "Banking: household wealth"
+      ]
+     }
+    },
+    {
+     "title": "A second opinion: income",
+     "body": [
+      "If only asset prices had improved, the comfort would be thin. So check debt against income, which does not swing with the stock market. That ratio also fell, from {max:HH_DEBT_INCOME@2000-01..2012-12|pct0} of a year's disposable income in {maxd:HH_DEBT_INCOME@2000-01..2012-12|q} to {v:HH_DEBT_INCOME@2026-07|pct0} now.",
+      "So part of the repair is real: pay packets grew faster than debt. But debt is still much larger against income than in 1980, when it was {v:HH_DEBT_INCOME@1980-01|pct0}, even though the asset ratio is lower than it was then."
+     ],
+     "chart": {
+      "title": "Debt against assets and against income",
+      "from": "1980-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "HH_DEBT_ASSETS",
+        "name": "Debt as a share of assets",
+        "fmt": "pct1",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "HH_DEBT_INCOME",
+        "name": "Debt as a share of a year's disposable income",
+        "fmt": "pct0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-01",
+        "label": "Asset ratio peaks"
+       }
+      ],
+      "caption": "Both lines rose together into the crisis and fell after it. Measured by income, debt is back to around where it was in the 1990s. Measured by assets, it is back to the 1960s. Rising prices explain the difference.",
+      "link": [
+       "#banking?s=households",
+       "Banking: household wealth"
+      ]
+     }
+    },
+    {
+     "title": "Try it: what a fall would do",
+     "body": [
+      "Debt stays put when prices drop, so you can work out the effect directly. Asset values would have to fall {s:WL_FALL_TO_PEAK|pct0} from here to bring the ratio back to its 2009 peak. In that crisis they fell {pch:HH_ASSETS@2007-07..2009-01|pct0a} from the third quarter of 2007."
+     ],
+     "chart": {
+      "title": "If asset values fell and debts did not",
+      "kind": "stress",
+      "from": "1980-01",
+      "to": "2026-12",
+      "x": "HH_DEBT_ASSETS",
+      "y": "HH_ASSETS",
+      "series": [
+       {
+        "id": "HH_DEBT_ASSETS",
+        "name": "Debt as a share of assets",
+        "fmt": "pct1",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "caption": "Even a repeat of 2007–09 would leave households far less stretched, on average, than they were then. The first falls do little; the line steepens as they get larger.",
+      "link": [
+       "#banking?s=households",
+       "Banking: household wealth"
+      ]
+     }
+    },
+    {
+     "title": "What the average hides",
+     "body": [
+      "This is one number for a whole country. Most stocks belong to better-off households, while people with little wealth hold much of the consumer debt and few of the assets that have soared. A family with a car loan and no shares gained nothing from the rise that made the average look safe.",
+      "Read it as a measure of cushion. It says the household sector as a whole has more room than at any time in about sixty years. It also says that most of the cushion is made of prices."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Where debt was highest, spending fell most",
+     "body": "In the Great Recession, US areas where households had borrowed most against their homes cut spending far more when prices fell. The same loss of wealth hurts more when it comes with debt.",
+     "cite": "Mian, Rao and Sufi (2013), *Household Balance Sheets, Consumption, and the Economic Slump*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "Mortgage booms make recessions worse",
+     "body": "Over more than a century and 17 rich countries, mortgage lending grew to dominate what banks do. Recessions that followed mortgage booms were deeper and recoveries slower.",
+     "cite": "Jordà, Schularick and Taylor (2016), *The Great Mortgaging: Housing Finance, Crises and Business Cycles*, Economic Policy."
+    },
+    {
+     "title": "Leverage moves in cycles",
+     "body": "When times are good, lenders accept smaller down payments and prices rise. When fear returns they demand more, buyers can afford less, and prices fall further. The swing in borrowing makes both the boom and the bust bigger.",
+     "cite": "Geanakoplos (2010), *The Leverage Cycle*, NBER Macroeconomics Annual 2009."
+    }
+   ],
+   "sources": "Federal Reserve Financial Accounts of the United States (Z.1), households and nonprofit organizations, end of quarter, not adjusted for inflation. Ratios are calculated by this site; debt against income uses the Fed's own ratio of net worth to disposable income. Assets include homes, cars and other durable goods, deposits, securities, pensions and private businesses. Nonprofit organizations are included because the Fed does not separate them in this table. The calculator holds debt constant and lowers every asset by the same percentage, which no real crisis does. Quarterly data are dated to the start of the quarter."
   }
  ]
 }

@@ -720,3 +720,9 @@ svg .band.chapter.active { opacity: .16; }
 .ticker + .insights, .panels.cols-3 + .insights { margin-top: var(--space-md); }
 .wmap .lab { font: 500 9.5px var(--font-body); fill: var(--color-ink); paint-order: stroke; stroke: var(--color-paper-2); stroke-width: 2.6px; pointer-events: none; }
 @media (max-width: 40rem) { .wmap-box { overflow-x: auto; } .wmap { width: 760px; max-width: none; } }
+
+/* case study: pick the lag of a regression */
+.lag-slide { display: grid; gap: 4px; flex: 1 1 16rem; font-size: var(--text-sm); }
+.lag-slide input { width: 100%; min-height: 28px; accent-color: var(--color-accent); }
+.lag-read { margin: var(--space-sm) 0; font-size: var(--text-sm); max-width: none; }
+.lag-sub { margin: var(--space-md) 0 var(--space-xs); font-size: var(--text-sm); font-weight: 600; max-width: none; }

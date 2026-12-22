@@ -34,8 +34,9 @@ def fmt(v, f='num1'):
     return {'pct': lambda: f'{sg(v) if v < 0 else ""}{abs(v):.{d}f}%', 'spct': lambda: f'{sg(v)}{abs(v):.{d}f}%', 'pp': lambda: f'{sg(v)}{abs(v):.{d}f} points', 'bp': lambda: f'{sg(v)}{abs(round(v*100))} bp',
             'num': lambda: num(v, d), 'usd': lambda: ('−' if v < 0 else '') + '$' + num(abs(v), d), 'k': lambda: num(v, d) + ' thousand', 'x': lambda: f'{v:.{d}f}×',
             'tm': lambda: ('−' if v < 0 else '') + f'${abs(v)/1e6:.{d}f} trillion', 'bm': lambda: ('−' if v < 0 else '') + f'${num(abs(v)/1e3, d)} billion', 'tb': lambda: ('−' if v < 0 else '') + f'${abs(v)/1e3:.{d}f} trillion',
-            'mb': lambda: f'{num(v/1e3, d)} million'}[k]().replace('-', '−', 1)
+            'y': lambda: str(round(v)), 'mb': lambda: f'{num(v/1e3, d)} million'}[k]().replace('-', '−', 1)
 RX = re.compile(r'\{(v|d|pch|max|min|maxd|mind):([A-Za-z0-9_]+)(?::(yoy|chg|none))?@(\d{4}-\d{2})(?:\.\.(\d{4}-\d{2}))?(?:\|([a-z]+\d?a?))?\}')
+RS = re.compile(r'\{s:([A-Z0-9_]+)\|([a-z]+\d?a?)\}')
 missing = []
 def fill(text):
     def rp(m):
@@ -57,7 +58,11 @@ def fill(text):
             t = pick[0]
             return str(t.year) if f == 'yr' else f'Q{(t.month-1)//3+1} {t.year}' if f == 'q' else f'{MON[t.month-1]} {t.year}'
         return fmt(pick[1], f)
-    return RX.sub(rp, text)
+    def st(m):
+        v = H.get('stats', {}).get(m.group(1))
+        if v is None: missing.append(f'{m.group(0)}: no such result'); return '<<MISSING>>'
+        return fmt(v, m.group(2))
+    return RS.sub(st, RX.sub(rp, text))
 def routes():
     # view -> set of sub ids, read from the site code, so a link to a page that does not exist is caught
     js = os.path.join(SITE, '..', 'js')

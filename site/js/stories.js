@@ -11,7 +11,7 @@
 //              spct (signed %, for pch), any of them + 'a' for the absolute value (pct1a); for maxd/mind: yr, q
 //              tm ($ millions as trillions), bm ($ millions as billions), tb ($ billions as trillions), mb (thousands as millions)
 // A series may carry scale (multiplies the charted values only, e.g. 1e-6 for $ millions in trillions) and unit.
-import { h, timeChart, legend } from './charts.js';
+import { h, timeChart, categoryChart, scatterChart, legend } from './charts.js';
 import { load, fmt } from './data.js';
 import { section, note, seg, control, select, failed } from './ui.js';
 
@@ -57,6 +57,7 @@ const FMT = {
   tm: (v, d) => `${v < 0 ? '−' : ''}$${(Math.abs(v) / 1e6).toFixed(d)} trillion`,   // $ millions shown in trillions
   bm: (v, d) => `${v < 0 ? '−' : ''}$${fmt.num(Math.abs(v) / 1e3, d)} billion`,     // $ millions shown in billions
   tb: (v, d) => `${v < 0 ? '−' : ''}$${(Math.abs(v) / 1e3).toFixed(d)} trillion`,   // $ billions shown in trillions
+  y: (v) => String(Math.round(v)),                     // a year held as a result
   mb: (v, d) => `${fmt.num(v / 1e3, d)} million`,      // thousands shown in millions
 };
 function format(v, f = 'num1') {
@@ -70,6 +71,12 @@ function format(v, f = 'num1') {
 const when = (t, f) => (f === 'yr' ? String(new Date(t).getUTCFullYear()) : f === 'q' ? `Q${Math.floor(new Date(t).getUTCMonth() / 3) + 1} ${new Date(t).getUTCFullYear()}` : fmt.month(t));
 
 export function fill(text, hist, onMissing) {
+  // {s:NAME|format}: a regression result worked out by the updater
+  text = text.replace(/\{s:([A-Z0-9_]+)\|([a-z]+\d?a?)\}/g, (all, k, f) => {
+    const v = hist.stats?.[k];
+    if (v == null) { onMissing?.(`${all}: no such result`); return '—'; }
+    return format(v, f);
+  });
   return text.replace(/\{(v|d|pch|max|min|maxd|mind):([A-Za-z0-9_]+)(?::(yoy|chg|none))?@(\d{4}-\d{2})(?:\.\.(\d{4}-\d{2}))?(?:\|([a-z]+\d?a?))?\}/g, (all, op, id, tr, a, b, f) => {
     const raw = (hist.series?.[id] || []).map(([d, v]) => [T(d), v]);
     const pts = transform(raw, tr);
@@ -240,9 +247,93 @@ function caseChart(c, hist, onMissing) {
     legend(c.series.map((sr, i) => ({ name: `${sr.name}${sr.right && left.length ? ' (right axis)' : ''}`, color: colorOf(sr, i) }))),
     box,
     c.caption ? h('p', { class: 'case-fig-note' }, h('strong', {}, 'What to notice: '), ...inline(fill(c.caption, hist, onMissing))) : '',
-    h('p', { class: 'case-fig-src' }, `Source: ${[...new Set(c.series.map((sr) => hist.meta?.[sr.id]?.s).filter(Boolean))].join('; ')}. Grey: recessions.`, c.link ? [' ', h('a', { href: c.link[0] }, `${c.link[1]} →`)] : ''));
+    h('p', { class: 'case-fig-src' }, `Source: ${[...new Set(c.series.map((sr) => hist.meta?.[sr.id]?.s).filter(Boolean))].join('; ')}. Grey: recessions${c.from < '1990' ? ' since 1990' : ''}.`, c.link ? [' ', h('a', { href: c.link[0] }, `${c.link[1]} →`)] : ''));
   requestAnimationFrame(draw);
   return wrap;
+}
+
+// ---- Lagged regression: y this quarter on x some quarters earlier, both quarterly series in history.json ----
+const qn = (d) => +d.slice(0, 4) * 4 + (+d.slice(5, 7) - 1) / 3;
+const qt = (n) => Date.UTC(Math.floor(n / 4), (n % 4) * 3, 1);
+const qName = (n) => `Q${(n % 4) + 1} ${Math.floor(n / 4)}`;
+function lagFit(hist, c, lag, keep = () => true) {
+  const y = new Map((hist.series[c.y] || []).map(([d, v]) => [qn(d), v]));
+  const pts = (hist.series[c.x] || []).map(([d, v]) => ({ q: qn(d), x: v, y: y.get(qn(d) + lag) })).filter((p) => keep(p.q));
+  const p = pts.filter((q) => q.y != null), n = p.length, mx = p.reduce((s, q) => s + q.x, 0) / n, my = p.reduce((s, q) => s + q.y, 0) / n;
+  const sxy = p.reduce((s, q) => s + (q.x - mx) * (q.y - my), 0), sxx = p.reduce((s, q) => s + (q.x - mx) ** 2, 0), syy = p.reduce((s, q) => s + (q.y - my) ** 2, 0);
+  const slope = sxy / sxx;
+  return { p, all: pts, n, slope, icpt: my - slope * mx, r2: (sxy * sxy) / (sxx * syy) };
+}
+
+function lagChart(c, hist, onMissing) {
+  const head = [h('figcaption', { class: 'case-fig-title' }, fill(c.title, hist, onMissing))];
+  const foot = [
+    c.caption ? h('p', { class: 'case-fig-note' }, h('strong', {}, 'What to notice: '), ...inline(fill(c.caption, hist, onMissing))) : '',
+    h('p', { class: 'case-fig-src' }, `Source: ${[...new Set(c.series.map((sr) => hist.meta?.[sr.id]?.s).filter(Boolean))].join('; ')}; calculated by this site.`, c.link ? [' ', h('a', { href: c.link[0] }, `${c.link[1]} →`)] : '')];
+  const box = h('div', { class: 'chart case-chart' });
+  if (c.kind === 'stress') { // what a fall in asset values would do to debt as a share of assets
+    const lev = (hist.series[c.x] || []).map(([d, v]) => [T(d), v]), [t0, v0] = lev[lev.length - 1], top = lev.reduce((m, p) => (p[1] > m[1] ? p : m));
+    const assets = hist.series[c.y][hist.series[c.y].length - 1][1], read = h('p', { class: 'lag-read', 'aria-live': 'polite' }), word = h('strong', {});
+    const inp = h('input', { type: 'range', min: 0, max: 60, step: 1, value: 20, 'aria-label': 'Fall in asset values, %' });
+    const RED = 'var(--color-bad)', IF = 'var(--color-cool)';
+    const draw = () => {
+      const f = +inp.value / 100, v1 = v0 / (1 - f);
+      word.textContent = `${inp.value}%`;
+      read.replaceChildren(h('strong', {}, `Debt would be ${v1.toFixed(1)}% of assets. `), `Households would lose $${((assets * f) / 1000).toFixed(0)} trillion and owe the same. The ${new Date(top[0]).getUTCFullYear()} peak was ${top[1].toFixed(1)}%.`);
+      timeChart(box, { series: [{ name: 'Debt as a share of assets', color: RED, points: lev }, { name: 'After the fall', color: IF, dash: true, points: [[t0, v0], [t0 + 730 * 864e5, v1], [t0 + 1460 * 864e5, v1]] }],
+        x0: T(c.from), x1: t0 + 1460 * 864e5, freq: 'q', zero: true, yMax: 26, yFmt: (v) => `${+v.toFixed(1)}%`, tipFmt: (v) => `${v.toFixed(1)}%`, label: c.title });
+    };
+    inp.addEventListener('input', draw);
+    requestAnimationFrame(draw);
+    return h('figure', { class: 'case-figure' }, ...head, h('label', { class: 'lag-slide' }, h('span', {}, 'Every asset falls in value by ', word), inp), read,
+      legend([{ name: 'Debt as a share of assets', color: RED }, { name: 'After the fall', color: IF, dash: true }]), box, ...foot);
+  }
+  if (c.kind === 'lags') {
+    const cats = Array.from({ length: 25 }, (_, i) => i);
+    const values = Object.fromEntries(cats.map((k) => [k, lagFit(hist, c, k).r2 * 100]));
+    requestAnimationFrame(() => categoryChart(box, { cats, series: [{ name: 'Share explained', color: 'var(--color-cool)', values, dots: true }], label: c.title, yFmt: (v) => `${v.toFixed(0)}%`, xLabelEvery: 4,
+      catFmt: (k, full) => (full ? `${k} quarters later` : `${k / 4} yr`) }));
+    return h('figure', { class: 'case-figure' }, ...head, box, ...foot);
+  }
+  // o: wording and options; the defaults are the mortgage case, a story can replace any of them with chart.lab
+  const o = { cut: '2010-01', pick: 'Loans', eras: ['All loans', 'Made 2003–09', 'Made since 2010'], dots: ['Loans made 2003–09', 'Loans made since 2010'], at: 'Loans made', xRow: 'Under 620', yRow: 'Newly late',
+    each: 'Each extra point of under-620 lending went with', what: 'points in new serious delinquency', xName: 'Share of new mortgages to scores under 620', scatter: 'Newly 90+ days late, against the under-620 share when the loans were made',
+    time: 'Predicted against actual, mortgage balances newly 90+ days late', ...(c.lab || {}) };
+  const CUT = qn(o.cut);
+  const ERAS = [['all', o.eras[0], () => true], ['old', o.eras[1], (q) => q < CUT], ['new', o.eras[2], (q) => q >= CUT]];
+  // pairs: other x and y series the reader can switch to
+  let pair = c.pairs?.[0];
+  let lag = c.lag, era = 'all';
+  const OLD = 'var(--color-accent)', NEW = 'var(--color-cool)', LINE = 'var(--color-ok)', ACT = 'var(--color-bad)';
+  const time = h('div', { class: 'chart case-chart' }), read = h('p', { class: 'lag-read', 'aria-live': 'polite' }), lagText = h('strong', {});
+  const slide = h('input', { type: 'range', min: 0, max: 24, step: 1, value: lag, 'aria-label': 'Quarters between the loans and the late payments' });
+  const draw = () => {
+    const k = pair ? { ...c, ...pair } : c, words = { ...o, ...(pair || {}) };
+    const f = lagFit(hist, k, lag, ERAS.find((e) => e[0] === era)[2]);
+    lagText.textContent = lag === 0 ? 'the same quarter' : `${lag} quarter${lag === 1 ? '' : 's'} later${lag % 4 === 0 ? ` (${lag / 4} year${lag === 4 ? '' : 's'})` : ''}`;
+    read.replaceChildren(h('strong', {}, `${(f.r2 * 100).toFixed(0)}% explained. `), `${words.each} ${f.slope < 0 ? 'a fall' : 'a rise'} of ${Math.abs(f.slope).toFixed(2)} ${words.what} (${f.n} quarters).`);
+    scatterChart(box, {
+      label: c.title, points: f.p.map((p) => ({ x: p.x, y: p.y, color: p.q < CUT ? OLD : NEW, title: `${o.at} ${qName(p.q)}`, rows: [[words.xRow, `${p.x.toFixed(1)}%`], [`${o.yRow}, ${qName(p.q + lag)}`, `${p.y.toFixed(2)}%`]] })),
+      line: [f.icpt, f.slope], lineColor: LINE, xFmt: (v) => `${v}%`, yFmt: (v) => `${v}%`,
+      xName: words.xName,
+    });
+    timeChart(time, { series: [
+      { name: 'Actual', color: ACT, points: (hist.series[k.y] || []).map(([d, v]) => [T(d), v]) },
+      { name: 'Predicted', color: LINE, dash: true, points: (c.lab?.pastOnly ? f.p : f.all).map((p) => [qt(p.q + lag), f.icpt + f.slope * p.x]) }],
+    freq: 'q', yFmt: (v) => `${+v.toFixed(1)}%`, tipFmt: (v) => `${v.toFixed(2)}%`, label: words.time });
+  };
+  slide.addEventListener('input', () => { lag = +slide.value; draw(); });
+  const out = h('figure', { class: 'case-figure' }, ...head,
+    h('div', { class: 'controls' }, c.pairs ? control('Asset', seg(c.pairs.map((p, i) => [i, p.name]), 0, (i) => { pair = c.pairs[i]; draw(); }, 'Which asset')) : '',
+      control(o.pick, seg(ERAS.map((e) => [e[0], e[1]]), era, (v) => { era = v; draw(); }, o.pick)),
+      c.lab?.fixed ? '' : h('label', { class: 'lag-slide' }, h('span', {}, 'Late payments counted ', lagText), slide)),
+    read,
+    h('p', { class: 'lag-sub' }, o.scatter),
+    legend([{ name: o.dots[0], color: OLD }, { name: o.dots[1], color: NEW }, { name: 'Best-fit line', color: LINE }]), box,
+    h('p', { class: 'lag-sub' }, o.time),
+    legend([{ name: 'Actual', color: ACT }, { name: 'Predicted', color: LINE, dash: true }]), time, ...foot);
+  requestAnimationFrame(draw);
+  return out;
 }
 
 // a stat's number big, any words after it (points, years, a day) smaller
@@ -265,7 +356,7 @@ function caseArticle(story, hist, view, onMissing) {
       h('h3', {}, h('span', { class: 'case-sec-n' }, String(i + 1).padStart(2, '0')), sec.title),
       ...sec.body.map((p) => h('p', {}, ...inline(F(p)))),
       sec.quote ? h('blockquote', { class: 'case-quote' }, ...inline(F(sec.quote))) : '',
-      sec.chart ? caseChart(sec.chart, hist, onMissing) : '')),
+      sec.chart ? (sec.chart.kind ? lagChart : caseChart)(sec.chart, hist, onMissing) : '')),
     story.lessons?.length ? h('aside', { class: 'case-lessons', 'aria-label': 'What economists have learned' },
       h('p', { class: 'case-lessons-kicker' }, 'The economics behind it'),
       h('h3', {}, 'What economists have learned'),

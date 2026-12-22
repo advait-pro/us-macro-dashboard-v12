@@ -422,6 +422,50 @@ export function categoryChart(container, cfg) {
   observe(container, draw);
 }
 
+// Scatter with an optional straight line. points: {x, y, color, title, rows: [[name, value]]}; line: [intercept, slope]
+export function scatterChart(container, cfg) {
+  const { points, line, lineColor, xFmt = fmtDefault, yFmt = fmtDefault, xName, label } = cfg;
+  container.replaceChildren();
+  container.setAttribute('role', 'img');
+  if (label) container.setAttribute('aria-label', label);
+  if (!points.length) { container.append(empty('No points for this choice.')); return; }
+  const draw = () => {
+    [...container.querySelectorAll('svg')].forEach((s) => s.remove());
+    const W = container.clientWidth || 600, H = container.clientHeight || 260;
+    const m = { l: 40, r: 14, t: 10, b: 40 };
+    const axis = (vals, n) => { const lo = Math.min(0, ...vals) * 1.04, hi = Math.max(...vals) * 1.04, t = niceTicks(lo, hi, n); return [t, Math.min(t[0], lo), Math.max(t[t.length - 1], hi)]; };
+    const [tx, x0, x1] = axis(points.map((p) => p.x), Math.max(4, Math.round(W / 110)));
+    const [ty, y0, y1] = axis(points.map((p) => p.y), Math.max(3, Math.round(H / 60)));
+    const X = (v) => m.l + ((v - x0) / (x1 - x0)) * (W - m.l - m.r), Y = (v) => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    const g = el('g', { class: 'grid' }, svg), ax = el('g', { class: 'axis' }, svg);
+    for (const v of ty) { el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g); el('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end' }, ax).textContent = yFmt(v); }
+    for (const v of tx) el('text', { x: X(v), y: H - m.b + 16, 'text-anchor': 'middle' }, ax).textContent = xFmt(v);
+    if (xName) el('text', { x: (m.l + W - m.r) / 2, y: H - 5, 'text-anchor': 'middle' }, ax).textContent = xName;
+    for (const p of points) el('circle', { cx: X(p.x), cy: Y(p.y), r: 4, style: `fill:${p.color};fill-opacity:.75` }, svg);
+    if (line) {
+      // keep the line inside the plot, and only over the range the points cover
+      let a = Math.min(...points.map((p) => p.x)), b = Math.max(...points.map((p) => p.x));
+      const at = (v) => line[0] + line[1] * v;
+      const cut = (y0 - line[0]) / line[1], cut2 = (y1 - line[0]) / line[1];
+      if (line[1] > 0) { a = Math.max(a, cut); b = Math.min(b, cut2); } else if (line[1] < 0) { b = Math.min(b, cut); a = Math.max(a, cut2); }
+      if (b > a) el('path', { class: 'line', d: `M${X(a)},${Y(at(a))}L${X(b)},${Y(at(b))}`, style: `stroke:${lineColor}` }, svg);
+    }
+    const ring = el('circle', { r: 6.5, fill: 'none', style: 'stroke:var(--color-ink);stroke-width:1.5', visibility: 'hidden' }, svg);
+    const hit = el('rect', { x: m.l, y: m.t, width: Math.max(0, W - m.l - m.r), height: Math.max(0, H - m.t - m.b), fill: 'transparent' }, svg);
+    const tip = tooltip(container);
+    scrub(hit, (ev) => {
+      const r = svg.getBoundingClientRect(), px = ((ev.clientX - r.left) / r.width) * W, py = ((ev.clientY - r.top) / r.height) * H;
+      const p = points.reduce((q, z) => (Math.hypot(X(z.x) - px, Y(z.y) - py) < Math.hypot(X(q.x) - px, Y(q.y) - py) ? z : q));
+      ring.setAttribute('cx', X(p.x)); ring.setAttribute('cy', Y(p.y)); ring.setAttribute('visibility', 'visible');
+      tip.replaceChildren(h('div', { class: 't' }, p.title), ...p.rows.map(([k, v]) => h('div', { class: 'row' }, h('span', {}, k), h('span', {}, v))));
+      placeTip(container, tip, (X(p.x) / W) * r.width, ev.clientY - r.top);
+    }, () => { tip.hidden = true; ring.setAttribute('visibility', 'hidden'); });
+    container.prepend(svg);
+  };
+  observe(container, draw);
+}
+
 // Inline sparkline (no axes, no grid)
 export function sparkline(container, values, color = 'var(--color-cool)') {
   container.replaceChildren();
