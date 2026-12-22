@@ -1,9 +1,9 @@
 {
-"generated": "2026-12-22T04:14+00:00",
+"generated": "2026-12-22T04:31+00:00",
 "counts": {
-"checked": 264,
+"checked": 269,
 "independent": 151,
-"published": 109,
+"published": 114,
 "recalculated": 4,
 "review": 1,
 "not_run": 0
@@ -1577,6 +1577,76 @@
 },
 {
 "area": "Banking",
+"name": "JPMorgan Chase: net interest plus noninterest income",
+"ours": 96569,
+"theirs": 96569.0,
+"gap": 0.0,
+"tol": 482.845,
+"source": "The bank's own tagged total revenue (SEC)",
+"level": 2,
+"status": "ok",
+"asof": "2016",
+"unit": "$m",
+"note": "worst of 10 dates to 2025"
+},
+{
+"area": "Banking",
+"name": "Bank of America: net interest plus noninterest income",
+"ours": 83701,
+"theirs": 83701.0,
+"gap": 0.0,
+"tol": 418.505,
+"source": "The bank's own tagged total revenue (SEC)",
+"level": 2,
+"status": "ok",
+"asof": "2016",
+"unit": "$m",
+"note": "worst of 10 dates to 2025"
+},
+{
+"area": "Banking",
+"name": "Citigroup: net interest plus noninterest income",
+"ours": 70797,
+"theirs": 70797.0,
+"gap": 0.0,
+"tol": 353.985,
+"source": "The bank's own tagged total revenue (SEC)",
+"level": 2,
+"status": "ok",
+"asof": "2016",
+"unit": "$m",
+"note": "worst of 10 dates to 2025"
+},
+{
+"area": "Banking",
+"name": "PNC: net interest plus noninterest income",
+"ours": 15162,
+"theirs": 15162.0,
+"gap": 0.0,
+"tol": 75.81,
+"source": "The bank's own tagged total revenue (SEC)",
+"level": 2,
+"status": "ok",
+"asof": "2016",
+"unit": "$m",
+"note": "worst of 10 dates to 2025"
+},
+{
+"area": "Banking",
+"name": "Capital One: net interest plus noninterest income",
+"ours": 25501,
+"theirs": 25501.0,
+"gap": 0.0,
+"tol": 127.505,
+"source": "The bank's own tagged total revenue (SEC)",
+"level": 2,
+"status": "ok",
+"asof": "2016",
+"unit": "$m",
+"note": "worst of 10 dates to 2025"
+},
+{
+"area": "Banking",
 "name": "House price growth by state, all states",
 "ours": 5.86,
 "theirs": 5.8551,
@@ -2222,9 +2292,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.2489,
+"ours": 99.2596,
 "theirs": 100.0,
-"gap": -0.7511,
+"gap": -0.7404,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2278,9 +2348,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 3 months change",
-"ours": 65020.8219,
+"ours": 65016.0714,
 "theirs": 65018.95,
-"gap": 1.8719,
+"gap": -2.8786,
 "tol": 130.0379,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2292,9 +2362,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 6 months change",
-"ours": 69788.1778,
+"ours": 69785.6475,
 "theirs": 69788.38,
-"gap": -0.2022,
+"gap": -2.7325,
 "tol": 139.5768,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2306,9 +2376,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 12 months change",
-"ours": 50400.3448,
+"ours": 50401.3843,
 "theirs": 50402.39,
-"gap": -2.0452,
+"gap": -1.0057,
 "tol": 100.8048,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -3076,9 +3146,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 56.6606,
+"ours": 56.6592,
 "theirs": 56.8,
-"gap": -0.1394,
+"gap": -0.1408,
 "tol": 6.816,
 "source": "EIA spot price",
 "level": 1,
@@ -3090,9 +3160,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.4686,
+"ours": 60.4713,
 "theirs": 61.35,
-"gap": -0.8814,
+"gap": -0.8787,
 "tol": 7.362,
 "source": "EIA spot price",
 "level": 1,
@@ -3104,9 +3174,9 @@
 {
 "area": "Global markets",
 "name": "Natural gas: price a year ago",
-"ours": 3.984,
+"ours": 3.9839,
 "theirs": 3.58,
-"gap": 0.404,
+"gap": 0.4039,
 "tol": 0.4296,
 "source": "EIA spot price",
 "level": 1,
@@ -3746,6 +3816,16 @@
 "defined by this site; its loan and deposit inputs are checked"
 ],
 [
+"Stories",
+"Regression of mortgage delinquency on the earlier share of loans to low scores",
+"calculated by this site; both inputs are New York Fed figures as published"
+],
+[
+"Stories",
+"Household shares against later price growth, and the asset-fall calculator",
+"calculated by this site; the inputs are Federal Reserve, OECD, BIS and BLS figures as published"
+],
+[
 "Banking",
 "Deposit and loan betas",
 "every analyst picks different dates and rates; the deposit cost, loan yield and Fed funds rate behind them are published or checked"
@@ -3757,8 +3837,13 @@
 ],
 [
 "Banking",
-"Big-five fee shares",
-"shares of five banks chosen by this site; each bank's fee total is checked"
+"Typical (median) noninterest share by bank size, and any single bank's mix",
+"calculated by this site from each bank's FDIC call report as published"
+],
+[
+"Banking",
+"Big-ten and big-five fee shares",
+"shares of banks chosen by this site; each bank's fee total is checked"
 ],
 [
 "World rates",
