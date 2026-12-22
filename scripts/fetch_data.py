@@ -1284,6 +1284,13 @@ def main():
         b = BANK.build(a.offline, FRED_API_KEY)
         if b and b.get('fdic'):
             C.write_json('banking.json', b)
+            try:
+                import bankmix
+                mix = None if a.offline else bankmix.build(b['fdic']['dates'][-1])
+                if mix:
+                    C.write_json('bankmix.json', mix)
+            except Exception as e:
+                log('Banking', 'bankmix.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')
         try:
             hh = HH.build(a.offline, update_fred_ids)
             if hh:

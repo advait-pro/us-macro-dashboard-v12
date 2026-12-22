@@ -1,6 +1,6 @@
 // Industries (beta): banking and financial services. Credit, deposits, pricing, profits, cards,
 // asset quality and mortgages, from call reports and the main public statistical releases.
-import { h, legend, legendHighlight, countUp } from '../charts.js';
+import { h, legend, legendHighlight, countUp, timeChart } from '../charts.js';
 import { barChart } from '../bars.js';
 import { load, T, yoy, last, at, fmt, startOf } from '../data.js';
 import { viewHead, section, failed, panel, panels, readingCell, note, table, seg, control, select } from '../ui.js';
@@ -60,6 +60,7 @@ export async function render(root, params, { setParam, sub }) {
   const fr = (k, scale = 1) => (F[k] || []).map(([d, v]) => [T(d), v * scale]);
   const ny = (page, col) => (b.hhdc?.pages?.[page]?.[col] || []).map(([d, v]) => [T(d), v]);
   const ctx = { b, f, F, q, r, fr, ny, tq, params, setParam };
+  if (sub === 'ib') { try { ctx.mix = await load('bankmix.json'); } catch (e) { ctx.mix = null; } }
   if (sub === 'households') { try { ctx.hh = await load('households.json'); } catch (e) { root.append(failed('Household wealth data', e)); return; } }
   const draw = { snapshot, loans, deposits, pricing, profit, rates, cards, quality, mortgages, households, ib }[sub] || snapshot;
   const cv = COVERS[sub] || COVERS.snapshot;
@@ -706,13 +707,68 @@ function mortgages(root, ctx) {
   }
 }
 
+// ---------------------------------------------------------------- interest and noninterest income, bank by bank
+function incomeMix(root, m) {
+  const share = (a2) => (a2 && a2[0] + a2[1] > 0 && a2[0] >= 0 && a2[1] >= 0 ? (a2[1] / (a2[0] + a2[1])) * 100 : null);
+  const G = Object.entries(m.groups).map(([k, g]) => { const v = g.v.map(([y, i, n]) => [y, share([i, n]), i, n]); return { k, name: g.name, v, first: v[0], now: v[v.length - 1] }; }).sort((x, y) => y.now[1] - x.now[1]);
+  const y1 = Math.max(...G.map((g) => g.now[0])), y0 = Math.min(...G.map((g) => g.first[0]));
+  const up = G.filter((g) => g.now[1] > g.first[1]).length;
+  root.append(...section(`Interest or fees? ${G.length} large US bank groups`, `Whole groups, including the securities firm, from their annual reports. In ${y1} noninterest income ranged from ${G[G.length - 1].now[1].toFixed(0)}% of revenue at ${G[G.length - 1].name} to ${G[0].now[1].toFixed(0)}% at ${G[0].name}. Its share rose at ${up} of the ${G.length} since ${y0} and fell at ${G.length - up}.`));
+  const SG = 'Company 10-K annual reports, SEC EDGAR; mix calculated';
+  const bar = panel(`Income mix by bank group, ${y1}, % of revenue`, SG, { cls: 'span-all' });
+  bar.head.after(legend([{ name: 'Net interest income', color: C.s1, box: true }, { name: 'Noninterest income', color: C.accent, box: true }]));
+  const tidy = { 'American Express': 'Amex', 'Morgan Stanley': 'Morgan St.', 'Goldman Sachs': 'Goldman', 'Northern Trust': 'N. Trust', 'Bank of America': 'BofA', 'JPMorgan Chase': 'JPMorgan', 'Charles Schwab': 'Schwab', 'Capital One': 'Cap. One', 'Fifth Third': 'Fifth 3rd', 'Wells Fargo': 'Wells', 'State Street': 'State St.' };
+  const nm = (g) => tidy[g.name] || g.name;
+  const phone = window.innerWidth < 640, shown = phone ? G.slice(0, 5).concat(G.slice(-3)) : G; // eight names fit a phone; the table lists them all
+  barChart(bar.body, { cats: shown.map(nm), stacked: true, label: 'Income mix by bank group', allLabels: true, yFmt: (v) => `${v.toFixed(0)}%`, series: [
+    { name: 'Net interest income', color: C.s1, values: Object.fromEntries(shown.map((g) => [nm(g), (100 - g.now[1]) * 0.99999])) }, { name: 'Noninterest income', color: C.accent, values: Object.fromEntries(shown.map((g) => [nm(g), g.now[1] * 0.99999])) }] });
+  root.append(panels(1, bar.node));
+  const cell10 = (g, y) => g.v.find((v) => v[0] === y)?.[1];
+  const yrs = []; for (let y = y0; y <= y1; y++) yrs.push(y);
+  root.append(h('details', { class: 'more-table', open: phone ? null : '' }, h('summary', {}, `Every year, ${y0} to ${y1}: noninterest income as a share of revenue`), panels(1, h('section', { class: 'panel' }, table([
+    { label: 'Bank group', get: (g) => g.name }, ...yrs.map((y) => ({ label: String(y), num: true, get: (g) => (cell10(g, y) == null ? 'n/a' : `${cell10(g, y).toFixed(0)}%`) })),
+    { label: 'Change', num: true, get: (g) => `${sg(1)(g.now[1] - g.first[1])} pts` }, { label: `Revenue ${y1}`, num: true, get: (g) => `$${((g.now[2] + g.now[3]) / 1000).toFixed(1)}B` },
+  ], G)))));
+
+  // every insured bank: by size, and any one of them
+  const t = m.periods.map(T), lastLabel = m.partial ? `first ${+m.asof.slice(5, 7)} months of ${m.asof.slice(0, 4)}` : m.asof.slice(0, 4);
+  const small = m.sizes[m.sizes.length - 1], big = m.sizes[0], n = t.length - 1;
+  root.append(...section(`Every insured bank: ${fmt.num(m.banks.length, 0)} of them`, `Most banks live on interest. At the typical bank with under $1 billion of assets, noninterest income was ${small[1][n][2].toFixed(0)}% of revenue in the ${lastLabel}, down from ${small[1][0][2].toFixed(0)}% in ${m.periods[0].slice(0, 4)}. At the typical bank ${big[0]} it was ${big[1][n][2].toFixed(0)}%. These figures cover what is booked inside the insured bank.`));
+  const szP = panel('Noninterest income at the typical bank, % of revenue, by bank size', `${SRC.fdic}; median calculated`), bkP = panel('Pick any bank: noninterest income, % of revenue', `${SRC.fdic}; calculated`);
+  szP.head.after(legend(m.sizes.map(([name], i) => ({ name: name[0].toUpperCase() + name.slice(1), color: P[i] }))));
+  timeChart(szP.body, { freq: 'y', zero: true, yFmt: pc(0), tipFmt: pc(1), label: 'Median noninterest share by bank size', series: m.sizes.map(([name, v], i) => ({ name: name[0].toUpperCase() + name.slice(1), color: P[i], points: v.map((x, j) => [t[j], x[2]]).filter((p) => p[1] != null) })) });
+  const title = (b2) => `${b2[1]}, ${b2[2]}, ${b2[3]}`;
+  const listId = 'bank-names', find = h('input', { type: 'search', class: 'bank-find', list: listId, placeholder: 'Type a bank or city', 'aria-label': 'Find a bank' });
+  const opts = h('datalist', { id: listId }), read = h('p', { class: 'lag-read', 'aria-live': 'polite' }), leg = h('div');
+  const drawBank = (b2) => {
+    const pts = b2[5].map((v, i) => [t[i], share(v)]).filter((p) => p[1] != null), v = b2[5][n];
+    const sz = m.sizes.findIndex(([, ], i) => b2[4] >= [250000, 50000, 10000, 1000, 0][i]);
+    const typical = m.sizes[sz][1].map((x, j) => [t[j], x[2]]);
+    leg.replaceChildren(legend([{ name: b2[1], color: C.accent }, { name: `Typical bank ${m.sizes[sz][0]}`, color: C.ref, dash: true }]));
+    read.replaceChildren(h('strong', {}, `${title(b2)}. `), `Assets of ${b2[4] >= 1000 ? `$${fmt.num(b2[4] / 1000, 1)} billion` : `$${b2[4]} million`}. In the ${lastLabel}: net interest income ${fmtK(v[0])}, noninterest income ${fmtK(v[1])}${share(v) == null ? '; no meaningful share, because one of them is negative or both are zero.' : `, a ${share(v).toFixed(1)}% share.`}`);
+    timeChart(bkP.body, { freq: 'y', zero: true, yFmt: pc(0), tipFmt: pc(1), label: `Noninterest share at ${b2[1]}`, series: [{ name: b2[1], color: C.accent, points: pts }, { name: 'Typical bank of this size', color: C.ref, dash: true, points: typical }] });
+  };
+  const fmtK = (k) => (k == null ? 'n/a' : Math.abs(k) >= 1e6 ? `$${(k / 1e6).toFixed(1)} billion` : `$${(k / 1e3).toFixed(1)} million`);
+  find.addEventListener('input', () => {
+    const w = find.value.trim().toLowerCase(), exact = m.banks.find((b2) => title(b2).toLowerCase() === w);
+    if (exact) { drawBank(exact); return; }
+    const words = w.split(/[\s,]+/).filter(Boolean);
+    opts.replaceChildren(...(w.length < 2 ? [] : m.banks.filter((b2) => { const s2 = title(b2).toLowerCase(); return words.every((x) => s2.includes(x)); }).slice(0, 30).map((b2) => h('option', { value: title(b2) }))));
+  });
+  find.addEventListener('keydown', (e) => { if (e.key === 'Enter' && opts.firstChild) { find.value = opts.firstChild.value; drawBank(m.banks.find((b2) => title(b2) === find.value)); } });
+  bkP.head.after(find, opts, read, leg);
+  root.append(panels(2, szP.node, bkP.node));
+  drawBank(m.banks[0]);
+  root.append(note(`Revenue here is net interest income plus noninterest income. Banks are listed by charter, so a group with two banks appears twice. Yearly figures are the full year; the last point is the ${lastLabel}. A bank that has merged away is not listed, and a bank that absorbed others shows its own history. "Typical" is the median bank of that size.`));
+}
+
 // ---------------------------------------------------------------- investment banking detail
 const IB_ACT = [['adv', 'M&A and advisory'], ['ecm', 'Equity underwriting (ECM)'], ['dcm', 'Debt underwriting (DCM)']];
 const IB_MK = [['fic', 'Fixed income, currencies and commodities'], ['eqm', 'Equities']];
 const IB_FIVE = ['JPM', 'GS', 'MS', 'BAC', 'C'];
-const IB_ALL = ['JPM', 'GS', 'MS', 'BAC', 'C', 'BCS', 'DB', 'JEF', 'EVR'];
-const IB_SHORT = { JPM: 'JPMorgan', GS: 'Goldman Sachs', MS: 'Morgan Stanley', BAC: 'Bank of America', C: 'Citi', BCS: 'Barclays', DB: 'Deutsche Bank', JEF: 'Jefferies', EVR: 'Evercore' };
-const IB_TINY = { JPM: 'JPM', GS: 'Goldman', MS: 'Morgan St.', BAC: 'BofA', C: 'Citi', BCS: 'Barclays', DB: 'Deutsche', JEF: 'Jefferies', EVR: 'Evercore' };
+const IB_ALL = ['JPM', 'GS', 'MS', 'BAC', 'C', 'BCS', 'DB', 'JEF', 'EVR', 'UBS'];
+const IB_SHORT = { JPM: 'JPMorgan', GS: 'Goldman Sachs', MS: 'Morgan Stanley', BAC: 'Bank of America', C: 'Citi', BCS: 'Barclays', DB: 'Deutsche Bank', JEF: 'Jefferies', EVR: 'Evercore', UBS: 'UBS' };
+const IB_TINY = { JPM: 'JPM', GS: 'Goldman', MS: 'Morgan St.', BAC: 'BofA', C: 'Citi', BCS: 'Barclays', DB: 'Deutsche', JEF: 'Jefferies', EVR: 'Evercore', UBS: 'UBS' };
 const bnM = (d = 1) => (v) => (v == null ? 'n/a' : `$${(v / 1000).toFixed(d)}B`);
 const yrT = (y) => Date.UTC(+y, 0, 1);
 const bF = (v) => `$${+v.toFixed(1)}B`;
@@ -730,35 +786,61 @@ function ib(root, ctx) {
     if (cur === 'USD') return r;
     return Object.fromEntries(Object.entries(r).map(([y, v]) => [y, FX[cur][y] ? v * FX[cur][y] : null]));
   };
+  // fees a bank reports without a split: Evercore's underwriting, UBS's underwriting since 2021, all of Barclays' fees before 2019
+  const unsplit = (bk, y) => (ser(bk, 'ecm')[y] != null ? 0 : ser(bk, 'uw')[y] ?? ser(bk, 'fee')[y] ?? null);
   const tot = (bk, y) => {
-    const parts = bk === 'EVR' ? ['adv', 'uw'] : IB_ACT.map(([k]) => k);
-    const v = parts.map((k) => ser(bk, k)[y]);
-    return v.every((x) => x != null) ? v.reduce((a2, c) => a2 + c, 0) : null;
+    const parts = IB_ACT.map(([k]) => ser(bk, k)[y]).filter((x) => x != null), rest = unsplit(bk, y);
+    return rest == null || (rest === 0 && parts.length < 3) ? null : parts.reduce((a2, c) => a2 + c, rest);
   };
   const years = [...new Set(IB_FIVE.flatMap((bk) => (I[bk].series.adv || []).map((p) => p[0])))].sort();
   const yN = years[years.length - 1], y0 = years[0];
   const sum5 = (k, y) => { const v = IB_FIVE.map((bk) => ser(bk, k)[y]); return v.every((x) => x != null) ? v.reduce((a2, c) => a2 + c, 0) : null; };
   const all5 = (y) => { const v = IB_ACT.map(([k]) => sum5(k, y)); return v.every((x) => x != null) ? v.reduce((a2, c) => a2 + c, 0) : null; };
+  // all ten: total fees, and one activity over the banks that report it
+  const all10 = (y) => { const v = banks.map((bk) => tot(bk, y)); return v.every((x) => x != null) ? v.reduce((a2, c) => a2 + c, 0) : null; };
+  const sum10 = (k, y) => banks.reduce((a2, bk) => a2 + (ser(bk, k)[y] || 0), 0);
+  const rest10 = (y) => banks.reduce((a2, bk) => a2 + (unsplit(bk, y) || 0), 0);
+  const TEN = `${['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][banks.length] || banks.length}`;
   const chg = (x, y) => (x == null || y == null || !y ? null : (x / y - 1) * 100);
   const cagr = (x, y, n) => (x > 0 && y > 0 && n > 0 ? ((x / y) ** (1 / n) - 1) * 100 : null);
   const firstY = (bk) => years.find((y) => tot(bk, y) != null);
-  // the five big US banks in colour; the four others in a quiet grey, named by their end labels (hover one to pick it out)
+  // the five big US banks in colour; the others in a quiet grey, named by their end labels (hover one to pick it out)
   const bankCol = Object.fromEntries(IB_ALL.map((bk, i) => [bk, IB_FIVE.includes(bk) ? P[i] : C.ref]));
   const filed = banks.map((bk) => I[bk].filed).filter(Boolean).sort().slice(-1)[0];
   const SRCB = `${SRC.tenk}, FY${y0} to FY${yN} (latest filed ${filed ? fmt.date(Date.parse(filed)) : 'n/a'})`;
-  const srcR = `${SRCB} · Reported`, srcC = `${SRCB} · Calculated; Barclays and Deutsche Bank converted to dollars at annual average exchange rates (Fed H.10)`;
+  const srcR = `${SRCB} · Reported`, srcC = `${SRCB} · Calculated; Barclays and Deutsche Bank converted to dollars at annual average exchange rates (Fed H.10)`, UNS = 'Not split by the bank';
   const actCol = [P[0], P[2], P[4]];
   // ---- B1: the headline, written from the numbers
-  const peakY = years.reduce((m, y) => (all5(y) > all5(m) ? y : m), years[0]);
+  const peakY = years.reduce((m, y) => (all10(y) > all10(m) ? y : m), years[0]);
   const rank = banks.filter((bk) => tot(bk, yN) != null).sort((x, y) => tot(y, yN) - tot(x, yN));
   const growth = banks.map((bk) => ({ bk, g: cagr(tot(bk, yN), tot(bk, firstY(bk)), yN - firstY(bk)), from: firstY(bk) })).filter((x) => x.g != null).sort((x, y) => y.g - x.g);
-  const advSh = (y) => (sum5('adv', y) / all5(y)) * 100;
-  const c1 = chg(all5(yN), all5(yN - 1));
-  const headline = `Big five IB fees ${c1 >= 0 ? 'rose' : 'fell'} ${Math.abs(c1).toFixed(0)}% to $${(all5(yN) / 1000).toFixed(1)}\u00a0billion in ${yN}${peakY === yN ? ', a ten-year high' : `, still ${Math.abs(chg(all5(yN), all5(peakY))).toFixed(0)}% short of ${peakY}`}`;
-  const dek = `JPMorgan, Goldman Sachs, Morgan Stanley, Bank of America and Citi earned $${(all5(yN) / 1000).toFixed(1)} billion in investment banking fees${peakY === yN ? '' : `, against $${(all5(peakY) / 1000).toFixed(1)} billion at the ${peakY} peak`}. ${IB_SHORT[rank[0]]} led the ${banks.length} banks tracked here with ${bnM(1)(tot(rank[0], yN))}; ${IB_SHORT[growth[0].bk]} grew fastest, ${growth[0].g.toFixed(0)}% a year since ${growth[0].from}. Advisory made up ${advSh(yN).toFixed(0)}% of the big five's fees, against ${advSh(y0).toFixed(0)}% in ${y0}.`;
+  const c1 = chg(all10(yN), all10(yN - 1));
+  const headline = `${TEN[0].toUpperCase()}${TEN.slice(1)} big banks' IB fees ${c1 >= 0 ? 'rose' : 'fell'} ${Math.abs(c1).toFixed(0)}% to $${(all10(yN) / 1000).toFixed(1)}\u00a0billion in ${yN}${peakY === yN ? ', a ten-year high' : `, still ${Math.abs(chg(all10(yN), all10(peakY))).toFixed(0)}% short of ${peakY}`}`;
+  const dek = `The ${TEN} banks tracked here earned $${(all10(yN) / 1000).toFixed(1)} billion in investment banking fees${peakY === yN ? '' : `, against $${(all10(peakY) / 1000).toFixed(1)} billion at the ${peakY} peak`}. ${IB_SHORT[rank[0]]} led with ${bnM(1)(tot(rank[0], yN))}; ${IB_SHORT[growth[0].bk]} grew fastest, ${growth[0].g.toFixed(0)}% a year since ${growth[0].from}. The five largest US banks took ${((all5(yN) / all10(yN)) * 100).toFixed(0)}% of the total, against ${((all5(y0) / all10(y0)) * 100).toFixed(0)}% in ${y0}.`;
   const ct = root.querySelector('.cover-text'); // the headline goes on the cover; the detail sits under it
   if (ct) ct.append(h('p', { class: 'cover-sub' }, `${headline}.`));
-  root.append(h('p', { class: 'story-dek' }, dek));
+  // ---- noninterest income of all insured banks (call reports)
+  const NI = [['ni_trd', 'Trading revenue'], ['ni_ib', 'Investment banking, advisory, brokerage and underwriting fees'], ['ni_fid', 'Fiduciary (trust and custody) income'],
+    ['ni_svc', 'Service charges on deposit accounts'], ['ni_srv', 'Loan servicing and securitization income'], ['ni_ins', 'Insurance commissions and underwriting'],
+    ['ni_oth', 'All other (card and other fees, net gains on asset sales)']];
+  root.append(...section('Noninterest income of all insured banks', 'Fee and trading income booked inside FDIC-insured banks, by source, every quarter. Net interest income is what banks earn on loans and securities less what they pay depositors and lenders; noninterest income is everything else. Most investment banking and much trading at the big groups happens in broker-dealer affiliates outside the bank, so these figures understate it; the fee figures further down cover each whole group.'));
+  root.append(panels(3,
+    cell('Noninterest income, quarter', q('nonii'), { f: bn(1), chg: 'pct' }),
+    cell('Trading revenue, quarter', q('ni_trd'), { f: bn(1), chg: 'pct' }),
+    cell('Investment banking and brokerage fees, quarter', q('ni_ib'), { f: bn(2), chg: 'pct' })));
+  const netInt = q('nii'), feeInc = q('nonii'), paid = q('intinc').map(([t, v], i) => [t, v - netInt[i][1]]);
+  const TI = [['Net interest income', C.s1, netInt], ['Noninterest income', C.accent, feeInc]].map(([name, color, points]) => ({ name, color, type: 'bar', stack: true, points }));
+  const gross = [['Interest kept, after paying depositors and lenders', C.s1, netInt], ['Interest paid out', C.ref, paid], ['Noninterest income', C.accent, feeInc]].map(([name, color, points]) => ({ name, color, type: 'bar', stack: true, points }));
+  grid(root, ctx, [
+    { title: 'Interest against noninterest income, all insured banks', src: `${SRC.fdic}; mix calculated`, freq: 'q', span: 2, series: TI, yFmt: bn(0), tipFmt: bn(1),
+      views: [['Mix, %', { series: mixOf(TI), yFmt: pc(0), tipFmt: pc(1) }], ['$ billions', {}], ['Before interest paid, %', { series: mixOf(gross), yFmt: pc(0), tipFmt: pc(1) }]] },
+    { title: 'Noninterest income by source, $ billions a quarter', src: `${SRC.fdic} · Reported; "All other" is calculated as the remainder`, freq: 'q', yFmt: bn(0), tipFmt: bn(1), span: 2, tall: true, animate: true,
+      series: NI.map(([k, n], i) => ({ name: n, color: P[i], type: 'bar', stack: true, points: q(k) })) },
+    { title: 'Trading revenue, $ billions a quarter', src: SRC.fdic, freq: 'q', yFmt: bn(0), tipFmt: bn(1), animate: true, series: [{ name: 'Trading revenue', color: P[0], type: 'bar', points: q('ni_trd') }] },
+    { title: 'Investment banking, advisory, brokerage and underwriting fees, $ billions a quarter', src: SRC.fdic, freq: 'q', yFmt: bn(1), tipFmt: bn(2), animate: true, series: [{ name: 'IB and brokerage fees', color: P[1], type: 'bar', points: q('ni_ib') }] },
+  ]);
+  if (ctx.mix) incomeMix(root, ctx.mix);
+  root.append(...section('Investment banking fees', dek));
   // ---- B2: one hero chart
   const NOTES = [{ t: yrT(2020), label: 'Pandemic bond rush' }, { t: yrT(2021), label: 'Record IPOs' }, { t: yrT(2022), label: 'Rate hikes' }];
   const heroPts = (bk) => years.map((y) => [yrT(y), tot(bk, y)]).filter((p) => p[1] != null).map(([t, v]) => [t, v / 1000]);
@@ -767,19 +849,20 @@ function ib(root, ctx) {
     series: banks.map((bk) => ({ name: IB_SHORT[bk], short: IB_TINY[bk], color: bankCol[bk], points: heroPts(bk), thin: !IB_FIVE.includes(bk), labelColor: IB_FIVE.includes(bk) ? null : 'var(--color-muted)' })) }], null, 1).node);
   // ---- headline numbers (count up, B4)
   root.append(panels(4,
-    readingCell({ label: `Big five IB fees, ${yN}`, value: bnM(1)(all5(yN)), delta: all5(yN) - all5(yN - 1), deltaText: `${sg(1)(chg(all5(yN), all5(yN - 1)))}% on ${yN - 1}`, when: `FY${yN}` }),
-    ...IB_ACT.map(([k, n]) => readingCell({ label: `${n}, ${yN}`, value: bnM(1)(sum5(k, yN)), delta: sum5(k, yN) - sum5(k, yN - 1), deltaText: `${sg(1)(chg(sum5(k, yN), sum5(k, yN - 1)))}% on ${yN - 1}`, when: `FY${yN}` }))));
+    ...[['IB fees, all ' + TEN, all10], ['M&A and advisory', (y) => sum10('adv', y)], ['Equity and debt underwriting', (y) => all10(y) - sum10('adv', y)], ['The five largest US banks', all5]]
+      .map(([n, f]) => readingCell({ label: `${n}, ${yN}`, value: bnM(1)(f(yN)), delta: f(yN) - f(yN - 1), deltaText: `${sg(1)(chg(f(yN), f(yN - 1)))}% on ${yN - 1}`, when: `FY${yN}` }))));
   // ---- the mix
   root.append(...section('What the fees are for', `Fees from M&A and other advisory work, equity underwriting (IPOs and follow-ons, ECM) and debt underwriting (bonds and loans, DCM), as each bank reports them in its annual report. Calendar years, except Jefferies (years to November). Each figure covers the whole group worldwide.`));
-  const pYear = panel('Big five IB fees by activity, $ billions', srcR);
+  const pYear = panel(`IB fees by activity, ${TEN} banks, $ billions`, srcC);
   const pBank = panel(`IB fees by bank and activity, ${yN}, $ billions`, srcC);
   root.append(panels(2, pYear.node, pBank.node));
-  pYear.head.after(legend(IB_ACT.map(([, n], i) => ({ name: n, color: actCol[i], box: true }))));
-  barChart(pYear.body, { cats: years.map(String), stacked: true, animate: true, series: IB_ACT.map(([k, n], i) => ({ name: n, color: actCol[i], values: Object.fromEntries(years.map((y) => [String(y), sum5(k, y) / 1000])) })), yFmt: (v) => `$${v.toFixed(0)}B`, label: 'Big five IB fees by activity' });
-  const UWN = 'Underwriting, not split (Evercore)';
-  pBank.head.after(legend([...IB_ACT.map(([, n], i) => ({ name: n, color: actCol[i], box: true })), { name: UWN, color: C.ref, box: true }]));
+  const actLeg = () => legend([...IB_ACT.map(([, n], i) => ({ name: n, color: actCol[i], box: true })), { name: UNS, color: C.ref, box: true }]);
+  pYear.head.after(actLeg());
+  barChart(pYear.body, { cats: years.map(String), stacked: true, animate: true, series: [...IB_ACT.map(([k, n], i) => ({ name: n, color: actCol[i], values: Object.fromEntries(years.map((y) => [String(y), sum10(k, y) / 1000])) })), { name: UNS, color: C.ref, values: Object.fromEntries(years.map((y) => [String(y), rest10(y) / 1000])) }], yFmt: (v) => `$${v.toFixed(0)}B`, label: 'IB fees by activity' });
+  pBank.head.after(actLeg());
   barChart(pBank.body, { cats: rank.map((bk) => IB_TINY[bk]), stacked: true, animate: true, series: [...IB_ACT.map(([k, n], i) => ({ name: n, color: actCol[i], values: Object.fromEntries(rank.map((bk) => [IB_TINY[bk], ser(bk, k)[yN] != null ? ser(bk, k)[yN] / 1000 : null])) })),
-    { name: UWN, color: C.ref, values: { [IB_TINY.EVR]: ser('EVR', 'uw')[yN] / 1000 } }], yFmt: (v) => `$${v.toFixed(0)}B`, label: 'IB fees by bank', allLabels: true });
+    { name: UNS, color: C.ref, values: Object.fromEntries(rank.map((bk) => [IB_TINY[bk], (unsplit(bk, yN) || 0) / 1000])) }], yFmt: (v) => `$${v.toFixed(0)}B`, label: 'IB fees by bank', allLabels: true });
+  root.append(note('Grey is what a bank reports without a split: all of Barclays\' fees before 2019, Evercore\'s underwriting, and UBS\'s underwriting since 2021. So equity and debt underwriting are slightly understated in those years; the totals are not. UBS includes Credit Suisse from June 2023. These ten are large banks whose filings give the detail, not an official top ten: Wells Fargo, for one, is left out because it gives a single figure for investment banking fees.'));
   // ---- trend by activity
   let act = ['all', 'adv', 'ecm', 'dcm'].includes(params.a) ? params.a : 'all';
   const trendBox = h('div');
@@ -787,40 +870,41 @@ function ib(root, ctx) {
     const val = (bk, y) => (act === 'all' ? tot(bk, y) : ser(bk, act)[y]);
     const nm = act === 'all' ? 'Total IB fees' : IB_ACT.find((x) => x[0] === act)[1];
     const nml = { all: 'total IB fees', adv: 'advisory fees', ecm: 'equity underwriting fees', dcm: 'debt underwriting fees' }[act];
-    const den = (y) => (act === 'all' ? all5(y) : sum5(act, y));
+    // shares of all ten for total fees; of the big five for one activity, because not every bank splits its fees in every year
+    const den = (y) => (act === 'all' ? all10(y) : sum5(act, y)), who = act === 'all' ? banks : IB_FIVE;
     trendBox.replaceChildren(chartGrid([
       { title: `${nm} by bank, $ billions a year`, src: srcC, freq: 'y', x1: yrT(yN), yFmt: bF, tipFmt: (v) => `$${v.toFixed(2)}B`, endLabels: true, animate: true,
         series: banks.map((bk) => ({ name: IB_SHORT[bk], short: IB_TINY[bk], color: bankCol[bk], thin: !IB_FIVE.includes(bk), labelColor: IB_FIVE.includes(bk) ? null : 'var(--color-muted)', points: years.map((y) => [yrT(y), val(bk, y)]).filter((p) => p[1] != null).map(([t, v]) => [t, v / 1000]) })) },
-      { title: `Each big-five bank's share of the five's ${nml}, %`, src: `${SRCB} · Calculated`, freq: 'y', x1: yrT(yN), yFmt: pc(0), tipFmt: pc(1), endLabels: true, animate: true,
-        series: IB_FIVE.map((bk) => ({ name: IB_SHORT[bk], short: IB_TINY[bk], color: bankCol[bk], points: years.map((y) => [yrT(y), val(bk, y) != null && den(y) ? (val(bk, y) / den(y)) * 100 : null]).filter((p) => p[1] != null) })) },
+      { title: act === 'all' ? `Each bank's share of the ${TEN} banks' total IB fees, %` : `Each big-five bank's share of the five's ${nml}, %`, src: `${SRCB} · Calculated`, freq: 'y', x1: yrT(yN), yFmt: pc(0), tipFmt: pc(1), endLabels: true, animate: true,
+        series: who.map((bk) => ({ name: IB_SHORT[bk], short: IB_TINY[bk], color: bankCol[bk], thin: !IB_FIVE.includes(bk), labelColor: IB_FIVE.includes(bk) ? null : 'var(--color-muted)', points: years.map((y) => [yrT(y), val(bk, y) != null && den(y) ? (val(bk, y) / den(y)) * 100 : null]).filter((p) => p[1] != null) })) },
     ], null).node);
   };
-  root.append(...section('Who is winning', 'Pick an activity. The five largest US banks are in colour; Barclays, Deutsche Bank, Jefferies and Evercore are in grey. Hover a name to pick out its line.'),
+  root.append(...section('Who is winning', 'Pick an activity. The five largest US banks are in colour; Barclays, Deutsche Bank, UBS, Jefferies and Evercore are in grey. Hover a name to pick out its line.'),
     controls(control('Activity', seg([['all', 'All IB fees'], ['adv', 'Advisory'], ['ecm', 'ECM'], ['dcm', 'DCM']], act, (v) => { act = v; setParam('a', v === 'all' ? null : v); drawTrend(); }, 'Activity'))), trendBox);
   drawTrend();
   // ---- league table
   const tone = (v) => (v == null ? '' : v > 0 ? 'up' : v < 0 ? 'down' : '');
   const rows = rank.map((bk, i) => {
     const fy = firstY(bk), t = tot(bk, yN);
-    return { bk, rank: i + 1, adv: ser(bk, 'adv')[yN], ecm: ser(bk, 'ecm')[yN], dcm: ser(bk, 'dcm')[yN], uw: ser(bk, 'uw')[yN], t, tp: tot(bk, yN - 1), fy, g: cagr(t, tot(bk, fy), yN - fy) };
+    return { bk, rank: i + 1, adv: ser(bk, 'adv')[yN], ecm: ser(bk, 'ecm')[yN], dcm: ser(bk, 'dcm')[yN], uw: unsplit(bk, yN), t, tp: tot(bk, yN - 1), fy, g: cagr(t, tot(bk, fy), yN - fy) };
   });
-  const tot9 = rows.reduce((a2, r2) => a2 + r2.t, 0);
+  const totAll = rows.reduce((a2, r2) => a2 + r2.t, 0);
   root.append(...section(`League table by IB fees, ${yN}`, `Ranked by reported IB fees, in dollars. Deal-volume league tables (the value of deals advised or underwritten, which the FT publishes from LSEG and Dealogic) need a paid subscription and are not shown.`,
     panels(1, h('section', { class: 'panel' }, table([
       { label: '#', num: true, get: (x) => x.rank },
       { label: 'Bank', get: (x) => h('span', { class: 'swname' }, h('i', { class: 'sw', style: `background:${bankCol[x.bk]}` }), IB_SHORT[x.bk]) },
       { label: 'Advisory', num: true, get: (x) => bnM(2)(x.adv) },
-      { label: 'ECM', num: true, get: (x) => (x.bk === 'EVR' ? `${bnM(2)(x.uw)}*` : bnM(2)(x.ecm)) },
-      { label: 'DCM', num: true, get: (x) => (x.bk === 'EVR' ? '' : bnM(2)(x.dcm)) },
+      { label: 'ECM', num: true, get: (x) => (x.ecm == null ? `${bnM(2)(x.uw)}*` : bnM(2)(x.ecm)) },
+      { label: 'DCM', num: true, get: (x) => (x.ecm == null ? '' : bnM(2)(x.dcm)) },
       { label: `Total ${yN}`, num: true, get: (x) => bnM(2)(x.t) },
       { label: `vs ${yN - 1}`, num: true, get: (x) => `${sg(1)(chg(x.t, x.tp))}%`, tone: (x) => tone(chg(x.t, x.tp)) },
       { label: 'Growth a year', num: true, get: (x) => (x.g == null ? 'n/a' : `${sg(1)(x.g)}%${x.fy !== y0 ? ` (from ${x.fy})` : ''}`) },
-      { label: 'Share of all shown', num: true, get: (x) => pc(1)((x.t / tot9) * 100) },
-    ], rows)), note('* Evercore reports underwriting as one figure, shown under ECM. Growth a year is compound growth from the first year available. Barclays and Deutsche Bank are converted at each year\'s average exchange rate, so part of their change is the currency.'))));
+      { label: 'Share of all shown', num: true, get: (x) => pc(1)((x.t / totAll) * 100) },
+    ], rows)), note('* Evercore and UBS report underwriting as one figure, shown under ECM. Growth a year is compound growth from the first year available. Barclays and Deutsche Bank are converted at each year\'s average exchange rate, so part of their change is the currency.'))));
   // ---- the mix, then and now
   const actRows = IB_ACT.map(([k, n], i) => ({ n, c: actCol[i], v: sum5(k, yN), v0: sum5(k, y0), sh: (sum5(k, yN) / all5(yN)) * 100, sh0: (sum5(k, y0) / all5(y0)) * 100,
     peak: Math.max(...years.map((y) => sum5(k, y))), peakY: years.reduce((m, y) => (sum5(k, y) > sum5(k, m) ? y : m), years[0]) }));
-  root.append(...section(`How the big five's mix changed, ${y0} to ${yN}`, 'Underwriting swings with markets (2021 was a record for equity issuance, 2022 the slump); advisory follows completed M&A with a lag.',
+  root.append(...section(`How the big five's mix changed, ${y0} to ${yN}`, 'JPMorgan, Goldman Sachs, Morgan Stanley, Bank of America and Citi, the banks here with a full split in every year and no currency effect. Underwriting swings with markets (2021 was a record for equity issuance, 2022 the slump); advisory follows completed M&A with a lag.',
     panels(1, h('section', { class: 'panel' }, table([
       { label: 'Activity', get: (x) => h('span', { class: 'swname' }, h('i', { class: 'sw', style: `background:${x.c}` }), x.n) },
       { label: String(y0), num: true, get: (x) => bnM(1)(x.v0) }, { label: String(yN), num: true, get: (x) => bnM(1)(x.v) },
@@ -842,21 +926,6 @@ function ib(root, ctx) {
   barChart(pMkB.body, { cats: mOrder.map((bk) => IB_TINY[bk]), stacked: true, animate: true, series: IB_MK.map(([k, n], i) => ({ name: n, color: mkCol[i], values: Object.fromEntries(mOrder.map((bk) => [IB_TINY[bk], ser(bk, k)[yN] != null ? ser(bk, k)[yN] / 1000 : null])) })), yFmt: (v) => `$${v.toFixed(0)}B`, label: 'Markets revenue by bank', allLabels: true });
   root.append(chartGrid(IB_MK.map(([k, n]) => ({ title: `${n} revenue by bank, $ billions a year`, src: srcC, freq: 'y', x1: yrT(yN), yFmt: bF, tipFmt: (v) => `$${v.toFixed(2)}B`, endLabels: true, animate: true,
     series: mkBanks.filter((bk) => Object.keys(ser(bk, k)).length).map((bk) => ({ name: IB_SHORT[bk], short: IB_TINY[bk], color: bankCol[bk], thin: !IB_FIVE.includes(bk), labelColor: IB_FIVE.includes(bk) ? null : 'var(--color-muted)', points: Object.entries(ser(bk, k)).filter(([y, v]) => v != null && +y >= y0).map(([y, v]) => [yrT(y), v / 1000]) })) })), null).node);
-  // ---- noninterest income of all insured banks (call reports)
-  const NI = [['ni_trd', 'Trading revenue'], ['ni_ib', 'Investment banking, advisory, brokerage and underwriting fees'], ['ni_fid', 'Fiduciary (trust and custody) income'],
-    ['ni_svc', 'Service charges on deposit accounts'], ['ni_srv', 'Loan servicing and securitization income'], ['ni_ins', 'Insurance commissions and underwriting'],
-    ['ni_oth', 'All other (card and other fees, net gains on asset sales)']];
-  root.append(...section('Noninterest income of all insured banks', 'Fee and trading income booked inside FDIC-insured banks, by source, every quarter. Most investment banking and much trading at the big groups happens in broker-dealer affiliates outside the bank, so these figures understate it; the figures above cover each whole group.'));
-  root.append(panels(3,
-    cell('Noninterest income, quarter', q('nonii'), { f: bn(1), chg: 'pct' }),
-    cell('Trading revenue, quarter', q('ni_trd'), { f: bn(1), chg: 'pct' }),
-    cell('Investment banking and brokerage fees, quarter', q('ni_ib'), { f: bn(2), chg: 'pct' })));
-  grid(root, ctx, [
-    { title: 'Noninterest income by source, $ billions a quarter', src: `${SRC.fdic} · Reported; "All other" is calculated as the remainder`, freq: 'q', yFmt: bn(0), tipFmt: bn(1), span: 2, tall: true, animate: true,
-      series: NI.map(([k, n], i) => ({ name: n, color: P[i], type: 'bar', stack: true, points: q(k) })) },
-    { title: 'Trading revenue, $ billions a quarter', src: SRC.fdic, freq: 'q', yFmt: bn(0), tipFmt: bn(1), animate: true, series: [{ name: 'Trading revenue', color: P[0], type: 'bar', points: q('ni_trd') }] },
-    { title: 'Investment banking, advisory, brokerage and underwriting fees, $ billions a quarter', src: SRC.fdic, freq: 'q', yFmt: bn(1), tipFmt: bn(2), animate: true, series: [{ name: 'IB and brokerage fees', color: P[1], type: 'bar', points: q('ni_ib') }] },
-  ]);
   // ---- definitions
   root.append(...section('Definitions and checks', null, bullet([
     'Each bank\'s figures come from the investment banking and markets tables in its 10-K or 20-F annual report on SEC EDGAR. Each report shows two or three years; when a later report restates a year, the restated figure is used.',
@@ -865,10 +934,11 @@ function ib(root, ctx) {
     'Morgan Stanley: Institutional Securities advisory, equity underwriting and fixed income underwriting; sales and trading is Equity and Fixed income net revenues.',
     'Bank of America: gross investment banking fees for the whole company, before self-led deal deductions; debt issuance includes loan syndication. Markets revenue includes net DVA.',
     'Citi: from 2023 the Banking segment\'s investment banking fees; earlier years as last reported before the 2023 to 2024 reorganisation, so the series breaks between 2022 and 2023.',
-    'Barclays: Investment Bank advisory, equity capital markets and debt capital markets income in pounds, from 2019 (earlier 20-Fs do not split it); FICC and Equities. Deutsche Bank: advisory, equity origination and debt origination in euros; fixed income and currencies, and equities sales and trading until it closed that business in 2019. Both are converted to dollars at the Fed\'s annual average exchange rate (H.10), so their dollar figures also move with the currency.',
+    'Barclays: Investment Bank advisory, equity capital markets and debt capital markets income in pounds, from 2019; before that its 20-F gives one "Banking fees" figure; FICC and Equities. Deutsche Bank: advisory, equity origination and debt origination in euros; fixed income and currencies, and equities sales and trading until it closed that business in 2019. Both are converted to dollars at the Fed\'s annual average exchange rate (H.10), so their dollar figures also move with the currency.',
     'Jefferies: fiscal years ending in November; advisory, equity and debt underwriting, and equities and fixed income capital markets revenue. Evercore: advisory fees and underwriting fees (not split into equity and debt).',
+    'UBS: M&A and corporate finance fees and underwriting fees from the group\'s fee income note, in dollars; equity and debt underwriting are separate until 2020.',
     `Cross-checks: JPMorgan's 2021 fees of ${bnM(2)(tot('JPM', 2021))} and Morgan Stanley's of ${bnM(2)(tot('MS', 2021))} match the totals in their 2021 earnings releases ($13.4 billion and $10.3 billion). Jefferies' ${yN} total of ${bnM(2)(tot('JEF', yN))} plus small other fees matches the total investment banking line in its 10-K.`,
-    `Left out: Wells Fargo, UBS and HSBC report investment banking fees without this split in their annual SEC filings. ${yN + 1} figures appear when the annual reports are filed, from late January to March.`,
+    `${yN + 1} figures appear when the annual reports are filed, from late January to March.`,
   ])));
   // ---- B5: a section label on the lead chart; B4: readings count up; B3: legend highlight
   root.querySelectorAll('.panel.hero-chart .panel-head h3').forEach((h3) => h3.before(h('span', { class: 'kicker' }, 'Banking · IB details')));

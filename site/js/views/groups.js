@@ -7,6 +7,7 @@ import { cover } from '../cover.js';
 import { renderScroll } from '../scrollstory.js';
 import { chapters, liveCells, LIVE_ALL, curveMove } from './overview.js';
 import { liveCurve, tenYear } from '../livecurve.js';
+import { yieldMoves } from './worldrates.js';
 import { GROUPS as SECTORS, GROUP_OF, shortIndustry } from './gdpind.js';
 
 const Y = 365.25 * 864e5;

@@ -42,7 +42,8 @@ UNCOVERED = [
     ('Stories', 'Household shares against later price growth, and the asset-fall calculator', 'calculated by this site; the inputs are Federal Reserve, OECD, BIS and BLS figures as published'),
     ('Banking', 'Deposit and loan betas', 'every analyst picks different dates and rates; the deposit cost, loan yield and Fed funds rate behind them are published or checked'),
     ('Banking', 'Card limits and balances per adult in today\'s dollars', 'no agency publishes them; they divide New York Fed totals by the BLS adult population and restate them with the CPI, all as published'),
-    ('Banking', 'Big-five fee shares', 'shares of five banks chosen by this site; each bank\'s fee total is checked'),
+    ('Banking', 'Typical (median) noninterest share by bank size, and any single bank\'s mix', 'calculated by this site from each bank\'s FDIC call report as published'),
+    ('Banking', 'Big-ten and big-five fee shares', 'shares of banks chosen by this site; each bank\'s fee total is checked'),
     ('World rates', 'Policy rate decisions added by hand', 'newer than the BIS file; each carries its source on the page and gives way to the BIS figure when it arrives'),
     ('Global markets', 'Lines rebased to 100', 'plain rescaling of prices; the price changes are checked'),
     ('Stories', 'Differences and extremes quoted in the text', 'taken from series on the site by code; the calculated series behind them (growth rates, spreads, state shares) are checked'),
@@ -420,6 +421,14 @@ def banking():
             ours = {y: v + (d['ecm'].get(y, 0) + d['dcm'].get(y, 0) or d['uw'].get(y, 0)) for y, v in d['adv'].items()}
             series('Banking', f'{b["ib"]["banks"][bk]["name"]}: investment banking fees (advisory + underwriting)', ours, {y: v for (c, y), v in tag.items() if c == cik}, 'The bank\'s own tagged total in its SEC filing', 2, 0.1, '$m', True, note='the tag covers the whole firm; the site shows the investment-banking division')
     yield ib
+
+    def income_mix():
+        import bankmix
+        g = J('bankmix.json')['groups']
+        for k in ('JPM', 'BAC', 'C', 'PNC', 'COF'):
+            rev = bankmix.tagged(bankmix.GROUPS[k][0], 'Revenues')
+            series('Banking', f'{g[k]["name"]}: net interest plus noninterest income', {str(y): i + n for y, i, n in g[k]['v']}, {str(y): v for y, v in rev.items()}, 'The bank\'s own tagged total revenue (SEC)', 2, 0.005, '$m', True)
+    yield income_mix
 
     def hpi():
         rows = list(csv.reader(io.StringIO(get('https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_state.csv').decode())))

@@ -2,6 +2,7 @@
 // Serves site/ locally, finds every page from the menu and each page's sub-tabs, and reports:
 //   - script errors, horizontal overflow, elements running off a phone screen
 //   - text boxes that overlap each other, text cut off without an ellipsis
+//   - charts side by side whose plots don't line up
 //   - broken values in text (NaN, undefined, null, Infinity, Invalid Date, [object ...])
 //   - the same reading (same label) showing different values on different pages
 //   - stale data: published quotes, the Treasury curve, market closes, each source's last update
@@ -79,6 +80,21 @@ function inspect(phone) {
       if ((x * y) / small > 0.35) out.overlaps.push(`"${a.t}" × "${b.t}"`);
     }
   }
+  // charts in the same row should start and end level when they are the same height
+  out.uneven = [];
+  for (const g of main.querySelectorAll('.panels')) {
+    const rows = new Map();
+    for (const p of g.children) {
+      const svg = p.querySelector(':scope > .chart > svg');
+      if (!svg || !vis(p)) continue;
+      const r = svg.getBoundingClientRect(), top = Math.round(p.getBoundingClientRect().top);
+      if (!rows.has(top)) rows.set(top, []);
+      rows.get(top).push({ t: p.querySelector('h3')?.textContent.trim().slice(0, 40), bottom: r.bottom, height: r.height });
+    }
+    for (const row of rows.values()) for (const x of row.slice(1)) {
+      if (Math.abs(x.height - row[0].height) < 2 && Math.abs(x.bottom - row[0].bottom) > 2) out.uneven.push(`"${row[0].t}" and "${x.t}" are ${Math.round(Math.abs(x.bottom - row[0].bottom))}px apart`);
+    }
+  }
   for (const c of main.querySelectorAll('.reading-cell')) {
     const label = c.querySelector('.label')?.textContent?.trim();
     const value = c.querySelector('.reading, .value')?.textContent?.trim();
@@ -147,6 +163,7 @@ async function staleness() {
       problems.push(...info.offscreen.slice(0, 5).map((x) => `off screen: ${x}`));
       problems.push(...info.overlaps.slice(0, 6).map((x) => `overlapping text: ${x}`));
       problems.push(...info.clipped.slice(0, 5).map((x) => `cut-off text: ${x}`));
+      problems.push(...info.uneven.slice(0, 5).map((x) => `charts not level: ${x}`));
       problems.push(...info.bad.slice(0, 5).map((x) => `broken value: ${x}`));
       const file = `${name}_${r.replace(/[^a-z0-9]+/gi, '_')}.png`;
       await page.screenshot({ path: path.join(OUT, 'shots', file), fullPage: true });

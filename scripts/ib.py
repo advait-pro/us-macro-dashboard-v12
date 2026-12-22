@@ -1,4 +1,4 @@
-"""Investment banking detail for the five largest US banks, read from their annual reports (10-K) on SEC EDGAR.
+"""Investment banking detail for ten large banks, read from their annual reports (10-K, 20-F) on SEC EDGAR.
 
 The split of investment banking fees into advisory, equity underwriting and debt underwriting, and markets
 revenue (fixed income and equities sales and trading), is not tagged in the banks' XBRL data, so it is read
@@ -25,7 +25,8 @@ SEC_UA = 'us-macro-dashboard research bot admin@example.org'  # SEC asks automat
 FIRST_FY = 2016
 BANKS = {'JPM': (19617, 'JPMorgan Chase'), 'GS': (886982, 'Goldman Sachs'), 'MS': (895421, 'Morgan Stanley'),
          'BAC': (70858, 'Bank of America'), 'C': (831001, 'Citigroup'),
-         'BCS': (312069, 'Barclays'), 'DB': (1159508, 'Deutsche Bank'), 'JEF': (96223, 'Jefferies'), 'EVR': (1360901, 'Evercore')}
+         'BCS': (312069, 'Barclays'), 'DB': (1159508, 'Deutsche Bank'), 'JEF': (96223, 'Jefferies'), 'EVR': (1360901, 'Evercore'),
+         'UBS': (1610520, 'UBS')}
 # reporting currency and the unit of the tables (values are stored in millions of that currency)
 CUR = {'BCS': 'GBP', 'DB': 'EUR'}
 THOUSANDS = {'JEF', 'EVR'}
@@ -90,6 +91,7 @@ def tables(text):
 ADV = re.compile(r'^(financial )?advisory( revenues| fees)?$', re.I)
 ECM = re.compile(r'^equity( underwriting| issuance| capital markets| origination)?( revenues)?( \(ecm\))?$', re.I)
 DCM = re.compile(r'^(debt|fixed income)( underwriting| issuance| capital markets| origination)?( revenues)?( \(dcm\))?(\(a\))?$', re.I)
+FEE = re.compile(r'^banking fees$', re.I)   # Barclays before 2019: one figure for all investment banking fees
 UW = re.compile(r'^underwriting fees$', re.I)
 FIC = re.compile(r'^(fixed income markets|ficc|fixed[- ]income, currenc(y|ies) and commodities( client execution)?|fixed income|fixed income, currency \(fic\) sales & trading|fixed income & currencies \(fic\)|sales & trading \(fic\))$', re.I)
 EQM = re.compile(r'^(equity markets|equities|equities client execution|equity|sales & trading \(equity\))$', re.I)
@@ -184,12 +186,39 @@ def parse(text, bank, T=None):
                     for k, p in VOL.items():
                         if p.match(lab) and k not in o and len(n) >= len(ys2): o[k] = _pick(n, ys2, g2)
                 found['vol'] = (ys2, o)
+    if bank == 'BCS' and 'ib' not in found:
+        for t in T:
+            r = next((n for lab, n in t if FEE.match(_clean(lab)) and len(n) >= 3), None)
+            if r:   # the report's year and the two before it; the caller supplies the year
+                found['fee'] = (['y0', 'y1', 'y2'], {'fee': r[:3]})
+                break
     out = {}
     div = 1000 if bank in THOUSANDS else 1
     for kind, (ys, o) in found.items():
         for k, vals in o.items():
             for y, v in zip(ys, vals):
                 out.setdefault(k, {})[str(y)] = round(v / div, 3) if kind != 'vol' else v
+    return out
+
+
+def ubs(cik, acc, fy):
+    """UBS's 20-F is about 30 MB, so its fee note is read from the small data page SEC makes for each note.
+    UBS split underwriting into equity and debt until 2020; since then it gives one figure (uw)."""
+    base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
+    out = {}
+    for r in re.findall(r'<Report[^>]*>.*?</Report>', sec_get(base + 'FilingSummary.xml').decode('utf-8', 'ignore'), re.S):
+        name, page = re.search(r'<ShortName>(.*?)</ShortName>', r), re.search(r'<HtmlFileName>(.*?)</HtmlFileName>', r)
+        if not (name and page and re.match(r'net fee and commission income \(detail', name.group(1), re.I)):
+            continue
+        # rows are read directly: footnotes in these pages are tables inside the table
+        text = sec_get(base + page.group(1)).decode('utf-8', 'ignore')
+        for lab, cells in re.findall(r'<a class="a"[^>]*>([^<]*)</a></td>(.*?)</tr>', text, re.S):
+            lab = H.unescape(lab).strip()
+            n = [v for v in (_num(re.sub(r'<[^>]+>', '', H.unescape(c)).strip()) for c in re.findall(r'<td class="num[p]?">(.*?)</td>', cells, re.S)) if v is not None]
+            k = ('uw' if re.match(r'(total )?underwriting fees', lab, re.I) else 'adv' if re.match(r'm&a and corporate finance', lab, re.I)
+                 else 'ecm' if re.search(r'equity underwriting', lab, re.I) else 'dcm' if re.search(r'debt underwriting', lab, re.I) else None)
+            if k and k not in out and len(n) >= 3:   # the first block is the group; later ones are its bank subsidiary
+                out[k] = {str(fy - i): v for i, v in enumerate(n[:3])}
     return out
 
 
@@ -229,7 +258,14 @@ def update(offline=False, fetch=None):
                 continue
             url = doc_url(cik, acc, doc)
             try:
-                got = parse(fetch(bank, rep[:4], url), bank)
+                if bank == 'UBS':
+                    if int(rep[:4]) < 2018:   # francs; the 2018 report restates 2016 and 2017 in dollars
+                        continue
+                    got = ubs(cik, acc, int(rep[:4]))
+                else:
+                    got = parse(fetch(bank, rep[:4], url), bank)
+                if 'fee' in got:
+                    got['fee'] = {str(int(rep[:4]) - i): got['fee'][f'y{i}'] for i in range(3)}
             except Exception as e:
                 log('Banking', f'IB {bank} 10-K {rep[:4]}', 'STALE', f'{type(e).__name__}: {e}')
                 continue
