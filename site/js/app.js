@@ -100,7 +100,7 @@ async function route() {
   if (cs && token === renderToken && !root.querySelector('.cover')) {
     try {
       const node = cover({ kicker: `${COVER_KICKER[view]}${subLabel ? ` · ${subLabel}` : ''}`, title: cs.title, sub: cs.sub, old: [], now: [], cap: null, scene: cs.scene, seed: cs.seed ?? (sub || view).length * 7 + 3 });
-      const at = subNav?.isConnected ? subNav : root.querySelector('.view-head');
+      const at = subNav?.isConnected ? subNav : root.querySelector('.subtabs') || root.querySelector('.view-head');
       if (at) at.after(node); else root.prepend(node);
     } catch (e) { console.error(e); }
   }

@@ -748,3 +748,10 @@ svg .band.chapter.active { opacity: .16; }
 .wmap-h { max-width: none; }
 .controls + .cover { margin-top: var(--space-md); }
 .table-wrap + .note, .panels + .note, .wmap-box + .note, .panels + .controls, .table-wrap + .controls, .note + .controls, .chip-row + .panels { margin-top: var(--space-sm); }
+
+/* Inventories: gap between stacked blocks, and a table cell that opens its own detail */
+.gap-top { margin-top: var(--space-md); }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--color-ink); text-align: left; text-decoration: underline; text-decoration-color: var(--color-muted); text-underline-offset: 3px; cursor: pointer; }
+.linkish:hover { text-decoration-color: currentColor; }
+.wide-cell { display: block; min-width: 250px; }
+.panel.spaced p + p { margin-top: var(--space-sm); }

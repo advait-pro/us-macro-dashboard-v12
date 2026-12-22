@@ -1082,6 +1082,10 @@ SOURCES = [
     ('Heatmap', 'Global markets heatmaps: Yahoo Finance daily closes for 75 large US stocks, 30 world stock indexes, the 11 Select Sector SPDR funds (with their volumes), 21 commodity futures and 19 currencies; shares outstanding from each company\'s latest SEC filing (EDGAR); the ICE dollar index; currency turnover from the New York Fed\'s North American FX Committee survey', 'https://www.newyorkfed.org/fxc/volumesurvey'),
     ('History', 'Stories: monthly history since 1990 of the FRED series above, plus the effective fed funds rate, NBER recession dates, Moody\'s Baa spread and the 10-year minus 2-year spread (FRED); the S&P 500 monthly close (Yahoo Finance, unofficial); EIA monthly crude oil production, imports and exports and marketed gas production; each state\'s share of the sum of state GDPs (BEA via FRED, calculated); US share prices since 1957 (OECD via FRED); and real home prices since 1970 (BIS via FRED)', 'https://fred.stlouisfed.org'),
     ('Outlook', 'Bank 2027 outlooks: compiled by hand from public summaries and press coverage of each bank\'s published outlook; links on the 2027 outlook tab', 'https://advait-pro.github.io/us-macro-mindmap/#outlook?s=houses'),
+    ('JODI', 'Joint Organisations Data Initiative: crude oil stocks by country, monthly', 'https://www.jodidata.org/oil/'),
+    ('USDA', 'US Department of Agriculture, Production, Supply and Distribution: world stocks, use and output of crops', 'https://apps.fas.usda.gov/psdonline/'),
+    ('USGS', 'US Geological Survey, Mineral Commodity Summaries: mine output, capacity and reserves by country', 'https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries'),
+    ('IMF prices', 'International Monetary Fund primary commodity prices, monthly, through FRED', 'https://www.imf.org/en/Research/commodity-prices'),
     ('PortWatch', 'IMF PortWatch: ships through chokepoints and calls at ports, from ship transponder signals. Source: International Monetary Fund', 'https://portwatch.imf.org'),
     ('UNCTAD', 'UNCTADstat: world fleet, shipping connectivity, time in port, container throughput and seaborne trade', 'https://unctadstat.unctad.org'),
     ('Freight rates', 'Shanghai Shipping Exchange: SCFI, CCFI, SCFIS, CTFI, CDFI and FDI, the readings shown without a login', 'https://en.sse.net.cn'),
@@ -1310,6 +1314,12 @@ def main():
             transport.build(a.offline, update_fred_ids, budget=100)
         except Exception as e:
             log('Transport', 'transport files', 'FAILED', f'{type(e).__name__}: {e}; last files kept')
+    if run('inventories'):
+        try:
+            import inventories
+            inventories.build(a.offline, update_fred_ids)
+        except Exception as e:
+            log('Inventories', 'inventories.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')
     if run('oil'):
         build_oil(a.offline)
     if run('checks') and not a.offline:

@@ -33,6 +33,8 @@ BUDGET = 300  # seconds; checks not started by then are listed as not run
 
 # numbers with no outside equivalent, and why
 UNCOVERED = [
+    ('Commodities', 'Stocks against usual, price against five years, and the link between them', 'the comparison is this site\'s own. The stocks, use and prices that go into it are checked'),
+    ('Commodities', 'Years of metal reserves', 'one USGS figure divided by another; USGS prints neither the ratio nor a second estimate'),
     ('Transport', 'Ships through chokepoints, weekly and four-week averages', 'sums of IMF PortWatch daily counts; no other free source counts the same ships. The sums are checked against PortWatch\'s own totals'),
     ('Transport', 'Tanker and dry bulk futures prices', 'calculated from the holdings of two funds; the exchanges\' own prices are licensed. The Gulf to China price is read against the Shanghai Shipping Exchange spot rate shown beside it'),
     ('Rates', 'Today\'s curve between the quoted maturities', 'an intraday estimate, replaced each evening by the Treasury\'s official figures'),
@@ -447,6 +449,48 @@ def banking():
     yield hpi
 
 
+def inventories():
+    I = J('inventories.json')
+
+    def energy_stocks():  # month-end weekly figures against the monthly statistics, a separate EIA survey
+        import zipfile
+        z = zipfile.ZipFile(io.BytesIO(C.http_get('https://www.eia.gov/opendata/bulk/STEO.zip', headers={'User-Agent': 'us-macro-dashboard research bot (+https://github.com/advait-pro/us-macro-dashboard-v12)'}, timeout=120)))
+        want = {'COSXPUS': 'crude', 'COSQPUS': 'spr', 'MGTSPUS': 'gasoline', 'DFPSPUS': 'distillate', 'NGWGPUS': 'gas'}
+        for ln in z.open(z.namelist()[0]):
+            m = re.match(rb'\{"series_id":"STEO\.(\w+)\.M"', ln)
+            k = want.get(m.group(1).decode()) if m else None
+            if not k:
+                continue
+            W = {}
+            for d, v in I['weekly'][k]:
+                W[dt.date.fromisoformat(d)] = v
+            A, B = {}, {}
+            cut = (dt.date.fromisoformat(I['steo']['published']).replace(day=1) - dt.timedelta(75)).strftime('%Y%m')  # older than this is measured, not estimated
+            for p, v in json.loads(ln)['data']:
+                if '202401' <= p <= cut and v not in ('NA', None):
+                    e = (dt.date(int(p[:4]), int(p[4:]), 28) + dt.timedelta(4)).replace(day=1) - dt.timedelta(1)
+                    lo, hi = max((d for d in W if d <= e), default=None), min((d for d in W if d >= e), default=None)
+                    if lo and hi:
+                        t = (e - lo).days / max(1, (hi - lo).days)
+                        A[p], B[p] = round(W[lo] + (W[hi] - W[lo]) * t, 1), float(v)
+            series('Commodities', f'US {k} stocks at month end', A, B, 'EIA monthly statistics', 2, 0.04, 'bn cu ft' if k == 'gas' else 'm barrels', True, n=6, note='Ours is read between two weekly surveys.')
+    yield energy_stocks
+
+    def crops():  # rebuild each world total from the other columns of the same table
+        import zipfile
+        T = {}
+        for f, names in (('grains_pulses', {'Wheat': 'wheat', 'Corn': 'corn'}), ('oilseeds', {'Oilseed, Soybean': 'soybeans'})):
+            z = zipfile.ZipFile(io.BytesIO(get(f'https://apps.fas.usda.gov/psdonline/downloads/psd_{f}_csv.zip', timeout=120)))
+            for r in csv.DictReader(io.TextIOWrapper(z.open(z.namelist()[0]), encoding='utf-8')):
+                k, sg = names.get(r['Commodity_Description']), {'Beginning Stocks': 1, 'Production': 1, 'Imports': 1, 'Exports': -1, 'Domestic Consumption': -1}.get(r['Attribute_Description'])
+                if k and sg and int(r['Market_Year']) >= 2016:
+                    T.setdefault(k, {}).setdefault(r['Market_Year'], 0)
+                    T[k][r['Market_Year']] += sg * float(r['Value'])
+        for k, y in T.items():
+            series('Commodities', f'World {k} left over at the end of the season', {str(q): v for q, v in zip(I['psd'][k]['years'], I['psd'][k]['s'])}, y, 'USDA PSD, rebuilt from opening stocks, crop, trade and use', 3, 0.002, 'k tonnes', True, n=8)
+    yield crops
+
+
 def transport():
     def calls():
         ck, L = J('transport-chokes.json'), {}
@@ -825,7 +869,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (energy, ()), (world_trade, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (energy, ()), (world_trade, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

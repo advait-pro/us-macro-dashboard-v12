@@ -3,6 +3,7 @@
 import { h } from '../charts.js';
 import { sectorMix } from './sectormix.js';
 import { worldRates } from './worldrates.js';
+import { inventories } from './inventories.js';
 import { load, T, fmt } from '../data.js';
 import { viewHead, section, failed, note, seg, control } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
@@ -57,6 +58,12 @@ export async function render(root, params, ctx) {
   root.append(head);
   if (sub === 'sectormix') { await sectorMix(root, params, setParam); return; }
   if (sub === 'rates') { await worldRates(root, params, ctx); return; }
+  if (sub === 'commodities') { // Commodities has two pages of its own, so it gets a row of tabs
+    const inv = params.get('t') === 'inventories';
+    root.append(h('nav', { class: 'subtabs', 'aria-label': 'Commodities' }, [['', 'Prices'], ['&t=inventories', 'Inventories and reserves']].map(([q, t]) =>
+      h('a', { href: `#markets?s=commodities${q}`, 'aria-current': !!q === inv ? 'page' : null }, t))));
+    if (inv) { head.querySelector('p').textContent = 'How much oil, gas, grain and metal the world holds in storage, how much more could be produced, how much is left in the ground, and how each has gone with the price.'; await inventories(root, params, ctx); return; }
+  }
   let mk;
   try {
     mk = await load('markets.json');
