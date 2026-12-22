@@ -5615,6 +5615,368 @@
     }
    ],
    "sources": "EIA (WTI crude, retail gasoline, crude oil production), BEA (GDP, consumer spending, business investment, investment in mining structures, saving rate), Federal Reserve (industrial production, dollar index), BLS (consumer prices, mining jobs), Moody's (corporate bond yields). Prices are monthly averages, and growth rates are calculated here from the published levels. The $700 estimate was made by Société Générale and reported by the press at the end of 2014."
+  },
+  {
+   "kind": "case",
+   "id": "few-jobs-low-unemployment",
+   "tab": "demographics",
+   "kicker": "Demographics",
+   "title": "Hardly any new jobs, and unemployment fell anyway",
+   "dek": "In the year to November 2006 America added {d:PAYEMS@2005-11..2006-11|mb1} jobs and unemployment fell by half a point. In the year to November 2026 it added {d:PAYEMS@2025-11..2026-11|mb1}, and unemployment fell by half a point again. The old rule of thumb for a healthy job market has stopped working. The reason has less to do with employers than with how many people there are to employ.",
+   "from": "2022-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{d:PAYEMS@2025-11..2026-11|k0}",
+     "label": "jobs added in the year to November 2026"
+    },
+    {
+     "value": "{d:UNRATE@2025-11..2026-11|pp1}",
+     "label": "change in the unemployment rate over the same year"
+    },
+    {
+     "value": "{d:CIVPART@2025-11..2026-11|pp1}",
+     "label": "change in the share of adults working or looking for work"
+    },
+    {
+     "value": "{v:LNS12300060@2026-11|pct1}",
+     "label": "of 25 to 54-year-olds with a job, against {v:LNS12300060@2025-11|pct1} a year before"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A number everyone learned to read",
+     "body": [
+      "On the first Friday of most months the government says how many jobs the economy added, and for decades people knew how to take it. Two hundred thousand was good. One hundred thousand was so-so. Fifty thousand meant trouble was coming.",
+      "By that yardstick the past two years look alarming. Employers added {d:PAYEMS@2022-11..2023-11|mb1} jobs in the year to November 2023. In the year to November 2025 they added {d:PAYEMS@2024-11..2025-11|k0}, and unemployment rose from {v:UNRATE@2024-11|pct1} to {v:UNRATE@2025-11|pct1}. The next year brought {d:PAYEMS@2025-11..2026-11|k0}, still very few. But unemployment went down, to {v:UNRATE@2026-11|pct1}."
+     ],
+     "chart": {
+      "title": "Job growth and unemployment",
+      "from": "2022-06",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "PAYEMS",
+        "name": "Jobs, % on a year earlier",
+        "fmt": "pct1",
+        "color": "var(--color-accent)",
+        "t": "yoy"
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2025-11",
+        "label": "Unemployment peaks"
+       }
+      ],
+      "caption": "Orange slides for three years and then runs along the bottom, not far above zero. Blue climbs while orange slides, as you would expect. The odd part is on the right, where blue comes down with hardly any help from orange.",
+      "link": [
+       "#economy",
+       "Economy: growth, jobs and prices"
+      ]
+     }
+    },
+    {
+     "title": "The bathtub",
+     "body": [
+      "Think of the job market as a bathtub. Unemployment is the water. New workers pour in at the top, from schools and from abroad. Jobs drain them out at the bottom. If the tap is running fast you need a big drain just to keep the level steady. If somebody turns the tap down, a small drain will do.",
+      "Economists call the size of that drain the breakeven rate: the number of new jobs a month that keeps unemployment where it is. In 2023 and 2024, when immigration was high, Federal Reserve researchers put it at roughly 155,000. For 2026 a Federal Reserve Board study says it could be close to zero, and the St. Louis Fed gives a range from about 15,000 to 87,000."
+     ],
+     "quote": "Fifty thousand jobs a month used to be a warning. Now it may be more than enough."
+    },
+    {
+     "title": "Who turned the tap",
+     "body": [
+      "Two things did, and one had been coming for decades. The baby boomers are retiring. The youngest of them turned 62 in 2026, old enough to claim Social Security. The share of adults working or looking for work was {v:CIVPART@2000-01|pct1} in January 2000 and {v:CIVPART@2026-11|pct1} in November 2026.",
+      "The other was sudden. Net immigration, which had supplied much of the growth in the workforce after the pandemic, fell very sharply in 2025 and 2026. Nobody knows the exact figure, which is why the estimates of the breakeven rate are so far apart."
+     ],
+     "chart": {
+      "title": "Everyone, and people in mid-career",
+      "from": "2022-06",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "CIVPART",
+        "name": "Share of all adults working or looking",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "LNS12300060",
+        "name": "Share of 25 to 54-year-olds with a job",
+        "fmt": "pct1",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2025-11",
+        "label": "Jobs turn"
+       }
+      ],
+      "caption": "Green covers people aged 25 to 54 and barely moves after 2023. Orange covers every adult and falls from late 2025. People in mid-career are working as much as ever. The decline comes from the older and younger ends of the population, and from there being more older people.",
+      "link": [
+       "#demographics",
+       "Demographics: who works, and who will"
+      ]
+     }
+    },
+    {
+     "title": "Is that good news?",
+     "body": [
+      "Partly. Few people are losing their jobs. New claims for unemployment benefit averaged {v:ICSA@2026-11|num0} a week in November 2026, down from {v:ICSA@2025-11|num0} a year earlier.",
+      "But unemployment can fall for two reasons. People find work, or they stop looking and aren't counted. In the past year the share of adults in the workforce dropped {d:CIVPART@2025-11..2026-11|pp1a}, so some of the improvement is of the second kind.",
+      "There is also a dog that hasn't barked. If workers were truly scarce, employers would be bidding for them. Average hourly pay was {v:CES0500000003:yoy@2026-11|pct1} higher than a year earlier in November, a slower rise than the {v:CES0500000003:yoy@2025-11|pct1} of the November before. Consumer prices were up {v:CPIAUCSL:yoy@2026-11|pct1}, so the average pay packet bought less."
+     ],
+     "chart": {
+      "title": "Pay and prices",
+      "from": "2022-06",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "CES0500000003",
+        "name": "Average hourly pay, % on a year earlier",
+        "fmt": "pct1",
+        "color": "var(--color-ok)",
+        "t": "yoy"
+       },
+       {
+        "id": "CPIAUCSL",
+        "name": "Consumer prices, % on a year earlier",
+        "fmt": "pct1",
+        "color": "var(--color-accent)",
+        "t": "yoy"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2026-04",
+        "label": "Prices overtake pay"
+       }
+      ],
+      "caption": "When green is above orange, pay is buying more. That was so from the middle of 2023. In 2026 green has kept drifting down while orange has turned up and crossed it.",
+      "link": [
+       "#economy",
+       "Economy: growth, jobs and prices"
+      ]
+     }
+    },
+    {
+     "title": "How to read the next jobs report",
+     "body": [
+      "First, expect minus signs. If the breakeven rate is near zero, a month of falling employment is almost as likely as a month of growth, with nothing wrong. It has happened several times since the start of 2025.",
+      "Second, watch the rates and not the counts. The unemployment rate and the share of 25 to 54-year-olds in work already allow for the size of the population. The headline number of jobs doesn't.",
+      "Third, remember what the tap was for. An economy grows by having more workers or by getting more out of each one. With the first of those nearly gone, everything depends on the second."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "With no new workers, growth has to come from productivity",
+     "body": "Federal Reserve Board economists argue that growth in the workforce could be close to zero from 2026, because of low immigration and ageing. Then the number of jobs needed to keep unemployment steady is near zero too, and any lasting growth in output has to come from producing more per worker.",
+     "cite": "Murray and Vidangos (2026), *Labor Force Growth, Breakeven Employment, and Potential GDP Growth*, FEDS Notes, Federal Reserve Board."
+    },
+    {
+     "title": "Ageing slows growth by more than the lost workers",
+     "body": "Comparing US states that aged at different speeds between 1980 and 2010, researchers find that a larger share of over-60s went with slower growth in output per person. Only about a third of that came from fewer people working. The rest was slower growth in productivity.",
+     "cite": "Maestas, Mullen and Powell (2023), *The Effect of Population Aging on Economic Growth, the Labor Force, and Productivity*, American Economic Journal: Macroeconomics."
+    },
+    {
+     "title": "Fewer new workers means fewer new firms",
+     "body": "The rate at which Americans start companies has been falling for decades. One study traces about half of that decline to slower growth in the labour supply since the late 1970s, most of it fixed long in advance by birth rates.",
+     "cite": "Karahan, Pugsley and Şahin (2024), *Demographic Origins of the Start-up Deficit*, American Economic Review."
+    }
+   ],
+   "sources": "BLS (payroll jobs, unemployment rate, labour force participation, employment of 25 to 54-year-olds, average hourly pay, consumer prices), Department of Labor (new claims for unemployment benefit, monthly average of weekly figures), Congressional Research Service, Federal Reserve Board and Federal Reserve Bank of St. Louis (breakeven job growth). Recent job counts will be revised. The jobs count comes from a survey of employers and the unemployment rate from a survey of households, so the two can disagree. The household figures are not adjusted for the yearly update to population estimates, which can shift them slightly each January."
+  },
+  {
+   "kind": "case",
+   "id": "oil-below-zero",
+   "tab": "oilgas",
+   "kicker": "Oil and gas",
+   "title": "The day they paid you to take the oil",
+   "dek": "On 20 April 2020 the benchmark price of American crude closed at minus $37.63 a barrel. Sellers were paying buyers to take it away. It is remembered as a freak, a glitch in a panicking market. It was also a price doing its job. It told an industry to stop, and the industry did, far faster than in any ordinary slump.",
+   "from": "2019-01",
+   "to": "2023-12",
+   "stats": [
+    {
+     "value": "${v:DCOILWTICO@2020-01|num0}",
+     "label": "average price of a barrel, January 2020"
+    },
+    {
+     "value": "{v:DCOILWTICO@2020-04|usd2}",
+     "label": "average in April 2020, the month that included the day below zero"
+    },
+    {
+     "value": "{pch:EIA_CRUDE_PROD@2020-03..2020-05|spct0}",
+     "label": "US crude output, March to May 2020"
+    },
+    {
+     "value": "{v:GASREGW@2020-04|usd2}",
+     "label": "a gallon of gasoline that April. It never got near zero"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Too much oil, all at once",
+     "body": [
+      "At the start of 2020 the United States was pumping {v:EIA_CRUDE_PROD@2020-01|mb1} barrels of crude a day, close to the most it ever had. Then two things went wrong in the same month. The pandemic grounded planes and emptied roads. And in early March Russia and Saudi Arabia fell out over how to respond, and the Saudis opened the taps.",
+      "The price had averaged ${v:DCOILWTICO@2020-01|num0} in January. In March it was ${v:DCOILWTICO@2020-03|num0}. On 12 April the big producers made peace and agreed to cut 9.7 million barrels a day, the largest cut ever arranged. It would not start until May."
+     ]
+    },
+    {
+     "title": "A contract with a delivery address",
+     "body": [
+      "To see how a price goes below zero, you have to know what was being sold. The famous American oil price is a futures contract. Most people who trade it never see any oil. But whoever still holds the contract when it expires has to take delivery of a thousand barrels for each one, by pipe, at Cushing, a small town in Oklahoma ringed with storage tanks.",
+      "The contract for May delivery expired on 21 April. Cushing's tanks could hold about 76 million barrels. They were not completely full, but the space that was left was widely reported to be rented already. On the 20th, holders who had nowhere to put any oil had one day to find someone who did. Few buyers were left. A barrel you can't store is not an asset. It is a disposal problem, and people pay to have those taken away."
+     ],
+     "chart": {
+      "title": "American and world oil prices",
+      "from": "2019-06",
+      "to": "2021-06",
+      "series": [
+       {
+        "id": "DCOILBRENTEU",
+        "name": "Brent, the world price, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DCOILWTICO",
+        "name": "WTI, the American price, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Below zero"
+       }
+      ],
+      "caption": "Monthly averages hide the single day below zero, so the lowest point here is about sixteen dollars. Notice that blue falls nearly as far. Brent is settled in cash and loaded on ships, so it never went negative, but the whole world had too much oil.",
+      "link": [
+       "#energy",
+       "Energy: oil and gas prices"
+      ]
+     },
+     "quote": "Oil is only worth something if you have somewhere to put it."
+    },
+    {
+     "title": "An industry hits the off switch",
+     "body": [
+      "Oil wells are not usually turned off. The costly part is drilling. After that a well is cheap to run, so owners keep pumping even at poor prices. In the slump that began in 2014 it took well over a year for American output to fall by a tenth.",
+      "In 2020 it fell from {v:EIA_CRUDE_PROD@2020-03|mb1} barrels a day in March to {v:EIA_CRUDE_PROD@2020-05|mb1} in May. That is {pch:EIA_CRUDE_PROD@2020-03..2020-05|pct0a} in two months, a drop of about three million barrels a day. Companies closed working wells, because with refineries cutting back and tanks filling up there was no one to send the oil to."
+     ],
+     "chart": {
+      "title": "The price and the output of American crude",
+      "from": "2019-06",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "EIA_CRUDE_PROD",
+        "name": "US crude output, million barrels a day",
+        "fmt": "num1",
+        "color": "var(--color-ok)",
+        "scale": 0.001
+       },
+       {
+        "id": "DCOILWTICO",
+        "name": "WTI crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Below zero"
+       },
+       {
+        "at": "2022-03",
+        "label": "Ukraine"
+       }
+      ],
+      "caption": "Green drops by a quarter within weeks of the crash. Then compare the two recoveries. Orange is back at its old level by early 2021 and above $100 in 2022. Green takes until the second half of 2023.",
+      "link": [
+       "#oilgas",
+       "Oil and gas: production and trade"
+      ]
+     }
+    },
+    {
+     "title": "Nobody gave you free gasoline",
+     "body": [
+      "If oil was worth less than nothing, why wasn't gasoline? Because the price below zero was for one kind of delivery, in one town, on one day. The contract for June was still above twenty dollars. And a gallon carries refining, transport and fuel taxes whatever the crude costs.",
+      "Gasoline averaged {v:GASREGW@2020-04|usd2} in April 2020, down from {v:GASREGW@2020-01|usd2} in January. By the following spring it was above that January price."
+     ],
+     "chart": {
+      "title": "Crude oil and gasoline through 2020",
+      "from": "2019-06",
+      "to": "2021-06",
+      "series": [
+       {
+        "id": "DCOILWTICO",
+        "name": "WTI crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "GASREGW",
+        "name": "Regular gasoline, $ a gallon",
+        "fmt": "usd2",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Below zero"
+       }
+      ],
+      "caption": "Blue loses more than two-thirds of its value in three months. Orange loses a little over a quarter. Both are back to where they began by early 2021.",
+      "link": [
+       "#energy",
+       "Energy: oil and gas prices"
+      ]
+     }
+    },
+    {
+     "title": "What it left behind",
+     "body": [
+      "The price was positive again the next day and averaged ${v:DCOILWTICO@2020-06|num0} by June. The effect on the industry lasted longer. Investors had now sat through two crashes in six years, and many wanted their money back and not another round of drilling.",
+      "When oil averaged ${v:DCOILWTICO@2022-06|num0} in June 2022, American output was {v:EIA_CRUDE_PROD@2022-06|mb1} barrels a day, still below where it had been before the pandemic. It didn't pass its old monthly record of {max:EIA_CRUDE_PROD@2019-01..2020-03|mb1} until {maxd:EIA_CRUDE_PROD@2023-08..2023-08}. In September 2026 it was {v:EIA_CRUDE_PROD@2026-09|mb1}."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A storage squeeze can break a price",
+     "body": "One study puts the blame on a popular trade: buy oil now, store it, and sell it later at a higher price. So many people did it that spare tank space at Cushing ran out. The authors tested the common claim that a big oil fund for small investors was the cause and found its trades had little effect.",
+     "cite": "Fernandez-Perez, Fuertes and Miffre (2023), *The Negative Pricing of the May 2020 WTI Contract*, The Energy Journal."
+    },
+    {
+     "title": "A broken benchmark does real damage",
+     "body": "Others give more weight to traders who held unusually large positions in the expiring contract and could not take delivery. They also find that producers far from Cushing, who were paid according to its price, cut output in response. The two studies put the weight in different places, and the regulator's own report did not name one.",
+     "cite": "Gilje, Ready, Roussanov and Taillard (2026), *When Benchmarks Fail: The Causes and Consequences of Negative Oil Prices*, NBER Working Paper."
+    },
+    {
+     "title": "Oil supply normally answers price slowly, through drilling",
+     "body": "A study of American wells finds that companies respond to price mostly by drilling more or fewer new ones, not by adjusting old ones. Shale made the total response many times larger, but it still takes much longer than a month or three. That is what made the spring of 2020 so unusual.",
+     "cite": "Newell and Prest (2019), *The Unconventional Oil Supply Boom: Aggregate Price Response from Microdata*, The Energy Journal."
+    }
+   ],
+   "sources": "EIA (WTI and Brent spot prices, US crude output, retail gasoline, storage at Cushing), Commodity Futures Trading Commission (interim staff report on 20 April 2020), CME Group (settlement price and contract terms), OPEC (April 2020 agreement). Prices in the charts are monthly averages of daily figures, calculated here."
   }
  ]
 }
