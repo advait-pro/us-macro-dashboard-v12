@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-22T16:21+00:00 UTC. 276 numbers compared: 151 with an independent source, 121 with the publisher's own figure, 4 recalculated. 0 outside tolerance, 1 not run.
+Run 2026-12-22T16:46+00:00 UTC. 279 numbers compared: 151 with an independent source, 121 with the publisher's own figure, 7 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -15,6 +15,7 @@ None.
 - Commodities: Stocks against usual, price against five years, and the link between them. the comparison is this site's own. The stocks, use and prices that go into it are checked
 - Commodities: Years of oil, gas, coal and metal reserves. one USGS or EIA figure divided by another; they print neither the ratio nor a second estimate
 - Transport: Ships through chokepoints, weekly and four-week averages. sums of IMF PortWatch daily counts; no other free source counts the same ships. The sums are checked against PortWatch's own totals
+- Transport: Length of each sea route and the days it takes. calculated along a published shipping-lane network at an example speed; real distances depend on the ports and the path taken
 - Transport: Tanker and dry bulk futures prices. calculated from the holdings of two funds; the exchanges' own prices are licensed. The Gulf to China price is read against the Shanghai Shipping Exchange spot rate shown beside it
 - Rates: Today's curve between the quoted maturities. an intraday estimate, replaced each evening by the Treasury's official figures
 - Liquidity: Net liquidity (Fed assets less Treasury cash and reverse repo). a market convention; no agency publishes it. The three inputs are Fed and Treasury figures as published
@@ -31,6 +32,7 @@ None.
 - Global markets: Lines rebased to 100. plain rescaling of prices; the price changes are checked
 - Stories: Differences and extremes quoted in the text. taken from series on the site by code; the calculated series behind them (growth rates, spreads, state shares) are checked
 - Global trade: Balance with a single partner. sellers and buyers record different countries for goods that pass through, so official balances differ too; exports, imports and their sum are checked
+- 2027 outlook: Scorecard: which past forecasts count as right. the margins are this site's own. Every forecast links to its source, and each outcome is a published figure or a yearly average of daily closes
 - 2027 outlook: Medians of bank forecasts, by country and for commodities. a plain median of the published figures listed in the table below each one, every one linked to its source; no agency publishes the same median
 - States: Budget balance and debt as % of state GDP. no agency publishes the ratio by state; tax receipts and state GDP, two of its inputs, are checked
 
@@ -208,71 +210,71 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 99.2615 | 100.0 | % of Fed rate | NZD 2025-12-22 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | S&P 500: level at the start of the 3 months change | 7764.9458 | 7764.64 | points | 2026-09-22 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | S&P 500: level at the start of the 6 months change | 7365.1587 | 7365.46 | points | 2026-06-23 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | S&P 500: level at the start of the 12 months change | 6878.6299 | 6878.49 | points | 2025-12-22 | SP500 via FRED (index owner) | 2 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 99.262 | 100.0 | % of Fed rate | NZD 2025-12-22 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | S&P 500: level at the start of the 3 months change | 7764.329 | 7764.64 | points | 2026-09-22 | SP500 via FRED (index owner) | 2 | ok |
+| Global markets | S&P 500: level at the start of the 6 months change | 7365.3745 | 7365.46 | points | 2026-06-23 | SP500 via FRED (index owner) | 2 | ok |
+| Global markets | S&P 500: level at the start of the 12 months change | 6878.6085 | 6878.49 | points | 2025-12-22 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | Nikkei 225: level at the start of the 3 months change | 65021.4414 | 65018.95 | points | 2026-09-18 | NIKKEI225 via FRED (index owner) | 2 | ok |
 | Global markets | Nikkei 225: level at the start of the 6 months change | 72357.5079 | 72353.96 | points | 2026-06-22 | NIKKEI225 via FRED (index owner) | 2 | ok |
 | Global markets | Nikkei 225: level at the start of the 12 months change | 49507.4617 | 49507.21 | points | 2025-12-19 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nasdaq Composite: level at the start of the 3 months change | 27244.6881 | 27244.28 | points | 2026-09-22 | NASDAQCOM via FRED (index owner) | 2 | ok |
-| Global markets | Nasdaq Composite: level at the start of the 6 months change | 25586.6591 | 25587.04 | points | 2026-06-23 | NASDAQCOM via FRED (index owner) | 2 | ok |
-| Global markets | Nasdaq Composite: level at the start of the 12 months change | 23428.5728 | 23428.83 | points | 2025-12-22 | NASDAQCOM via FRED (index owner) | 2 | ok |
-| Global markets | Apple: market value against its reported public float | 4976.9 | 3253.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Alphabet: market value against its reported public float | 3559.5 | 1900.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Microsoft: market value against its reported public float | 3411.1 | 3600.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Nvidia: market value against its reported public float | 3269.8 | 4000.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Amazon: market value against its reported public float | 2935.9 | 2118.1 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Meta: market value against its reported public float | 1876.3 | 1600.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Broadcom: market value against its reported public float | 1839.0 | 939.2 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Tesla: market value against its reported public float | 1540.9 | 892.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Eli Lilly: market value against its reported public float | 1240.8 | 807.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Walmart: market value against its reported public float | 965.0 | 391.7 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | JPMorgan Chase: market value against its reported public float | 815.1 | 794.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Visa: market value against its reported public float | 756.8 | 601.1 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Johnson & Johnson: market value against its reported public float | 614.6 | 367.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Mastercard: market value against its reported public float | 581.9 | 505.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Cisco: market value against its reported public float | 514.3 | 247.5 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | AbbVie: market value against its reported public float | 509.4 | 325.1 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Palantir: market value against its reported public float | 496.3 | 299.3 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Costco: market value against its reported public float | 461.4 | 475.2 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Nasdaq Composite: level at the start of the 3 months change | 27244.0637 | 27244.28 | points | 2026-09-22 | NASDAQCOM via FRED (index owner) | 2 | ok |
+| Global markets | Nasdaq Composite: level at the start of the 6 months change | 25586.5656 | 25587.04 | points | 2026-06-23 | NASDAQCOM via FRED (index owner) | 2 | ok |
+| Global markets | Nasdaq Composite: level at the start of the 12 months change | 23429.0142 | 23428.83 | points | 2025-12-22 | NASDAQCOM via FRED (index owner) | 2 | ok |
+| Global markets | Apple: market value against its reported public float | 4961.4 | 3253.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Alphabet: market value against its reported public float | 3546.7 | 1900.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Microsoft: market value against its reported public float | 3395.0 | 3600.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Nvidia: market value against its reported public float | 3248.9 | 4000.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Amazon: market value against its reported public float | 2933.3 | 2118.1 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Meta: market value against its reported public float | 1870.3 | 1600.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Broadcom: market value against its reported public float | 1829.5 | 939.2 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Tesla: market value against its reported public float | 1539.3 | 892.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Eli Lilly: market value against its reported public float | 1242.0 | 807.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Walmart: market value against its reported public float | 967.4 | 391.7 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | JPMorgan Chase: market value against its reported public float | 814.5 | 794.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Visa: market value against its reported public float | 757.0 | 601.1 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Johnson & Johnson: market value against its reported public float | 615.1 | 367.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Mastercard: market value against its reported public float | 582.2 | 505.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Cisco: market value against its reported public float | 510.7 | 247.5 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | AbbVie: market value against its reported public float | 510.3 | 325.1 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Palantir: market value against its reported public float | 492.9 | 299.3 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Costco: market value against its reported public float | 462.5 | 475.2 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Chevron: market value against its reported public float | 409.5 | 247.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Procter & Gamble: market value against its reported public float | 402.8 | 333.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Coca-Cola: market value against its reported public float | 399.4 | 300.6 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Oracle: market value against its reported public float | 371.1 | 346.8 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | GE Aerospace: market value against its reported public float | 360.3 | 270.2 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Merck: market value against its reported public float | 337.5 | 198.1 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Home Depot: market value against its reported public float | 326.6 | 371.8 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Bank of America: market value against its reported public float | 321.9 | 351.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | UnitedHealth: market value against its reported public float | 310.5 | 281.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Philip Morris: market value against its reported public float | 283.4 | 283.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | RTX: market value against its reported public float | 278.2 | 195.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | IBM: market value against its reported public float | 267.4 | 274.5 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Morgan Stanley: market value against its reported public float | 262.1 | 218.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Caterpillar: market value against its reported public float | 261.6 | 180.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Netflix: market value against its reported public float | 260.7 | 565.7 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Wells Fargo: market value against its reported public float | 235.5 | 257.3 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Linde: market value against its reported public float | 230.6 | 220.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Disney: market value against its reported public float | 224.6 | 176.6 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Verizon: market value against its reported public float | 208.4 | 182.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | American Express: market value against its reported public float | 201.1 | 221.8 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | McDonald's: market value against its reported public float | 200.7 | 208.5 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | PepsiCo: market value against its reported public float | 188.0 | 179.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Abbott: market value against its reported public float | 184.7 | 232.2 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | T-Mobile US: market value against its reported public float | 178.0 | 112.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Procter & Gamble: market value against its reported public float | 404.6 | 333.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Coca-Cola: market value against its reported public float | 400.7 | 300.6 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Oracle: market value against its reported public float | 368.6 | 346.8 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | GE Aerospace: market value against its reported public float | 358.6 | 270.2 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Merck: market value against its reported public float | 337.0 | 198.1 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Home Depot: market value against its reported public float | 327.1 | 371.8 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Bank of America: market value against its reported public float | 321.3 | 351.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | UnitedHealth: market value against its reported public float | 308.9 | 281.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Philip Morris: market value against its reported public float | 284.1 | 283.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | RTX: market value against its reported public float | 277.5 | 195.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | IBM: market value against its reported public float | 266.5 | 274.5 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Caterpillar: market value against its reported public float | 261.2 | 180.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Morgan Stanley: market value against its reported public float | 261.1 | 218.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Netflix: market value against its reported public float | 260.3 | 565.7 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Wells Fargo: market value against its reported public float | 235.0 | 257.3 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Linde: market value against its reported public float | 230.1 | 220.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Disney: market value against its reported public float | 225.4 | 176.6 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Verizon: market value against its reported public float | 208.7 | 182.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | American Express: market value against its reported public float | 200.8 | 221.8 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | McDonald's: market value against its reported public float | 200.5 | 208.5 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | PepsiCo: market value against its reported public float | 188.6 | 179.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Abbott: market value against its reported public float | 185.1 | 232.2 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | T-Mobile US: market value against its reported public float | 177.7 | 112.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | NextEra Energy: market value against its reported public float | 174.3 | 142.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | ConocoPhillips: market value against its reported public float | 161.6 | 112.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | AT&T: market value against its reported public float | 160.3 | 207.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Intuitive Surgical: market value against its reported public float | 149.7 | 193.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Boeing: market value against its reported public float | 127.5 | 158.3 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Uber: market value against its reported public float | 124.7 | 187.6 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Lowe's: market value against its reported public float | 120.7 | 126.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Booking: market value against its reported public float | 113.9 | 187.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Honeywell: market value against its reported public float | 72.6 | 145.3 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.0095 | 58.18 | $ | 2025-12-22 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.068 | 62.22 | $ | 2025-12-22 | EIA spot price | 1 | ok |
-| Global markets | Natural gas: price a year ago | 3.9648 | 3.67 | $ | 2025-12-22 | EIA spot price | 1 | ok |
-| Global markets | Cocoa: price a year ago | 5838.8721 | 5814.8569 | $/tonne | 2025-12-22 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | ConocoPhillips: market value against its reported public float | 161.3 | 112.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | AT&T: market value against its reported public float | 160.0 | 207.0 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Intuitive Surgical: market value against its reported public float | 149.2 | 193.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Boeing: market value against its reported public float | 127.1 | 158.3 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Uber: market value against its reported public float | 124.4 | 187.6 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Lowe's: market value against its reported public float | 120.9 | 126.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Booking: market value against its reported public float | 113.3 | 187.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Honeywell: market value against its reported public float | 72.7 | 145.3 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.0081 | 58.18 | $ | 2025-12-22 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.0697 | 62.22 | $ | 2025-12-22 | EIA spot price | 1 | ok |
+| Global markets | Natural gas: price a year ago | 3.965 | 3.67 | $ | 2025-12-22 | EIA spot price | 1 | ok |
+| Global markets | Cocoa: price a year ago | 5839.0549 | 5814.8569 | $/tonne | 2025-12-22 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
