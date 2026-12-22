@@ -5271,6 +5271,350 @@
     }
    ],
    "sources": "BLS (consumer price indexes for used cars and trucks, new vehicles, all items, and all items less food and energy, seasonally adjusted), Federal Reserve (industrial production of motor vehicles and parts). The June 2021 share is as reported from the BLS release of 13 July 2021. Yearly and total percentage changes are calculated from the published indexes, so they can differ slightly from the unadjusted headline rates."
+  },
+  {
+   "kind": "case",
+   "id": "nevada-house-of-cards",
+   "tab": "states",
+   "kicker": "States",
+   "title": "Nevada built houses for the people who came to build houses",
+   "dek": "For nine years Nevada's place in the American economy grew faster than any state's except Wyoming's. Then it shrank faster than any other state's for eight. The casinos were there before, during and after. What came and went was a building trade so large that it had become its own best customer. Nearly twenty years on, Nevada is only now getting back to where it was in {maxd:NV_GDP_SHARE@1997-01..2006-01|yr}.",
+   "from": "1997-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "{pch:NV_GDP_SHARE@1997-01..2006-01|spct0}",
+     "label": "change in Nevada's share of US GDP, 1997 to 2006"
+    },
+    {
+     "value": "{pch:NV_GDP_SHARE@2006-01..2014-01|spct0}",
+     "label": "change from 2006 to 2014, the worst of any state"
+    },
+    {
+     "value": "{pch:HOUST@2006-01..2009-04|spct0}",
+     "label": "US homes started, January 2006 to April 2009"
+    },
+    {
+     "value": "{pch:NV_GDP_SHARE@2014-01..2025-01|spct0}",
+     "label": "change from 2014 to 2025, which brings it back to about its 2006 level"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The fastest state in America",
+     "body": [
+      "In the 1990s and early 2000s Nevada was the state everyone was moving to. Up to 2005 it had led the country in population growth for nineteen years in a row. Las Vegas had jobs, sunshine, no state income tax and, by Californian standards, very cheap houses.",
+      "The economy grew with it. Nevada produced {v:NV_GDP_SHARE@1997-01|pct2} of US GDP in 1997 and {v:NV_GDP_SHARE@2006-01|pct2} in 2006. Those are small numbers, but it is hard for a state to move them at all. California, over the same nine years, went from {v:CA_GDP_SHARE@1997-01|pct1} to {v:CA_GDP_SHARE@2006-01|pct1}, a rise of {pch:CA_GDP_SHARE@1997-01..2006-01|pct0}. Nevada's rose {pch:NV_GDP_SHARE@1997-01..2006-01|pct0}."
+     ]
+    },
+    {
+     "title": "A machine that fed itself",
+     "body": [
+      "New people need houses. Houses need builders. Builders are new people, and they need houses too. By 2006 more than one Nevada job in ten was in construction, about twice the national share. Add the estate agents, lenders and furniture shops, and a good part of the state was making a living from its own growth.",
+      "Something similar was going on in Arizona and Florida, and across the country in a milder form. American builders started homes at a yearly pace of {v:HOUST@2006-01|mb1} in January 2006. In Las Vegas, land that was cheap in 2000 became a thing to bet on."
+     ],
+     "chart": {
+      "title": "Nevada's share of the economy and US home building",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "NV_GDP_SHARE",
+        "name": "Nevada's share of US GDP, %",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "HOUST",
+        "name": "US homes started, thousands a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2006-01",
+        "label": "Both peak"
+       },
+       {
+        "at": "2014-01",
+        "label": "Nevada's low"
+       }
+      ],
+      "caption": "Orange follows blue up, over the top in 2006, and down. Blue touches bottom in 2009 and starts to mend. Orange keeps falling for five more years.",
+      "link": [
+       "#states",
+       "States: the map of the US economy"
+      ]
+     },
+     "quote": "Growth was not just what Nevada had. It was what Nevada made."
+    },
+    {
+     "title": "The machine runs in reverse",
+     "body": [
+      "Home building across the country fell from that pace of {v:HOUST@2006-01|mb1} a year to {v:HOUST@2009-04|k0} in April 2009. National home prices fell {pch:CSUSHPINSA@2006-07..2012-01|pct0a} between July 2006 and January 2012. In Las Vegas they fell by more than 60 per cent.",
+      "Every link that had pushed up now pulled down. Building stopped, builders lost their jobs, and fewer people had a reason to come. Nevada lost about two-thirds of its construction jobs in six years. Tourists cut back at the same moment, which took jobs from the hotels. The unemployment rate passed 13 per cent in 2010, the highest in the country, and Nevada led the nation in foreclosures as well.",
+      "Its share of US GDP went from {v:NV_GDP_SHARE@2006-01|pct2} in 2006 to {v:NV_GDP_SHARE@2010-01|pct2} in 2010 and {v:NV_GDP_SHARE@2014-01|pct2} in 2014. Michigan had a worse time up to 2010. No state had a worse time over the full eight years."
+     ]
+    },
+    {
+     "title": "Three boom states, three recoveries",
+     "body": [
+      "Arizona and Florida had been through the same thing, so they make a fair comparison. Arizona's share of the economy passed its old peak in 2020. Florida's did in 2021. Nevada's came close in 2019, at {v:NV_GDP_SHARE@2019-01|pct2}, and then the pandemic emptied the casinos. It fell to {v:NV_GDP_SHARE@2020-01|pct2} while Arizona's rose.",
+      "Nevada has recovered since, and strongly. By 2025 it was back to {v:NV_GDP_SHARE@2025-01|pct2}, level with 2006 to the nearest hundredth. But Florida stood {pch:FL_GDP_SHARE@2006-01..2025-01|pct0} above its 2006 level by then and Arizona {pch:AZ_GDP_SHARE@2006-01..2025-01|pct0} above."
+     ],
+     "chart": {
+      "title": "Nevada, Arizona and Florida after the boom",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "NV_GDP_SHARE",
+        "name": "Nevada, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "AZ_GDP_SHARE",
+        "name": "Arizona, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "FL_GDP_SHARE",
+        "name": "Florida, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2006-01",
+        "label": "Housing peak"
+       },
+       {
+        "at": "2020-01",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Florida is much bigger, so it has its own axis on the right. Look at where each line ends compared with its hump around 2006. Green and blue finish well above. Orange finishes level with it. In 2020 orange dips while the others climb.",
+      "link": [
+       "#states",
+       "States: the map of the US economy"
+      ]
+     }
+    },
+    {
+     "title": "What shares can and can't tell you",
+     "body": [
+      "None of this means Nevada is poorer than it was. In dollars its economy has more than doubled since 2006, and after inflation it passed its old peak around 2017. It has far more people and far more jobs. A share only says how a state is doing against the others.",
+      "It is a useful reminder, though, of what to ask about any fast-growing place. How much of the work is there because of something the place sells to the rest of the world, and how much because more people keep arriving? Nevada had a real export in its casinos and hotels. It was the other part that broke."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Plenty of land doesn't prevent a bubble",
+     "body": "In theory prices shouldn't soar where building is easy, because new houses soak up the demand. Yet some of the biggest booms of 2000 to 2006 were in just such places. One explanation is that spare land is itself something to speculate in, so it draws in the optimists.",
+     "cite": "Nathanson and Zwick (2018), *Arrested Development: Theory and Evidence of Supply-Side Speculation in the Housing Market*, Journal of Finance."
+    },
+    {
+     "title": "When home values fall, local shops lose jobs too",
+     "body": "Comparing US counties, researchers found that places where households lost the most housing wealth lost the most jobs in businesses that serve local customers. The pattern was not explained by how much each county depended on construction. Falling house prices hit the restaurant as well as the building site.",
+     "cite": "Mian and Sufi (2014), *What Explains the 2007–2009 Drop in Employment?*, Econometrica."
+    },
+    {
+     "title": "A boom can cost young people an education",
+     "body": "Good jobs during the housing boom drew some young people away from college, mostly from two-year courses. When the bust came enrolment recovered, but many of those who had skipped it never went back. The cost of a boom can outlast the boom.",
+     "cite": "Charles, Hurst and Notowidigdo (2018), *Housing Booms and Busts, Labor Market Opportunities, and College Attendance*, American Economic Review."
+    }
+   ],
+   "sources": "BEA (state GDP in current dollars), Census Bureau (homes started, state population), S&P Cotality Case-Shiller (home prices, not seasonally adjusted; the Las Vegas fall is from August 2006 to March 2012), BLS (Nevada construction jobs and unemployment). Each state's share is of the total of the 50 states and DC, calculated here; shares are yearly and dated to January. Homes started are monthly figures at a yearly rate."
+  },
+  {
+   "kind": "case",
+   "id": "oil-crash-no-boom",
+   "tab": "energy",
+   "kicker": "Energy",
+   "title": "Oil fell by two-thirds. Where was the boom?",
+   "dek": "Between the summer of 2014 and early 2016 the price of oil collapsed. Gasoline went below $2 a gallon. For Americans it was like a tax cut that Congress never had to vote for, and the economy was supposed to take off. For a few months it seemed to. Then growth faded. The money was real, and people did spend it. What the hopeful forecasts missed was the half of the oil business that sells.",
+   "from": "2013-01",
+   "to": "2017-12",
+   "stats": [
+    {
+     "value": "{pch:DCOILWTICO@2014-06..2016-02|spct0}",
+     "label": "price of US crude oil, June 2014 to February 2016"
+    },
+    {
+     "value": "{pch:GASREGW@2014-06..2016-02|spct0}",
+     "label": "price of a gallon of gasoline, same months"
+    },
+    {
+     "value": "{v:GDPC1:yoy@2015-01|pct1}",
+     "label": "US growth over the year to early 2015"
+    },
+    {
+     "value": "{v:GDPC1:yoy@2016-04|pct1}",
+     "label": "growth over the year to spring 2016"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A present from the oil market",
+     "body": [
+      "In June 2014 a barrel of American crude averaged ${v:DCOILWTICO@2014-06|num0}. Shale drillers were adding supply faster than the world wanted it, growth in China and Europe was weakening, and in November OPEC decided not to cut its own output. By January 2015 the price was ${v:DCOILWTICO@2015-01|num0}. A year after that it was ${v:DCOILWTICO@2016-01|num0}.",
+      "Drivers noticed at once. Gasoline went from {v:GASREGW@2014-06|usd2} to {v:GASREGW@2016-02|usd2}. One bank reckoned that cheaper fuel would leave the average household $700 better off in 2015. The old rule said that dear oil brings recessions and cheap oil brings good times, so many forecasters raised their numbers for the year."
+     ],
+     "chart": {
+      "title": "Crude oil and gasoline",
+      "from": "2013-01",
+      "to": "2017-12",
+      "series": [
+       {
+        "id": "DCOILWTICO",
+        "name": "WTI crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "GASREGW",
+        "name": "Regular gasoline, $ a gallon",
+        "fmt": "usd2",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2014-11",
+        "label": "OPEC doesn't cut"
+       }
+      ],
+      "caption": "Most of the fall comes in a few months, from September 2014 to January 2015. A second leg down follows in late 2015. Orange falls less than blue, because a gallon also includes refining, transport and taxes.",
+      "link": [
+       "#energy",
+       "Energy: oil and gas prices"
+      ]
+     }
+    },
+    {
+     "title": "The boost was real",
+     "body": [
+      "It took a while to show. At first people seemed to be saving the money. The saving rate rose from {v:PSAVERT@2014-08|pct1} in August 2014 to {v:PSAVERT@2015-02|pct1} in February 2015.",
+      "But consumers were spending more. After inflation, their spending in February 2015 was {v:PCEC96:yoy@2015-02|pct1} higher than a year earlier, up from {v:PCEC96:yoy@2014-02|pct1} the February before. Car sales reached a yearly pace of {v:TOTALSA@2015-07|num1} million in July. If the story ended with the household, the forecasters would have been right."
+     ]
+    },
+    {
+     "title": "The other side of the ledger",
+     "body": [
+      "People think of America as a country that buys oil. It is also one of the biggest producers in the world, and shale had made it a much bigger one. Output had gone from {v:EIA_CRUDE_PROD@2008-06|mb1} barrels a day in June 2008 to {v:EIA_CRUDE_PROD@2014-06|mb1} in June 2014, and that growth took wells, steel, trucks, sand and a lot of workers.",
+      "Drilling collapsed soon after the price did. Investment in wells and mines dropped by about two-thirds between late 2014 and the middle of 2016, and the industry shed about a quarter of a million jobs. The damage travelled to places that had never seen an oil well: steel mills, railways, makers of pumps and trucks. Total business investment, which had been growing {v:PNFIC1:yoy@2014-07|pct1} a year, was growing {v:PNFIC1:yoy@2015-10|pct1} by the end of 2015."
+     ],
+     "chart": {
+      "title": "Consumers sped up. Businesses hit the brakes.",
+      "from": "2013-01",
+      "to": "2017-12",
+      "series": [
+       {
+        "id": "PCEC96",
+        "name": "Consumer spending, % on a year earlier",
+        "fmt": "pct1",
+        "color": "var(--color-ok)",
+        "t": "yoy"
+       },
+       {
+        "id": "PNFIC1",
+        "name": "Business investment, % on a year earlier",
+        "fmt": "pct1",
+        "color": "var(--color-accent)",
+        "t": "yoy"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2014-06",
+        "label": "Oil peaks"
+       },
+       {
+        "at": "2016-02",
+        "label": "Oil bottoms"
+       }
+      ],
+      "caption": "Both are after inflation. Green rises a little after oil peaks and then settles back. Orange falls from above nine per cent to less than one. Consumer spending is about five times as big, so a small rise in green can roughly balance a big fall in orange.",
+      "link": [
+       "#economy",
+       "Economy: growth, jobs and prices"
+      ]
+     },
+     "quote": "America is both the customer and the shop. Cheaper oil moved money from one pocket to the other."
+    },
+    {
+     "title": "A slump you could miss",
+     "body": [
+      "Factories, mines and power plants together were making {pch:INDPRO@2014-12..2016-03|pct0a} less in March 2016 than in December 2014. That is unusual outside a recession. Oil was not the only cause. The dollar had risen sharply, by {pch:DTWEXBGS@2014-06..2016-01|pct0} between June 2014 and January 2016, which hurt exporters.",
+      "Lenders got nervous as well. The extra interest that middling companies paid over the government went from {v:BAA10Y@2014-06|num1} points in June 2014 to {v:BAA10Y@2016-02|num1} in February 2016. The economy as a whole kept growing and kept adding jobs, so most people never knew there had been a slump. Growth just drifted down, from {v:GDPC1:yoy@2015-01|pct1} to {v:GDPC1:yoy@2016-04|pct1}."
+     ],
+     "chart": {
+      "title": "Oil and industry",
+      "from": "2013-01",
+      "to": "2017-12",
+      "series": [
+       {
+        "id": "INDPRO",
+        "name": "US industrial output, index",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DCOILWTICO",
+        "name": "WTI crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2014-12",
+        "label": "Output peaks"
+       }
+      ],
+      "caption": "Orange starts to fall a few months after blue does. It levels off in 2016, once oil stops falling, and doesn't get back to its old level within this chart.",
+      "link": [
+       "#economy",
+       "Economy: growth, jobs and prices"
+      ]
+     }
+    },
+    {
+     "title": "The film, run backwards",
+     "body": [
+      "If cheap oil doesn't bring a boom, does dear oil bring a bust? 2026 has been a test. Crude went from ${v:DCOILWTICO@2025-12|num0} in December 2025 to ${v:DCOILWTICO@2026-05|num0} in May, and gasoline from {v:GASREGW@2025-12|usd2} to {v:GASREGW@2026-05|usd2}.",
+      "Households felt it. Inflation rose from {v:CPIAUCSL:yoy@2025-12|pct1} to {v:CPIAUCSL:yoy@2026-05|pct1}, and the saving rate slipped from {v:PSAVERT@2025-12|pct1} to {v:PSAVERT@2026-05|pct1}. Yet the economy was {v:GDPC1:yoy@2026-07|pct1} bigger in the third quarter than a year before.",
+      "One thing hasn't followed the script. When oil was dear before 2014, American output climbed fast. This time it has barely moved. It was {v:EIA_CRUDE_PROD@2025-12|mb1} barrels a day in December 2025 and {v:EIA_CRUDE_PROD@2026-09|mb1} in September. So the shop is earning more on what it already sells, and the customer is paying for it. Who gains and who loses is a different question from how fast the total grows, and for most families it is the one that matters."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "The gains and losses roughly cancelled",
+     "body": "The best-known study of this episode finds that cheaper gasoline did lift consumer spending, but that the plunge in oil investment took almost all of it away again. The net effect on growth was close to zero. The authors found the response after the oil price fall of 1986 was not very different.",
+     "cite": "Baumeister and Kilian (2016), *Lower Oil Prices and the U.S. Economy: Is This Time Different?*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "People do spend what they save at the pump",
+     "body": "Using records of card and bank transactions from 2013 to 2016, researchers compared people who bought a lot of gasoline with people who bought little. They estimate that, on average, almost all of a lasting saving on fuel was spent on other things.",
+     "cite": "Gelman, Gorodnichenko, Kariv, Koustas, Shapiro, Silverman and Tadelis (2023), *The Response of Consumer Spending to Changes in Gasoline Prices*, American Economic Journal: Macroeconomics."
+    },
+    {
+     "title": "Shale answers to price, old wells don't",
+     "body": "A study of more than 16,000 wells in North Dakota finds that output from shale wells goes up and down with the oil price, while output from conventional wells hardly responds. That makes a price fall bite faster at home than it used to. How large the response is varies from well to well and company to company.",
+     "cite": "Bjørnland, Nordvik and Rohrer (2021), *Supply Flexibility in the Shale Patch: Evidence from North Dakota*, Journal of Applied Econometrics."
+    }
+   ],
+   "sources": "EIA (WTI crude, retail gasoline, crude oil production), BEA (GDP, consumer spending, business investment, investment in mining structures, saving rate), Federal Reserve (industrial production, dollar index), BLS (consumer prices, mining jobs), Moody's (corporate bond yields). Prices are monthly averages, and growth rates are calculated here from the published levels. The $700 estimate was made by Société Générale and reported by the press at the end of 2014."
   }
  ]
 }
