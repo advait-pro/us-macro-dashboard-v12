@@ -3,6 +3,7 @@ import { h } from '../charts.js';
 import { load, S, yoy, last, fmt } from '../data.js';
 import { viewHead, section, failed, panel, panels, note, readingCell } from '../ui.js';
 import { dotRows } from '../bars.js';
+import { tenYear } from '../livecurve.js';
 
 export const SUBS = [['glance', 'At a glance'], ['matrix', 'Side by side'], ['houses', 'Bank by bank']];
 
@@ -25,7 +26,7 @@ function nowValues(live, m) {
   const g = S(m, 'GDPC1');
   const u = last(S(m, 'DFEDTARU'))?.[1], l = last(S(m, 'DFEDTARL'))?.[1];
   return {
-    spx: q('spx'), ust10: q('ust10y') ?? lp('DGS10'), ffr: u != null && l != null ? (u + l) / 2 : null,
+    spx: q('spx'), ust10: tenYear(m, live), ffr: u != null && l != null ? (u + l) / 2 : null,
     gdp: g.length > 4 ? (g[g.length - 1][1] / g[g.length - 5][1] - 1) * 100 : null,
     infl: last(yoy(S(m, 'PCEPILFE')))?.[1] ?? null, unemp: lp('UNRATE'),
     gold: null, brent: q('brent') ?? lp('DCOILBRENTEU'), wti: q('wti') ?? lp('DCOILWTICO'),

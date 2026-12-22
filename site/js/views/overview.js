@@ -4,7 +4,7 @@ import { load, S, last, yoy, change, at, fmt, T, percentile } from '../data.js';
 import { section, readingCell, table, failed, loading, note } from '../ui.js';
 import { netLiquidity } from './liquidity.js';
 import { renderScroll } from '../scrollstory.js';
-import { liveCurve } from '../livecurve.js';
+import { liveCurve, tenYear } from '../livecurve.js';
 
 const LIVE = [
   ['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['ndx', 'Nasdaq-100', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)],
@@ -175,7 +175,7 @@ export function chapters(m, f, live, sep, outlook) {
     chart: { series: [{ name: 'Fed funds, upper bound', color: 'var(--color-accent)', points: tu }, { name: '2-year Treasury', color: 'var(--series-1)', points: S(m, 'DGS2') }], freq: 'd', yFmt: (v) => `${v.toFixed(0)}%`, x0: x5 } });
 
   // bonds: how the curve moved over three, six and twelve months
-  const y10 = live?.quotes?.ust10y?.price ?? L('DGS10')?.[1];
+  const y10 = tenYear(m, live);
   const ser = TID.map((id) => S(m, id));
   const lc = liveCurve(m, live);
   const tEnd = lc ? T(lc.date) : last(ser[7])?.[0];

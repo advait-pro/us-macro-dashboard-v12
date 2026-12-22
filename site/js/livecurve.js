@@ -7,6 +7,12 @@ export const TENORS = [['DGS1MO', '1M', 1 / 12], ['DGS3MO', '3M', 0.25], ['DGS6M
   ['DGS5', '5Y', 5], ['DGS7', '7Y', 7], ['DGS10', '10Y', 10], ['DGS20', '20Y', 20], ['DGS30', '30Y', 30]];
 const QUOTED = { '3M': 'ust13w', '2Y': 'ust2y', '5Y': 'ust5y', '10Y': 'ust10y', '30Y': 'ust30y' };
 
+// The 10-year yield now: the live quote until the Treasury has published that day's official close, then the close.
+export function tenYear(m, live) {
+  const q = live?.quotes?.ust10y, close = last(S(m, 'DGS10'));
+  return q?.price != null && (!close || !q.time || q.time.slice(0, 10) > iso(close[0])) ? q.price : close?.[1] ?? null;
+}
+
 // -> { date, time, values: {'1M': v, ...}, quoted: ['3M', ...] }, or null when the official close is already as new
 export function liveCurve(m, live) {
   const q = live?.quotes || {}, day = q.ust10y?.time?.slice(0, 10), close = last(S(m, 'DGS10'));

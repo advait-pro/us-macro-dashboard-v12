@@ -6,7 +6,7 @@ import { viewHead, section, table, note, failed } from '../ui.js';
 import { cover } from '../cover.js';
 import { renderScroll } from '../scrollstory.js';
 import { chapters, liveCells, LIVE_ALL, curveMove } from './overview.js';
-import { liveCurve } from '../livecurve.js';
+import { liveCurve, tenYear } from '../livecurve.js';
 import { GROUPS as SECTORS, GROUP_OF, shortIndustry } from './gdpind.js';
 
 const Y = 365.25 * 864e5;
@@ -137,7 +137,7 @@ export const econhome = { async render(root) {
 // ---------------------------------------------------------------- US markets
 export const usmarkets = { async render(root, params, ctx) {
   const [{ m, live, pick }, mk, sm] = await Promise.all([shared(['Bonds', 'The Fed', 'Money', 'Energy']), get('markets.json'), get('sector_mix.json')]);
-  const y10 = live?.quotes?.ust10y?.price ?? last(S(m, 'DGS10'))[1], spx = live?.quotes?.spx?.price;
+  const y10 = tenYear(m, live), spx = live?.quotes?.spx?.price;
   page(root, { title: 'US markets', intro: 'Bonds, credit, the Fed, money, stocks and energy: what each market is saying, and why it matters.', scene: 'curveroad', kicker: 'US markets · Overview',
     head: ['What US markets ', 'are saying'], sub: `The 10-year Treasury yields ${pc(y10, 2)}${spx ? ` and the S&P 500 is at ${fmt.num(spx)}` : ''}. Scroll for the story, written from the latest data.` });
   liveRow(root, ctx, live, ['spx', 'ndx', 'vix', 'ust10y', 'ust5y', 'dxy', 'wti', 'ng']);
