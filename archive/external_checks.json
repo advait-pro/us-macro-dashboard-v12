@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-21T23:10+00:00",
+"generated": "2026-12-22T00:07+00:00",
 "counts": {
 "checked": 254,
 "independent": 143,
@@ -2180,9 +2180,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 98.8273,
+"ours": 98.825,
 "theirs": 100.0,
-"gap": -1.1727,
+"gap": -1.175,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -3048,30 +3048,30 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 56.659,
+"ours": 56.6602,
 "theirs": 56.8,
-"gap": -0.141,
+"gap": -0.1398,
 "tol": 6.816,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
 "asof": "2025-12-19",
 "unit": "$",
-"note": "futures against spot; 2026-12-21"
+"note": "futures against spot; 2026-12-22"
 },
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.4716,
+"ours": 60.4703,
 "theirs": 61.35,
-"gap": -0.8784,
+"gap": -0.8797,
 "tol": 7.362,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
 "asof": "2025-12-19",
 "unit": "$",
-"note": "futures against spot; 2026-12-21"
+"note": "futures against spot; 2026-12-22"
 },
 {
 "area": "Global markets",
@@ -3085,7 +3085,7 @@
 "status": "ok",
 "asof": "2025-12-19",
 "unit": "$",
-"note": "futures against spot; 2026-12-21"
+"note": "futures against spot; 2026-12-22"
 },
 {
 "area": "Global markets",
