@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-23T03:55+00:00 UTC. 279 numbers compared: 151 with an independent source, 121 with the publisher's own figure, 7 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-23T04:51+00:00 UTC. 298 numbers compared: 161 with an independent source, 123 with the publisher's own figure, 14 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -34,6 +34,10 @@ None.
 - Global trade: Balance with a single partner. sellers and buyers record different countries for goods that pass through, so official balances differ too; exports, imports and their sum are checked
 - 2027 outlook: Scorecard: which past forecasts count as right. the margins are this site's own. Every forecast links to its source, and each outcome is a published figure or a yearly average of daily closes
 - 2027 outlook: Medians of bank forecasts, by country and for commodities. a plain median of the published figures shown in the charts below, every one linked to its source; no agency publishes the same median
+- UK: Mortgage and business loan rates over gilts. calculated here from Bank of England monthly rates and the monthly average of its daily gilt yields; no agency publishes the gap
+- UK: Share of jobs, taxes and spending by nation and region, per person and as % of GDP. the Office for National Statistics publishes the amounts, not these shares; that the regions add up to the UK totals is checked
+- UK: What each industry added to growth. growth times share, an approximation labelled as such on the page
+- Front page: Counts and rankings of countries in the text. sorted by code from the IMF and central bank figures shown in the chart next to the text
 - States: Budget balance and debt as % of state GDP. no agency publishes the ratio by state; tax receipts and state GDP, two of its inputs, are checked
 
 ## All checks
@@ -214,9 +218,9 @@ None.
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
 | Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.9279 | 100.0 | % of Fed rate | BRL 2025-12-23 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | S&P 500: level at the start of the 3 months change | 7764.5305 | 7764.64 | points | 2026-09-22 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | S&P 500: level at the start of the 6 months change | 7365.2073 | 7365.46 | points | 2026-06-23 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | S&P 500: level at the start of the 12 months change | 6878.5318 | 6878.49 | points | 2025-12-22 | SP500 via FRED (index owner) | 2 | ok |
+| Global markets | S&P 500: level at the start of the 3 months change | 7764.5642 | 7764.7 | points | 2026-09-21 | SP500 via FRED (index owner) | 2 | ok |
+| Global markets | S&P 500: level at the start of the 6 months change | 7472.4555 | 7472.79 | points | 2026-06-22 | SP500 via FRED (index owner) | 2 | ok |
+| Global markets | S&P 500: level at the start of the 12 months change | 6834.5206 | 6834.5 | points | 2025-12-19 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | Nikkei 225: level at the start of the 3 months change | 65021.4414 | 65018.95 | points | 2026-09-18 | NIKKEI225 via FRED (index owner) | 2 | ok |
 | Global markets | Nikkei 225: level at the start of the 6 months change | 72357.5079 | 72353.96 | points | 2026-06-22 | NIKKEI225 via FRED (index owner) | 2 | ok |
 | Global markets | Nikkei 225: level at the start of the 12 months change | 49507.4617 | 49507.21 | points | 2025-12-19 | NIKKEI225 via FRED (index owner) | 2 | ok |
@@ -274,9 +278,9 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 121.0 | 126.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.9 | 145.3 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.0091 | 58.18 | $ | 2025-12-22 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.009 | 58.18 | $ | 2025-12-22 | EIA spot price | 1 | ok |
 | Global markets | Brent crude: price a year ago | 62.0683 | 62.22 | $ | 2025-12-22 | EIA spot price | 1 | ok |
-| Global markets | Natural gas: price a year ago | 3.9648 | 3.67 | $ | 2025-12-22 | EIA spot price | 1 | ok |
+| Global markets | Natural gas: price a year ago | 3.965 | 3.67 | $ | 2025-12-22 | EIA spot price | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5839.1858 | 5814.8569 | $/tonne | 2025-12-22 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
@@ -320,3 +324,22 @@ None.
 | Global trade | US goods imports, 2025: product groups added up | 3414.514 | 3414.5 | $bn | 2025 | Census Bureau, total over all countries | 2 | ok |
 | Global trade | US goods imports, 2025: Mexico | 534.314 | 534.31 | $bn | 2025 | Census Bureau, total for the country | 2 | ok |
 | Global trade | World goods trade | 22885.0 | 24656.2176 | $bn | 2024 | World Bank, merchandise exports (from the WTO) | 1 | ok |
+| UK | Services share of exports, by year | 57.1991 | 57.2911 | pts | 2025 | World Bank (IMF balance of payments) | 1 | ok |
+| UK | Current account, % of GDP by year | -3.5202 | -3 | pts | 2025 | IMF World Economic Outlook | 1 | ok |
+| UK | Current account, % of GDP by quarter | -4.0504 | -4.1 | pts | 2024-10-01 | Office for National Statistics, published ratio | 2 | ok |
+| UK | Real GDP growth, by year | 0.4436 | 0.4 | pts | 2023 | IMF World Economic Outlook | 1 | ok |
+| UK | CPI inflation, yearly average | 7.3833 | 7.3 | pts | 2023 | IMF World Economic Outlook | 1 | ok |
+| UK | Unemployment rate, yearly average | 4.85 | 4.9 | pts | 2025 | IMF World Economic Outlook | 1 | ok |
+| UK | 10-year gilt yield, monthly average | 4.5484 | 4.451 | pts | 2026-01-01 | OECD via FRED (par yield; the site shows the zero-coupon one) | 1 | ok |
+| UK | Borrowing by financial year | 135.911 | 135.92 | £bn | 2023-24 | recomputed as spending minus receipts | 3 | ok |
+| UK | Monthly borrowing | -31.67 | -31.67 | £bn | 2026-01-01 | recomputed as current deficit plus net investment | 3 | ok |
+| UK | Borrowing, 2025-26 | 130.69 | 149.77 | £bn | 2025-26 | Office for Budget Responsibility, 2026-10 | 1 | ok |
+| UK | GDP of the 12 nations and regions, summed | 2858.867 | 2884.006 | £bn | 2024 | Office for National Statistics, UK total in the same release | 2 | ok |
+| UK | Receipts of the 12 nations and regions, summed | 1138.796 | 1138.796 | £bn | 2025 | Office for National Statistics, UK total | 3 | ok |
+| UK | Spending of the 12 nations and regions, summed | 1290.563 | 1290.561 | £bn | 2025 | Office for National Statistics, UK total | 3 | ok |
+| UK | Population | 69.4839 | 69.502 | million | 2025 | World Bank | 1 | ok |
+| UK | Population of the 12 nations and regions, summed | 69.4839 | 69.4839 | million | 2025 | Office for National Statistics, UK total | 3 | ok |
+| UK | Industry shares, summed | 100.01 | 100 | % | 2024 | must be 100 | 3 | ok |
+| UK | House prices, change on a year | 2.2434 | 2.1696 | pts | 2025-11-01 | recomputed from the UK House Price Index | 3 | ok |
+| Front page | GDP of Japan, $bn | 4207.63 | 4190.0082 | $bn | 2024 | World Bank | 1 | ok |
+| Front page | GDP of the United States, $bn | 30861.3 | 30769.7 | $bn | 2025 | World Bank | 1 | ok |
