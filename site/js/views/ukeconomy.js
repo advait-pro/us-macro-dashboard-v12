@@ -165,7 +165,7 @@ function pages(u, tr) {
           chart('New housing orders, 2024 = 100', ONS, 'q', (v) => v.toFixed(0), [line('Orders to build homes', s('NEWORDH'))]),
         ]],
         ['Prices and financing', '', [
-          chart('House prices, year over year', `${ONS}, HM Land Registry`, 'm', P1, [line('UK average', yoy(pts(u.hpi?.price?.UK))), line('London', yoy(pts(u.hpi?.price?.LON)), C.accent)], { zero: true }),
+          chart('House prices, year over year', `${ONS}, HM Land Registry`, 'm', P1, [line('UK average', pts(u.hpi?.change?.UK)), line('London', pts(u.hpi?.change?.LON), C.accent)], { zero: true }),
           chart('Rents, year over year', ONS, 'm', P1, [line('Rents in the CPI', s('RENTY'))]),
           chart('Mortgage rates and the five-year gilt', BOE, 'd', P1, [line('Two-year fix', s('MORT2'), C.accent), line('Five-year fix', s('MORT5')), line('Five-year gilt', s('SPOT5'), C.s3), line('Rate paid on all mortgages', s('MORTALL'), C.ref)], { span: true, tipFmt: pct(2) }),
         ]],
@@ -251,11 +251,11 @@ function serviceTable(root, u) {
 
 function houseTable(root, u) {
   const names = { LON: 'London', SE: 'South East', EE: 'East of England', SW: 'South West', WM: 'West Midlands', EM: 'East Midlands', NW: 'North West', WAL: 'Wales', YH: 'Yorkshire and the Humber', NI: 'Northern Ireland', SCO: 'Scotland', NE: 'North East' };
-  const rows = Object.keys(names).filter((c) => u.hpi?.price?.[c]).map((c) => { const p = u.hpi.price[c], n = p.length; return { label: names[c], v: p[n - 1][1] / 1000, y: (p[n - 1][1] / p[n - 13][1] - 1) * 100 }; }).sort((a, b) => b.v - a.v);
+  const rows = Object.keys(names).filter((c) => u.hpi?.price?.[c]).map((c) => { const p = u.hpi.price[c], n = p.length; return { label: names[c], v: p[n - 1][1] / 1000, y: last(u.hpi.change?.[c] || [])?.[1] ?? (p[n - 1][1] / p[n - 13][1] - 1) * 100 }; }).sort((a, b) => b.v - a.v);
   if (!rows.length) return;
   const p = panel(`Average house price by nation and region, ${fmt.month(T(last(u.hpi.price.UK)[0]))}`, `${ONS}, HM Land Registry`, { cls: 'span-all' });
   dotRows(p.body, { rows: rows.map((r) => ({ label: r.label, v: r.v, note: `${r.y >= 0 ? 'up' : 'down'} ${Math.abs(r.y).toFixed(1)}% on a year` })), fmt: (v) => `£${v.toFixed(0)}K`, label: 'House prices by region', refs: [{ v: last(u.hpi.price.UK)[1] / 1000, label: 'UK' }] });
-  root.append(...section('Around the country', '', panels(1, p.node)));
+  root.append(...section('Around the country', 'Northern Ireland is measured once a quarter; its figure is the latest quarter\'s.', panels(1, p.node)));
 }
 
 // ---- GDP by industry ----

@@ -931,8 +931,8 @@ def united_kingdom():
                 cur[d] = cur.get(d, 0) - v / 1000
         series('UK', 'Monthly borrowing', {d: -v / 1000 for d, v in S['PSNB'].items()}, cur, 'recomputed as current deficit plus net investment', 3, 0.02, '£bn', n=24)
         fc = pub['forecasts']['psnb']
-        fd = max(d for d in fc if '2025-26' in fc[d])
-        add('UK', 'Borrowing, 2025-26', pub['actual']['psnb']['2025-26'], fc[fd]['2025-26'], f'Office for Budget Responsibility, {fd[:7]}', 1, 0.16, '£bn', '2025-26', rel=True, note='the OBR figure is older; the outturn has been revised since')
+        fd = max(d for d in fc if '2025-26' in fc[d] and d < '2026-04')  # the October 2026 row of the OBR file repeats 2024-25 in this cell
+        add('UK', 'Borrowing, 2025-26', pub['actual']['psnb']['2025-26'], fc[fd]['2025-26'], f'Office for Budget Responsibility, {fd[:7]}', 1, 0.05, '£bn', '2025-26', rel=True, note='the forecast made in the last weeks of the year')
     yield borrowing
 
     def regions():
@@ -950,6 +950,11 @@ def united_kingdom():
         if wp.get(py):
             add('UK', 'Population', p['UK']['pop'] / 1e6, wp[py] / 1e6, 'World Bank', 1, 0.006, 'million', py, rel=True)
         add('UK', 'Population of the 12 nations and regions, summed', sum(p[c]['pop'] for c in R) / 1e6, p['UK']['pop'] / 1e6, 'Office for National Statistics, UK total', 3, 0.0001, 'million', py, rel=True)
+        fl = reg['flows']
+        for k, q, n in (('births', 'births', 'Births'), ('international_net', 'intl', 'Net migration from abroad'), ('internal_net', 'internal', 'Net moves within the UK')):
+            # the English regions are added up from local authorities; the same release prints each region's own total
+            worst = max(R, key=lambda c: abs(fl.get(c, {}).get(k, {}).get(py, 1e9) - p[c][q]))
+            add('UK', f'{n}, the region furthest from the published total', fl.get(worst, {}).get(k, {}).get(py, 1e9) / 1000, p[worst][q] / 1000, 'Office for National Statistics, regional table', 3, 0.001, 'thousand', f'{py}, {worst}')
         wt = u['gva']['weight']
         y = max(wt['K'])
         add('UK', 'Industry shares, summed', sum(wt[c].get(y, 0) for c in wt if c != 'TOTAL') / 10, 100, 'must be 100', 3, 0.1, '%', y)

@@ -212,7 +212,7 @@ def part(name, fn, days=0):
 
 
 def iso(ser):
-    return [[d.isoformat(), C.clean(ser[d], 1 if abs(ser[d]) >= 1000 else 3)] for d in sorted(ser) if ser[d] is not None]
+    return [[d.isoformat(), C.clean(ser[d], 1 if abs(ser[d]) >= 1000 else 3 if abs(ser[d]) >= 10 else 4)] for d in sorted(ser) if ser[d] is not None]
 
 
 # ---- series ----
@@ -305,11 +305,11 @@ def col(rows, key, c, conv=month_of):
 def f_hpi():
     w = book(ons_file(IN + '/datasets/ukhousepriceindexmonthlypricestatistics'))
     out = {}
-    for sh, k in (('1', 'index'), ('2', 'price')):
+    for sh, k in (('1', 'index'), ('2', 'price'), ('3', 'change')):  # the official annual change: Northern Ireland is quarterly and carried forward, so its own prices cannot give it
         R = list(w[sh].iter_rows(values_only=True))
         i = next(i for i, r in enumerate(R) if any('London' == str(v).strip() for v in r))
         for c, name in enumerate(R[i]):
-            n = re.sub(r'\[.*', '', str(name or '')).strip().lower()
+            n = re.sub(r'\[.*', '', str(name or ''), flags=re.S).strip().lower()
             code = {'united kingdom': 'UK', 'uk': 'UK', 'england': 'ENG', 'east': 'EE', 'yorkshire and the humber': 'YH'}.get(n) or next((x[2] for x in NATIONS if x[3].lower() == n), None)
             if code:
                 out.setdefault(k, {})[code] = col(R[i + 1:], 0, c)
@@ -515,11 +515,13 @@ def f_people():
 
 
 def f_flows():
-    """Births, deaths and migration by year for the UK, from the detailed mid-year estimates."""
+    """Births, deaths and migration by year, from the detailed mid-year estimates. The file gives the UK and its nations;
+    the English regions are the sum of their local authorities, so moves inside a region cancel out."""
     page = 'peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/populationestimatesforukenglandandwalesscotlandandnorthernireland'
     b = C.http_get(f'{ONS}/{page}', headers=PLAIN, timeout=60).decode('utf-8', 'replace')
     u = re.findall(r'href="(/file\?uri=[^"]+myebtables[^"]+\.xlsx)"', b)
-    R = book(C.http_get(ONS + html.unescape(u[0]) if u else f'{ONS}/file?uri=/{page}/mid2011tomid2025/myebtablesuk20112025.xlsx', headers=PLAIN, timeout=240), 'MYEB5')
+    w = book(C.http_get(ONS + html.unescape(u[0]) if u else f'{ONS}/file?uri=/{page}/mid2011tomid2025/myebtablesuk20112025.xlsx', headers=PLAIN, timeout=240))
+    R = list(w['MYEB5'].iter_rows(values_only=True))
     i = next(i for i, r in enumerate(R) if r[0] == 'Code')
     out = {}
     for r in R[i + 1:]:
@@ -529,6 +531,26 @@ def f_flows():
                 m = re.match(r'^(births|deaths|internal_net|international_in|international_out|international_net|population)_(\d{4})$', str(h or ''))
                 if m and num(v) is not None:
                     o.setdefault(m[1], {})[m[2]] = num(v)
+    region = {}
+    for k, (gss, _, c, _) in enumerate(NATIONS[:9]):
+        for r in nomis('NM_2002_1', geography=f'{2013265921 + k}TYPE424', date='latest', gender=0, c_age=200, measures=20100, select='geography_code'):
+            region[r['GEOGRAPHY_CODE']] = c
+    R = list(w['MYEB3'].iter_rows(values_only=True))
+    i = next(i for i, r in enumerate(R) if str(r[0]).lower().startswith('ladcode'))
+    seen = set()
+    for r in R[i + 1:]:
+        c = region.get(r[0])
+        if not c:
+            continue
+        seen.add(r[0])
+        for h, v in zip(R[i], r):
+            m = re.match(r'^(births|deaths|internal_net|international_in|international_out|international_net|population)_(\d{4})$', str(h or ''))
+            if m and num(v) is not None:
+                b = out.setdefault(c, {}).setdefault(m[1], {})
+                b[m[2]] = b.get(m[2], 0) + num(v)
+    eng = sum(out[x[2]]['population'][max(out['UK']['population'])] for x in NATIONS)
+    if abs(eng - out['UK']['population'][max(out['UK']['population'])]) > 1:
+        raise ValueError(f'the regions add up to {eng:.0f}, not the UK total ({len(seen)} authorities)')
     return out
 
 
@@ -827,7 +849,7 @@ def build(offline=False, only=None):
     recent = lambda s: {d: v for d, v in s.items() if d.year >= 2000}  # noqa: E731
     out = {'generated': C.now_utc().isoformat(timespec='minutes'), 'series': {k: iso(recent(s)) for k, s in site.items()}}
     if D['hpi']:
-        out['hpi'] = {k: {c: sorted([d, v] for d, v in s.items()) for c, s in D['hpi'][k].items()} for k in ('index', 'price')}
+        out['hpi'] = {k: {c: sorted([d, v] for d, v in s.items()) for c, s in D['hpi'][k].items()} for k in ('index', 'price', 'change') if k in D['hpi']}
     if D['rti']:
         out['payind'] = {c: sorted([d, v] for d, v in s.items()) for c, s in D['rti']['industry'].items()}
     if D['migration']:
@@ -842,7 +864,7 @@ def build(offline=False, only=None):
                                      'money': D['regmoney'], 'poverty': D['poverty'], 'nomis': D['nomis'], 'finance': D['regfin'], 'jobs': D['regjobs'],
                                      'payroll': {c: sorted([d, v] for d, v in s.items() if d >= '2016') for c, s in pay.items()},
                                      'house': {c: s[-1][1] for c, s in (out.get('hpi') or {}).get('price', {}).items()},
-                                     'housey': {c: round((s[-1][1] / s[-13][1] - 1) * 100, 2) for c, s in (out.get('hpi') or {}).get('index', {}).items() if len(s) > 13},
+                                     'housey': {c: s[-1][1] for c, s in (out.get('hpi') or {}).get('change', {}).items()},
                                      'houseat': ((out.get('hpi') or {}).get('price', {}).get('UK') or [[None]])[-1][0], 'sections': SECTIONS})
     # receipts by tax for each April to March year that has all twelve months
     fy = lambda d: d.year if d.month >= 4 else d.year - 1  # noqa: E731
