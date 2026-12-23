@@ -23,7 +23,7 @@ export const inr = (v, d) => (v == null ? 'n/a' : Math.abs(v) >= 1000 ? `${v < 0
 export const usb = (v, d = 0) => fmt.bn(v, d);
 export const rs = (v) => `${v < 0 ? '−' : ''}₹${fmt.num(Math.abs(v))}`;
 export const line = (name, points, color = C.s1, more = {}) => ({ name, color, points, ...more });
-export const chart = (title, src, freq, yFmt, series, more = {}) => ({ title, src, freq, yFmt, series, legend: series.length > 1, ...more });
+export const chart = (title, src, freq, yFmt, series, more = {}) => ({ title, src, freq, yFmt, series, legend: series.length > 1, minX: Math.min(...series.map((s) => s.points[0]?.[0] ?? Infinity)), ...more }); // a series that starts later than the chosen range fills the chart
 export const fyPts = (o) => Object.keys(o || {}).sort().map((y) => [Date.UTC(+y.slice(0, 4), 9, 1), o[y]]).filter((p) => p[1] != null); // '2024-25' -> the middle of that financial year
 export const fyName = (t) => { const y = new Date(t).getUTCFullYear() - (new Date(t).getUTCMonth() < 3 ? 1 : 0); return `${y}-${String(y + 1).slice(2)}`; };
 export const tileRow = (tiles) => panels(3, ...tiles.map(([p, lab, f, when]) => {
@@ -35,9 +35,13 @@ export const tileRow = (tiles) => panels(3, ...tiles.map(([p, lab, f, when]) => 
 }));
 
 const P1 = pct(1), mt = (v) => `${fmt.num(v)} Mt`, idx = (v) => v.toFixed(0);
+const VAHAN = 'VAHAN, Ministry of Road Transport', P0A = pct(0);
 const FYNOTE = 'Yearly points are financial years, April to March: the point for 2024 covers April 2024 to March 2025.';
 
 function pages(u, st) {
+  const au = st?.kind ? st : null, reg = (k, o = au?.kind) => pts(Object.entries(o?.[k] || {}).sort()), regAll = pts(Object.entries(au?.total || {}).sort());
+  const evs = au ? combine(reg('ev', au.fuel), [pts(Object.entries(au.fueltotal).sort())], (a, b) => (a / b) * 100, 3) : [];
+  const th = (v) => (v >= 1000 ? `${(v / 1000).toFixed(v >= 1e4 ? 1 : 2)}M` : `${fmt.num(v)}K`);
   const s = (id, k = 1) => S(u, id, k);
   const sh4 = (k) => ratio(rolling(s(k), 4), rolling(s('GDPC'), 4)); // share of GDP over four quarters, which removes the swings within a year
   const gva = (k) => pts(Object.entries(u.gva.index[k]).sort());
@@ -191,9 +195,16 @@ function pages(u, st) {
     },
     autos: {
       pick: [0, 2],
-      intro: 'India is the world\'s third-largest car market and makes more two-wheelers than any other country. Monthly sales belong to industry bodies and are not free to republish, so this page follows factory output, loans and prices.',
-      tiles: [[s('IIPCARY'), 'Car, truck and parts output, year over year', P1, MOSPI], [s('IIPBIKEY'), 'Two-wheeler and other transport output', P1, 'year over year'], [yoy(s('LCAR')), 'Vehicle loans, year over year', P1, RBI]],
+      intro: 'India is the world\'s third-largest car market and makes more two-wheelers than any other country. This page counts every vehicle registered at a transport office, by type, fuel, maker and state, then factory output, loans and prices.',
+      tiles: au ? [[regAll, 'Vehicles registered in the month', th, VAHAN], [yoy(regAll), 'Registrations, year over year', P1, VAHAN], [evs, 'Electric share of registrations', P1, 'all vehicles']] : [[s('IIPCARY'), 'Car, truck and parts output, year over year', P1, MOSPI], [s('IIPBIKEY'), 'Two-wheeler and other transport output', P1, 'year over year'], [yoy(s('LCAR')), 'Vehicle loans, year over year', P1, RBI]],
       groups: [
+        ...(au ? [['New vehicles on the road', 'Registrations are close to what dealers hand over to buyers. October and November swing with the date of Diwali, when many families buy.', [
+          chart('Registrations by type, year over year', VAHAN, 'm', P0A, [line('Two-wheelers', yoy(reg('two')), C.s1), line('Cars', yoy(reg('car')), C.accent), line('Tractors', yoy(reg('tractor')), C.ok)], { zero: true, span: true, tall: true, tipFmt: P1 }),
+          chart('Two-wheelers registered a month', VAHAN, 'm', th, [line('Two-wheelers', reg('two')), line('12-month average', rolling(reg('two'), 12, 'mean'), C.ref)]),
+          chart('Cars registered a month', VAHAN, 'm', th, [line('Cars and cabs', reg('car'), C.accent), line('12-month average', rolling(reg('car'), 12, 'mean'), C.ref)]),
+          chart('Tractors, goods vehicles and three-wheelers registered a month', VAHAN, 'm', th, [line('Three-wheelers', reg('three'), C.s3), line('Goods vehicles', reg('goods')), line('Farm tractors', reg('tractor'), C.ok)]),
+          chart('Share of registrations by fuel', `${VAHAN}, calculated`, 'm', P0A, [['ev', 'Electric', C.accent], ['gas', 'Gas (CNG and LPG)', C.s3], ['diesel', 'Diesel', C.ref], ['hybrid', 'Hybrid', C.ok]].map(([k, n, c]) => line(n, combine(reg(k, au.fuel), [pts(Object.entries(au.fueltotal).sort())], (a, b) => (a / b) * 100, 3), c)), { zero: true, tipFmt: P1 }),
+        ]]] : []),
         ['Making vehicles', 'Factory output, after inflation.', [
           chart('Vehicle output, year over year', MOSPI, 'm', P1, [line('Cars, trucks and parts', calm(s('IIPCARY')), C.accent), line('Two-wheelers, trains, ships and aircraft', calm(s('IIPBIKEY')))], { zero: true, span: true }),
           chart('Vehicle output, level', `${MOSPI}, 2022-23 = 100`, 'm', idx, [line('Cars, trucks and parts', s('IIPCAR'), C.accent), line('Two-wheelers, trains, ships and aircraft', s('IIPBIKE'))], { tipFmt: (v) => v.toFixed(1) }),
@@ -206,7 +217,8 @@ function pages(u, st) {
           chart('Transport prices, year over year', MOSPI, 'm', P1, [line('Transport and communication', s('TRANSY'))], { zero: true }),
         ]],
       ],
-      note: 'Rates over 60% from March to July 2021 are left off the output charts: they only say that factories were shut a year before. Two-wheelers are counted here with trains, ships and aircraft.',
+      after: (root, params, setParam) => { if (au) return vehicleTables(root, au, params, setParam); return null; },
+      note: 'Registrations are from VAHAN, the transport ministry\'s national register, downloaded from the India Data Portal of the Indian School of Business. The dealers\' association FADA builds its monthly retail figures from the same register, but leaves out a few offices and some vehicle types, so its totals are a little lower. Rates over 60% from March to July 2021 are left off the output charts: they only say that factories were shut a year before. Factory output counts two-wheelers with trains, ships and aircraft.',
     },
     consumer: {
       pick: [0, 3],
@@ -358,6 +370,29 @@ function industries(root, u, params, setParam) {
   draw();
 }
 
+// ---- who makes the vehicles, and where they are registered ----
+async function vehicleTables(root, A, params, setParam) {
+  const [y, m] = A.end.split('-'), upTo = fmt.month(T(`${A.end}-01`)).split(' ')[0], tot = (yy) => Object.entries(A.total).reduce((a, [d, v]) => a + (d.slice(0, 4) === yy && d.slice(5, 7) <= m ? v * 1000 : 0), 0);
+  const nice = (n) => n.replace(/\b(PVT|PRIVATE|P|LTD|LIMITED|COMPANY|INDIA|AUTO|INDUSTRIES)\b\.?|\((INDIA|P|I)\)/gi, (x) => (/^(auto|industries)$/i.test(x) ? x : '')).replace(/\(\s*\)/g, '').replace(/Unit of Eicher/i, 'Eicher').replace(/\bMotocorp\b/, 'MotoCorp').replace(/Devision/, 'Division').replace(/\(Tractor\)/, '(tractors)').replace(/\s+/g, ' ').replace(/ \)/g, ')').trim();
+  const t1 = tot(y), span = `Jan to ${upTo}`;
+  root.append(...section('Who makes them', `The makers with the most registrations, ${span} ${y}, of every type of vehicle. Names are as registered, so one group can appear more than once.`, panels(1, h('section', { class: 'panel rank-wrap' }, table([
+    { label: '#', num: true, get: (r) => String(A.makers.indexOf(r) + 1) }, { label: 'Maker', get: (r) => nice(r[0]) }, { label: `${span} ${y}`, num: true, get: (r) => fmt.num(r[1]) }, { label: 'Share', num: true, get: (r) => P1((r[1] / t1) * 100) }, { label: `Same months, ${y - 1}`, num: true, get: (r) => (r[2] ? fmt.num(r[2]) : 'n/a') },
+    { label: 'Change', num: true, tone: (r) => (r[2] ? (r[1] >= r[2] ? 'pos' : 'neg') : ''), get: (r) => (r[2] ? sg((r[1] / r[2] - 1) * 100) : 'n/a') }], A.makers.slice(0, 20))))));
+  const { stateExplorer, withMap } = await import('./inpages.js'); // loaded here because that file uses this one
+  let R;
+  try { R = await withMap(); } catch (e) { return; }
+  const pop = (c) => { const v = Object.entries(R.t.pop?.[c] || {}).sort().pop(); return v ? v[1] : null; }; // the latest population of each state, millions
+  const yr = (c, k) => rolling(pts(Object.entries(A.states[c]?.[k] || {}).sort()), 12), per = (x) => fmt.month(x), src = `${VAHAN}, calculated`;
+  const box = h('div'); root.append(...section('State by state', 'Registrations over the twelve months to the date shown, on the latest population figure for each state. Three small territories have no yearly population figure, so only their number is shown. Buyers in one state sometimes register in another where tax is lower, so small territories can stand out.', box));
+  const perK = (k, label, short, about) => ({ label, short, f: (v) => v.toFixed(1), src, noUK: true, per, freq: 'm', about, hist: (c) => (pop(c) ? yr(c, k).map(([x, v]) => [x, v / pop(c)]) : []) });
+  stateExplorer(box, R, {
+    all: perK('all', 'Vehicles registered per 1,000 people', 'All vehicles', 'Every type of vehicle registered in the twelve months, for every 1,000 residents.'),
+    two: perK('two', 'Two-wheelers registered per 1,000 people', 'Two-wheelers', 'Motorcycles, scooters and mopeds registered in the twelve months, for every 1,000 residents.'),
+    car: perK('car', 'Cars registered per 1,000 people', 'Cars', 'Cars and cabs registered in the twelve months, for every 1,000 residents.'),
+    n: { label: 'Vehicles registered, thousands', short: 'Number', f: (v) => fmt.num(v, v < 10 ? 1 : 0), src, noUK: true, per, freq: 'm', change: 'pct', about: 'Every type of vehicle registered in the twelve months.', hist: (c) => yr(c, 'all') },
+  }, params, setParam);
+}
+
 // ---- Reserve Bank forecasts against what happened ----
 const VARS = [['gdp', 'Real GDP growth', 'year over year'], ['cpi', 'Consumer price inflation', 'average for the quarter']];
 function forecasts(root, u, F, params, setParam) {
@@ -401,7 +436,7 @@ const INTRO = {
 export async function render(root, params, { setParam, sub, isCurrent }) {
   let u, x = null;
   try {
-    [u, x] = await Promise.all([load('in.json'), sub === 'rbi' ? load('in_rbi.json') : sub === 'labour' ? load('in_states.json').catch(() => null) : null]);
+    [u, x] = await Promise.all([load('in.json'), sub === 'rbi' ? load('in_rbi.json') : sub === 'labour' ? load('in_states.json').catch(() => null) : sub === 'autos' ? load('in_autos.json').catch(() => null) : null]);
   } catch (e) { root.append(viewHead('Economy'), failed('India data', e)); return; }
   if (!isCurrent()) return;
   if (INTRO[sub]) {
@@ -419,7 +454,8 @@ export async function render(root, params, { setParam, sub, isCurrent }) {
     grids.push(g);
     root.append(...section(title, subtitle, g.node));
   }
-  page.after?.(root, params, setParam);
+  await page.after?.(root, params, setParam);
+  if (!isCurrent()) return;
   const cp = combinePanel(page.groups.flatMap((g) => g[2]), rc.x0, { pick: page.pick });
   if (cp) { grids.push(cp); root.append(...section('Put them together', 'Any of the series on this page on one chart, to see which moves first and how they line up.', cp.node)); }
   if (page.note) root.append(note(page.note));

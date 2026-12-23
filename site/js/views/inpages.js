@@ -1,5 +1,5 @@
 // India: every page except Economy (ineconomy.js). Data from scripts/india.py and scripts/india_site.py.
-import { h, timeChart, legend } from '../charts.js';
+import { h, timeChart, categoryChart, legend } from '../charts.js';
 import { load, S, T, yoy, yoyQ, rolling, combine, ratio, at, last, percentile, fmt } from '../data.js';
 import { viewHead, section, failed, panel, panels, readingCell, note, seg, control, select, table } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
@@ -14,6 +14,7 @@ import { MOSPI, RBI, inr, usb, rs, line, chart, fyPts, fyName, tileRow } from '.
 
 const DAY = 864e5, P1 = pct(1), P2 = pct(2), Y = 365 * DAY;
 const india = () => load('in.json');
+export const withMap = async () => { const [R, map] = await Promise.all([load('in_states.json'), load('in_map.json').catch(() => null)]); return { ...R, map }; };
 const calPts = (o) => Object.keys(o || {}).sort().map((y) => [Date.UTC(+y.slice(0, 4), 6, 1), o[y]]).filter((p) => p[1] != null);
 const datePts = (o) => pts(Object.entries(o || {}).sort());
 const FYS = 'Years are financial years, April to March.';
@@ -27,8 +28,12 @@ const GRID = { JK: [2, 0], LA: [3, 0], PB: [2, 1], HP: [3, 1], HR: [2, 2], CH: [
 const CODES = Object.keys(GRID);
 const SHORT = { JK: 'J&K', LA: 'Ladakh', PB: 'Punjab', HP: 'Himachal', HR: 'Haryana', CH: 'Chandigarh', UK: 'Uttarakhand', AR: 'Arunachal', RJ: 'Rajasthan', DL: 'Delhi', UP: 'Uttar Pradesh', BR: 'Bihar', SK: 'Sikkim', AS: 'Assam', NL: 'Nagaland', GJ: 'Gujarat', MP: 'Madhya P.', JH: 'Jharkhand', WB: 'W. Bengal', ML: 'Meghalaya', TR: 'Tripura', MN: 'Manipur', DN: 'Dadra, Daman', MH: 'Maharashtra', CT: 'Chhattisgarh', OD: 'Odisha', MZ: 'Mizoram', GA: 'Goa', TG: 'Telangana', AP: 'Andhra P.', KA: 'Karnataka', TN: 'Tamil Nadu', PY: 'Puducherry', AN: 'Andaman', LD: 'Lakshadweep', KL: 'Kerala' };
 const TILE = Object.fromEntries(CODES.map((c) => [c, { CT: 'CG', DN: 'DD' }[c] || c]));
-const mk = (whole, first = 'MH') => explorerFor({ grid: GRID, short: SHORT, tile: TILE, all: 'IN', whole, first, unit: 'State or territory', units: 'state and territory', cls: 'in-map', least: 15 });
-const stateExplorer = mk('India'), stateTotals = mk('All states');
+const mk = (whole, first = 'MH') => explorerFor({ grid: GRID, short: SHORT, tile: TILE, all: 'IN', whole, first, unit: 'State or territory', units: 'state and territory', cls: 'in-map', least: 15,
+  geo: { at: { LA: [206, 80], JK: [140, 74], LD: [100, 640], AN: [517, 610], WB: [421, 340], KL: [168, 612], HP: [193, 128], GJ: [80, 338], AP: [238, 512], MH: [165, 418], AS: [520, 262], KA: [160, 530], TN: [212, 600] },
+    dots: ['LA', 'CH', 'DL', 'PY', 'DN', 'GA', 'LD', 'AN', 'SK'], tags: ['JK', 'HP', 'PB', 'UK', 'HR', 'RJ', 'UP', 'BR', 'AR', 'AS', 'GJ', 'MP', 'JH', 'WB', 'CT', 'OD', 'MH', 'TG', 'AP', 'KA', 'KL', 'TN'],
+    roomy: ['RJ', 'UP', 'GJ', 'MP', 'MH', 'KA', 'TG', 'AP', 'TN', 'OD', 'JK', 'BR', 'CT'],
+    note: ['Circles mark places too small to see at this size. Ladakh, separate from Jammu and Kashmir since 2019, is also a circle, because these outlines were drawn before the change. Outlines: ', h('a', { href: 'https://mapsvg.com/maps/india', target: '_blank', rel: 'noopener' }, 'MapSVG'), ' via ', h('a', { href: 'https://github.com/VictorCazanave/svg-maps', target: '_blank', rel: 'noopener' }, 'svg-maps'), ', CC BY 4.0. They are for reading the data, not for boundaries.'] } });
+export const stateExplorer = mk('India'), stateTotals = mk('All states');
 const stackPanel = (title, src, cats, sr, yFmt = pct(0), stacked = true) => { const p = panel(title, src, { cls: 'span-all', chartCls: 'tall' }); p.head.after(legend(sr.map((x) => ({ name: x.name, color: x.color, box: true })))); requestAnimationFrame(() => barChart(p.body, { cats, series: sr, stacked, yFmt, label: title })); return p.node; };
 
 const SRS = 'Sample Registration System, via the Reserve Bank', NFHS = 'National Family Health Survey', HB = `${RBI}, Handbook of Statistics on Indian States`;
@@ -37,7 +42,7 @@ export const indemographics = { SUBS: DEMO_SUBS, async render(root, params, { se
   const intro = { population: 'Who lives where in India, how fast each state is growing, and how many people live in cities.', age: 'How many children are born, how long people live and how the age mix is changing, in India and in each state.', income: 'What each state produces per person, what work pays, what households spend and how many people work.',
     education: 'Time in school, and basics at home such as electricity, sanitation and clean cooking fuel, in each state.', industries: 'What people do for work in each state, and where it differs from the country as a whole.' }[sub];
   let R, u;
-  try { [R, u] = await Promise.all([load('in_states.json'), india()]); } catch (e) { root.append(viewHead('Demographics', intro), failed('India demographics', e)); return; }
+  try { [R, u] = await Promise.all([withMap(), india()]); } catch (e) { root.append(viewHead('Demographics', intro), failed('India demographics', e)); return; }
   if (!isCurrent()) return;
   root.append(viewHead('Demographics', intro));
   const t = R.t, W = R.work, N = R.nation, s = (id, k = 1) => S(u, id, k), cal = (k) => (c) => calPts(t[k]?.[c]), fin = (k) => (c) => fyPts(t[k]?.[c]), wk = (k) => (c) => datePts(W[k]?.[c]);
@@ -139,7 +144,7 @@ function jobsView(root, R, params, setParam) {
 export const instates = { SUBS: [['finances', 'State finances'], ['gdp', 'Share of India\'s GDP']], async render(root, params, { setParam, sub, isCurrent }) {
   const intro = sub === 'gdp' ? 'How India\'s output is spread across its states, how each one\'s share has moved, and what each one makes.' : 'What each state government collects, spends, borrows and owes, against the size of its economy. States spend more than the central government does on schools, health, police and farming.';
   let R;
-  try { R = await load('in_states.json'); } catch (e) { root.append(viewHead('States', intro), failed('State data', e)); return; }
+  try { R = await withMap(); } catch (e) { root.append(viewHead('States', intro), failed('State data', e)); return; }
   if (!isCurrent()) return;
   root.append(viewHead('States', intro));
   const t = R.t, G = t.gsdp, bn = (c, k, y) => (t[k]?.[c]?.[y] == null ? null : t[k][c][y] / 100); // ₹ crore to billions
@@ -149,7 +154,7 @@ export const instates = { SUBS: [['finances', 'State finances'], ['gdp', 'Share 
   // the total for all states is over the states with both a figure and a GDP that year
   const share = (k, sgn = 1, val = (c, y) => bn(c, k, y)) => (c) => fyPts(Object.fromEntries(years.map((y) => { const cs = c === 'IN' ? has.filter((x) => val(x, y) != null && g(x, y)) : [c]; const a = cs.map((x) => [val(x, y), g(x, y)]); if (a.some(([p, q]) => p == null || !q) || !a.length) return [y, null]; return [y, sgn * (a.reduce((m, p) => m + p[0], 0) / a.reduce((m, p) => m + p[1], 0)) * 100]; })));
   const debt = (c, y) => t.debt[c]?.[next(y)] ?? null, src = `${HB}, calculated`, popOf = (c, y) => t.pop?.[c]?.[y];
-  stateTotals(root, { names }, {
+  stateTotals(root, { names, map: R.map }, {
     bal: { label: 'Budget balance, % of state GDP', short: 'Balance', f: (v) => sg(v, 1), cuts: [-5, -3.5, -2, 0], src, per: fyName, about: 'Everything the state government earns minus everything it spends, over the size of its economy. Negative means it borrowed. The latest year is the state\'s revised estimate or budget, not a final account.', hist: share('deficit', -1) },
     own: { label: 'State\'s own taxes, % of state GDP', short: 'Own taxes', f: P1, src, per: fyName, about: 'Taxes the state raises itself: its half of the goods and services tax, fuel, alcohol, property and vehicles. It leaves out the state\'s share of central taxes.', hist: share('owntax') },
     out: { label: 'Day-to-day spending, % of state GDP', short: 'Spending', f: P1, src, per: fyName, about: 'Pay, pensions, interest, subsidies and running costs, over the size of the state\'s economy.', hist: share('revexp') },
@@ -355,6 +360,25 @@ function inTrade(root, u, tr, params, setParam) {
   draw();
 }
 
+// what the government paid at the Reserve Bank's own sales of bills and bonds: weekly, and up to date
+function auctionYields(root, A, params, setParam) {
+  const kind = [['b91', '91-day bill', (r) => r[1] === '91-day bill'], ['b182', '182-day bill', (r) => r[1] === '182-day bill'], ['b364', '364-day bill', (r) => r[1] === '364-day bill'], ['y3', '2 to 4 years', (r) => r[2] >= 2 && r[2] <= 4], ['y5', '5 to 6 years', (r) => r[2] >= 5 && r[2] <= 6], ['y7', '7 to 8 years', (r) => r[2] >= 7 && r[2] <= 8],
+    ['y10', '9 to 11 years', (r) => r[2] >= 9 && r[2] <= 11], ['y15', '12 to 16 years', (r) => r[2] >= 12 && r[2] <= 16], ['y30', '25 to 31 years', (r) => r[2] >= 25 && r[2] <= 31], ['y40', '36 to 51 years', (r) => r[2] >= 36]];
+  const of = (k) => A.filter(kind.find((x) => x[0] === k)[2]).map((r) => [T(r[0]), r[3], r[1]]), end = T(A[A.length - 1][0]);
+  const near = (k, t) => of(k).filter((p) => p[0] <= t && p[0] > t - 100 * DAY).pop();
+  const rows = kind.map(([k, n]) => ({ n, a: near(k, end), m: near(k, end - 182 * DAY), y: near(k, end - 365 * DAY) })).filter((r) => r.a);
+  const cur = [['Latest sale', 'a', C.accent], ['Six months earlier', 'm', C.s1], ['A year earlier', 'y', C.ref]].filter(([, k]) => rows.filter((r) => r[k]).length > 3);
+  const p = panel('Yield set at the latest sale of each maturity', `${RBI}, auction results`, { cls: 'span-all', chartCls: 'tall' });
+  p.head.after(legend(cur.map(([name, , color]) => ({ name, color }))));
+  const short = (n) => n.replace(' bill', '').replace(' to ', '–').replace(' years', 'Y').replace('-day', 'D');
+  requestAnimationFrame(() => categoryChart(p.body, { cats: rows.map((r) => r.n), series: cur.map(([name, k, color]) => ({ name, color, dots: true, dash: k === 'y', values: Object.fromEntries(rows.map((r) => [r.n, r[k]?.[1] ?? null])) })), yFmt: P2, catFmt: (c, full) => (full ? c : short(c)), xLabelEvery: window.innerWidth > 700 ? 1 : 2, label: 'Auction yields by maturity' }));
+  const d = (r, k) => (r[k] ? sg((r.a[1] - r[k][1]) * 100, 0, ' bp') : 'n/a'), tone = (k) => (r) => (!r[k] ? '' : r.a[1] > r[k][1] ? 'pos' : 'neg');
+  const g = chartGrid([chart('Treasury bills', `${RBI}, weekly auctions`, 'd', P1, [line('91-day', of('b91'), C.s1), line('364-day', of('b364'), C.accent)], { tipFmt: P2 }), chart('Government bonds', `${RBI}, auctions`, 'd', P1, [line('5 to 6 years', of('y5'), C.s1), line('9 to 11 years', of('y10'), C.accent), line('25 to 31 years', of('y30'), C.s3)], { tipFmt: P2 })], undefined);
+  root.append(...section('What the government pays to borrow now', `Yields at which the Reserve Bank sold government bills and bonds, up to ${fmt.date(end)}. Bills are sold every week and each bond every few weeks, so a point can be up to 100 days old.`, panels(1, p.node), h('div', { style: 'height:var(--space-md)' }), g.node, h('div', { style: 'height:var(--space-md)' }),
+    panels(1, h('section', { class: 'panel' }, table([{ label: 'Time to repayment', get: (r) => r.n }, { label: 'Yield', num: true, get: (r) => P2(r.a[1]) }, { label: 'Six months', num: true, tone: tone('m'), get: (r) => d(r, 'm') }, { label: 'A year', num: true, tone: tone('y'), get: (r) => d(r, 'y') }, { label: 'Bill or bond sold', num: true, get: (r) => r.a[2] }, { label: 'On', num: true, get: (r) => fmt.date(r.a[0]) }], rows)))),
+  note('These are the highest yields accepted at each sale (the cut-off), not trading prices. Years to repayment are counted from the year in the bond\'s name, so they can be out by up to a year. Bonds with floating rates, green bonds and state government bonds are left out.'));
+}
+
 // ---------------------------------------------------------------- Rates and credit
 export const inrates = { SUBS: [['yields', 'Yields and the curve'], ['history', 'Policy, spreads and credit']], async render(root, params, { setParam, sub, isCurrent }) {
   const H = 'Rates and credit', intro = 'The repo rate, government bond yields, term spreads, real yields, and what banks pay savers and charge borrowers.';
@@ -370,8 +394,9 @@ export const inrates = { SUBS: [['yields', 'Yields and the curve'], ['history', 
     const lab = cv.tenors.map((t) => `${t}Y`), show = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30].map((t) => `${t}Y`), row = Object.fromEntries(cv.dates.map((d, i) => [d, cv.yields[i]]));
     const ex = explorer({ levels: true, compare: '3,6,12', title: 'Government bond yield curve', src: `${RBI}, end of month`, key: 'yc', dates: cv.dates, curveOn: (d) => ({ values: Object.fromEntries(lab.map((l, i) => [l, row[d]?.[i] ?? null])) }), catsOf: () => show, catFmt: Object.assign((c) => c, { header: 'Maturity' }), yFmt: P2, diffFmt: (v) => sg(v * 100, 0, ' bp'), params, setParam });
     const g = chartGrid([chart('Yields by maturity', `${RBI}, end of month`, 'm', P1, [line('1-year', s('G1'), C.s3), line('5-year', s('G5')), line('10-year', s('G10'), C.accent), line('30-year', s('G30'), C.ok)], { span: true, tipFmt: P2 })], undefined);
-    root.append(...section('Yield curve', 'The latest month against 3 months, 6 months and a year earlier. Pick any other date to see the curve at the end of the nearest month before it.', panels(1, ex.node), h('div', { style: 'height:var(--space-md)' }), g.node),
-      note(`The Reserve Bank prints the curve by month in its yearly Handbook, so it runs from April 2023 to ${fmt.month(T(cv.dates[cv.dates.length - 1]))} and is updated once a year. Daily yields belong to private data companies. The 10-year in the tiles is a monthly average from the OECD and is more recent.`));
+    if (cv.auctions?.length) auctionYields(root, cv.auctions, params, setParam);
+    root.append(...section('The whole curve, month by month', 'The latest month against 3 months, 6 months and a year earlier. Pick any other date to see the curve at the end of the nearest month before it.', panels(1, ex.node), h('div', { style: 'height:var(--space-md)' }), g.node),
+      note(`The Reserve Bank prints the curve by month in its yearly Handbook, so it runs from April 2023 to ${fmt.month(T(cv.dates[cv.dates.length - 1]))} and is updated once a year. The auction yields above carry on from there. Daily market prices come from the NDS-OM trading system and belong to the Clearing Corporation of India, which does not allow them to be copied automatically. The 10-year in the tiles is a monthly average from the OECD.`));
     return;
   }
   const grids = [], rc = rangeControl(params, setParam, (x0) => grids.forEach((g) => g.draw(x0)));
@@ -481,5 +506,5 @@ export const in_markets = { async render(root) {
   const pf = (v) => (v == null ? 'n/a' : sg(v)), col = (label, d) => ({ label, num: true, tone: (r) => (r[d] == null ? '' : r[d] >= 0 ? 'pos' : 'neg'), get: (r) => pf(r[d]) }), rows = SECTORS.map(([id, n]) => ({ n, v: last(s(id))[1], ...Object.fromEntries([30, 365, 1826, 3640].map((d) => [d, chg(id, d)])) }));
   root.append(...section('Sectors', `National Stock Exchange indexes to ${fmt.date(fl[0])}, before dividends.`, panels(1, h('section', { class: 'panel' }, table([{ label: 'Index', get: (r) => r.n }, { label: 'Level', num: true, get: (r) => fmt.num(r.v) }, col('One month', 30), col('One year', 365), col('Five years', 1826), col('Ten years', 3640)], rows)))));
   const g = chartGrid([chart('Price of the Sensex against earnings', `BSE, via the ${RBI}, monthly average`, 'm', (v) => v.toFixed(0), [line('Price / earnings', s('PE'))], { tipFmt: (v) => v.toFixed(1) }), chart('India VIX', 'National Stock Exchange, expected swings in the Nifty 50', 'd', (v) => v.toFixed(0), [line('India VIX', s('VIX'), C.accent)], { tipFmt: (v) => v.toFixed(1) }), chart('Money in mutual funds', `${RBI}, end of March`, 'y', (v) => inr(v), [line('Assets', s('AUM'))]), chart('Gold in Mumbai, 10 grams', `${RBI}, average for the financial year`, 'y', rs, [line('Gold', s('GOLDP'), C.accent)])], undefined);
-  root.append(...section('Valuation, nerves and savings', '', g.node), ...pageCards([[HREF('in-rates'), 'Rates and credit', 'The government bond curve, the repo rate, spreads, bank rates and lending'], [HREF('in-liquidity'), 'Liquidity', 'Cash parked at the Reserve Bank, money supply, reserves and the rupee']]));
+  root.append(...section('Valuation, nerves and savings', '', g.node), ...pageCards([[HREF('in-rates'), 'Rates and credit', 'The government bond curve, the repo rate, spreads, bank rates and lending'], [HREF('in-banking'), 'Banking', 'Banks, who borrows, non-bank lenders and mutual funds'], [HREF('in-liquidity'), 'Liquidity', 'Cash parked at the Reserve Bank, money supply, reserves and the rupee']]));
 } };

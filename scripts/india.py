@@ -156,7 +156,7 @@ def f_jobs():
     return many(J)
 
 
-HANDBOOK = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 17, 23, 25, 29, 32, 35, 36, 39, 40, 42, 43, 50, 58, 59, 68, 85, 86, 87, 89, 90, 91, 93, 94, 96, 98, 99, 100, 101, 103, 104, 105, 106, 107, 113, 115, 119, 128, 130, 134, 139, 143, 144, 145, 149, 162, 163, 165, 166, 174, 175, 177, 178, 181, 183, 186, 187, 189, 190, 191, 193, 195, 203, 205, 207, 208, 210, 211, 226, 227, 237, 238, 239, 240, 241, 244, 245]
+HANDBOOK = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 17, 23, 25, 29, 32, 35, 36, 39, 40, 41, 42, 43, 44, 49, 50, 53, 54, 56, 62, 63, 58, 59, 68, 85, 86, 87, 89, 90, 91, 93, 94, 96, 98, 99, 100, 101, 103, 104, 105, 106, 107, 113, 115, 119, 128, 130, 134, 139, 143, 144, 145, 149, 162, 163, 165, 166, 167, 174, 175, 177, 178, 181, 183, 186, 187, 189, 190, 191, 193, 195, 203, 205, 207, 208, 210, 211, 226, 227, 237, 238, 239, 240, 241, 244, 245]
 
 
 def links(s):
@@ -432,8 +432,9 @@ def f_homes():
     return out or ({'checked': len(old)} if old else {})
 
 
-BACK = {'liquidity': 'Liquidity Operations by RBI', 'credit': 'Deployment of (Gross )?(Non-food )?Bank Credit by Major', 'payments': 'Payment System Indicators', 'remit': 'Liberalised Remittance', 'cpi': r'Consumer Price Index \(Base: 2024=100\): Combined'}
-NEW = {'cpi': '2026-03'}  # tables that only exist from a certain issue
+BACK = {'liquidity': 'Liquidity Operations by RBI', 'credit': 'Deployment of (Gross )?(Non-food )?Bank Credit by Major', 'payments': 'Payment System Indicators', 'remit': 'Liberalised Remittance', 'cpi': r'Consumer Price Index \(Base: 2024=100\): Combined',
+        'banks': r'Business in India', 'commercial': r'Outstanding Credit to Commercial Sector'}
+NEW = {'cpi': '2026-03', 'banks': '2026-05', 'commercial': '2026-05'}  # tables that only exist from a certain issue
 
 
 def f_bulletins(years=None):
@@ -470,6 +471,108 @@ def f_bulletins(years=None):
             return k, None
     with cf.ThreadPoolExecutor(3) as ex:
         return {k: v for k, v in ex.map(go, [k for k in want if lacks(k)]) if v}
+
+
+def f_nbfc():
+    """Non-bank lenders: the NBFC chapter of each year's Report on Trend and Progress of Banking, and the Bulletin's yearly review of the sector.
+    Both are found by title, so next year's are picked up on their own"""
+    p = os.path.join(OUT, 'nbfc.json')
+    old = json.load(open(p)) if os.path.exists(p) else {}
+    out = {}
+
+    def page(u, **k):
+        s = text(u)
+        base = {m[1]: m[2] for m in re.finditer(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', s)}
+        body = urllib.parse.urlencode({**base, **k, 'UsrFontCntr$btn': ''}).encode()
+        time.sleep(.6)
+        return urllib.request.urlopen(urllib.request.Request(u, data=body, headers=PLAIN), timeout=60).read().decode('utf-8', 'replace')
+
+    def keep(k, h, title):
+        if k in old:
+            return
+        T = [x for x in tables(text(RBI + h)) if len(x) > 3]
+        time.sleep(.6)
+        if T:
+            out[k] = {'title': title, 'url': RBI + h, 'tables': T}
+    u = RBI + 'AnnualPublications.aspx?head=Trend%20and%20Progress%20of%20Banking%20in%20India'
+    for y in range(2019, NOW.year + 1):
+        if f'report{y}' in old:
+            continue
+        for h, name in links(page(u, hdnYear=str(y))):
+            if re.search(r'^(?:Chapter [IVX]+\W+)?Non-?\s?Banking Financial Institutions', name, re.I):
+                keep(f'report{y}', h, name)
+                break
+    u = RBI + 'BS_ViewBulletin.aspx'
+    for y, m in [(NOW.year - (NOW.month - i <= 0), (NOW.month - i - 1) % 12 + 1) for i in range(4)]:  # the last four issues
+        for h, name in links(page(u, hdnYear=str(y), hdnMonth=str(m))):
+            if re.search(r'NBFC|Non-?\s?Banking Financ', name) and re.search(r'review|performance', name, re.I):
+                keep('review' + re.search(r'\d+$', h)[0], h, name)
+    return out or ({'checked': len(old)} if old else {})
+
+
+VAHAN = 'https://ckandev.indiadataportal.com/api/3/action/'  # India Data Portal's copy of the VAHAN register, Open Data Commons Attribution License
+VSET = {'cat': 'f9381a4d-7fc9-4a13-8e11-31e5790c2bc7', 'fuel': 'c9d109c7-8190-4a67-8166-0be1487db419', 'class': 'cc32d3e2-7ea3-4b6b-94ab-85e57f6a0a3a', 'maker': 'fdbcf474-cef2-474c-993f-00c18134bfc8'}
+COPY = 'HR207'  # an inspection centre in Haryana whose rows repeat the whole country's registrations up to May 2024
+
+
+def f_vehicles():
+    """Vehicle registrations by month from the VAHAN register: by class, fuel and maker for India, and by class for every state"""
+    def sql(q):
+        r = json.loads(text(VAHAN + 'datastore_search_sql?' + urllib.parse.urlencode({'sql': q}), 100))['result']
+        if r.get('records_truncated'):
+            raise ValueError('cut short')
+        return r['records']
+    w = f"WHERE rto_code <> '{COPY}'"
+    out = {}
+    for k, f in (('class', 'registration_type'), ('fuel', 'registration_type'), ('maker', 'registration_type')):
+        rows = {}
+        for r in sql(f'SELECT date d, {f} t, sum(registrations) n FROM "{VSET[k]}" {w} ' + ("AND date >= '2025-01-01' " if k == 'maker' else '') + 'GROUP BY 1, 2'):
+            rows.setdefault(r['t'], {})[r['d'][:7]] = int(r['n'])
+        out[k] = {n: dict(sorted(v.items())) for n, v in rows.items()}
+    st = {}
+    for y in range(2022, NOW.year + 1):  # year by year: the portal cuts an answer at 32,000 rows
+        for r in sql(f'SELECT date d, state_name s, registration_type t, sum(registrations) n FROM "{VSET["class"]}" {w} AND date >= \'{y}-01-01\' AND date <= \'{y}-12-31\' GROUP BY 1, 2, 3'):
+            o = st.setdefault(r['s'], {}).setdefault(r['t'], {})
+            o[r['d'][:7]] = int(r['n'])
+    out['states'] = st
+    return out
+
+
+def f_auctions():
+    """Yields set at the Reserve Bank's sales of Treasury bills and central government bonds since January 2025, from its press releases"""
+    p = os.path.join(OUT, 'auctions.json')
+    old = json.load(open(p)) if os.path.exists(p) else {}
+    u, t0 = RBI + 'BS_PressReleaseDisplay.aspx', time.time()
+    s = text(u)
+    base = {m[1]: m[2] for m in re.finditer(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', s)}
+    now, out, read = f'{NOW.year}-{NOW.month:02d}', {}, set(old.get('months') or [])
+    last = f'{NOW.year - (NOW.month == 1)}-{(NOW.month - 2) % 12 + 1:02d}'
+    months = [f'{y}-{m:02d}' for y in range(2025, NOW.year + 1) for m in range(1, 13) if f'{y}-{m:02d}' <= now]
+    for k in reversed(months):
+        if (k in read and k < last) or time.time() - t0 > 150:  # this month and last are looked at again; older ones once
+            continue
+        y, m = k.split('-')
+        body = urllib.parse.urlencode({**base, 'hdnYear': y, 'hdnMonth': str(int(m)), 'UsrFontCntr$btn': ''}).encode()
+        t = urllib.request.urlopen(urllib.request.Request(u, data=body, headers=PLAIN), timeout=60).read().decode('utf-8', 'replace')
+        ok = True
+        for i, name in re.findall(r'prid=(\d+)[^>]*>\s*(.*?)</a>', t, re.S):
+            name = clean(name)
+            if i in old or not re.search(r'cut-?\s?off', name, re.I) or not re.search(r'T-Bill|Treasury Bill|Government Stock|Government of India', name, re.I) or re.search('State|SDL|Switch', name):
+                continue
+            time.sleep(.5)
+            try:
+                T = [r for x in tables(text(u + f'?prid={i}')) for r in x]
+            except Exception:
+                ok = False
+                continue
+            d = next((c for r in T for c in r if c.startswith('Date :')), '')
+            hd = next((r for r in T if sum(bool(re.search(r'\d+-? ?Day|G\.?S\.?\b.*20\d\d|20\d\d', c)) for c in r[1:]) >= 1 and not re.search('Cut', ' '.join(r[:2]))), None)
+            yl = next((r for r in T if re.search('cut-? ?off', ' '.join(r[:2]), re.I) and re.search(r'\d\.\d+ ?%', ' '.join(r))), None)
+            if d and hd and yl:
+                out[i] = {'date': dt.datetime.strptime(d[7:].strip(), '%b %d, %Y').date().isoformat(), 'cols': hd, 'yields': yl}
+        if ok:
+            read.add(k)
+    return {**out, 'months': sorted(read)}
 
 
 CAG = {64: 'AP', 65: 'AR', 66: 'AS', 67: 'BR', 68: 'CT', 71: 'GJ', 72: 'HR', 73: 'HP', 75: 'JH', 76: 'KA', 77: 'KL', 78: 'MP', 79: 'MH', 80: 'MN', 81: 'ML', 82: 'MZ', 83: 'NL', 84: 'OD', 85: 'PB', 86: 'RJ', 87: 'SK', 88: 'TN', 89: 'TR', 90: 'UP', 91: 'UK', 92: 'WB', 93: 'TG'}
@@ -547,7 +650,7 @@ def f_cag():
 
 
 # how many days each part may age before the full update asks for it again
-EVERY = {'markets': 0, 'policy': 1, 'rbi': 1, 'newprices': 1, 'industry': 1, 'jobs': 1, 'cga': 1, 'oecd': 1, 'homes': 1, 'bulletins': 3, 'cag': 2, 'national': 2, 'external': 4, 'prices': 14, 'world': 14, 'states': 21, 'people': 30, 'work': 30}
+EVERY = {'markets': 0, 'policy': 1, 'rbi': 1, 'newprices': 1, 'industry': 1, 'jobs': 1, 'cga': 1, 'oecd': 1, 'homes': 1, 'nbfc': 3, 'vehicles': 3, 'auctions': 1, 'bulletins': 3, 'cag': 2, 'national': 2, 'external': 4, 'prices': 14, 'world': 14, 'states': 21, 'people': 30, 'work': 30}
 
 
 def refresh(budget=240):
@@ -579,7 +682,7 @@ def refresh(budget=240):
 
 
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['national', 'prices', 'newprices', 'industry', 'jobs', 'people', 'external', 'rbi', 'cga', 'world', 'states', 'policy', 'work', 'markets', 'oecd', 'homes', 'bulletins', 'cag']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['national', 'prices', 'newprices', 'industry', 'jobs', 'people', 'external', 'rbi', 'cga', 'world', 'states', 'policy', 'work', 'markets', 'oecd', 'homes', 'nbfc', 'vehicles', 'auctions', 'bulletins', 'cag']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')

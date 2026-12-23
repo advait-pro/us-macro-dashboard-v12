@@ -18,7 +18,7 @@ export function chartGrid(specs, x0, cols = 2) {
     return it;
   });
   let from = x0;
-  const draw = (start) => { from = start; items.forEach(({ s, p }) => timeChart(p.body, { series: s.series, yFmt: s.yFmt, y2Fmt: s.y2Fmt, tipFmt: s.tipFmt, freq: s.freq, x0: s.minX && s.minX > (start ?? 0) ? s.minX : start, x1: s.x1 ?? Date.now(), zero: s.zero, label: s.title, endLabels: s.endLabels, endFmt: s.endFmt, notes: s.notes, animate: s.animate })); };
+  const draw = (start) => { from = start; items.forEach(({ s, p }) => timeChart(p.body, { series: s.series, yFmt: s.yFmt, y2Fmt: s.y2Fmt, tipFmt: s.tipFmt, freq: s.freq, x0: s.full ? undefined : s.minX && s.minX > (start ?? 0) && s.minX < Date.now() ? s.minX : start, x1: s.x1 ?? Date.now(), zero: s.zero, label: s.title, endLabels: s.endLabels, endFmt: s.endFmt, notes: s.notes, animate: s.animate })); };
   draw(x0);
   return { node: panels(cols, ...items.map((i) => i.p.node)), draw };
 }
@@ -85,7 +85,7 @@ export function combinePanel(specs, x0, { pick = [0, 1] } = {}) {
     const rightFmt = series.find((s) => s.right)?.fmt;
     leg.replaceChildren(legend(series.map((s) => ({ name: axisName(s), color: s.color }))));
     const yFmt = scale === 'z' ? (v) => `${v.toFixed(1)}σ` : scale === 'index' ? (v) => v.toFixed(0) : leftFmt;
-    timeChart(p.body, { series, yFmt, y2Fmt: rightFmt || yFmt, freq: sel.some((x) => x.freq === 'd') ? 'd' : sel[0]?.freq || 'm', x0: start, x1: Date.now(), zero: scale === 'z', label: 'Combined chart' });
+    timeChart(p.body, { series, yFmt, y2Fmt: rightFmt || yFmt, freq: sel.some((x) => x.freq === 'd') ? 'd' : sel[0]?.freq || 'm', x0: Math.max(start ?? 0, Math.min(...sel.map((x) => x.points[0][0]), Date.now())) || undefined, x1: Date.now(), zero: scale === 'z', label: 'Combined chart' });
     foot.textContent = scale === 'own' ? 'A series in different units from the first one gets the right-hand axis. Two axes can make unrelated lines look linked; the Z-score view puts everything on one scale.'
       : scale === 'index' ? 'Each series is set to 100 at the start of the range, so the lines show percentage moves.'
         : 'Each series is shown as standard deviations from its own average over the range, so shapes can be compared directly.';

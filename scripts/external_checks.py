@@ -58,6 +58,10 @@ UNCOVERED = [
     ('UK', 'Mortgage and business loan rates over gilts', 'calculated here from Bank of England monthly rates and the monthly average of its daily gilt yields; no agency publishes the gap'),
     ('UK', 'Share of jobs, taxes and spending by nation and region, per person and as % of GDP', 'the Office for National Statistics publishes the amounts, not these shares; that the regions add up to the UK totals is checked'),
     ('UK', 'What each industry added to growth', 'growth times share, an approximation labelled as such on the page'),
+    ('India', 'Fund houses\' share of inflows', 'calculated by this site from the Reserve Bank\'s table; the industry body ranks houses by assets, not by new money. The houses add up to the total, which is checked'),
+    ('India', 'Vehicles registered per 1,000 people, by state', 'registrations over population, both as published; no agency publishes the rate. The states add up to India, which is checked'),
+    ('Global markets', 'Median and quarter of country risk premiums', 'a plain median of the figures in the source file for the countries it has covered throughout'),
+    ('Global markets', 'Odds of holding a big winner', 'arithmetic on the study\'s counts, with every company equally likely to be picked'),
     ('India', 'Population by state', 'state net domestic product over the same per person, both as published; that the states add up to the national figure is checked'),
     ('India', 'What each sector added to growth', 'growth times share, an approximation labelled as such on the page'),
     ('India', 'State budget balance, taxes, spending and debt as % of state GDP', 'the inputs are published by the Reserve Bank; it prints the ratios on other GDP estimates, so small gaps are expected'),
@@ -958,6 +962,74 @@ def india():
         series('India', 'House prices, year over year', o, {d: (b[d] / b[kb[i - 4]] - 1) * 100 for i, d in enumerate(kb) if i >= 4}, 'Bank for International Settlements, via FRED', 2, 0.6, 'pts', n=8)
     yield homes
 
+    B, V, cv = J('in_banks.json'), J('in_autos.json'), J('in_curve.json')
+
+    def lenders():
+        series('India', 'Bad loans, % of all bank loans, year to March', {d[:4]: v for d, v in B['npa']['all'].items()}, wb('FB.AST.NPER.ZS', 'IND'), 'International Monetary Fund, via the World Bank', 1, 1.2, 'pts', n=6, note='the IMF nets out some loans between banks and dates some years differently')
+        m = {d[:4]: v for d, v in S['BKLOAN'].items() if d[5:7] == '03'}
+        series('India', 'Bank loans at the end of March, monthly against yearly table', m, {d[:4]: v for d, v in S['BKLOANY'].items()}, 'Reserve Bank Handbook, yearly table', 2, 0.02, '₹bn', True, n=4)
+        n = B['nbfc']
+        # total loans is a row of its own in the reports, not a sum made here
+        tot, parts = n['book'].get('loans', {}), {}
+        for k, v in n['loans'].items():
+            for d, x in v.items():
+                parts.setdefault(k, {})[d] = x
+        big = {d: sum(parts[k].get(d, 0) for k in ('farm', 'industry', 'services', 'retail', 'other') if k in parts) for d in tot}
+        series('India', 'Non-bank lenders: loans by borrower add up to total loans', {d: v for d, v in big.items() if v}, tot, 'Reserve Bank, total row of the same report', 3, 0.03, '₹bn', True, n=8)
+        f = B['funds']
+        by = {y: sum(h.get(y) or 0 for h in f['houses'].values()) for y in f['flow']}
+        series('India', 'Mutual funds: flows by fund house add up to the total', by, f['flow'], 'Reserve Bank Handbook, total row', 3, 0.03, '₹bn', True, n=8)
+        c = B['flow']
+        series('India', 'Credit by source adds up to the total', {d: sum(v[d] for k, v in c.items() if k != 'total' and d in v) for d in c['total']}, c['total'], 'Reserve Bank Bulletin, total row', 3, 0.02, '₹bn', True, n=5)
+    yield lenders
+
+    def vehicles():
+        yr = lambda k: sum(v for d, v in V['kind'][k].items() if '2025-04' <= d[:7] <= '2026-03') / 1000  # noqa: E731
+        nt = 'FADA counts from the same register but leaves out some offices and vehicle types'
+        for n, ks, v in (('all vehicles', list(V['kind']), 29.671064), ('two-wheelers', ['two'], 21.420386), ('three-wheelers', ['three'], 1.363412), ('cars', ['car'], 4.705056), ('goods vehicles and buses', ['goods', 'bus'], 1.060906), ('tractors', ['tractor'], 1.050077)):
+            add('India', f'Vehicles registered, {n}', sum(yr(k) for k in ks), v, 'Federation of Automobile Dealers Associations, 2025-26, as reported in the press', 1, 0.11, 'million', '2025-26', rel=True, note=nt)
+        for k, t in (('kind', 'total'), ('fuel', 'fueltotal')):
+            series('India', f'Vehicles registered, by {"type" if k == "kind" else "fuel"}, add up', {d: sum(v.get(d, 0) for v in V[k].values()) for d in V[t]}, V[t], 'total of the same file', 3, 0.001, 'thousand', True, n=24)
+        series('India', 'Vehicles registered, states add up to India', {d: sum(v['all'].get(d, 0) for v in V['states'].values()) for d in V['total']}, V['total'], 'total of the same file', 3, 0.001, 'thousand', True, n=24)
+    yield vehicles
+
+    def auctions():
+        def monthly(ok):
+            o = {}
+            for d, n, y, v in cv['auctions']:
+                if ok(n, y):
+                    o.setdefault(d[:7] + '-01', []).append(v)
+            return {d: sum(v) / len(v) for d, v in o.items()}
+        o = lambda sid: fred(sid, start='2025-01-01')  # noqa: E731
+        series('India', '91-day bill yield at auction, monthly average', monthly(lambda n, y: n == '91-day bill'), o('IR3TIB01INM156N'), 'OECD three-month rate, via FRED', 2, 0.15, 'pts', n=12)
+        series('India', 'About ten-year bond yield at auction, monthly average', monthly(lambda n, y: 9 <= y <= 11), o('INDIRLTLT01STM'), 'OECD ten-year yield, via FRED', 1, 0.2, 'pts', n=12, note='an auction is one day, the OECD figure a month')
+    yield auctions
+
+
+# ------------------------------------------------------------------ country risk premiums and long-run stock returns
+def lessons():
+    c, w = J('crp.json'), J('stockwealth.json')
+
+    def risk():
+        n = len(c['dates']) - 1
+        bad = [k for k, v in c['countries'].items() if v[n] and abs(v[n][2] - v[n][3] - c['base'][n]) > 0.011] if any(v[n] and len(v[n]) > 3 for v in c['countries'].values()) else []
+        add('Global markets', 'Country risk: total premium less country premium is the mature market premium', len(bad), 0, 'Aswath Damodaran, the same file', 3, 0, 'countries that differ', c['dates'][n])
+        r = {}
+        for v in c['countries'].values():
+            if v[n] and v[n][0]:
+                r.setdefault(v[n][0], []).append(v[n][3])
+        add('Global markets', 'Country risk: countries with one rating share one premium', sum(1 for v in r.values() if max(v) - min(v) > 0.011), 0, 'the method: the premium follows the rating', 3, 3, 'ratings with a spread', c['dates'][n], note='a few countries are read from market prices or another agency')
+    yield risk
+
+    def wealth():
+        y = {r['year']: r for r in w['years']}
+        add('Global markets', 'US stocks to 2016: net wealth created', y[2016]['net'], 34.82, 'Bessembinder (2018), Journal of Financial Economics', 1, 0.02, '$ trillion', '2016')
+        add('Global markets', 'US stocks to 2016: companies behind half', y[2016]['half'], 90, 'Bessembinder (2018), Journal of Financial Economics', 1, 1, 'companies', '2016')
+        add('Global markets', 'US stocks to 2025: companies behind half', y[2025]['half'], 46, 'Bessembinder (2026), One Hundred Years in the U.S. Stock Markets', 1, 1, 'companies', '2025')
+        add('Global markets', 'US stocks to 2025: net wealth created', y[2025]['net'], 91, 'Bessembinder (2026), One Hundred Years in the U.S. Stock Markets', 1, 0.6, '$ trillion', '2025')
+    yield wealth
+
+
 
 def united_kingdom():
     u, reg, pub, w = J('uk.json'), J('uk_regions.json'), J('uk_public.json'), J('world.json')
@@ -1061,7 +1133,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

@@ -38,7 +38,7 @@ export function barChart(container, cfg) {
     const m = { l: 52, r: 10, t: 10, b: rows > 1 ? 14 + 16 * rows : 34 };
     const ticks = niceTicks(Math.min(...vals), Math.max(...vals), 5);
     const stp = ticks.length > 1 ? ticks[1] - ticks[0] : 1;
-    while (ticks[ticks.length - 1] < Math.max(...vals) - 1e-9) ticks.push(+(ticks[ticks.length - 1] + stp).toFixed(10)); // the axis must cover the tallest bar
+    while (ticks[ticks.length - 1] < Math.max(...vals) - stp * 0.002) ticks.push(+(ticks[ticks.length - 1] + stp).toFixed(10)); // the axis must cover the tallest bar
     while (ticks[0] > Math.min(...vals) + 1e-9) ticks.unshift(+(ticks[0] - stp).toFixed(10));
     const lo = ticks[0], hi = ticks[ticks.length - 1];
     const Y = (v) => m.t + (1 - (v - lo) / (hi - lo || 1)) * (H - m.t - m.b);

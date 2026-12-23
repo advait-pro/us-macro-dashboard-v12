@@ -160,6 +160,17 @@ table.data th button:focus-visible { outline: 2px solid var(--color-focus); outl
 .tilemap.uk-map { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 27rem; }
 .tilemap.in-map { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 42rem; }
 .uk-map .tile { aspect-ratio: 1.25; }
+.geo-map { display: block; width: 100%; height: auto; max-height: 40rem; }
+.geo-shape { fill: var(--color-paper-3); stroke: var(--color-paper-2); stroke-width: 0.9; stroke-linejoin: round; cursor: pointer; }
+.geo-shape:hover { stroke: var(--color-ink-2); stroke-width: 1.2; }
+.geo-shape:focus { outline: none; }
+.geo-shape:focus-visible, .geo-shape[aria-pressed="true"] { stroke: var(--color-ink); stroke-width: 1.8; }
+circle.geo-shape { stroke-width: 1.2; }
+.geo-tag { font-size: 10.5px; font-weight: 600; fill: var(--color-ink); pointer-events: none; }
+.geo-tag .val { font-size: 9.5px; font-weight: 400; }
+.geo-tag.dark-text { fill: var(--heat-text-dark); }
+.geo-note { margin: var(--space-xs) 0 0; font-size: var(--text-xs); color: var(--color-muted); max-width: 60ch; }
+@media (max-width: 30rem) { .geo-tag { font-size: 14px; } .geo-tag .val { display: none; } }
 .tile small { display: block; font-family: var(--font-outlier); font-weight: 400; font-size: 10px; color: var(--color-ink-2); }
 .tile:hover { outline-color: var(--color-ink-2); }
 .tile[aria-pressed="true"] { outline-color: var(--color-accent); }

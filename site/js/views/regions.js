@@ -1,5 +1,5 @@
 // Map, ranking and history of any measure for the parts of a country: shared by the country pages.
-import { h, timeChart, legend } from '../charts.js';
+import { h, el, timeChart, legend } from '../charts.js';
 import { last } from '../data.js';
 import { panel, panels, seg, control, select, table } from '../ui.js';
 import { controls, C } from './common.js';
@@ -14,7 +14,32 @@ export const sg = (v, d = 1, u = '%') => { const r = Number(v.toFixed(d)); retur
 // a measure: { label, short, f, src, about, hist(code) -> [[time, value]], per(time) -> its name, freq, cuts, noUK, change: 'pct' for a % change }
 // Years are picked from the history, so every measure can be compared with an earlier year, as on the US pages.
 export const yOf = (t) => String(new Date(t).getUTCFullYear());
-export const explorerFor = ({ grid: GRID, short: SHORT, all, whole, first, unit, units, tile = SHORT, cls, least = 10 }) => function regionExplorer(root, R, metrics, params, setParam, { extra, keep = {} } = {}) {
+// a map of real outlines: { box, paths: code -> SVG path, at: code -> label position, dots: codes drawn as a circle because they are too
+// small to see (or not in the outlines), tags: codes with room for a label, note }
+function outlineMap(G, codes, cell, onPick) {
+  const svg = el('svg', { viewBox: G.box, class: 'geo-map', role: 'group', 'aria-label': 'Map: select one' });
+  const shape = (c, node) => {
+    const x = cell(c);
+    node.setAttribute('class', `geo-shape${x.v == null ? ' na' : ''}`); node.dataset.c = c;
+    if (x.fill) node.style.fill = x.fill;
+    for (const [k, v] of Object.entries({ role: 'button', tabindex: '0', 'aria-pressed': String(x.on), 'aria-label': `${x.name}: ${x.txt}` })) node.setAttribute(k, v);
+    el('title', {}, node).textContent = `${x.name}: ${x.txt}`;
+    node.addEventListener('click', () => onPick(c));
+    node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(c); } });
+  };
+  for (const c of codes) if (G.paths[c]) shape(c, el('path', { d: G.paths[c] }, svg));
+  for (const c of G.dots) shape(c, el('circle', { cx: G.at[c][0], cy: G.at[c][1], r: 6.5 }, svg));
+  const on = svg.querySelector('[aria-pressed="true"]'); // drawn last, so its edge is not covered by a neighbour
+  if (on) { if (on.tagName === 'path') svg.insertBefore(on, svg.querySelector('circle')); else svg.append(on); }
+  for (const c of G.tags) {
+    const x = cell(c), g = el('text', { x: G.at[c][0], y: G.at[c][1], class: `geo-tag${x.dark ? ' dark-text' : ''}`, 'text-anchor': 'middle' }, svg);
+    el('tspan', { x: G.at[c][0] }, g).textContent = x.tag;
+    if (G.roomy.includes(c)) el('tspan', { x: G.at[c][0], dy: 11, class: 'val' }, g).textContent = x.txt;
+  }
+  return svg;
+}
+
+export const explorerFor = ({ grid: GRID, short: SHORT, all, whole, first, unit, units, tile = SHORT, cls, least = 10, geo = null }) => function regionExplorer(root, R, metrics, params, setParam, { extra, keep = {} } = {}) {
   const CODES = Object.keys(GRID);
   const keys = Object.keys(metrics);
   let m = metrics[params.get('m')] ? params.get('m') : keys[0];
@@ -65,7 +90,10 @@ export const explorerFor = ({ grid: GRID, short: SHORT, all, whole, first, unit,
     const q = (p) => { const x = cv.map(Math.abs).sort((i, j) => i - j); return x[Math.min(x.length - 1, Math.floor(p * x.length))] || 1e-9; };
     const sc = show === 'chg' ? scale(cv, Math.min(up, dn) >= 2 ? [-q(0.7), -q(0.25), q(0.25), q(0.7)] : null, cf) : scale(rows.map((r) => r.v), M.cuts, M.f); // the map compares places within the year; the table below colours all years together
     mapP.replaceChildren(h('div', { class: 'panel-head' }, h('h3', {}, show === 'chg' ? `${M.short}: change, ${was} to ${now}` : `${M.label}, ${now}`), h('span', { class: 'src' }, `select one`)),
-      h('div', { class: `tilemap ${cls}` }, CODES.map((c) => {
+      R.map ? h('div', { class: 'geo-box' }, outlineMap({ ...R.map, ...geo, at: { ...R.map.at, ...geo.at } }, CODES, (c) => {
+        const v = show === 'chg' ? chg(c) : val(c, t);
+        return { v, on: c === sel, name: R.names[c], tag: tile[c], txt: v == null ? 'no figure' : show === 'chg' ? cf(v) : M.f(v), fill: v == null ? null : sc.fill(v), dark: v != null && sc.strong(v) };
+      }, choose), h('p', { class: 'geo-note' }, ...geo.note)) : h('div', { class: `tilemap ${cls}` }, CODES.map((c) => {
         const v = show === 'chg' ? chg(c) : val(c, t), txt = v == null ? 'n/a' : show === 'chg' ? cf(v) : M.f(v);
         const el = h('button', { type: 'button', class: `tile${v == null ? ' na' : sc.strong(v) ? ' dark-text' : ''}`, 'aria-pressed': String(c === sel), 'aria-label': `${R.names[c]}: ${v == null ? 'no figure' : txt}`,
           style: `grid-column:${GRID[c][0] + 1};grid-row:${GRID[c][1] + 1};${v == null ? '' : `background:${sc.fill(v)}`}` }, tile[c], h('small', {}, txt));

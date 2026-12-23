@@ -10,6 +10,7 @@ import os
 import re
 
 import common as C
+import india_banks as IB
 from india import OUT
 
 MON = {m: i + 1 for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'])}
@@ -1214,6 +1215,13 @@ def build():
     ho = misc()
     st = state_tables()
     P, G, X = trade()
+    bk, more = IB.banks(R, L('bulletins'), num, fy)
+    S.update(bk)
+    veh = IB.vehicles(L('vehicles'), STATES)
+    if veh:
+        C.write_json('in_autos.json', {'generated': at, **veh, 'names': {'IN': 'India', **STATES}})
+    rd = lambda o: {k: rd(v) for k, v in o.items()} if isinstance(o, dict) else round(o, 3) if isinstance(o, float) else o  # noqa: E731
+    C.write_json('in_banks.json', rd({'generated': at, **more, 'nbfc': IB.nbfc(L('nbfc'), num) if L('nbfc') else None, 'funds': IB.funds(R, num)}))
     for k in ('CA', 'GOODS', 'SERV', 'REMIT', 'SOFT', 'BIZ'):
         for c in 'xmn':
             if Q[k].get(c):
@@ -1223,7 +1231,7 @@ def build():
     C.write_json('in.json', out)
     C.write_json('in_states.json', {'generated': at, 'names': {'IN': 'India', **STATES}, 't': st, 'nation': nation(), 'work': work, 'mix': mix, 'cag': {k: v for k, v in L('cag').items() if k != 'asked'}, 'cpi': {c: {d: v[1] for d, v in s.items() if v[1] is not None} for c, s in cpi.items()}})
     C.write_json('in_public.json', {'generated': at, **pub})
-    C.write_json('in_curve.json', {'generated': at, 'dates': sorted(curve), 'tenors': list(range(1, 31)), 'yields': [[curve[d].get(t) for t in range(1, 31)] for d in sorted(curve)]})
+    C.write_json('in_curve.json', {'generated': at, 'dates': sorted(curve), 'tenors': list(range(1, 31)), 'yields': [[curve[d].get(t) for t in range(1, 31)] for d in sorted(curve)], 'auctions': IB.auctions(L('auctions'), num)})
     C.write_json('in_trade.json', {'generated': at, 'partners': P, 'groups': G, 'goods': X})
     C.write_json('in_rbi.json', {'generated': at, 'reports': reps, 'source': src})
     return out

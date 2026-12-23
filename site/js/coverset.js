@@ -35,6 +35,8 @@ export const COVERSET = {
     commodities: { title: ['Gold, copper, ', 'oil and wheat'], scene: 'tickerboard', seed: 57, sub: 'Commodity futures, from metals to grains and livestock, coloured by how far their prices have moved, with ten years of prices below.' },
     rates: { title: ['What governments pay, ', 'country by country'], scene: 'bondladder', sub: 'How far 10-year government bond yields have moved around the world, and ten years of central bank policy rates.' },
     forex: { title: ['The dollar against ', 'the world'], scene: 'exchange', sub: 'The dollar index and USD/INR, then major currencies sized by how much they trade against the dollar and coloured by how far they have moved.' },
+    risk: { title: ['What investors charge ', 'each country'], scene: 'lighthouse', seed: 81, sub: 'Country risk and equity risk premiums since 2000 for more than 150 countries and territories.' },
+    longrun: { title: ['A few stocks ', 'make the market'], scene: 'skyline', seed: 82, sub: 'What every US stock since 1926 returned over its life, and how few companies made the gains.' },
   },
   liquidity: {
     _: { title: ['How much money ', 'is sloshing around'], scene: 'waterfall', sub: 'The Fed\'s balance sheet, bank reserves, the Treasury\'s cash account and reverse repos, rolled into one net liquidity number.' },
@@ -116,7 +118,7 @@ export const COVERSET = {
     energy: { title: ['Oil from ', 'somewhere else'], scene: 'tankfarm', seed: 57, sub: 'What India pays for oil, how much it pumps at home, and electricity output.' },
     rbi: { title: ['Where the Reserve Bank ', 'sees things going'], scene: 'lighthouse', seed: 58, sub: 'Its forecasts for growth and inflation, and how earlier ones turned out.' },
     housing: { title: ['Homes, loans ', 'and cement'], scene: 'suburb', seed: 59, sub: 'House prices, home loans, bank rates and construction.' },
-    autos: { title: ['Cars, scooters ', 'and the loans behind them'], scene: 'cars', seed: 60, sub: 'Factory output, vehicle loans and prices.' },
+    autos: { title: ['Cars, scooters ', 'and the loans behind them'], scene: 'cars', seed: 60, sub: 'Vehicles registered by type, fuel, maker and state, then factory output, loans and prices.' },
     consumer: { title: ['How Indian households ', 'are doing'], scene: 'market', seed: 61, sub: 'Spending, confidence, loans, and where savings go.' },
     business: { title: ['What companies ', 'build and borrow'], scene: 'factory', seed: 62, sub: 'Investment, factory output, confidence and bank loans.' },
     payments: { title: ['Paying ', 'by phone'], scene: 'market', seed: 63, sub: 'UPI, cards, cheques and cash.' },
@@ -146,8 +148,14 @@ export const COVERSET = {
     yields: { title: ['The government bond curve, ', 'month by month'], scene: 'curveroad', seed: 77, sub: 'What the Indian government pays to borrow, from one year to thirty.' },
     history: { title: ['The repo rate and ', 'what borrowers pay'], scene: 'bondladder', seed: 78, sub: 'Policy and market rates, spreads, bank rates and lending.' },
   },
+  'in-banking': {
+    banks: { title: ['What Indian banks ', 'lend and owe'], scene: 'banks', seed: 83, sub: 'Loans, deposits, borrowings and bad loans, by type of bank.' },
+    borrowers: { title: ['Who borrows, ', 'and from whom'], scene: 'market', seed: 84, sub: 'Credit by borrower, and the lenders outside the banks.' },
+    nonbank: { title: ['Lending without ', 'a bank licence'], scene: 'ledger', seed: 85, sub: 'Finance and housing finance companies: size, borrowers and funding.' },
+    funds: { title: ['Savings move into ', 'mutual funds'], scene: 'vault', seed: 86, sub: 'Assets, flows and the fund houses taking in the money.' },
+  },
   'in-liquidity': { _: { title: ['Money at the ', 'Reserve Bank'], scene: 'reservoir', seed: 79, sub: 'Cash parked by banks, what adds to it or drains it, reserves and the rupee.' } },
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
   'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-liquidity': 'UK · Liquidity',
-  'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-liquidity': 'India · Liquidity' };
+  'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-liquidity': 'India · Liquidity' };

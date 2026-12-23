@@ -1139,6 +1139,8 @@ SOURCES = [
     ('India money, trade and states', 'Reserve Bank of India: Bulletin, Handbook of Statistics on the Indian Economy, Handbook of Statistics on Indian States and policy statements, for interest rates, bank credit, money, payments, reserves, the balance of payments, goods trade by partner and product, crops, state finances and state accounts', 'https://www.rbi.org.in'),
     ('India government accounts', 'Controller General of Accounts, monthly accounts of the central government; Comptroller and Auditor General of India, monthly accounts of the states; Union Budget figures through the Reserve Bank', 'https://cga.nic.in'),
     ('India markets and comparisons', 'National Stock Exchange and BSE indexes and the rupee from Yahoo Finance (unofficial); 10-year yield, short rates, house prices and confidence from the OECD; population and life expectancy from the United Nations through the World Bank', 'https://finance.yahoo.com'),
+    ('India banks, funds and vehicles', 'Reserve Bank of India: Bulletin tables on banks and commercial credit, Handbook tables on bank balance sheets, bad loans and mutual funds, the Report on Trend and Progress of Banking for non-bank lenders, and auction results for bills and bonds. Vehicle registrations are from VAHAN, the register of the Ministry of Road Transport and Highways, through the India Data Portal of the Indian School of Business. State outlines: MapSVG, CC BY 4.0', 'https://www.rbi.org.in'),
+    ('Stock studies', 'Country risk premiums: Aswath Damodaran, NYU Stern School of Business, his yearly files since 2000. Long-run stock returns: Hendrik Bessembinder, Arizona State University, the data published with his papers', 'https://pages.stern.nyu.edu/~adamodar/'),
     ('World rates', 'Global markets, Rates: 10-year government bond yields, daily from the US Treasury (via FRED), European Central Bank, Deutsche Bundesbank, Bank of England, Japan\'s Ministry of Finance, Bank of Canada and Reserve Bank of Australia, and monthly from the OECD (via FRED) for France, Italy, Spain, India, South Korea, Switzerland, Sweden, Mexico and South Africa; central bank policy rates, daily, from the Bank for International Settlements, with the euro area from the European Central Bank and the latest decisions added by hand until the BIS has them', 'https://data.bis.org/topics/CBPOL'),
     ('Heatmap', 'Global markets heatmaps: Yahoo Finance daily closes for 75 large US stocks, 30 world stock indexes, the 11 Select Sector SPDR funds (with their volumes), 21 commodity futures and 19 currencies; shares outstanding from each company\'s latest SEC filing (EDGAR); the ICE dollar index; currency turnover from the New York Fed\'s North American FX Committee survey', 'https://www.newyorkfed.org/fxc/volumesurvey'),
     ('History', 'Stories: monthly history since 1990 of the FRED series above, plus the effective fed funds rate, NBER recession dates, Moody\'s Baa spread and the 10-year minus 2-year spread (FRED); the S&P 500 monthly close (Yahoo Finance, unofficial); EIA monthly crude oil production, imports and exports and marketed gas production; each state\'s share of the sum of state GDPs (BEA via FRED, calculated); US share prices since 1957 (OECD via FRED); and real home prices since 1970 (BIS via FRED)', 'https://fred.stlouisfed.org'),
@@ -1275,7 +1277,7 @@ def build_markets(offline):
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
-    ap.add_argument('--only', default='', help='comma-separated: fred,world,uk,worldrates,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
+    ap.add_argument('--only', default='', help='comma-separated: fred,world,uk,india,worldrates,lessons,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
@@ -1299,6 +1301,12 @@ def main():
                 C.write_json('worldrates.json', wr)
         except Exception as e:
             log('World rates', 'worldrates.json', 'FAILED', f'{type(e).__name__}: {e}')
+    if run('lessons'):  # country risk premiums and long-run stock returns, from the authors' own files
+        try:
+            import stocklessons
+            C.log('Stock studies', 'crp.json', 'ok', str(stocklessons.build(a.offline))[:200])
+        except Exception as e:
+            log('Stock studies', 'crp.json', 'FAILED', f'{type(e).__name__}: {e}; last files kept')
     if run('world'):
         try:
             import world
