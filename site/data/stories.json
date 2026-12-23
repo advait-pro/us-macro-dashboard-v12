@@ -8527,6 +8527,368 @@
     }
    ],
    "sources": "Federal Reserve (policy rate, a monthly average; statement of 4 February 1994 and a 2015 staff note on it), US Treasury (yields), Freddie Mac (mortgage rate), Bureau of Labor Statistics (prices, unemployment), Securities and Exchange Commission (Orange County's fund), California State Treasurer (its losses). The 14% price fall is worked out here from the two monthly average yields for a bond sold at face value in January, and leaves out the interest received."
+  },
+  {
+   "kind": "case",
+   "id": "ltcm-1998",
+   "tab": "markets",
+   "kicker": "Markets",
+   "title": "The fund with two Nobel laureates that nearly broke Wall Street",
+   "dek": "In 1998 a hedge fund called Long-Term Capital Management had some of the best minds in finance, about $5 billion of its own and some $125 billion of other people's. It made small, careful bets that prices would return to normal. That summer they went the other way, all at once. Within six weeks its competitors were in a room at the Federal Reserve Bank of New York, buying it so that it wouldn't fall on them.",
+   "from": "1997-06",
+   "to": "1999-12",
+   "stats": [
+    {
+     "value": "{pch:SPX@1998-07..1998-08|spct0}",
+     "label": "S&P 500, end of July to end of August 1998"
+    },
+    {
+     "value": "{v:BAA10Y@1998-07|pct1} to {v:BAA10Y@1998-10|pct1}",
+     "label": "extra interest paid by middling companies over the Treasury, July to October 1998"
+    },
+    {
+     "value": "{d:FEDFUNDS@1998-08..1998-12|pp1}",
+     "label": "change in the Fed's rate, August to December 1998"
+    },
+    {
+     "value": "{pch:SPX@1998-08..1999-12|spct0}",
+     "label": "S&P 500 over the next sixteen months"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Picking up pennies with borrowed hands",
+     "body": [
+      "Two American government bonds, one issued today and one issued six months ago, are nearly the same thing. The new one costs a little more because it's easier to trade. In time the gap closes. LTCM bought the cheaper one and sold the dearer one, and did the same with many other pairs all over the world.",
+      "The profit on each trade was tiny, so the fund borrowed. At the start of 1998 it owed about $25 for every dollar of its own. It worked beautifully for years. Two of the partners, Robert Merton and Myron Scholes, shared the Nobel prize in economics in 1997. At the end of that year the fund gave $2.7 billion back to its investors, because it had more money than ideas."
+     ]
+    },
+    {
+     "title": "Russia",
+     "body": [
+      "On 17 August 1998 Russia devalued the rouble and stopped paying part of its debt. LTCM had little money in Russia. But investors everywhere wanted out of anything risky and into whatever was safest and easiest to sell. That was the opposite of what the fund owned.",
+      "Every gap it had bet would close opened wider, in Denmark and Japan as well as in America. On Friday 21 August it lost about $550 million in a day. By the end of the month it had lost 44% of its capital. The 10-year Treasury yield fell from {v:DGS10@1998-07|pct2} in July to {v:DGS10@1998-10|pct2} in October as people paid up for safety."
+     ],
+     "chart": {
+      "title": "Shares fall. Lending gets nervous.",
+      "from": "1997-06",
+      "to": "1999-12",
+      "series": [
+       {
+        "id": "SPX",
+        "name": "S&P 500",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "BAA10Y",
+        "name": "Company bond yield minus the 10-year Treasury",
+        "fmt": "pct1",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "1998-08",
+        "label": "Russia"
+       },
+       {
+        "at": "1998-10",
+        "label": "Fed cuts"
+       }
+      ],
+      "caption": "Blue is back at a new high within three months. Orange isn't. At the end of 1999 lenders still ask for more than they did before the summer of 1998.",
+      "link": [
+       "#markets",
+       "Markets"
+      ]
+     }
+    },
+    {
+     "title": "Fourteen firms in a room",
+     "body": [
+      "If the fund failed, everyone it traded with would seize what they were owed and sell it on the same morning, into markets where nobody was buying. Many of those firms held the same bets themselves. On 23 September fourteen banks and brokers put in $3.6 billion and took over nearly all of the fund. The New York Fed had called the meeting. It put in no money.",
+      "Bear Stearns, which handled the fund's trades, was asked and said no. Ten years later Bear Stearns ran out of money itself."
+     ],
+     "quote": "The bets were probably right. The fund just couldn't stay in the game long enough to be paid."
+    },
+    {
+     "title": "Three cuts and a party",
+     "body": [
+      "The Fed cut its rate by a quarter point on 29 September. On 15 October it cut again without waiting for a meeting, which it hadn't done since 1994, and then once more in November. The S&P 500 finished 1998 {pch:SPX@1997-12..1998-12|pct0} higher than it began. Unemployment never rose above {max:UNRATE@1998-08..1999-06|pct1}.",
+      "Some people think that was the real cost. Investors saw that when things went wrong the Fed would step in. Shares rose another {pch:SPX@1998-12..1999-12|pct0} in 1999, and the internet bubble had one more year to grow. Others answer that nobody knew in October 1998 how it would end, and that a quarter point here and there doesn't make a bubble."
+     ],
+     "chart": {
+      "title": "The Fed's rate and the 10-year yield",
+      "from": "1998-01",
+      "to": "1999-12",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed's policy rate",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1998-09",
+        "label": "First cut"
+       },
+       {
+        "at": "1999-06",
+        "label": "Fed raises"
+       }
+      ],
+      "caption": "Blue drops below orange in the panic: people accept less for ten years than for one night. By the summer of 1999 the scare is over, and the Fed starts to take the cuts back.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "The rehearsal",
+     "body": [
+      "The investors in the rescue got their money back, and the fund was closed in early 2000. It looked like a success. A government report in April 1999 said that the main lesson was about too much borrowing, by banks as well as by hedge funds. Not much changed.",
+      "Ten years later the big investment banks owed about as much for each dollar of their own as LTCM had, on bets that were far bigger. In December 2008 the same gap between company bonds and Treasuries reached {max:BAA10Y@2008-06..2009-06|pct1}. In 1998 it had peaked at {max:BAA10Y@1998-06..1998-12|pct1}."
+     ],
+     "chart": {
+      "title": "A tremor, and the earthquake",
+      "from": "1990-01",
+      "to": "2012-12",
+      "series": [
+       {
+        "id": "BAA10Y",
+        "name": "Company bond yield minus the 10-year Treasury",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1998-10",
+        "label": "LTCM"
+       },
+       {
+        "at": "2008-12",
+        "label": "Lehman's aftermath"
+       }
+      ],
+      "caption": "What felt like the end of the world in 1998 is a step on this chart. The peak ten years later is more than twice as high.",
+      "link": [
+       "#markets",
+       "Markets"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Being right is no use if you run out of money first",
+     "body": "A year before the fund collapsed, two economists explained how it could happen. The people who bet on prices returning to normal use other people's money. When prices move further away, the money is withdrawn just as the bets become most attractive, so the correction can fail when it is needed most.",
+     "cite": "Shleifer and Vishny (1997), *The Limits of Arbitrage*, Journal of Finance."
+    },
+    {
+     "title": "Recent history was a poor guide to risk",
+     "body": "Working from public information, this study finds that the fund badly underestimated its risk because it relied on a short stretch of recent data and put its eggs in similar baskets. Using the same figures to choose the bets and to measure their danger made both look better than they were.",
+     "cite": "Jorion (2000), *Risk Management Lessons from Long-Term Capital Management*, European Financial Management."
+    },
+    {
+     "title": "Everyone had copied the trades",
+     "body": "A sociologist who studied the fund points out that the people who do these trades mostly know one another, and that other firms had imitated what LTCM did. When some of them had to sell, prices moved against all the rest. The fund had spread its bets around the world, but not among different owners.",
+     "cite": "MacKenzie (2003), *Long-Term Capital Management and the Sociology of Arbitrage*, Economy and Society."
+    }
+   ],
+   "sources": "Federal Reserve (policy rate; statements of 1998), US Treasury (10-year yield), Moody's (yields on Baa company bonds, less the Treasury), S&P Dow Jones Indices (month-end closes), Bureau of Labor Statistics (unemployment), Federal Reserve History and the Congressional Research Service on the rescue, President's Working Group on Financial Markets (April 1999), press reports of the fund's losses. Accounts differ slightly on the size of the fund and of the rescue."
+  },
+  {
+   "kind": "case",
+   "id": "alaska-oil-cheque",
+   "tab": "states",
+   "kicker": "States",
+   "title": "Alaska pays people to live there. They keep leaving anyway.",
+   "dek": "Every autumn nearly everyone in Alaska gets a cheque from the state, paid for by oil. There is no state income tax and no statewide sales tax. In 2022 the cheque was $3,284 a head. And yet in every one of the thirteen years to mid-2025, more people moved out of Alaska than moved in.",
+   "from": "1997-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "{v:AK_GDP_SHARE@2008-01|pct2}",
+     "label": "Alaska's share of the American economy in 2008"
+    },
+    {
+     "value": "{v:AK_GDP_SHARE@2025-01|pct2}",
+     "label": "its share in 2025"
+    },
+    {
+     "value": "{pch:EIA_CRUDE_PROD@2008-01..2025-12|spct0}",
+     "label": "US oil output, January 2008 to December 2025, while Alaska's fell"
+    },
+    {
+     "value": "{v:DCOILWTICO@2022-06|usd0}",
+     "label": "a barrel of oil in June 2022, a boom that hardly showed in Alaska"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A bank account for a whole state",
+     "body": [
+      "Oil began to flow down the Trans-Alaska Pipeline in 1977. Alaskans had already seen one windfall come and go, so the year before they had voted to put at least a quarter of the state's oil royalties into a fund that politicians couldn't spend. The first dividends from it were paid in 1982.",
+      "The fund grew to more than $80 billion, over $100,000 for each person in the state. In a good year a family of five could get more than $10,000. Economists come from all over the world to study it, because it is the nearest thing there is to a basic income that has run for decades."
+     ],
+     "quote": "Most oil states spent the money. Alaska kept some, and has been arguing about it ever since."
+    },
+    {
+     "title": "Tied to a price nobody in Alaska sets",
+     "body": [
+      "In 1999 Alaska made up {v:AK_GDP_SHARE@1999-01|pct2} of the American economy. Oil went from {v:DCOILWTICO@1999-01|usd0} a barrel that January to {v:DCOILWTICO@2008-06|usd0} in June 2008, and Alaska's share went up to {v:AK_GDP_SHARE@2008-01|pct2}. When the price fell by two-thirds after the middle of 2014, the share fell to {v:AK_GDP_SHARE@2016-01|pct2} in two years.",
+      "In 2015 the dividend had been $2,072, a record at the time. The next year the state was so short that the governor cut it by about half, to $1,022. In 2018 the state began to pay its ordinary bills from the fund as well. That now brings in more than half of its general revenue."
+     ],
+     "chart": {
+      "title": "Alaska's share and the price of oil",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "AK_GDP_SHARE",
+        "name": "Alaska, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DCOILWTICO",
+        "name": "US crude price, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-06",
+        "label": "Price peaks"
+       },
+       {
+        "at": "2022-06",
+        "label": "Another boom"
+       }
+      ],
+      "caption": "For most of the time until 2016 orange follows blue, though it was already slipping in 2013. In 2022 blue jumps again and orange barely stirs. By then there was much less Alaskan oil to be dear.",
+      "link": [
+       "#energy",
+       "Energy: oil and gas prices"
+      ]
+     }
+    },
+    {
+     "title": "The oil is running down",
+     "body": [
+      "In 1988 Alaska produced two million barrels a day. In 2020 it produced 448,000. The great field at Prudhoe Bay is old, and the pipeline is now so empty that oil which took four and a half days to cross the state takes about eighteen.",
+      "Meanwhile the rest of the country learned to get oil out of shale. American output was {v:EIA_CRUDE_PROD@2008-01|mb1} barrels a day in January 2008 and {v:EIA_CRUDE_PROD@2025-12|mb1} in December 2025. Drilling in Texas is cheaper, quicker and warmer. New fields on the North Slope are due to turn Alaska's decline around, though only by a little."
+     ],
+     "chart": {
+      "title": "America's oil and Alaska's economy",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "EIA_CRUDE_PROD",
+        "name": "US crude output, million barrels a day",
+        "fmt": "num0",
+        "color": "var(--color-ok)",
+        "scale": 0.001
+       },
+       {
+        "id": "AK_GDP_SHARE",
+        "name": "Alaska, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-06",
+        "label": "Shale takes off"
+       }
+      ],
+      "caption": "The more oil America produces, the less Alaska matters to it. That is no coincidence after 2014: shale helped to bring down the price that Alaska lives on.",
+      "link": [
+       "#oilgas?s=trade",
+       "Oil & Gas: trade"
+      ]
+     }
+    },
+    {
+     "title": "Two oil states",
+     "body": [
+      "North Dakota has about as many people as Alaska, similar winters and no dividend. It had the good luck to sit on shale. In 1999 its economy was much smaller than Alaska's. In 2025 it was bigger: {v:ND_GDP_SHARE@2025-01|pct2} of the American economy, against {v:AK_GDP_SHARE@2025-01|pct2}.",
+      "A cheque doesn't seem to decide where people live. People go where there is work, and they leave when it's better elsewhere. Alaska's population has not collapsed, because births still outnumber deaths. It was about 739,000 in July 2025, 5,000 more than in 2020."
+     ],
+     "chart": {
+      "title": "Alaska and North Dakota",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "AK_GDP_SHARE",
+        "name": "Alaska, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "ND_GDP_SHARE",
+        "name": "North Dakota, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2014-01",
+        "label": "The lines cross"
+       }
+      ],
+      "caption": "Both ride the oil price. Green had the new wells as well, and it passes orange in the middle of the shale boom and stays ahead.",
+      "link": [
+       "#states",
+       "States"
+      ]
+     }
+    },
+    {
+     "title": "What the money is for",
+     "body": [
+      "The argument in Juneau every spring is the same. A bigger dividend means less for schools, roads and the ferries. A smaller one takes the same sum from every person, rich or poor, so it hurts the poorest most. An income tax would spread it differently, and it has never found enough votes.",
+      "Still, the plan of 1976 worked better than most. The oil is going, and the fund is still there. It now gives the state more to spend than the oil does."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A cheque for everyone didn't make people stop working",
+     "body": "Comparing Alaska with a blend of similar states, two economists find that the dividend had no effect on the share of people with a job. Part-time work rose by 1.8 percentage points. They think the money people spend creates enough work locally to make up for those who choose to do less.",
+     "cite": "Jones and Marinescu (2022), *The Labor Market Impacts of Universal and Permanent Cash Transfers: Evidence from the Alaska Permanent Fund*, American Economic Journal: Economic Policy."
+    },
+    {
+     "title": "Even well-off people spend it when it lands",
+     "body": "Everyone in Alaska knows the cheque is coming, so in theory it shouldn't change what they do in October. In practice people spend about a quarter of it on everyday things within three months. The surprise is that the better-off, with plenty in the bank, react the most.",
+     "cite": "Kueng (2018), *Excess Sensitivity of High-Income Consumers*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "States with oil money save some, spend some and tax less",
+     "body": "Over 51 years of state budgets, an extra dollar from oil and other resources went with about 43 cents more spending, 32 cents more saving and 25 cents less from other taxes. That works well until the dollar stops coming and the other taxes have to be brought back.",
+     "cite": "James (2015), *US State Fiscal Policy and Natural Resources*, American Economic Journal: Economic Policy."
+    }
+   ],
+   "sources": "Bureau of Economic Analysis (state GDP; shares calculated here), EIA (oil price and output; Alaska's output and pipeline times), Alaska Permanent Fund Corporation (the fund and the draw on it), Alaska Department of Labor (population and migration to July 2025), Alaska Department of Revenue and press reports (dividends). State shares are yearly figures, and oil prices are monthly averages."
   }
  ]
 }
