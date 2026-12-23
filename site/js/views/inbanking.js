@@ -7,7 +7,7 @@ import { rangeControl, controls, C } from './common.js';
 import { chartGrid, combinePanel } from './grid.js';
 import { barChart, swatchLegend } from '../bars.js';
 import { pct, pts } from './ukeconomy.js';
-import { RBI, inr, line, chart, fyPts, tileRow } from './ineconomy.js';
+import { RBI, inr, line, chart, fyPts, tileRow, mix, toShare } from './ineconomy.js';
 import { sg } from './regions.js';
 
 export const SUBS = [['banks', 'Banks'], ['borrowers', 'Who borrows'], ['nonbank', 'Non-bank lenders'], ['funds', 'Mutual funds']];
@@ -20,17 +20,6 @@ const share = (a, b) => combine(a, [b], (x, y) => (x / y) * 100, 3);
 const when = (d) => fmt.month(T(d));
 const PAL = [C.s1, C.accent, C.s3, C.ok, 'var(--ind-prof)', 'var(--ind-fin)', 'var(--ind-info)', C.ref];
 
-// stacked bars, each date adding up to 100% (or in rupees)
-function mix(title, src, dates, parts, fmtV = P0, tip) {
-  const p = panel(title, src, { cls: 'span-all', chartCls: 'tall' });
-  p.head.after(legend(parts.map(([name, color]) => ({ name, color, box: true }))));
-  requestAnimationFrame(() => barChart(p.body, { cats: dates, catFmt: when, series: parts.map(([name, color, values]) => ({ name, color, values })), stacked: true, yFmt: fmtV, label: title }));
-  return panels(1, p.node);
-}
-const toShare = (dates, parts) => { // each part over the sum of the parts
-  const sum = Object.fromEntries(dates.map((d) => [d, parts.reduce((a, p) => a + (p[2][d] || 0), 0)]));
-  return parts.map(([n, c, v]) => [n, c, Object.fromEntries(dates.map((d) => [d, ((v[d] || 0) / sum[d]) * 100]))]);
-};
 const box = (...k) => panels(1, h('section', { class: 'panel' }, ...k));
 
 function layout(root, page, params, setParam) {
@@ -38,7 +27,7 @@ function layout(root, page, params, setParam) {
   root.append(tileRow(page.tiles));
   const rc = rangeControl(params, setParam, (x0) => grids.forEach((g) => g.draw(x0)));
   root.append(controls(rc.node));
-  for (const [title, sub, specs, extra] of page.groups) {
+  for (const [title, sub, specs, extra] of page.groups.filter((x) => x[3] || x[2].some((c) => c.series.some((q) => q.points.length)))) {
     const g = specs.length ? chartGrid(specs.filter((s) => s.series.some((q) => q.points.length)), rc.x0) : null;
     if (g) grids.push(g);
     root.append(...section(title, sub, ...[g?.node, ...(extra || [])].filter(Boolean).flatMap((n, i) => (i ? [h('div', { style: 'height:var(--space-md)' }), n] : [n]))));
@@ -48,7 +37,20 @@ function layout(root, page, params, setParam) {
   root.append(note(page.note));
 }
 
-function banks(u, B) {
+// tables read from data.gov.in, in billions of rupees a financial year
+const govLines = (G) => { const g = (id) => pts(G?.series?.[id] || []), src = 'via data.gov.in', y = { zero: true, full: true };
+  return {
+    off: ['Loans written off', 'Writing off a loan takes it out of a bank\'s accounts after years without payment. The borrower still owes the money, and the bank can go on collecting it.', [
+      chart('Written off by commercial banks, by sector, a year', `${RBI}, ${src}`, 'y', rupee, [line('Large industry', g('WOIND'), C.s1), line('Large services', g('WOSERV'), C.accent), line('Farming', g('WOFARM'), C.ok)], y),
+      chart('Public sector banks: written off and later recovered, a year', `Ministry of Finance, ${src}`, 'y', rupee, [line('Written off', g('PSBOFF'), C.s1), line('Recovered from loans already written off', g('PSBBACK'), C.accent)], y),
+    ]],
+    mudra: ['Loans to very small businesses', 'Mudra is a government-backed programme since 2015 for shopkeepers, craftspeople and other small traders who have little to pledge against a loan.', [
+      chart('Mudra loans paid out, by size of loan, a year', `Ministry of Finance, ${src}`, 'y', rupee, [line('Up to ₹50,000', g('MUDRAS'), C.s1), line('₹50,000 to ₹500,000', g('MUDRAK'), C.accent), line('Above ₹500,000', g('MUDRAT'), C.s3)], y),
+      chart('Mudra loans paid out in total, a year', `Ministry of Finance, ${src}`, 'y', rupee, [line('All Mudra loans', g('MUDRA'), C.s1, { type: 'bar' })], { full: true }),
+    ]],
+  }; };
+
+function banks(u, B, gov) {
   const s = (id) => S(u, id), sh = B.sheet, N = B.npa, O = B.other;
   const G = [['all', 'All scheduled commercial banks', C.ref], ['public', 'Public sector', C.s1], ['private', 'Private', C.accent], ['foreign', 'Foreign', C.s3], ['small', 'Small finance', C.ok]];
   const at = Object.keys(sh.dep).sort(), yr = last(of(N.all))[0], y0 = new Date(yr).toISOString().slice(0, 10), ten = Object.keys(N.all).sort()[0];
@@ -77,6 +79,7 @@ function banks(u, B) {
         chart('Bad loans by type of bank', HB, 'y', P0, G.map(([k, n, c]) => line(n, of(N[k]), c)), { span: true, tall: true, zero: true, tipFmt: P1 }),
       ], [box(table([{ label: 'Type of bank', get: (r) => r.n }, { label: `Loans, ${when(y0)}`, num: true, get: (r) => rupee(r.loans) }, { label: 'Share of loans', num: true, get: (r) => P1((r.loans / all) * 100) },
         { label: 'Bad loans', num: true, get: (r) => P1(r.bad) }, { label: `Bad loans, ${when(ten)}`, num: true, get: (r) => (r.was == null ? 'n/a' : P1(r.was)) }], rows.sort((a, b) => b.loans - a.loans)))]],
+      govLines(gov).off,
       ['Rural and co-operative banks', 'Regional rural banks are part of the totals above. Co-operative banks are owned by their members and counted separately.', [
         chart('Regional rural banks', `${HB}, end of March`, 'y', rupee, [line('Loans', of(O.rrbloan), C.accent), line('Deposits', of(O.rrbdep))]),
         chart('State co-operative banks', HB, 'y', rupee, [line('Loans', of(O.cooploan), C.accent), line('Deposits', of(O.coopdep))]),
@@ -87,7 +90,7 @@ function banks(u, B) {
   };
 }
 
-function borrowers(u, B) {
+function borrowers(u, B, G) {
   const s = (id) => S(u, id), F = B.flow, days = Object.keys(F.total).sort(), end = days[days.length - 1], ago = `${+end.slice(0, 4) - 1}${end.slice(4)}`;
   const ds = [...new Set([...days.filter((d) => d.endsWith('-03-31')), ago, end])].filter((d) => F.total[d]).sort();
   const src = [['bank', 'Bank loans', C.s1], ['nbfc', 'Non-bank finance companies', C.accent], ['bonds', 'Company bonds', C.s3], ['trade', 'Trade credit from abroad', 'var(--ind-prof)'], ['ecb', 'Loans from abroad', C.ok], ['hfc', 'Housing finance companies', 'var(--ind-fin)'], ['aifi', 'Development banks', 'var(--ind-info)'], ['paper', 'Commercial paper', C.ref]];
@@ -105,6 +108,7 @@ function borrowers(u, B) {
         chart('Loans to people, by purpose, year over year', RBI, 'm', P1, ppl.map(([k, n, c]) => line(n, yoy(s(k)), c)), { zero: true }),
         chart('Loans to non-bank lenders and to property companies, year over year', RBI, 'm', P1, [line('Non-bank finance companies', yoy(s('LNBFC')), C.accent), line('Commercial property', yoy(s('LCRE')))], { zero: true }),
       ], [box(h('div', { class: 'panel-head' }, h('h3', {}, `Where bank loans go, ${fmt.month(tot[0])}`), h('span', { class: 'src' }, RBI)), table([{ label: 'Borrower', get: (r) => r.n }, { label: 'Outstanding', num: true, get: (r) => rupee(r.v) }, { label: 'Share of bank loans', num: true, get: (r) => P1((r.v / tot[1]) * 100) }, { label: 'On a year', num: true, tone: (r) => (r.y >= 0 ? 'pos' : 'neg'), get: (r) => sg(r.y) }], tb))]],
+      govLines(G).mudra,
       ['Beyond the banks', 'Everything companies and households owe to lenders, at home and abroad, and in the bond market. The two non-bank lines leave out what those lenders borrowed from banks, so nothing is counted twice.', [], [
         mix('Who provides the credit', `${RBI}, share of the total`, ds, known.map(([k, n, c]) => [n, c, Object.fromEntries(ds.map((d) => [d, (F[k][d] / F.total[d]) * 100]))])),
         box(h('div', { class: 'panel-head' }, h('h3', {}, `Credit by source, ${when(end)}`), h('span', { class: 'src' }, RBI)), table([{ label: 'Source', get: (r) => r[1] }, { label: 'Outstanding', num: true, get: (r) => rupee(F[r[0]][end]) }, { label: 'Share', num: true, get: (r) => P1((F[r[0]][end] / F.total[end]) * 100) },
@@ -181,10 +185,10 @@ function funds(root, u, B, params, setParam) {
 const INTRO = { banks: 'What Indian banks lend, what they collect in deposits and borrow, and how much of it is not being repaid.', borrowers: 'Where credit goes in India, sector by sector, and how much now comes from outside the banks.',
   nonbank: 'Finance companies that lend without being banks: how big they are, who they lend to and where their own money comes from.', funds: 'How much Indians hold in mutual funds, how much new money goes in each year, and which fund houses it goes to.' };
 export async function render(root, params, { setParam, sub, isCurrent }) {
-  let u, B;
-  try { [u, B] = await Promise.all([load('in.json'), load('in_banks.json')]); } catch (e) { root.append(viewHead('Banking', INTRO[sub]), failed('India banking', e)); return; }
+  let u, B, G;
+  try { [u, B, G] = await Promise.all([load('in.json'), load('in_banks.json'), sub === 'banks' || sub === 'borrowers' ? load('in_gov.json').catch(() => null) : null]); } catch (e) { root.append(viewHead('Banking', INTRO[sub]), failed('India banking', e)); return; }
   if (!isCurrent()) return;
   root.append(viewHead('Banking', INTRO[sub]));
   if (sub === 'funds') funds(root, u, B, params, setParam);
-  else layout(root, { banks, borrowers, nonbank }[sub](u, B), params, setParam);
+  else layout(root, { banks, borrowers, nonbank }[sub](u, B, G), params, setParam);
 }

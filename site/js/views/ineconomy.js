@@ -41,6 +41,18 @@ const mt1 = (v) => `${v.toFixed(v < 10 ? 1 : 0)} Mt`, mt2 = (v) => `${v.toFixed(
 const GAP = 70 * 864e5; // a line stops where months are missing
 const FYNOTE = 'Yearly points are financial years, April to March: the point for 2024 covers April 2024 to March 2025.';
 
+// stacked bars, each date adding up to 100% (or in rupees)
+export function mix(title, src, dates, parts, fmtV = pct(0), catFmt = (d) => fmt.month(T(d))) {
+  const p = panel(title, src, { cls: 'span-all', chartCls: 'tall' });
+  p.head.after(legend(parts.map(([name, color]) => ({ name, color, box: true }))));
+  requestAnimationFrame(() => barChart(p.body, { cats: dates, catFmt, series: parts.map(([name, color, values]) => ({ name, color, values })), stacked: true, yFmt: fmtV, label: title }));
+  return panels(1, p.node);
+}
+export const toShare = (dates, parts) => { // each part over the sum of the parts
+  const sum = Object.fromEntries(dates.map((d) => [d, parts.reduce((a, p) => a + (p[2][d] || 0), 0)]));
+  return parts.map(([n, c, v]) => [n, c, Object.fromEntries(dates.map((d) => [d, ((v[d] || 0) / sum[d]) * 100]))]);
+};
+
 function pages(u, st) {
   const au = st?.kind ? st : null, reg = (k, o = au?.kind) => pts(Object.entries(o?.[k] || {}).sort()), regAll = pts(Object.entries(au?.total || {}).sort());
   const evs = au ? combine(reg('ev', au.fuel), [pts(Object.entries(au.fueltotal).sort())], (a, b) => (a / b) * 100, 3) : [];
@@ -183,6 +195,10 @@ function pages(u, st) {
         ['Renewable power', 'Hydropower rises and falls with the monsoon. Solar has grown from almost nothing to rival it.', [
           chart('Electricity from renewable sources, a year', CEA, 'y', tw, [line('Large hydro', go('HYDRO')), line('Solar', go('SUN'), C.accent), line('Wind', go('WIND'), C.s3), line('Biomass and other', go('BIO'), C.ref)], { span: true, zero: true, full: true, tipFmt: (v) => `${v.toFixed(1)} TWh` }),
         ]],
+        ['Where electricity comes from', 'Coal still makes a little under three quarters of India\'s electricity. The peak is the most power the country needed at any moment of the year.', [
+          chart('Highest demand for power in the year', 'Ministry of Power, via data.gov.in', 'y', (v) => `${v.toFixed(0)} GW`, [line('Peak demand', go('PEAK'), C.accent)], { full: true, tipFmt: (v) => `${v.toFixed(1)} GW` }),
+          chart('Part of the peak that could not be met', 'Ministry of Power, via data.gov.in', 'y', P1, [line('Shortfall at the peak', go('PEAKGAP'), C.s1, { type: 'bar' })], { full: true, tipFmt: pct(2) }),
+        ], sources(st)],
         ['Power and household energy', 'Electricity output is a fair guide to activity as well as to energy use.', [
           chart('Electricity output, year over year', MOSPI, 'm', P1, [line('Electricity', calm(s('IIPELECY')))], { zero: true }),
           chart('Household fuel and power prices, year over year', `${MOSPI}, 2012 index, which ended in December 2025`, 'm', P1, [line('Fuel and light', s('FUELY'), C.accent)], { zero: true }),
@@ -317,6 +333,11 @@ function pages(u, st) {
           chart('Arrivals from abroad, a calendar year', 'Ministry of Tourism, via data.gov.in', 'y', (v) => `${v.toFixed(0)}M`, [line('Foreign tourists', go('VISIT'), C.accent), line('Indians who live abroad', go('VISITNRI'))], { zero: true, full: true, tipFmt: (v) => `${v.toFixed(2)}M` }),
           chart('Trips to other states and at home, a calendar year', 'Ministry of Tourism, via data.gov.in', 'y', (v) => `${(v / 1000).toFixed(1)}B`, [line('Visits by residents of India', go('TRIPS'), C.s1, { type: 'bar' })], { span: true, full: true, tipFmt: (v) => `${(v / 1000).toFixed(2)}B` }),
         ]],
+        ['Who visits and what they spend', 'The four countries that send the most tourists, and what all foreign visitors spend. The table lists the 15 countries the ministry reports back to 2001.', [
+          chart('Foreign tourists by country, a year', 'Ministry of Tourism, via data.gov.in', 'y', (v) => `${v.toFixed(1)}M`, guests(st).slice(0, 4).map((r, i) => line(r.n, r.p, [C.s1, C.accent, C.s3, C.ok][i])), { zero: true, full: true, tipFmt: (v) => `${v.toFixed(2)}M` }),
+          chart('What foreign visitors spend in India, a year', 'Ministry of Tourism, via data.gov.in', 'y', (v) => usb(v), [line('Tourism earnings', go('TOURUSD'), C.accent, { type: 'bar' })], { full: true, tipFmt: (v) => usb(v, 1) }),
+        ], guestTable(st)],
+        ['Time at the ports', 'How long a ship spends at each big government-run port, from arriving to leaving, on average. A port that handles mostly containers turns ships around faster than one that loads coal or ore.', [], portTable(st)],
         ['Road safety since 1970', 'Far fewer people die for each vehicle on the road than fifty years ago. But there are so many more vehicles that the number of people who lose their lives has kept rising. The points for 1970, 1980 and 1990 are single years.', [
           chart('People killed in road accidents, thousands a year', 'Ministry of Road Transport, via data.gov.in', 'y', (v) => v.toFixed(0), [line('Deaths, thousands', go('ROADDEATHS'))], { zero: true, full: true, tipFmt: (v) => `${v.toFixed(1)}K` }),
           chart('Road deaths per 100,000 people', 'Ministry of Road Transport, via data.gov.in', 'y', (v) => v.toFixed(0), [line('Per 100,000 people', go('ROADHEAD'), C.accent)], { zero: true, full: true, tipFmt: (v) => v.toFixed(1) }),
@@ -437,6 +458,28 @@ async function vehicleTables(root, A, params, setParam) {
 }
 
 // ---- foreign direct investment by industry, and small firms by state ----
+// the makeup of electricity output, shares of the total
+function sources(G) {
+  const K = [['Coal', C.ref], ['Gas and oil', C.s3], ['Nuclear', 'var(--ind-prof)'], ['Hydro', C.s1], ['Solar', C.accent], ['Wind', C.ok], ['Biomass and small hydro', 'var(--ind-info)']];
+  const P = K.map(([k, c]) => [k, c, Object.fromEntries(G?.series?.[`P:${k}`] || [])]), ds = Object.keys(P[0][2]).sort();
+  return ds.length ? mix('Electricity made, by source, share of the year\'s total', 'Central Electricity Authority, via data.gov.in, calculated', ds, toShare(ds, P), pct(0), fyName) : null;
+}
+
+// foreign tourists by country in millions, most visitors first
+const guests = (G) => Object.entries(G?.visitors || {}).map(([n, o]) => { const p = Object.entries(o).sort().map(([y, v]) => [Date.UTC(+y, 6, 1), v / 1000]); return { n: n === 'Russian Fed' ? 'Russia' : n, o, p, v: p[p.length - 1][1] }; }).sort((a, b) => b.v - a.v);
+function guestTable(G) {
+  const g = guests(G), y = g.length ? Object.keys(g[0].o).sort().pop() : null, all = pts(G?.series?.VISIT || []).pop()?.[1];
+  if (!y) return null;
+  const k = (v) => (v == null ? 'n/a' : `${fmt.num(v)}K`), ch = (r, b) => (r.o[b] ? `${r.o[y] >= r.o[b] ? '+' : '−'}${Math.abs((r.o[y] / r.o[b] - 1) * 100).toFixed(0)}%` : 'n/a');
+  return panels(1, h('section', { class: 'panel' }, table([{ label: 'Country', get: (r) => r.n }, { label: y, num: true, get: (r) => k(r.o[y]) }, { label: 'Share of all', num: true, get: (r) => P1((r.v / all) * 100) },
+    { label: '2019', num: true, get: (r) => k(r.o['2019']) }, { label: 'Change since 2019', num: true, get: (r) => ch(r, '2019') }, { label: '2001', num: true, get: (r) => k(r.o['2001']) }], g)));
+}
+function portTable(G) {
+  const Y = G?.portyears || [], n = Y.length, was = { 'Syama Prasad Mookerjee': 'Kolkata (Syama Prasad Mookerjee)', Deendayal: 'Kandla (Deendayal)', 'V.O.Chidambaranar': 'Tuticorin (V.O. Chidambaranar)', Kamarajar: 'Ennore (Kamarajar)', Mormugoa: 'Mormugao, Goa', 'Jawaharlal Nehru': 'Nhava Sheva, Mumbai (Jawaharlal Nehru)' };
+  const rows = Object.entries(G?.ports || {}).map(([p, v]) => ({ p: was[p] || p, v })).sort((a, b) => a.v[n - 1] - b.v[n - 1]);
+  return rows.length ? panels(1, h('section', { class: 'panel' }, table([{ label: 'Hours, average', get: (r) => r.p }, ...Y.map((y, i) => ({ label: y, num: true, get: (r) => (r.v[i] == null ? 'n/a' : r.v[i].toFixed(0)) }))], rows))) : null;
+}
+
 function abroadBy(root, G) {
   const ds = [...new Set(Object.values(G.fdi).flatMap(Object.keys))].sort(), end = ds[ds.length - 1], mar = ds.filter((d) => d.slice(5) === '03-31' && d < end).pop();
   const nice = (n) => { const x = n.replace(/\s*\(.*$/, '').replace(/:.*$/, '').toLowerCase().replace(/&/g, 'and'); return `${x[0].toUpperCase()}${x.slice(1)}`; };
@@ -543,10 +586,12 @@ export async function render(root, params, { setParam, sub, isCurrent }) {
   const grids = [];
   const rc = rangeControl(params, setParam, (x0) => grids.forEach((g) => g.draw(x0)));
   root.append(controls(rc.node));
-  for (const [title, subtitle, specs] of page.groups) {
-    const g = chartGrid(specs.filter((sp) => sp.series.some((q) => q.points.length)), rc.x0);
-    grids.push(g);
-    root.append(...section(title, subtitle, g.node));
+  for (const [title, subtitle, specs, extra] of page.groups) {
+    const have = specs.filter((sp) => sp.series.some((q) => q.points.length));
+    if (!have.length && !extra) continue;
+    const g = have.length ? chartGrid(have, rc.x0) : null;
+    if (g) grids.push(g);
+    root.append(...section(title, subtitle, ...[g?.node, extra].filter(Boolean).flatMap((n, i) => (i ? [h('div', { style: 'height:var(--space-md)' }), n] : [n]))));
   }
   await page.after?.(root, params, setParam);
   if (!isCurrent()) return;

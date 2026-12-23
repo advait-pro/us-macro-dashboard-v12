@@ -41,8 +41,8 @@ const DEMO_SUBS = [['population', 'Population'], ['age', 'Age and births'], ['in
 export const indemographics = { SUBS: DEMO_SUBS, async render(root, params, { setParam, sub, isCurrent }) {
   const intro = { population: 'Who lives where in India, how fast each state is growing, and how many people live in cities.', age: 'How many children are born, how long people live and how the age mix is changing, in India and in each state.', income: 'What each state produces per person, what work pays, what households spend and how many people work.',
     education: 'Time in school, and basics at home such as electricity, sanitation and clean cooking fuel, in each state.', industries: 'What people do for work in each state, and where it differs from the country as a whole.' }[sub];
-  let R, u;
-  try { [R, u] = await Promise.all([withMap(), india()]); } catch (e) { root.append(viewHead('Demographics', intro), failed('India demographics', e)); return; }
+  let R, u, gov;
+  try { [R, u, gov] = await Promise.all([withMap(), india(), sub === 'education' ? load('in_gov.json').catch(() => null) : null]); } catch (e) { root.append(viewHead('Demographics', intro), failed('India demographics', e)); return; }
   if (!isCurrent()) return;
   root.append(viewHead('Demographics', intro));
   const t = R.t, W = R.work, N = R.nation, s = (id, k = 1) => S(u, id, k), cal = (k) => (c) => calPts(t[k]?.[c]), fin = (k) => (c) => fyPts(t[k]?.[c]), wk = (k) => (c) => datePts(W[k]?.[c]);
@@ -103,6 +103,7 @@ export const indemographics = { SUBS: DEMO_SUBS, async render(root, params, { se
       girls: { label: 'Women and girls who ever went to school', short: 'Ever at school', f: P1, src: NFHS, per: fyName, about: 'Share of women and girls aged six and over who ever attended school.', hist: fin('girlschool') },
       power: { label: 'People in homes with electricity', short: 'Electricity', f: P1, src: NFHS, per: fyName, about: 'Share of people whose home has electricity.', hist: fin('power24') },
       toilet: { label: 'People in homes with their own improved toilet', short: 'Sanitation', f: P1, src: NFHS, per: fyName, about: 'Share of people whose home has a hygienic toilet not shared with other households.', hist: fin('toilet') },
+      ...(gov?.states?.taps ? { tap: { label: 'Village homes with a tap', short: 'Tap water', f: P1, src: 'Ministry of Jal Shakti, via data.gov.in, calculated', per: fyName, noUK: true, about: 'Share of rural homes with a tap connection at the end of the financial year, out of the number of rural homes counted in 2025. The newest reading is from February 6, 2025. It does not show how often water comes. The rise follows a national programme that started in August 2019. Delhi and Chandigarh are not in the table.', hist: (c) => fyPts(gov.states.taps[c]) } } : {}),
       fuel: { label: 'Homes cooking with clean fuel', short: 'Clean cooking', f: P1, src: NFHS, per: fyName, about: 'Share of households that cook with gas, electricity or biogas instead of wood, dung or coal.', hist: fin('cleanfuel') },
       use: { label: 'Electricity available per person, units a year', short: 'Power per person', f: (v) => fmt.num(v), src: HB, change: 'pct', per: fyName, about: 'Kilowatt-hours available for each resident in the year.', hist: fin('power') },
       branches: { label: 'Bank branches', short: 'Bank branches', f: (v) => fmt.num(v), src: HB, change: 'pct', noUK: true, about: 'Offices of commercial banks at the end of March.', hist: cal('branches') },

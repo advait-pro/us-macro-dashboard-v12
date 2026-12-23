@@ -90,6 +90,42 @@ def travel(S):
     S['ROADDEATHS'], S['ROADHEAD'], S['ROADCAR'] = ({d: v / k for d, v in road[c].items()} for c, k in ((2, 1000), (10, 1), (11, 1)))
 
 
+def power(S):
+    """Electricity by source from the state table's all-India row, and the highest demand of the year"""
+    t = file('680a7')
+    r = next((x for x in (t or {'rows': []})['rows'] if str(x[1]).strip() == 'All India Total'), None)
+    if r:
+        n = {re.sub(r'\s+', ' ', a).strip(): f(v) or 0 for a, v in zip(t['names'], r)}
+        for y in range(2020, 2025):  # the source marks 2025-26 as running to February only
+            h, d = f'{y}-{(y + 1) % 100:02d} - ', f'{y}-10-01'
+            green = n[h + 'Renewable - Total Renewable Energy']
+            big = {'Hydro': n[h + 'Renewable - Large Hydro'], 'Solar': n[h + 'Renewable - Solar'], 'Wind': n[h + 'Renewable - Wind']}
+            coal = n[h + 'Thermal - Coal'] + n[h + 'Thermal - Lignite']
+            for k, v in {'Coal': coal, 'Gas and oil': n[h + 'Total Thermal'] - coal, 'Nuclear': n[h + 'Nuclear'], **big, 'Biomass and small hydro': green - sum(big.values())}.items():
+                S.setdefault('P:' + k, {})[d] = v / 1000
+            S.setdefault('PALL', {})[d] = n[h + 'Grand Total'] / 1000
+    a, b = years('a5cbf', (1, 6), 1), years('e7cbb', (5, 7), 1)
+    S['PEAK'] = {d: v / 1000 for d, v in {**a[1], **{d: v for d, v in b[5].items() if d < '2025-10'}}.items()}
+    S['PEAKGAP'] = a[6]
+
+
+def money(S):
+    """Loans written off by sector and small-business loans under the Mudra scheme, in billions of rupees"""
+    for r in (file('ccaae') or {'rows': []})['rows']:
+        k = {'Large Industries': 'WOIND', 'Large Services': 'WOSERV', 'Agriculture and Allied Activities': 'WOFARM'}.get(r[1])
+        if k and re.fullmatch(r'\d{4}-\d\d', str(r[2]).strip()):
+            S.setdefault(k, {})[f'{r[2][:4]}-10-01'] = f(r[3]) / 100
+    m, w = years('ef8aa', (2, 4, 6, 8), 100), years('e57b7', (1, 2), 100)
+    S['MUDRAS'], S['MUDRAK'], S['MUDRAT'], S['MUDRA'] = m[2], m[4], m[6], m[8]
+    S['PSBOFF'], S['PSBBACK'] = w[1], w[2]
+
+
+def visitors():
+    """Foreign tourists by country of nationality, thousands"""
+    t = file('3ca2e')
+    return {n: {str(r[0]): round(f(r[i]) / 1000, 1) for r in t['rows'] if f(r[i]) is not None} for i, n in enumerate(t['names']) if i} if t else {}
+
+
 def by_state(code, pre, first, ys, name=1, div=1, skip=('total', 'grand total', 'state not indicated', 'other territory', 'centre jurisdiction', 'gst collection (domestic)', 'imports', 'total gst collection')):
     """{state: {year: value}}; two rows for one present state (Dadra and Nagar Haveli, Daman and Diu) are added together"""
     out, lost = {}, []
@@ -141,6 +177,9 @@ def build(at, names=None):
     if S['GREEN']:
         S['BIO'] = {d: v - sum(S[k][d] for k in ('WIND', 'SUN', 'SMALLHYDRO', 'HYDRO')) for d, v in S['GREEN'].items()}
     travel(S)
+    power(S)
+    money(S)
+    S['TOURUSD'] = {d: v / 1000 for d, v in calendar('6e628', (3,))[3].items() if d >= '2011'}
     out = {'generated': at, 'series': {k: [[d, round(v, 4)] for d, v in sorted(s.items())] for k, s in S.items() if s}}
     # foreign direct investment: totals since April 2000, one set of rows for each cut-off date
     fdi = {}
@@ -157,6 +196,23 @@ def build(at, names=None):
             out['states'][k] = o
         if lost:
             print(f'  data.gov.in {k}: no state for {lost}')
+    # village homes with a tap: those there in August 2019, plus the ones added each financial year
+    taps = {}
+    for r in (file('d60ef') or {'rows': []})['rows']:
+        c = 'IN' if str(r[1]).strip() == 'Total' else code.get(re.sub(r'\s+', ' ', str(r[1])).strip().upper())
+        if c and f(r[2]):
+            have, o = f(r[3]) or 0, {}  # each year ends on March 31; the last one runs to February 6, 2025
+            for i, y in enumerate(range(2019, 2024)):
+                have += f(r[4 + i]) or 0
+                o[f'{y}-{y - 1999}'] = have
+            o['2024-25'] = f(r[10])
+            taps[c] = {y: round(v / f(r[2]) * 100, 2) for y, v in o.items() if v is not None}
+    if taps:
+        out['states']['taps'] = taps
+    out['visitors'] = visitors()
+    t = file('c90b8')
+    out['ports'] = {re.sub(r'\s*(Port )?(Authority|Limited)$', '', r[1].strip(), flags=re.I): [f(v) for v in r[2:]] for r in t['rows']} if t else {}
+    out['portyears'] = t['names'][2:] if t else []
     # small firms: every district's running count, added up to states
     ms = {}
     for kind, pre in (('all', 'f8cd85a1'), ('make', 'ae789703'), ('serve', 'c3dfe7e6')):

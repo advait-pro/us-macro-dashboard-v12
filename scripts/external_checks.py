@@ -43,7 +43,7 @@ UNCOVERED = [
     ('Oil and gas', 'Regional groupings of trade partners', 'the groups are defined by this site; country figures add up to the EIA total, which is checked'),
     ('Oil and gas', 'Pennsylvania well totals', 'the state publishes wells, not a statewide unconventional total by month'),
     ('Banking', 'Incremental loan-to-deposit ratio', 'defined by this site; its loan and deposit inputs are checked'),
-    ('India', 'Fuel use, refinery output, rail freight, tolls, renewable power, startups and small firms', 'the ministries are the only source, through data.gov.in. Years a table leaves unfinished are found by comparing it with a later table, and left out'),
+    ('India', 'Fuel use, refinery output, rail freight, tolls, renewable power, startups, small firms, loans written off, village taps and time at the ports', 'the ministries are the only source, through data.gov.in. Years a table leaves unfinished are found by comparing it with a later table, and left out'),
     ('India', 'Foreign investment by industry since the last March', 'the difference between two running totals the department publishes; no other source splits those months'),
     ('Stories', 'Regression of mortgage delinquency on the earlier share of loans to low scores', 'calculated by this site; both inputs are New York Fed figures as published'),
     ('Stories', 'Household shares against later price growth, and the asset-fall calculator', 'calculated by this site; the inputs are Federal Reserve, OECD, BIS and BLS figures as published'),
@@ -1027,7 +1027,20 @@ def india():
             series('India', 'Deaths on national highways, states add up', n, {'2020': 50251, '2021': 56007, '2022': 61038, '2023': 63112, '2024': 64772}, 'total row of the same table', 3, 0, 'people', n=5)
             pop = wb('SP.POP.TOTL', 'IND')
             series('India', 'Road deaths per 100,000 people', {d[:4]: v for d, v in G['ROADHEAD'].items()}, {d[:4]: v * 1e8 / pop[d[:4]] for d, v in G['ROADDEATHS'].items() if pop.get(d[:4])}, 'the same deaths over United Nations population', 3, 0.04, 'per 100,000', True, n=4, note='the ministry used lower population figures before 2021, so earlier rates run about 6% above this')
+            series('India', 'What foreign visitors spend', {d[:4]: v for d, v in G['TOURUSD'].items()}, {y: v / 1e9 for y, v in wb('ST.INT.TVLR.CD', 'IND').items()}, 'UN Tourism travel receipts, via the World Bank', 1, 0.08, '$bn', True, n=5)
         yield travel
+
+        def power():
+            G = {k: dict(map(tuple, v)) for k, v in GV['series'].items()}
+            series('India', 'Electricity made, sources add up', {d: sum(v[d] for k, v in G.items() if k.startswith('P:')) for d in G['PALL']}, G['PALL'], 'total of the same table', 3, 0.001, 'TWh', True, n=5)
+            for ind, n, ks in (('EG.ELC.NUCL.ZS', 'nuclear', ['P:Nuclear']), ('EG.ELC.HYRO.ZS', 'hydropower', ['HYDRO', 'SMALLHYDRO'])):
+                series('India', f'Share of electricity from {n}', {d[:4]: sum(G[k].get(d, 0) for k in ks) / v * 100 for d, v in G['PALL'].items()}, wb(ind, 'IND'), 'International Energy Agency, via the World Bank', 1, 1.5, 'pts', n=3, note='the agency also counts power that factories make for themselves')
+        yield power
+
+        def credit():
+            G = {k: dict(map(tuple, v)) for k, v in GV['series'].items()}
+            series('India', 'Mudra loans, sizes add up', {d: G['MUDRAS'][d] + G['MUDRAK'][d] + G['MUDRAT'][d] for d in G['MUDRA']}, G['MUDRA'], 'total of the same table', 3, 0.001, '₹bn', True, n=8)
+        yield credit
 
     def auctions():
         def monthly(ok):
