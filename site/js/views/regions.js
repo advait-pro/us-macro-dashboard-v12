@@ -67,14 +67,18 @@ export const explorerFor = ({ grid: GRID, short: SHORT, all, whole, first, unit,
   const selects = () => {
     const o = ts.slice().reverse().map((x) => [yOf(x), name(x)]), at1 = (y) => ts.find((x) => yOf(x) === y);
     yearBox.replaceChildren(control('Year', select(o, yOf(t), (v) => { t = at1(v); keep.y = v; setParam('y', v); draw(); }, 'Year')));
+    const one = ts.length < 2; // a single reading: nothing to compare it with, and no table of years to show
+    for (const n of [yearBox, baseBox, showBox, heatP]) n.hidden = one;
     baseBox.replaceChildren(control('Compare with', select(o, yOf(b), (v) => { b = at1(v); keep.b = v; setParam('b', v); draw(); }, 'Compare with')));
   };
-  root.append(controls(keys.length > 1 ? control('Measure', pick) : null, yearBox, baseBox, control('Map shows', seg([['lvl', 'Level'], ['chg', 'Change']], show, (v) => { show = v; keep.show = v; setParam('show', v === 'lvl' ? null : v); draw(); }, 'Map shows'))),
+  const showBox = control('Map shows', seg([['lvl', 'Level'], ['chg', 'Change']], show, (v) => { show = v; keep.show = v; setParam('show', v === 'lvl' ? null : v); draw(); }, 'Map shows'));
+  root.append(controls(keys.length > 1 ? control('Measure', pick) : null, yearBox, baseBox, showBox),
     about, readBox, panels(2, mapP, rankP.node, histP.node), panels(1, heatP), more);
   const legendRow = (sc) => h('div', { class: 'scale', style: 'margin-top:var(--space-sm);flex-wrap:wrap' }, sc.legend.map(([c, l]) => h('span', { style: 'display:inline-flex;align-items:center;gap:4px' }, h('i', { style: `background:${c}` }), l)));
   const draw = () => {
     const M = metrics[m], val = (c, x) => D[c].get(x) ?? null, pctUnit = M.f(1).includes('%');
-    const chg = (c) => { const v = val(c, t), w = val(c, b); return v == null || w == null ? null : M.change === 'pct' ? (v / w - 1) * 100 : v - w; };
+    const chg = (c) => { const v = val(c, t), w = val(c, b); return v == null || w == null || (M.change === 'pct' && !w) ? null : M.change === 'pct' ? (v / w - 1) * 100 : v - w; };
+    if (ts.length < 2) show = 'lvl';
     const cf = M.cf || (M.change === 'pct' ? (v) => sg(v) : (v) => sg(v, M.cd ?? 1, pctUnit ? ' pts' : ''));
     const rows = CODES.map((c) => ({ c, v: val(c, t), b: val(c, b), ch: chg(c) })).filter((r) => r.v != null).sort((x, y) => y.v - x.v);
     const small = window.innerWidth < 600; // on a phone: short names and no rank number, so the change fits
@@ -83,7 +87,7 @@ export const explorerFor = ({ grid: GRID, short: SHORT, all, whole, first, unit,
     const cell = (label, value, when) => h('div', { class: 'reading-cell' }, h('span', { class: 'label' }, label), h('span', { class: 'reading' }, value), h('span', { class: 'when' }, when));
     const lead = M.noUK || val(all, t) == null ? sel : all, lc = chg(lead);
     readBox.replaceChildren(
-      cell(`${R.names[lead]}, ${now}`, val(lead, t) == null ? 'n/a' : M.f(val(lead, t)), same ? 'pick an earlier year to compare' : lc == null ? `no figure for ${was}` : `${M.f(val(lead, b))} in ${was}: ${cf(lc)}`),
+      cell(`${R.names[lead]}, ${now}`, val(lead, t) == null ? 'n/a' : M.f(val(lead, t)), ts.length < 2 ? 'the only month so far' : same ? 'pick an earlier year to compare' : lc == null ? `no figure for ${was}` : `${M.f(val(lead, b))} in ${was}: ${cf(lc)}`),
       cell(`Highest, ${now}`, M.f(rows[0].v), R.names[rows[0].c]), cell(`Lowest, ${now}`, M.f(rows[rows.length - 1].v), R.names[rows[rows.length - 1].c]),
       ...(byCh.length && !same ? [cell(`${byCh[0].ch < 0 ? 'Smallest fall' : 'Biggest rise'} since ${was}`, cf(byCh[0].ch), `${R.names[byCh[0].c]}: ${M.f(byCh[0].b)} to ${M.f(byCh[0].v)}`)] : []));
     const lvl = scale(CODES.flatMap((c) => ts.map((x) => val(c, x))), M.cuts, M.f), cv = byCh.map((r) => r.ch), up = cv.filter((v) => v > 0).length, dn = cv.filter((v) => v < 0).length;
@@ -104,7 +108,7 @@ export const explorerFor = ({ grid: GRID, short: SHORT, all, whole, first, unit,
     rankP.head.querySelector('.src').textContent = same ? '' : `change since ${was}`;
     rankP.body.replaceChildren(h('div', { class: 'table-wrap' }, table([{ label: '#', num: true, get: (r) => String(rows.indexOf(r) + 1) }, { label: unit, get: (r) => (small ? SHORT : R.names)[r.c] },
       { label: was, num: true, get: (r) => (r.b == null ? 'n/a' : M.f(r.b)) }, { label: now, num: true, get: (r) => M.f(r.v) },
-      { label: 'Change', num: true, get: (r) => (r.ch == null ? 'n/a' : cf(r.ch)), tone: (r) => (r.ch == null ? '' : r.ch > 0 ? 'up' : r.ch < 0 ? 'down' : '') }].filter((_, i) => (!same || (i !== 2 && i !== 4)) && !(small && (i === 0 || i === 2))), rows, { onRow: (r) => choose(r.c), selected: rows.findIndex((r) => r.c === sel) })));
+      { label: 'Change', num: true, get: (r) => (r.ch == null ? 'n/a' : cf(r.ch)), tone: (r) => (r.ch == null || !r.ch ? '' : (r.ch > 0) !== !!M.bad ? 'up' : 'down') }].filter((_, i) => (!same || (i !== 2 && i !== 4)) && !(small && (i === 0 || i === 2))), rows, { onRow: (r) => choose(r.c), selected: rows.findIndex((r) => r.c === sel) })));
     const hs = M.hist(sel) || [], hu = M.noUK ? [] : M.hist(all) || [];
     histP.node.hidden = hs.length < 2;
     if (hs.length > 1) {

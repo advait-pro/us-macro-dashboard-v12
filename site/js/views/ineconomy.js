@@ -12,7 +12,7 @@ import { sg } from './regions.js';
 
 export const SUBS = [
   ['growth', 'Growth'], ['industries', 'GDP by industry'], ['services', 'Services and money from abroad'], ['labour', 'Labour'], ['farms', 'Monsoon and food'], ['inflation', 'Inflation'], ['energy', 'Oil and energy'],
-  ['rbi', 'Reserve Bank forecasts'], ['housing', 'Housing'], ['autos', 'Autos'], ['consumer', 'Consumer'], ['business', 'Business'], ['payments', 'Digital payments'],
+  ['rbi', 'Reserve Bank forecasts'], ['housing', 'Housing'], ['autos', 'Autos'], ['consumer', 'Consumer'], ['business', 'Business'], ['payments', 'Digital payments'], ['travel', 'Transport and travel'],
 ];
 
 export const MOSPI = 'Ministry of Statistics', RBI = 'Reserve Bank of India';
@@ -36,6 +36,9 @@ export const tileRow = (tiles) => panels(3, ...tiles.map(([p, lab, f, when]) => 
 
 const P1 = pct(1), mt = (v) => `${fmt.num(v)} Mt`, idx = (v) => v.toFixed(0);
 const VAHAN = 'VAHAN, Ministry of Road Transport', P0A = pct(0);
+const PPAC = 'Ministry of Petroleum, via data.gov.in', CEA = 'Central Electricity Authority, via data.gov.in', DPIIT = 'Department for Promotion of Industry, via data.gov.in';
+const mt1 = (v) => `${v.toFixed(v < 10 ? 1 : 0)} Mt`, mt2 = (v) => `${v.toFixed(2)} Mt`, tw = (v) => `${fmt.num(v)} TWh`;
+const GAP = 70 * 864e5; // a line stops where months are missing
 const FYNOTE = 'Yearly points are financial years, April to March: the point for 2024 covers April 2024 to March 2025.';
 
 function pages(u, st) {
@@ -43,6 +46,8 @@ function pages(u, st) {
   const evs = au ? combine(reg('ev', au.fuel), [pts(Object.entries(au.fueltotal).sort())], (a, b) => (a / b) * 100, 3) : [];
   const th = (v) => (v >= 1000 ? `${(v / 1000).toFixed(v >= 1e4 ? 1 : 2)}M` : `${fmt.num(v)}K`);
   const s = (id, k = 1) => S(u, id, k);
+  const roll = (id) => { const r = rolling(go(id), 12); return r.slice(12).map(([t, v], i) => [t, (v / r[i][1] - 1) * 100]); };
+  const go = (id) => pts(st?.series?.[id] || []);
   const sh4 = (k) => ratio(rolling(s(k), 4), rolling(s('GDPC'), 4)); // share of GDP over four quarters, which removes the swings within a year
   const gva = (k) => pts(Object.entries(u.gva.index[k]).sort());
   const inw = (k) => pts(Object.entries(st?.work?.[k]?.IN || {}).sort());
@@ -163,12 +168,27 @@ function pages(u, st) {
           chart('Crude oil: bought abroad and pumped at home', RBI, 'y', mt, [line('Imported', s('CRUDEIN'), C.accent), line('Produced in India', s('CRUDEOUT'))], { zero: true }),
           chart('Rupees per US dollar', `${RBI}, daily closes since Sep 2025`, 'm', (v) => `₹${v.toFixed(0)}`, [line('US dollar', s('USDM'))], { tipFmt: (v) => `₹${v.toFixed(2)}` }),
         ]],
+        ['Fuel used, month by month', 'Diesel moves trucks, tractors and buses, so it follows trade and the harvest. Cooking gas is used mostly in homes.', [
+          chart('All petroleum products used, a month', PPAC, 'm', mt1, [line('All products', go('FUEL'), C.s1, { type: 'bar' })], { span: true, tipFmt: mt2 }),
+          chart('Diesel and petrol', PPAC, 'm', mt1, [line('Diesel', go('DIESEL')), line('Petrol', go('PETROL'), C.accent)], { zero: true, tipFmt: mt2 }),
+          chart('Cooking gas and jet fuel', PPAC, 'm', mt1, [line('Cooking gas (LPG)', go('LPG')), line('Jet fuel', go('JET'), C.accent)], { zero: true, tipFmt: mt2 }),
+          chart('Fuel used in the last 12 months, year over year', `${PPAC}, calculated`, 'm', P1, [line('Petrol', roll('PETROL'), C.accent), line('Diesel', roll('DIESEL')), line('Jet fuel', roll('JET'), C.s3)], { zero: true }),
+        ]],
+        ['Refining and trade in fuel', 'India refines more fuel than it uses and sells the difference abroad. The import file has no months from April 2023 to March 2024, so those lines have a gap.', [
+          chart('Crude oil refined, a month', PPAC, 'm', mt1, [line('All refineries', go('REFINED'))], { tipFmt: mt2 }),
+          chart('Crude oil bought abroad and fuel sold abroad', PPAC, 'm', mt1, [line('Crude oil imported', go('CRUDEIMT'), C.accent, { maxGap: GAP }), line('Fuel exported', go('FUELEXT'), C.s1, { maxGap: GAP })], { zero: true, tipFmt: mt2 }),
+          chart('What India pays for a barrel of imported crude', `${PPAC}, calculated at 7.33 barrels a tonne`, 'm', (v) => `$${v.toFixed(0)}`, [line('Import bill / barrels', go('CRUDEPX'), C.accent, { maxGap: GAP })], { tipFmt: (v) => `$${v.toFixed(1)}` }),
+          chart('Crude oil pumped in India, a month', PPAC, 'm', mt1, [line('Crude oil and condensate', go('WELLS'))], { tipFmt: mt2 }),
+        ]],
+        ['Renewable power', 'Hydropower rises and falls with the monsoon. Solar has grown from almost nothing to rival it.', [
+          chart('Electricity from renewable sources, a year', CEA, 'y', tw, [line('Large hydro', go('HYDRO')), line('Solar', go('SUN'), C.accent), line('Wind', go('WIND'), C.s3), line('Biomass and other', go('BIO'), C.ref)], { span: true, zero: true, full: true, tipFmt: (v) => `${v.toFixed(1)} TWh` }),
+        ]],
         ['Power and household energy', 'Electricity output is a fair guide to activity as well as to energy use.', [
           chart('Electricity output, year over year', MOSPI, 'm', P1, [line('Electricity', calm(s('IIPELECY')))], { zero: true }),
           chart('Household fuel and power prices, year over year', `${MOSPI}, 2012 index, which ended in December 2025`, 'm', P1, [line('Fuel and light', s('FUELY'), C.accent)], { zero: true }),
         ]],
       ],
-      note: `Mt is million tonnes. Prices of crude itself are on the Commodities pages. ${FYNOTE}`,
+      note: `Mt is million tonnes and TWh is billions of units of electricity. Monthly fuel figures start in April 2022 and are revised for months afterwards. The price paid per barrel is worked out here from the import bill and tonnes, so it is an average for the month, with freight and insurance. Prices of crude itself are on the Commodities pages. ${FYNOTE}`,
     },
     housing: {
       pick: [1, 3],
@@ -260,7 +280,7 @@ function pages(u, st) {
           chart('Bank loans, year over year', RBI, 'm', P1, [line('Industry', yoy(s('LIND'))), line('Services', yoy(s('LSERV')), C.accent)], { zero: true }),
         ]],
       ],
-      after: (root) => investors(root, u),
+      after: async (root, params, setParam) => { investors(root, u); if (st?.fdi) { abroadBy(root, st); await firms(root, st, params, setParam); } },
       note: `Rates over 60% from March to July 2021 are left off the output charts: they only say that factories were shut a year before. Capacity use and orders are in Reserve Bank surveys that it does not offer as a data series. ${FYNOTE}`,
     },
     payments: {
@@ -282,6 +302,29 @@ function pages(u, st) {
         ]],
       ],
       note: 'Cash and digital payments have both grown: people hold cash as savings as well as to spend.',
+    },
+    travel: {
+      pick: [0, 5],
+      intro: 'How India moves goods and people: freight trains, toll roads, flights, visitors from abroad, and how safe the roads are.',
+      tiles: [[go('RAIL'), 'Freight carried by rail', (v) => `${fmt.num(v)} Mt`, 'Indian Railways'], [go('VISIT'), 'Foreign tourists', (v) => `${v.toFixed(1)}M`, 'Ministry of Tourism'], [go('ROADHEAD'), 'Road deaths per 100,000 people', (v) => v.toFixed(1), 'Ministry of Road Transport']],
+      groups: [
+        ['Goods and roads', 'Coal is about half of what the railways carry. Tolls rise with traffic, with new toll roads and with yearly increases in the rates.', [
+          chart('Freight carried by rail, a year', 'Indian Railways, via data.gov.in', 'y', (v) => `${fmt.num(v)} Mt`, [line('Freight', go('RAIL'), C.s1, { type: 'bar' })], { full: true }),
+          chart('Tolls collected on national highways, a year', 'Ministry of Road Transport, via data.gov.in', 'y', (v) => inr(v), [line('Tolls', go('TOLL'), C.accent, { type: 'bar' })], { full: true }),
+        ]],
+        ['Flights and visitors', 'COVID-19 closed borders and grounded flights in 2020 and 2021. Trips are visits to any state by people who live in India, so one holiday through three states counts three times.', [
+          chart('Passengers on Indian airlines, a year', 'Directorate General of Civil Aviation, via data.gov.in', 'y', (v) => `${v.toFixed(0)}M`, [line('Within India', go('FLYHOME')), line('To and from abroad', go('FLYAWAY'), C.accent)], { zero: true, full: true, tipFmt: (v) => `${v.toFixed(1)}M` }),
+          chart('Arrivals from abroad, a calendar year', 'Ministry of Tourism, via data.gov.in', 'y', (v) => `${v.toFixed(0)}M`, [line('Foreign tourists', go('VISIT'), C.accent), line('Indians who live abroad', go('VISITNRI'))], { zero: true, full: true, tipFmt: (v) => `${v.toFixed(2)}M` }),
+          chart('Trips to other states and at home, a calendar year', 'Ministry of Tourism, via data.gov.in', 'y', (v) => `${(v / 1000).toFixed(1)}B`, [line('Visits by residents of India', go('TRIPS'), C.s1, { type: 'bar' })], { span: true, full: true, tipFmt: (v) => `${(v / 1000).toFixed(2)}B` }),
+        ]],
+        ['Road safety since 1970', 'Far fewer people die for each vehicle on the road than fifty years ago. But there are so many more vehicles that the number of people who lose their lives has kept rising. The points for 1970, 1980 and 1990 are single years.', [
+          chart('People killed in road accidents, thousands a year', 'Ministry of Road Transport, via data.gov.in', 'y', (v) => v.toFixed(0), [line('Deaths, thousands', go('ROADDEATHS'))], { zero: true, full: true, tipFmt: (v) => `${v.toFixed(1)}K` }),
+          chart('Road deaths per 100,000 people', 'Ministry of Road Transport, via data.gov.in', 'y', (v) => v.toFixed(0), [line('Per 100,000 people', go('ROADHEAD'), C.accent)], { zero: true, full: true, tipFmt: (v) => v.toFixed(1) }),
+          chart('Road deaths per 10,000 registered vehicles', 'Ministry of Road Transport, via data.gov.in', 'y', (v) => v.toFixed(0), [line('Per 10,000 vehicles', go('ROADCAR'))], { zero: true, full: true, span: true, tipFmt: (v) => v.toFixed(1) }),
+        ]],
+      ],
+      after: (root, params, setParam) => (st?.states?.roaddeaths ? highways(root, st, params, setParam) : null),
+      note: `Mt is million tonnes. ${FYNOTE} Road deaths are the ones the police recorded; the World Health Organization estimates that the true number is higher. The ministry counts fewer residents before 2021 than later population figures do, which makes the earlier rates a little high. The air passenger figure for 2024-25 is left out because the source stops partway through the year.`,
     },
   };
 }
@@ -393,6 +436,57 @@ async function vehicleTables(root, A, params, setParam) {
   }, params, setParam);
 }
 
+// ---- foreign direct investment by industry, and small firms by state ----
+function abroadBy(root, G) {
+  const ds = [...new Set(Object.values(G.fdi).flatMap(Object.keys))].sort(), end = ds[ds.length - 1], mar = ds.filter((d) => d.slice(5) === '03-31' && d < end).pop();
+  const nice = (n) => { const x = n.replace(/\s*\(.*$/, '').replace(/:.*$/, '').toLowerCase().replace(/&/g, 'and'); return `${x[0].toUpperCase()}${x.slice(1)}`; };
+  const all = Object.entries(G.fdi).map(([n, o]) => ({ n: nice(n), v: o[end], add: mar && o[mar] != null ? o[end] - o[mar] : null })).filter((r) => r.v != null).sort((a, b) => b.v - a.v);
+  const T0 = all.reduce((a, r) => a + r.v, 0), A0 = all.reduce((a, r) => a + (r.add || 0), 0), f = (v) => usb(v, 1);
+  root.append(...section('Foreign direct investment by industry', `New share capital that foreign companies put into Indian ones since April 2000, up to ${fmt.date(T(end))}. The last two columns are the part that came in since March ${mar?.slice(0, 4)}.`, panels(1, h('section', { class: 'panel rank-wrap' }, table([
+    { label: 'Industry', get: (r) => r.n }, { label: 'Since 2000', num: true, get: (r) => f(r.v) }, { label: 'Share', num: true, get: (r) => P1((r.v / T0) * 100) },
+    { label: `Since March ${mar?.slice(0, 4)}`, num: true, get: (r) => (r.add == null ? 'n/a' : f(r.add)) }, { label: 'Share', num: true, get: (r) => (r.add == null ? 'n/a' : P1((r.add / A0) * 100)) }], all.slice(0, 20))))),
+  note(`${DPIIT}. The 20 largest of ${all.length} industries; shares are of all of them. Services covers finance, insurance, outsourcing, research and testing. Profits kept in India and loans from parent companies are not counted here.`));
+}
+
+// the resident population of a state in a year, millions; the newest figure where that year has none
+const people = (R) => (c, y) => { const o = R.t.pop?.[c]; return o ? o[y] ?? o[`${y}-${String(+y + 1).slice(2)}`] ?? Object.entries(o).sort().pop()[1] : null; };
+// a measure from {state: {year: value}} for every person: k scales it
+const perHead = (R, X, k) => (c) => { const pop = people(R), o = c === 'IN' ? null : X[c]; return Object.entries(o || {}).sort().filter(([y]) => pop(c, y)).map(([y, v]) => [y.length > 4 ? Date.UTC(+y.slice(0, 4), 9, 1) : Date.UTC(+y, 6, 1), (v / pop(c, y)) * k]); };
+const plain = (X) => (c) => Object.entries(X[c] || {}).sort().map(([y, v]) => [y.length > 4 ? Date.UTC(+y.slice(0, 4), 9, 1) : Date.UTC(+y, 6, 1), v]);
+
+async function highways(root, G, params, setParam) {
+  const { stateExplorer, withMap } = await import('./inpages.js'); // loaded here because that file uses this one
+  let R;
+  try { R = await withMap(); } catch (e) { return; }
+  const D = G.states.roaddeaths, box = h('div'), src = 'Ministry of Road Transport, via data.gov.in';
+  root.append(...section('National highways, state by state', 'National highways carry a large share of long-distance traffic, and more than a third of road deaths happen on them. A state with many through roads, few people or fuller reporting can show a higher rate.', box));
+  stateExplorer(box, R, {
+    rate: { label: 'Deaths on national highways per million people', short: 'Per million people', f: (v) => v.toFixed(0), src: `${src}, calculated`, noUK: true, bad: true, about: 'People killed in accidents on national highways in the calendar year, for every million residents.', hist: perHead(R, D, 1) },
+    n: { label: 'Deaths on national highways', short: 'Number', f: (v) => fmt.num(v), src, noUK: true, bad: true, change: 'pct', about: 'People killed in accidents on national highways in the calendar year.', hist: plain(D) },
+  }, params, setParam);
+}
+
+async function firms(root, G, params, setParam) {
+  const M = G.msme.all, B = M.by, sum = (i) => Object.values(B).reduce((a, v) => a + v[i], 0), n = sum(3);
+  const { stateExplorer, withMap } = await import('./inpages.js'); // loaded here because that file uses this one
+  let R;
+  try { R = await withMap(); } catch (e) { return; }
+  const at = T(M.at), pop = (c) => (c === 'IN' ? Object.keys(B).reduce((a, k) => a + (one(k) || 0), 0) : one(c)), one = (c) => { const v = Object.entries(R.t.pop?.[c] || {}).sort().pop(); return v ? v[1] : null; };
+  const of = (X, c, i) => (c === 'IN' ? Object.values(X).reduce((a, v) => a + v[i], 0) : X[c]?.[i]), src = 'Ministry of MSME, via data.gov.in', per = (x) => fmt.month(x);
+  const pt = (f) => (c) => { const v = f(c); return v == null || !Number.isFinite(v) ? [] : [[at, v]]; };
+  const mo = G.msme.months || {}, hist = (c, k) => Object.entries(mo).sort().map(([m, o]) => [T(`${m}-01`), (c === 'IN' ? Object.values(o).reduce((a, v) => a + v, 0) : o[c]) / k]).filter((p) => Number.isFinite(p[1]));
+  const box = h('div');
+  root.append(...section('Small firms, startups and foreign investment by state', `${(n / 1e6).toFixed(1)} million firms have registered on the government's Udyam list, which opens the way to cheaper loans and public contracts. ${P1((sum(0) / n) * 100)} are micro firms, the smallest class. The list grows as firms sign up, so it shows who has registered, not how many firms exist. Startups and foreign investment have a figure for each year.`, box));
+  stateExplorer(box, R, {
+    per: { label: 'Registered small firms per 1,000 people', short: 'Per 1,000 people', f: (v) => v.toFixed(0), src: `${src}, calculated`, noUK: true, per, freq: 'm', about: 'Firms on the Udyam list for every 1,000 residents.', hist: (c) => (pop(c) ? hist(c, pop(c) * 1000) : []) },
+    n: { label: 'Registered small firms, thousands', short: 'Number', f: (v) => fmt.num(v, v < 10 ? 1 : 0), src, noUK: true, per, freq: 'm', about: 'Every micro, small and medium firm on the Udyam list.', hist: (c) => hist(c, 1000) },
+    ...(G.states?.startups ? { start: { label: 'New startups recognised in the year, per million people', short: 'Startups', f: (v) => v.toFixed(v < 10 ? 1 : 0), src: `${DPIIT}, calculated`, noUK: true, about: 'Young companies that the government recognised as startups in the calendar year, which can bring tax relief, for every million residents.', hist: perHead(R, G.states.startups, 1) } } : {}),
+    ...(G.states?.fdi ? { fdi: { label: 'Foreign direct investment per person, US dollars a year', short: 'Foreign investment', f: (v) => `$${v < 10 ? v.toFixed(1) : fmt.num(v)}`, least: 15, src: `${DPIIT}, calculated`, noUK: true, per: fyName, about: 'New share capital from abroad in the financial year, by the state each company reported, for every resident. Companies often report their head office, which favours Maharashtra, Karnataka and Delhi.', hist: perHead(R, G.states.fdi, 1) } } : {}),
+    make: { label: 'Registered small firms that make things, % of the total', short: 'Manufacturers', f: P1, src: `${src}, calculated`, per, freq: 'm', about: 'Firms registered under manufacturing over all registered firms.', hist: pt((c) => (of(G.msme.make.by, c, 3) / of(B, c, 3)) * 100) },
+    big: { label: 'Small and medium firms, % of the total', short: 'Small and medium', f: pct(2), cd: 2, src: `${src}, calculated`, per, freq: 'm', about: 'The two larger size classes over all registered firms. The rest are micro firms.', hist: pt((c) => ((of(B, c, 1) + of(B, c, 2)) / of(B, c, 3)) * 100) },
+  }, params, setParam);
+}
+
 // ---- Reserve Bank forecasts against what happened ----
 const VARS = [['gdp', 'Real GDP growth', 'year over year'], ['cpi', 'Consumer price inflation', 'average for the quarter']];
 function forecasts(root, u, F, params, setParam) {
@@ -436,7 +530,7 @@ const INTRO = {
 export async function render(root, params, { setParam, sub, isCurrent }) {
   let u, x = null;
   try {
-    [u, x] = await Promise.all([load('in.json'), sub === 'rbi' ? load('in_rbi.json') : sub === 'labour' ? load('in_states.json').catch(() => null) : sub === 'autos' ? load('in_autos.json').catch(() => null) : null]);
+    [u, x] = await Promise.all([load('in.json'), sub === 'rbi' ? load('in_rbi.json') : sub === 'labour' ? load('in_states.json').catch(() => null) : sub === 'autos' ? load('in_autos.json').catch(() => null) : sub === 'energy' || sub === 'business' || sub === 'travel' ? load('in_gov.json').catch(() => null) : null]);
   } catch (e) { root.append(viewHead('Economy'), failed('India data', e)); return; }
   if (!isCurrent()) return;
   if (INTRO[sub]) {

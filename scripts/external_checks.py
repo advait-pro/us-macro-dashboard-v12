@@ -43,6 +43,8 @@ UNCOVERED = [
     ('Oil and gas', 'Regional groupings of trade partners', 'the groups are defined by this site; country figures add up to the EIA total, which is checked'),
     ('Oil and gas', 'Pennsylvania well totals', 'the state publishes wells, not a statewide unconventional total by month'),
     ('Banking', 'Incremental loan-to-deposit ratio', 'defined by this site; its loan and deposit inputs are checked'),
+    ('India', 'Fuel use, refinery output, rail freight, tolls, renewable power, startups and small firms', 'the ministries are the only source, through data.gov.in. Years a table leaves unfinished are found by comparing it with a later table, and left out'),
+    ('India', 'Foreign investment by industry since the last March', 'the difference between two running totals the department publishes; no other source splits those months'),
     ('Stories', 'Regression of mortgage delinquency on the earlier share of loans to low scores', 'calculated by this site; both inputs are New York Fed figures as published'),
     ('Stories', 'Household shares against later price growth, and the asset-fall calculator', 'calculated by this site; the inputs are Federal Reserve, OECD, BIS and BLS figures as published'),
     ('Banking', 'Deposit and loan betas', 'every analyst picks different dates and rates; the deposit cost, loan yield and Fed funds rate behind them are published or checked'),
@@ -915,6 +917,12 @@ def india():
         for d, v in (S[k] if isinstance(k, str) else k).items():
             out.setdefault(str(int(d[:4]) - (d[5:7] < '04')), []).append(v)
         return {y: sum(v) for y, v in out.items() if len(v) == n}
+
+    def half(s):  # {half-year: sum}, full halves only
+        out = {}
+        for d, v in s.items():
+            out.setdefault(d[:5] + ('01' if d[5:7] < '07' else '07'), []).append(v)
+        return {h: sum(v) for h, v in out.items() if len(v) == 6}
     g = fy('GDPR', 4)
     yield lambda: series('India', 'Real GDP growth, by financial year', {y: (g[y] / g[str(int(y) - 1)] - 1) * 100 for y in g if str(int(y) - 1) in g}, imf('growth'), IMF, 1, 0.4, 'pts', n=5)
     yield lambda: series('India', 'Consumer price inflation, yearly average', {y: v / 12 for y, v in fy('CPIY', 12).items()}, imf('inflation'), IMF, 1, 0.25, 'pts', n=5)
@@ -997,6 +1005,29 @@ def india():
             series('India', f'Vehicles registered, by {"type" if k == "kind" else "fuel"}, add up', {d: sum(v.get(d, 0) for v in V[k].values()) for d in V[t]}, V[t], 'total of the same file', 3, 0.001, 'thousand', True, n=24)
         series('India', 'Vehicles registered, states add up to India', {d: sum(v['all'].get(d, 0) for v in V['states'].values()) for d in V['total']}, V['total'], 'total of the same file', 3, 0.001, 'thousand', True, n=24)
     yield vehicles
+
+    if os.path.exists(os.path.join(C.ROOT, 'site', 'data', 'in_gov.json')):
+        GV = J('in_gov.json')
+
+        def fuel():
+            G = {k: dict(map(tuple, v)) for k, v in GV['series'].items()}
+            HB = 'Reserve Bank Handbook, financial years'
+            series('India', 'Crude oil imported, months added up', fy(G['CRUDEIMT'], 12), {d[:4]: v for d, v in S['CRUDEIN'].items()}, HB, 2, 0.03, 'Mt', True, n=3)
+            series('India', 'Crude oil pumped at home without condensate, months added up', fy(G['WELLSCRUDE'], 12), {d[:4]: v for d, v in S['CRUDEOUT'].items()}, HB, 2, 0.03, 'Mt', True, n=3)
+            series('India', 'Oil imports less exports equal net imports', {d: G['OILIMT'][d] - G['FUELEXT'][d] for d in G['NETIMT']}, G['NETIMT'], 'net row of the same file', 3, 0.001, 'Mt', True, n=24)
+            b = fred('MCOILBRENTEU', start='2022-01-01')
+            q = lambda s: {y: v / 6 for y, v in half(s).items()}  # noqa: E731
+            series('India', 'Price paid for imported crude, half-year averages', q(G['CRUDEPX']), q({d: v for d, v in b.items() if d in G['CRUDEPX']}), 'EIA Brent spot price, via FRED', 1, 0.15, '$/barrel', True, n=8, note='India buys heavier and discounted grades, and pays for some cargoes weeks later')
+        yield fuel
+
+        def travel():
+            G = {k: dict(map(tuple, v)) for k, v in GV['series'].items()}
+            series('India', 'Arrivals from abroad, foreigners and Indians abroad together', {d[:4]: v + G['VISITNRI'][d] for d, v in G['VISIT'].items() if d in G['VISITNRI']}, {y: v / 1e6 for y, v in wb('ST.INT.ARVL', 'IND').items()}, 'UN Tourism, via the World Bank', 1, 0.02, 'million', True, n=2, note='2018 and 2019: the World Bank ends in 2019 and holds older estimates for the years before 2018')
+            n = {y: sum(v.get(y, 0) for v in GV['states']['roaddeaths'].values()) for y in ('2020', '2021', '2022', '2023', '2024')}
+            series('India', 'Deaths on national highways, states add up', n, {'2020': 50251, '2021': 56007, '2022': 61038, '2023': 63112, '2024': 64772}, 'total row of the same table', 3, 0, 'people', n=5)
+            pop = wb('SP.POP.TOTL', 'IND')
+            series('India', 'Road deaths per 100,000 people', {d[:4]: v for d, v in G['ROADHEAD'].items()}, {d[:4]: v * 1e8 / pop[d[:4]] for d, v in G['ROADDEATHS'].items() if pop.get(d[:4])}, 'the same deaths over United Nations population', 3, 0.04, 'per 100,000', True, n=4, note='the ministry used lower population figures before 2021, so earlier rates run about 6% above this')
+        yield travel
 
     def auctions():
         def monthly(ok):

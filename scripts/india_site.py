@@ -11,6 +11,7 @@ import re
 
 import common as C
 import india_banks as IB
+import india_gov as IG
 from india import OUT
 
 MON = {m: i + 1 for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'])}
@@ -1230,6 +1231,9 @@ def build():
            'bop': {k: {c: (tidy(v) if c != 'y' else v) for c, v in o.items() if v} for k, o in Q.items()}}
     C.write_json('in.json', out)
     C.write_json('in_states.json', {'generated': at, 'names': {'IN': 'India', **STATES}, 't': st, 'nation': nation(), 'work': work, 'mix': mix, 'cag': {k: v for k, v in L('cag').items() if k != 'asked'}, 'cpi': {c: {d: v[1] for d, v in s.items() if v[1] is not None} for c, s in cpi.items()}})
+    gov = IG.build(at, STATES)
+    if gov:
+        C.write_json('in_gov.json', gov)
     C.write_json('in_public.json', {'generated': at, **pub})
     C.write_json('in_curve.json', {'generated': at, 'dates': sorted(curve), 'tenors': list(range(1, 31)), 'yields': [[curve[d].get(t) for t in range(1, 31)] for d in sorted(curve)], 'auctions': IB.auctions(L('auctions'), num)})
     C.write_json('in_trade.json', {'generated': at, 'partners': P, 'groups': G, 'goods': X})
