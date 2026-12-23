@@ -1,11 +1,10 @@
 # External checks
 
-Run 2026-12-23T13:56+00:00 UTC. 301 numbers compared: 161 with an independent source, 123 with the publisher's own figure, 17 recalculated. 2 outside tolerance, 0 not run.
+Run 2026-12-23T14:21+00:00 UTC. 301 numbers compared: 161 with an independent source, 123 with the publisher's own figure, 17 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
-- **Economy: Real consumption growth, % on a year**: ours 2.5037, theirs 2.3656 % (2026-10-01; FRED's own percent-change calculation (PCEC96); allowed gap 0.06). worst of 12 dates to 2026-10-01
-- **Economy: Core capital goods orders growth, % on a year**: ours 14.7906, theirs 14.6867 % (2026-10-01; FRED's own percent-change calculation (NEWORDER); allowed gap 0.06). worst of 12 dates to 2026-10-01
+None.
 
 ## Not run
 
@@ -47,14 +46,14 @@ None.
 |---|---|---|---|---|---|---|---|---|
 | Economy | CPI inflation, % on a year | 4.1666 | 4.1666 | % | 2026-05-01 | FRED's own percent-change calculation (CPIAUCSL) | 2 | ok |
 | Economy | Core CPI inflation, % on a year | 2.5658 | 2.5658 | % | 2026-06-01 | FRED's own percent-change calculation (CPILFESL) | 2 | ok |
-| Economy | PCE inflation, % on a year | 3.8446 | 3.8994 | % | 2026-10-01 | FRED's own percent-change calculation (PCEPI) | 2 | ok |
-| Economy | Core PCE inflation, % on a year | 3.2611 | 3.3201 | % | 2026-10-01 | FRED's own percent-change calculation (PCEPILFE) | 2 | ok |
+| Economy | PCE inflation, % on a year | 2.8011 | 2.8011 | % | 2026-02-01 | FRED's own percent-change calculation (PCEPI) | 2 | ok |
+| Economy | Core PCE inflation, % on a year | 2.9993 | 2.9993 | % | 2026-07-01 | FRED's own percent-change calculation (PCEPILFE) | 2 | ok |
 | Economy | Industrial production growth, % on a year | 0.1311 | 0.1311 | % | 2026-02-01 | FRED's own percent-change calculation (INDPRO) | 2 | ok |
 | Economy | Consumer credit growth, % on a year | 2.1815 | 2.1815 | % | 2026-03-01 | FRED's own percent-change calculation (TOTALSL) | 2 | ok |
 | Economy | Retail sales growth, % on a year | 5.928 | 5.928 | % | 2026-06-01 | FRED's own percent-change calculation (RSAFS) | 2 | ok |
-| Economy | Real consumption growth, % on a year | 2.5037 | 2.3656 | % | 2026-10-01 | FRED's own percent-change calculation (PCEC96) | 2 | REVIEW |
-| Economy | Core capital goods orders growth, % on a year | 14.7906 | 14.6867 | % | 2026-10-01 | FRED's own percent-change calculation (NEWORDER) | 2 | REVIEW |
-| Economy | Real disposable income growth, % on a year | 1.2518 | 1.3068 | % | 2026-08-01 | FRED's own percent-change calculation (DSPIC96) | 2 | ok |
+| Economy | Real consumption growth, % on a year | 2.3383 | 2.3383 | % | 2026-02-01 | FRED's own percent-change calculation (PCEC96) | 2 | ok |
+| Economy | Core capital goods orders growth, % on a year | 3.9739 | 3.9739 | % | 2026-01-01 | FRED's own percent-change calculation (NEWORDER) | 2 | ok |
+| Economy | Real disposable income growth, % on a year | 0.9625 | 0.9625 | % | 2026-09-01 | FRED's own percent-change calculation (DSPIC96) | 2 | ok |
 | Economy | New vehicle prices, % on a year | 0.7362 | 0.7362 | % | 2026-10-01 | FRED's own percent-change calculation (CUSR0000SETA01) | 2 | ok |
 | Economy | Used vehicle prices, % on a year | -1.9922 | -1.9922 | % | 2026-05-01 | FRED's own percent-change calculation (CUSR0000SETA02) | 2 | ok |
 | Economy | Case-Shiller home prices, % on a year | 1.8965 | 1.8965 | % | 2026-07-01 | FRED's own percent-change calculation (CSUSHPINSA) | 2 | ok |
@@ -64,7 +63,7 @@ None.
 | Economy | Employment cost index growth, % on a year | 3.3694 | 3.3694 | % | 2025-01-01 | FRED's own percent-change calculation (ECIWAG) | 2 | ok |
 | Economy | Unit labour cost growth, % on a year | 2.1597 | 2.1597 | % | 2025-01-01 | FRED's own percent-change calculation (ULCNFB) | 2 | ok |
 | Economy | Business investment growth, % on a year | 5.8316 | 5.8316 | % | 2025-04-01 | FRED's own percent-change calculation (PNFIC1) | 2 | ok |
-| Economy | Nominal GDP growth, % on a year | 5.4526 | 5.4526 | % | 2025-07-01 | FRED's own percent-change calculation (GDP) | 2 | ok |
+| Economy | Nominal GDP growth, % on a year | 6.0529 | 6.0529 | % | 2026-07-01 | FRED's own percent-change calculation (GDP) | 2 | ok |
 | Economy | Real GDP growth on a year, % on a year | 2.1916 | 2.1916 | % | 2026-04-01 | FRED's own percent-change calculation (GDPC1) | 2 | ok |
 | Economy | Monthly change in payrolls | -17 | -17.0 | thousand | 2025-12-01 | FRED's own change calculation (PAYEMS) | 2 | ok |
 | Economy | Real GDP growth on a year (BEA) | 2.9479 | 2.9 | % | 2024-07-01 | BEA, published growth on a year (A191RO1Q156NBEA) | 2 | ok |
@@ -218,7 +217,7 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.9331 | 100.0 | % of Fed rate | BRL 2025-12-23 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.9335 | 100.0 | % of Fed rate | BRL 2025-12-23 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7764.5305 | 7764.64 | points | 2026-09-22 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7365.2073 | 7365.46 | points | 2026-06-23 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6878.5318 | 6878.49 | points | 2025-12-22 | SP500 via FRED (index owner) | 2 | ok |
@@ -279,10 +278,10 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 121.5 | 126.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 113.7 | 187.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.7 | 145.3 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.382 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.3792 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.3802 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.3818 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 5899.8276 | 5814.8569 | $/tonne | 2025-12-23 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 5900.2458 | 5814.8569 | $/tonne | 2025-12-23 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
