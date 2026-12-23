@@ -104,13 +104,13 @@ function pages(u, tr) {
     },
     health: {
       pick: [0, 5],
-      intro: 'Long-term sickness is one of the main reasons people of working age in the UK are out of work, and health care is among the largest industries. This page follows both.',
-      tiles: [[s('SICKLONG', 1e-3), 'Out of work through long-term sickness', (v) => `${v.toFixed(2)}M`, 'ages 16 to 64'], [s('INACT'), 'Neither working nor looking', P1, 'ages 16 to 64'],
+      intro: 'A long-term health condition is one of the main reasons people of working age in the UK are out of the workforce, and health care is among the largest industries. This page follows both.',
+      tiles: [[s('SICKLONG', 1e-3), 'Out of the workforce with a long-term health condition', (v) => `${v.toFixed(2)}M`, 'ages 16 to 64'], [s('INACT'), 'Neither working nor looking', P1, 'ages 16 to 64'],
         [yoy(pay('Q')), 'Health and social care employees', P1, 'year over year']],
       groups: [
-        ['Why people are not working', 'People aged 16 to 64 who are neither in work nor looking for it, by the main reason they give.', [
-          chart('Main reason for being out of the workforce', ONS, 'm', (v) => `${v.toFixed(1)}M`, [line('Long-term sick', s('SICKLONG', 1e-3), C.accent), line('Student', s('STUDENT', 1e-3)), line('Caring for family or home', s('CARER', 1e-3), C.s3), line('Retired early', s('RETIRED', 1e-3), C.ok)], { span: true, tall: true, tipFmt: (v) => `${v.toFixed(2)}M` }),
-          chart('Long-term sick, change on a year', ONS, 'm', K, [line('Change on a year', s('SICKLONG').slice(12).map(([t, v], i) => [t, v - s('SICKLONG')[i][1]]), C.s1, { type: 'bar' })]),
+        ['Reasons for being out of the workforce', 'People aged 16 to 64 who are neither in work nor looking for it, by the main reason they give.', [
+          chart('Main reason for being out of the workforce', ONS, 'm', (v) => `${v.toFixed(1)}M`, [line('Long-term health condition', s('SICKLONG', 1e-3), C.accent), line('Student', s('STUDENT', 1e-3)), line('Caring for family or home', s('CARER', 1e-3), C.s3), line('Retired early', s('RETIRED', 1e-3), C.ok)], { span: true, tall: true, tipFmt: (v) => `${v.toFixed(2)}M` }),
+          chart('Long-term health conditions, change on a year', `${ONS}, people out of the workforce`, 'm', K, [line('Change on a year', s('SICKLONG').slice(12).map(([t, v], i) => [t, v - s('SICKLONG')[i][1]]), C.s1, { type: 'bar' })]),
           chart('Employment rate, ages 16 to 64', ONS, 'm', P1, [line('Employed', s('EMPRATE'))]),
         ]],
         ['Health as an industry', 'The NHS, private health care and social care together.', [

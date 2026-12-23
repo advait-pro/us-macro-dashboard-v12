@@ -71,7 +71,7 @@ export const COVERSET = {
     industries: { title: ['What the UK ', 'makes and does'], scene: 'industries', seed: 12, sub: 'Every industry\'s share of the economy, how fast it is growing and how the mix has shifted.' },
     services: { title: ['The City and ', 'everything it sells'], scene: 'banks', seed: 13, sub: 'Finance, law, consulting and computing: the UK\'s largest exports.' },
     labour: { title: ['Who is working ', 'in the UK'], scene: 'commute', seed: 14, sub: 'Payrolls, unemployment, vacancies, redundancies, pay and output per hour.' },
-    health: { title: ['Too ill ', 'to work'], scene: 'crowd', seed: 15, sub: 'Why millions of people are out of the workforce, and the size of the health service.' },
+    health: { title: ['Health ', 'and work'], scene: 'crowd', seed: 15, sub: 'How health affects who can work, and the size of the health service.' },
     inflation: { title: ['What things cost ', 'in Britain'], scene: 'groceries', seed: 16, sub: 'Consumer prices, services, food and energy, and what households, firms and markets expect.' },
     energy: { title: ['The price ', 'of heat and light'], scene: 'power', seed: 17, sub: 'Wholesale gas and electricity, household bills, petrol and the cost of fuel imports.' },
     boe: { title: ['Where the Bank of England ', 'sees things going'], scene: 'lighthouse', seed: 18, sub: 'Its forecasts for inflation, growth and unemployment, and how earlier ones turned out.' },
@@ -88,7 +88,7 @@ export const COVERSET = {
     industries: { title: ['What people ', 'do for work'], scene: 'industries', seed: 27, sub: 'Jobs by industry in each nation and region, against the UK as a whole.' },
   },
   'uk-regions': {
-    finances: { title: ['Who pays in, ', 'who gets more back'], scene: 'terraces', seed: 28, sub: 'Taxes raised and money spent in each nation and region, against the size of its economy.' },
+    finances: { title: ['Taxes raised, ', 'money spent'], scene: 'terraces', seed: 28, sub: 'How the public finances of each nation and region compare with the size of its economy.' },
     gdp: { title: ['Twelve economies ', 'in one'], scene: 'patchwork', seed: 29, sub: 'Each nation\'s and region\'s share of UK GDP, and how it has moved.' },
   },
   'uk-fiscal': {
