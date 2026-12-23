@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-23T13:05+00:00",
+"generated": "2026-12-23T13:27+00:00",
 "counts": {
 "checked": 301,
 "independent": 161,
@@ -2432,9 +2432,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 100.9288,
+"ours": 100.9357,
 "theirs": 100.0,
-"gap": 0.9288,
+"gap": 0.9357,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -3300,9 +3300,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.38,
+"ours": 62.3782,
 "theirs": 63.7,
-"gap": -1.32,
+"gap": -1.3218,
 "tol": 7.644,
 "source": "EIA spot price",
 "level": 1,
@@ -3328,9 +3328,9 @@
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 5899.8784,
+"ours": 5899.9291,
 "theirs": 5814.8569,
-"gap": 85.0215,
+"gap": 85.0722,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
@@ -3449,7 +3449,7 @@
 "status": "ok",
 "asof": "2015-12-01",
 "unit": "%",
-"note": "worst of 4040 dates to 2026-12-22"
+"note": "worst of 4041 dates to 2026-12-23"
 },
 {
 "area": "Energy",
