@@ -8889,6 +8889,380 @@
     }
    ],
    "sources": "Bureau of Economic Analysis (state GDP; shares calculated here), EIA (oil price and output; Alaska's output and pipeline times), Alaska Permanent Fund Corporation (the fund and the draw on it), Alaska Department of Labor (population and migration to July 2025), Alaska Department of Revenue and press reports (dividends). State shares are yearly figures, and oil prices are monthly averages."
+  },
+  {
+   "kind": "case",
+   "id": "jobless-recovery-2001",
+   "tab": "economy",
+   "kicker": "Economy",
+   "title": "The recession ended. For two more years the jobs kept disappearing.",
+   "dek": "The recession of 2001 lasted eight months and was so mild that the economy hardly shrank. Then came the recovery, which for workers was worse. Output grew, profits came back, and month after month there were fewer people at work. It took until 2005 to get back to the number of jobs there had been before it all began.",
+   "from": "2000-01",
+   "to": "2005-12",
+   "stats": [
+    {
+     "value": "{pch:GDPC1@2001-10..2003-07|spct1}",
+     "label": "size of the economy after inflation, end of 2001 to summer 2003"
+    },
+    {
+     "value": "{d:PAYEMS@2001-11..2003-08|k0}",
+     "label": "change in the number of jobs in the 21 months after the recession ended"
+    },
+    {
+     "value": "{v:OPHNFB:yoy@2002-01|pct1}",
+     "label": "growth in output per hour over the year to early 2002"
+    },
+    {
+     "value": "{max:UNRATE@2001-11..2004-12|pct1}",
+     "label": "unemployment at its worst, in {maxd:UNRATE@2001-11..2004-12}"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A committee has to explain itself",
+     "body": [
+      "In America a group of academic economists decides when recessions begin and end. On 17 July 2003 they announced that the last one had finished in November 2001. Unemployment at the time was {v:UNRATE@2003-07|pct1}, higher than on the day it was supposed to have ended. Nearly a million jobs had gone since.",
+      "They had to publish a list of questions and answers. A recession, they said, is about what the economy produces, and that had been rising for a year and a half. They added that they weren't saying things were good. Only that they had stopped getting worse, by the measure they used."
+     ],
+     "chart": {
+      "title": "Output recovers, jobs don't",
+      "from": "2000-01",
+      "to": "2005-12",
+      "series": [
+       {
+        "id": "GDPC1",
+        "name": "GDP after inflation, $ trillions a year",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       },
+       {
+        "id": "PAYEMS",
+        "name": "Jobs, millions",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "right": true,
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2001-11",
+        "label": "Recession ends"
+       },
+       {
+        "at": "2003-08",
+        "label": "Jobs hit bottom"
+       }
+      ],
+      "caption": "Blue is flat for a year and then climbs. Orange turns down in early 2001 and goes on falling, slowly, long after the grey band. The two dotted lines are 21 months apart.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: labour"
+      ]
+     }
+    },
+    {
+     "title": "More from fewer",
+     "body": [
+      "How can an economy make more with fewer people? Each of them has to make more. Output per hour of work rose {v:OPHNFB:yoy@2002-01|pct1} over the year to early 2002 and {v:OPHNFB:yoy@2003-10|pct1} over the year to the end of 2003. A normal year is about two.",
+      "Companies had bought mountains of computers and software in the late 1990s, and in 2002 they were still learning what they could do with them. They had also hired freely, and were in no hurry to do it again. When orders picked up they found they could manage."
+     ],
+     "chart": {
+      "title": "Output per hour, and unemployment",
+      "from": "2000-01",
+      "to": "2005-12",
+      "series": [
+       {
+        "id": "OPHNFB",
+        "name": "Output per hour, % on a year earlier",
+        "fmt": "pct0",
+        "color": "var(--color-ok)",
+        "t": "yoy"
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2001-11",
+        "label": "Recession ends"
+       },
+       {
+        "at": "2003-06",
+        "label": "Unemployment peaks"
+       }
+      ],
+      "caption": "Usually output per hour sags in a slump, because firms hold on to people they'll need later. Here green jumps as the recession ends. The gain in efficiency and the missing jobs are the same event.",
+      "link": [
+       "#economy?s=business",
+       "Economy: business"
+      ]
+     },
+     "quote": "For a company it was a good year. It had learned to do without people."
+    },
+    {
+     "title": "The factories",
+     "body": [
+      "Factories took the worst of it. Between the end of 2000 and the end of 2003 they shed about 2.9 million jobs, and most of those never came back. Factory output did recover. The jobs were leaving for two reasons at once, and economists still argue about the shares.",
+      "One was machines. The other was China. In the autumn of 2000 Congress gave up its yearly vote on whether to raise tariffs on Chinese goods, and a year later China joined the World Trade Organization. Buyers who had been afraid to depend on a Chinese supplier no longer were."
+     ]
+    },
+    {
+     "title": "Laid off for good",
+     "body": [
+      "In older recessions a car worker was sent home and told to wait for the call. When demand came back the same people went back to the same line, and jobs recovered quickly. This time there were few such calls. The old job was gone, and the next one was in a different trade, perhaps in a different town.",
+      "The Fed did what it could and cut its rate to {v:FEDFUNDS@2003-12|pct1} in 2003, the lowest in more than forty years. Cheap money got people building and buying houses, which made plenty of jobs for a while. How that ended is another story."
+     ],
+     "chart": {
+      "title": "People aged 25 to 54 with a job",
+      "from": "1998-01",
+      "to": "2008-12",
+      "series": [
+       {
+        "id": "LNS12300060",
+        "name": "Share of 25 to 54-year-olds with a job",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2001-03",
+        "label": "Recession starts"
+       },
+       {
+        "at": "2003-09",
+        "label": "Low point"
+       }
+      ],
+      "caption": "The share falls by almost three points and gets back less than two-thirds of that before the next recession begins. The total number of jobs recovered in 2005. This measure did not.",
+      "link": [
+       "#demographics",
+       "Demographics: who works, and who will"
+      ]
+     }
+    },
+    {
+     "title": "What it changed",
+     "body": [
+      "The same thing had happened after the recession of 1990 and 1991, in a milder form, and it happened again after 2009. Before 1990, jobs had generally come back within a year. Three slow recoveries in a row began to look like a rule.",
+      "Then 2020 broke it. Most of the people laid off in the pandemic were told they would be called back, and a great many were. What decides the speed of a recovery may not be how deep the hole is. It may be whether the old jobs are still there at the bottom of it."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It wasn't a pause, it was a move",
+     "body": "Two economists at the New York Fed found that permanent job losses outnumbered temporary layoffs in the 2001 recession, and that most industries that lost jobs went on losing them in the recovery. Workers had to change industry, which takes longer than waiting for a call.",
+     "cite": "Groshen and Potter (2003), *Has Structural Change Contributed to a Jobless Recovery?*, Federal Reserve Bank of New York Current Issues in Economics and Finance."
+    },
+    {
+     "title": "Routine jobs vanish in recessions",
+     "body": "Jobs that follow a routine, in offices as well as factories, have been disappearing for decades. This study finds that it doesn't happen gradually: nearly all of the losses come in and around recessions. Take those jobs away, and the slow recoveries mostly disappear too.",
+     "cite": "Jaimovich and Siu (2020), *Job Polarization and Jobless Recoveries*, Review of Economics and Statistics."
+    },
+    {
+     "title": "Trade played a part in the factories' decline",
+     "body": "American industries that had been most at risk of a sudden tariff on Chinese goods lost more jobs once the threat was removed in 2000. Europe had made no such change and saw no such drop. The study explains part of the fall in factory jobs, and leaves room for machines to explain more.",
+     "cite": "Pierce and Schott (2016), *The Surprisingly Swift Decline of US Manufacturing Employment*, American Economic Review."
+    }
+   ],
+   "sources": "Bureau of Economic Analysis (GDP), Bureau of Labor Statistics (jobs, unemployment, output per hour, employment by age; factory jobs from December 2000 to December 2003), Federal Reserve (policy rate), National Bureau of Economic Research (recession dates; announcement of 17 July 2003). Figures are as revised since, so they differ a little from those reported at the time."
+  },
+  {
+   "kind": "case",
+   "id": "credit-crunch-1990",
+   "tab": "banking",
+   "kicker": "Banking",
+   "title": "The Fed cut rates by five points, and the banks still wouldn't lend",
+   "dek": "In the 1980s American banks had lent on every half-empty office block in the country. In 1990 the bills came in. Over the next two and a half years the Federal Reserve made money cheaper and cheaper, from 8% to 3%, and lending to companies shrank. A central bank can lead a bank to water. A bank that has just swallowed a skyscraper isn't thirsty.",
+   "from": "1990-01",
+   "to": "1995-12",
+   "stats": [
+    {
+     "value": "{d:FEDFUNDS@1990-07..1992-12|pp1}",
+     "label": "change in the Fed's rate, July 1990 to December 1992"
+    },
+    {
+     "value": "{v:DRTSCILM@1990-04|num0}%",
+     "label": "net share of banks making business loans harder to get, spring 1990"
+    },
+    {
+     "value": "{v:BCNSDODNS:yoy@1991-10|spct1}",
+     "label": "change in what companies owed, over the year to the end of 1991"
+    },
+    {
+     "value": "{max:UNRATE@1990-07..1993-12|pct1}",
+     "label": "unemployment in {maxd:UNRATE@1990-07..1993-12}, more than a year after the recession ended"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Offices nobody needed",
+     "body": [
+      "For most of the 1980s it was hard to lose money on property, so nobody worried about losing it. Tax rules rewarded building whether or not there was a tenant. Savings and loans, small lenders that had been set up to finance family homes, were let loose on shopping centres and desert land.",
+      "More than a thousand of them failed between 1986 and 1995, about a third of the total. Cleaning up cost taxpayers as much as $124 billion. Then it was the turn of the ordinary banks. On 6 January 1991 the government seized the Bank of New England, which had $22 billion of assets. In the Northeast 16 banks failed in 1990 and 52 in 1991."
+     ]
+    },
+    {
+     "title": "The door closes",
+     "body": [
+      "The Fed asks bank loan officers every three months whether they are making it harder to borrow. When it began asking in this form, in the spring of 1990, a net {v:DRTSCILM@1990-04|num0}% said yes. A year later it was still {v:DRTSCILM@1991-04|num0}%. Each quarter's answer comes on top of the last, so the door kept closing.",
+      "Banks had reasons. They had lost capital, and new international rules said they had to hold more of it by the end of 1992. The quickest way to look stronger is to lend less. Examiners who had been blamed for sleeping through the 1980s were now wide awake. And in 1991 the fund that insures deposits ran out of money: on paper it ended the year almost $7 billion below zero."
+     ],
+     "chart": {
+      "title": "Cheaper money, tighter banks",
+      "from": "1990-01",
+      "to": "1995-12",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed's policy rate",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DRTSCILM",
+        "name": "Net % of banks tightening business loans",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "1990-07",
+        "label": "Recession starts"
+       },
+       {
+        "at": "1992-09",
+        "label": "Rate reaches 3%"
+       }
+      ],
+      "caption": "Blue goes down almost without a break. Orange stays above zero for two years, which means that more banks were tightening than easing in every quarter. They begin to ease in earnest only in 1993.",
+      "link": [
+       "#banking",
+       "Banking"
+      ]
+     }
+    },
+    {
+     "title": "Everybody stops borrowing",
+     "body": [
+      "Companies owed {pch:BCNSDODNS@1990-10..1991-10|pct1a} less at the end of 1991 than a year before. In a growing economy that almost never happens. It didn't happen again until after 2008. What families owed on cards, cars and other loans was no higher in the middle of 1992 than at the end of 1990.",
+      "Not all of this was the banks' doing. Firms that had loaded up on debt in the takeover boom wanted to pay it down. Families were worried about work. When lending falls, it's hard to tell a bank that won't lend from a customer who won't borrow, and there was plenty of both."
+     ],
+     "chart": {
+      "title": "Borrowing stalls",
+      "from": "1991-01",
+      "to": "1996-12",
+      "series": [
+       {
+        "id": "BCNSDODNS",
+        "name": "What companies owe, % on a year earlier",
+        "fmt": "pct0",
+        "color": "var(--color-cool)",
+        "t": "yoy"
+       },
+       {
+        "id": "TOTALSL",
+        "name": "Consumer credit, % on a year earlier",
+        "fmt": "pct0",
+        "color": "var(--color-ok)",
+        "t": "yoy"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1991-03",
+        "label": "Recession ends"
+       },
+       {
+        "at": "1993-02",
+        "label": "Jobs recover"
+       }
+      ],
+      "caption": "Both lines are below zero for much of 1991 and 1992, when the recession was already over. Then both take off. By 1995 families are borrowing faster than in any year since.",
+      "link": [
+       "#economy?s=consumer",
+       "Economy: consumer"
+      ]
+     },
+     "quote": "A cheap loan is no help to someone who can't get one."
+    },
+    {
+     "title": "A slow recovery, and an election",
+     "body": [
+      "The recession itself was short, from July 1990 to March 1991. Few people noticed it had ended. Unemployment went on rising for more than a year, to {max:UNRATE@1990-07..1993-12|pct1} in {maxd:UNRATE@1990-07..1993-12}. The number of jobs didn't pass its old peak until February 1993.",
+      "In March 1991, just after the Gulf War, President Bush had some of the highest approval ratings ever measured. In November 1992 he lost to a candidate whose campaign office had a sign on the wall that said, among other things, “the economy, stupid”."
+     ]
+    },
+    {
+     "title": "How the banks got well",
+     "body": [
+      "The cure was dull and it worked. By late 1992 a bank could take in deposits at about 3%, buy a 10-year Treasury that paid {v:DGS10@1992-12|pct1}, and keep the difference. It needed no borrowers and no courage. Profits came back, then capital, then the appetite for risk.",
+      "By 1994 the loan officers were easing and companies were borrowing {v:BCNSDODNS:yoy@1994-10|pct1} more than a year before. The Fed learned something too. After 2008, when it met the same problem on a much larger scale, the government put capital into the banks within weeks."
+     ],
+     "chart": {
+      "title": "The gap that healed the banks",
+      "from": "1990-01",
+      "to": "1995-12",
+      "series": [
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed's policy rate",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1992-09",
+        "label": "3%"
+       },
+       {
+        "at": "1994-02",
+        "label": "Fed raises"
+       }
+      ],
+      "caption": "In 1990 the two lines are almost together and there is nothing to be earned between them. By 1992 the gap is more than three points. It closes again once the Fed starts to raise.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "There was a crunch, but it didn't cause the recession by itself",
+     "body": "Writing in the middle of it, two economists, one of them a future chair of the Federal Reserve, concluded that banks short of capital had probably cut lending and hurt some borrowers. They doubted that this explained much of the recession as a whole.",
+     "cite": "Bernanke and Lown (1991), *The Credit Crunch*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "Banks short of capital shrink",
+     "body": "Two economists at the Boston Fed compared strong and weak banks in the same region facing the same weak economy. The weak ones shrank more, in order to meet the rules on capital. They are careful to say that this alone doesn't prove that good borrowers were turned away.",
+     "cite": "Peek and Rosengren (1995), *The Capital Crunch: Neither a Borrower nor a Lender Be*, Journal of Money, Credit and Banking."
+    },
+    {
+     "title": "The new rules may not have been the culprit",
+     "body": "Many people blamed the international capital rules. Looking at almost every bank in the country from 1979 to 1992, this study found that of all the explanations on offer that one fitted the facts worst. Weak demand for loans fitted better, though the authors couldn't separate the causes exactly.",
+     "cite": "Berger and Udell (1994), *Did Risk-Based Capital Allocate Bank Credit and Cause a “Credit Crunch” in the United States?*, Journal of Money, Credit and Banking."
+    }
+   ],
+   "sources": "Federal Reserve (policy rate, survey of loan officers, company debt, consumer credit), US Treasury (10-year yield), Bureau of Labor Statistics (jobs, unemployment), Federal Deposit Insurance Corporation (bank failures and the insurance fund), Federal Reserve History (savings and loans). Company debt is bonds and loans of non-financial corporations. The survey figure is the share of banks tightening minus the share easing."
   }
  ]
 }
