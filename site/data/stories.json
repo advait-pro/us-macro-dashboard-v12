@@ -7796,6 +7796,366 @@
     }
    ],
    "sources": "Federal Reserve (broad trade-weighted dollar index, fed funds rate), US Treasury (2-year yield), EIA (Brent crude), BEA (goods balance), press reports of 2022 (the yen and the pound). All are monthly averages, except the goods balance, which is quarterly. How much of the oil relief was lost is worked out here from the two series and treats the broad index as an average foreign currency."
+  },
+  {
+   "kind": "case",
+   "id": "wage-illusion-2020",
+   "tab": "demographics",
+   "kicker": "Demographics",
+   "title": "Twenty million jobs vanished, and the average wage went up",
+   "dek": "In April 2020 America lost more jobs than in any month on record. The same report said that average pay had risen by more than a dollar an hour. Both numbers were right. But people's raises hadn't got any bigger. The workers at the bottom of the pay scale had simply dropped out of the sum.",
+   "from": "2019-01",
+   "to": "2022-12",
+   "stats": [
+    {
+     "value": "{d:PAYEMS@2020-03..2020-04|mb1}",
+     "label": "change in the number of jobs, March to April 2020"
+    },
+    {
+     "value": "{pch:CES0500000003@2020-03..2020-04|spct1}",
+     "label": "change in average hourly pay in the same month"
+    },
+    {
+     "value": "{v:FRBATLWGT3MMAUMHWGO@2020-04|pct1}",
+     "label": "typical raise for the same person over a year, April 2020, against {v:FRBATLWGT3MMAUMHWGO@2020-02|pct1} in February"
+    },
+    {
+     "value": "{v:CES0500000003:yoy@2021-04|pct1}",
+     "label": "growth in average pay a year later, when the sum ran backwards"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The strangest line in the report",
+     "body": [
+      "In February 2020 the average hour of work in an American company paid {v:CES0500000003@2020-02|usd2}. In April it paid {v:CES0500000003@2020-04|usd2}. Pay was up {v:CES0500000003:yoy@2020-04|pct1} on the year, more than double the usual pace.",
+      "Over those two months {d:PAYEMS@2020-02..2020-04|mb1a} jobs disappeared and unemployment went from {v:UNRATE@2020-02|pct1} to {v:UNRATE@2020-04|pct1}. Employers with a queue of applicants outside don't usually hand out the biggest raises in a generation. The Bureau of Labor Statistics said so in the report itself: the average had gone up because so many lower-paid workers were no longer in it."
+     ],
+     "chart": {
+      "title": "Jobs fall off a cliff. The average wage jumps.",
+      "from": "2019-06",
+      "to": "2021-12",
+      "series": [
+       {
+        "id": "PAYEMS",
+        "name": "Jobs, millions",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       },
+       {
+        "id": "CES0500000003",
+        "name": "Average hourly pay, $",
+        "fmt": "usd2",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "April 2020"
+       }
+      ],
+      "caption": "Two lines that ought to have little to do with each other, and in one month they jump in opposite directions. As jobs come back over the summer, the average wage slips.",
+      "link": [
+       "#demographics",
+       "Demographics: who works, and who will"
+      ]
+     }
+    },
+    {
+     "title": "Five people in a room",
+     "body": [
+      "Take five workers. Three earn $15 an hour and two earn $45. The average is $27. Now send two of the $15 workers home. The average of the three who are left is $35. It has gone up by almost a third, and nobody in the room has an extra cent.",
+      "That is close to what happened. Hotels, restaurants, bars and theatres had the lowest pay of any big industry, about $17 an hour, and between February and April they lost nearly half their jobs. People who could work from a laptop mostly kept theirs, and they earned more to begin with."
+     ],
+     "quote": "An average can rise without anybody in it getting richer. It only takes the poorest to leave."
+    },
+    {
+     "title": "Asking the same person twice",
+     "body": [
+      "There is a way round the problem. Instead of comparing everyone working this year with everyone working last year, find the same people and ask what happened to their own pay. The Atlanta Fed does this every month and reports the middle answer. It was {v:FRBATLWGT3MMAUMHWGO@2020-02|pct1} in February 2020, {v:FRBATLWGT3MMAUMHWGO@2020-04|pct1} in April and {v:FRBATLWGT3MMAUMHWGO@2020-06|pct1} in June.",
+      "So a typical person who kept a job got a typical raise. Even that is a little kind, because it leaves out everyone who had no pay to report. A study of payroll records found that companies cut the pay of almost seven million workers that spring and put off raises for many more."
+     ],
+     "chart": {
+      "title": "The average, and the same people followed",
+      "from": "2019-01",
+      "to": "2022-12",
+      "series": [
+       {
+        "id": "CES0500000003",
+        "name": "Average hourly pay, % on a year earlier",
+        "fmt": "pct1",
+        "color": "var(--color-accent)",
+        "t": "yoy"
+       },
+       {
+        "id": "FRBATLWGT3MMAUMHWGO",
+        "name": "Typical raise for the same person, %",
+        "fmt": "pct1",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Low-paid jobs vanish"
+       },
+       {
+        "at": "2021-04",
+        "label": "One year on"
+       }
+      ],
+      "caption": "Orange leaps in April 2020 and dives in April 2021. Green, which follows individuals, does neither. It starts to climb only in the summer of 2021, when employers really were bidding for workers.",
+      "link": [
+       "#economy",
+       "Economy: growth, jobs and prices"
+      ]
+     }
+    },
+    {
+     "title": "The trick in reverse",
+     "body": [
+      "A year later the report was just as odd the other way. In April 2021 average pay was up only {v:CES0500000003:yoy@2021-04|pct1} on the year. Businesses were reopening and complaining that they couldn't find staff. Pay hadn't stalled. It was being compared with the swollen average of the April before, and lower-paid workers were coming back into the sum.",
+      "Later on the average was hiding something real. In June 2022 it was up {v:CES0500000003:yoy@2022-06|pct1}, while the typical person followed by the Atlanta Fed had a raise of {v:FRBATLWGT3MMAUMHWGO@2022-06|pct1}. Some gap is normal, since people who stay in work tend to get raises and are gradually replaced by younger, cheaper ones. This one was much wider than the year before the pandemic."
+     ]
+    },
+    {
+     "title": "Not only wages",
+     "body": [
+      "Output per hour of work did the same thing. It rose {pch:OPHNFB@2020-01..2020-04|pct1} in a single quarter, which in normal times would take two or three years. A Bureau of Labor Statistics economist worked out that about two-thirds of the jump in that quarter was the same arithmetic. A restaurant sells less per hour of work than a software firm, so when restaurants close the national average improves.",
+      "By the middle of 2022 output per hour had slipped {pch:OPHNFB@2021-10..2022-04|pct1a} in half a year, and people worried that Americans had grown lazy. Whenever an average moves suddenly, it's worth asking who joined and who left before asking what changed."
+     ],
+     "chart": {
+      "title": "Output per hour of work",
+      "from": "2018-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "OPHNFB",
+        "name": "Output per hour, businesses outside farming, index",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Restaurants close"
+       }
+      ],
+      "caption": "A leap in the spring of 2020, a flat stretch, and a dip in 2022. A smooth line drawn through 2019 and 2023 would miss most of the drama.",
+      "link": [
+       "#economy",
+       "Economy: growth, jobs and prices"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "The jump in 2020 was arithmetic",
+     "body": "Economists at the San Francisco Fed split wage growth into two parts: raises for people who kept their jobs, and the effect of people coming and going. Almost all of the acceleration in 2020 came from low-paid workers losing their jobs. For those who stayed in full-time work, wage growth had slowed.",
+     "cite": "Crust, Daly and Hobijn (2020), *The Illusion of Wage Growth*, FRBSF Economic Letter 2020-26."
+    },
+    {
+     "title": "The payroll records agree",
+     "body": "Using the records of a large payroll company, researchers found that the rise in average base pay in the first months of the pandemic came entirely from who was still working. In late June, employment among the lowest-paid fifth of workers was still 20% below its February level.",
+     "cite": "Cajner, Crane, Decker, Grigsby, Hamins-Puertolas, Hurst, Kurz and Yildirmaz (2020), *The U.S. Labor Market during the Beginning of the Pandemic Recession*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "It happens in every recession, only smaller",
+     "body": "Long before the pandemic, economists were puzzled that average pay, after inflation, hardly seemed to fall in bad times. Following the same people from year to year, this study found that it falls quite a lot. The averages had been hiding it, because low-paid workers count for less when jobs are scarce.",
+     "cite": "Solon, Barsky and Parker (1994), *Measuring the Cyclicality of Real Wages: How Important Is Composition Bias?*, Quarterly Journal of Economics."
+    }
+   ],
+   "sources": "Bureau of Labor Statistics (jobs, average hourly earnings of private-sector employees, unemployment, output per hour; pay and jobs in leisure and hospitality, February and April 2020), Federal Reserve Bank of Atlanta (Wage Growth Tracker: median 12-month raise, three-month average). The five workers are an invented example."
+  },
+  {
+   "kind": "case",
+   "id": "opec-price-war",
+   "tab": "oilgas",
+   "kicker": "Oil & Gas",
+   "title": "OPEC let the price of oil collapse to stop American shale. Shale came back cheaper.",
+   "dek": "In November 2014 the price of oil was falling and everyone expected the big exporters to cut production, as they had before. They refused. Most people read it as a bet: if low prices drove out the expensive newcomers, the old producers could have their customers back. It took two years, more than a hundred North American producers went bankrupt, and then OPEC gave up first.",
+   "from": "2013-01",
+   "to": "2019-12",
+   "stats": [
+    {
+     "value": "{pch:DCOILBRENTEU@2014-06..2016-01|spct0}",
+     "label": "world oil price, June 2014 to January 2016"
+    },
+    {
+     "value": "{pch:EIA_CRUDE_PROD@2015-04..2016-09|spct0}",
+     "label": "US crude output, from its peak in April 2015 to its low in September 2016"
+    },
+    {
+     "value": "{pch:EIA_CRUDE_PROD@2016-09..2018-12|spct0}",
+     "label": "US crude output over the next 27 months"
+    },
+    {
+     "value": "{v:DCOILBRENTEU@2018-12|usd0}",
+     "label": "a barrel of oil in December 2018, against {v:DCOILBRENTEU@2014-06|usd0} in June 2014"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The meeting where nothing happened",
+     "body": [
+      "OPEC's ministers met in Vienna on 27 November 2014. A barrel that had cost {v:DCOILBRENTEU@2014-06|usd0} in June was selling for less than $80. The usual answer was to pump less. Saudi Arabia, the only member with much room to do it, said no, and the group left its target alone.",
+      "The Saudis had tried the other way. In the early 1980s they cut and cut to hold the price up, from about ten million barrels a day to less than four, and other countries took their customers. This time, the oil minister Ali al-Naimi told a trade journal, it was not in OPEC's interest to cut whatever the price. Whether it went to $20, $40, $50 or $60 was, he said, irrelevant."
+     ],
+     "chart": {
+      "title": "The oil price and American output",
+      "from": "2013-01",
+      "to": "2019-12",
+      "series": [
+       {
+        "id": "DCOILBRENTEU",
+        "name": "Brent crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "EIA_CRUDE_PROD",
+        "name": "US crude output, million barrels a day",
+        "fmt": "num1",
+        "color": "var(--color-accent)",
+        "right": true,
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2014-11",
+        "label": "OPEC won't cut"
+       },
+       {
+        "at": "2016-11",
+        "label": "OPEC cuts"
+       }
+      ],
+      "caption": "Between the dotted lines the price collapses, and output sags a little, late. After the second line output goes up at a price that would have looked like a disaster in 2013.",
+      "link": [
+       "#energy",
+       "Energy: oil and gas prices"
+      ]
+     }
+    },
+    {
+     "title": "Waiting for the wells to stop",
+     "body": [
+      "The theory was simple. Saudi oil costs a few dollars a barrel to lift. Shale oil cost many times that. At $50 the shale companies would stop drilling, and because a shale well loses much of its flow in the first year, output would soon follow.",
+      "The first half happened. In October 2014 there were 1,609 rigs drilling for oil in America. By the end of April 2016 there were 332. But output went on rising until April 2015, and at its low in September 2016 it was still {v:EIA_CRUDE_PROD@2016-09|mb1} barrels a day, about what it had been in the spring of 2014. The price had fallen by nearly three-quarters at its worst, and output by {pch:EIA_CRUDE_PROD@2015-04..2016-09|pct0a}."
+     ],
+     "chart": {
+      "title": "Output follows the price, months behind",
+      "from": "2013-01",
+      "to": "2019-12",
+      "series": [
+       {
+        "id": "DCOILWTICO",
+        "name": "US crude price, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "EIA_CRUDE_PROD",
+        "name": "US crude output, % on a year earlier",
+        "fmt": "pct0",
+        "color": "var(--color-accent)",
+        "right": true,
+        "t": "yoy"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-02",
+        "label": "Price bottoms"
+       },
+       {
+        "at": "2016-09",
+        "label": "Output bottoms"
+       }
+      ],
+      "caption": "Blue bottoms in February 2016. Output growth is at its worst in the summer and autumn, then swings back. American oil did respond to the price. It bent, and it didn't break.",
+      "link": [
+       "#oilgas?s=trade",
+       "Oil & Gas: trade"
+      ]
+     },
+     "quote": "The plan was to make shale unprofitable. It made shale learn to live on half the money."
+    },
+    {
+     "title": "Who paid",
+     "body": [
+      "Shale companies did suffer. By December 2016 one law firm had counted 114 oil and gas producers in North America that had gone bankrupt since the start of 2015. North Dakota, home of the Bakken field, went from {v:ND_GDP_SHARE@2014-01|pct2} of the American economy in 2014 to {v:ND_GDP_SHARE@2016-01|pct2} in 2016.",
+      "But a bankruptcy doesn't fill in a well. New owners bought the land and the equipment for less and carried on. The companies that lived drilled only their best rock, drilled it faster, and got discounts from suppliers with nothing else to do. A study for the US government put the cost of a typical well in 2015 at 25% to 30% below 2012.",
+      "Saudi Arabia went on paying for an army, a welfare state and a war in Yemen. Its government ran a deficit of about 16% of GDP in 2015 and 17% in 2016. The central bank's foreign assets fell by nearly $200 billion in two years."
+     ],
+     "chart": {
+      "title": "North Dakota's share of the American economy",
+      "from": "2005-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "ND_GDP_SHARE",
+        "name": "North Dakota, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2014-01",
+        "label": "Oil above $100"
+       },
+       {
+        "at": "2016-01",
+        "label": "Oil near $30"
+       }
+      ],
+      "caption": "One figure for each year. The boom nearly doubles the state's weight, and the price war takes back about two-fifths of the gain. After that the line drifts. It hasn't returned to 2014, or to 2005.",
+      "link": [
+       "#states",
+       "States"
+      ]
+     }
+    },
+    {
+     "title": "Vienna, again",
+     "body": [
+      "In February 2016 al-Naimi went to Houston and told a hall full of oil executives that producers of expensive barrels must lower their costs, borrow cash or liquidate. He also said that Saudi Arabia had not declared war on shale. They took the first piece of advice.",
+      "On 30 November 2016 OPEC agreed to cut by 1.2 million barrels a day, its first cut in eight years. Ten days later eleven other countries, led by Russia, joined in. That alliance, now called OPEC+, may be the most lasting result of the whole affair: to manage the oil market, OPEC now needed Moscow."
+     ]
+    },
+    {
+     "title": "The ones who weren't at the table",
+     "body": [
+      "With OPEC holding the price up, the shale companies went back to work. By November 2017 American output was {v:EIA_CRUDE_PROD@2017-11|mb1} barrels a day, above anything since 1970. By December 2018 it was {v:EIA_CRUDE_PROD@2018-12|mb1}. Oil cost about half of what it had in June 2014.",
+      "It wasn't free money. Investors who had paid for the growth saw little profit from it, and later made companies hold back. And it would be unfair to say OPEC had an easy alternative. Cutting in 2014 would have held the price up for the shale drillers as well. In September 2026 America produced {v:EIA_CRUDE_PROD@2026-09|mb1} barrels a day."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Refusing to cut made sense at the time",
+     "body": "Two economists built a model of a cartel facing a new rival. As shale grew, demand weakened and the members became harder to hold together, it became reasonable to stop defending the price and defend sales instead. They add that falling shale costs worked the other way and made the strategy less attractive.",
+     "cite": "Behar and Ritz (2017), *OPEC vs US Shale: Analyzing the Shift to a Market-share Strategy*, Energy Economics."
+    },
+    {
+     "title": "Shale answers to price in a way old oil doesn't",
+     "body": "Using monthly records from thousands of wells in North Dakota, researchers found that shale producers change their output when prices move, while conventional wells hardly respond. Other studies find that most of the response comes from drilling new wells and little from existing ones, so the size is debated.",
+     "cite": "Bjørnland, Nordvik and Rohrer (2021), *Supply Flexibility in the Shale Patch: Evidence from North Dakota*, Journal of Applied Econometrics."
+    },
+    {
+     "title": "Shale was only part of Saudi Arabia's trouble",
+     "body": "This paper estimates that without the American boom the fall in Saudi foreign assets between mid-2014 and August 2015 would have been about 27% smaller. That is a lot of money, but it leaves most of the fall to other causes, such as weaker demand and the kingdom's own spending.",
+     "cite": "Kilian (2017), *The Impact of the Fracking Boom on Arab Oil Producers*, The Energy Journal."
+    }
+   ],
+   "sources": "EIA (Brent and WTI spot prices, US crude output; well costs from its 2016 study with IHS), Bureau of Economic Analysis (state GDP shares, calculated), Baker Hughes rig counts and OPEC statements as reported at the time, International Monetary Fund (Saudi budget and foreign assets, 2017 review), Haynes and Boone (bankruptcies), al-Naimi's remarks to the Middle East Economic Survey, December 2014, and in Houston, 23 February 2016."
   }
  ]
 }
