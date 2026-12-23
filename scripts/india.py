@@ -374,12 +374,11 @@ def f_markets():
     for k, y in MARKET.items():
         try:
             r = C.get_json(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(y)}?range=10y&interval=1d', tries=2, timeout=40)['chart']['result'][0]
-            off = r['meta'].get('gmtoffset', 0)
-            c = r['indicators']['quote'][0]['close']
-            out[k] = {dt.datetime.fromtimestamp(t + off, dt.timezone.utc).date().isoformat(): round(v, 4) for t, v in zip(r['timestamp'], c) if v is not None}
+            out[k] = {d: round(c, 4) for d, c, _ in C.daily_bars(r)}  # finished sessions, with closes Yahoo blanks overnight filled in
         except Exception as e:
             FAILED.append(k)
             print(f'FAILED markets {k}: {str(e)[:100]}')
+    C.save_closes()
     return out
 
 
