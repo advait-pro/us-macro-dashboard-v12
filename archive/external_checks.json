@@ -1,10 +1,10 @@
 {
-"generated": "2026-12-23T11:24+00:00",
+"generated": "2026-12-23T13:05+00:00",
 "counts": {
-"checked": 298,
+"checked": 301,
 "independent": 161,
 "published": 123,
-"recalculated": 14,
+"recalculated": 17,
 "review": 0,
 "not_run": 0
 },
@@ -2432,9 +2432,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 100.934,
+"ours": 100.9288,
 "theirs": 100.0,
-"gap": 0.934,
+"gap": 0.9288,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2497,7 +2497,7 @@
 "status": "ok",
 "asof": "2026-09-18",
 "unit": "points",
-"note": "FRED has data to 2026-12-22"
+"note": "FRED has data to 2026-12-23"
 },
 {
 "area": "Global markets",
@@ -2511,7 +2511,7 @@
 "status": "ok",
 "asof": "2026-06-24",
 "unit": "points",
-"note": "FRED has data to 2026-12-22"
+"note": "FRED has data to 2026-12-23"
 },
 {
 "area": "Global markets",
@@ -2525,7 +2525,7 @@
 "status": "ok",
 "asof": "2025-12-23",
 "unit": "points",
-"note": "FRED has data to 2026-12-22"
+"note": "FRED has data to 2026-12-23"
 },
 {
 "area": "Global markets",
@@ -3286,9 +3286,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.381,
+"ours": 58.3802,
 "theirs": 58.55,
-"gap": -0.169,
+"gap": -0.1698,
 "tol": 7.026,
 "source": "EIA spot price",
 "level": 1,
@@ -3300,9 +3300,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.3801,
+"ours": 62.38,
 "theirs": 63.7,
-"gap": -1.3199,
+"gap": -1.32,
 "tol": 7.644,
 "source": "EIA spot price",
 "level": 1,
@@ -3328,9 +3328,9 @@
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 5899.832,
+"ours": 5899.8784,
 "theirs": 5814.8569,
-"gap": 84.9751,
+"gap": 85.0215,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
@@ -4057,15 +4057,15 @@
 "area": "UK",
 "name": "Borrowing, 2025-26",
 "ours": 130.69,
-"theirs": 149.77,
-"gap": -19.08,
-"tol": 23.9632,
-"source": "Office for Budget Responsibility, 2026-10",
+"theirs": 132.74,
+"gap": -2.05,
+"tol": 6.637,
+"source": "Office for Budget Responsibility, 2026-03",
 "level": 1,
 "status": "ok",
 "asof": "2025-26",
 "unit": "£bn",
-"note": "the OBR figure is older; the outturn has been revised since"
+"note": "the forecast made in the last weeks of the year"
 },
 {
 "area": "UK",
@@ -4135,6 +4135,48 @@
 "status": "ok",
 "asof": "2025",
 "unit": "million",
+"note": ""
+},
+{
+"area": "UK",
+"name": "Births, the region furthest from the published total",
+"ours": 24.155,
+"theirs": 24.155,
+"gap": 0.0,
+"tol": 0.001,
+"source": "Office for National Statistics, regional table",
+"level": 3,
+"status": "ok",
+"asof": "2025, NE",
+"unit": "thousand",
+"note": ""
+},
+{
+"area": "UK",
+"name": "Net migration from abroad, the region furthest from the published total",
+"ours": 12.201,
+"theirs": 12.201,
+"gap": 0.0,
+"tol": 0.001,
+"source": "Office for National Statistics, regional table",
+"level": 3,
+"status": "ok",
+"asof": "2025, NE",
+"unit": "thousand",
+"note": ""
+},
+{
+"area": "UK",
+"name": "Net moves within the UK, the region furthest from the published total",
+"ours": 7.439,
+"theirs": 7.439,
+"gap": 0.0,
+"tol": 0.001,
+"source": "Office for National Statistics, regional table",
+"level": 3,
+"status": "ok",
+"asof": "2025, NE",
+"unit": "thousand",
 "note": ""
 },
 {
