@@ -66,5 +66,46 @@ export const COVERSET = {
     commodities: { title: ['Oil, metals ', 'and Bitcoin in 2027'], scene: 'tankfarm', seed: 3, sub: 'Brent, WTI, gold, silver, copper and Bitcoin: end-of-year targets and yearly averages, house by house.' },
     scorecard: { title: ['Who got it ', 'right'], scene: 'ledger', sub: 'Ten years of forecasts for growth, inflation, rates, stocks, gold and oil, marked against what happened.' },
   },
+  'uk-economy': {
+    growth: { title: ['How fast the UK ', 'grows'], scene: 'skyline', seed: 11, sub: 'Real GDP by quarter and by month, and output in services and factories.' },
+    industries: { title: ['What the UK ', 'makes and does'], scene: 'industries', seed: 12, sub: 'Every industry\'s share of the economy, how fast it is growing and how the mix has shifted.' },
+    services: { title: ['The City and ', 'everything it sells'], scene: 'banks', seed: 13, sub: 'Finance, law, consulting and computing: the UK\'s largest exports.' },
+    labour: { title: ['Who is working ', 'in the UK'], scene: 'commute', seed: 14, sub: 'Payrolls, unemployment, vacancies, redundancies, pay and output per hour.' },
+    health: { title: ['Too ill ', 'to work'], scene: 'crowd', seed: 15, sub: 'Why millions of people are out of the workforce, and the size of the health service.' },
+    inflation: { title: ['What things cost ', 'in Britain'], scene: 'groceries', seed: 16, sub: 'Consumer prices, services, food and energy, and what households, firms and markets expect.' },
+    energy: { title: ['The price ', 'of heat and light'], scene: 'power', seed: 17, sub: 'Wholesale gas and electricity, household bills, petrol and the cost of fuel imports.' },
+    boe: { title: ['Where the Bank of England ', 'sees things going'], scene: 'lighthouse', seed: 18, sub: 'Its forecasts for inflation, growth and unemployment, and how earlier ones turned out.' },
+    housing: { title: ['Homes, prices ', 'and two-year fixes'], scene: 'suburb', seed: 19, sub: 'Building, sales, approvals, house prices, rents and mortgage rates.' },
+    autos: { title: ['New cars and ', 'what powers them'], scene: 'cars', seed: 20, sub: 'Registrations by fuel, factory output, prices and loan rates.' },
+    consumer: { title: ['How British households ', 'are doing'], scene: 'market', seed: 21, sub: 'Spending, income, saving, confidence and credit.' },
+    business: { title: ['What companies ', 'build and plan'], scene: 'factory', seed: 22, sub: 'Investment, output, construction, and what finance chiefs say about prices and pay.' },
+  },
+  'uk-demographics': {
+    population: { title: ['Who lives ', 'where in the UK'], scene: 'crowd', seed: 23, sub: 'Population, growth, density and migration across the 12 nations and regions.' },
+    age: { title: ['A country ', 'growing older'], scene: 'family', seed: 24, sub: 'Median age, births, the age mix and life expectancy.' },
+    income: { title: ['What people ', 'earn and keep'], scene: 'commute', seed: 25, sub: 'Pay, disposable income, low income and employment.' },
+    education: { title: ['Who has ', 'a degree'], scene: 'campus', seed: 26, sub: 'Adults with a degree-level qualification in each nation and region.' },
+    industries: { title: ['What people ', 'do for work'], scene: 'industries', seed: 27, sub: 'Jobs by industry in each nation and region, against the UK as a whole.' },
+  },
+  'uk-regions': {
+    finances: { title: ['Who pays in, ', 'who gets more back'], scene: 'terraces', seed: 28, sub: 'Taxes raised and money spent in each nation and region, against the size of its economy.' },
+    gdp: { title: ['Twelve economies ', 'in one'], scene: 'patchwork', seed: 29, sub: 'Each nation\'s and region\'s share of UK GDP, and how it has moved.' },
+  },
+  'uk-fiscal': {
+    budget: { title: ['What the government ', 'borrows'], scene: 'profits', seed: 30, sub: 'Receipts, spending, borrowing and debt interest, month by month.' },
+    mix: { title: ['Where the money ', 'comes from and goes'], scene: 'ledger', seed: 31, sub: 'Taxes and spending by category over ten years.' },
+    plan: { title: ['The plan ', 'and what happened'], scene: 'blueprint', seed: 32, sub: 'Official forecasts for each financial year against the outcome.' },
+    debt: { title: ['What the UK ', 'owes'], scene: 'debttower', seed: 33, sub: 'Public debt in pounds and against GDP, household debt and the cost of interest.' },
+  },
+  'uk-external': {
+    bop: { title: ['What flows in and out ', 'of the UK'], scene: 'globe', seed: 34, sub: 'The current account, the financial and capital accounts, and reserves.' },
+    trade: { title: ['Goods in, ', 'goods out'], scene: 'port', seed: 35, sub: 'Goods trade by partner and by product.' },
+  },
+  'uk-rates': {
+    yields: { title: ['The gilt curve, ', 'any day since 2016'], scene: 'curveroad', seed: 36, sub: 'What the UK government pays to borrow, from two years to thirty.' },
+    history: { title: ['Bank Rate and ', 'what borrowers pay'], scene: 'bondladder', seed: 37, sub: 'Policy and market rates, spreads, real yields, mortgages and business loans.' },
+  },
+  'uk-liquidity': { _: { title: ['Money at the ', 'Bank of England'], scene: 'reservoir', seed: 38, sub: 'Bank reserves, what creates them, the money supply and sterling.' } },
 };
-export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook' };
+export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
+  'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-liquidity': 'UK · Liquidity' };

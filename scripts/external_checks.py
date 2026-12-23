@@ -55,6 +55,10 @@ UNCOVERED = [
     ('Global trade', 'Balance with a single partner', 'sellers and buyers record different countries for goods that pass through, so official balances differ too; exports, imports and their sum are checked'),
     ('2027 outlook', 'Scorecard: which past forecasts count as right', 'the margins are this site\'s own. Every forecast links to its source, and each outcome is a published figure or a yearly average of daily closes'),
     ('2027 outlook', 'Medians of bank forecasts, by country and for commodities', 'a plain median of the published figures shown in the charts below, every one linked to its source; no agency publishes the same median'),
+    ('UK', 'Mortgage and business loan rates over gilts', 'calculated here from Bank of England monthly rates and the monthly average of its daily gilt yields; no agency publishes the gap'),
+    ('UK', 'Share of jobs, taxes and spending by nation and region, per person and as % of GDP', 'the Office for National Statistics publishes the amounts, not these shares; that the regions add up to the UK totals is checked'),
+    ('UK', 'What each industry added to growth', 'growth times share, an approximation labelled as such on the page'),
+    ('Front page', 'Counts and rankings of countries in the text', 'sorted by code from the IMF and central bank figures shown in the chart next to the text'),
     ('States', 'Budget balance and debt as % of state GDP', 'no agency publishes the ratio by state; tax receipts and state GDP, two of its inputs, are checked'),
 ]
 
@@ -870,6 +874,83 @@ def world_trade():
     yield world
 
 
+def united_kingdom():
+    u, reg, pub, w = J('uk.json'), J('uk_regions.json'), J('uk_public.json'), J('world.json')
+    S = {k: dict(map(tuple, v)) for k, v in u['series'].items()}
+
+    def yearly(k, n=4):
+        out = {}
+        for d, v in S[k].items():
+            out.setdefault(d[:4], []).append(v)
+        return {y: sum(v) for y, v in out.items() if len(v) == n}
+
+    def month_avg(k):
+        out = {}
+        for d, v in S[k].items():
+            out.setdefault(d[:7] + '-01', []).append(v)
+        return {d: sum(v) / len(v) for d, v in out.items()}
+
+    def trade():
+        sx, gx, ca, gdp = yearly('SVSX'), yearly('GDSX'), yearly('CABAL'), yearly('GDPCASH')
+        ws, wt = wb('BX.GSR.NFSV.CD', 'GBR'), wb('BX.GSR.GNFS.CD', 'GBR')
+        series('UK', 'Services share of exports, by year', {y: sx[y] / (sx[y] + gx[y]) * 100 for y in sx}, {y: ws[y] / wt[y] * 100 for y in ws if y in wt}, 'World Bank (IMF balance of payments)', 1, 2.0, 'pts', n=3)
+        series('UK', 'Current account, % of GDP by year', {y: ca[y] / gdp[y] * 100 for y in ca}, {y: v for y, v in w['data']['current']['GB'].items() if int(y) < w['year']}, 'IMF World Economic Outlook', 1, 0.7, 'pts', n=2)
+    yield trade
+    yield lambda: series('UK', 'Current account, % of GDP by quarter', {d: v / S['GDPCASH'][d] * 100 for d, v in S['CABAL'].items() if d in S['GDPCASH']}, S['CAPCT'], 'Office for National Statistics, published ratio', 2, 0.11, 'pts')
+    yield lambda: series('UK', 'Real GDP growth, by year', (lambda g: {y: (g[y] / g[str(int(y) - 1)] - 1) * 100 for y in g if str(int(y) - 1) in g})(yearly('GDPREAL')), {y: v for y, v in w['data']['growth']['GB'].items() if int(y) < w['year']}, 'IMF World Economic Outlook', 1, 0.3, 'pts', n=3)
+    yield lambda: series('UK', 'CPI inflation, yearly average', {y: v / 12 for y, v in yearly('CPIY', 12).items()}, {y: v for y, v in w['data']['inflation']['GB'].items() if int(y) < w['year']}, 'IMF World Economic Outlook', 1, 0.15, 'pts', n=5)
+    yield lambda: series('UK', 'Unemployment rate, yearly average', {y: v / 12 for y, v in yearly('UNRATE', 12).items()}, {y: v for y, v in w['data']['unemployment']['GB'].items() if int(y) < w['year']}, 'IMF World Economic Outlook', 1, 0.25, 'pts', n=3)
+    yield lambda: series('UK', '10-year gilt yield, monthly average', month_avg('SPOT10'), fred('IRLTLT01GBM156N', start='2024-01-01'), 'OECD via FRED (par yield; the site shows the zero-coupon one)', 1, 0.2, 'pts')
+
+    def borrowing():
+        fy = {}
+        for d, v in S['PSNB'].items():
+            y = int(d[:4]) - (d[5:7] < '04')
+            fy.setdefault(y, []).append(-v / 1000)
+        ours = {f'{y}-{(y + 1) % 100:02d}': sum(v) for y, v in fy.items() if len(v) == 12}
+        series('UK', 'Borrowing by financial year', ours, {y: pub['actual']['spend'][y] - pub['actual']['receipts'][y] for y in pub['actual']['psnb']}, 'recomputed as spending minus receipts', 3, 0.6, '£bn', n=5)
+        cur = {}
+        for a in ('CURBAL', 'NETINV'):
+            for d, v in S[a].items():
+                cur[d] = cur.get(d, 0) - v / 1000
+        series('UK', 'Monthly borrowing', {d: -v / 1000 for d, v in S['PSNB'].items()}, cur, 'recomputed as current deficit plus net investment', 3, 0.02, '£bn', n=24)
+        fc = pub['forecasts']['psnb']
+        fd = max(d for d in fc if '2025-26' in fc[d])
+        add('UK', 'Borrowing, 2025-26', pub['actual']['psnb']['2025-26'], fc[fd]['2025-26'], f'Office for Budget Responsibility, {fd[:7]}', 1, 0.16, '£bn', '2025-26', rel=True, note='the OBR figure is older; the outturn has been revised since')
+    yield borrowing
+
+    def regions():
+        R = [c for c in reg['names'] if c != 'UK']
+        g = reg['money']['gdp']
+        y = max(g['LON'])
+        add('UK', 'GDP of the 12 nations and regions, summed', sum(g[c][y] for c in R) / 1000, g['UK'][y] / 1000, 'Office for National Statistics, UK total in the same release', 2, 0.015, '£bn', y, rel=True, note='output offshore and abroad belongs to no region')
+        f = reg['finance']
+        fy = str(f['UK']['year'])
+        for k, n in (('receipts', 'Receipts'), ('spend', 'Spending')):
+            add('UK', f'{n} of the 12 nations and regions, summed', sum(f[c][k][fy] for c in R) / 1000, f['UK'][k][fy] / 1000, 'Office for National Statistics, UK total', 3, 0.002, '£bn', fy, rel=True)
+        p = reg['people']
+        py = str(p['asof'])
+        wp = wb('SP.POP.TOTL', 'GBR')
+        if wp.get(py):
+            add('UK', 'Population', p['UK']['pop'] / 1e6, wp[py] / 1e6, 'World Bank', 1, 0.006, 'million', py, rel=True)
+        add('UK', 'Population of the 12 nations and regions, summed', sum(p[c]['pop'] for c in R) / 1e6, p['UK']['pop'] / 1e6, 'Office for National Statistics, UK total', 3, 0.0001, 'million', py, rel=True)
+        wt = u['gva']['weight']
+        y = max(wt['K'])
+        add('UK', 'Industry shares, summed', sum(wt[c].get(y, 0) for c in wt if c != 'TOTAL') / 10, 100, 'must be 100', 3, 0.1, '%', y)
+        hp = {d: v for d, v in u['hpi']['price']['UK']}
+        hi = {d: v for d, v in u['hpi']['index']['UK']}
+        yy = lambda s: {d: (v / s[f'{int(d[:4]) - 1}{d[4:]}'] - 1) * 100 for d, v in s.items() if f'{int(d[:4]) - 1}{d[4:]}' in s}
+        series('UK', 'House prices, change on a year', yy(hp), yy(hi), 'recomputed from the UK House Price Index', 3, 0.15, 'pts')
+    yield regions
+
+    def front():
+        g, t = wb('NY.GDP.MKTP.CD', 'JPN'), w['data']['size']['JP']
+        series('Front page', 'GDP of Japan, $bn', {y: v for y, v in t.items() if int(y) < w['year']}, {y: v / 1e9 for y, v in g.items()}, 'World Bank', 1, 0.03, '$bn', rel=True, n=2)
+        a, b = wb('NY.GDP.MKTP.CD', 'USA'), w['data']['size']['US']
+        series('Front page', 'GDP of the United States, $bn', {y: v for y, v in b.items() if int(y) < w['year']}, {y: v / 1e9 for y, v in a.items()}, 'World Bank', 1, 0.03, '$bn', rel=True, n=2)
+    yield front
+
+
 def run():
     del OUT[:]
     t0 = time.time()
@@ -879,7 +960,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (energy, ()), (world_trade, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (energy, ()), (world_trade, ()), (united_kingdom, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

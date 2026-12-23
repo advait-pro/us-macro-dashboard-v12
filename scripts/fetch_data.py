@@ -1130,6 +1130,11 @@ SOURCES = [
     ('Investment banking', 'Annual reports (10-K) of JPMorgan Chase, Goldman Sachs, Morgan Stanley, Bank of America and Citigroup on SEC EDGAR: investment banking fees by activity and markets revenue', 'https://www.sec.gov/edgar/search/'),
     ('Oil and gas', 'EIA: spot prices, weekly petroleum and gas storage reports, monthly production, imports and exports by country, refinery capacity report, refinery utilisation, PADD pipeline movements, company-level crude imports, U.S. crude oil and natural gas proved reserves, Short-Term Energy Outlook regional production, Drilling Productivity Report (to June 2024), U.S. liquefaction capacity, state-to-state gas pipeline capacity and EIA public map layers; Census Gazetteer files for place locations; Pennsylvania DEP oil and gas production reports for well-level data', 'https://www.eia.gov/'),
     ('Markets', 'Yahoo Finance daily closes (unofficial) for the S&P 500, Nasdaq-100, Nikkei 225, KOSPI, VIX, COMEX gold, the ICE dollar index and the dollar against the Indian rupee, ten years', 'https://finance.yahoo.com'),
+    ('World economy', 'International Monetary Fund, World Economic Outlook, through the IMF DataMapper: GDP in dollars, growth, inflation, unemployment, government balance and debt, and current account, yearly since 2000 for 21 economies and the world; the current year is an IMF estimate', 'https://www.imf.org/external/datamapper/'),
+    ('UK statistics', 'Office for National Statistics: GDP, output by industry, labour market, prices, retail sales, household accounts, public sector finances, balance of payments, trade in goods and services, regional accounts, population, migration, life expectancy and the UK House Price Index; Nomis for regional labour market and pay (Open Government Licence)', 'https://www.ons.gov.uk'),
+    ('UK money and rates', 'Bank of England: Bank Rate, SONIA, gilt yield curves, mortgage, loan and savings rates, credit, money supply, reserves, exchange rates, the Decision Maker Panel, the Inflation Attitudes Survey and Monetary Policy Report projections', 'https://www.bankofengland.co.uk/boeapps/database/'),
+    ('UK government', 'HM Treasury public spending analyses, Office for Budget Responsibility forecast database, HM Revenue and Customs, Department for Work and Pensions, Ministry of Housing and the energy department\'s weekly road fuel prices (Open Government Licence)', 'https://www.gov.uk/search/research-and-statistics'),
+    ('UK markets and sentiment', 'FTSE 100 and FTSE 250 daily closes from Yahoo Finance (unofficial); consumer confidence from the OECD', 'https://finance.yahoo.com'),
     ('World rates', 'Global markets, Rates: 10-year government bond yields, daily from the US Treasury (via FRED), European Central Bank, Deutsche Bundesbank, Bank of England, Japan\'s Ministry of Finance, Bank of Canada and Reserve Bank of Australia, and monthly from the OECD (via FRED) for France, Italy, Spain, India, South Korea, Switzerland, Sweden, Mexico and South Africa; central bank policy rates, daily, from the Bank for International Settlements, with the euro area from the European Central Bank and the latest decisions added by hand until the BIS has them', 'https://data.bis.org/topics/CBPOL'),
     ('Heatmap', 'Global markets heatmaps: Yahoo Finance daily closes for 75 large US stocks, 30 world stock indexes, the 11 Select Sector SPDR funds (with their volumes), 21 commodity futures and 19 currencies; shares outstanding from each company\'s latest SEC filing (EDGAR); the ICE dollar index; currency turnover from the New York Fed\'s North American FX Committee survey', 'https://www.newyorkfed.org/fxc/volumesurvey'),
     ('History', 'Stories: monthly history since 1990 of the FRED series above, plus the effective fed funds rate, NBER recession dates, Moody\'s Baa spread and the 10-year minus 2-year spread (FRED); the S&P 500 monthly close (Yahoo Finance, unofficial); EIA monthly crude oil production, imports and exports and marketed gas production; each state\'s share of the sum of state GDPs (BEA via FRED, calculated); US share prices since 1957 (OECD via FRED); and real home prices since 1970 (BIS via FRED)', 'https://fred.stlouisfed.org'),
@@ -1273,7 +1278,7 @@ def build_markets(offline):
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
-    ap.add_argument('--only', default='', help='comma-separated: fred,worldrates,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
+    ap.add_argument('--only', default='', help='comma-separated: fred,world,uk,worldrates,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
@@ -1297,6 +1302,19 @@ def main():
                 C.write_json('worldrates.json', wr)
         except Exception as e:
             log('World rates', 'worldrates.json', 'FAILED', f'{type(e).__name__}: {e}')
+    if run('world'):
+        try:
+            import world
+            bad = world.build(a.offline)
+            log('IMF', 'world.json', 'FAILED' if bad else 'ok', '; '.join(f'{k}: {e}' for k, e in bad)[:200])
+        except Exception as e:
+            log('IMF', 'world.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')
+    if run('uk'):
+        try:
+            import uk
+            uk.build(a.offline)
+        except Exception as e:
+            log('UK', 'uk.json', 'FAILED', f'{type(e).__name__}: {e}; last files kept')
     if run('industry'):
         gi = GDPIND.build(a.offline)
         if gi:

@@ -1,22 +1,15 @@
-// Overview: the state of the US economy told as a story that moves on as you scroll, written from the latest data.
-import { h, el, sparkline } from '../charts.js';
+// The US story: chapters written from the latest data, live quote cells and the table of newest figures.
+// Used by the overview pages (groups.js, welcome.js).
+import { h, sparkline } from '../charts.js';
 import { load, S, last, yoy, change, at, fmt, T, percentile } from '../data.js';
-import { section, readingCell, table, failed, loading, note } from '../ui.js';
+import { section, readingCell, table, failed, note } from '../ui.js';
 import { netLiquidity } from './liquidity.js';
-import { renderScroll } from '../scrollstory.js';
 import { liveCurve, tenYear } from '../livecurve.js';
 
 const LIVE = [
   ['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['ndx', 'Nasdaq-100', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)],
   ['ust10y', '10-year Treasury', (v) => fmt.pct(v, 3)], ['ust5y', '5-year Treasury', (v) => fmt.pct(v, 3)], ['dxy', 'Dollar index', (v) => fmt.num(v, 2)], ['gold', 'Gold', (v) => fmt.usd(v, 0)],
   ['wti', 'WTI crude', (v) => fmt.usd(v)], ['brent', 'Brent crude', (v) => fmt.usd(v)], ['ng', 'Henry Hub gas', (v) => fmt.usd(v, 2)], ['vix', 'VIX', (v) => fmt.num(v, 2)],
-];
-// the overview of each section on the left-hand menu
-export const OVERVIEWS = [
-  ['econhome', 'Economy overview', 'US growth, jobs, prices, people, states, budget and trade'],
-  ['usmarkets', 'Market overview', 'US bonds, credit, liquidity, stocks and energy'],
-  ['industries', 'Industry overview', 'Every US industry side by side, then banking and oil and gas'],
-  ['globalmarkets', 'Global markets', 'World stocks, commodities, energy, rates and currencies'],
 ];
 // where each quote's history is charted: a reading links to that sub-tab
 const CHART_OF = {
@@ -50,39 +43,17 @@ export function liveCells(live, keys = LIVE) {
   });
 }
 
-// ---- the hero: ten years of Treasury yield curves, one faint line a month, today's in orange ----
+// ten years of Treasury curves, one a month, for the moving picture on the US market overview
 const TID = ['DGS3MO', 'DGS6MO', 'DGS1', 'DGS2', 'DGS3', 'DGS5', 'DGS7', 'DGS10', 'DGS20', 'DGS30'];
 const TLAB = ['3M', '6M', '1Y', '2Y', '3Y', '5Y', '7Y', '10Y', '20Y', '30Y'];
-function curveFan(container, m) {
-  const series = TID.map((id) => S(m, id));
-  if (!series[7].length) return;
-  const end = series[7][series[7].length - 1][0];
-  const curves = [];
-  for (let k = 120; k >= 0; k--) {
+export function treasuryFan(m) {
+  const series = TID.map((id) => S(m, id)), end = last(series[7])?.[0], curves = [];
+  for (let k = 120; end && k >= 0; k--) {
     const d = new Date(end); d.setUTCMonth(d.getUTCMonth() - k);
-    const t = k === 0 ? end : d.getTime();
-    const vals = series.map((s) => at(s, t)?.[1] ?? null);
-    if (vals.every((v) => v != null)) curves.push({ k, vals });
+    const vals = series.map((s) => at(s, k === 0 ? end : d.getTime())?.[1] ?? null);
+    if (vals.every((v) => v != null)) curves.push(vals);
   }
-  const draw = () => {
-    container.querySelectorAll('svg').forEach((s) => s.remove());
-    const W = container.clientWidth || 900, H = container.clientHeight || 360;
-    const all = curves.flatMap((c) => c.vals);
-    const lo = Math.min(0, ...all), hi = Math.max(...all) + 0.4;
-    const X = (i) => 20 + (i / (TID.length - 1)) * (W - 40);
-    const Y = (v) => H - 28 - ((v - lo) / (hi - lo)) * (H - 48);
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'fan', 'aria-hidden': 'true' });
-    const path = (vals) => vals.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
-    curves.forEach((c, n) => {
-      const last_ = c.k === 0;
-      el('path', { d: path(c.vals), class: last_ ? 'now' : 'old', style: last_ ? '' : `opacity:${(0.08 + 0.5 * (n / curves.length)).toFixed(2)};animation-delay:${(n * 12)}ms` }, svg);
-    });
-    TLAB.forEach((l, i) => { el('text', { x: X(i), y: H - 8, 'text-anchor': 'middle', class: 'fan-lab' }, svg).textContent = l; });
-    container.prepend(svg);
-  };
-  draw();
-  let w = container.clientWidth;
-  new ResizeObserver(() => { if (container.clientWidth !== w) { w = container.clientWidth; draw(); } }).observe(container);
+  return [TLAB, curves];
 }
 
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -274,39 +245,8 @@ export function chapters(m, f, live, sep, outlook) {
   return out;
 }
 
-export async function render(root, params, ctx) {
-  const [m, f, sep, outlook] = await Promise.all([load('macro.json'), load('fiscal.json').catch(() => null), load('sep.json').catch(() => null), load('outlook.json').catch(() => null)]);
-  let live = null;
-  try { live = await load('live.json', { fresh: true }); } catch (e) { /* quotes optional */ }
-
-  // hero
-  const day = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-  const fan = h('div', { class: 'hero-art' });
-  const hero = h('header', { class: 'hero view-head' },
-    fan,
-    h('div', { class: 'hero-text' },
-      h('p', { class: 'hero-kicker' }, day),
-      h('h1', {}, 'The US economy, ', h('em', {}, 'right now')),
-      h('p', { class: 'hero-sub' }, 'Scroll for the story, written fresh from the latest data. Behind this text: every month of Treasury yield curves for ten years, with today\'s in orange.'),
-      h('a', { class: 'hero-cue', href: '#story', onclick: (e) => { e.preventDefault(); document.getElementById('story').scrollIntoView({ behavior: 'smooth' }); } }, 'Start the story')));
-  root.append(hero);
-  curveFan(fan, m);
-
-  const liveBox = h('div', { class: 'panels readings ticker' }, loading());
-  root.append(liveBox);
-  const drawLive = (l) => liveBox.replaceChildren(...liveCells(l));
-  if (live) drawLive(live); else liveBox.replaceChildren(failed('Live quotes', new Error('not available')));
-  const onLive = (e) => { if (ctx.isCurrent()) drawLive(e.detail); else window.removeEventListener('live', onLive); };
-  window.addEventListener('live', onLive);
-
-  // the four sections of the site, each with its own overview
-  root.append(h('nav', { class: 'ov-links', 'aria-label': 'Overviews by section' }, OVERVIEWS.map(([view, name, what]) =>
-    h('a', { href: `#${view}` }, h('b', {}, name), h('span', {}, what)))));
-
-  // story: steps on the left, a sticky chart on the right
-  renderScroll(root, chapters(m, f, live, sep, outlook));
-
-  // all the latest numbers
+// the newest print of each indicator
+export function latestNumbers(root, m, f) {
   const box = h('div', {});
   root.append(...section('All the latest numbers', 'The newest print of each indicator, the one before it, and the date it covers.', box));
   try {

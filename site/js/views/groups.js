@@ -5,7 +5,8 @@ import { load, S, T, last, at, yoyQ, fmt } from '../data.js';
 import { viewHead, section, table, note, failed } from '../ui.js';
 import { cover } from '../cover.js';
 import { renderScroll } from '../scrollstory.js';
-import { chapters, liveCells, LIVE_ALL, curveMove } from './overview.js';
+import { chapters, liveCells, LIVE_ALL, curveMove, latestNumbers, treasuryFan } from './overview.js';
+import { curveFan } from '../fan.js';
 import { liveCurve, tenYear } from '../livecurve.js';
 import { yieldMoves } from './worldrates.js';
 import { GROUPS as SECTORS, GROUP_OF, shortIndustry } from './gdpind.js';
@@ -24,14 +25,16 @@ const A = 'var(--color-accent)', B = 'var(--series-1)', G = 'var(--color-ok)', D
 
 // chapters that also appear on the home page, looked up by their kicker so the wording stays the same everywhere
 async function shared(names) {
-  const [m, f, sep, live] = await Promise.all([load('macro.json'), get('fiscal.json'), get('sep.json'), get('live.json', { fresh: true })]);
-  const all = Object.fromEntries(chapters(m, f, live, sep, null).map((c) => [c.kicker, c]));
+  const [m, f, sep, live, ol] = await Promise.all([load('macro.json'), get('fiscal.json'), get('sep.json'), get('live.json', { fresh: true }), get('outlook.json')]);
+  const all = Object.fromEntries(chapters(m, f, live, sep, ol).map((c) => [c.kicker, c]));
   return { m, f, live, pick: Object.fromEntries(names.map((n) => [n, all[n]])) };
 }
 
-function page(root, { title, intro, scene, kicker, head, sub, seed }) {
-  const hd = viewHead(title, intro);
-  root.append(hd, cover({ kicker, title: head, sub, scene, seed: seed ?? title.length * 7 + 3 }));
+// fan: [labels, curves] draws the curves behind the title in place of the illustration
+export function page(root, { title, intro, scene, kicker, head, sub, seed, fan }) {
+  const hd = viewHead(title, intro), cv = cover({ kicker, title: head, sub, scene: fan ? null : scene, seed: seed ?? title.length * 7 + 3 });
+  root.append(hd, cv);
+  if (fan) { cv.classList.add('has-fan'); curveFan(cv.querySelector('.cover-art'), ...fan); }
 }
 
 function liveRow(root, ctx, live, keys) {
@@ -45,11 +48,11 @@ function liveRow(root, ctx, live, keys) {
 }
 
 // cards for the pages in a section: [href, name, what it holds]
-const pageCards = (items) => section('In this section', 'Every page, and what it holds.', h('nav', { class: 'ov-links', 'aria-label': 'Pages in this section' },
+export const pageCards = (items) => section('In this section', 'Every page, and what it holds.', h('nav', { class: 'ov-links', 'aria-label': 'Pages in this section' },
   items.map(([href, name, what]) => h('a', { href }, h('b', {}, name), h('span', {}, what)))));
 
 // one failed data file must not take the page down: a chapter that cannot be written is left out
-const write = (fns) => fns.map((fn) => { try { return typeof fn === 'function' ? fn() : fn; } catch (e) { console.error(e); return null; } }).filter(Boolean);
+export const write = (fns) => fns.map((fn) => { try { return typeof fn === 'function' ? fn() : fn; } catch (e) { console.error(e); return null; } }).filter(Boolean);
 
 // ---------------------------------------------------------------- chapters shared by Economy and Industries
 // BEA's industries added up into the site's eleven sectors
@@ -73,11 +76,11 @@ function makes(g) {
 }
 
 // ---------------------------------------------------------------- Economy
-export const econhome = { async render(root) {
-  const [{ m, f, pick }, g, demo, st, tr, hh] = await Promise.all([shared(['Growth', 'Jobs', 'Inflation', 'The Fed', 'Under the radar', 'Washington']),
+export const econhome = { async render(root, params, ctx) {
+  const [{ m, f, live, pick }, g, demo, st, tr, hh] = await Promise.all([shared(['Growth', 'Jobs', 'Inflation', 'The Fed', 'Under the radar', 'Washington', 'Next year']),
     get('gdp_industry.json'), get('demo.json'), get('states.json'), get('trade.json'), get('households.json')]);
   const gdp = S(m, 'GDPC1'), gy = last(yoyQ(gdp)), u = last(S(m, 'UNRATE'));
-  page(root, { title: 'Economy overview', seed: 101, intro: 'Growth, jobs, prices, the Fed, people, states, the federal budget and trade: one line of the story from each page.', scene: 'economy', kicker: 'US · Economy overview',
+  page(root, { title: 'Economy overview', seed: 101, intro: 'Growth, jobs, prices, the Fed, people, states, the federal budget and trade, what the banks expect next, and the newest print of every indicator.', scene: 'economy', kicker: 'US · Economy overview',
     head: ['The economy, ', 'from end to end'], sub: `Real GDP ${gy[1] >= 0 ? 'grew' : 'fell'} ${pc(Math.abs(gy[1]))} on a year and unemployment is ${pc(u[1])}. Scroll for the story, written from the latest data.` });
   const chs = write([pick.Growth, () => g && makes(g), pick.Jobs, pick.Inflation, pick['The Fed'],
     () => { // households
@@ -127,11 +130,12 @@ export const econhome = { async render(root) {
         link: ['#external', 'Balance of payments and trade'], chartTitle: 'Current account balance, % of GDP',
         chart: { freq: 'q', zero: true, x0: yearsAgo(10), yFmt: (v) => `${v.toFixed(0)}%`, tipFmt: (v) => pc(v), series: [{ name: 'Current account', color: B, type: 'bar', points: pct }] } };
     },
-    pick['Under the radar']]);
+    pick['Under the radar'], pick['Next year']]);
+  liveRow(root, ctx, live, ['spx', 'ust10y', 'dxy', 'wti', 'gold', 'vix']);
   renderScroll(root, chs);
+  latestNumbers(root, m, f);
   root.append(...pageCards([['#economy', 'Economy', 'GDP, industries, labour, inflation, Fed projections, housing, autos, consumer and business'], ['#demographics', 'Demographics', 'Population, ages, income, education and jobs, state by state'],
     ['#states', 'States', 'State finances and each state\'s share of GDP'], ['#fiscal', 'Federal fiscal and debt', 'Deficits, debt, and where the money comes from and goes'], ['#external', 'Balance of payments and trade', 'The current account, and goods trade by country and product']]));
-  void f;
 } };
 
 // ---------------------------------------------------------------- US markets
@@ -139,7 +143,7 @@ export const usmarkets = { async render(root, params, ctx) {
   const [{ m, live, pick }, mk, sm] = await Promise.all([shared(['Bonds', 'The Fed', 'Money', 'Energy']), get('markets.json'), get('sector_mix.json')]);
   const y10 = tenYear(m, live), spx = live?.quotes?.spx?.price;
   page(root, { title: 'Market overview', seed: 73, intro: 'US bonds, credit, the Fed, money, stocks and energy: what each market is saying, and why it matters.', scene: 'curveroad', kicker: 'US · Market overview',
-    head: ['What US markets ', 'are saying'], sub: `The 10-year Treasury yields ${pc(y10, 2)}${spx ? ` and the S&P 500 is at ${fmt.num(spx)}` : ''}. Scroll for the story, written from the latest data.` });
+    head: ['What US markets ', 'are saying'], sub: `The 10-year Treasury yields ${pc(y10, 2)}${spx ? ` and the S&P 500 is at ${fmt.num(spx)}` : ''}. Scroll for the story. Behind this text: every month of Treasury yield curves for ten years, the latest in orange.`, fan: treasuryFan(m) });
   liveRow(root, ctx, live, ['spx', 'ndx', 'vix', 'ust10y', 'ust5y', 'dxy', 'wti', 'ng']);
   renderScroll(root, write([pick.Bonds,
     () => { // credit

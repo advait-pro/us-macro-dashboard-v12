@@ -2,7 +2,7 @@ import { h } from './charts.js';
 import { load } from './data.js';
 import { viewHead } from './ui.js';
 import { GOATCOUNTER_CODE, LIVE_POLL_MINUTES, AUTHOR, SUBSTACK } from './config.js';
-import * as overview from './views/overview.js';
+import * as overview from './views/welcome.js';
 import * as economy from './views/economy.js';
 import * as fiscal from './views/fiscal.js';
 import * as states from './views/states.js';
@@ -17,6 +17,8 @@ import * as outlook from './views/outlook.js';
 import * as overlay from './views/overlay.js';
 import * as guide from './views/guide.js';
 import * as banking from './views/banking.js';
+import * as ukeconomy from './views/ukeconomy.js';
+import { uk_home, uk_markets, ukdemographics, ukregions, ukfiscal, ukexternal, ukrates, ukliquidity } from './views/ukpages.js';
 import * as oilgas from './views/oilgas.js';
 import * as markets from './views/markets.js';
 import { econhome, usmarkets, globalmarkets, industries } from './views/groups.js';
@@ -26,7 +28,9 @@ import { STORY_TABS, TAB_NAMES, renderStories } from './stories.js';
 import { COVERSET, COVER_KICKER } from './coverset.js';
 
 const FLUID = new Set(['banking']); // trial of the smoother, more presented layout
-const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, energyflows, rates, liquidity, markets, worldtrade, external, banking, oilgas, overlay, guide, sources };
+const PLACES = [['nav-us', 'US'], ['nav-uk', 'UK']]; // country menus
+const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, energyflows, rates, liquidity, markets, worldtrade, external, banking, oilgas, overlay, guide, sources,
+  'uk-home': uk_home, 'uk-economy': ukeconomy, 'uk-demographics': ukdemographics, 'uk-regions': ukregions, 'uk-fiscal': ukfiscal, 'uk-external': ukexternal, 'uk-markets': uk_markets, 'uk-rates': ukrates, 'uk-liquidity': ukliquidity };
 const main = document.getElementById('main');
 
 // ---- URL state: #view?key=value&key=value ----
@@ -107,13 +111,17 @@ async function route() {
     try {
       const node = cover({ kicker: `${COVER_KICKER[view]}${subLabel ? ` · ${subLabel}` : ''}`, title: cs.title, sub: cs.sub, old: [], now: [], cap: null, scene: cs.scene, seed: cs.seed ?? (sub || view).length * 7 + 3 });
       const at = subNav?.isConnected ? subNav : root.querySelector('.subtabs') || root.querySelector('.view-head');
+      if (view.startsWith('uk-')) node.querySelectorAll('svg text').forEach((t) => { t.textContent = t.textContent.replace('$', '£'); }); // price tags and coins in pounds
       if (at) at.after(node); else root.prepend(node);
     } catch (e) { console.error(e); }
   }
   // the home page keeps the full title search engines show; other views name themselves first
-  document.title = view === 'overview' ? 'US Macro Mindmap by Advait Date | Live US economy and markets dashboard'
-    : view === 'markets' ? `Global markets: ${subLabel} | US Macro Mindmap by Advait Date` // its pages are menu items, so each h1 is the page's own name
-    : `${root.querySelector('h1')?.textContent?.replace(/\s*Beta\s*$/, '') || 'Overview'}${subLabel ? `: ${subLabel}` : ''} | US Macro Mindmap by Advait Date`;
+  // the name at the top follows the section: the world, or the country whose pages are open
+  const land = PLACES.find(([id]) => document.querySelector(`#${id} [aria-current]`))?.[1] || 'World', site = `${land} Economy Mindmap by Advait Date`;
+  document.querySelector('.wordmark').replaceChildren(`${land} Economy `, h('span', {}, 'Mindmap'));
+  document.title = view === 'overview' ? `${site} | Live global markets and country dashboards`
+    : view === 'markets' ? `${land === 'World' ? 'Global markets: ' : ''}${subLabel} | ${site}` // its pages are menu items, so each h1 is the page's own name
+    : `${root.querySelector('h1')?.textContent?.replace(/\s*Beta\s*$/, '') || 'Overview'}${subLabel ? `: ${subLabel}` : ''} | ${site}`;
   if (subNav && FLUID.has(view)) {
     const title = root.querySelector('h1')?.textContent?.replace(/\s*Beta\s*$/, '');
     if (title) subNav.prepend(h('span', { class: 'subtabs-title', 'aria-hidden': 'true' }, title));
@@ -184,7 +192,7 @@ async function footer() {
   const foot = document.getElementById('foot');
   const left = h('div', { class: 'foot-credit' },
     h('span', { class: 'foot-by' }, 'Created by ', h('span', { class: 'foot-name' }, AUTHOR)));
-  const mid = h('span', { class: 'foot-src' }, 'Public data from FRED, BLS, BEA, Census, the Federal Reserve, US Treasury and EIA; market quotes via Yahoo Finance; bank outlooks from public summaries. Not investment advice.');
+  const mid = h('span', { class: 'foot-src' }, 'Public data from FRED, BLS, BEA, Census, the Federal Reserve, US Treasury, EIA, the UK Office for National Statistics, the Bank of England and the IMF; market quotes via Yahoo Finance; bank outlooks from public summaries. Not investment advice.');
   const right = h('span', { id: 'visits' });
   left.append(h('button', { type: 'button', class: 'btn foot-sub', onclick: () => subscribe.open('footer') }, 'Subscribe to Substack'));
   foot.replaceChildren(left, mid, right);
