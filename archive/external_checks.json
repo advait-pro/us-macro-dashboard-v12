@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-23T01:23+00:00",
+"generated": "2026-12-23T01:44+00:00",
 "counts": {
 "checked": 279,
 "independent": 151,
@@ -2432,14 +2432,14 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.3776,
+"ours": 100.9279,
 "theirs": 100.0,
-"gap": -0.6224,
+"gap": 0.9279,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
 "status": "ok",
-"asof": "BRL 2025-12-22",
+"asof": "BRL 2025-12-23",
 "unit": "% of Fed rate",
 "note": "close against noon rate; worst of 51 dates to ZAR 2026-09-23"
 },
@@ -3286,9 +3286,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.0084,
+"ours": 58.0107,
 "theirs": 58.18,
-"gap": -0.1716,
+"gap": -0.1693,
 "tol": 6.9816,
 "source": "EIA spot price",
 "level": 1,
@@ -3300,9 +3300,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.0711,
+"ours": 62.0683,
 "theirs": 62.22,
-"gap": -0.1489,
+"gap": -0.1517,
 "tol": 7.4664,
 "source": "EIA spot price",
 "level": 1,
@@ -3314,9 +3314,9 @@
 {
 "area": "Global markets",
 "name": "Natural gas: price a year ago",
-"ours": 3.9652,
+"ours": 3.965,
 "theirs": 3.67,
-"gap": 0.2952,
+"gap": 0.295,
 "tol": 0.4404,
 "source": "EIA spot price",
 "level": 1,
