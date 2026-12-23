@@ -8156,6 +8156,377 @@
     }
    ],
    "sources": "EIA (Brent and WTI spot prices, US crude output; well costs from its 2016 study with IHS), Bureau of Economic Analysis (state GDP shares, calculated), Baker Hughes rig counts and OPEC statements as reported at the time, International Monetary Fund (Saudi budget and foreign assets, 2017 review), Haynes and Boone (bankruptcies), al-Naimi's remarks to the Middle East Economic Survey, December 2014, and in Houston, 23 February 2016."
+  },
+  {
+   "kind": "case",
+   "id": "income-went-up-2020",
+   "tab": "fiscal",
+   "kicker": "Fiscal",
+   "title": "The worst quarter on record, and Americans had more money than before",
+   "dek": "In the spring of 2020 the American economy shrank faster than at any time since records began. In the same spring the income of American households, added together, went up. Washington had borrowed three trillion dollars and posted a good part of it to people's homes. It kept millions out of poverty. It also helped to bring back inflation, and people still argue about whether it was worth it.",
+   "from": "2019-01",
+   "to": "2023-12",
+   "stats": [
+    {
+     "value": "{pch:GDPC1@2019-10..2020-04|spct1}",
+     "label": "size of the economy after inflation, end of 2019 to spring 2020"
+    },
+    {
+     "value": "{pch:DSPIC96@2020-02..2020-04|spct1}",
+     "label": "income after tax and inflation, February to April 2020"
+    },
+    {
+     "value": "{v:PSAVERT@2020-04|pct0}",
+     "label": "share of income saved in April 2020, against {v:PSAVERT@2020-01|pct0} in January"
+    },
+    {
+     "value": "{v:FYFSGDA188S@2020-01|pct1a}",
+     "label": "of GDP: the federal deficit in fiscal 2020"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Two lines that should move together",
+     "body": [
+      "When an economy shrinks, people lose work and incomes fall. Between the end of 2019 and the spring of 2020 American output fell {pch:GDPC1@2019-10..2020-04|pct1a}, a bigger drop in two quarters than in the whole of the 2008 crisis. Unemployment reached {v:UNRATE@2020-04|pct1}.",
+      "Yet income after tax and inflation was {pch:DSPIC96@2020-02..2020-04|pct0} higher in April than in February. Wages had dropped. What people received from the government had gone up by much more."
+     ],
+     "chart": {
+      "title": "The economy falls. Income jumps.",
+      "from": "2019-01",
+      "to": "2022-12",
+      "series": [
+       {
+        "id": "GDPC1",
+        "name": "GDP after inflation, $ trillions a year",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       },
+       {
+        "id": "DSPIC96",
+        "name": "Household income after tax and inflation, $ trillions a year",
+        "fmt": "num1",
+        "color": "var(--color-accent)",
+        "right": true,
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "First cheques"
+       },
+       {
+        "at": "2021-01",
+        "label": "Second"
+       },
+       {
+        "at": "2021-03",
+        "label": "Third"
+       }
+      ],
+      "caption": "Orange has three spikes, one for each round of cheques. Blue has one hole. By 2022 the spikes are gone, and rising prices have pushed orange most of the way back to where it was before the pandemic.",
+      "link": [
+       "#economy",
+       "Economy: growth, jobs and prices"
+      ]
+     }
+    },
+    {
+     "title": "Speed before precision",
+     "body": [
+      "The CARES Act was signed on 27 March 2020. It sent up to $1,200 to each adult and $500 for each child. The first payments landed within three weeks, and about 162 million went out that year. A second round of $600 followed around New Year, and a third of up to $1,400 in March 2021.",
+      "Unemployment benefit was the other half. The states' computers were too old to work out a fair share of each person's wage, so Congress added a flat $600 a week for everybody. For about two-thirds of the unemployed who qualified, that came to more than their old pay. The extra money stopped at the end of July 2020, and a smaller version came back for most of 2021."
+     ],
+     "quote": "Nobody designed a system in which losing your job paid better than keeping it. It was the only button the old machines had."
+    },
+    {
+     "title": "Nowhere to spend it",
+     "body": [
+      "The restaurants were shut and the planes were empty. In April 2020 people saved {v:PSAVERT@2020-04|pct0} of their income. In January it had been {v:PSAVERT@2020-01|pct0}. As the pandemic went on, fewer people fell behind on their credit cards, not more: {v:DRCCLACBS@2021-07|pct1} of balances in the summer of 2021, against {v:DRCCLACBS@2019-10|pct1} at the end of 2019.",
+      "The Census Bureau has a measure of poverty that counts government help. It fell to 7.8% in 2021, and for children to 5.2%, the lowest on record. Then the help ended. In 2022 child poverty more than doubled, to 12.4%, which is about where it had been before."
+     ],
+     "chart": {
+      "title": "Share of income saved",
+      "from": "2015-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "PSAVERT",
+        "name": "Personal saving rate",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "April 2020"
+       },
+       {
+        "at": "2021-03",
+        "label": "March 2021"
+       }
+      ],
+      "caption": "Three spikes again. The long dip in 2022 is people spending what they had put away, or stretching to keep up with prices. In 2024 and 2025 the rate was a little below where it had been before the pandemic.",
+      "link": [
+       "#economy",
+       "Economy: growth, jobs and prices"
+      ]
+     }
+    },
+    {
+     "title": "The bill",
+     "body": [
+      "The federal deficit went from {v:FYFSGDA188S@2019-01|pct1a} of GDP in fiscal 2019 to {v:FYFSGDA188S@2020-01|pct1a} in 2020 and {v:FYFSGDA188S@2021-01|pct1a} in 2021. Nothing like it had been seen since the Second World War.",
+      "The second bill came at the checkout. When the third round arrived in March 2021, most shops were open and people were ready to buy. Retail sales jumped {pch:RSAFS@2021-02..2021-03|pct0} in a month. Factories and ports couldn't keep up. Inflation went from {v:CPIAUCSL:yoy@2021-02|pct1} in February 2021 to {v:CPIAUCSL:yoy@2022-06|pct1} in June 2022."
+     ],
+     "chart": {
+      "title": "Shopping, then prices",
+      "from": "2019-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "RSAFS",
+        "name": "Retail sales, $ billions a month",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       },
+       {
+        "id": "CPIAUCSL",
+        "name": "Consumer prices, % on a year earlier",
+        "fmt": "pct0",
+        "color": "var(--color-accent)",
+        "right": true,
+        "t": "yoy"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "First cheques"
+       },
+       {
+        "at": "2021-03",
+        "label": "Third"
+       }
+      ],
+      "caption": "Blue steps up in March 2021 and stays up. Orange starts climbing in the same spring. Part of the later rise in blue is the higher prices themselves, because sales are counted in dollars.",
+      "link": [
+       "#economy",
+       "Economy: growth, jobs and prices"
+      ]
+     }
+    },
+    {
+     "title": "Was it too much?",
+     "body": [
+      "Prices rose almost everywhere, including in countries that sent out no cheques. Energy, shipping and the war in Ukraine all played a part. But American prices rose earlier than most, and many economists think the 2021 round was larger than the hole it was meant to fill.",
+      "It's harder to judge 2020. Nobody knew then how long the pandemic would last. After the crisis of 2008 many thought the government had done too little, and it took more than six years to get back to the same number of jobs. This time it took a little over two. By June 2022 income after inflation was {pch:DSPIC96@2020-02..2022-06|pct1} above its level before the pandemic. The cheques had been spent, and their purchasing power was mostly gone with them."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Without the help, poverty would have risen",
+     "body": "Tracking incomes month by month, researchers found that poverty fell at the start of the pandemic while millions were losing their jobs. All of the fall can be put down to government help, mainly the cheques and unemployment benefit. Without it poverty would have gone up.",
+     "cite": "Han, Meyer and Sullivan (2020), *Income and Poverty in the COVID-19 Pandemic*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "Cheques to everyone are a slow way to boost spending",
+     "body": "Families spent only a small part of their 2020 payments in the first month or two, less than they had with the cheques of 2001 and 2008. Those with little in the bank spent more. The authors point to closed businesses, other help that arrived at the same time, and payments to many people who had lost nothing.",
+     "cite": "Parker, Schild, Erhard and Johnson (2022), *Economic Impact Payments and Household Spending During the Pandemic*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "It added to inflation, though nobody can say exactly how much",
+     "body": "Comparing America with other rich countries, economists at the San Francisco Fed estimated that its unusually large support may have added about 3 percentage points to inflation by the end of 2021. The figure comes from a model. The authors also say that without the spending the economy might have done much worse.",
+     "cite": "Jordà, Liu, Nechio and Rivera-Reyes (2022), *Why Is U.S. Inflation Higher than in Other Countries?*, FRBSF Economic Letter 2022-07."
+    }
+   ],
+   "sources": "Bureau of Economic Analysis (GDP, disposable income, saving), Office of Management and Budget (deficit), Census Bureau (retail sales; supplemental poverty measure, 2021 and 2022), Bureau of Labor Statistics (prices, unemployment), Federal Reserve (credit cards), IRS and US Treasury (payments), Ganong, Noel and Vavra (2020) on unemployment benefit and old pay. Income and GDP are at yearly rates, so one month's cheques look twelve times their size."
+  },
+  {
+   "kind": "case",
+   "id": "bond-massacre-1994",
+   "tab": "rates",
+   "kicker": "Rates",
+   "title": "A quarter of a point, and the bond market fell apart",
+   "dek": "On 4 February 1994 the Federal Reserve raised its interest rate from 3% to 3.25%. It was a small step, and the first upwards in five years. Bonds, the investment people buy to sleep at night, then had one of their worst years on record. A rich Californian county went bankrupt. The inflation that everyone was afraid of never came.",
+   "from": "1992-01",
+   "to": "1996-12",
+   "stats": [
+    {
+     "value": "{v:FEDFUNDS@1994-01|pct1} to {v:FEDFUNDS@1995-04|pct1}",
+     "label": "the Fed's policy rate, January 1994 to April 1995"
+    },
+    {
+     "value": "{d:DGS10@1994-01..1994-11|pp1}",
+     "label": "change in the 10-year Treasury yield, January to November 1994"
+    },
+    {
+     "value": "{v:MORTGAGE30US@1994-12|pct1}",
+     "label": "30-year mortgage rate in December 1994, against {v:MORTGAGE30US@1993-10|pct1} in October 1993"
+    },
+    {
+     "value": "{max:CPIAUCSL:yoy@1994-01..1995-12|pct1}",
+     "label": "highest inflation reached in 1994 and 1995"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Ninety-nine words",
+     "body": [
+      "Money had been cheap since the recession of the early 1990s. The Fed's rate had sat at about 3% for more than a year, while the 10-year Treasury paid close to 6%. It was easy to borrow at one and lend at the other, and a great many people did.",
+      "In those days the Fed didn't announce its decisions. Traders had to guess from what it did in the market. On 4 February it put out a statement for the first time, 99 words long, saying that rates were going up a little. The 10-year yield rose 0.14 points that day. It didn't stop there."
+     ],
+     "chart": {
+      "title": "The Fed's rate and the 10-year yield",
+      "from": "1992-01",
+      "to": "1996-12",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed's policy rate",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1994-02",
+        "label": "First rise"
+       },
+       {
+        "at": "1995-02",
+        "label": "Last rise"
+       }
+      ],
+      "caption": "Blue starts to climb at almost the same moment as orange, and through the spring it climbs faster. It peaks while the Fed is still going. By the end of 1995 it is back where it started.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "How a safe thing loses money",
+     "body": [
+      "A bond pays a fixed amount. If new bonds start paying more, nobody will give full price for an old one. A 10-year Treasury bought in January 1994, when the yield was {v:DGS10@1994-01|pct2}, had lost about 14% of its price by November, when the yield was {v:DGS10@1994-11|pct2}.",
+      "Anyone who held it to the end would still get every dollar back. But funds have to show a price every day, and people who had borrowed to buy had to answer the phone. By one widely quoted estimate bondholders around the world lost about $1.5 trillion on paper. The fall spread to Europe, where central banks were still cutting."
+     ]
+    },
+    {
+     "title": "The mortgage machine",
+     "body": [
+      "Part of the answer was in American houses. When rates fall, homeowners refinance, and whoever holds the old mortgage gets the money back early. When rates rise, nobody refinances. A bond made of mortgages that was expected to last a few years suddenly looks set to last ten or more.",
+      "The banks and funds that held those bonds found themselves with far more long-term risk than they had planned. To get rid of it they sold Treasuries. That pushed yields up, which stretched the mortgages further, which meant more selling. The mortgage rate went from {v:MORTGAGE30US@1994-01|pct1} in January to {v:MORTGAGE30US@1994-05|pct1} in May, a rise of {d:MORTGAGE30US@1994-01..1994-05|pp1a}. The Fed's own rate had gone up {d:FEDFUNDS@1994-01..1994-05|pp1a} in the same months."
+     ],
+     "chart": {
+      "title": "The 30-year mortgage rate",
+      "from": "1992-01",
+      "to": "1996-12",
+      "series": [
+       {
+        "id": "MORTGAGE30US",
+        "name": "30-year fixed mortgage",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1993-10",
+        "label": "Low"
+       },
+       {
+        "at": "1994-12",
+        "label": "High"
+       }
+      ],
+      "caption": "The low in the autumn of 1993 set off a rush to refinance. The people who did it were happy to hold on to their cheap loans for years. The people who had lent the money were not.",
+      "link": [
+       "#rates",
+       "Rates"
+      ]
+     }
+    },
+    {
+     "title": "Orange County",
+     "body": [
+      "Robert Citron was the treasurer of Orange County in California, and for years he had earned more on the public's money than most treasurers in the state. He did it by borrowing. In June 1994 his fund held $19.8 billion of securities, of which $12.6 billion was bought with borrowed money. It would work for as long as rates stayed low.",
+      "On 6 December the county filed for bankruptcy, the largest by a local government in America at that time. The losses came to about $1.6 billion, belonging to schools, cities and water boards. The securities themselves were mostly bonds from government-backed agencies, not the kind that fail to pay."
+     ],
+     "quote": "There was nothing wrong with the bonds. There was something wrong with needing them not to move."
+    },
+    {
+     "title": "The enemy that didn't come",
+     "body": [
+      "The Fed raised rates seven times in twelve months, to 6%. It was worried about inflation, and it wanted to act before there was any. Inflation, which was {v:CPIAUCSL:yoy@1994-01|pct1} when it began, never got above {max:CPIAUCSL:yoy@1994-01..1995-12|pct1} in those two years.",
+      "You can read that as a waste or as a success, and people have done both. Growth slowed but there was no recession, and unemployment ended 1995 at {v:UNRATE@1995-12|pct1}, lower than when the Fed had started. In July 1995 the Fed cut. By December the 10-year yield was {v:DGS10@1995-12|pct2}. A saver who had bought in January 1994 and not looked at the price for two years would have wondered what the fuss was about."
+     ],
+     "chart": {
+      "title": "What investors feared, and what they got",
+      "from": "1992-01",
+      "to": "1996-12",
+      "series": [
+       {
+        "id": "DGS30",
+        "name": "30-year Treasury yield",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "CPIAUCSL",
+        "name": "Inflation, % on a year earlier",
+        "fmt": "pct0",
+        "color": "var(--color-accent)",
+        "t": "yoy"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1994-02",
+        "label": "First rise"
+       },
+       {
+        "at": "1995-07",
+        "label": "First cut"
+       }
+      ],
+      "caption": "Lending for thirty years means guessing at thirty years of inflation. The gap between the lines widens all through 1994, although orange hardly moves. By late 1995 most of the extra has gone.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Hedging can feed the thing it protects against",
+     "body": "Economists at the New York Fed looked at 1994 while it was happening. They found that when mortgage bonds stretched, their owners rearranged their holdings all at once, and that this may have made the rise in long-term yields larger, above all for ten-year Treasuries.",
+     "cite": "Fernald, Keane and Mosser (1994), *Mortgage Security Hedging and the Yield Curve*, Federal Reserve Bank of New York Quarterly Review."
+    },
+    {
+     "title": "The yield curve is a poor guide to where long rates go next",
+     "body": "This review of the evidence, which discusses the spring of 1994, finds that when long rates are well above short ones, short rates do tend to rise later, as the theory says. Long rates tend to fall, which is the opposite of what it says. In 1994 both went up, so an average is no protection in a particular year.",
+     "cite": "Campbell (1995), *Some Lessons from the Yield Curve*, Journal of Economic Perspectives."
+    },
+    {
+     "title": "Once bonds get nervous they stay nervous",
+     "body": "A study of thirteen countries after the 1994 rout finds that when bond markets become volatile they stay that way for weeks. Over longer periods, countries with a worse record on inflation have jumpier bond markets, and weak government finances may have a similar effect.",
+     "cite": "Borio and McCauley (1996), *The Economics of Recent Bond Yield Volatility*, BIS Economic Papers 45."
+    }
+   ],
+   "sources": "Federal Reserve (policy rate, a monthly average; statement of 4 February 1994 and a 2015 staff note on it), US Treasury (yields), Freddie Mac (mortgage rate), Bureau of Labor Statistics (prices, unemployment), Securities and Exchange Commission (Orange County's fund), California State Treasurer (its losses). The 14% price fall is worked out here from the two monthly average yields for a bond sold at face value in January, and leaves out the interest received."
   }
  ]
 }
