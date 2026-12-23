@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-23T19:34+00:00",
+"generated": "2026-12-23T20:06+00:00",
 "counts": {
-"checked": 346,
-"independent": 180,
-"published": 130,
+"checked": 348,
+"independent": 181,
+"published": 131,
 "recalculated": 36,
 "review": 0,
-"not_run": 1
+"not_run": 0
 },
 "checks": [
 {
@@ -2516,9 +2516,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 100.9283,
+"ours": 100.9359,
 "theirs": 100.0,
-"gap": 0.9283,
+"gap": 0.9359,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -3370,9 +3370,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.3815,
+"ours": 58.3818,
 "theirs": 58.55,
-"gap": -0.1685,
+"gap": -0.1682,
 "tol": 7.026,
 "source": "EIA spot price",
 "level": 1,
@@ -3384,9 +3384,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.3815,
+"ours": 62.3784,
 "theirs": 63.7,
-"gap": -1.3185,
+"gap": -1.3216,
 "tol": 7.644,
 "source": "EIA spot price",
 "level": 1,
@@ -4864,15 +4864,37 @@
 "asof": "2024-10-01",
 "unit": "thousand",
 "note": "worst of 24 dates to 2026-09-01"
+},
+{
+"area": "India",
+"name": "91-day bill yield at auction, monthly average",
+"ours": 5.7455,
+"theirs": 5.69,
+"gap": 0.0555,
+"tol": 0.15,
+"source": "OECD three-month rate",
+"level": 2,
+"status": "ok",
+"asof": "2026-10-01",
+"unit": "pts",
+"note": "worst of 12 dates to 2026-11-01"
+},
+{
+"area": "India",
+"name": "About ten-year bond yield at auction, monthly average",
+"ours": 6.4881,
+"theirs": 6.633,
+"gap": -0.1449,
+"tol": 0.2,
+"source": "OECD ten-year yield",
+"level": 1,
+"status": "ok",
+"asof": "2025-12-01",
+"unit": "pts",
+"note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
 }
 ],
-"not_run": [
-[
-"india",
-"auctions",
-"HTTPError: HTTP Error 400: Bad Request {\"error_code\":400,\"error_message\":\"Bad Request.  The series does not exist.\"}"
-]
-],
+"not_run": [],
 "uncovered": [
 [
 "Commodities",
