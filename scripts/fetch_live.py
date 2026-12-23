@@ -105,6 +105,11 @@ def main():
             live['quotes'][key] = {'name': name, 'unit': unit, 'symbol': sym, 'price': C.clean(price, 4), 'prev': C.clean(prev, 4),
                                    'time': tz_time(m['regularMarketTime'], gmt) if m.get('regularMarketTime') else None,
                                    'tz': m.get('exchangeTimezoneName'), 'path': path}
+        # overnight Yahoo sometimes hands back an earlier day's price: keep the newer one already published
+        for key, was in ((C.read_json('live.json') or {}).get('quotes') or {}).items():
+            q = live['quotes'].get(key)
+            if q and was.get('time') and q.get('time') and was['symbol'] == q['symbol'] and was['time'] > q['time']:
+                live['quotes'][key] = was
         log('Live', 'quotes', 'ok', f'{len(live["quotes"])} of {len(QUOTES)}')
     except Exception as e:
         log('Live', 'quotes', 'FAILED', f'{type(e).__name__}: {e}')

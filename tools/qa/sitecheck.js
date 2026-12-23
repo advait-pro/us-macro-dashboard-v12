@@ -131,7 +131,7 @@ async function staleness() {
   const now = Date.now(), out = [];
   const bizDays = (d) => { let n = 0; const t = new Date(d + 'T00:00:00Z'); for (let x = new Date(t); x < new Date(now - 864e5); x.setUTCDate(x.getUTCDate() + 1)) { const w = x.getUTCDay(); if (w && w < 6) n++; } return n; };
   try { const m = read('macro.json').series.DGS10; const d = m[m.length - 1][0]; if (bizDays(d) > 2) out.push(`Treasury curve (DGS10) last ${d}: ${bizDays(d)} business days old`); } catch (e) { out.push(`macro.json unreadable: ${e.message}`); }
-  try { const mk = read('markets.json'); const d = mk.heat?.equities?.asof; if (!d || bizDays(d) > 2) out.push(`Equity heatmap closes as of ${d}`); for (const [k, s] of Object.entries(mk.series || {})) { const l = s[s.length - 1][0]; if (bizDays(l) > 3) out.push(`markets.json ${k} last close ${l}`); } } catch (e) { out.push(`markets.json unreadable: ${e.message}`); }
+  try { const mk = read('markets.json'); const d = mk.heat?.equities?.asof; if (!d || bizDays(d) > 2) out.push(`Equity heatmap closes as of ${d}`); for (const [k, h] of [['equities', 'Equity'], ['sectors', 'Sector']]) if (mk.heat?.[k]?.asof < mk.series?.spx?.at(-1)[0]) out.push(`${h} heatmap closes are as of ${mk.heat[k].asof}, behind the S&P 500 on ${mk.series.spx.at(-1)[0]}`); const tsy = read('macro.json').series.DGS10.at(-1)[0], sp = mk.series?.spx?.at(-1)[0]; if (sp < tsy) out.push(`S&P 500 closes stop at ${sp}, but Treasury yields reach ${tsy}`); if (read('live.json').quotes?.spx?.time?.slice(0, 10) < mk.series?.spx?.at(-1)[0]) out.push('The S&P 500 quote is older than its last close'); for (const [k, s] of Object.entries(mk.series || {})) { const l = s[s.length - 1][0]; if (bizDays(l) > 3) out.push(`markets.json ${k} last close ${l}`); } } catch (e) { out.push(`markets.json unreadable: ${e.message}`); }
   try { const st = read('status.json'); const fu = Date.parse(st.fullUpdate); if (now - fu > 36 * 3600e3 && new Date(now).getUTCDay() % 6) out.push(`Last full update ${st.fullUpdate}`); for (const [k, s] of Object.entries(st.sources || {})) if (s.failed && !s.ok) out.push(`Source ${k}: every fetch failed in the last update`); } catch (e) { out.push(`status.json unreadable: ${e.message}`); }
   // the published quotes (the 15-minute job publishes them without committing)
   try {
@@ -181,7 +181,7 @@ async function staleness() {
       if (name === 'laptop-light') {
         report.pages[key].text = info.text;
         for (const { label, value, when } of info.readings) {
-          const L = label.replace(/\s*\(.*?\)\s*$/, '').toLowerCase();
+          const L = (r.startsWith('uk-') ? 'uk: ' : '') + label.replace(/\s*\(.*?\)\s*$/, '').toLowerCase(); // UK and US figures share names, not values
           ((readings[L] ||= {})[`${value} @ ${when || ''}`] ||= []).push(r);
         }
       }

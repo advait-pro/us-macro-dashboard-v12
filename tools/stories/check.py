@@ -101,6 +101,8 @@ if __name__ == '__main__':
                     for sr in c['series']:
                         if sr['id'] not in H['series']: print('  !! series missing', sr['id']); missing.append(sr['id'])
                     print(f"  [chart {c['from']}..{c['to']}] {fill(c['title'])}\n  NOTICE: {fill(c.get('caption', ''))}{check_link(c['link'][0], R) if c.get('link') else '  !! chart has no full-chart link'}")
+                    for sr in c['series']:  # the reader adds "(right axis)" to the legend itself
+                        if sr.get('right') and '(right' in sr['name']: print('  !! the name repeats the axis:', sr['name']); missing.append(f"axis in name: {sr['name']}")
                     if not c.get('link'): missing.append(f"no link: {sec['title']}")
             ls = s.get('lessons', [])
             for n, l in enumerate(ls, 1): print(f"  LESSON {n}: {l['title']}\n    {fill(l['body'])}\n    RESEARCH: {l['cite']}")

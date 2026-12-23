@@ -178,17 +178,7 @@ def _sec(url):
 def closes(sym, rng='2y', vol=False):
     url = f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range={rng}&interval=1d'
     r = C.get_json(url, tries=3, timeout=30)['chart']['result'][0]
-    gmt = (r.get('meta') or {}).get('gmtoffset', 0)
-    pts = []
-    q = r['indicators']['quote'][0]
-    for t, c, v in zip((r.get('timestamp') or [])[:C.closed_bars(r)], q['close'], q.get('volume') or [None] * len(q['close'])):
-        if c is None:
-            continue
-        d = dt.datetime.fromtimestamp(t + gmt, dt.timezone.utc).date().isoformat()
-        if pts and pts[-1][0] == d:
-            pts[-1][1:] = [c, v]
-        else:
-            pts.append([d, c, v])
+    pts = C.daily_bars(r)
     return pts if vol else [p[:2] for p in pts]
 
 
@@ -474,6 +464,9 @@ def outlook_quotes(prev):
                          ('USD/ARS', 'Argentine pesos per US dollar, official', 'ARS=X'), ('BTC', 'Bitcoin, US dollars', 'BTC-USD')):
         try:
             pts = closes(sym, '1mo')
+            if not pts and c in pc:  # its market is open and Yahoo has no earlier day: the last close stands
+                out.append(pc[c])
+                continue
             out.append({'c': c, 'name': name, 'symbol': sym, 'px': round(pts[-1][1], 2), 'asof': pts[-1][0]})
         except Exception as e:
             if c in pc:

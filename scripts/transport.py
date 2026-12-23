@@ -438,8 +438,7 @@ def fund_prices():
     for t in FUNDS:
         try:
             d = C.get_json(f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=10y&interval=1d')['chart']['result'][0]
-            q, off = d['indicators']['quote'][0]['close'], d['meta'].get('gmtoffset', 0)
-            new = {dt.datetime.fromtimestamp(a + off, dt.timezone.utc).date(): round(v, 3) for a, v in zip(d['timestamp'], q) if v is not None}
+            new = {dt.date.fromisoformat(x): round(v, 3) for x, v, _ in C.daily_bars(d)}
             ser = C.merge_series('TRANSPORT_' + t, new)
         except Exception as e:
             C.log('Transport', t + ' fund price', 'stale', str(e)[:100])

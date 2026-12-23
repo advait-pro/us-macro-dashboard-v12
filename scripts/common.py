@@ -177,10 +177,29 @@ def clean(v, nd=4):
     return round(f, nd)
 
 
-def closed_bars(r):
-    """How many of a Yahoo daily chart's bars are finished sessions. While a stock market is open its last bar is
-    a running price, not a close, so it is left out. Futures and currencies trade round the clock: all bars count."""
-    ts, m = r.get('timestamp') or [], r.get('meta') or {}
+def daily_bars(r):
+    """A Yahoo daily chart as [date, close, volume] rows, finished sessions only.
+    - While a stock market is open its last bar is a running price, not a close, so it is left out. Futures and
+      currencies trade round the clock: all their bars count.
+    - Overnight Yahoo blanks the close of the session just finished; its last price is that close, so it fills the gap."""
+    m = r.get('meta') or {}
+    q = r['indicators']['quote'][0]
+    ts, close = r.get('timestamp') or [], q.get('close') or []
+    vol = q.get('volume') or [None] * len(close)
+    stock = m.get('instrumentType') in ('INDEX', 'EQUITY', 'ETF')
     now = (m.get('currentTradingPeriod') or {}).get('regular') or {}
-    is_open = m.get('instrumentType') in ('INDEX', 'EQUITY', 'ETF') and now.get('start') and now['start'] <= time.time() < now['end']
-    return sum(t < now['start'] for t in ts) if is_open else len(ts)
+    is_open = stock and now.get('start') and now['start'] <= time.time() < now['end']
+    day = lambda t: dt.datetime.fromtimestamp(t + m.get('gmtoffset', 0), dt.timezone.utc).date().isoformat()  # noqa: E731
+    out = []
+    for i, (t, c, v) in enumerate(zip(ts, close, vol)):
+        if is_open and t >= now['start']:
+            continue
+        if c is None and stock and i == len(ts) - 1 and m.get('regularMarketPrice') and day(m.get('regularMarketTime') or 0) == day(t):
+            c = m['regularMarketPrice']
+        if c is None:
+            continue
+        if out and out[-1][0] == day(t):
+            out[-1][1:] = [c, v]
+        else:
+            out.append([day(t), c, v])
+    return out

@@ -289,10 +289,7 @@ def all_series(offline):
         for k, sym in (('FTSE100', '^FTSE'), ('FTSE250', '^FTMC')):
             try:
                 r = C.get_json(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?interval=1d&period1=946684800&period2={int(time.time())}')['chart']['result'][0]
-                n = C.closed_bars(r)
-                cl = r['indicators']['quote'][0]['close']
-                off = r['meta'].get('gmtoffset') or 0
-                got[k] = {dt.datetime.fromtimestamp(t + off, dt.timezone.utc).date(): v for t, v in list(zip(r['timestamp'], cl))[:n] if v is not None}
+                got[k] = {dt.date.fromisoformat(d): c for d, c, _ in C.daily_bars(r)}
             except Exception as e:
                 FAILED.append(k)
                 C.log('UK', f'Yahoo {k}', 'FAILED', f'{type(e).__name__}: {str(e)[:120]}')

@@ -1243,17 +1243,9 @@ def build_markets(offline):
         try:
             url = f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=10y&interval=1d'
             r = get_json(url, tries=3, timeout=30)['chart']['result'][0]
-            gmt = (r.get('meta') or {}).get('gmtoffset', 0)
-            closes = r['indicators']['quote'][0]['close']
-            pts = []
-            for t, c in zip((r.get('timestamp') or [])[:C.closed_bars(r)], closes):
-                if c is None:
-                    continue
-                d = dt.datetime.fromtimestamp(t + gmt, dt.timezone.utc).date().isoformat()
-                if pts and pts[-1][0] == d:
-                    pts[-1][1] = clean(c, 3)
-                else:
-                    pts.append([d, clean(c, 3)])
+            pts = [[d, clean(c, 3)] for d, c, _ in C.daily_bars(r)]
+            # a download never takes the series back in time
+            pts += [p for p in (prev.get('series') or {}).get(key, []) if pts and p[0] > pts[-1][0]][-5:]
             if len(pts) < 200:
                 raise ValueError(f'only {len(pts)} closes')
             out['series'][key] = pts
