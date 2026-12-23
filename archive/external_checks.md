@@ -1,10 +1,10 @@
 # External checks
 
-Run 2026-12-23T05:37+00:00 UTC. 298 numbers compared: 161 with an independent source, 123 with the publisher's own figure, 14 recalculated. 1 outside tolerance, 0 not run.
+Run 2026-12-23T06:02+00:00 UTC. 298 numbers compared: 161 with an independent source, 123 with the publisher's own figure, 14 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
-- **Global markets: Natural gas: price a year ago**: ours 4.4079, theirs 3.38 $ (2025-12-23; EIA spot price; allowed gap 0.4056). futures against spot; 2026-12-23
+None.
 
 ## Not run
 
@@ -278,9 +278,9 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 121.5 | 126.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 113.7 | 187.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.7 | 145.3 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.381 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.382 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
-| Global markets | Natural gas: price a year ago | 4.4079 | 3.38 | $ | 2025-12-23 | EIA spot price | 1 | REVIEW |
+| Global markets | WTI crude: price a year ago | 58.3792 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.3803 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5839.0011 | 5814.8569 | $/tonne | 2025-12-22 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |

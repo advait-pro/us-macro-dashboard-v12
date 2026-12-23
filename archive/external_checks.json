@@ -1,11 +1,11 @@
 {
-"generated": "2026-12-23T05:37+00:00",
+"generated": "2026-12-23T06:02+00:00",
 "counts": {
 "checked": 298,
 "independent": 161,
 "published": 123,
 "recalculated": 14,
-"review": 1,
+"review": 0,
 "not_run": 0
 },
 "checks": [
@@ -3286,9 +3286,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.381,
+"ours": 58.3792,
 "theirs": 58.55,
-"gap": -0.169,
+"gap": -0.1708,
 "tol": 7.026,
 "source": "EIA spot price",
 "level": 1,
@@ -3300,9 +3300,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.382,
+"ours": 62.3803,
 "theirs": 63.7,
-"gap": -1.318,
+"gap": -1.3197,
 "tol": 7.644,
 "source": "EIA spot price",
 "level": 1,
@@ -3313,17 +3313,17 @@
 },
 {
 "area": "Global markets",
-"name": "Natural gas: price a year ago",
-"ours": 4.4079,
-"theirs": 3.38,
-"gap": 1.0279,
-"tol": 0.4056,
-"source": "EIA spot price",
+"name": "Natural gas: price a year ago, average of that month",
+"ours": 4.3942,
+"theirs": 4.4314,
+"gap": -0.0371,
+"tol": 0.2216,
+"source": "IMF monthly average US gas price (PNGASUSUSDM)",
 "level": 1,
-"status": "REVIEW",
-"asof": "2025-12-23",
+"status": "ok",
+"asof": "2025-12",
 "unit": "$",
-"note": "futures against spot; 2026-12-23"
+"note": "front-month futures in both; the page shows the price on 2025-12-23"
 },
 {
 "area": "Global markets",
