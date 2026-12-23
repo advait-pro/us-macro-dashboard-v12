@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-23T21:25+00:00 UTC. 348 numbers compared: 181 with an independent source, 131 with the publisher's own figure, 36 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-23T21:51+00:00 UTC. 310 numbers compared: 160 with an independent source, 126 with the publisher's own figure, 24 recalculated. 0 outside tolerance, 18 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,24 @@ None.
 
 ## Not run
 
-None.
+- external, world_bank_ca: TimeoutError: The read operation timed out
+- people, check growth: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, check old: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, check young: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, check working: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, check oadr: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, birthrate: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, check: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- people, check: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- transport, check: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- industry, world_bank: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- world_trade, world: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- united_kingdom, trade: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- united_kingdom, regions: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- united_kingdom, front: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- india, abroad: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- india, parts: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- india, lenders: SiteSkipped: api.worldbank.org did not answer earlier in this run
 
 ## No outside figure exists
 
@@ -99,7 +116,6 @@ None.
 | Fiscal | Company debt, % of GDP | 46.5685 | 76.1 | % | 2024-10-01 | Bank for International Settlements (QUSNAM770A) | 1 | ok |
 | Fiscal | Federal debt less federal pension funds' holdings, % of GDP (at each fiscal year end) | 92.6133 | 92.3481 | % | 2022-07-01 | US Treasury, debt held by the public (FYGFDPUN) | 1 | ok |
 | Fiscal | Stock market value, % of GDP | 150.5664 | 164.894 | % | 2017 | World Bank, market capitalisation to GDP | 1 | ok |
-| Trade | Current account, % of GDP, yearly | -4.075 | -4.0912 | % | 2024 | World Bank | 1 | ok |
 | Trade | Goods exports to Mexico | 277.19 | 277.1946 | $bn | 2021 | Census Bureau, published country tables | 2 | ok |
 | Trade | Goods imports from Mexico | 452.01 | 452.015 | $bn | 2022 | Census Bureau, published country tables | 2 | ok |
 | Trade | Goods balance with Mexico | -99.41 | -99.4171 | $bn | 2019 | Census Bureau, published country tables | 2 | ok |
@@ -129,14 +145,6 @@ None.
 | States | State share of US GDP, every state and year | 14.4796 | 14.3916 | pts | California 2020 | BEA state GDP over BEA's US total | 2 | ok |
 | States | Sum of state GDP | 18183.2 | 18295.019 | $bn | 2015 | BEA, published US total | 2 | ok |
 | States | State tax receipts, ten largest states | 248.19 | 254.8185 | $bn | CA 2021 | Census Annual Survey of State Tax Collections (a separate survey) | 1 | ok |
-| Demographics | Population growth | 0.35 | 0.4085 | % | 2020 | World Bank (SP.POP.GROW, from UN estimates) | 1 | ok |
-| Demographics | Share aged 65 and over | 17.36 | 16.4738 | % | 2021 | World Bank (SP.POP.65UP.TO.ZS, from UN estimates) | 1 | ok |
-| Demographics | Share under 15 | 17.29 | 17.099 | % | 2025 | World Bank (SP.POP.0014.TO.ZS, from UN estimates) | 1 | ok |
-| Demographics | Working-age share | 64.5 | 65.3801 | % | 2021 | World Bank (SP.POP.1564.TO.ZS, from UN estimates) | 1 | ok |
-| Demographics | People 65+ per 100 of working age | 26.9 | 25.1969 | % | 2021 | World Bank (SP.POP.DPND.OL, from UN estimates) | 1 | ok |
-| Demographics | Birth rate per 1,000 | 11.4 | 11.15 | % | 2020 | World Bank (SP.DYN.CBRT.IN, from UN estimates), average of the two calendar years | 1 | ok |
-| Demographics | Life expectancy at birth | 79.0 | 78.8902 | years | 2024 | World Bank (SP.DYN.LE00.IN) | 1 | ok |
-| Demographics | Population density, people per square mile | 94.5 | 94.5673 |  | 2022 | World Bank (EN.POP.DNST) | 1 | ok |
 | Demographics | US population (sum of states) | 342294771.0 | 342909000.0 | people | 2026 | BEA monthly population, July (POPTHM) | 1 | ok |
 | Demographics | Share aged 65 and over, against the national file | 18.97 | 18.9058 | % | 2025 | Census national estimates (a separate file, all residents) | 2 | ok |
 | Demographics | Share under 15, against the national file | 17.93 | 17.8708 | % | 2022 | Census national estimates (a separate file, all residents) | 2 | ok |
@@ -182,7 +190,6 @@ None.
 | Household wealth | Home mortgage debt against credit reports | 13029.4 | 12612.0 | $bn | 2023-10-01 | New York Fed panel of credit reports | 1 | ok |
 | Household wealth | Household debt by type adds up to the total | 18775.7 | 18775.7 | $bn | 2025-10-01 | New York Fed, published total | 2 | ok |
 | Transport | Ships a week at six chokepoints, five types added up | 191 | 191.0 | ships | Bab el-Mandeb Strait 2026-11-01 | IMF PortWatch, its own daily total | 2 | ok |
-| Transport | Containers handled at the world's ports | 860.6 | 853.6116 | m TEU | 2023 | World Bank (IS.SHP.GOOD.TU) | 2 | ok |
 | Commodities | US gas stocks at month end | 2956.9 | 2996.971 | bn cu ft | 202606 | EIA monthly statistics | 2 | ok |
 | Commodities | US spr stocks at month end | 393.4 | 394.524 | m barrels | 202604 | EIA monthly statistics | 2 | ok |
 | Commodities | US crude stocks at month end | 424.3 | 416.392 | m barrels | 202608 | EIA monthly statistics | 2 | ok |
@@ -207,8 +214,6 @@ None.
 | GDP by industry | Finance, insurance, real estate, rental, and leasing, share of GDP | 21.1 | 21.15 | % | 2021 | BEA via FRED (VAPGDPFIRL) | 2 | ok |
 | GDP by industry | Retail trade, share of GDP | 5.9 | 5.85 | % | 2025 | BEA via FRED (VAPGDPR) | 2 | ok |
 | GDP by industry | Wholesale trade, share of GDP | 6.0 | 5.95 | % | 2021 | BEA via FRED (VAPGDPW) | 2 | ok |
-| GDP by industry | Manufacturing, share of GDP | 9.8 | 9.8831 | % | 2024 | World Bank (NV.IND.MANF.ZS) | 1 | ok |
-| GDP by industry | Farming, share of GDP | 0.8 | 0.9476 | % | 2020 | World Bank (NV.AGR.TOTL.ZS) | 1 | ok |
 | US sector mix | Our total market value as % of the Fed's total for US-listed shares | 85.6668 | 82.0 | % | 2015 | Federal Reserve Z.1, public corporate equities | 1 | ok |
 | US sector mix | Communication services, share of market value 2020 | 9.3414 | 10.8 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
 | US sector mix | Consumer discretionary, share of market value 2020 | 11.5254 | 10.8 | % | 2020-06-30 | S&P 500 index fund report to the SEC, 0001104659-20-100524 | 1 | ok |
@@ -232,7 +237,7 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.9361 | 100.0 | % of Fed rate | BRL 2025-12-23 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.9312 | 100.0 | % of Fed rate | BRL 2025-12-23 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7705.9426 | 7706.03 | points | 2026-09-23 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7358.5719 | 7358.22 | points | 2026-06-24 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6909.9457 | 6909.79 | points | 2025-12-23 | SP500 via FRED (index owner) | 2 | ok |
@@ -250,36 +255,36 @@ None.
 | Global markets | Broadcom: market value against its reported public float | 1911.9 | 939.2 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Meta: market value against its reported public float | 1866.6 | 1600.0 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Tesla: market value against its reported public float | 1557.5 | 892.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Eli Lilly: market value against its reported public float | 1250.4 | 807.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Eli Lilly: market value against its reported public float | 1250.5 | 807.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Walmart: market value against its reported public float | 976.7 | 391.7 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | JPMorgan Chase: market value against its reported public float | 820.2 | 794.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Visa: market value against its reported public float | 759.6 | 601.1 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Johnson & Johnson: market value against its reported public float | 616.6 | 367.0 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Mastercard: market value against its reported public float | 586.5 | 505.0 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | JPMorgan Chase: market value against its reported public float | 820.6 | 794.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Visa: market value against its reported public float | 760.1 | 601.1 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Johnson & Johnson: market value against its reported public float | 616.7 | 367.0 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Mastercard: market value against its reported public float | 586.6 | 505.0 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Cisco: market value against its reported public float | 516.8 | 247.5 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | AbbVie: market value against its reported public float | 513.9 | 325.1 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Palantir: market value against its reported public float | 500.8 | 299.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Costco: market value against its reported public float | 464.4 | 475.2 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Chevron: market value against its reported public float | 409.8 | 247.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Procter & Gamble: market value against its reported public float | 405.9 | 333.0 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Coca-Cola: market value against its reported public float | 402.5 | 300.6 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Coca-Cola: market value against its reported public float | 402.6 | 300.6 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Oracle: market value against its reported public float | 369.9 | 346.8 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | GE Aerospace: market value against its reported public float | 367.9 | 270.2 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Merck: market value against its reported public float | 339.9 | 198.1 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Home Depot: market value against its reported public float | 330.6 | 371.8 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Home Depot: market value against its reported public float | 330.7 | 371.8 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Bank of America: market value against its reported public float | 323.6 | 351.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | UnitedHealth: market value against its reported public float | 310.1 | 281.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Philip Morris: market value against its reported public float | 286.7 | 283.0 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | RTX: market value against its reported public float | 282.5 | 195.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Caterpillar: market value against its reported public float | 268.2 | 180.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | UnitedHealth: market value against its reported public float | 310.3 | 281.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Philip Morris: market value against its reported public float | 286.6 | 283.0 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | RTX: market value against its reported public float | 282.6 | 195.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Caterpillar: market value against its reported public float | 268.3 | 180.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Netflix: market value against its reported public float | 265.9 | 565.7 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | IBM: market value against its reported public float | 264.7 | 274.5 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Morgan Stanley: market value against its reported public float | 262.1 | 218.0 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Morgan Stanley: market value against its reported public float | 262.2 | 218.0 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Wells Fargo: market value against its reported public float | 238.4 | 257.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Linde: market value against its reported public float | 231.7 | 220.0 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Disney: market value against its reported public float | 230.5 | 176.6 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Verizon: market value against its reported public float | 210.7 | 182.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | American Express: market value against its reported public float | 202.8 | 221.8 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Verizon: market value against its reported public float | 210.8 | 182.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | American Express: market value against its reported public float | 202.9 | 221.8 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | McDonald's: market value against its reported public float | 201.0 | 208.5 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | PepsiCo: market value against its reported public float | 190.4 | 179.0 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Abbott: market value against its reported public float | 184.9 | 232.2 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
@@ -290,11 +295,11 @@ None.
 | Global markets | Intuitive Surgical: market value against its reported public float | 151.1 | 193.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Boeing: market value against its reported public float | 127.7 | 158.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Uber: market value against its reported public float | 125.0 | 187.6 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | Lowe's: market value against its reported public float | 122.3 | 126.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
+| Global markets | Lowe's: market value against its reported public float | 122.4 | 126.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 73.6 | 145.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.3788 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.3802 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.3789 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.379 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5899.9384 | 5814.8569 | $/tonne | 2025-12-23 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
@@ -338,9 +343,6 @@ None.
 | Global trade | US goods exports, 2025: Mexico | 337.28 | 337.28 | $bn | 2025 | Census Bureau, total for the country | 2 | ok |
 | Global trade | US goods imports, 2025: product groups added up | 3414.514 | 3414.5 | $bn | 2025 | Census Bureau, total over all countries | 2 | ok |
 | Global trade | US goods imports, 2025: Mexico | 534.314 | 534.31 | $bn | 2025 | Census Bureau, total for the country | 2 | ok |
-| Global trade | World goods trade | 22885.0 | 24656.2176 | $bn | 2024 | World Bank, merchandise exports (from the WTO) | 1 | ok |
-| UK | Services share of exports, by year | 57.1991 | 57.2911 | pts | 2025 | World Bank (IMF balance of payments) | 1 | ok |
-| UK | Current account, % of GDP by year | -3.5202 | -3 | pts | 2025 | IMF World Economic Outlook | 1 | ok |
 | UK | Current account, % of GDP by quarter | -4.0504 | -4.1 | pts | 2024-10-01 | Office for National Statistics, published ratio | 2 | ok |
 | UK | Real GDP growth, by year | 0.4436 | 0.4 | pts | 2023 | IMF World Economic Outlook | 1 | ok |
 | UK | CPI inflation, yearly average | 7.3833 | 7.3 | pts | 2023 | IMF World Economic Outlook | 1 | ok |
@@ -352,27 +354,11 @@ None.
 | UK | GDP of the 12 nations and regions, summed | 2858.867 | 2884.006 | £bn | 2024 | Office for National Statistics, UK total in the same release | 2 | ok |
 | UK | Receipts of the 12 nations and regions, summed | 1138.796 | 1138.796 | £bn | 2025 | Office for National Statistics, UK total | 3 | ok |
 | UK | Spending of the 12 nations and regions, summed | 1290.563 | 1290.561 | £bn | 2025 | Office for National Statistics, UK total | 3 | ok |
-| UK | Population | 69.4839 | 69.502 | million | 2025 | World Bank | 1 | ok |
-| UK | Population of the 12 nations and regions, summed | 69.4839 | 69.4839 | million | 2025 | Office for National Statistics, UK total | 3 | ok |
-| UK | Births, the region furthest from the published total | 24.155 | 24.155 | thousand | 2025, NE | Office for National Statistics, regional table | 3 | ok |
-| UK | Net migration from abroad, the region furthest from the published total | 12.201 | 12.201 | thousand | 2025, NE | Office for National Statistics, regional table | 3 | ok |
-| UK | Net moves within the UK, the region furthest from the published total | 7.439 | 7.439 | thousand | 2025, NE | Office for National Statistics, regional table | 3 | ok |
-| UK | Industry shares, summed | 100.01 | 100 | % | 2024 | must be 100 | 3 | ok |
-| UK | Industry contributions to growth, summed, 2023 | 0.5907 | 0.5849 | pts | 2023 | Office for National Statistics, growth of the whole economy | 3 | ok |
-| UK | Industry contributions to growth, summed, 2024 | 1.1126 | 1.1125 | pts | 2024 | Office for National Statistics, growth of the whole economy | 3 | ok |
-| UK | Industry contributions to growth, summed, 2025 | 1.136 | 1.1253 | pts | 2025 | Office for National Statistics, growth of the whole economy | 3 | ok |
-| UK | House prices, change on a year | 2.2434 | 2.1696 | pts | 2025-11-01 | recomputed from the UK House Price Index | 3 | ok |
-| Front page | GDP of Japan, $bn | 4207.63 | 4190.0082 | $bn | 2024 | World Bank | 1 | ok |
-| Front page | GDP of the United States, $bn | 30861.3 | 30769.7 | $bn | 2025 | World Bank | 1 | ok |
 | India | Real GDP growth, by financial year | 9.6474 | 9.7 | pts | 2021 | IMF World Economic Outlook, same financial years | 1 | ok |
 | India | Consumer price inflation, yearly average | 2.07 | 2 | pts | 2025 | IMF World Economic Outlook, same financial years | 1 | ok |
 | India | Rupees per dollar, monthly average | 90.748 | 90.9025 | ₹ | 2026-01-01 | Federal Reserve H.10, via FRED | 1 | ok |
 | India | Current account, % of GDP | -1.255 | -1.3 | pts | 2021 | IMF World Economic Outlook, same financial years | 1 | ok |
 | India | Balance of payments: all parts add up to zero | -0.001 | 0 | $bn | 2024-01-01 | accounting identity | 3 | ok |
-| India | Goods exports, calendar year | 453.262 | 453.415 | $bn | 2022 | World Bank (from the WTO) | 1 | ok |
-| India | Goods exports, months added up to financial years | 441.682 | 441.7301 | $bn | 2025 | Reserve Bank Handbook, yearly table | 2 | ok |
-| India | Goods imports, calendar year | 671.151 | 673.929 | $bn | 2023 | World Bank (from the WTO) | 1 | ok |
-| India | Goods imports, months added up to financial years | 721.132 | 721.2002 | $bn | 2024 | Reserve Bank Handbook, yearly table | 2 | ok |
 | India | Debt of centre and states, % of GDP | 81.13 | 84.8 | pts | 2024 | IMF World Economic Outlook, same financial years | 1 | ok |
 | India | Central deficit, monthly accounts against the budget papers | 15191.69 | 15584.92 | ₹bn | 2025-26 | Union Budget, actual figures | 2 | ok |
 | India | Central deficit, % of GDP | 5.6913 | 5.49 | pts | 2023 | Union Budget, published ratio | 2 | ok |
@@ -383,14 +369,7 @@ None.
 | India | Sector shares, summed | 99.998 | 100 | % | 2025-26 | must be 100 | 3 | ok |
 | India | Sector shares, summed | 100.0 | 100 | % | 2014-15 | must be 100 | 3 | ok |
 | India | Sector shares, summed | 100.0 | 100 | % | 2020-21 | must be 100 | 3 | ok |
-| India | Population of the states, summed | 1.3957 | 1.4381 | billion | 2023-24 | United Nations, via the World Bank | 1 | ok |
-| India | GDP of the states, summed | 272.9447 | 261.7701 | ₹ trillion | 2022-23 | Ministry of Statistics, national GDP | 2 | ok |
 | India | House prices, year over year | 4.2 | 4.5215 | pts | 2026-01-01 | Bank for International Settlements, via FRED | 2 | ok |
-| India | Bad loans, % of all bank loans, year to March | 5.8 | 4.8119 | pts | 2022 | International Monetary Fund, via the World Bank | 1 | ok |
-| India | Bank loans at the end of March, monthly against yearly table | 136752.4 | 136752.4 | ₹bn | 2023 | Reserve Bank Handbook, yearly table | 2 | ok |
-| India | Non-bank lenders: loans by borrower add up to total loans | 40527.32 | 40430.69 | ₹bn | 2024-03-31 | Reserve Bank, total row of the same report | 3 | ok |
-| India | Mutual funds: flows by fund house add up to the total | 872.95 | 872.97 | ₹bn | 2019-20 | Reserve Bank Handbook, total row | 3 | ok |
-| India | Credit by source adds up to the total | 323135.41 | 323135.42 | ₹bn | 2026-07-31 | Reserve Bank Bulletin, total row | 3 | ok |
 | India | Vehicles registered, all vehicles | 30.8171 | 29.6711 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
 | India | Vehicles registered, two-wheelers | 22.1452 | 21.4204 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
 | India | Vehicles registered, three-wheelers | 1.4181 | 1.3634 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
