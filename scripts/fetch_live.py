@@ -32,6 +32,12 @@ QUOTES = {
     '^KS11': ('kospi', 'KOSPI', 'index'),
     '^GSPC': ('spx', 'S&P 500', 'index'),
     '^VIX': ('vix', 'VIX', 'index'),
+    '^FTSE': ('ftse', 'FTSE 100', 'index'),
+    '^GDAXI': ('dax', 'DAX', 'index'),
+    '^STOXX50E': ('stoxx', 'Euro Stoxx 50', 'index'),
+    '000001.SS': ('shanghai', 'Shanghai Composite', 'index'),
+    '^HSI': ('hsi', 'Hang Seng', 'index'),
+    '^NSEI': ('nifty', 'Nifty 50', 'index'),
 }
 CURVES = {'wti': 'CL', 'brent': 'BZ', 'ng': 'NG'}
 MONTH_CODES = 'FGHJKMNQUVXZ'
@@ -126,6 +132,10 @@ def main():
             live['quotes'][key] = {'name': name, 'unit': unit, 'symbol': sym, 'price': C.clean(price, 4), 'prev': C.clean(prev, 4),
                                    'time': tz_time(m['regularMarketTime'], gmt) if m.get('regularMarketTime') else None,
                                    'tz': m.get('exchangeTimezoneName'), 'path': path}
+            # the hours of the trading day, so a chart drawn just after the open does not fill the whole width
+            reg = (m.get('currentTradingPeriod') or {}).get('regular') or {}
+            if reg.get('start') and reg.get('end') and not sym.endswith('.NYM') and not sym.endswith('=F'):
+                live['quotes'][key]['hours'] = [tz_time(reg['start'], gmt)[11:], tz_time(reg['end'], gmt)[11:]]
         # overnight Yahoo sometimes hands back an earlier day's price: keep the newer one already published
         for key, was in ((C.read_json('live.json') or {}).get('quotes') or {}).items():
             q = live['quotes'].get(key)

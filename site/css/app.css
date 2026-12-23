@@ -72,7 +72,8 @@
 .delta { font-family: var(--font-outlier); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .delta.up { color: var(--color-ok); } .delta.down { color: var(--color-bad); } .delta.flat { color: var(--color-muted); }
 .reading-cell .when { font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-cool); }
-.reading-cell .spark { margin-top: var(--space-2xs); height: 32px; }
+.reading-cell .spark { margin-top: var(--space-2xs); height: 40px; }
+.reading-cell .spark svg { display: block; width: 100%; height: 100%; }
 .lead-reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--rule-hair); }
 @media (max-width: 60rem) { .lead-reading { grid-template-columns: minmax(0, 1fr); } }
 .lead-reading .reading-cell { padding: var(--space-lg); }
@@ -355,7 +356,9 @@ noscript p { padding: var(--space-xl); }
 .chart .axis text.y2 { fill: var(--color-muted); }
 .equation .res.warn b { color: var(--color-bad); }
 .move-label { font-size: var(--text-lg); margin: var(--space-sm) 0; }
-/* the overview ticker has eight quotes: two even rows of four, two columns on phones */
+/* the overview ticker: even rows of four, two columns on phones */
+.panels.ticker:has(+ .note) { margin-bottom: 0; }
+.ticker + .note { margin-bottom: var(--space-2xl); }
 .panels.readings.ticker { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 48rem) { .panels.readings.ticker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* tile rows: pick the column count from the number of tiles so no row is left part-empty */

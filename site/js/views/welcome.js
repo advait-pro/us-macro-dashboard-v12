@@ -120,8 +120,8 @@ export async function render(root, params, ctx) {
     curveFan(fan, codes.map((c) => SHORT[c] || W?.names[c] || c), curves, codes);
     root.append(h('p', { class: 'note hero-note' }, `Behind the title: what ${codes.length} governments pay to borrow for ten years, from ${W ? the(W.names[codes[0]]) : codes[0]} (${pc(now(codes[0]), 2)}) to ${W ? the(W.names[codes[codes.length - 1]]) : ''} (${pc(now(codes[codes.length - 1]), 2)}). Each faint line is one month of the past ten years; the latest is in orange.`));
   }
-  const box = h('div', { class: 'panels readings ticker' }), tick = LIVE_ALL.filter(([k]) => ['spx', 'n225', 'ust10y', 'dxy', 'gold', 'brent'].includes(k)), drawLive = (l) => box.replaceChildren(...liveCells(l, tick));
-  if (live) { drawLive(live); root.append(box); const on = (e) => { if (ctx.isCurrent()) drawLive(e.detail); else window.removeEventListener('live', on); }; window.addEventListener('live', on); }
+  const box = h('div', { class: 'panels readings ticker' }), tick = ['spx', 'stoxx', 'ftse', 'dax', 'n225', 'shanghai', 'hsi', 'nifty', 'ust10y', 'dxy', 'gold', 'brent'].map((k) => LIVE_ALL.find((x) => x[0] === k)), drawLive = (l) => box.replaceChildren(...liveCells(l, tick.filter(([k]) => l?.quotes?.[k])));
+  if (live) { drawLive(live); root.append(box, h('p', { class: 'note' }, 'The small charts show today\'s trading; the dashed line is the previous close. Each index is in its own currency.')); const on = (e) => { if (ctx.isCurrent()) drawLive(e.detail); else window.removeEventListener('live', on); }; window.addEventListener('live', on); }
   root.append(h('div', { class: 'doors' }, DOORS.map(([q, items]) => h('section', { class: 'door' }, h('h2', {}, q), h('nav', { class: 'ov-links', 'aria-label': q }, items.map(([href, n, what]) => h('a', { href }, h('b', {}, n), h('span', {}, what))))))));
   if (W && R && M) {
     root.append(...section('How an economy works', 'Every country runs on the same few moving parts. Follow them round once and the news starts to make sense.'));

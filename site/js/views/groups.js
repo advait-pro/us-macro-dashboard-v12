@@ -40,9 +40,9 @@ export function page(root, { title, intro, scene, kicker, head, sub, seed, fan }
 function liveRow(root, ctx, live, keys) {
   const box = h('div', { class: 'panels readings ticker' });
   const cells = LIVE_ALL.filter(([k]) => keys.includes(k)).sort((a, b) => keys.indexOf(a[0]) - keys.indexOf(b[0]));
-  const draw = (l) => box.replaceChildren(...liveCells(l, cells));
+  const draw = (l) => box.replaceChildren(...liveCells(l, cells.filter(([k]) => l?.quotes?.[k])));
   if (live) draw(live); else return;
-  root.append(box);
+  root.append(box, h('p', { class: 'note' }, `The small charts show today's trading; the dashed line is the previous close.${keys.includes('ftse') ? ' Each index is in its own currency.' : ''}`));
   const on = (e) => { if (ctx.isCurrent()) draw(e.detail); else window.removeEventListener('live', on); };
   window.addEventListener('live', on);
 }
@@ -158,7 +158,7 @@ export const usmarkets = { async render(root, params, ctx) {
     pick['The Fed'], pick.Money,
     () => stocks(mk, m), () => sm && value(sm), pick.Energy]));
   root.append(...pageCards([['#rates', 'Rates and credit', 'Treasury yields, the curve, spreads and the policy rate'], ['#liquidity', 'Liquidity', 'The Fed\'s balance sheet, Treasury cash and money funds'], ['#energyflows', 'Energy flows', 'Where US energy comes from and where it goes'],
-    ['#markets?s=equities', 'Equities', 'Heatmap of the largest US stocks and the 11 sectors'], ['#markets?s=sectormix', 'US sector mix', 'Market value, revenue and profit by sector since 2015']]));
+    ['#markets?s=equities', 'Equities', 'Heatmap of the largest US stocks and the 11 sectors'], ['#sectormix', 'US sector mix', 'Market value, revenue and profit by sector since 2015']]));
 } };
 
 function stocks(mk, m) {
@@ -178,7 +178,7 @@ function value(sm) {
   const top = real.slice().sort((a, b) => sh(y1, b, 'float') - sh(y1, a, 'float'))[0], pts = (s, k) => ys.map((y) => [Date.UTC(+y, 6, 1), sh(y, s, k)]);
   return { kicker: 'What the market is worth', title: `${top} is worth more than any other sector`,
     body: [`${top} makes up ${pc(sh(y1, top, 'float'))} of the value of US-listed companies in ${y1}, against ${pc(sh(y0, top, 'float'))} in ${y0}. It brings in ${pc(sh(y1, top, 'rev'))} of their revenue and ${pc(sh(y1, top, 'ni'))} of their profit.`],
-    link: ['#markets?s=sectormix', 'US sector mix'], chartTitle: `${top}: share of all US-listed companies, %`,
+    link: ['#sectormix', 'US sector mix'], chartTitle: `${top}: share of all US-listed companies, %`,
     chart: { freq: 'y', yFmt: (v) => `${v.toFixed(0)}%`, tipFmt: (v) => pc(v), series: [{ name: 'Market value', color: A, points: pts(top, 'float') }, { name: 'Net income', color: G, points: pts(top, 'ni') }, { name: 'Revenue', color: B, points: pts(top, 'rev') }] } };
 }
 
@@ -186,11 +186,11 @@ function value(sm) {
 const rank = (items, k, name = (x) => x.t || x.name) => { const r = items.filter((x) => x[k] != null).sort((a, b) => b[k] - a[k]); return { best: r.slice(0, 5), worst: r.slice(-5), name, all: r }; };
 const ends = (r, k) => [...r.best, ...r.worst].filter((x, i, a) => a.indexOf(x) === i).map((x) => ({ label: r.name(x), v: x[k] }));
 export const globalmarkets = { async render(root, params, ctx) {
-  const [mk, wr, live, sm, we] = await Promise.all([load('markets.json'), get('worldrates.json'), get('live.json', { fresh: true }), get('sector_mix.json'), get('world-energy.json')]);
+  const [mk, wr, live, we] = await Promise.all([load('markets.json'), get('worldrates.json'), get('live.json', { fresh: true }), get('world-energy.json')]);
   const H = mk.heat, W = rank(H.world.items, 'y1', (x) => x.t), up = W.all.filter((x) => x.y1 > 0).length;
-  page(root, { title: 'Global markets', intro: 'World stock markets, US sectors, commodities, interest rates, currencies and the oil trade: who is up, who is down, and by how much.', scene: 'globe', kicker: 'Global markets · Overview',
+  page(root, { title: 'Global markets', intro: 'World stock markets, commodities, interest rates, currencies and the oil trade: who is up, who is down, and by how much.', scene: 'globe', kicker: 'Global markets · Overview',
     head: ['The world\'s markets, ', 'side by side'], sub: `${up} of ${W.all.length} stock indexes are higher than a year ago. Scroll for the story, written from the latest closes.` });
-  liveRow(root, ctx, live, ['spx', 'ndx', 'n225', 'kospi', 'gold', 'brent', 'dxy', 'ust10y']);
+  liveRow(root, ctx, live, ['spx', 'ndx', 'stoxx', 'ftse', 'dax', 'n225', 'kospi', 'shanghai', 'hsi', 'nifty', 'vix', 'ust10y', 'dxy', 'gold', 'brent', 'wti']);
   const pct = (v) => sg(v, 0);
   renderScroll(root, write([
     () => { const M3 = rank(H.world.items, 'm3', (x) => x.t), us = H.world.items.find((x) => x.symbol === '^GSPC');
@@ -199,7 +199,7 @@ export const globalmarkets = { async render(root, params, ctx) {
         body: [`${W.best[0].t} (${W.best[0].country}) leads with ${sg(W.best[0].y1)} over the year; ${W.all[W.all.length - 1].t} (${W.all[W.all.length - 1].country}) trails with ${sg(W.all[W.all.length - 1].y1)}. The S&P 500 is ${move(us.y1)}, and ${beat} of the other ${W.all.length - 1} did better.`,
           `Over three months the best was ${M3.best[0].t} (${sg(M3.best[0].m3)}) and the worst ${M3.all[M3.all.length - 1].t} (${sg(M3.all[M3.all.length - 1].m3)}). Changes are in local currency, without dividends.`],
         link: ['#markets?s=world', 'World indexes'], chartTitle: 'Best and worst indexes over a year, %', rows: ends(W, 'y1'), rowFmt: pct }; },
-    () => stocks(mk, null), () => sm && value(sm),
+    () => stocks(mk, null),
     () => { const C = rank(H.commodities.items, 'y1'), gold = H.commodities.items.find((x) => x.t === 'Gold'), n = C.all.filter((x) => x.y1 > 0).length;
       return { kicker: 'Commodities', title: n > C.all.length * 0.65 ? 'Commodities are mostly dearer' : n < C.all.length * 0.35 ? 'Commodities are mostly cheaper' : 'Commodities are pulling apart',
         body: [`${n} of ${C.all.length} commodities cost more than a year ago. ${C.best[0].t} rose most (${sg(C.best[0].y1)}) and ${lc(C.all[C.all.length - 1].t)} fell most (${sg(C.all[C.all.length - 1].y1)}).`,
@@ -222,7 +222,7 @@ export const globalmarkets = { async render(root, params, ctx) {
       const C = we.fuels.crude, ys = we.years.map(String), y = ys[ys.length - 1], N = we.names, ex = Object.entries(C[y].exports), im = Object.entries(C[y].imports), cols = [A, B, G, D];
       return { kicker: 'Oil trade', title: `${N[im[0][0]]} buys ${pc((im[0][1] / C[y].total) * 100, 0)} of the crude that crosses borders`, body: [`In ${y}, ${list(ex.slice(0, 3).map(([c]) => N[c]))} sold the most crude; ${list(im.slice(0, 3).map(([c]) => N[c]))} bought the most.`, 'The map shows every large flow, year by year.'],
         link: ['#worldtrade', 'Global trade'], chartTitle: 'Crude oil bought from abroad, million tonnes', chart: { freq: 'y', zero: true, yFmt: (v) => v.toFixed(0), tipFmt: (v) => `${v.toFixed(0)} Mt`, series: im.slice(0, 4).map(([c], i) => ({ name: N[c], color: cols[i], points: ys.map((q) => [Date.UTC(+q, 6, 1), C[q].imports[c] || 0]) })) } }; }]));
-  root.append(...pageCards([['#markets?s=equities', 'Equities', 'Heatmap of the largest US stocks and the 11 sectors'], ['#markets?s=sectormix', 'US sector mix', 'Market value, revenue and profit by sector since 2015'], ['#markets?s=world', 'World indexes', 'Thirty stock indexes on one map'],
+  root.append(...pageCards([['#markets?s=equities', 'Equities', 'Heatmap of the largest US stocks and the 11 sectors'], ['#markets?s=world', 'World indexes', 'Thirty stock indexes on one map'],
     ['#markets?s=commodities', 'Commodities', 'Energy, metals and farm futures'], ['#energy', 'Energy', 'Live and spot prices, futures curves and stories'], ['#markets?s=rates', 'Rates', '10-year yields and policy rates around the world'], ['#markets?s=forex', 'Forex', 'The dollar index, USD/INR and 19 currencies'], ['#worldtrade', 'Global trade', 'Oil and gas flows on a map, and goods trade for 70 countries']]));
 } };
 
@@ -337,5 +337,5 @@ export const industries = {
 function margins(sm) {
   const y = String(sm.years[sm.years.length - 1]), r = sm.sectors.filter((s) => s !== 'Unclassified').map((s) => ({ label: s, v: (sm.by_year[y][s].ni / sm.by_year[y][s].rev) * 100 })).sort((a, b) => b.v - a.v), e = r[r.length - 1];
   return { kicker: 'Who keeps the most', title: `${r[0].label} ${r[0].label.endsWith('s') ? 'keep' : 'keeps'} the most of each dollar`, body: [`US-listed companies in ${lc(r[0].label)} turned ${pc(r[0].v)} of their ${y} revenue into profit, against ${pc(e.v)} in ${lc(e.label)}.`],
-    link: ['#markets?s=sectormix', 'US sector mix'], chartTitle: `Net profit as a share of revenue, ${y}, %`, rows: r.slice(0, 11), rowFmt: (v) => `${v.toFixed(0)}%` };
+    link: ['#sectormix', 'US sector mix'], chartTitle: `Net profit as a share of revenue, ${y}, %`, rows: r.slice(0, 11), rowFmt: (v) => `${v.toFixed(0)}%` };
 }

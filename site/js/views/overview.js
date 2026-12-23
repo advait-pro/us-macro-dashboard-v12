@@ -8,17 +8,20 @@ import { liveCurve, tenYear } from '../livecurve.js';
 
 const LIVE = [
   ['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['ndx', 'Nasdaq-100', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)],
+  ['ftse', 'FTSE 100', (v) => fmt.num(v, 0)], ['dax', 'DAX', (v) => fmt.num(v, 0)], ['stoxx', 'Euro Stoxx 50', (v) => fmt.num(v, 0)], ['shanghai', 'Shanghai Composite', (v) => fmt.num(v, 0)], ['hsi', 'Hang Seng', (v) => fmt.num(v, 0)], ['nifty', 'Nifty 50', (v) => fmt.num(v, 0)],
   ['ust10y', '10-year Treasury', (v) => fmt.pct(v, 3)], ['ust5y', '5-year Treasury', (v) => fmt.pct(v, 3)], ['dxy', 'Dollar index', (v) => fmt.num(v, 2)], ['gold', 'Gold', (v) => fmt.usd(v, 0)],
   ['wti', 'WTI crude', (v) => fmt.usd(v)], ['brent', 'Brent crude', (v) => fmt.usd(v)], ['ng', 'Henry Hub gas', (v) => fmt.usd(v, 2)], ['vix', 'VIX', (v) => fmt.num(v, 2)],
 ];
 // where each quote's history is charted: a reading links to that sub-tab
 const CHART_OF = {
   spx: '#markets?s=equities', ndx: '#markets?s=equities', n225: '#markets?s=equities', kospi: '#markets?s=equities', vix: '#markets?s=equities',
+  ftse: '#markets?s=world', dax: '#markets?s=world', stoxx: '#markets?s=world', shanghai: '#markets?s=world', hsi: '#markets?s=world', nifty: '#markets?s=world',
   gold: '#markets?s=commodities', dxy: '#markets?s=forex',
   ust13w: '#rates?s=yields', ust5y: '#rates?s=yields', ust10y: '#rates?s=yields', ust30y: '#rates?s=yields',
   wti: '#energy?s=prices', brent: '#energy?s=prices', ng: '#energy?s=prices', rbob: '#energy?s=prices',
 };
-const TZ = { 'America/New_York': 'ET', 'America/Chicago': 'CT', 'Asia/Tokyo': 'Tokyo', 'Asia/Seoul': 'Seoul' };
+const TZ = { 'America/New_York': 'ET', 'America/Chicago': 'CT', 'Asia/Tokyo': 'Tokyo', 'Asia/Seoul': 'Seoul', 'Europe/London': 'London', 'Europe/Berlin': 'Frankfurt', 'Europe/Zurich': 'Frankfurt', 'Asia/Hong_Kong': 'Hong Kong', 'Asia/Shanghai': 'Shanghai', 'Asia/Kolkata': 'Mumbai' };
+const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
 
 export const LIVE_ALL = LIVE;
 export function liveCells(live, keys = LIVE) {
@@ -38,7 +41,9 @@ export function liveCells(live, keys = LIVE) {
       const a = h('a', { class: 'reading-link', href: to, 'aria-label': `${label}: see the chart` });
       cell.classList.add('linked'); cell.append(a);
     }
-    requestAnimationFrame(() => sparkline(sp, q.path.map((p) => p[1])));
+    // today's path against the previous close (dashed); an index is drawn over its whole trading day, so the line grows as the day goes on
+    const xs = q.path.map((p) => mins(p[0])), day = q.hours && xs.length && xs.every((x, i) => !i || x >= xs[i - 1]) ? [Math.min(mins(q.hours[0]), xs[0]), Math.max(mins(q.hours[1]), xs[xs.length - 1])] : null;
+    requestAnimationFrame(() => sparkline(sp, q.path.map((p) => p[1]), undefined, { base: q.prev, ...(day && day[1] > day[0] ? { xs, span: day } : {}) }));
     return cell;
   });
 }

@@ -1,8 +1,8 @@
-// Global markets > US sector mix: market value, revenue and profit of US-listed companies by sector, from SEC filings.
+// US > US sector mix: market value, revenue and profit of US-listed companies by sector, from SEC filings.
 import { h, legend } from '../charts.js';
 import { barChart } from '../bars.js';
 import { load } from '../data.js';
-import { panel, panels, readingCell, section, note, seg, control, select, table, failed } from '../ui.js';
+import { panel, panels, readingCell, section, note, seg, control, select, table, failed, viewHead } from '../ui.js';
 import { controls } from './common.js';
 
 const COL = {
@@ -114,3 +114,9 @@ export async function sectorMix(root, params, setParam) {
 
   root.append(note(`Source: SEC EDGAR XBRL "frames", which give one value per company for each calendar year from 10-K filings; fiscal years that do not end in December are aligned to the nearest calendar year. Market value is public float: the market value of shares held by investors other than insiders, which every company states on its 10-K cover, usually as of the end of its second fiscal quarter. It is smaller than total market capitalisation for companies with large insider stakes. Revenue uses each company's reported total revenue; for lenders that report none, interest and dividend income plus non-interest income. Net income is net income attributable to the company. Sectors are grouped from SEC Standard Industrial Classification codes into eleven groups that approximate the GICS sectors; the match is close but not exact (for example, some internet companies are classed by SIC as business services). Blank-check companies (SPACs) are left out. Foreign companies that file 20-F reports are not included. Filing errors are common in this data. Figures given in thousands by mistake are rescaled when that fits the company's sales, implausible ones are left out, and a few large companies' values were read from the filing itself. The few companies that report market value only by share class, such as Fox and Tyson, are missing. The totals are checked every night against the Federal Reserve's value for all US-listed shares and against S&P 500 sector weights. Dollar figures are not adjusted for inflation.`));
 }
+
+// a page of its own in the US menu
+export const sectormix = { render: (root, params, { setParam }) => {
+  root.append(viewHead('US sector mix', 'Which industries make up the US stock market: each sector\'s share of listed companies\' revenue, profit and market value, and how the balance has shifted over ten years.'));
+  return sectorMix(root, params, setParam);
+} };

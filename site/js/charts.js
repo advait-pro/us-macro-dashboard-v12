@@ -466,15 +466,18 @@ export function scatterChart(container, cfg) {
   observe(container, draw);
 }
 
-// Inline sparkline (no axes, no grid)
-export function sparkline(container, values, color = 'var(--color-cool)') {
+// Inline sparkline (no axes, no grid). With `xs` and `span` each point sits at its own time in the trading day;
+// `base` draws a dashed line at that level (the previous close).
+export function sparkline(container, values, color = 'var(--color-cool)', { xs, span, base } = {}) {
   container.replaceChildren();
   const pts = values.filter((v) => v !== null && v !== undefined);
   if (pts.length < 2) return;
   const W = 200, H = 32;
-  const lo = Math.min(...pts), hi = Math.max(...pts);
+  const all = base == null ? pts : [...pts, base], lo = Math.min(...all), hi = Math.max(...all);
+  const X = (i) => (xs && span ? ((xs[i] - span[0]) / (span[1] - span[0] || 1)) * W : (i / (pts.length - 1)) * W), Y = (v) => H - 2 - ((v - lo) / (hi - lo || 1)) * (H - 4);
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' }, container);
-  const d = pts.map((v, i) => `${i ? 'L' : 'M'}${((i / (pts.length - 1)) * W).toFixed(1)},${(H - 2 - ((v - lo) / (hi - lo || 1)) * (H - 4)).toFixed(1)}`).join('');
+  const d = pts.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  if (base != null) el('line', { x1: 0, x2: W, y1: Y(base).toFixed(1), y2: Y(base).toFixed(1), style: 'stroke:var(--color-muted);stroke-width:1;stroke-dasharray:2 3;opacity:0.6', 'vector-effect': 'non-scaling-stroke' }, svg);
   el('path', { d, fill: 'none', style: `stroke:${color};stroke-width:1.5`, 'vector-effect': 'non-scaling-stroke' }, svg);
 }
 

@@ -38,6 +38,8 @@ jobs:
           good=0
           while :; do
             t0=$(date +%s)
+            # a run lasts hours: pick up code pushed since it started
+            git pull -q --ff-only origin main || echo "::warning::could not refresh the code"
             # one failed refresh (a site that does not answer) must not end the run
             if timeout 300 python3 scripts/fetch_live.py --quiet && timeout 240 bash scripts/publish_live.sh; then good=$((good + 1)); else echo "::warning::refresh failed at $(date -u +%H:%M) UTC"; fi
             day=$(date -u +%u); now=$(date -u +%H%M | sed 's/^0*//'); now=${now:-0}

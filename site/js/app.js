@@ -9,6 +9,7 @@ import * as states from './views/states.js';
 import * as demographics from './views/demographics.js';
 import * as energy from './views/energy.js';
 import { energyflows } from './views/energy.js';
+import { sectormix } from './views/sectormix.js';
 import * as rates from './views/rates.js';
 import * as liquidity from './views/liquidity.js';
 import * as external from './views/external.js';
@@ -29,7 +30,7 @@ import { COVERSET, COVER_KICKER } from './coverset.js';
 
 const FLUID = new Set(['banking']); // trial of the smoother, more presented layout
 const PLACES = [['nav-us', 'US'], ['nav-uk', 'UK']]; // country menus
-const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, energyflows, rates, liquidity, markets, worldtrade, external, banking, oilgas, overlay, guide, sources,
+const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, energyflows, sectormix, rates, liquidity, markets, worldtrade, external, banking, oilgas, overlay, guide, sources,
   'uk-home': uk_home, 'uk-economy': ukeconomy, 'uk-demographics': ukdemographics, 'uk-regions': ukregions, 'uk-fiscal': ukfiscal, 'uk-external': ukexternal, 'uk-markets': uk_markets, 'uk-rates': ukrates, 'uk-liquidity': ukliquidity };
 const main = document.getElementById('main');
 
@@ -50,6 +51,8 @@ let renderToken = 0;
 async function route() {
   // energy flows moved from the Energy tabs to a page of its own: old links still work
   if (location.hash.startsWith('#energy?') && getState().params.get('s') === 'flows') history.replaceState(null, '', location.hash.replace('#energy?', '#energyflows?').replace(/([?&])s=flows&?/, '$1').replace(/[?&]$/, ''));
+  // so did the US sector mix, from Global markets
+  if (location.hash.startsWith('#markets?') && getState().params.get('s') === 'sectormix') history.replaceState(null, '', location.hash.replace('#markets?', '#sectormix?').replace(/([?&])s=sectormix&?/, '$1').replace(/[?&]$/, ''));
   const { view, params } = getState();
   const token = ++renderToken;
   document.querySelectorAll('.sidebar a').forEach((a) => {
@@ -117,8 +120,8 @@ async function route() {
   }
   // the home page keeps the full title search engines show; other views name themselves first
   // the name at the top follows the section: the world, or the country whose pages are open
-  const land = PLACES.find(([id]) => document.querySelector(`#${id} [aria-current]`))?.[1] || 'World', site = `${land} Economy Mindmap by Advait Date`;
-  document.querySelector('.wordmark').replaceChildren(`${land} Economy `, h('span', {}, 'Mindmap'));
+  const land = PLACES.find(([id]) => document.querySelector(`#${id} [aria-current]`))?.[1] || 'World', word = land === 'World' ? 'Macro' : 'Economy', site = `${land} ${word} Mindmap by Advait Date`;
+  document.querySelector('.wordmark').replaceChildren(`${land} ${word} `, h('span', {}, 'Mindmap'));
   document.title = view === 'overview' ? `${site} | Live global markets and country dashboards`
     : view === 'markets' ? `${land === 'World' ? 'Global markets: ' : ''}${subLabel} | ${site}` // its pages are menu items, so each h1 is the page's own name
     : `${root.querySelector('h1')?.textContent?.replace(/\s*Beta\s*$/, '') || 'Overview'}${subLabel ? `: ${subLabel}` : ''} | ${site}`;

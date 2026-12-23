@@ -1,7 +1,6 @@
 // Global markets: heatmaps of US equities, world indexes, commodities and currencies (rates: worldrates.js). Tile area is market size,
 // tile colour is the move over 1 day, 3, 6 or 12 months. Index, gold and dollar history sit below.
 import { h } from '../charts.js';
-import { sectorMix } from './sectormix.js';
 import { worldRates } from './worldrates.js';
 import { inventories } from './inventories.js';
 import { load, T, fmt } from '../data.js';
@@ -14,14 +13,13 @@ import { treemap, heatKey } from '../treemap.js';
 // the line under the page heading, one for each tab
 const HEAD = {
   equities: 'How US shares are doing: a heatmap of the 75 largest companies or the 11 sectors, over a day, 3 months, 6 months or a year, and how the S&P 500, Nasdaq-100, Nikkei 225 and KOSPI compare over time.',
-  sectormix: 'Which industries make up the US stock market: each sector\'s share of listed companies\' revenue, profit and market value, and how the balance has shifted over ten years.',
   world: 'How stock markets are doing outside and inside the US: 30 national indexes in the Americas, Europe, Asia, the Middle East and Africa, each in its own currency.',
   commodities: 'What raw materials cost: futures prices for energy, metals, crops and livestock, which have risen and fallen most, and how they have moved over ten years.',
   inventories: 'How much oil, gas, grain and metal is in storage, how much more could be produced, how much is left in the ground, and how each has gone with the price.',
   rates: 'What it costs governments to borrow: 10-year bond yields country by country, the rate each central bank sets, and how both have moved over ten years.',
   forex: 'How strong the dollar is: its moves against 19 currencies, the dollar index, the Indian rupee, and gold, which is priced in dollars.',
 };
-export const SUBS = [['equities', 'Equities'], ['sectormix', 'US sector mix'], ['world', 'World indexes'], ['commodities', 'Commodities'], ['rates', 'Rates'], ['forex', 'Forex']];
+export const SUBS = [['equities', 'Equities'], ['world', 'World indexes'], ['commodities', 'Commodities'], ['rates', 'Rates'], ['forex', 'Forex']];
 
 const SHORT = { 'Consumer discretionary': 'Discretionary', 'Consumer staples': 'Staples', 'Communication services': 'Comms', 'Health care': 'Health' };
 const HZ = [['d1', '1 day'], ['m3', '3 months'], ['m6', '6 months'], ['y1', '1 year']];
@@ -35,7 +33,7 @@ const CAP = {
 
 const LIVE = {
   equities: [['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['ndx', 'Nasdaq-100', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)]],
-  world: [['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['n225', 'Nikkei 225', (v) => fmt.num(v, 0)], ['kospi', 'KOSPI', (v) => fmt.num(v, 0)], ['dxy', 'Dollar index', (v) => fmt.num(v, 2)]],
+  world: [['spx', 'S&P 500'], ['stoxx', 'Euro Stoxx 50'], ['ftse', 'FTSE 100'], ['dax', 'DAX'], ['n225', 'Nikkei 225'], ['shanghai', 'Shanghai Composite'], ['hsi', 'Hang Seng'], ['nifty', 'Nifty 50']].map((x) => [...x, (v) => fmt.num(v, 0)]),
   commodities: [['gold', 'Gold', (v) => fmt.usd(v, 0)], ['wti', 'WTI crude', (v) => fmt.usd(v, 2)], ['brent', 'Brent crude', (v) => fmt.usd(v, 2)], ['ng', 'Henry Hub gas', (v) => fmt.usd(v, 2)]],
   forex: [['dxy', 'Dollar index', (v) => fmt.num(v, 2)], ['gold', 'Gold', (v) => fmt.usd(v, 0)], ['spx', 'S&P 500', (v) => fmt.num(v, 0)], ['vix', 'VIX', (v) => fmt.num(v, 2)]],
 };
@@ -66,7 +64,6 @@ export async function render(root, params, ctx) {
   const head = viewHead('', HEAD[sub === 'commodities' && params.get('t') === 'inventories' ? 'inventories' : sub]);
   head.querySelector('h1').replaceChildren(SUBS.find(([k]) => k === sub)[1]);
   root.append(head);
-  if (sub === 'sectormix') { await sectorMix(root, params, setParam); return; }
   if (sub === 'rates') { await worldRates(root, params, ctx); return; }
   if (sub === 'commodities') { // Commodities has two pages of its own, so it gets a row of tabs
     const inv = params.get('t') === 'inventories';

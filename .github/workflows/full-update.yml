@@ -47,12 +47,27 @@ jobs:
           python scripts/fetch_data.py --quiet $EXTRA
           python scripts/fetch_live.py --quiet || true
       - name: Save the archive and data
+        id: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # If the site's code changed while this ran, its data files may no longer fit the new pages. Keep only the archive,
+          # publish nothing, and leave it to the run that the push started.
+          git fetch -q origin main
+          if ! git diff --quiet HEAD origin/main -- scripts site/js site/css site/index.html; then
+            echo "::notice::newer code was pushed during this run; the next run publishes"
+            echo "fresh=false" >> "$GITHUB_OUTPUT"
+            git add archive
+            git diff --cached --quiet || git commit -q -m "Data update $(date -u +%Y-%m-%d) (archive)"
+            git reset -q --hard
+            git clean -fdq site/data
+            for i in 1 2 3 4; do git pull --rebase -X ours origin main && git push && exit 0; sleep $((i * 5)); done
+            exit 1
+          fi
           git add archive site/data
           if git diff --cached --quiet; then echo "No changes"; else git commit -m "Data update $(date -u +%Y-%m-%d)" && { ok=0; for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && { ok=1; break; }; sleep $((i * 5)); done; [ "$ok" = 1 ]; }; fi
       - name: Publish the site
+        if: steps.save.outputs.fresh != 'false'
         env:
           SITE_DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
           SITE_DEPLOY_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
