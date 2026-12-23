@@ -7441,6 +7441,361 @@
     }
    ],
    "sources": "BEA (state GDP in current dollars, as revised; Louisiana manufacturing value added; first estimates for 2005 as reported by the Commerce Department), EIA (Henry Hub natural gas and retail gasoline, monthly averages), BLS (Louisiana jobs and unemployment), Census Bureau (state population). Each state's share is of the total of the 50 states and DC, calculated here; shares are yearly and dated to January. Hurricane Rita struck western Louisiana in September 2005, and the figures can't separate the two storms."
+  },
+  {
+   "kind": "case",
+   "id": "texas-freeze",
+   "tab": "energy",
+   "kicker": "Energy",
+   "title": "The richest gas state in America ran out of gas",
+   "dek": "Texas produces more natural gas than any other state. In February 2021 it got very cold there, and millions of Texans sat in the dark, many of them because power stations couldn't get gas. The wells needed electricity to run. The power stations needed gas from the wells. When one went down it took the other with it.",
+   "from": "2020-06",
+   "to": "2021-12",
+   "stats": [
+    {
+     "value": "{pch:EIA_GAS_PROD@2021-01..2021-02|spct0}",
+     "label": "US natural gas output, January to February 2021"
+    },
+    {
+     "value": "{d:EIA_CRUDE_PROD@2021-01..2021-02|mb1}",
+     "label": "change in US crude output, barrels a day, over the same month"
+    },
+    {
+     "value": "{v:DHHNGSP@2021-02|usd2}",
+     "label": "average gas price in February 2021, about twice January's"
+    },
+    {
+     "value": "{pch:INDPRO@2021-01..2021-02|spct1}",
+     "label": "US industrial output, in the month of the storm"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Four and a half million homes",
+     "body": [
+      "The cold came down from Canada in the second week of February and stayed for days. Early on Monday the 15th, power stations began to drop off the Texas grid just as people turned up their heating. To stop the whole system from collapsing, the operator ordered cuts. They were meant to rotate. For many homes they lasted days.",
+      "At the worst point more than four and a half million homes and businesses had no electricity. The state later put the number of deaths at 246, many of them from the cold. One group of researchers put the economic damage in Texas at about $130 billion."
+     ]
+    },
+    {
+     "title": "A ring with no way out",
+     "body": [
+      "Everything failed a bit. Wind turbines iced up, coal piles froze, and a nuclear unit tripped. But about half of the state's power stations burn gas, and that was where most of the missing power had been expected to come from.",
+      "Gas comes out of the ground with water in it, and in hard frost the water freezes in the pipes at the wellhead. Pumps and processing plants run on electricity. When the grid operator cut power, some of the places it cut were supplying gas to the power stations. Federal investigators found that frozen equipment and the lack of gas explained most of the lost power."
+     ],
+     "chart": {
+      "title": "A hole in the output",
+      "from": "2020-06",
+      "to": "2021-12",
+      "series": [
+       {
+        "id": "EIA_GAS_PROD",
+        "name": "US natural gas output, billion cubic feet a day",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "EIA_CRUDE_PROD",
+        "name": "US crude oil output, million barrels a day",
+        "fmt": "num1",
+        "color": "var(--color-ok)",
+        "right": true,
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-02",
+        "label": "The freeze"
+       }
+      ],
+      "caption": "Both lines have the same notch in the same month and are back by March. These are monthly averages for the whole country. On the worst days output in Texas, Oklahoma and Louisiana together had fallen by more than half.",
+      "link": [
+       "#oilgas?s=basins",
+       "Oil and gas: the basins"
+      ]
+     },
+     "quote": "The gas needed the power and the power needed the gas. Each was the other's emergency plan."
+    },
+    {
+     "title": "What a shortage costs",
+     "body": [
+      "Natural gas had been trading at about $3 per million Btu. On 17 February the main American price reached $23.86, and at some hubs near the storm it was hundreds. The average for the whole month was {v:DHHNGSP@2021-02|usd2}. In March it was back to {v:DHHNGSP@2021-03|usd2}.",
+      "Electricity in Texas went to its legal maximum of $9,000 a megawatt-hour, against a usual price of a few tens, and was held there for days. The idea of the Texas market is that high prices call forth supply. That works if there is supply to call. Frozen wells don't respond to a price, however high it goes."
+     ],
+     "chart": {
+      "title": "Two storms, two spikes",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "DHHNGSP",
+        "name": "Natural gas at Henry Hub, $ per million Btu",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-02",
+        "label": "Texas freeze"
+       },
+       {
+        "at": "2026-01",
+        "label": "January 2026"
+       }
+      ],
+      "caption": "The first dotted line is the freeze of 2021, and the hump in 2022 is the war in Ukraine. The spike at the second line is another storm. A month's average flattens all of them: single days went several times higher.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: prices"
+      ]
+     }
+    },
+    {
+     "title": "Far from Texas",
+     "body": [
+      "The Gulf coast makes a large share of America's plastics and basic chemicals, and refines about half of its oil. Much of that stopped. American industry as a whole produced {pch:INDPRO@2021-01..2021-02|pct1a} less in February than in January, in a year when it was otherwise growing.",
+      "Oil wells froze too. Crude output fell by {d:EIA_CRUDE_PROD@2021-01..2021-02|mb1a} barrels a day, the second-largest monthly fall in this data after the pandemic spring of 2020. Shortages of resin and packaging were still being reported months later in factories that had never lost their lights."
+     ],
+     "chart": {
+      "title": "Industry trips",
+      "from": "2020-06",
+      "to": "2021-12",
+      "series": [
+       {
+        "id": "INDPRO",
+        "name": "US industrial output, index",
+        "fmt": "num1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-02",
+        "label": "The freeze"
+       }
+      ],
+      "caption": "One month down, one month back up. Without the dip the line would be a fairly steady climb out of the pandemic.",
+      "link": [
+       "#economy?s=business",
+       "Economy: business"
+      ]
+     }
+    },
+    {
+     "title": "The next exam",
+     "body": [
+      "It wasn't the coldest weather Texas has known. The December of 1989 was worse. After a smaller freeze in 2011 federal investigators had recommended protecting wells and power stations from frost, and most of it was left as advice. After 2021 the state made it law.",
+      "The test came in January 2026, with a storm that covered much of the country. Gas wells froze again and the daily price touched $30.72, a record. US gas output for the month was {pch:EIA_GAS_PROD@2025-12..2026-01|pct0a} lower than in December, against {pch:EIA_GAS_PROD@2021-01..2021-02|pct0a} in 2021. This time the Texas grid operator did not have to order blackouts. It's one storm, and not proof, but it's the kind of quiet that costs money to arrange."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Failures travel along the links",
+     "body": "A team of Texas and other researchers traced how trouble in gas, electricity and water fed on each other, until people without power also had no drinking water. They argue that the state's hands-off way of regulating energy needs rethinking, because no single company was responsible for the links.",
+     "cite": "Busby et al. (2021), *Cascading Risks: Understanding the 2021 Winter Blackout in Texas*, Energy Research & Social Science."
+    },
+    {
+     "title": "Rare is not the same as unforeseeable",
+     "body": "Looking at seventy years of weather, one study finds that the cold of December 1989 was more severe than that of 2021 in Texas, both in temperature and in the heating each person would have needed. Other cold spells came close. The storm was within what planners could have looked up.",
+     "cite": "Doss-Gollin, Farnham, Lall and Modi (2021), *How Unprecedented Was the February 2021 Texas Cold Snap?*, Environmental Research Letters."
+    },
+    {
+     "title": "A market for electricity depends on more than electricity",
+     "body": "Reviewing the crisis, energy researchers stress how closely the power system is tied to natural gas and to the weather, and draw lessons for how electricity markets are designed. Their point is that a grid can't be made reliable by looking at the grid alone.",
+     "cite": "Levin, Botterud, Mann, Kwon and Zhou (2022), *Extreme Weather and Electricity Markets: Key Lessons from the February 2021 Texas Crisis*, Joule."
+    }
+   ],
+   "sources": "EIA (marketed natural gas output, crude oil output, Henry Hub spot price; daily prices for 17 February 2021 and 23 January 2026), Federal Reserve (industrial production), joint report of the Federal Energy Regulatory Commission and NERC (November 2021) on the causes, Texas Department of State Health Services (deaths), Public Utility Commission of Texas (price cap). Output figures are averages for the month, so they understate the worst days."
+  },
+  {
+   "kind": "case",
+   "id": "dollar-2022",
+   "tab": "external",
+   "kicker": "Balance of payments and trade",
+   "title": "The Fed raised rates for America. The rest of the world paid them too.",
+   "dek": "In 2022 the Federal Reserve raised interest rates faster than it had in forty years, to deal with American prices. The dollar went up {pch:DTWEXBGS@2021-06..2022-10|pct0} from the middle of 2021 to October 2022. In America most people noticed only that Paris was cheap. Elsewhere it made oil, wheat and debt dearer, all at once, for countries that had no vote on the matter.",
+   "from": "2021-01",
+   "to": "2023-12",
+   "stats": [
+    {
+     "value": "{pch:DTWEXBGS@2021-06..2022-10|spct0}",
+     "label": "rise in the broad dollar index, June 2021 to October 2022"
+    },
+    {
+     "value": "{v:FEDFUNDS@2022-02|pct2} to {v:FEDFUNDS@2022-12|pct2}",
+     "label": "the Fed's policy rate, February to December 2022"
+    },
+    {
+     "value": "{pch:DCOILBRENTEU@2021-12..2022-10|spct0}",
+     "label": "price of oil in dollars, December 2021 to October 2022"
+    },
+    {
+     "value": "{pch:DTWEXBGS@2022-10..2023-07|spct0}",
+     "label": "the dollar over the nine months after its peak"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Money goes where it's paid",
+     "body": [
+      "At the start of 2022 the Fed's rate was {v:FEDFUNDS@2022-01|pct2}. By December it was {v:FEDFUNDS@2022-12|pct2}. Two-year Treasuries went from {v:DGS2@2021-12|pct2} to {v:DGS2@2022-10|pct2} in ten months. An investor in Tokyo or Frankfurt could earn far more in dollars than at home, so money moved, and the dollar rose.",
+      "Two other things pushed the same way. Russia's invasion of Ukraine sent energy prices up, which hurt Europe and Japan more than an America that produces its own. And when the world looks dangerous, people buy dollars whatever they pay."
+     ],
+     "chart": {
+      "title": "The dollar and the 2-year yield",
+      "from": "2021-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "DGS2",
+        "name": "2-year Treasury yield",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DTWEXBGS",
+        "name": "Broad dollar index",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-03",
+        "label": "First rate rise"
+       },
+       {
+        "at": "2022-10",
+        "label": "Dollar peaks"
+       }
+      ],
+      "caption": "They climb together until October 2022. Then orange turns while blue stays high. The dollar moves on what people expect next, and by that autumn they had begun to expect the end of the rate rises.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "The world's price tag",
+     "body": [
+      "A Brazilian firm buying Chinese steel will often pay in dollars. So will a Kenyan importer of wheat. A large part of world trade is priced that way, including trade that never touches the United States. When the dollar rises, all of it gets dearer in everybody else's money, even if nothing else has changed.",
+      "Oil is the plainest case. Between June and October 2022 the price of a barrel fell {pch:DCOILBRENTEU@2022-06..2022-10|pct0a} in dollars. For a country whose currency moved with the average, about a fifth of that relief was lost to the exchange rate."
+     ],
+     "chart": {
+      "title": "Oil down, dollar up",
+      "from": "2021-06",
+      "to": "2023-06",
+      "series": [
+       {
+        "id": "DCOILBRENTEU",
+        "name": "Brent crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "DTWEXBGS",
+        "name": "Broad dollar index",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-06",
+        "label": "Oil peaks"
+       },
+       {
+        "at": "2022-10",
+        "label": "Dollar peaks"
+       }
+      ],
+      "caption": "Between the two dotted lines green falls and orange rises. In earlier decades a strong dollar and cheap oil often came as a pair, and one softened the other. In the first half of 2022 both rose, so there was nothing to soften.",
+      "link": [
+       "#external?s=bop",
+       "Balance of payments and trade"
+      ]
+     },
+     "quote": "In America a strong dollar is a story for the business pages. In Cairo it is the price of bread."
+    },
+    {
+     "title": "Three ways to be squeezed",
+     "body": [
+      "Japan kept its own rates at zero and let the yen slide. In September it stepped in to buy yen for the first time since 1998, with the dollar at almost 146 yen. A month later it had passed 150.",
+      "Britain announced large tax cuts without saying how it would pay for them. On 26 September the pound fell to about $1.03, the lowest ever recorded, and the Bank of England had to rescue the market in government bonds.",
+      "Poorer countries had less room. Many of them borrow in dollars and earn in something else. When the dollar rises the debt grows without anyone having borrowed more. Most raised interest rates, often before the Fed did, and paid for it in slower growth."
+     ]
+    },
+    {
+     "title": "Why America hardly noticed",
+     "body": [
+      "American imports are mostly priced in dollars. So the exchange rate doesn't show up at the till, or only slowly. The goods deficit didn't widen as the textbook says it should. It was {v:IEABCG@2022-01|bm0a} in the first quarter of 2022 and {v:IEABCG@2022-10|bm0a} in the last, as Americans finished stocking up after the pandemic.",
+      "There was a cost at home, to exporters and to companies that earn abroad. But most of what Americans buy, sell and owe is in dollars already, so for most of them nothing changed."
+     ],
+     "chart": {
+      "title": "A rising dollar and a shrinking deficit",
+      "from": "2021-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "DTWEXBGS",
+        "name": "Broad dollar index",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "IEABCG",
+        "name": "US goods balance, $ billion a quarter",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "right": true,
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-10",
+        "label": "Dollar peaks"
+       }
+      ],
+      "caption": "Blue is a deficit, so higher means smaller. Through most of 2022 it rises along with the dollar. Prices are not the only thing that moves trade, and that year they weren't even the main one.",
+      "link": [
+       "#external?s=bop",
+       "Balance of payments and trade"
+      ]
+     }
+    },
+    {
+     "title": "It passed, and it came back",
+     "body": [
+      "The dollar turned in the autumn, when American inflation finally came in lower than expected. By July 2023 the index was {pch:DTWEXBGS@2022-10..2023-07|pct0a} below its peak. Many of the larger emerging economies came through better than in earlier episodes. They had borrowed more in their own money and raised rates early.",
+      "The peak of 2022 didn't stand for long. The index went past it in January 2025, at {v:DTWEXBGS@2025-01|num1}, and in November 2026 it was {v:DTWEXBGS@2026-11|num1}. Whoever sets interest rates in Washington is setting part of everyone's, and answers to only one country's voters."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It's the dollar that moves world trade, not each country's own rate",
+     "body": "Using prices and volumes for more than 2,500 pairs of countries, economists find that when the dollar rises by 1% against everything, trade between countries other than the United States falls by about 0.6% within a year. That is what you'd expect if most of it is priced in dollars.",
+     "cite": "Gopinath, Boz, Casas, Díez, Gourinchas and Plagborg-Møller (2020), *Dominant Currency Paradigm*, American Economic Review."
+    },
+    {
+     "title": "A rising dollar tends to come before trouble in poorer countries",
+     "body": "Tracking 26 emerging and developing economies, two economists find that jumps in the dollar go with tighter money and more nervous investors, and are followed by downturns. Countries do better if they borrow less in dollars, let their currency move, and have a central bank that people believe.",
+     "cite": "Obstfeld and Zhou (2022), *The Global Dollar Cycle*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "People pay extra for dollars because dollars are safe",
+     "body": "Foreign investors accept a lower return on Treasuries than on similar bonds of their own governments swapped into dollars. When that willingness grows the dollar rises. The study finds that it accounts for up to two-fifths of the dollar's quarterly ups and downs.",
+     "cite": "Jiang, Krishnamurthy and Lustig (2021), *Foreign Safe Asset Demand and the Dollar Exchange Rate*, Journal of Finance."
+    }
+   ],
+   "sources": "Federal Reserve (broad trade-weighted dollar index, fed funds rate), US Treasury (2-year yield), EIA (Brent crude), BEA (goods balance), press reports of 2022 (the yen and the pound). All are monthly averages, except the goods balance, which is quarterly. How much of the oil relief was lost is worked out here from the two series and treats the broad index as an average foreign currency."
   }
  ]
 }
