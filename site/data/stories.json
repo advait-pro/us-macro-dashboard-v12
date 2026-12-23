@@ -7079,6 +7079,368 @@
     }
    ],
    "sources": "Freddie Mac (30-year mortgage rate, monthly average of weekly figures), S&P Cotality Case-Shiller national index (existing homes, not seasonally adjusted, so part of any move within a year is the season), Census Bureau (new homes: median price and months of supply), National Association of Realtors (existing home sales and prices, November 2026), BLS (consumer prices). The change in the monthly payment is worked out here for a 30-year loan of the same size. Home prices after inflation are the Bank for International Settlements' series, set by this site to 100 in the first quarter of 2000."
+  },
+  {
+   "kind": "case",
+   "id": "repo-spike-2019",
+   "tab": "liquidity",
+   "kicker": "Liquidity",
+   "title": "The Tuesday when the safest loan in the world cost ten per cent",
+   "dek": "On Monday 16 September 2019 big American firms paid their quarterly taxes. The Treasury borrowed some money the same day. Neither was a surprise. By Tuesday morning borrowers with government bonds to pledge were being asked for interest of up to ten per cent to get through a single night. There had been $1.4 trillion in the banks' accounts at the Fed. Everyone had thought that was plenty.",
+   "from": "2014-01",
+   "to": "2020-02",
+   "stats": [
+    {
+     "value": "{v:WRESBAL@2014-10|tm2}",
+     "label": "bank reserves at the Fed, October 2014"
+    },
+    {
+     "value": "{v:WRESBAL@2019-09|tm2}",
+     "label": "bank reserves, September 2019"
+    },
+    {
+     "value": "{v:SOFR@2019-09|pct2}",
+     "label": "average cost of borrowing overnight against Treasuries that month, with the Fed's own rate at {v:FEDFUNDS@2019-09|pct2}"
+    },
+    {
+     "value": "{d:WALCL@2019-08..2019-12|bm0}",
+     "label": "growth in the Fed's balance sheet by December"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A pawnshop for government bonds",
+     "body": [
+      "Every day financial firms borrow about a trillion dollars until tomorrow. They hand over Treasury bonds as security and buy them back the next morning for a little more. It's called repo, short for repurchase agreement. With the best security there is, it should be about the dullest loan in the world.",
+      "The money comes from funds and banks with cash to spare. For a bank, spare cash means its account at the Federal Reserve, known as reserves. The Fed had created enormous amounts of them by buying bonds after the 2008 crisis. In 2017 it began to let those bonds run off, and the reserves went with them, from {v:WRESBAL@2017-10|tm2} in October 2017 to {v:WRESBAL@2019-08|tm2} in August 2019."
+     ],
+     "chart": {
+      "title": "The long drain",
+      "from": "2014-01",
+      "to": "2020-02",
+      "series": [
+       {
+        "id": "WRESBAL",
+        "name": "Bank reserves, $ trillion",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 1e-06
+       },
+       {
+        "id": "WALCL",
+        "name": "Fed's total assets, $ trillion",
+        "fmt": "num1",
+        "color": "var(--color-accent)",
+        "right": true,
+        "scale": 1e-06
+       }
+      ],
+      "notes": [
+       {
+        "at": "2017-10",
+        "label": "Fed starts to shrink"
+       },
+       {
+        "at": "2019-09",
+        "label": "Squeeze"
+       }
+      ],
+      "caption": "Blue begins to fall well before orange does, because notes and coins and the Treasury's own account were taking up more of the Fed's balance sheet. By the summer of 2019 blue has lost more than two-fifths of its height.",
+      "link": [
+       "#liquidity",
+       "Liquidity: the Fed's balance sheet"
+      ]
+     }
+    },
+    {
+     "title": "Two ordinary things on one Monday",
+     "body": [
+      "Company taxes were due on 16 September. Firms took cash out of banks and money funds and sent it to the Treasury. The same day buyers had to pay for $54 billion of newly issued government bonds. About $120 billion of reserves left the banks in two days.",
+      "Dealers holding all those new bonds needed to borrow against them, and the lenders had just been drained. The average rate on overnight loans backed by Treasuries went from 2.2% on Friday to 5.25% on Tuesday. Some borrowers paid close to ten."
+     ],
+     "chart": {
+      "title": "What it cost to borrow until tomorrow",
+      "from": "2018-06",
+      "to": "2020-02",
+      "series": [
+       {
+        "id": "SOFR",
+        "name": "Overnight loans backed by Treasuries (SOFR)",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2019-09",
+        "label": "Squeeze"
+       }
+      ],
+      "caption": "These are monthly averages, so a few wild days show up only as a gap. For most of the time the lines are nearly on top of each other. In September 2019 blue falls, because the Fed cut its rate, and orange goes up.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "Why didn't the banks step in?",
+     "body": [
+      "This was the real puzzle. A bank with money at the Fed was earning about two per cent on it. It could have lent it out overnight, against the safest security in the world, for five or more. Such chances are supposed to last for minutes.",
+      "Several things held them back. After 2008 regulators had told large banks to keep enough cash for a bad day, and many preferred reserves to anything else. Much of the total sat with a handful of banks. Some had set themselves a minimum for the day and did not want to be seen going below it. The $1.4 trillion was there, but most of it was spoken for."
+     ],
+     "quote": "A lake can be a metre deep on average and still leave the boats at one end sitting on mud."
+    },
+    {
+     "title": "The Fed finds the floor",
+     "body": [
+      "At half past nine on Tuesday the New York Fed offered to lend cash against bonds, something it hadn't needed to do on this scale in ten years. Rates came down at once. It went on lending every morning, and in October it said that it would buy $60 billion of Treasury bills a month.",
+      "The balance sheet it had spent two years shrinking began to grow again, from {v:WALCL@2019-08|tm2} in August to {v:WALCL@2019-12|tm2} in December. Officials insisted that this was plumbing and not a new round of stimulus. They had been trying to learn how low reserves could go. Now they knew. In 2021 they made the lending permanent, so that a squeeze would have a ceiling."
+     ]
+    },
+    {
+     "title": "A gentler replay",
+     "body": [
+      "The Fed shrank its holdings again from 2022, this time watching for the same signs. They came in the autumn of 2025. Overnight loans had cost about the same as the Fed's own rate all summer. In November they averaged {v:SOFR@2025-11|pct2}, against {v:FEDFUNDS@2025-11|pct2}.",
+      "There was no Tuesday like the one in 2019. The Fed stopped shrinking at the start of December and soon began buying bills. Reserves were {v:WRESBAL@2025-11|tm2} that November, about twice as many as in September 2019. The floor had moved up, because the banks and the markets that rely on them had grown."
+     ],
+     "chart": {
+      "title": "The second time round",
+      "from": "2024-06",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "SOFR",
+        "name": "Overnight loans backed by Treasuries (SOFR)",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2025-12",
+        "label": "Fed stops shrinking"
+       }
+      ],
+      "caption": "Both lines step down whenever the Fed cuts. Look at the gap. Orange pulls away from blue in the autumn of 2025 and comes back to it in the first months of 2026.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It was the sharing out as well as the total",
+     "body": "Economists at the New York Fed trace the squeeze to a large drop in reserves on top of a low level, made worse by the way the markets for overnight money fit together. The tax date and the bond payment were routine. What was new was how little slack there was.",
+     "cite": "Afonso, Cipriani, Copeland, Kovner, La Spada and Martin (2021), *The Market Events of Mid-September 2019*, Federal Reserve Bank of New York Economic Policy Review."
+    },
+    {
+     "title": "Big banks are the lenders of second-to-last resort",
+     "body": "When dollars run short, the largest American banks do lend more, by running down their own reserves at the Fed. That works while they have reserves to spare. It is one reason why the total matters to people who have never dealt with those banks.",
+     "cite": "Correa, Du and Liao (2025), *U.S. Banks and Global Liquidity*, Journal of Political Economy: Macroeconomics."
+    },
+    {
+     "title": "Enough is a moving target",
+     "body": "A study of daily data from 2010 to 2024 finds that banks stop caring about extra reserves once these reach roughly 12 to 13 per cent of their assets. Below that the price of overnight money starts to react. The exact point shifts over time, so it has to be watched and can't be looked up.",
+     "cite": "Afonso, Giannone, La Spada and Williams (2022, revised), *Scarce, Abundant, or Ample? A Time-Varying Model of the Reserve Demand Curve*, Federal Reserve Bank of New York Staff Report."
+    }
+   ],
+   "sources": "Federal Reserve (reserves and total assets, monthly averages of weekly figures; fed funds rate), Federal Reserve Bank of New York (SOFR, monthly average here and daily for 13 and 17 September 2019; repo operations), Federal Reserve Board staff note *What Happened in Money Markets in September 2019?* (tax payments, bond settlement and the fall in reserves). The ten per cent refers to individual trades reported at the time and not to an average."
+  },
+  {
+   "kind": "case",
+   "id": "katrina-louisiana",
+   "tab": "states",
+   "kicker": "States",
+   "title": "The year of the hurricane, Louisiana's share of the economy went up",
+   "dek": "On 29 August 2005 Hurricane Katrina put most of New Orleans under water. More than a thousand people died and hundreds of thousands left. Open the national accounts for that year and Louisiana's slice of the American economy is bigger than the year before, by the most in this data. The numbers aren't wrong. They are answering a different question from the one you would ask.",
+   "from": "1997-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "{v:LA_GDP_SHARE@2004-01|pct2}",
+     "label": "Louisiana's share of US GDP in 2004"
+    },
+    {
+     "value": "{v:LA_GDP_SHARE@2005-01|pct2}",
+     "label": "its share in 2005, the year of Katrina"
+    },
+    {
+     "value": "{v:DHHNGSP@2005-10|usd2}",
+     "label": "price of natural gas in October 2005, against {v:DHHNGSP@2004-10|usd2} a year before"
+    },
+    {
+     "value": "{v:LA_GDP_SHARE@2025-01|pct2}",
+     "label": "Louisiana's share in 2025"
+    }
+   ],
+   "sections": [
+    {
+     "title": "What the accounts say, and what happened",
+     "body": [
+      "Louisiana lost about 160,000 jobs, one in twelve, between July and November 2005. Unemployment went from about five per cent to nearly twelve. By the middle of 2006 the state had some 270,000 fewer people.",
+      "In the same accounts, its share of US GDP goes from {v:LA_GDP_SHARE@2004-01|pct2} in 2004 to {v:LA_GDP_SHARE@2005-01|pct2} in 2005. That is a rise of {pch:LA_GDP_SHARE@2004-01..2005-01|pct0}, in a year when a city was emptied. Mississippi was hit by the same storm. Its share slipped from {v:MS_GDP_SHARE@2004-01|pct2} to {v:MS_GDP_SHARE@2005-01|pct2}."
+     ],
+     "chart": {
+      "title": "Two states, one storm",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "LA_GDP_SHARE",
+        "name": "Louisiana, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "MS_GDP_SHARE",
+        "name": "Mississippi, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2005-01",
+        "label": "Katrina's year"
+       }
+      ],
+      "caption": "Orange has its peak exactly where you would expect a hole. Blue does nothing much. After the peak orange goes down in steps for two decades, and that is the part of the chart that ought to worry people.",
+      "link": [
+       "#states?s=gdp",
+       "States: share of US GDP"
+      ]
+     }
+    },
+    {
+     "title": "The refinery on the hill",
+     "body": [
+      "GDP adds up the value of what is produced, at the prices of the day. Louisiana turns oil into gasoline and gas into chemicals, and it pumps a good deal of both. When the storms shut wells and refineries along the Gulf, everything still running became far more valuable.",
+      "Natural gas averaged {v:DHHNGSP@2005-10|usd2} in October 2005, up from {v:DHHNGSP@2005-07|usd2} in July. A gallon of gasoline went from {v:GASREGW@2005-07|usd2} to {v:GASREGW@2005-09|usd2} by September. In the accounts the value added by Louisiana's factories, refineries included, rose by about half in a year. That one line is most of the state's growth. Restaurants, hospitals and schools closed across New Orleans, and on paper the refineries outweighed them."
+     ],
+     "chart": {
+      "title": "What the storm did to prices",
+      "from": "2004-01",
+      "to": "2007-12",
+      "series": [
+       {
+        "id": "DHHNGSP",
+        "name": "Natural gas, $ per million Btu",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "GASREGW",
+        "name": "Regular gasoline, $ a gallon",
+        "fmt": "usd2",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2005-08",
+        "label": "Katrina"
+       }
+      ],
+      "caption": "Both jump in the autumn of 2005. Orange stays high until the end of the year and then falls back. Prices were already rising before the storm, so not all of the increase belongs to it.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: prices"
+      ]
+     },
+     "quote": "GDP counted the gasoline that was made. It had no line for the city that wasn't there."
+    },
+    {
+     "title": "Three things GDP doesn't see",
+     "body": [
+      "It doesn't count what was destroyed. A flooded house is a loss of wealth, and GDP measures only new production. If the house is rebuilt, the rebuilding is added.",
+      "It doesn't say who gets the money. Profit made in a refinery on the Mississippi may belong to shareholders in Texas or the Netherlands.",
+      "And it changes its mind. The first official estimates said that Louisiana was the only state whose economy shrank in 2005, after inflation. Today's version of the same figure shows a rise. Both were honest attempts to measure a place that was changing by the week."
+     ]
+    },
+    {
+     "title": "The slow storm",
+     "body": [
+      "Look past 2005. Louisiana's share was {v:LA_GDP_SHARE@2010-01|pct2} in 2010 and {v:LA_GDP_SHARE@2025-01|pct2} in 2025, a fall of {pch:LA_GDP_SHARE@2010-01..2025-01|pct0a}. Texas, next door and just as fond of oil, went from {v:TX_GDP_SHARE@2010-01|pct2} to {v:TX_GDP_SHARE@2025-01|pct2}.",
+      "Oil and gas have become cheaper compared with other things, and most of the new shale oil is on the other side of the state line. Texas also added banks, technology and a great many people. Louisiana's population is about what it was the summer before Katrina. In the same twenty years the United States gained tens of millions."
+     ],
+     "chart": {
+      "title": "Neighbours",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "LA_GDP_SHARE",
+        "name": "Louisiana, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "TX_GDP_SHARE",
+        "name": "Texas, % of US GDP",
+        "fmt": "pct1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2005-01",
+        "label": "Katrina's year"
+       },
+       {
+        "at": "2014-01",
+        "label": "Oil peak"
+       }
+      ],
+      "caption": "Both dip in 2009 and again in 2015 and 2016, when the oil price fell. After each dip blue goes on to a new high. Orange has never been back to where it was in 2005.",
+      "link": [
+       "#states?s=gdp",
+       "States: share of US GDP"
+      ]
+     }
+    },
+    {
+     "title": "Which number to ask for",
+     "body": [
+      "None of this makes GDP a bad measure. It is a good answer to how much was produced and what it sold for. It is a poor answer to how people are doing, and at no time is it poorer than after a disaster.",
+      "If you want to know that, look at jobs, at how many people have come back, and at what they earn. In Louisiana those told the story straight away."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Many of the people recovered better than the place",
+     "body": "Researchers followed New Orleans residents through their tax returns. Their incomes fell at first. Within a few years they had caught up with those of similar people in cities that weren't flooded, and then passed them. Averages hide those who never recovered, and income is not the same as what was lost.",
+     "cite": "Deryugina, Kawano and Levitt (2018), *The Economic Impact of Hurricane Katrina on Its Victims: Evidence from Individual Tax Returns*, American Economic Journal: Applied Economics."
+    },
+    {
+     "title": "Hurricanes hurt counties, and the state totals hide it",
+     "body": "Across America's coastal counties, a hurricane cuts a county's growth by about 0.45 percentage points in the year, and over a quarter of that comes from richer people moving away. By the end of the year the effect has cancelled out at the level of the state, and it can't be seen in the nation at all.",
+     "cite": "Strobl (2011), *The Economic Growth Impact of Hurricanes: Evidence from U.S. Coastal Counties*, Review of Economics and Statistics."
+    },
+    {
+     "title": "A disaster can speed up a decline that was under way",
+     "body": "New Orleans had been losing people for more than forty years before the levees broke. An economist writing three years later asked whether the city would return to its old size or settle at a smaller one. He treated it as an economic question before anything else.",
+     "cite": "Vigdor (2008), *The Economic Aftermath of Hurricane Katrina*, Journal of Economic Perspectives."
+    }
+   ],
+   "sources": "BEA (state GDP in current dollars, as revised; Louisiana manufacturing value added; first estimates for 2005 as reported by the Commerce Department), EIA (Henry Hub natural gas and retail gasoline, monthly averages), BLS (Louisiana jobs and unemployment), Census Bureau (state population). Each state's share is of the total of the 50 states and DC, calculated here; shares are yearly and dated to January. Hurricane Rita struck western Louisiana in September 2005, and the figures can't separate the two storms."
   }
  ]
 }
