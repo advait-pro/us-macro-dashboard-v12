@@ -20,6 +20,8 @@ import * as guide from './views/guide.js';
 import * as banking from './views/banking.js';
 import * as ukeconomy from './views/ukeconomy.js';
 import { uk_home, uk_markets, ukdemographics, ukregions, ukfiscal, ukexternal, ukrates, ukliquidity } from './views/ukpages.js';
+import * as ineconomy from './views/ineconomy.js';
+import { in_home, in_markets, indemographics, instates, infiscal, inexternal, inrates, inliquidity } from './views/inpages.js';
 import * as oilgas from './views/oilgas.js';
 import * as markets from './views/markets.js';
 import { econhome, usmarkets, globalmarkets, industries } from './views/groups.js';
@@ -29,9 +31,10 @@ import { STORY_TABS, TAB_NAMES, renderStories } from './stories.js';
 import { COVERSET, COVER_KICKER } from './coverset.js';
 
 const FLUID = new Set(['banking']); // trial of the smoother, more presented layout
-const PLACES = [['nav-us', 'US'], ['nav-uk', 'UK']]; // country menus
+const PLACES = [['nav-us', 'US'], ['nav-uk', 'UK'], ['nav-in', 'India']]; // country menus
 const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, energyflows, sectormix, rates, liquidity, markets, worldtrade, external, banking, oilgas, overlay, guide, sources,
-  'uk-home': uk_home, 'uk-economy': ukeconomy, 'uk-demographics': ukdemographics, 'uk-regions': ukregions, 'uk-fiscal': ukfiscal, 'uk-external': ukexternal, 'uk-markets': uk_markets, 'uk-rates': ukrates, 'uk-liquidity': ukliquidity };
+  'uk-home': uk_home, 'uk-economy': ukeconomy, 'uk-demographics': ukdemographics, 'uk-regions': ukregions, 'uk-fiscal': ukfiscal, 'uk-external': ukexternal, 'uk-markets': uk_markets, 'uk-rates': ukrates, 'uk-liquidity': ukliquidity,
+  'in-home': in_home, 'in-economy': ineconomy, 'in-demographics': indemographics, 'in-states': instates, 'in-fiscal': infiscal, 'in-external': inexternal, 'in-markets': in_markets, 'in-rates': inrates, 'in-liquidity': inliquidity };
 const main = document.getElementById('main');
 
 // ---- URL state: #view?key=value&key=value ----
@@ -114,7 +117,8 @@ async function route() {
     try {
       const node = cover({ kicker: `${COVER_KICKER[view]}${subLabel ? ` · ${subLabel}` : ''}`, title: cs.title, sub: cs.sub, old: [], now: [], cap: null, scene: cs.scene, seed: cs.seed ?? (sub || view).length * 7 + 3 });
       const at = subNav?.isConnected ? subNav : root.querySelector('.subtabs') || root.querySelector('.view-head');
-      if (view.startsWith('uk-')) node.querySelectorAll('svg text').forEach((t) => { t.textContent = t.textContent.replace('$', '£'); }); // price tags and coins in pounds
+      const coin = { uk: '£', in: '₹' }[/^(uk|in)-/.exec(view)?.[1]];
+      if (coin) node.querySelectorAll('svg text').forEach((t) => { t.textContent = t.textContent.replace('$', coin); }); // price tags and coins in the country's money
       if (at) at.after(node); else root.prepend(node);
     } catch (e) { console.error(e); }
   }
@@ -195,7 +199,7 @@ async function footer() {
   const foot = document.getElementById('foot');
   const left = h('div', { class: 'foot-credit' },
     h('span', { class: 'foot-by' }, 'Created by ', h('span', { class: 'foot-name' }, AUTHOR)));
-  const mid = h('span', { class: 'foot-src' }, 'Public data from FRED, BLS, BEA, Census, the Federal Reserve, US Treasury, EIA, the UK Office for National Statistics, the Bank of England and the IMF; market quotes via Yahoo Finance; bank outlooks from public summaries. Not investment advice.');
+  const mid = h('span', { class: 'foot-src' }, 'Public data from FRED, BLS, BEA, Census, the Federal Reserve, US Treasury, EIA, the UK Office for National Statistics, the Bank of England, India\'s Ministry of Statistics, the Reserve Bank of India and the IMF; market quotes via Yahoo Finance; bank outlooks from public summaries. Not investment advice.');
   const right = h('span', { id: 'visits' });
   left.append(h('button', { type: 'button', class: 'btn foot-sub', onclick: () => subscribe.open('footer') }, 'Subscribe to Substack'));
   foot.replaceChildren(left, mid, right);

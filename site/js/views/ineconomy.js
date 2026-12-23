@@ -1,0 +1,426 @@
+// India: the Economy pages. Same order as the US ones, plus the areas that matter more to India (services and money sent home,
+// the monsoon and food, imported oil, digital payments). Data: site/data/in*.json from scripts/india.py and scripts/india_site.py.
+// Money is in billions of rupees. The financial year runs April to March: yearly figures are dated in the middle of it.
+import { h, timeChart, legend } from '../charts.js';
+import { load, S, T, yoy, yoyQ, rolling, combine, ratio, fmt, last } from '../data.js';
+import { viewHead, section, failed, panels, panel, readingCell, note, control, select, table } from '../ui.js';
+import { rangeControl, controls, C } from './common.js';
+import { chartGrid, combinePanel } from './grid.js';
+import { barChart } from '../bars.js';
+import { pct, pts, quarterly } from './ukeconomy.js';
+import { sg } from './regions.js';
+
+export const SUBS = [
+  ['growth', 'Growth'], ['industries', 'GDP by industry'], ['services', 'Services and money from abroad'], ['labour', 'Labour'], ['farms', 'Monsoon and food'], ['inflation', 'Inflation'], ['energy', 'Oil and energy'],
+  ['rbi', 'Reserve Bank forecasts'], ['housing', 'Housing'], ['autos', 'Autos'], ['consumer', 'Consumer'], ['business', 'Business'], ['payments', 'Digital payments'],
+];
+
+export const MOSPI = 'Ministry of Statistics', RBI = 'Reserve Bank of India';
+// rupees, from billions: ₹1 trillion is ₹1 lakh crore
+// growth over 60% in March to July 2021 only says that factories were shut a year before; left off so the rest can be read
+const calm = (p) => p.filter(([t, v]) => t < Date.UTC(2021, 2, 1) || t > Date.UTC(2021, 6, 1) || Math.abs(v) <= 60);
+export const inr = (v, d) => (v == null ? 'n/a' : Math.abs(v) >= 1000 ? `${v < 0 ? '−' : ''}₹${(Math.abs(v) / 1000).toFixed(d ?? (Math.abs(v) >= 1e5 ? 0 : 1))}T` : `${v < 0 ? '−' : ''}₹${fmt.num(Math.abs(v), Math.abs(v) < 10 ? 1 : 0)}B`);
+export const usb = (v, d = 0) => fmt.bn(v, d);
+export const rs = (v) => `${v < 0 ? '−' : ''}₹${fmt.num(Math.abs(v))}`;
+export const line = (name, points, color = C.s1, more = {}) => ({ name, color, points, ...more });
+export const chart = (title, src, freq, yFmt, series, more = {}) => ({ title, src, freq, yFmt, series, legend: series.length > 1, ...more });
+export const fyPts = (o) => Object.keys(o || {}).sort().map((y) => [Date.UTC(+y.slice(0, 4), 9, 1), o[y]]).filter((p) => p[1] != null); // '2024-25' -> the middle of that financial year
+export const fyName = (t) => { const y = new Date(t).getUTCFullYear() - (new Date(t).getUTCMonth() < 3 ? 1 : 0); return `${y}-${String(y + 1).slice(2)}`; };
+export const tileRow = (tiles) => panels(3, ...tiles.map(([p, lab, f, when]) => {
+  const b = last(p || []);
+  if (!b) return readingCell({ label: lab, value: 'n/a' });
+  const prev = p[p.length - 2], gap = (prev ? b[0] - prev[0] : 0) / 864e5, d = new Date(b[0]);
+  const period = gap > 300 ? (d.getUTCMonth() === 9 ? fyName(b[0]) : String(d.getUTCFullYear())) : gap > 80 ? fmt.quarter(b[0]) : gap > 25 ? fmt.month(b[0]) : fmt.date(b[0]);
+  return readingCell({ label: lab, value: f(b[1]), when: `${when}, ${period}`, deltaText: prev ? `previous ${f(prev[1])}` : null });
+}));
+
+const P1 = pct(1), mt = (v) => `${fmt.num(v)} Mt`, idx = (v) => v.toFixed(0);
+const FYNOTE = 'Yearly points are financial years, April to March: the point for 2024 covers April 2024 to March 2025.';
+
+function pages(u, st) {
+  const s = (id, k = 1) => S(u, id, k);
+  const sh4 = (k) => ratio(rolling(s(k), 4), rolling(s('GDPC'), 4)); // share of GDP over four quarters, which removes the swings within a year
+  const gva = (k) => pts(Object.entries(u.gva.index[k]).sort());
+  const inw = (k) => pts(Object.entries(st?.work?.[k]?.IN || {}).sort());
+  const bopq = (k, side = 'n') => pts(u.bop[k]?.[side]), bopy = (k) => fyPts(u.bop[k]?.y);
+  const oil12 = combine(rolling(s('OILM'), 12), [rolling(s('OILX'), 12)], (a, b) => a - b);
+  const NEWBASE = 'India moved its national accounts to a 2022-23 base in 2026. Growth rates are the ones published at the time; levels before April 2022 are the old series scaled to join the new one, which this site calculates.';
+  return {
+    growth: {
+      pick: [0, 6],
+      intro: 'How fast the Indian economy is growing. The Ministry of Statistics publishes GDP by quarter, about two months after the quarter ends. Growth is on the same quarter a year earlier, which is how India reports it, so it is not comparable with the US quarterly figure.',
+      tiles: [[s('GDPY'), 'Real GDP, year over year', P1, MOSPI], [s('GDPCY'), 'Nominal GDP, year over year', P1, 'before inflation'], [s('IIPY'), 'Industrial output, year over year', P1, MOSPI]],
+      groups: [
+        ['Output', 'Each quarter against the same quarter a year before.', [
+          chart('Real GDP growth, year over year', MOSPI, 'q', P1, [line('Real GDP', s('GDPY'), C.s1, { type: 'bar' })], { span: true }),
+          chart('Nominal GDP, year over year', MOSPI, 'q', P1, [line('Nominal GDP', s('GDPCY'))], { zero: true }),
+          chart('Industrial output, year over year', MOSPI, 'm', P1, [line('Industrial output', calm(s('IIPY')))], { zero: true }),
+          chart('Leading indicator', 'OECD, long-term average = 100', 'm', idx, [line('Composite leading indicator', s('LEAD'))], { tipFmt: (v) => v.toFixed(2) }),
+          chart('Size of the economy, last four quarters', `${MOSPI}, before inflation`, 'q', (v) => inr(v), [line('Nominal GDP', rolling(s('GDPC'), 4))]),
+        ]],
+        ['What drives it', 'Household spending is more than half of GDP and investment about a third.', [
+          chart('Real growth by type of spending, year over year', MOSPI, 'q', P1, [line('Households', s('CONSY'), C.accent), line('Investment', s('GFCFY')), line('Government', s('GOVTY'), C.s3)], { zero: true, span: true, tall: true }),
+          chart('Exports and imports, real growth, year over year', MOSPI, 'q', P1, [line('Exports', s('EXPTY')), line('Imports', s('IMPTY'), C.accent)], { zero: true }),
+          chart('Share of GDP by type of spending', `${MOSPI}, last four quarters`, 'q', pct(0), [line('Households', sh4('CONSC'), C.accent), line('Investment', sh4('GFCFC')), line('Government', sh4('GOVTC'), C.s3)], { tipFmt: P1 }),
+        ]],
+      ],
+      note: `${NEWBASE} India has no official running estimate of the current quarter like GDPNow. Rates over 60% from March to July 2021 are left off the output charts: they only say that factories were shut a year before.`,
+    },
+    services: {
+      pick: [0, 3],
+      intro: 'Software and business services are what India sells most of to the world, and money sent home by Indians working abroad is the largest flow of its kind anywhere. Together they pay for most of the gap in goods trade.',
+      tiles: [[rolling(s('SX'), 12), 'Services exports, last 12 months', (v) => usb(v), RBI], [combine(rolling(s('SX'), 12), [rolling(s('SM'), 12)], (a, b) => a - b), 'Services surplus, last 12 months', (v) => usb(v), RBI], [bopy('REMIT'), 'Money sent home, net', (v) => usb(v), RBI]],
+      groups: [
+        ['Services', 'Monthly figures in US dollars, as the Reserve Bank reports them.', [
+          chart('Exports and imports of services, a month', RBI, 'm', (v) => usb(v), [line('Exports', s('SX'), C.accent), line('Imports', s('SM'))], { span: true, tipFmt: (v) => usb(v, 1) }),
+          chart('Goods and services balances, last 12 months', `${RBI}, Ministry of Commerce`, 'm', (v) => usb(v), [line('Services', combine(rolling(s('SX'), 12), [rolling(s('SM'), 12)], (a, b) => a - b), C.accent), line('Goods', combine(rolling(s('GX'), 12), [rolling(s('GM'), 12)], (a, b) => a - b))], { zero: true }),
+          chart('Software and business services, net exports a quarter', RBI, 'q', (v) => usb(v), [line('Software', bopq('SOFT'), C.accent), line('Business services', bopq('BIZ'))], { zero: true, tipFmt: (v) => usb(v, 1) }),
+          chart('Output of services industries, real growth on a year', MOSPI, 'q', P1, [line('Finance, real estate and professional', yoyQ(gva('FIN')), C.accent), line('Trade, hotels, transport and communication', yoyQ(gva('TRD'))), line('Government and other services', yoyQ(gva('PUB')), C.s3)], { zero: true, span: true }),
+        ]],
+        ['Money from Indians abroad', 'Workers\' transfers home, and deposits that Indians abroad keep in Indian banks.', [
+          chart('Money sent home, net, a financial year', RBI, 'y', (v) => usb(v), [line('Private transfers, net', bopy('REMIT'), C.s1, { type: 'bar' })]),
+          chart('Money sent home, gross, a quarter', RBI, 'q', (v) => usb(v), [line('Private transfers received', bopq('REMIT', 'x'), C.accent)], { zero: true, tipFmt: (v) => usb(v, 1) }),
+          chart('Deposits of Indians abroad in Indian banks', RBI, 'm', (v) => usb(v), [line('Outstanding', s('NRI'))]),
+          chart('Money residents send out under the personal allowance, a month', `${RBI}, Liberalised Remittance Scheme`, 'm', (v) => usb(v, 1), [line('Sent abroad', s('LRS'))]),
+        ]],
+      ],
+      note: `The Reserve Bank publishes services trade by month and the breakdown by type by quarter, both a few months late. ${FYNOTE}`,
+    },
+    labour: {
+      pick: [0, 3],
+      intro: 'Who is working, what kind of work it is and what it pays. India has measured jobs every month only since April 2025; the yearly survey goes back to 2017-18.',
+      tiles: [[s('UNEMP'), 'Unemployment rate', P1, 'age 15 and over'], [s('PART'), 'Working or looking for work', P1, 'age 15 and over'], [inw('wage'), 'Average pay in a regular job, a month', rs, MOSPI]],
+      groups: [
+        ['Month by month', 'The monthly survey asks about the past week.', [
+          chart('Unemployment rate', MOSPI, 'm', P1, [line('India', s('UNEMP'), C.accent), line('Cities and towns', s('UNEMPU')), line('Villages', s('UNEMPR'), C.s3)], { span: true }),
+          chart('Working or looking for work: women and men', MOSPI, 'm', pct(0), [line('Men', s('PARTM')), line('Women', s('PARTF'), C.accent)], { tipFmt: P1 }),
+          chart('Unemployment, ages 15 to 29', MOSPI, 'm', P1, [line('Ages 15 to 29', s('UNEMPY15'), C.accent), line('Everyone 15 and over', s('UNEMP'), C.ref)]),
+        ]],
+        ['Over the years', 'The yearly survey counts someone as employed if they usually work, so its unemployment rate runs lower than the monthly one. Years ran July to June until 2021-22; calendar years follow.', [
+          chart('Women working or looking for work', MOSPI, 'y', pct(0), [line('Women', s('PARTAF'), C.accent), line('Everyone', s('PARTA'), C.ref)], { tipFmt: P1 }),
+          chart('Unemployment rate, yearly survey', MOSPI, 'y', P1, [line('Unemployment', s('UNEMPA'))], { zero: true }),
+          chart('Cities: working or looking for work', `${MOSPI}, by quarter`, 'q', pct(0), [line('Men', s('PARTQM')), line('Women', s('PARTQF'), C.accent)], { tipFmt: P1 }),
+          chart('Kind of work', `${MOSPI}, share of all workers`, 'y', pct(0), [line('Self-employed, including on family farms', inw('self'), C.accent), line('Regular wage or salary', inw('regular')), line('Casual labour', inw('casual'), C.s3)], { tipFmt: P1 }),
+        ]],
+        ['Pay', 'Before inflation. Figures to 2021-22 are the average of the four quarters of the survey, which this site calculates.', [
+          chart('Average pay in a regular job, a month', MOSPI, 'y', rs, [line('Regular wage or salary', inw('wage'))]),
+          chart('Average pay for casual work, a day', MOSPI, 'y', rs, [line('Casual labour', inw('daily'), C.accent)]),
+        ]],
+      ],
+      note: 'India publishes no monthly count of payrolls, vacancies or jobless claims that is open to use, so the three survey rates stand in for the US charts of those. The quarterly chart for cities has no figure for men from April to September 2025, because the ministry\'s table files other numbers there.',
+    },
+    farms: {
+      pick: [0, 4],
+      intro: 'Farming employs more than four in ten Indian workers and food is over a third of what the average household buys, so the June to September rains reach growth, prices and incomes.',
+      tiles: [[s('MONSOON'), 'Rain, June to September', (v) => `${fmt.num(v)} mm`, 'India Meteorological Department'], [s('GRAIN'), 'Foodgrain harvest', mt, RBI], [s('FOODY'), 'Food prices, year over year', P1, MOSPI]],
+      groups: [
+        ['Rain and harvests', 'The monsoon brings about three-quarters of the year\'s rain.', [
+          chart('Monsoon rain, June to September', 'India Meteorological Department, via the Ministry of Statistics', 'y', (v) => `${fmt.num(v)} mm`, [line('June to September', s('MONSOON'), C.s1, { type: 'bar' }), line('Average of the years shown', s('MONSOON').map(([t], _, a) => [t, a.reduce((x, q) => x + q[1], 0) / a.length]), C.ref, { dash: true })], { span: true }),
+          chart('Foodgrain harvest, a year', `${RBI}, Ministry of Agriculture`, 'y', mt, [line('All foodgrains', s('GRAIN'), C.accent)], { zero: true }),
+          chart('Rice, wheat and pulses', `${RBI}, Ministry of Agriculture`, 'y', mt, [line('Rice', s('RICE')), line('Wheat', s('WHEAT'), C.accent), line('Pulses', s('PULSES'), C.s3)], { zero: true }),
+          chart('Farm output, real growth on a year', MOSPI, 'q', P1, [line('Farming, forestry and fishing', yoyQ(gva('AGR')), C.s1, { type: 'bar' })]),
+          chart('Government grain stocks', `${RBI}, Food Corporation of India`, 'y', mt, [line('Rice', s('STOCKRICE', 0.1)), line('Wheat', s('STOCKWHEAT', 0.1), C.accent)], { zero: true, tipFmt: (v) => `${v.toFixed(1)} Mt` }),
+        ]],
+        ['Food prices', 'The government sets a minimum price for the main crops each season.', [
+          chart('Food prices against all prices, year over year', MOSPI, 'm', P1, [line('Food', s('FOODY'), C.accent), line('All consumer prices', s('CPIY'), C.ref)], { zero: true }),
+          chart('Guaranteed price for rice and wheat, per 100 kg', `${RBI}, Ministry of Agriculture`, 'y', rs, [line('Paddy (unmilled rice)', fyPts(Object.fromEntries(Object.entries(u.msp.rows).map(([y, r]) => [y, r[0]])))), line('Wheat', fyPts(Object.fromEntries(Object.entries(u.msp.rows).map(([y, r]) => [y, r[2]]))), C.accent)], { zero: true }),
+          chart('Vegetables and pulses, year over year', `${MOSPI}, 2012 index, which ended in December 2025`, 'm', pct(0), [line('Vegetables', s('VEGY'), C.accent), line('Pulses', s('PULSEY'))], { zero: true, tipFmt: P1 }),
+          chart('Cereals and milk, year over year', `${MOSPI}, 2012 index, which ended in December 2025`, 'm', pct(0), [line('Cereals', s('CERY'), C.accent), line('Milk', s('MILKY'))], { zero: true, tipFmt: P1 }),
+        ]],
+      ],
+      note: `Mt is million tonnes. Crop years run July to June. Rainfall for 2025 and 2026 is not yet in the ministry's tables. ${FYNOTE}`,
+    },
+    inflation: {
+      pick: [0, 5],
+      intro: 'What prices are doing. The Reserve Bank aims for 4% consumer price inflation and must explain itself if it stays below 2% or above 6%.',
+      tiles: [[s('CPIY'), 'Consumer prices, year over year', P1, MOSPI], [s('COREY'), 'Core, without food and fuel', P1, RBI], [s('WPIY'), 'Wholesale prices, year over year', P1, 'Office of the Economic Adviser']],
+      groups: [
+        ['Consumer prices', 'The index moved to 2024 prices and a new basket in 2026, with a smaller weight for food.', [
+          chart('Consumer prices, year over year', `${MOSPI}, ${RBI}`, 'm', P1, [line('All prices', s('CPIY'), C.accent), line('Core (without food and fuel)', s('COREY')), line('Food', s('FOODY'), C.s3)], { zero: true, span: true, tall: true }),
+          chart('Villages and cities, year over year', MOSPI, 'm', P1, [line('Villages', s('CPIRY'), C.accent), line('Cities and towns', s('CPIUY'))], { zero: true }),
+          chart('Wholesale prices, year over year', 'Office of the Economic Adviser', 'm', P1, [line('Wholesale prices', s('WPIY'))], { zero: true }),
+          chart('Household fuel and power, year over year', `${MOSPI}, 2012 index, which ended in December 2025`, 'm', P1, [line('Fuel and light', s('FUELY'))], { zero: true }),
+          chart('Rent, health and education, year over year', MOSPI, 'm', P1, [line('Housing', s('RENTY'), C.accent), line('Health', s('HEALTHY')), line('Education', s('EDUY'), C.s3)], { zero: true }),
+          chart('Transport and clothing, year over year', MOSPI, 'm', P1, [line('Transport and communication', s('TRANSY'), C.accent), line('Clothing and footwear', s('CLOTHY'))], { zero: true }),
+        ]],
+      ],
+      after: (root) => kindsTable(root, u),
+      note: 'Inflation for 2025 is the rate published at the time on the old 2012 index; the new index has rates from January 2026. In the new index transport is counted without communication and housing includes household energy, so those two lines are not exactly like for like across that date. Core for January 2026 was not published on the page this site reads. India has no open series of market inflation expectations.',
+    },
+    energy: {
+      pick: [0, 2],
+      intro: 'India buys nearly nine-tenths of the crude oil it uses from abroad, so the oil price moves its trade gap, its inflation and the rupee.',
+      tiles: [[s('OILM'), 'Oil imports, a month', (v) => usb(v, 1), 'Ministry of Commerce'], [ratio(rolling(s('OILM'), 12), rolling(s('GM'), 12)), 'Oil, share of goods imports, 12 months', P1, 'Ministry of Commerce'], [ratio(s('CRUDEIN'), combine(s('CRUDEIN'), [s('CRUDEOUT')], (a, b) => a + b)), 'Crude oil bought abroad, share of supply', P1, RBI]],
+      groups: [
+        ['Oil', 'Figures in US dollars unless marked. India also refines imported crude and sells fuel abroad.', [
+          chart('Oil imports and exports, a month', 'Ministry of Commerce, via the Reserve Bank', 'm', (v) => usb(v), [line('Imports', s('OILM'), C.accent), line('Exports of refined products', s('OILX'))], { span: true, tipFmt: (v) => usb(v, 1) }),
+          chart('Net oil bill, last 12 months', 'Ministry of Commerce, calculated', 'm', (v) => usb(v), [line('Imports minus exports', oil12)]),
+          chart('Oil, share of goods imports, last 12 months', 'Ministry of Commerce, calculated', 'm', pct(0), [line('Oil / all goods', ratio(rolling(s('OILM'), 12), rolling(s('GM'), 12)), C.accent)], { tipFmt: P1 }),
+          chart('Crude oil: bought abroad and pumped at home', RBI, 'y', mt, [line('Imported', s('CRUDEIN'), C.accent), line('Produced in India', s('CRUDEOUT'))], { zero: true }),
+          chart('Rupees per US dollar', `${RBI}, daily closes since Sep 2025`, 'm', (v) => `₹${v.toFixed(0)}`, [line('US dollar', s('USDM'))], { tipFmt: (v) => `₹${v.toFixed(2)}` }),
+        ]],
+        ['Power and household energy', 'Electricity output is a fair guide to activity as well as to energy use.', [
+          chart('Electricity output, year over year', MOSPI, 'm', P1, [line('Electricity', calm(s('IIPELECY')))], { zero: true }),
+          chart('Household fuel and power prices, year over year', `${MOSPI}, 2012 index, which ended in December 2025`, 'm', P1, [line('Fuel and light', s('FUELY'), C.accent)], { zero: true }),
+        ]],
+      ],
+      note: `Mt is million tonnes. Prices of crude itself are on the Commodities pages. ${FYNOTE}`,
+    },
+    housing: {
+      pick: [1, 3],
+      intro: 'House prices, home loans and building. India has no official count of homes started or sold, so loans, cement and construction output show how much is being built.',
+      tiles: [[s('HPIY'), 'House prices, year over year', P1, RBI], [s('LHOME'), 'Home loans outstanding', (v) => inr(v), RBI], [s('LENDNEW'), 'Average rate on new bank loans', pct(2), RBI]],
+      groups: [
+        ['Prices', 'The Reserve Bank\'s index covers homes registered in 18 large cities (ten before April 2022).', [
+          chart('House prices', `${RBI}, 2015 = 100`, 'q', idx, [line('House prices', s('HPI'), C.accent), line('After inflation', s('RHPI'))], { span: true, tipFmt: (v) => v.toFixed(1) }),
+          chart('House prices, year over year', `${RBI}, calculated`, 'q', P1, [line('House prices', s('HPIY'), C.accent), line('After inflation', yoyQ(s('RHPI')))], { zero: true }),
+          chart('Housing costs in consumer prices, year over year', MOSPI, 'm', P1, [line('Housing', s('RENTY'))], { zero: true }),
+        ]],
+        ['Loans', 'Loans from banks only; housing finance companies lend as well. HDFC\'s merger into HDFC Bank in July 2023 moved a large book of home loans into the bank figures and lifted growth for a year.', [
+          chart('Home loans, year over year', RBI, 'm', P1, [line('Home loans', yoy(s('LHOME')))], { zero: true }),
+          chart('Home loans outstanding', RBI, 'm', (v) => inr(v), [line('Home loans', s('LHOME'), C.accent)]),
+          chart('Average rate on new bank loans', `${RBI}, end of period`, 'y', P1, [line('New loans', s('LENDNEW'), C.accent), line('Deposits', s('DEPRATE'), C.ref)], { tipFmt: pct(2) }),
+          chart('Loans to builders and property companies, year over year', RBI, 'm', P1, [line('Commercial real estate', yoy(s('LCRE')))], { zero: true }),
+        ]],
+        ['Building', 'Output, after inflation.', [
+          chart('Construction, real growth on a year', MOSPI, 'q', P1, [line('Construction', yoyQ(gva('CON')), C.s1, { type: 'bar' })]),
+          chart('Cement and other building materials output, year over year', MOSPI, 'm', P1, [line('Cement, glass, bricks and other mineral products', calm(s('IIPCEMENTY')))], { zero: true }),
+        ]],
+      ],
+      note: 'Housing starts, building permits, home sales and months of supply, shown for the US, have no official Indian source. Rates over 60% from March to July 2021 are left off the output charts: they only say that factories were shut a year before.',
+    },
+    autos: {
+      pick: [0, 2],
+      intro: 'India is the world\'s third-largest car market and makes more two-wheelers than any other country. Monthly sales belong to industry bodies and are not free to republish, so this page follows factory output, loans and prices.',
+      tiles: [[s('IIPCARY'), 'Car, truck and parts output, year over year', P1, MOSPI], [s('IIPBIKEY'), 'Two-wheeler and other transport output', P1, 'year over year'], [yoy(s('LCAR')), 'Vehicle loans, year over year', P1, RBI]],
+      groups: [
+        ['Making vehicles', 'Factory output, after inflation.', [
+          chart('Vehicle output, year over year', MOSPI, 'm', P1, [line('Cars, trucks and parts', calm(s('IIPCARY')), C.accent), line('Two-wheelers, trains, ships and aircraft', calm(s('IIPBIKEY')))], { zero: true, span: true }),
+          chart('Vehicle output, level', `${MOSPI}, 2022-23 = 100`, 'm', idx, [line('Cars, trucks and parts', s('IIPCAR'), C.accent), line('Two-wheelers, trains, ships and aircraft', s('IIPBIKE'))], { tipFmt: (v) => v.toFixed(1) }),
+          chart('Metals output, year over year', MOSPI, 'm', P1, [line('Basic metals', calm(s('IIPMETALY')))], { zero: true }),
+        ]],
+        ['Buying them', 'Bank loans only.', [
+          chart('Vehicle loans, year over year', RBI, 'm', P1, [line('Vehicle loans', yoy(s('LCAR')), C.accent)], { zero: true }),
+          chart('Vehicle loans outstanding', RBI, 'm', (v) => inr(v), [line('Vehicle loans', s('LCAR'))]),
+          chart('Average rate on new bank loans', `${RBI}, end of period`, 'y', P1, [line('New loans', s('LENDNEW'))], { tipFmt: pct(2) }),
+          chart('Transport prices, year over year', MOSPI, 'm', P1, [line('Transport and communication', s('TRANSY'))], { zero: true }),
+        ]],
+      ],
+      note: 'Rates over 60% from March to July 2021 are left off the output charts: they only say that factories were shut a year before. Two-wheelers are counted here with trains, ships and aircraft.',
+    },
+    consumer: {
+      pick: [0, 3],
+      intro: 'How households are doing: what they spend, borrow and save, and how they feel about the economy.',
+      tiles: [[s('CONSY'), 'Real household spending, year over year', P1, MOSPI], [yoy(s('LPERS')), 'Personal loans, year over year', P1, RBI], [s('HHL'), 'Household debt to banks and lenders', P1, 'of GDP']],
+      groups: [
+        ['Spending and mood', 'Household spending from the national accounts, and goods output from factories.', [
+          chart('Real household spending, year over year', MOSPI, 'q', P1, [line('Household spending', s('CONSY'), C.s1, { type: 'bar' })], { span: true }),
+          chart('Consumer goods output, year over year', MOSPI, 'm', P1, [line('Durable goods', calm(s('IIPDURY')), C.accent), line('Everyday goods', calm(s('IIPNONY')))], { zero: true }),
+          chart('Consumer confidence', `${RBI} survey, via the OECD, long-term average = 100`, 'm', idx, [line('Confidence', s('CONSCONF'))], { tipFmt: (v) => v.toFixed(1) }),
+        ]],
+        ['Borrowing', 'Loans to people from banks. Gold loans are secured on jewellery and have grown with the gold price.', [
+          chart('Personal loans, year over year', RBI, 'm', P1, [line('All personal loans', yoy(s('LPERS'))), line('Credit cards', yoy(s('LCARD')), C.accent)], { zero: true }),
+          chart('Loans secured on gold jewellery', RBI, 'm', (v) => inr(v), [line('Outstanding', s('LGOLD'), C.accent)]),
+          chart('Credit card and vehicle loans outstanding', RBI, 'm', (v) => inr(v), [line('Credit cards', s('LCARD'), C.accent), line('Vehicle loans', s('LCAR'))]),
+          chart('What households own and owe in financial assets', `${RBI}, % of GDP`, 'q', pct(0), [line('Financial assets', s('HHA')), line('Financial debts', s('HHL'), C.accent)], { tipFmt: P1, zero: true }),
+        ]],
+      ],
+      after: (root) => savings(root, u),
+      note: `Retail sales, a monthly saving rate and card delinquencies, shown for the US, have no open official source in India. Rates over 60% from March to July 2021 are left off the output charts: they only say that factories were shut a year before. ${FYNOTE}`,
+    },
+    business: {
+      pick: [0, 4],
+      intro: 'What companies and the government build, make and borrow.',
+      tiles: [[s('GFCFY'), 'Real investment, year over year', P1, MOSPI], [s('GFCFSH'), 'Investment, share of GDP', P1, MOSPI], [yoy(s('LIND')), 'Bank loans to industry, year over year', P1, RBI]],
+      groups: [
+        ['Investment', 'Buildings, machines, roads and software, by companies, households and the government.', [
+          chart('Real investment, year over year', MOSPI, 'q', P1, [line('Fixed investment', s('GFCFY'), C.s1, { type: 'bar' })], { span: true }),
+          chart('Real investment, level, last four quarters', `${MOSPI}, 2022-23 prices`, 'q', (v) => inr(v), [line('Fixed investment', rolling(s('GFCFR'), 4))]),
+          chart('Central government investment spending, last 12 months', 'Controller General of Accounts', 'm', (v) => inr(v), [line('Capital spending', rolling(s('FCAP'), 12), C.accent)]),
+        ]],
+        ['Factories', 'Monthly output, after inflation.', [
+          chart('Industrial output by sector, year over year', MOSPI, 'm', P1, [line('Manufacturing', calm(s('IIPMFGY')), C.accent), line('Mining', s('IIPMINY')), line('Electricity', calm(s('IIPELECY')), C.s3)], { zero: true, span: true }),
+          chart('Machinery and building goods output, year over year', MOSPI, 'm', P1, [line('Machinery and equipment', calm(s('IIPCAPY')), C.accent), line('Goods for construction', calm(s('IIPINFRAY')))], { zero: true }),
+          chart('Industrial output, level', `${MOSPI}, 2022-23 = 100`, 'm', idx, [line('All industry', s('IIP')), line('Manufacturing', s('IIPMFG'), C.accent)], { tipFmt: (v) => v.toFixed(1) }),
+        ]],
+        ['Confidence and credit', '', [
+          chart('Business confidence', `${RBI} survey, via the OECD, long-term average = 100`, 'm', idx, [line('Confidence', s('BIZCONF'))], { tipFmt: (v) => v.toFixed(1) }),
+          chart('Bank loans, year over year', RBI, 'm', P1, [line('Industry', yoy(s('LIND'))), line('Services', yoy(s('LSERV')), C.accent)], { zero: true }),
+        ]],
+      ],
+      after: (root) => investors(root, u),
+      note: `Rates over 60% from March to July 2021 are left off the output charts: they only say that factories were shut a year before. Capacity use and orders are in Reserve Bank surveys that it does not offer as a data series. ${FYNOTE}`,
+    },
+    payments: {
+      pick: [0, 4],
+      intro: 'India\'s instant payment system, UPI, moves money between bank accounts by phone at no charge to people who use it. It now carries most of the country\'s retail payments by number.',
+      tiles: [[s('UPIN'), 'UPI payments, a month', (v) => `${v.toFixed(1)}B`, RBI], [s('UPIV'), 'Value of UPI payments, a month', (v) => inr(v), RBI], [ratio(s('UPIN'), s('RETAILN')), 'UPI, share of retail payments by number', P1, RBI]],
+      groups: [
+        ['UPI', 'Number of payments in billions and their value in rupees.', [
+          chart('UPI payments, a month', RBI, 'm', (v) => `${v.toFixed(0)}B`, [line('Number of payments', s('UPIN'), C.s1, { type: 'bar' })], { span: true, tipFmt: (v) => `${v.toFixed(1)}B` }),
+          chart('Value of UPI payments, a month', RBI, 'm', (v) => inr(v), [line('Value', s('UPIV'), C.accent)], { zero: true }),
+          chart('Average UPI payment', `${RBI}, calculated`, 'm', rs, [line('Value / number', ratio(s('UPIV'), s('UPIN'), 1))]),
+          chart('UPI, share of retail payments by number', `${RBI}, calculated`, 'm', pct(0), [line('UPI / all retail payments', ratio(s('UPIN'), s('RETAILN')))], { tipFmt: P1 }),
+        ]],
+        ['Cards, cheques and cash', 'Credit and debit cards together, then cash.', [
+          chart('Card payments and cheques, number a month', RBI, 'm', (v) => `${fmt.num(v)}M`, [line('Cards', s('CARDSN', 1000), C.accent), line('Cheques', s('CHEQUEN', 1000))], { zero: true }),
+          chart('Card payments, value a month', RBI, 'm', (v) => inr(v), [line('All cards', s('CARDSV'), C.accent), line('Debit cards', s('DEBITV'))], { zero: true }),
+          chart('Cash in circulation, % of GDP', `${RBI}, end of March, calculated`, 'y', P1, [line('Cash / GDP', s('CASHGDP'))]),
+          chart('Cash in circulation', `${RBI}, end of March`, 'y', (v) => inr(v), [line('Cash', s('CURRENCY'), C.accent)]),
+        ]],
+      ],
+      note: 'Cash and digital payments have both grown: people hold cash as savings as well as to spend.',
+    },
+  };
+}
+
+// every part of the consumer price basket on the 2024 index
+function kindsTable(root, u) {
+  const rows = Object.entries(u.kinds).map(([c, k]) => { const d = Object.keys(k.y).sort(); return { c, n: k.name, v: k.y[d[d.length - 1]], b: k.y[d[d.length - 4]], a: k.y[d[0]], d }; }).filter((r) => r.v != null);
+  if (!rows.length) return;
+  const ds = rows[0].d, m = (d) => fmt.month(T(d)), p = panel(`What is rising, ${m(ds[ds.length - 1])}`, `${MOSPI}, 2024 index, change on a year`, { cls: 'span-all' });
+  p.body.classList.remove('chart');
+  const main = rows.filter((r) => !r.c.includes('.')).sort((a, b) => b.v - a.v), food = rows.filter((r) => r.c.includes('.')).sort((a, b) => b.v - a.v);
+  const tone = (r) => (r.v > r.b ? 'up' : r.v < r.b ? 'down' : '');
+  const cols = (first) => [{ label: first, get: (r) => r.n }, { label: m(ds[0]), num: true, get: (r) => (r.a == null ? 'n/a' : P1(r.a)) }, { label: m(ds[ds.length - 4]), num: true, get: (r) => (r.b == null ? 'n/a' : P1(r.b)) }, { label: m(ds[ds.length - 1]), num: true, get: (r) => P1(r.v) }, { label: 'In three months', num: true, tone, get: (r) => (r.b == null ? 'n/a' : sg(r.v - r.b, 1, ' pts')) }];
+  p.body.append(table(cols('What households buy'), main), h('div', { style: 'height:var(--space-md)' }), table(cols('Food at home'), food));
+  root.append(...section('By what households buy', 'Highest inflation first. The first rates on the new index are for January 2026.', panels(1, p.node)));
+}
+
+const SAVE = [['Bank deposits', C.s1], ['Provident and pension funds', C.accent], ['Life insurance', C.s3], ['Claims on government', C.ok], ['Shares and debentures', C.s2], ['Currency', C.ref]];
+function savings(root, u) {
+  const sv = u.house.save, ys = Object.keys(sv['All financial saving']).sort().slice(-20);
+  const p = panel('Where households put their financial savings, each year', `${RBI}, share of new financial saving`, { cls: 'span-all', chartCls: 'tall' });
+  const oth = (y) => 100 - SAVE.reduce((a, [k]) => a + ((sv[k][y] || 0) / sv['All financial saving'][y]) * 100, 0);
+  const sr = [...SAVE.map(([k, color]) => ({ name: { 'Claims on government': 'Small savings and government bonds', 'Shares and debentures': 'Shares, bonds and funds', Currency: 'Cash' }[k] || k, color, values: Object.fromEntries(ys.map((y) => [y, ((sv[k][y] || 0) / sv['All financial saving'][y]) * 100])) })), { name: 'Other deposits', color: 'var(--color-rule-2)', values: Object.fromEntries(ys.map((y) => [y, oth(y)])) }];
+  p.head.after(legend(sr.map((x) => ({ name: x.name, color: x.color, box: true }))));
+  requestAnimationFrame(() => barChart(p.body, { cats: ys, series: sr, stacked: true, yFmt: pct(0), label: 'Household financial saving by type' }));
+  const yy = Object.keys(sv['Homes and other physical assets']).sort(), t = panel('What households add in a year', RBI, { cls: 'span-all' });
+  t.body.classList.remove('chart');
+  const net = (y) => sv['Financial saving, gross'][y] - sv['Financial liabilities'][y], v = (k) => (y) => inr(sv[k][y], 1);
+  t.body.append(table([{ label: 'Financial year', get: (y) => y }, { label: 'Financial saving', num: true, get: v('Financial saving, gross') }, { label: 'New borrowing', num: true, get: v('Financial liabilities') }, { label: 'Net', num: true, get: (y) => inr(net(y), 1) }, { label: 'Homes, other assets', num: true, get: v('Homes and other physical assets') }, { label: 'Gold, silver', num: true, get: v('Gold and silver ornaments') }], yy.slice().reverse()));
+  root.append(...section('Saving', 'Most of what Indian households save goes into homes and other physical assets. ₹1 trillion is ₹1 lakh crore.', panels(1, p.node, t.node)));
+}
+
+const WHO = [['Private Non-Financial Corporations', 'Private companies', C.s1], ['Household Sector', 'Households and small businesses', C.accent], ['General Government', 'Government', C.s3], ['Public Non-Financial Corporations', 'State-owned companies', C.ok]];
+function investors(root, u) {
+  const I = u.gva.invest, tot = I['Total Gross Fixed Capital Formation'], ys = Object.keys(tot).sort();
+  const p = panel('Who invests: share of fixed investment, each year', MOSPI, { cls: 'span-all', chartCls: 'tall' });
+  const sr = [...WHO.map(([k, name, color]) => ({ name, color, values: Object.fromEntries(ys.map((y) => [y, (I[k][y] / tot[y]) * 100])) })), { name: 'Banks and other finance', color: C.ref, values: Object.fromEntries(ys.map((y) => [y, 100 - WHO.reduce((a, [k]) => a + (I[k][y] / tot[y]) * 100, 0)])) }];
+  p.head.after(legend(sr.map((x) => ({ name: x.name, color: x.color, box: true }))));
+  requestAnimationFrame(() => barChart(p.body, { cats: ys, series: sr, stacked: true, yFmt: pct(0), label: 'Fixed investment by who makes it' }));
+  root.append(...section('Who invests', 'Households include unincorporated businesses, and their investment is mostly homes. Figures from 2022-23 are on the new base, so small steps there can come from the change of method.', panels(1, p.node)));
+}
+
+// ---- GDP by industry ----
+const SHADES = { TRD: C.s1, FIN: C.accent, PUB: C.s3, MFG: C.ok, AGR: C.s2, CON: 'var(--color-cool-soft)', UTL: C.ref, MIN: 'var(--color-rule-2)' };
+export const INDS = Object.keys(SHADES);
+const OWN = [['Households Including NPISH', 'Households and unincorporated businesses', C.accent], ['Private Non-Financial Corporations', 'Private companies', C.s1], ['General Government', 'Government', C.s3], ['Public Non-Financial Corporations', 'State-owned companies', C.ok], ['Private Financial Corporations', 'Private banks and finance', C.s2], ['Public Financial Corporations', 'State-owned banks and finance', C.ref]];
+const chartInto = (box, series, yFmt, freq, x0, zero) => timeChart(box, { series, yFmt, freq, x0, x1: Date.now(), zero, label: series[0].name });
+
+function industries(root, u, params, setParam) {
+  const G = u.gva, N = u.sections, ys = Object.keys(G.weight.TRD).sort(), y1 = ys[ys.length - 1];
+  const stack = (title, src, cats, sr, yFmt = pct(0)) => { const p = panel(title, src, { cls: 'span-all', chartCls: 'tall' }); p.head.after(legend(sr.map((x) => ({ name: x.name, color: x.color, box: true })))); requestAnimationFrame(() => barChart(p.body, { cats, series: sr, stacked: true, yFmt, label: title })); return p.node; };
+  const mix = stack('Share of the economy by sector, each financial year', `${MOSPI}, value added before inflation`, ys, INDS.map((k) => ({ name: N[k], color: SHADES[k], values: G.weight[k] })));
+  const idxOf = (k) => pts(Object.entries(G.index[k]).sort());
+  const avg = (k, y) => { const v = idxOf(k).filter(([t]) => fyName(t) === y).map((p) => p[1]); return v.length === 4 ? v.reduce((a, b) => a + b, 0) : null; };
+  const cy = ys.slice(1).filter((y, i) => avg('TOTAL', y) && avg('TOTAL', ys[i]));
+  const prev = (y) => ys[ys.indexOf(y) - 1], at = (y) => Date.UTC(+y.slice(0, 4), 9, 1);
+  const A = Object.fromEntries([...INDS, 'TOTAL'].map((k) => [k, Object.fromEntries(ys.map((y) => [y, avg(k, y)]))]));
+  const cp = panel('What each sector added to growth, percentage points a year', `${MOSPI}, calculated from shares and real growth`, { cls: 'span-all', chartCls: 'tall' });
+  const cs = [...INDS.map((k) => line(N[k], cy.map((y) => [at(y), G.weight[k][prev(y)] * (A[k][y] / A[k][prev(y)] - 1)]), SHADES[k], { type: 'bar', stack: true })), line('Whole economy', cy.map((y) => [at(y), (A.TOTAL[y] / A.TOTAL[prev(y)] - 1) * 100]), 'var(--color-ink-2)')];
+  cp.head.after(legend(cs.map((x, i) => ({ name: x.name, color: x.color, box: i < INDS.length }))));
+  timeChart(cp.body, { series: cs, yFmt: P1, tipFmt: pct(2), freq: 'y', label: 'Contributions to growth' });
+  let base = ys.includes(params.get('b')) ? params.get('b') : ys[0];
+  const tb = panel(`Every sector: size and growth, ${fmt.quarter(last(idxOf('TOTAL'))[0])}`, MOSPI, { cls: 'span-all' });
+  tb.body.classList.remove('chart');
+  const drawTable = () => tb.body.replaceChildren(table([
+    { label: 'Sector', get: (r) => r.n }, { label: `Share, ${base}`, num: true, get: (r) => P1(r.w0) }, { label: `Share, ${y1}`, num: true, get: (r) => P1(r.w1) }, { label: 'Change', num: true, tone: (r) => (r.w1 >= r.w0 ? 'up' : 'down'), get: (r) => sg(r.w1 - r.w0, 1, ' pts') },
+    { label: 'Real growth on a year', num: true, tone: (r) => (r.g >= 0 ? 'pos' : 'neg'), get: (r) => sg(r.g) }, { label: 'A year, last ten years', num: true, get: (r) => sg(r.g10) }, { label: 'Added to growth', num: true, get: (r) => sg((r.g * r.w1) / 100, 2, ' pts') },
+  ], INDS.map((k) => { const p = idxOf(k), n = p.length; return { n: N[k], w0: G.weight[k][base], w1: G.weight[k][y1], g: (p[n - 1][1] / p[n - 5][1] - 1) * 100, g10: ((p[n - 1][1] / p[n - 41][1]) ** 0.1 - 1) * 100 }; }).sort((a, b) => b.w1 - a.w1)));
+  drawTable();
+  const oy = Object.keys(G.who[OWN[0][0]]).sort();
+  const own = stack('Who produces it: share of the economy, each year', `${MOSPI}, value added before inflation`, oy, OWN.map(([k, name, color]) => ({ name, color, values: G.who[k] })));
+  root.append(panels(1, mix, cp.node),
+    ...section('Side by side', 'Growth is the latest quarter against a year before, after inflation. Added to growth is that rate times the sector\'s share.', controls(control('Compare shares with', select(ys.slice(0, -1).reverse().map((y) => [y, y]), base, (v) => { base = v; setParam('b', v); drawTable(); }, 'Compare shares with'))), panels(1, tb.node)),
+    ...section('Households, companies and the state', 'Family farms, shops and other businesses that are not companies count as households here. They still produce close to half of everything, which is one reason tax and jobs figures are hard to collect in India.', panels(1, own)));
+  let ind = INDS.includes(params.get('ind')) ? params.get('ind') : 'MFG';
+  const one = panel('', MOSPI), sh = panel('', MOSPI), rc = rangeControl(params, setParam, (v) => { from = v; draw(); });
+  let from = rc.x0;
+  const draw = () => {
+    one.head.querySelector('h3').textContent = `${N[ind]}: real growth on a year`;
+    sh.head.querySelector('h3').textContent = `${N[ind]}: share of the economy`;
+    chartInto(one.body, [line(N[ind], yoyQ(idxOf(ind))), line('Whole economy', yoyQ(idxOf('TOTAL')), C.ref)], P1, 'q', from, true);
+    chartInto(sh.body, [line(N[ind], fyPts(G.weight[ind]))], P1, 'y', undefined);
+  };
+  root.append(...section('Any sector over time', '', controls(control('Sector', select(INDS.map((k) => [k, N[k]]), ind, (v) => { ind = v; setParam('ind', v); draw(); }, 'Sector')), rc.node), panels(2, one.node, sh.node)),
+    note('Output is value added at basic prices, which leaves out taxes on products. Financial years run April to March. Levels before April 2022 are the old 2011-12 series scaled to join the new one, which this site calculates; shares are as published on each base, so part of the step in 2022-23 is the change of method.'));
+  draw();
+}
+
+// ---- Reserve Bank forecasts against what happened ----
+const VARS = [['gdp', 'Real GDP growth', 'year over year'], ['cpi', 'Consumer price inflation', 'average for the quarter']];
+function forecasts(root, u, F, params, setParam) {
+  const R = F.reports, reps = Object.keys(R).sort(), newest = reps[reps.length - 1], name = (r) => fmt.month(T(r));
+  let old = reps.includes(params.get('rep')) ? params.get('rep') : reps.filter((r) => T(r) <= T(newest) - 330 * 864e5).pop() || reps[0];
+  const actual = { gdp: S(u, 'GDPY'), cpi: quarterly(S(u, 'CPIY')) };
+  const path = (r, v) => Object.entries(R[r][v] || {}).filter(([k]) => k.length === 10).sort().map(([d, x]) => [T(d), x]);
+  const ps = VARS.map(([k, n, w]) => ({ k, p: panel(n, w, { chartCls: 'tall' }) }));
+  const draw = () => {
+    for (const { k, p } of ps) {
+      const series = [line('What happened', actual[k]), line(`Forecast, ${name(newest)}`, path(newest, k), C.accent, { dots: true }), ...(old === newest ? [] : [line(`Forecast, ${name(old)}`, path(old, k), C.s3, { dash: true, dots: true })])];
+      const lg = legend(series.map((x) => ({ name: x.name, color: x.color, dash: x.dash })));
+      if (p.head.nextSibling?.classList?.contains('legend')) p.head.nextSibling.replaceWith(lg); else p.head.after(lg);
+      timeChart(p.body, { series, yFmt: P1, freq: 'q', x0: Date.UTC(2021, 9, 1), x1: Math.max(...series.flatMap((x) => x.points.map((q) => q[0]))), label: k, zero: true, markers: [{ t: Date.now(), label: 'Today' }] });
+    }
+  };
+  // what each statement said about the quarter two after the one it was made in, against the outcome
+  const rows = reps.map((r) => {
+    const d = new Date(T(r)), t = Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3 + 6, 1);
+    const g = (v) => ({ f: path(r, v).find((q) => q[0] === t)?.[1], a: actual[v].find((q) => q[0] === t)?.[1] });
+    return { r, t, gdp: g('gdp'), cpi: g('cpi') };
+  }).filter((x) => (x.gdp.f != null && x.gdp.a != null) || (x.cpi.f != null && x.cpi.a != null)).reverse();
+  const n1 = (v) => (v == null ? 'n/a' : P1(v)), miss = (x) => (x.f == null || x.a == null ? 'n/a' : sg(x.a - x.f, 1, ' pts'));
+  const cols = [{ label: 'Forecast made', get: (x) => name(x.r) }, { label: 'For', get: (x) => fmt.quarter(x.t) }, ...VARS.flatMap(([k]) => [{ label: `${{ gdp: 'GDP', cpi: 'CPI' }[k]}: said`, num: true, get: (x) => n1(x[k].f) }, { label: 'actual', num: true, get: (x) => n1(x[k].a) }, { label: 'miss', num: true, tone: (x) => (x[k].f == null || x[k].a == null ? '' : x[k].a >= x[k].f ? 'up' : 'down'), get: (x) => miss(x[k]) }])];
+  // the financial-year forecasts, statement by statement
+  const fys = [...new Set(reps.flatMap((r) => [...Object.keys(R[r].gdp || {}), ...Object.keys(R[r].cpi || {})]).filter((k) => k.length === 7))].sort();
+  let fyr = fys.includes(params.get('fy')) ? params.get('fy') : fys[fys.length - 1];
+  const box = h('div'), fyTable = () => box.replaceChildren(table([{ label: 'Statement', get: (r) => h('a', { href: F.source[r], target: '_blank', rel: 'noopener' }, fmt.date(T(r))) }, { label: 'Real GDP growth', num: true, get: (r) => n1(R[r].gdp?.[fyr]) }, { label: 'Consumer price inflation', num: true, get: (r) => n1(R[r].cpi?.[fyr]) }], reps.filter((r) => R[r].gdp?.[fyr] != null || R[r].cpi?.[fyr] != null).reverse()));
+  root.append(controls(control('Compare with the forecast of', select(reps.slice(0, -1).reverse().map((r) => [r, name(r)]), old, (v) => { old = v; setParam('rep', v); draw(); }, 'Earlier forecast'))), panels(2, ...ps.map((x) => x.p.node)),
+    ...section('How the forecast for a year moved', 'What each policy statement said about the financial year as a whole.', controls(control('Financial year', select(fys.slice().reverse().map((y) => [y, y]), fyr, (v) => { fyr = v; setParam('fy', v); fyTable(); }, 'Financial year'))), panels(1, h('section', { class: 'panel' }, box))),
+    ...section('Two quarters ahead: forecast against outcome', 'What each statement said about the quarter two after the one it was made in, and what the figure turned out to be. Newest first.', panels(1, h('section', { class: 'panel' }, table(cols, rows)))),
+    note('Taken from the text of the Governor\'s and Monetary Policy Committee\'s statements, six a year. The committee does not publish a dot for each member\'s view of rates the way the Federal Reserve does. Outcomes are the published figures; growth from April 2023 is on the new 2022-23 base, while forecasts made before 2026 were for the old one, and the inflation index changed in January 2026 too. Part of a miss can come from that.'));
+  fyTable(); draw();
+}
+
+const INTRO = {
+  industries: 'What the Indian economy produces, sector by sector: how big each one is, how fast it is growing after inflation, who produces it and how the mix has shifted.',
+  rbi: 'Six times a year the Reserve Bank of India says where it expects growth and inflation to go. Here is the latest set, any earlier one, and what actually happened.',
+};
+
+export async function render(root, params, { setParam, sub, isCurrent }) {
+  let u, x = null;
+  try {
+    [u, x] = await Promise.all([load('in.json'), sub === 'rbi' ? load('in_rbi.json') : sub === 'labour' ? load('in_states.json').catch(() => null) : null]);
+  } catch (e) { root.append(viewHead('Economy'), failed('India data', e)); return; }
+  if (!isCurrent()) return;
+  if (INTRO[sub]) {
+    root.append(viewHead('Economy', INTRO[sub]));
+    if (sub === 'rbi') forecasts(root, u, x, params, setParam); else industries(root, u, params, setParam);
+    return;
+  }
+  const page = pages(u, x)[sub];
+  root.append(viewHead('Economy', page.intro), tileRow(page.tiles));
+  const grids = [];
+  const rc = rangeControl(params, setParam, (x0) => grids.forEach((g) => g.draw(x0)));
+  root.append(controls(rc.node));
+  for (const [title, subtitle, specs] of page.groups) {
+    const g = chartGrid(specs.filter((sp) => sp.series.some((q) => q.points.length)), rc.x0);
+    grids.push(g);
+    root.append(...section(title, subtitle, g.node));
+  }
+  page.after?.(root, params, setParam);
+  const cp = combinePanel(page.groups.flatMap((g) => g[2]), rc.x0, { pick: page.pick });
+  if (cp) { grids.push(cp); root.append(...section('Put them together', 'Any of the series on this page on one chart, to see which moves first and how they line up.', cp.node)); }
+  if (page.note) root.append(note(page.note));
+}

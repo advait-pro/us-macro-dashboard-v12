@@ -181,7 +181,7 @@ async function staleness() {
       if (name === 'laptop-light') {
         report.pages[key].text = info.text;
         for (const { label, value, when } of info.readings) {
-          const L = (r.startsWith('uk-') ? 'uk: ' : '') + label.replace(/\s*\(.*?\)\s*$/, '').toLowerCase(); // UK and US figures share names, not values
+          const L = (/^(uk|in)-/.test(r) ? `${r.slice(0, 2)}: ` : '') + label.replace(/\s*\(.*?\)\s*$/, '').toLowerCase(); // country pages share names, not values
           ((readings[L] ||= {})[`${value} @ ${when || ''}`] ||= []).push(r);
         }
       }

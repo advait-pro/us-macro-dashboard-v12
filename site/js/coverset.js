@@ -106,6 +106,48 @@ export const COVERSET = {
     history: { title: ['Bank Rate and ', 'what borrowers pay'], scene: 'bondladder', seed: 37, sub: 'Policy and market rates, spreads, real yields, mortgages and business loans.' },
   },
   'uk-liquidity': { _: { title: ['Money at the ', 'Bank of England'], scene: 'reservoir', seed: 38, sub: 'Bank reserves, what creates them, the money supply and sterling.' } },
+  'in-economy': {
+    growth: { title: ['How fast India ', 'grows'], scene: 'skyline', seed: 51, sub: 'Real GDP by quarter, what drives it, and factory output.' },
+    industries: { title: ['What India ', 'makes and does'], scene: 'industries', seed: 52, sub: 'Every sector\'s share of the economy, who produces it, and how the mix has shifted.' },
+    services: { title: ['Software sold, ', 'money sent home'], scene: 'banks', seed: 53, sub: 'Services exports and transfers from Indians abroad, which pay for much of the goods gap.' },
+    labour: { title: ['Who is working ', 'in India'], scene: 'commute', seed: 54, sub: 'Unemployment, women and men at work, kinds of work, and pay.' },
+    farms: { title: ['Four months ', 'of rain'], scene: 'river', seed: 55, sub: 'The monsoon, the harvest, grain stocks and food prices.' },
+    inflation: { title: ['What things cost ', 'in India'], scene: 'groceries', seed: 56, sub: 'Consumer and wholesale prices, food, fuel and rent, in villages and cities.' },
+    energy: { title: ['Oil from ', 'somewhere else'], scene: 'tankfarm', seed: 57, sub: 'What India pays for oil, how much it pumps at home, and electricity output.' },
+    rbi: { title: ['Where the Reserve Bank ', 'sees things going'], scene: 'lighthouse', seed: 58, sub: 'Its forecasts for growth and inflation, and how earlier ones turned out.' },
+    housing: { title: ['Homes, loans ', 'and cement'], scene: 'suburb', seed: 59, sub: 'House prices, home loans, bank rates and construction.' },
+    autos: { title: ['Cars, scooters ', 'and the loans behind them'], scene: 'cars', seed: 60, sub: 'Factory output, vehicle loans and prices.' },
+    consumer: { title: ['How Indian households ', 'are doing'], scene: 'market', seed: 61, sub: 'Spending, confidence, loans, and where savings go.' },
+    business: { title: ['What companies ', 'build and borrow'], scene: 'factory', seed: 62, sub: 'Investment, factory output, confidence and bank loans.' },
+    payments: { title: ['Paying ', 'by phone'], scene: 'market', seed: 63, sub: 'UPI, cards, cheques and cash.' },
+  },
+  'in-demographics': {
+    population: { title: ['Who lives ', 'where in India'], scene: 'crowd', seed: 64, sub: 'Population, growth, and villages and cities, across 28 states and 8 territories.' },
+    age: { title: ['A young country, ', 'with smaller families'], scene: 'family', seed: 65, sub: 'Births, children per woman, the age mix and life expectancy.' },
+    income: { title: ['What people ', 'earn and spend'], scene: 'commute', seed: 66, sub: 'Income per person, pay, household spending, poverty and work.' },
+    education: { title: ['School, power ', 'and a clean stove'], scene: 'campus', seed: 67, sub: 'Time in school and the basics at home, state by state.' },
+    industries: { title: ['What people ', 'do for work'], scene: 'industries', seed: 68, sub: 'Jobs by industry in each state, against India as a whole.' },
+  },
+  'in-states': {
+    finances: { title: ['Thirty-one budgets, ', 'one country'], scene: 'ledger', seed: 69, sub: 'What each state collects, spends, borrows and owes.' },
+    gdp: { title: ['Many economies ', 'in one'], scene: 'patchwork', seed: 70, sub: 'Each state\'s share of India\'s output, and how it has moved.' },
+  },
+  'in-fiscal': {
+    budget: { title: ['What the government ', 'borrows'], scene: 'profits', seed: 71, sub: 'Receipts, spending, the deficit and interest, month by month.' },
+    mix: { title: ['Where the money ', 'comes from and goes'], scene: 'ledger', seed: 72, sub: 'Taxes and spending by category over ten years.' },
+    plan: { title: ['The budget ', 'and what happened'], scene: 'blueprint', seed: 73, sub: 'Each year\'s budget against the revised estimate and the outcome.' },
+    debt: { title: ['What India ', 'owes'], scene: 'debttower', seed: 74, sub: 'Central and state debt against GDP, and the cost of interest.' },
+  },
+  'in-external': {
+    bop: { title: ['What flows in and out ', 'of India'], scene: 'globe', seed: 75, sub: 'The current account, how it is financed, and reserves.' },
+    trade: { title: ['Goods in, ', 'goods out'], scene: 'port', seed: 76, sub: 'Goods trade by partner and by product.' },
+  },
+  'in-rates': {
+    yields: { title: ['The government bond curve, ', 'month by month'], scene: 'curveroad', seed: 77, sub: 'What the Indian government pays to borrow, from one year to thirty.' },
+    history: { title: ['The repo rate and ', 'what borrowers pay'], scene: 'bondladder', seed: 78, sub: 'Policy and market rates, spreads, bank rates and lending.' },
+  },
+  'in-liquidity': { _: { title: ['Money at the ', 'Reserve Bank'], scene: 'reservoir', seed: 79, sub: 'Cash parked by banks, what adds to it or drains it, reserves and the rupee.' } },
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
-  'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-liquidity': 'UK · Liquidity' };
+  'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-liquidity': 'UK · Liquidity',
+  'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-liquidity': 'India · Liquidity' };

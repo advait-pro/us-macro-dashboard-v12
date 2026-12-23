@@ -14,12 +14,12 @@ const the = (n) => (/^(United|Euro)/.test(n) ? `the ${n.replace('Euro', 'euro')}
 const Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
 const SHORT = { CH: 'Switz.', KR: 'Korea', ZA: 'S. Africa', GB: 'UK', US: 'US' };
-const HOME = { US: '#econhome', GB: '#uk-home' };
+const HOME = { US: '#econhome', GB: '#uk-home', IN: '#in-home' };
 
 // what the site holds, by the question it answers
 const DOORS = [
   ['What are the world\'s markets doing?', [['#globalmarkets', 'Global markets', 'Stocks, commodities, energy, interest rates and currencies around the world, with quotes through the day'], ['#worldtrade', 'Global trade', 'Who sells what to whom, and the ships that carry it'], ['#outlook', '2027 outlook', 'What the big banks expect next, and how good their past forecasts were']]],
-  ['How does a country\'s economy work?', [['#econhome', 'United States', 'Growth, jobs, prices, the Fed, 50 states, the federal budget, banks and oil'], ['#uk-home', 'United Kingdom', 'Growth, the City, health, energy bills, 12 nations and regions, and the public finances']]],
+  ['How does a country\'s economy work?', [['#econhome', 'United States', 'Growth, jobs, prices, the Fed, 50 states, the federal budget, banks and oil'], ['#uk-home', 'United Kingdom', 'Growth, the City, health, energy bills, 12 nations and regions, and the public finances'], ['#in-home', 'India', 'Growth, services, the monsoon, oil, digital payments, 36 states and territories, and the public finances']]],
   ['New to this?', [['#guide', 'Field guide', 'Plain explanations of the terms, with examples you can move'], ['#overlay', 'Overlay lab', 'Put any two series on one chart and see what leads what']]],
 ];
 

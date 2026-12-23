@@ -8,8 +8,10 @@ const axisName = (x) => (x.right ? `${x.name} (right axis)` : x.name);
 // spec: {title, src, series: [{name, color, points, type, dash, right}], yFmt, y2Fmt, freq, span, tall,
 //        views: [[label, {fields that replace the spec's own}]...] for a switch inside the panel}
 export function chartGrid(specs, x0, cols = 2) {
-  const items = specs.map((s) => {
-    const p = panel(s.title, s.src, { cls: `${s.span ? 'span-2' : ''}${s.hero ? ' hero-chart' : ''}`, chartCls: s.tall ? 'tall' : '' });
+  const cells = specs.reduce((a, s) => a + (s.span ? 2 : 1), 0); // two columns with an odd number of cells: the last chart takes the full row
+  const items = specs.map((s, i) => {
+    const wide = s.span || (cols === 2 && cells % 2 && i === specs.length - 1);
+    const p = panel(s.title, s.src, { cls: `${wide ? 'span-2' : ''}${s.hero ? ' hero-chart' : ''}`, chartCls: s.tall ? 'tall' : '' });
     if ((s.series.length > 1 || s.legend) && !s.noLegendRow) p.head.after(legend(s.legendItems || s.series.filter((x) => !x.noLegend).map((x) => ({ name: axisName(x), color: x.color, dash: x.dash, box: x.type === 'bar' }))));
     const it = { s: s.views?.length ? { ...s, ...s.views[0][1] } : s, p };
     if (s.views?.length > 1) p.body.before(h('div', { class: 'controls' }, control('Show', seg(s.views.map(([label], i) => [i, label]), 0, (i) => { it.s = { ...s, ...s.views[i][1] }; draw(from); }, `Show: ${s.title}`))));
@@ -35,6 +37,8 @@ function pool(specs) {
     const name = s.series.length > 1 ? x.name : s.title;
     out.push({ key, name, chart: s.title, points: x.points, fmt: x.right ? (s.y2Fmt || s.yFmt) : s.yFmt, freq: s.freq });
   }
+  const times = out.reduce((a, o) => ({ ...a, [o.name]: (a[o.name] || 0) + 1 }), {});
+  for (const o of out) if (times[o.name] > 1 && o.name !== o.chart) o.name = `${o.name}: ${o.chart.charAt(0).toLowerCase()}${o.chart.slice(1)}`; // the same name on two charts
   return out;
 }
 

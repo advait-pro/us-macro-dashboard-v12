@@ -194,8 +194,11 @@ export function timeChart(container, cfg) {
     [...container.querySelectorAll('svg')].forEach((s) => s.remove());
     const W = container.clientWidth || 600, H = container.clientHeight || 260;
     const m = { l: 44, r: 12, t: 10, b: 24 };
-    const t0 = x0 ?? Math.min(...all.map((p) => p[0])), t1 = x1 ?? Math.max(...all.map((p) => p[0]));
+    let t0 = x0 ?? Math.min(...all.map((p) => p[0])), t1 = x1 ?? Math.max(...all.map((p) => p[0]));
     const vis = series.map((s) => ({ ...s, pts: s.points.filter((p) => p[0] >= t0 && p[0] <= t1 && p[1] !== null) }));
+    // room for half a bar at each end, so the first and last are not cut
+    const bt = [...new Set(vis.filter((s) => s.type === 'bar').flatMap((s) => s.pts.map((p) => p[0])))].sort((a, b) => a - b);
+    if (bt.length > 1) { const half = Math.min(...bt.slice(1).map((t, i) => t - bt[i])) / 2; t0 = Math.min(t0, bt[0] - half); t1 = Math.max(t1, bt[bt.length - 1] + half); }
     // stacked bars: sum positives and negatives per date
     const stacks = {};
     for (const s of vis) if (s.type === 'bar' && s.stack) for (const [t, v] of s.pts) {

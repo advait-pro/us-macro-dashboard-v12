@@ -49,8 +49,11 @@ export function yoyQ(pts) {
 export const change = (pts) => pts.slice(1).map(([t, v], i) => [t, v - pts[i][1]]);
 
 export function rolling(pts, n, fn = 'sum') {
-  const out = [];
+  const out = [], gaps = pts.slice(1).map((p, i) => p[0] - pts[i][0]).sort((a, b) => a - b), g = (gaps[gaps.length >> 1] || 0) / 864e5;
+  // a sum of 12 months or 4 quarters must cover just that: none is given across a missing month
+  const most = fn === 'sum' && g > 27 && g < 32 ? ((n - 1) * 31 + 3) * 864e5 : fn === 'sum' && g > 88 && g < 93 ? ((n - 1) * 92 + 3) * 864e5 : Infinity;
   for (let i = n - 1; i < pts.length; i++) {
+    if (pts[i][0] - pts[i - n + 1][0] > most) continue;
     const w = pts.slice(i - n + 1, i + 1).map((p) => p[1]);
     out.push([pts[i][0], fn === 'sum' ? w.reduce((a, b) => a + b, 0) : w.reduce((a, b) => a + b, 0) / n]);
   }

@@ -54,7 +54,7 @@ point (an inversion squashed onto a wide right axis doesn't). Use distinct colou
    the caption true of what is drawn.
 5. Plain English, short sentences, no jargon without a gloss.
 6. Spread stories evenly across the 11 tabs: `economy, demographics, states, fiscal, external, rates,
-   liquidity, energy, markets, banking, oilgas`. Target is 100 in all (about 9 per tab).
+   liquidity, energy, markets, banking, oilgas`. Target is 200 in all (about 18 per tab).
 
 ## Case study fields
 

@@ -1135,6 +1135,10 @@ SOURCES = [
     ('UK money and rates', 'Bank of England: Bank Rate, SONIA, gilt yield curves, mortgage, loan and savings rates, credit, money supply, reserves, exchange rates, the Decision Maker Panel, the Inflation Attitudes Survey and Monetary Policy Report projections', 'https://www.bankofengland.co.uk/boeapps/database/'),
     ('UK government', 'HM Treasury public spending analyses, Office for Budget Responsibility forecast database, HM Revenue and Customs, Department for Work and Pensions, Ministry of Housing and the energy department\'s weekly road fuel prices (Open Government Licence)', 'https://www.gov.uk/search/research-and-statistics'),
     ('UK markets and sentiment', 'FTSE 100 and FTSE 250 daily closes from Yahoo Finance (unofficial); consumer confidence from the OECD', 'https://finance.yahoo.com'),
+    ('India statistics', 'Ministry of Statistics and Programme Implementation (MoSPI): national accounts, consumer prices, industrial production, the Periodic Labour Force Survey, the Household Consumption Expenditure Survey, and through it the Census of India, the Sample Registration System, the National Family Health Survey and rainfall from the India Meteorological Department; wholesale prices from the Office of the Economic Adviser', 'https://www.mospi.gov.in'),
+    ('India money, trade and states', 'Reserve Bank of India: Bulletin, Handbook of Statistics on the Indian Economy, Handbook of Statistics on Indian States and policy statements, for interest rates, bank credit, money, payments, reserves, the balance of payments, goods trade by partner and product, crops, state finances and state accounts', 'https://www.rbi.org.in'),
+    ('India government accounts', 'Controller General of Accounts, monthly accounts of the central government; Comptroller and Auditor General of India, monthly accounts of the states; Union Budget figures through the Reserve Bank', 'https://cga.nic.in'),
+    ('India markets and comparisons', 'National Stock Exchange and BSE indexes and the rupee from Yahoo Finance (unofficial); 10-year yield, short rates, house prices and confidence from the OECD; population and life expectancy from the United Nations through the World Bank', 'https://finance.yahoo.com'),
     ('World rates', 'Global markets, Rates: 10-year government bond yields, daily from the US Treasury (via FRED), European Central Bank, Deutsche Bundesbank, Bank of England, Japan\'s Ministry of Finance, Bank of Canada and Reserve Bank of Australia, and monthly from the OECD (via FRED) for France, Italy, Spain, India, South Korea, Switzerland, Sweden, Mexico and South Africa; central bank policy rates, daily, from the Bank for International Settlements, with the euro area from the European Central Bank and the latest decisions added by hand until the BIS has them', 'https://data.bis.org/topics/CBPOL'),
     ('Heatmap', 'Global markets heatmaps: Yahoo Finance daily closes for 75 large US stocks, 30 world stock indexes, the 11 Select Sector SPDR funds (with their volumes), 21 commodity futures and 19 currencies; shares outstanding from each company\'s latest SEC filing (EDGAR); the ICE dollar index; currency turnover from the New York Fed\'s North American FX Committee survey', 'https://www.newyorkfed.org/fxc/volumesurvey'),
     ('History', 'Stories: monthly history since 1990 of the FRED series above, plus the effective fed funds rate, NBER recession dates, Moody\'s Baa spread and the 10-year minus 2-year spread (FRED); the S&P 500 monthly close (Yahoo Finance, unofficial); EIA monthly crude oil production, imports and exports and marketed gas production; each state\'s share of the sum of state GDPs (BEA via FRED, calculated); US share prices since 1957 (OECD via FRED); and real home prices since 1970 (BIS via FRED)', 'https://fred.stlouisfed.org'),
@@ -1308,6 +1312,15 @@ def main():
             uk.build(a.offline)
         except Exception as e:
             log('UK', 'uk.json', 'FAILED', f'{type(e).__name__}: {e}; last files kept')
+    if run('india'):
+        try:
+            import india
+            import india_site
+            done, bad = ([], []) if a.offline else india.refresh()
+            o = india_site.build()
+            C.log('India', 'in.json', 'partial' if bad else 'ok', f"{len(o['series'])} series; refreshed {', '.join(done) or 'nothing'}" + (f"; failed: {', '.join(map(str, bad))[:120]}" if bad else ''))
+        except Exception as e:
+            log('India', 'in.json', 'FAILED', f'{type(e).__name__}: {e}; last files kept')
     if run('industry'):
         gi = GDPIND.build(a.offline)
         if gi:

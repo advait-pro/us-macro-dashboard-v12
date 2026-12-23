@@ -58,6 +58,11 @@ UNCOVERED = [
     ('UK', 'Mortgage and business loan rates over gilts', 'calculated here from Bank of England monthly rates and the monthly average of its daily gilt yields; no agency publishes the gap'),
     ('UK', 'Share of jobs, taxes and spending by nation and region, per person and as % of GDP', 'the Office for National Statistics publishes the amounts, not these shares; that the regions add up to the UK totals is checked'),
     ('UK', 'What each industry added to growth', 'growth times share, an approximation labelled as such on the page'),
+    ('India', 'Population by state', 'state net domestic product over the same per person, both as published; that the states add up to the national figure is checked'),
+    ('India', 'What each sector added to growth', 'growth times share, an approximation labelled as such on the page'),
+    ('India', 'State budget balance, taxes, spending and debt as % of state GDP', 'the inputs are published by the Reserve Bank; it prints the ratios on other GDP estimates, so small gaps are expected'),
+    ('India', 'Net cash parked at the Reserve Bank', 'the sum the Reserve Bank prints for the day, with weekends and holidays before April 2022 left out'),
+    ('India', 'Reserves in months of imports', 'reserves over the average of 12 months of goods imports; the Reserve Bank uses imports on another basis'),
     ('Front page', 'Counts and rankings of countries in the text', 'sorted by code from the IMF and central bank figures shown in the chart next to the text'),
     ('States', 'Budget balance and debt as % of state GDP', 'no agency publishes the ratio by state; tax receipts and state GDP, two of its inputs, are checked'),
 ]
@@ -890,6 +895,70 @@ def world_trade():
     yield world
 
 
+def india():
+    u, st, pub, tr, w = J('in.json'), J('in_states.json'), J('in_public.json'), J('in_trade.json'), J('world.json')
+    S = {k: dict(map(tuple, v)) for k, v in u['series'].items()}
+    imf = lambda k: {y: v for y, v in w['data'][k]['IN'].items() if int(y) < w['year']}  # noqa: E731  (the IMF dates India's financial year by the year it starts)
+    IMF = 'IMF World Economic Outlook, same financial years'
+
+    def fy(k, n):  # {starting year: sum}, full years only
+        out = {}
+        for d, v in (S[k] if isinstance(k, str) else k).items():
+            out.setdefault(str(int(d[:4]) - (d[5:7] < '04')), []).append(v)
+        return {y: sum(v) for y, v in out.items() if len(v) == n}
+    g = fy('GDPR', 4)
+    yield lambda: series('India', 'Real GDP growth, by financial year', {y: (g[y] / g[str(int(y) - 1)] - 1) * 100 for y in g if str(int(y) - 1) in g}, imf('growth'), IMF, 1, 0.4, 'pts', n=5)
+    yield lambda: series('India', 'Consumer price inflation, yearly average', {y: v / 12 for y, v in fy('CPIY', 12).items()}, imf('inflation'), IMF, 1, 0.25, 'pts', n=5)
+    yield lambda: series('India', 'Rupees per dollar, monthly average', S['USDM'], fred('EXINUS', start='2019-01-01'), 'Federal Reserve H.10, via FRED', 1, 0.004, '₹', True, n=36)
+
+    def abroad():
+        usd = {}
+        for d, v in S['USDM'].items():
+            usd.setdefault(d[:4], []).append(v)
+        ca = fy(dict(map(tuple, u['bop']['CA']['n'])), 4)
+        gdp, m = fy('GDPC', 4), fy('USDM', 12)
+        series('India', 'Current account, % of GDP', {y: ca[y] / (gdp[y] / (m[y] / 12)) * 100 for y in ca if y in gdp and y in m}, imf('current'), IMF, 1, 0.3, 'pts', n=5)
+        B = {k: dict(map(tuple, u['bop'][k]['n'])) for k in ('CA', 'CAP', 'EO', 'RES')}
+        series('India', 'Balance of payments: all parts add up to zero', {d: sum(B[k][d] for k in B) for d in B['CA'] if all(d in B[k] for k in B)}, {d: 0 for d in B['CA']}, 'accounting identity', 3, 0.15, '$bn', n=12)
+        for k, ind, n in (('GX', 'TX.VAL.MRCH.CD.WT', 'exports'), ('GM', 'TM.VAL.MRCH.CD.WT', 'imports')):
+            y = {}
+            for d, v in S[k].items():
+                y.setdefault(d[:4], []).append(v)
+            series('India', f'Goods {n}, calendar year', {a: sum(v) for a, v in y.items() if len(v) == 12}, {a: v / 1e9 for a, v in wb(ind, 'IND').items()}, 'World Bank (from the WTO)', 1, 0.04, '$bn', True, n=4)
+            t = {str(int(a[:4])): v / 1000 for a, v in tr['goods'][k[1].lower()]['Total Exports' if k == 'GX' else 'Total Imports'].items()}
+            series('India', f'Goods {n}, months added up to financial years', fy(k, 12), t, 'Reserve Bank Handbook, yearly table', 2, 0.03, '$bn', True, n=4)
+    yield abroad
+
+    def money():
+        series('India', 'Debt of centre and states, % of GDP', {a[:4]: v for a, v in pub['pct']['cdebt'].items()}, imf('debt'), IMF, 1, 5, 'pts', n=3, note='the IMF also counts some borrowing outside the budgets')
+        full = {a: o for a, o in pub['plan'].items() if (o['deficit'].get('at') or '').endswith('-03')}
+        series('India', 'Central deficit, monthly accounts against the budget papers', {a: o['deficit']['run'] for a, o in full.items()}, pub['hist']['deficit'], 'Union Budget, actual figures', 2, 0.03, '₹bn', True, n=5)
+        gd = fy('GDPC', 4)
+        series('India', 'Central deficit, % of GDP', {a[:4]: v / gd[a[:4]] * 100 for a, v in pub['hist']['deficit'].items() if a[:4] in gd}, {a[:4]: v for a, v in pub['pct']['deficit'].items()}, 'Union Budget, published ratio', 2, 0.25, 'pts', n=4)
+        m = fy('FDEF', 12)
+        series('India', 'Central deficit, months added up', m, {a[:4]: o['deficit']['run'] for a, o in full.items()}, 'Controller General of Accounts, running total', 3, 0.5, '₹bn', n=9)
+    yield money
+
+    def parts():
+        W = u['gva']['weight']
+        for y in sorted(W['TRD'])[-4:] + ['2014-15', '2020-21']:
+            add('India', 'Sector shares, summed', sum(W[c].get(y, 0) for c in W if c != 'TOTAL'), 100, 'must be 100', 3, 0.1, '%', y)
+        P = st['t']['pop']
+        y = '2023-24'
+        add('India', 'Population of the states, summed', sum(v.get(y) or 0 for v in P.values()) / 1000, wb('SP.POP.TOTL', 'IND')['2023'] / 1e9, 'United Nations, via the World Bank', 1, 0.03, 'billion', y, rel=True, note='the states\' figures are projections from the 2011 census')
+        G = st['t']['gsdp']
+        gd = fy('GDPC', 4)
+        add('India', 'GDP of the states, summed', sum((v.get('2022-23') or 0) for c, v in G.items() if c != 'IN') / 1e7, gd['2022'] / 1000, 'Ministry of Statistics, national GDP', 2, 0.08, '₹ trillion', '2022-23', rel=True, note='states are on the 2011-12 base, the nation on the 2022-23 one')
+    yield parts
+
+    def homes():
+        o = S['HPIY']
+        b = fred('QINN628BIS', start='2015-01-01')
+        kb = sorted(b)
+        series('India', 'House prices, year over year', o, {d: (b[d] / b[kb[i - 4]] - 1) * 100 for i, d in enumerate(kb) if i >= 4}, 'Bank for International Settlements, via FRED', 2, 0.6, 'pts', n=8)
+    yield homes
+
+
 def united_kingdom():
     u, reg, pub, w = J('uk.json'), J('uk_regions.json'), J('uk_public.json'), J('world.json')
     S = {k: dict(map(tuple, v)) for k, v in u['series'].items()}
@@ -992,7 +1061,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (energy, ()), (world_trade, ()), (united_kingdom, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

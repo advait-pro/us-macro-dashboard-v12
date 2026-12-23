@@ -72,7 +72,7 @@ export function scale(values, cuts, f) {
   const qs = [q(0.2), q(0.4), q(0.6), q(0.8)];
   const idx = (v) => qs.filter((c) => v > c).length;
   return { fill: (v) => `var(--heat-${idx(v)})`, strong: (v) => idx(v) >= 3,
-    legend: [0, 1, 2, 3, 4].map((i) => [`var(--heat-${i})`, i === 0 ? `under ${f(qs[0])}` : i === 4 ? `over ${f(qs[3])}` : `${f(qs[i - 1])} to ${f(qs[i])}`]) };
+    legend: [0, 1, 2, 3, 4].map((i) => [`var(--heat-${i})`, i === 0 ? `under ${f(qs[0])}` : i === 4 ? `over ${f(qs[3])}` : `${f(qs[i - 1])} to ${f(qs[i])}`]).filter(([, l]) => { const [a, b] = l.split(' to '); return a !== b; }) };
 }
 
 export function tileMap(codes, { value, label, fill, strong, selected, onPick, icon }) {
