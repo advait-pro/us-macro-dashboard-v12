@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-23T01:44+00:00 UTC. 279 numbers compared: 151 with an independent source, 121 with the publisher's own figure, 7 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-23T02:36+00:00 UTC. 276 numbers compared: 151 with an independent source, 121 with the publisher's own figure, 4 recalculated. 0 outside tolerance, 1 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,7 @@ None.
 
 ## Not run
 
-None.
+- inventories, crops: URLError: <urlopen error timed out>
 
 ## No outside figure exists
 
@@ -175,9 +175,6 @@ None.
 | Commodities | US crude stocks at month end | 424.3 | 416.392 | m barrels | 202608 | EIA monthly statistics | 2 | ok |
 | Commodities | US gasoline stocks at month end | 212.9 | 219.4411 | m barrels | 202606 | EIA monthly statistics | 2 | ok |
 | Commodities | US distillate stocks at month end | 102.2 | 106.3018 | m barrels | 202605 | EIA monthly statistics | 2 | ok |
-| Commodities | World corn left over at the end of the season | 314965 | 314965.0 | k tonnes | 2019 | USDA PSD, rebuilt from opening stocks, crop, trade and use | 3 | ok |
-| Commodities | World wheat left over at the end of the season | 298612 | 298612.0 | k tonnes | 2019 | USDA PSD, rebuilt from opening stocks, crop, trade and use | 3 | ok |
-| Commodities | World soybeans left over at the end of the season | 95214 | 95214.0 | k tonnes | 2019 | USDA PSD, rebuilt from opening stocks, crop, trade and use | 3 | ok |
 | GDP by industry | Sector shares add up to 100% | 100.2 | 100.0 | % | 1997 | Definition | 3 | ok |
 | GDP by industry | Sector contributions add up to real GDP growth | 3.28 | 3.4 | pts | 2023Q1 | BEA, published real GDP growth | 2 | ok |
 | GDP by industry | Real GDP growth, quarterly | 3.2 | 3.2 | % | 2021Q3 | BEA national accounts (a separate release) | 2 | ok |
@@ -274,8 +271,8 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 121.0 | 126.9 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.9 | 145.3 | $bn | 2026-12-21 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.0107 | 58.18 | $ | 2025-12-22 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.0683 | 62.22 | $ | 2025-12-22 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.0116 | 58.18 | $ | 2025-12-22 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.069 | 62.22 | $ | 2025-12-22 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago | 3.965 | 3.67 | $ | 2025-12-22 | EIA spot price | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5839.1858 | 5814.8569 | $/tonne | 2025-12-22 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |

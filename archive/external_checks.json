@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-23T01:44+00:00",
+"generated": "2026-12-23T02:36+00:00",
 "counts": {
-"checked": 279,
+"checked": 276,
 "independent": 151,
 "published": 121,
-"recalculated": 7,
+"recalculated": 4,
 "review": 0,
-"not_run": 0
+"not_run": 1
 },
 "checks": [
 {
@@ -1898,48 +1898,6 @@
 "note": "Ours is read between two weekly surveys.; worst of 6 dates to 202609"
 },
 {
-"area": "Commodities",
-"name": "World corn left over at the end of the season",
-"ours": 314965,
-"theirs": 314965.0,
-"gap": 0.0,
-"tol": 629.93,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
-"area": "Commodities",
-"name": "World wheat left over at the end of the season",
-"ours": 298612,
-"theirs": 298612.0,
-"gap": 0.0,
-"tol": 597.224,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
-"area": "Commodities",
-"name": "World soybeans left over at the end of the season",
-"ours": 95214,
-"theirs": 95214.0,
-"gap": 0.0,
-"tol": 190.428,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
 "area": "GDP by industry",
 "name": "Sector shares add up to 100%",
 "ours": 100.2,
@@ -3286,9 +3244,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.0107,
+"ours": 58.0116,
 "theirs": 58.18,
-"gap": -0.1693,
+"gap": -0.1684,
 "tol": 6.9816,
 "source": "EIA spot price",
 "level": 1,
@@ -3300,9 +3258,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.0683,
+"ours": 62.069,
 "theirs": 62.22,
-"gap": -0.1517,
+"gap": -0.151,
 "tol": 7.4664,
 "source": "EIA spot price",
 "level": 1,
@@ -3928,7 +3886,13 @@
 "note": "worst of 12 dates to 2024"
 }
 ],
-"not_run": [],
+"not_run": [
+[
+"inventories",
+"crops",
+"URLError: <urlopen error timed out>"
+]
+],
 "uncovered": [
 [
 "Commodities",
