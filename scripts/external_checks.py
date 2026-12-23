@@ -958,6 +958,17 @@ def united_kingdom():
         wt = u['gva']['weight']
         y = max(wt['K'])
         add('UK', 'Industry shares, summed', sum(wt[c].get(y, 0) for c in wt if c != 'TOTAL') / 10, 100, 'must be 100', 3, 0.1, '%', y)
+        # what each industry added to growth (weight the year before times real growth) against growth of the whole
+        ix = {c: {} for c in wt}
+        for c in wt:
+            for d, v in (u['gva']['index'].get(c) or {}).items():
+                ix[c].setdefault(d[:4], []).append(v)
+        avg = {c: {yy_: sum(v) / 4 for yy_, v in b.items() if len(v) == 4} for c, b in ix.items()}
+        gy = max(avg['TOTAL'])
+        for gy in sorted(avg['TOTAL'])[-3:]:
+            pv = str(int(gy) - 1)
+            parts = sum((wt[c].get(pv) or wt[c][y]) / 1000 * (avg[c][gy] / avg[c][pv] - 1) * 100 for c in wt if c not in ('TOTAL', 'T') and gy in avg[c] and pv in avg[c])
+            add('UK', f'Industry contributions to growth, summed, {gy}', parts, (avg['TOTAL'][gy] / avg['TOTAL'][pv] - 1) * 100, 'Office for National Statistics, growth of the whole economy', 3, 0.3, 'pts', gy)
         hp = {d: v for d, v in u['hpi']['price']['UK']}
         hi = {d: v for d, v in u['hpi']['index']['UK']}
         yy = lambda s: {d: (v / s[f'{int(d[:4]) - 1}{d[4:]}'] - 1) * 100 for d, v in s.items() if f'{int(d[:4]) - 1}{d[4:]}' in s}

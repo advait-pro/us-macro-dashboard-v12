@@ -526,6 +526,21 @@ def f_people():
         o = out[BY_GSS[r[0]]]
         o.update(births=num(d['Births']), deaths=num(d['Deaths']), internal=num(d.get('Internal Migration Net')), intl=num(d['International Migration Net']))
     out['asof'] = max(out['UK']['pops'])
+    # the same estimates by five-year age band for every year, from Nomis
+    for r in nomis('NM_2002_1', geography='2092957697,TYPE480', gender=0, c_age='1,3...18,210,201,209,200', measures=20100, date=f"2001-{out['asof']}", select='date_name,geography_code,c_age,obs_value'):
+        c = BY_GSS.get(r['GEOGRAPHY_CODE'])
+        if c and num(r['OBS_VALUE']) is not None:
+            out[c].setdefault('byage', {}).setdefault(r['DATE_NAME'], {})[r['C_AGE']] = num(r['OBS_VALUE'])
+    for c in BY_GSS.values():
+        o = out[c]
+        o['agey'] = {}
+        for y, a in o.pop('byage').items():
+            bands = [a[str(k)] for k in [1] + list(range(3, 19)) + [210]]  # 0-4 to 80-84, then 85 and over
+            if abs(sum(bands) - a['200']) > 5:
+                raise ValueError(f'{c} {y}: age bands add to {sum(bands)}, total is {a["200"]}')
+            o['agey'][y] = {'pop': a['200'], 'u16': a['201'], 'o65': a['209'], 'bands': [round(b) for b in bands]}
+        if abs(o['agey'][out['asof']]['pop'] - o['pop']) > 1:
+            raise ValueError(f'{c}: Nomis and the ONS table give different populations')
     return out
 
 
@@ -629,17 +644,17 @@ def f_poverty():
 def f_nomis():
     out = {}
     for var, k in ((18, 'activity'), (45, 'employment'), (1902, 'degree')):
-        rows = nomis('NM_17_5', geography='TYPE480,2092957697', variable=var, measures=20599, date='latestMINUS16-latest',
+        rows = nomis('NM_17_5', geography='TYPE480,2092957697', variable=var, measures=20599, date='latestMINUS16-latest' if k == 'degree' else 'latestMINUS100-latest',
                      select='date,date_name,geography_name,geography_code,obs_value')
         for r in rows:
             c = BY_GSS.get(r['GEOGRAPHY_CODE'])
             if c and num(r['OBS_VALUE']) is not None:
                 out.setdefault(k, {}).setdefault(c, {})[r['DATE']] = num(r['OBS_VALUE'])
-    for r in nomis('NM_99_1', geography='TYPE480,2092957697', date='latest', sex=8, item=2, pay=7, measures=20100, select='date_name,geography_code,obs_value'):
+    # NM_30_1 counts people where they live; NM_99_1 counts them where they work
+    for r in nomis('NM_30_1', geography='TYPE480,2092957697', date='latestMINUS30-latest', sex=8, item=2, pay=7, measures=20100, select='date_name,geography_code,obs_value'):
         c = BY_GSS.get(r['GEOGRAPHY_CODE'])
-        if c:
-            out.setdefault('pay', {})[c] = num(r['OBS_VALUE'])
-            out['paydate'] = r['DATE_NAME']
+        if c and num(r['OBS_VALUE']) is not None:
+            out.setdefault('pay', {}).setdefault(c, {})[r['DATE_NAME'][:4]] = num(r['OBS_VALUE'])
     return out
 
 
@@ -670,7 +685,7 @@ def f_regfin():
         for k, pat in (('Income tax', r'^Income tax'), ('National insurance', r'^(Compulsory )?(social|national insurance) contributions'), ('VAT', r'^Value added tax'), ('Corporation tax', r'^Corporation tax'), ('Council tax', r'^Council tax')):
             r = next((r for r in R[i:] if re.match(pat, str(r[0] or ''), re.I)), None)
             if r:
-                tax[k] = num(r[len(ys)])
+                tax[k] = {y: num(v) for y, v in zip(ys, r[1:]) if num(v) is not None}
         out[c]['tax'], out[c]['year'] = tax, ys[-1]
     for c, R in sheets(ons_file(base + 'countryandregionalpublicsectorfinancesexpendituretables')):
         i, ys = year_row(R)
@@ -679,7 +694,7 @@ def f_regfin():
             a = str(r[0] or '')
             m = re.match(r'^(\d+)\. (?!of which)(.+)$', a)
             if m:
-                sp[re.sub(r'\s*[\[(].*$', '', m[2])] = num(r[len(ys)])
+                sp[re.sub(r'\s*[\[(].*$', '', m[2])] = {y: num(v) for y, v in zip(ys, r[1:]) if num(v) is not None}
             if a.startswith('Total managed expenditure'):
                 out[c]['spend'] = {y: num(v) for y, v in zip(ys, r[1:]) if num(v) is not None}
                 break
@@ -701,8 +716,12 @@ def f_regjobs():
         keys = list(SECTIONS)[:19]
         cols = [i for i, v in enumerate(head) if v and i > 1][:19]
         # this workbook merges nothing: one column per industry section, A to S, in order
-        r = rows[-1]
-        out[c] = {'asof': re.sub(r'\s*\(.*', '', str(r[0])).strip(), 'jobs': {k: num(r[i]) for k, i in zip(keys, cols)}}
+        lab = lambda r: re.sub(r'\s*\(.*', '', str(r[0])).strip()  # noqa: E731
+        out[c] = {'asof': lab(rows[-1]), 'jobs': {}}
+        for r in rows:
+            if lab(r)[:3] == out[c]['asof'][:3]:  # the latest quarter and the same quarter of every earlier year
+                yy = int(lab(r)[-2:])
+                out[c]['jobs'][str(1900 + yy if yy > 80 else 2000 + yy)] = {k: num(r[i]) for k, i in zip(keys, cols)}
     return out
 
 
@@ -743,6 +762,19 @@ def f_gva():
 
 
 # ---- trade by country ----
+def f_debt():
+    """Debt of households, companies and government, % of GDP, from the Bank for International Settlements."""
+    t = C.http_get('https://stats.bis.org/api/v1/data/WS_TC/Q.GB.H+N+G.A.M.770.A/all?format=csv&startPeriod=1990', headers=PLAIN, timeout=60).decode('utf-8-sig')
+    out = {}
+    for r in csv.DictReader(io.StringIO(t)):
+        if num(r['OBS_VALUE']) is not None:
+            y, q = r['TIME_PERIOD'].split('-Q')
+            out.setdefault({'H': 'DEBTHH', 'N': 'DEBTCO', 'G': 'DEBTGOV'}[r['TC_BORROWERS']], {})[f'{y}-{int(q) * 3 - 2:02d}-01'] = num(r['OBS_VALUE'])
+    if len(out) != 3:
+        raise ValueError(f'expected three sectors, found {list(out)}')
+    return out
+
+
 def f_trade():
     w = book(ons_file(BP + '/datasets/uktradeallcountriesseasonallyadjusted'))
     out = {'names': {}, 'annual': {}, 'monthly': {}}
@@ -840,10 +872,10 @@ def build(offline=False, only=None):
     jobs = {'hpi': (f_hpi, 0.8), 'rti': (f_rti, 0.8), 'cars': (f_cars, 0.8), 'build': (f_build, 0.8), 'housing': (f_housing, 0.8), 'fuel': (f_fuel, 0.8), 'energy': (f_energy, 0.8),
             'surveys': (f_surveys, 0.8), 'conf': (f_conf, 0.8), 'curve': (f_curve, 0), 'people': (f_people, 7), 'flows': (f_flows, 30), 'migration': (f_migration, 7),
             'life': (f_life, 30), 'regmoney': (f_regmoney, 7), 'poverty': (f_poverty, 14), 'nomis': (f_nomis, 3), 'regfin': (f_regfin, 7), 'regjobs': (f_regjobs, 7),
-            'gva': (f_gva, 3), 'trade': (f_trade, 0.8), 'pesa': (f_pesa, 7), 'obr': (f_obr, 3), 'mpr': (f_mpr, 3)}
+            'gva': (f_gva, 3), 'debt': (f_debt, 3), 'trade': (f_trade, 0.8), 'pesa': (f_pesa, 7), 'obr': (f_obr, 3), 'mpr': (f_mpr, 3)}
     with cf.ThreadPoolExecutor(4) as ex:
         D = dict(zip(jobs, ex.map(lambda k: P(k, *jobs[k]), jobs)))
-    for k in ('rti', 'cars', 'build', 'housing', 'fuel', 'energy', 'surveys', 'conf'):
+    for k in ('rti', 'cars', 'build', 'housing', 'fuel', 'energy', 'surveys', 'conf', 'debt'):
         for sid, v in (D[k] or {}).items():
             if sid.isupper():
                 got[sid] = {dt.date.fromisoformat(a): b for a, b in v.items() if b is not None}
@@ -900,13 +932,19 @@ def build(offline=False, only=None):
 
     t = D['trade']
     if t:
-        ma = sorted(t['monthly']['W1']['x'])[-12:]
+        mall = sorted(t['monthly']['W1']['x'])
+        ma, mb = mall[-12:], mall[-24:-12]
         ya = sorted(t['annual']['W1']['x'])[-12:]
         tw = {c: [sum(v['x'].get(m, 0) for m in ma), sum(v.get('m', {}).get(m, 0) for m in ma)] for c, v in t['monthly'].items() if 'x' in v}
         blocs = {c for c, n in t['names'].items() if re.match(r'^(Total|Whole|World|European|EU |Euro|Extra|Non)', n) or re.search(r'\d', c)}
-        top = sorted((c for c in tw if c not in blocs and c != 'W1'), key=lambda c: -sum(tw[c]))[:25]
+        prev = {c: [sum(v['x'].get(m, 0) for m in mb), sum(v.get('m', {}).get(m, 0) for m in mb)] for c, v in t['monthly'].items() if 'x' in v}
+        best = lambda size: sorted((c for c in tw if c not in blocs and c != 'W1'), key=lambda c: -size(c))[:25]  # noqa: E731
+        top = best(lambda c: sum(tw[c]))
+        ann = lambda c, y: sum(t['annual'].get(c, {}).get(k, {}).get(y, 0) for k in 'xm')  # noqa: E731
+        top += sorted({c for y in ya for c in best(lambda c: ann(c, y))} - set(top))
         C.write_json('uk_trade.json', {'generated': out['generated'], 'to': ma[-1], 'from': ma[0], 'names': {c: t['names'][c] for c in top + sorted(blocs)},
                                        'year12': {c: [round(x) for x in tw[c]] for c in top + sorted(blocs) if c in tw}, 'top': top,
+                                       'prev12': {c: [round(x) for x in prev[c]] for c in top + sorted(blocs) if c in prev},
                                        'annual': {c: {y: [round(t['annual'][c]['x'].get(y, 0)), round(t['annual'][c].get('m', {}).get(y, 0))] for y in ya} for c in top + sorted(blocs) if c in t['annual']},
                                        'products': [{'name': n, 'x': iso(recent(S['SITC_' + x.upper()])), 'm': iso(recent(S['SITC_' + m.upper()]))} for n, x, m in SITC]})
     if cur:

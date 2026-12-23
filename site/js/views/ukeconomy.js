@@ -5,7 +5,7 @@ import { load, S, T, yoy, yoyQ, change, rolling, combine, fmt, last } from '../d
 import { viewHead, section, failed, panels, panel, readingCell, note, control, select, table } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
 import { chartGrid, combinePanel } from './grid.js';
-import { barChart, dotRows } from '../bars.js';
+import { barChart } from '../bars.js';
 
 export const SUBS = [
   ['growth', 'Growth'], ['industries', 'GDP by industry'], ['services', 'Services and finance'], ['labour', 'Labour'], ['health', 'Health and work'], ['inflation', 'Inflation'],
@@ -170,7 +170,7 @@ function pages(u, tr) {
           chart('Mortgage rates and the five-year gilt', BOE, 'd', P1, [line('Two-year fix', s('MORT2'), C.accent), line('Five-year fix', s('MORT5')), line('Five-year gilt', s('SPOT5'), C.s3), line('Rate paid on all mortgages', s('MORTALL'), C.ref)], { span: true, tipFmt: pct(2) }),
         ]],
       ],
-      after: (root) => houseTable(root, u),
+      after: (root, params, setParam) => houseTable(root, u, params, setParam),
       note: 'Months of supply of new homes, shown for the US, has no UK equivalent.',
     },
     autos: {
@@ -236,26 +236,39 @@ function pages(u, tr) {
 }
 
 function serviceTable(root, u) {
-  const yr = (p) => (p || []).slice(-4).reduce((a, [, v]) => a + v, 0) / 1000;
-  const rows = (u.services || []).map((x) => ({ n: x.name, x: yr(x.x), m: yr(x.m) })).sort((a, b) => b.x - a.x);
-  const all = yr(u.series.SVSX), end = last(u.series.SVSX)?.[0];
-  const oth = { n: 'Everything else', x: all - rows.reduce((a, r) => a + r.x, 0), m: yr(u.series.SVSM) - rows.reduce((a, r) => a + r.m, 0) };
+  const yr = (p, back = 0) => { const n = (p || []).length - 4 * back; return n < 4 ? null : p.slice(n - 4, n).reduce((a, [, v]) => a + v, 0) / 1000; };
+  const X = u.series.SVSX, Mm = u.series.SVSM, end = last(X)?.[0], ten = fmt.quarter(T(X[X.length - 41][0])), list = u.services || [];
+  const mk = (n, x, m) => ({ n, x: x(0), m: m(0), x1: x(1), m1: m(1), x10: x(10) });
+  const rest = (all, k) => (b) => yr(all, b) - list.reduce((a, r) => a + yr(r[k], b), 0);
+  const rows = list.map((r) => mk(r.name, (b) => yr(r.x, b), (b) => yr(r.m, b))).sort((a, b) => b.x - a.x);
+  rows.push(mk('Everything else', rest(X, 'x'), rest(Mm, 'm')));
   const p = panel(`What the UK sells and buys, four quarters to ${fmt.quarter(T(end))}`, ONS, { cls: 'span-all' });
   p.body.classList.remove('chart');
+  const g = (a, b) => (r) => (r[b] ? `${fmt.signed((r[a] / r[b] - 1) * 100, 0)}%` : 'n/a'), tn = (a, b) => (r) => (r[a] >= r[b] ? 'up' : 'down');
   p.body.append(table([
-    { label: 'Service', get: (r) => r.n }, { label: 'Exports', num: true, get: (r) => gbn(r.x, 1) }, { label: 'Imports', num: true, get: (r) => gbn(r.m, 1) },
-    { label: 'Balance', num: true, tone: (r) => (r.x - r.m >= 0 ? 'pos' : 'neg'), get: (r) => gbn(r.x - r.m, 1) }, { label: 'Share of services exports', num: true, get: (r) => pct(1)((r.x / all) * 100) },
-  ], [...rows, oth]));
-  root.append(...section('By type of service', 'Business services includes consulting, law, accounting, advertising, engineering and research.', panels(1, p.node)));
+    { label: 'Service', get: (r) => r.n }, { label: 'Exports', num: true, get: (r) => gbn(r.x, 1) }, { label: 'On a year', num: true, tone: tn('x', 'x1'), get: g('x', 'x1') }, { label: 'Imports', num: true, get: (r) => gbn(r.m, 1) }, { label: 'On a year', num: true, tone: tn('m', 'm1'), get: g('m', 'm1') },
+    { label: 'Balance', num: true, tone: (r) => (r.x - r.m >= 0 ? 'pos' : 'neg'), get: (r) => gbn(r.x - r.m, 1) }, { label: `Share of exports, ${ten}`, num: true, get: (r) => (r.x10 == null ? 'n/a' : pct(1)((r.x10 / yr(X, 10)) * 100)) }, { label: 'Share of exports, now', num: true, get: (r) => pct(1)((r.x / yr(X)) * 100) },
+  ], rows));
+  root.append(...section('By type of service', 'Business services includes consulting, law, accounting, advertising, engineering and research. Changes are before inflation.', panels(1, p.node)));
 }
 
-function houseTable(root, u) {
+function houseTable(root, u, params, setParam) {
   const names = { LON: 'London', SE: 'South East', EE: 'East of England', SW: 'South West', WM: 'West Midlands', EM: 'East Midlands', NW: 'North West', WAL: 'Wales', YH: 'Yorkshire and the Humber', NI: 'Northern Ireland', SCO: 'Scotland', NE: 'North East' };
-  const rows = Object.keys(names).filter((c) => u.hpi?.price?.[c]).map((c) => { const p = u.hpi.price[c], n = p.length; return { label: names[c], v: p[n - 1][1] / 1000, y: last(u.hpi.change?.[c] || [])?.[1] ?? (p[n - 1][1] / p[n - 13][1] - 1) * 100 }; }).sort((a, b) => b.v - a.v);
+  const at0 = (c, n) => { const p = u.hpi.price[c]; return p[p.length - 1 - n]?.[1] ?? null; };
+  const rows = Object.keys(names).filter((c) => u.hpi?.price?.[c]).map((c) => ({ c, n: names[c], v: at0(c, 0), y: last(u.hpi.change?.[c] || [])?.[1], y5: at0(c, 60) && (at0(c, 0) / at0(c, 60) - 1) * 100, y10: at0(c, 120) && (at0(c, 0) / at0(c, 120) - 1) * 100 })).sort((a, b) => b.v - a.v);
   if (!rows.length) return;
-  const p = panel(`Average house price by nation and region, ${fmt.month(T(last(u.hpi.price.UK)[0]))}`, `${ONS}, HM Land Registry`, { cls: 'span-all' });
-  dotRows(p.body, { rows: rows.map((r) => ({ label: r.label, v: r.v, note: `${r.y >= 0 ? 'up' : 'down'} ${Math.abs(r.y).toFixed(1)}% on a year` })), fmt: (v) => `£${v.toFixed(0)}K`, label: 'House prices by region', refs: [{ v: last(u.hpi.price.UK)[1] / 1000, label: 'UK' }] });
-  root.append(...section('Around the country', 'Northern Ireland is measured once a quarter; its figure is the latest quarter\'s.', panels(1, p.node)));
+  let sel = names[params.get('hr')] ? params.get('hr') : 'LON';
+  const SRC = `${ONS}, HM Land Registry`, p = panel(`Average house price by nation and region, ${fmt.month(T(last(u.hpi.price.UK)[0]))}`, SRC, { cls: 'span-all' }), lv = panel('', SRC), gr = panel('', SRC);
+  p.body.classList.remove('chart');
+  const g = (k) => ({ num: true, tone: (r) => (r[k] >= 0 ? 'up' : 'down'), get: (r) => (r[k] == null ? 'n/a' : `${fmt.signed(r[k])}%`) });
+  const two = (pn, title, series, yFmt, zero) => { pn.head.querySelector('h3').textContent = title; pn.node.querySelector('.legend')?.remove(); pn.head.after(legend(series)); timeChart(pn.body, { series, yFmt, freq: 'm', zero, label: title }); };
+  const draw = () => {
+    p.body.replaceChildren(h('div', { class: 'table-wrap' }, table([{ label: 'Nation or region', get: (r) => r.n }, { label: 'Average price', num: true, get: (r) => gbp(r.v) }, { label: 'On a year', ...g('y') }, { label: 'Over 5 years', ...g('y5') }, { label: 'Over 10 years', ...g('y10') }], rows, { onRow: (r) => { sel = r.c; setParam('hr', r.c); draw(); }, selected: rows.findIndex((r) => r.c === sel) })));
+    two(lv, `${names[sel]}: average house price`, [line(names[sel], pts(u.hpi.price[sel], 1e-3), C.accent), line('United Kingdom', pts(u.hpi.price.UK, 1e-3), C.ref)], (v) => `£${v.toFixed(0)}K`);
+    two(gr, `${names[sel]}: house prices, year over year`, [line(names[sel], pts(u.hpi.change[sel]), C.accent), line('United Kingdom', pts(u.hpi.change.UK), C.ref)], pct(1), true);
+  };
+  root.append(...section('Around the country', 'Select a nation or region to see its history. Northern Ireland is measured once a quarter; its figure is the latest quarter\'s.', panels(2, p.node, lv.node, gr.node)));
+  draw();
 }
 
 // ---- GDP by industry ----
@@ -266,25 +279,39 @@ export const sector = (u, codes, y) => [...codes].reduce((a, c) => a + (u.gva.we
 function industries(root, u, params, setParam) {
   if (!u.gva) { root.append(failed('GDP by industry', new Error('not downloaded yet'))); return; }
   const ys = Object.keys(u.gva.weight.TOTAL).sort(), y1 = ys[ys.length - 1], y0 = ys.includes('2000') ? '2000' : ys[0];
-  const cats = ys.filter((y) => +y >= +y1 - 25 && (+y1 - +y) % 5 === 0);
-  const mix = panel('Share of the economy by sector', `${ONS}, weights in GDP`, { cls: 'span-all', chartCls: 'tall' });
+  const cats = ys;
+  const mix = panel('Share of the economy by sector, each year', `${ONS}, weights in GDP`, { cls: 'span-all', chartCls: 'tall' });
   const sr = GROUPS.map(([n, k], i) => ({ name: n, color: SHADES[i], values: Object.fromEntries(cats.map((y) => [y, sector(u, k, y)])) }));
   mix.head.after(legend(sr.map((x) => ({ name: x.name, color: x.color, box: true }))));
   barChart(mix.body, { cats, series: sr, stacked: true, yFmt: (v) => `${v.toFixed(0)}%`, label: 'Share of the economy by sector' });
   const q = (c, back = 0) => { const e = Object.entries(u.gva.index[c] || {}).sort(); return e[e.length - 1 - back]; };
-  const rows = Object.keys(u.sections).filter((c) => c !== 'T' && u.gva.weight[c]).map((c) => {
-    const now = q(c), was = q(c, 4), w1 = u.gva.weight[c][y1] / 10, w0 = u.gva.weight[c][y0] / 10, g = (now[1] / was[1] - 1) * 100;
-    return { c, n: u.sections[c], w1, w0, g, add: (g * w1) / 100 };
+  let base = ys.includes(params.get('b')) ? params.get('b') : y0;
+  const mkRows = () => Object.keys(u.sections).filter((c) => c !== 'T' && u.gva.weight[c]).map((c) => {
+    const now = q(c), was = q(c, 4), old = q(c, 40), w1 = u.gva.weight[c][y1] / 10, w0 = u.gva.weight[c][base] / 10, g = (now[1] / was[1] - 1) * 100;
+    return { c, n: u.sections[c], w1, w0, g, g10: old ? ((now[1] / old[1]) ** 0.1 - 1) * 100 : null, add: (g * w1) / 100 };
   }).sort((a, b) => b.w1 - a.w1);
+  const rows = mkRows();
   const tb = panel(`Every industry: size and growth, ${fmt.quarter(T(q('TOTAL')[0]))}`, ONS, { cls: 'span-all' });
   tb.body.classList.remove('chart');
-  tb.body.append(table([
-    { label: 'Industry', get: (r) => r.n }, { label: `Share, ${y1}`, num: true, get: (r) => pct(1)(r.w1) }, { label: `Share, ${y0}`, num: true, get: (r) => pct(1)(r.w0) },
+  const drawTable = () => tb.body.replaceChildren(table([
+    { label: 'Industry', get: (r) => r.n }, { label: `Share, ${y1}`, num: true, get: (r) => pct(1)(r.w1) }, { label: `Share, ${base}`, num: true, get: (r) => pct(1)(r.w0) },
     { label: 'Change', num: true, tone: (r) => (r.w1 >= r.w0 ? 'up' : 'down'), get: (r) => `${fmt.signed(r.w1 - r.w0)} pts` },
     { label: 'Real growth on a year', num: true, tone: (r) => (r.g >= 0 ? 'pos' : 'neg'), get: (r) => `${fmt.signed(r.g)}%` },
+    { label: 'A year, last ten years', num: true, tone: (r) => (r.g10 >= 0 ? 'pos' : 'neg'), get: (r) => (r.g10 == null ? 'n/a' : `${fmt.signed(r.g10)}%`) },
     { label: 'Added to growth', num: true, get: (r) => `${fmt.signed(r.add, 2)} pts` },
-  ], rows));
-  root.append(panels(1, mix.node), ...section('Side by side', 'Growth is the latest quarter against a year before, after inflation. Added to growth is that rate times the industry\'s share, so it adds up to about the growth of the whole economy.', panels(1, tb.node)));
+  ], mkRows()));
+  drawTable();
+  // what each group of industries added to growth, year by year: its share the year before times its real growth
+  const yavg = (c, y) => { const v = Object.entries(u.gva.index[c] || {}).filter(([d]) => d.slice(0, 4) === y).map(([, x]) => x); return v.length === 4 ? v.reduce((a, b) => a + b, 0) / 4 : null; };
+  const cy = Object.keys(u.gva.index.TOTAL).map((d) => d.slice(0, 4)).filter((y, i, a) => a.indexOf(y) === i && yavg('TOTAL', y) && yavg('TOTAL', String(+y - 1)));
+  const wOf = (c, y) => u.gva.weight[c]?.[y] ?? u.gva.weight[c]?.[y1] ?? 0;
+  const addOf = (codes, y) => [...codes].reduce((a, c) => { const n = yavg(c, y), o = yavg(c, String(+y - 1)); return n && o ? a + (wOf(c, String(+y - 1)) / 1000) * (n / o - 1) * 100 : a; }, 0);
+  const cp = panel('What each sector added to growth, percentage points a year', `${ONS}, calculated from shares and real growth`, { cls: 'span-all', chartCls: 'tall' });
+  const cs = [...GROUPS.map(([n, k], i) => line(n, cy.map((y) => [Date.UTC(+y, 6, 1), addOf(k, y)]), SHADES[i], { type: 'bar', stack: true })), line('Whole economy', cy.map((y) => [Date.UTC(+y, 6, 1), (yavg('TOTAL', y) / yavg('TOTAL', String(+y - 1)) - 1) * 100]), 'var(--color-ink-2)')];
+  cp.head.after(legend(cs.map((x, i) => ({ name: x.name, color: x.color, box: i < GROUPS.length }))));
+  timeChart(cp.body, { series: cs, yFmt: pct(1), tipFmt: pct(2), freq: 'y', label: 'Contributions to growth' });
+  const cmp = controls(control('Compare shares with', select(ys.slice(0, -1).reverse().map((y) => [y, y]), base, (v) => { base = v; setParam('b', v); drawTable(); }, 'Compare shares with')));
+  root.append(panels(1, mix.node), h('div', { style: 'height:var(--space-md)' }), panels(1, cp.node), ...section('Side by side', 'Growth is the latest quarter against a year before, after inflation. Added to growth is that rate times the industry\'s share, so it adds up to about the growth of the whole economy.', cmp, panels(1, tb.node)));
   // any industry over time
   let ind = u.sections[params.get('ind')] ? params.get('ind') : 'K';
   const one = panel('', ONS), sh = panel('', ONS);
@@ -298,7 +325,7 @@ function industries(root, u, params, setParam) {
     chartInto(sh.body, [line(u.sections[ind], Object.entries(u.gva.weight[ind]).sort().map(([y, v]) => [Date.UTC(+y, 0, 1), v / 10]))], pct(1), 'y', undefined);
   };
   root.append(...section('Any industry over time', '', controls(control('Industry', select(rows.map((r) => [r.c, r.n]), ind, (v) => { ind = v; setParam('ind', v); draw(); }, 'Industry')), rc.node), panels(2, one.node, sh.node)),
-    note('Shares are the weights the Office for National Statistics gives each industry when it adds up GDP; they are measured a year or two after growth is. Real estate includes the rent owners would pay for their own homes, which is most of it.'));
+    note('What each sector added is its share of the economy the year before times its real growth, so the parts add up to nearly, not exactly, the growth of the whole. Shares are the weights the Office for National Statistics gives each industry when it adds up GDP; they are measured a year or two after growth is. Real estate includes the rent owners would pay for their own homes, which is most of it.'));
   draw();
 }
 
@@ -372,7 +399,7 @@ export async function render(root, params, { setParam, sub, isCurrent }) {
     grids.push(g);
     root.append(...section(title, subtitle, g.node));
   }
-  page.after?.(root);
+  page.after?.(root, params, setParam);
   const cp = combinePanel(page.groups.flatMap((g) => g[2]), rc.x0, { pick: page.pick });
   if (cp) { grids.push(cp); root.append(...section('Put them together', 'Any of the series on this page on one chart, to see which moves first and how they line up.', cp.node)); }
   if (page.note) root.append(note(page.note));

@@ -99,7 +99,7 @@ export const fmt = {
   usd: (v, d = 2) => (v === null || v === undefined ? 'n/a' : `${v < 0 ? '−' : ''}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`),
   bn: (v, d = 0) => (v === null || v === undefined ? 'n/a' : `${v < 0 ? '−' : ''}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}B`),
   tn: (v, d = 2) => (v === null || v === undefined ? 'n/a' : `${v < 0 ? '−' : ''}$${Math.abs(v).toFixed(d)}T`),
-  signed: (v, d = 1) => (v === null || v === undefined ? 'n/a' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`),
+  signed: (v, d = 1) => (v === null || v === undefined ? 'n/a' : `${Number(v.toFixed(d)) > 0 ? '+' : Number(v.toFixed(d)) < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`),
   date: (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }),
   month: (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }),
   quarter: (t) => { const d = new Date(t); return `Q${Math.floor(d.getUTCMonth() / 3) + 1} ${d.getUTCFullYear()}`; },
