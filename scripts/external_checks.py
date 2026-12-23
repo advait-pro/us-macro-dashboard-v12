@@ -716,13 +716,29 @@ def markets():
     def commodities():
         X = {x['symbol']: x for x in H['commodities']['items']}
         now = C.now_utc().date().isoformat()
-        for sym, sid, nm in (('CL=F', 'DCOILWTICO', 'WTI crude'), ('BZ=F', 'DCOILBRENTEU', 'Brent crude'), ('NG=F', 'DHHNGSP', 'Natural gas')):
+        for sym, sid, nm in (('CL=F', 'DCOILWTICO', 'WTI crude'), ('BZ=F', 'DCOILBRENTEU', 'Brent crude')):
             x = X.get(sym)
             if x and x.get('y1') is not None:
                 th = {d: v for d, v in J('macro.json')['series'][sid]}
                 day = x['y1_from']
                 add('Global markets', f'{nm}: price a year ago', x['px'] / (1 + x['y1'] / 100), th.get(day), 'EIA spot price', 1, 0.12, '$', day, True, note=f'futures against spot; {now}')
     yield commodities
+
+    def natural_gas():
+        # Spot gas can sit far from futures for weeks (cold snaps, holidays), so a day's futures price is not
+        # comparable with a day's spot price. The IMF's monthly US price follows futures: compare month with month.
+        x = next((i for i in H['commodities']['items'] if i['symbol'] == 'NG=F'), None)
+        if x and x.get('y1') is not None:
+            import heatmaps
+            day, base = x['y1_from'], x['px'] / (1 + x['y1'] / 100)
+            pts = dict(heatmaps.closes('NG=F'))
+            month = [v for d, v in pts.items() if d[:7] == day[:7]]
+            if abs(base / pts.get(day, 1e9) - 1) > 0.005:  # the page's figure must be the futures price of that day
+                month = [base]
+            th = {str(d)[:7]: v for d, v in dict(fred('PNGASUSUSDM')).items()}
+            add('Global markets', 'Natural gas: price a year ago, average of that month', sum(month) / len(month), th.get(day[:7]), 'IMF monthly average US gas price (PNGASUSUSDM)', 1, 0.05, '$', day[:7], True,
+                note='front-month futures in both; the page shows the price on ' + day)
+    yield natural_gas
 
     def cocoa():
         x = next((i for i in H['commodities']['items'] if i['symbol'] == 'CC=F'), None)
