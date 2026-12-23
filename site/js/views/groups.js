@@ -29,9 +29,9 @@ async function shared(names) {
   return { m, f, live, pick: Object.fromEntries(names.map((n) => [n, all[n]])) };
 }
 
-function page(root, { title, intro, scene, kicker, head, sub }) {
+function page(root, { title, intro, scene, kicker, head, sub, seed }) {
   const hd = viewHead(title, intro);
-  root.append(hd, cover({ kicker, title: head, sub, scene, seed: title.length * 7 + 3 }));
+  root.append(hd, cover({ kicker, title: head, sub, scene, seed: seed ?? title.length * 7 + 3 }));
 }
 
 function liveRow(root, ctx, live, keys) {
@@ -77,7 +77,7 @@ export const econhome = { async render(root) {
   const [{ m, f, pick }, g, demo, st, tr, hh] = await Promise.all([shared(['Growth', 'Jobs', 'Inflation', 'The Fed', 'Under the radar', 'Washington']),
     get('gdp_industry.json'), get('demo.json'), get('states.json'), get('trade.json'), get('households.json')]);
   const gdp = S(m, 'GDPC1'), gy = last(yoyQ(gdp)), u = last(S(m, 'UNRATE'));
-  page(root, { title: 'The US economy', intro: 'Growth, jobs, prices, the Fed, people, states, the federal budget and trade: one line of the story from each page.', scene: 'economy', kicker: 'Economy · Overview',
+  page(root, { title: 'Economy overview', seed: 101, intro: 'Growth, jobs, prices, the Fed, people, states, the federal budget and trade: one line of the story from each page.', scene: 'economy', kicker: 'US · Economy overview',
     head: ['The economy, ', 'from end to end'], sub: `Real GDP ${gy[1] >= 0 ? 'grew' : 'fell'} ${pc(Math.abs(gy[1]))} on a year and unemployment is ${pc(u[1])}. Scroll for the story, written from the latest data.` });
   const chs = write([pick.Growth, () => g && makes(g), pick.Jobs, pick.Inflation, pick['The Fed'],
     () => { // households
@@ -138,7 +138,7 @@ export const econhome = { async render(root) {
 export const usmarkets = { async render(root, params, ctx) {
   const [{ m, live, pick }, mk, sm] = await Promise.all([shared(['Bonds', 'The Fed', 'Money', 'Energy']), get('markets.json'), get('sector_mix.json')]);
   const y10 = tenYear(m, live), spx = live?.quotes?.spx?.price;
-  page(root, { title: 'US markets', intro: 'Bonds, credit, the Fed, money, stocks and energy: what each market is saying, and why it matters.', scene: 'curveroad', kicker: 'US markets · Overview',
+  page(root, { title: 'Market overview', seed: 73, intro: 'US bonds, credit, the Fed, money, stocks and energy: what each market is saying, and why it matters.', scene: 'curveroad', kicker: 'US · Market overview',
     head: ['What US markets ', 'are saying'], sub: `The 10-year Treasury yields ${pc(y10, 2)}${spx ? ` and the S&P 500 is at ${fmt.num(spx)}` : ''}. Scroll for the story, written from the latest data.` });
   liveRow(root, ctx, live, ['spx', 'ndx', 'vix', 'ust10y', 'ust5y', 'dxy', 'wti', 'ng']);
   renderScroll(root, write([pick.Bonds,
@@ -153,7 +153,7 @@ export const usmarkets = { async render(root, params, ctx) {
     },
     pick['The Fed'], pick.Money,
     () => stocks(mk, m), () => sm && value(sm), pick.Energy]));
-  root.append(...pageCards([['#rates', 'Rates and credit', 'Treasury yields, the curve, spreads and the policy rate'], ['#liquidity', 'Liquidity', 'The Fed\'s balance sheet, Treasury cash and money funds'], ['#energy', 'Energy', 'Spot prices, futures curves and energy flows'],
+  root.append(...pageCards([['#rates', 'Rates and credit', 'Treasury yields, the curve, spreads and the policy rate'], ['#liquidity', 'Liquidity', 'The Fed\'s balance sheet, Treasury cash and money funds'], ['#energyflows', 'Energy flows', 'Where US energy comes from and where it goes'],
     ['#markets?s=equities', 'Equities', 'Heatmap of the largest US stocks and the 11 sectors'], ['#markets?s=sectormix', 'US sector mix', 'Market value, revenue and profit by sector since 2015']]));
 } };
 
@@ -219,7 +219,7 @@ export const globalmarkets = { async render(root, params, ctx) {
       return { kicker: 'Oil trade', title: `${N[im[0][0]]} buys ${pc((im[0][1] / C[y].total) * 100, 0)} of the crude that crosses borders`, body: [`In ${y}, ${list(ex.slice(0, 3).map(([c]) => N[c]))} sold the most crude; ${list(im.slice(0, 3).map(([c]) => N[c]))} bought the most.`, 'The map shows every large flow, year by year.'],
         link: ['#worldtrade', 'Global trade'], chartTitle: 'Crude oil bought from abroad, million tonnes', chart: { freq: 'y', zero: true, yFmt: (v) => v.toFixed(0), tipFmt: (v) => `${v.toFixed(0)} Mt`, series: im.slice(0, 4).map(([c], i) => ({ name: N[c], color: cols[i], points: ys.map((q) => [Date.UTC(+q, 6, 1), C[q].imports[c] || 0]) })) } }; }]));
   root.append(...pageCards([['#markets?s=equities', 'Equities', 'Heatmap of the largest US stocks and the 11 sectors'], ['#markets?s=sectormix', 'US sector mix', 'Market value, revenue and profit by sector since 2015'], ['#markets?s=world', 'World indexes', 'Thirty stock indexes on one map'],
-    ['#markets?s=commodities', 'Commodities', 'Energy, metals and farm futures'], ['#markets?s=rates', 'Rates', '10-year yields and policy rates around the world'], ['#markets?s=forex', 'Forex', 'The dollar index, USD/INR and 19 currencies'], ['#worldtrade', 'Global trade', 'Oil and gas flows on a map, and goods trade for 70 countries']]));
+    ['#markets?s=commodities', 'Commodities', 'Energy, metals and farm futures'], ['#energy', 'Energy', 'Live and spot prices, futures curves and stories'], ['#markets?s=rates', 'Rates', '10-year yields and policy rates around the world'], ['#markets?s=forex', 'Forex', 'The dollar index, USD/INR and 19 currencies'], ['#worldtrade', 'Global trade', 'Oil and gas flows on a map, and goods trade for 70 countries']]));
 } };
 
 // ---------------------------------------------------------------- Industries
@@ -299,7 +299,7 @@ export const industries = {
     const it = INDUSTRIES.find((x) => x.id === sub);
     if (it) {
       const d = await it.load();
-      page(root, { title: 'Industries', intro: `${it.name}: the main points, each with a link to the full page.`, scene: it.scene, kicker: `Industries · ${it.name}`, head: it.head, sub: it.sub(d) });
+      page(root, { title: 'Industry overview', seed: 73, intro: `${it.name}: the main points, each with a link to the full page.`, scene: it.scene, kicker: `US · Industry overview · ${it.name}`, head: it.head, sub: it.sub(d) });
       let chs = [];
       try { chs = it.write(d).filter(Boolean); } catch (e) { console.error(e); root.append(failed(it.name, e)); }
       if (chs.length) renderScroll(root, chs);
@@ -310,7 +310,7 @@ export const industries = {
     const { an, n, rows, list: L } = sectorsOf(g), y1 = an.periods[n], by = L.slice().sort((a, b) => b.va - a.va);
     const cagr = (r, k) => { let x = 1; for (let i = n - k + 1; i <= n; i++) x *= 1 + r.growth[i] / 100; return (x ** (1 / k) - 1) * 100; };
     const real = rows.filter((r) => r.line < 89).map((r) => ({ r, g1: r.growth[n], g10: cagr(r, 10) })), hot = real.slice().sort((a, b) => b.g1 - a.g1), long = real.slice().sort((a, b) => b.g10 - a.g10);
-    page(root, { title: 'Industries', intro: 'Every US industry side by side, then a closer read of the ones built out so far. More are on the way.', scene: 'industries', kicker: 'Industries · Overview',
+    page(root, { title: 'Industry overview', seed: 73, intro: 'Every US industry side by side, then a closer read of the ones built out so far. More are on the way.', scene: 'industries', kicker: 'US · Industry overview',
       head: ['Every industry, ', 'side by side'], sub: `${by[0].name} is the largest at ${pc(by[0].share)} of GDP; ${lc(shortIndustry(hot[0].r.name))} grew fastest in ${y1} (${sg(hot[0].g1)} after inflation).` });
     const nice = (x) => shortIndustry(x.r.name);
     renderScroll(root, write([() => makes(g),

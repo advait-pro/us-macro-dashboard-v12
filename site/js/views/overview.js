@@ -13,10 +13,10 @@ const LIVE = [
 ];
 // the overview of each section on the left-hand menu
 export const OVERVIEWS = [
-  ['econhome', 'Economy', 'Growth, jobs, prices, people, states, budget and trade'],
-  ['usmarkets', 'US markets', 'Bonds, credit, liquidity, stocks and energy'],
-  ['globalmarkets', 'Global markets', 'World stocks, sectors, commodities, rates and currencies'],
-  ['industries', 'Industries', 'Every industry side by side, then banking and oil and gas'],
+  ['econhome', 'Economy overview', 'US growth, jobs, prices, people, states, budget and trade'],
+  ['usmarkets', 'Market overview', 'US bonds, credit, liquidity, stocks and energy'],
+  ['industries', 'Industry overview', 'Every US industry side by side, then banking and oil and gas'],
+  ['globalmarkets', 'Global markets', 'World stocks, commodities, energy, rates and currencies'],
 ];
 // where each quote's history is charted: a reading links to that sub-tab
 const CHART_OF = {

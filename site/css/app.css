@@ -809,3 +809,10 @@ svg .band.chapter.active { opacity: .16; }
 .spark-cell svg { width: 100%; height: 100%; }
 .spark-cell { width: 130px; height: 26px; }
 @media (max-width: 40rem) { .sm-jumps { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(-1 * var(--space-md)); scrollbar-width: none; } .sm-jumps .chip { flex: none; } .shipmap { height: 440px; } .sm-time { flex-wrap: wrap; } .sm-time input { flex-basis: 100%; order: 3; } .sm-find { min-width: 0; width: 100%; } }
+
+/* main tabs on the menu that fold: US, Global markets */
+.sidebar .nav-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 40px; padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-ink); font: inherit; font-size: var(--text-sm); font-weight: 650; text-align: left; cursor: pointer; }
+.sidebar .nav-toggle:hover { background: var(--color-paper-2); }
+.sidebar .nav-toggle::after { content: ''; width: 6px; height: 6px; margin-right: 3px; border-right: 1.5px solid var(--color-muted); border-bottom: 1.5px solid var(--color-muted); transform: rotate(45deg) translate(-2px, -2px); transition: transform var(--dur-micro) var(--ease-out); }
+.sidebar .nav-toggle[aria-expanded="false"]::after { transform: rotate(-45deg); }
+.sidebar .nav-main ol[hidden] { display: none; }

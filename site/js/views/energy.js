@@ -8,13 +8,17 @@ import { liveCells } from './overview.js';
 
 const MARKETS = [['wti', 'WTI crude'], ['brent', 'Brent crude'], ['ng', 'Henry Hub gas']];
 
-export const SUBS = [['prices', 'Live and spot prices'], ['curves', 'Futures curves'], ['flows', 'Energy flows']];
+export const SUBS = [['prices', 'Live and spot prices'], ['curves', 'Futures curves']];
+
+// where US energy comes from and goes: a page of its own under US
+export const energyflows = { render: (root, params, ctx) => render(root, params, { ...ctx, sub: 'flows' }) };
 
 export async function render(root, params, ctx) {
   const { setParam, sub } = ctx;
   const sink = document.createElement('div');
   const R = (id) => (sub === id ? root : sink);
-  const eh = viewHead('Energy', 'Crude and gas prices through the day, the futures curve on any date, ten years of spot prices, and where US energy comes from and goes.');
+  const eh = sub === 'flows' ? viewHead('Energy flows', 'Where US energy comes from and where it goes, by fuel and by use.')
+    : viewHead('Energy', 'Crude and gas prices through the day, the futures curve on any date, and ten years of spot prices.');
   // the industry behind the prices lives in Oil and gas; point to the sub-tab that matches this one
   const og = { prices: ['markets', 'Markets'], curves: ['markets', 'Markets'], flows: ['trade', 'LNG and trade'] }[sub] || ['snapshot', 'the industry'];
   eh.querySelector('p')?.append(' For basins, wells, pipelines, refineries and LNG terminals, see ', h('a', { href: '#oilgas?s=snapshot' }, 'Oil and gas'), ...(og[0] !== 'snapshot' ? [', or go straight to its ', h('a', { href: `#oilgas?s=${og[0]}` }, og[1]), ' tab'] : []), '.');

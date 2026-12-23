@@ -21,7 +21,9 @@ export const COVERSET = {
   energy: {
     prices: { title: ['What energy ', 'costs today'], scene: 'pump', sub: 'Crude, gas and gasoline prices through the day, and ten years of spot prices.' },
     curves: { title: ['Where prices ', 'are headed'], scene: 'power', sub: 'The futures curve on any date: what markets pay today for energy delivered later.' },
-    flows: { title: ['Where energy ', 'comes from and goes'], scene: 'windsolar', sub: 'US energy from source to use: produced at home or imported, and used in homes, industry, transport and power.' },
+  },
+  energyflows: {
+    _: { title: ['Where energy ', 'comes from and goes'], scene: 'windsolar', seed: 38, sub: 'US energy from source to use: produced at home or imported, and used in homes, industry, transport and power.' },
   },
   rates: {
     yields: { title: ['The price of ', 'money'], scene: 'curveroad', sub: 'Treasury yields through the day and the shape of the curve, from three months to thirty years.' },
@@ -65,4 +67,4 @@ export const COVERSET = {
     scorecard: { title: ['Who got it ', 'right'], scene: 'ledger', sub: 'Ten years of forecasts for growth, inflation, rates, stocks, gold and oil, marked against what happened.' },
   },
 };
-export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook' };
+export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook' };

@@ -8,6 +8,7 @@ import * as fiscal from './views/fiscal.js';
 import * as states from './views/states.js';
 import * as demographics from './views/demographics.js';
 import * as energy from './views/energy.js';
+import { energyflows } from './views/energy.js';
 import * as rates from './views/rates.js';
 import * as liquidity from './views/liquidity.js';
 import * as external from './views/external.js';
@@ -25,7 +26,7 @@ import { STORY_TABS, TAB_NAMES, renderStories } from './stories.js';
 import { COVERSET, COVER_KICKER } from './coverset.js';
 
 const FLUID = new Set(['banking']); // trial of the smoother, more presented layout
-const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, rates, liquidity, markets, worldtrade, external, banking, oilgas, overlay, guide, sources };
+const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, energyflows, rates, liquidity, markets, worldtrade, external, banking, oilgas, overlay, guide, sources };
 const main = document.getElementById('main');
 
 // ---- URL state: #view?key=value&key=value ----
@@ -43,6 +44,8 @@ export function setParam(key, value) {
 
 let renderToken = 0;
 async function route() {
+  // energy flows moved from the Energy tabs to a page of its own: old links still work
+  if (location.hash.startsWith('#energy?') && getState().params.get('s') === 'flows') history.replaceState(null, '', location.hash.replace('#energy?', '#energyflows?').replace(/([?&])s=flows&?/, '$1').replace(/[?&]$/, ''));
   const { view, params } = getState();
   const token = ++renderToken;
   document.querySelectorAll('.sidebar a').forEach((a) => {
@@ -52,6 +55,9 @@ async function route() {
     const cur = hv === view && (!hq || subOf(hq) === (params.get('s') || VIEWS[view]?.SUBS?.[0]?.[0]));
     if (cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+  // a folded main tab opens when the page inside it is the one on show
+  const inside = document.querySelector('.sidebar [aria-current]')?.closest('.nav-main');
+  if (inside) fold(inside, true);
   document.getElementById('sidebar').dataset.open = 'false';
   document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
   const mod = VIEWS[view];
@@ -233,6 +239,13 @@ const subscribe = (() => {
   setTimeout(auto, 45000);
   return { open };
 })();
+
+// ---- main tabs on the menu (US, Global markets) fold away ----
+function fold(li, open) {
+  li.querySelector('.nav-toggle').setAttribute('aria-expanded', String(open));
+  li.querySelector('ol').hidden = !open;
+}
+document.querySelectorAll('.nav-main').forEach((li) => li.querySelector('.nav-toggle').addEventListener('click', (e) => fold(li, e.currentTarget.getAttribute('aria-expanded') !== 'true')));
 
 // ---- menu on small screens ----
 function menu() {
