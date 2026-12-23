@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-23T21:51+00:00",
+"generated": "2026-12-23T22:20+00:00",
 "counts": {
-"checked": 310,
-"independent": 160,
-"published": 126,
-"recalculated": 24,
+"checked": 348,
+"independent": 181,
+"published": 131,
+"recalculated": 36,
 "review": 0,
-"not_run": 18
+"not_run": 0
 },
 "checks": [
 {
@@ -357,7 +357,7 @@
 "status": "ok",
 "asof": "2023-09-12",
 "unit": "pts",
-"note": "worst of 1000 dates to 2026-12-22"
+"note": "worst of 1000 dates to 2026-12-23"
 },
 {
 "area": "Rates",
@@ -371,7 +371,7 @@
 "status": "ok",
 "asof": "2023-08-14",
 "unit": "pts",
-"note": "worst of 1000 dates to 2026-12-22"
+"note": "worst of 1000 dates to 2026-12-23"
 },
 {
 "area": "Rates",
@@ -652,6 +652,20 @@
 "asof": "2017",
 "unit": "%",
 "note": "the World Bank covers listed companies including financials; worst of 5 dates to 2020"
+},
+{
+"area": "Trade",
+"name": "Current account, % of GDP, yearly",
+"ours": -4.075,
+"theirs": -4.0912,
+"gap": 0.0162,
+"tol": 0.2,
+"source": "World Bank",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "%",
+"note": "worst of 8 dates to 2025"
 },
 {
 "area": "Trade",
@@ -1058,6 +1072,118 @@
 "asof": "CA 2021",
 "unit": "$bn",
 "note": "worst of 100 dates to WA 2024"
+},
+{
+"area": "Demographics",
+"name": "Population growth",
+"ours": 0.35,
+"theirs": 0.4085,
+"gap": -0.0585,
+"tol": 0.35,
+"source": "World Bank (SP.POP.GROW, from UN estimates)",
+"level": 1,
+"status": "ok",
+"asof": "2020",
+"unit": "%",
+"note": "worst of 8 dates to 2025"
+},
+{
+"area": "Demographics",
+"name": "Share aged 65 and over",
+"ours": 17.36,
+"theirs": 16.4738,
+"gap": 0.8862,
+"tol": 1.2,
+"source": "World Bank (SP.POP.65UP.TO.ZS, from UN estimates)",
+"level": 1,
+"status": "ok",
+"asof": "2021",
+"unit": "%",
+"note": "Census raised its count of older people in its 2025 release; the UN figures predate that; worst of 8 dates to 2025"
+},
+{
+"area": "Demographics",
+"name": "Share under 15",
+"ours": 17.29,
+"theirs": 17.099,
+"gap": 0.191,
+"tol": 0.8,
+"source": "World Bank (SP.POP.0014.TO.ZS, from UN estimates)",
+"level": 1,
+"status": "ok",
+"asof": "2025",
+"unit": "%",
+"note": "worst of 8 dates to 2025"
+},
+{
+"area": "Demographics",
+"name": "Working-age share",
+"ours": 64.5,
+"theirs": 65.3801,
+"gap": -0.8801,
+"tol": 1.0,
+"source": "World Bank (SP.POP.1564.TO.ZS, from UN estimates)",
+"level": 1,
+"status": "ok",
+"asof": "2021",
+"unit": "%",
+"note": "worst of 8 dates to 2025"
+},
+{
+"area": "Demographics",
+"name": "People 65+ per 100 of working age",
+"ours": 26.9,
+"theirs": 25.1969,
+"gap": 1.7031,
+"tol": 2.0,
+"source": "World Bank (SP.POP.DPND.OL, from UN estimates)",
+"level": 1,
+"status": "ok",
+"asof": "2021",
+"unit": "%",
+"note": "Census raised its count of older people in its 2025 release; the UN figures predate that; worst of 8 dates to 2025"
+},
+{
+"area": "Demographics",
+"name": "Birth rate per 1,000",
+"ours": 11.4,
+"theirs": 11.15,
+"gap": 0.25,
+"tol": 0.3,
+"source": "World Bank (SP.DYN.CBRT.IN, from UN estimates), average of the two calendar years",
+"level": 1,
+"status": "ok",
+"asof": "2020",
+"unit": "%",
+"note": "worst of 8 dates to 2024"
+},
+{
+"area": "Demographics",
+"name": "Life expectancy at birth",
+"ours": 79.0,
+"theirs": 78.8902,
+"gap": 0.1098,
+"tol": 0.6,
+"source": "World Bank (SP.DYN.LE00.IN)",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "years",
+"note": "worst of 7 dates to 2024"
+},
+{
+"area": "Demographics",
+"name": "Population density, people per square mile",
+"ours": 94.5,
+"theirs": 94.5673,
+"gap": -0.0673,
+"tol": 2.837,
+"source": "World Bank (EN.POP.DNST)",
+"level": 1,
+"status": "ok",
+"asof": "2022",
+"unit": "",
+"note": "worst of 5 dates to 2024"
 },
 {
 "area": "Demographics",
@@ -1688,6 +1814,20 @@
 "note": "worst of 48 dates to Suez Canal 2026-12-20"
 },
 {
+"area": "Transport",
+"name": "Containers handled at the world's ports",
+"ours": 860.6,
+"theirs": 853.6116,
+"gap": 6.9884,
+"tol": 42.6806,
+"source": "World Bank (IS.SHP.GOOD.TU)",
+"level": 2,
+"status": "ok",
+"asof": "2023",
+"unit": "m TEU",
+"note": "worst of 6 dates to 2024"
+},
+{
 "area": "Commodities",
 "name": "US gas stocks at month end",
 "ours": 2956.9,
@@ -2024,6 +2164,34 @@
 "note": "worst of 12 dates to 2025"
 },
 {
+"area": "GDP by industry",
+"name": "Manufacturing, share of GDP",
+"ours": 9.8,
+"theirs": 9.8831,
+"gap": -0.0831,
+"tol": 1.0,
+"source": "World Bank (NV.IND.MANF.ZS)",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "%",
+"note": "worst of 6 dates to 2024"
+},
+{
+"area": "GDP by industry",
+"name": "Farming, share of GDP",
+"ours": 0.8,
+"theirs": 0.9476,
+"gap": -0.1476,
+"tol": 0.4,
+"source": "World Bank (NV.AGR.TOTL.ZS)",
+"level": 1,
+"status": "ok",
+"asof": "2020",
+"unit": "%",
+"note": "worst of 6 dates to 2024"
+},
+{
 "area": "US sector mix",
 "name": "Our total market value as % of the Fed's total for US-listed shares",
 "ours": 85.6668,
@@ -2348,9 +2516,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 100.9312,
+"ours": 100.9334,
 "theirs": 100.0,
-"gap": 0.9312,
+"gap": 0.9334,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -3202,9 +3370,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.3789,
+"ours": 58.3819,
 "theirs": 58.55,
-"gap": -0.1711,
+"gap": -0.1681,
 "tol": 7.026,
 "source": "EIA spot price",
 "level": 1,
@@ -3216,9 +3384,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.379,
+"ours": 62.3816,
 "theirs": 63.7,
-"gap": -1.321,
+"gap": -1.3184,
 "tol": 7.644,
 "source": "EIA spot price",
 "level": 1,
@@ -3830,6 +3998,48 @@
 "note": ""
 },
 {
+"area": "Global trade",
+"name": "World goods trade",
+"ours": 22885.0,
+"theirs": 24656.2176,
+"gap": -1771.2176,
+"tol": 2465.6218,
+"source": "World Bank, merchandise exports (from the WTO)",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "$bn",
+"note": "worst of 12 dates to 2024"
+},
+{
+"area": "UK",
+"name": "Services share of exports, by year",
+"ours": 57.1991,
+"theirs": 57.2911,
+"gap": -0.092,
+"tol": 2.0,
+"source": "World Bank (IMF balance of payments)",
+"level": 1,
+"status": "ok",
+"asof": "2025",
+"unit": "pts",
+"note": "worst of 3 dates to 2025"
+},
+{
+"area": "UK",
+"name": "Current account, % of GDP by year",
+"ours": -3.5202,
+"theirs": -3,
+"gap": -0.5202,
+"tol": 0.7,
+"source": "IMF World Economic Outlook",
+"level": 1,
+"status": "ok",
+"asof": "2025",
+"unit": "pts",
+"note": "worst of 2 dates to 2025"
+},
+{
 "area": "UK",
 "name": "Current account, % of GDP by quarter",
 "ours": -4.0504,
@@ -3984,6 +4194,174 @@
 "note": ""
 },
 {
+"area": "UK",
+"name": "Population",
+"ours": 69.4839,
+"theirs": 69.502,
+"gap": -0.0181,
+"tol": 0.417,
+"source": "World Bank",
+"level": 1,
+"status": "ok",
+"asof": "2025",
+"unit": "million",
+"note": ""
+},
+{
+"area": "UK",
+"name": "Population of the 12 nations and regions, summed",
+"ours": 69.4839,
+"theirs": 69.4839,
+"gap": 0.0,
+"tol": 0.0069,
+"source": "Office for National Statistics, UK total",
+"level": 3,
+"status": "ok",
+"asof": "2025",
+"unit": "million",
+"note": ""
+},
+{
+"area": "UK",
+"name": "Births, the region furthest from the published total",
+"ours": 24.155,
+"theirs": 24.155,
+"gap": 0.0,
+"tol": 0.001,
+"source": "Office for National Statistics, regional table",
+"level": 3,
+"status": "ok",
+"asof": "2025, NE",
+"unit": "thousand",
+"note": ""
+},
+{
+"area": "UK",
+"name": "Net migration from abroad, the region furthest from the published total",
+"ours": 12.201,
+"theirs": 12.201,
+"gap": 0.0,
+"tol": 0.001,
+"source": "Office for National Statistics, regional table",
+"level": 3,
+"status": "ok",
+"asof": "2025, NE",
+"unit": "thousand",
+"note": ""
+},
+{
+"area": "UK",
+"name": "Net moves within the UK, the region furthest from the published total",
+"ours": 7.439,
+"theirs": 7.439,
+"gap": 0.0,
+"tol": 0.001,
+"source": "Office for National Statistics, regional table",
+"level": 3,
+"status": "ok",
+"asof": "2025, NE",
+"unit": "thousand",
+"note": ""
+},
+{
+"area": "UK",
+"name": "Industry shares, summed",
+"ours": 100.01,
+"theirs": 100,
+"gap": 0.01,
+"tol": 0.1,
+"source": "must be 100",
+"level": 3,
+"status": "ok",
+"asof": "2024",
+"unit": "%",
+"note": ""
+},
+{
+"area": "UK",
+"name": "Industry contributions to growth, summed, 2023",
+"ours": 0.5907,
+"theirs": 0.5849,
+"gap": 0.0057,
+"tol": 0.3,
+"source": "Office for National Statistics, growth of the whole economy",
+"level": 3,
+"status": "ok",
+"asof": "2023",
+"unit": "pts",
+"note": ""
+},
+{
+"area": "UK",
+"name": "Industry contributions to growth, summed, 2024",
+"ours": 1.1126,
+"theirs": 1.1125,
+"gap": 0.0001,
+"tol": 0.3,
+"source": "Office for National Statistics, growth of the whole economy",
+"level": 3,
+"status": "ok",
+"asof": "2024",
+"unit": "pts",
+"note": ""
+},
+{
+"area": "UK",
+"name": "Industry contributions to growth, summed, 2025",
+"ours": 1.136,
+"theirs": 1.1253,
+"gap": 0.0107,
+"tol": 0.3,
+"source": "Office for National Statistics, growth of the whole economy",
+"level": 3,
+"status": "ok",
+"asof": "2025",
+"unit": "pts",
+"note": ""
+},
+{
+"area": "UK",
+"name": "House prices, change on a year",
+"ours": 2.2434,
+"theirs": 2.1696,
+"gap": 0.0737,
+"tol": 0.15,
+"source": "recomputed from the UK House Price Index",
+"level": 3,
+"status": "ok",
+"asof": "2025-11-01",
+"unit": "pts",
+"note": "worst of 12 dates to 2026-10-01"
+},
+{
+"area": "Front page",
+"name": "GDP of Japan, $bn",
+"ours": 4207.63,
+"theirs": 4190.0082,
+"gap": 17.6218,
+"tol": 125.7002,
+"source": "World Bank",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "$bn",
+"note": "worst of 2 dates to 2025"
+},
+{
+"area": "Front page",
+"name": "GDP of the United States, $bn",
+"ours": 30861.3,
+"theirs": 30769.7,
+"gap": 91.6,
+"tol": 923.091,
+"source": "World Bank",
+"level": 1,
+"status": "ok",
+"asof": "2025",
+"unit": "$bn",
+"note": "worst of 2 dates to 2025"
+},
+{
 "area": "India",
 "name": "Real GDP growth, by financial year",
 "ours": 9.6474,
@@ -4052,6 +4430,62 @@
 "asof": "2024-01-01",
 "unit": "$bn",
 "note": "worst of 12 dates to 2026-04-01"
+},
+{
+"area": "India",
+"name": "Goods exports, calendar year",
+"ours": 453.262,
+"theirs": 453.415,
+"gap": -0.153,
+"tol": 18.1366,
+"source": "World Bank (from the WTO)",
+"level": 1,
+"status": "ok",
+"asof": "2022",
+"unit": "$bn",
+"note": "worst of 4 dates to 2025"
+},
+{
+"area": "India",
+"name": "Goods exports, months added up to financial years",
+"ours": 441.682,
+"theirs": 441.7301,
+"gap": -0.0481,
+"tol": 13.2519,
+"source": "Reserve Bank Handbook, yearly table",
+"level": 2,
+"status": "ok",
+"asof": "2025",
+"unit": "$bn",
+"note": "worst of 4 dates to 2025"
+},
+{
+"area": "India",
+"name": "Goods imports, calendar year",
+"ours": 671.151,
+"theirs": 673.929,
+"gap": -2.778,
+"tol": 26.9572,
+"source": "World Bank (from the WTO)",
+"level": 1,
+"status": "ok",
+"asof": "2023",
+"unit": "$bn",
+"note": "worst of 4 dates to 2025"
+},
+{
+"area": "India",
+"name": "Goods imports, months added up to financial years",
+"ours": 721.132,
+"theirs": 721.2002,
+"gap": -0.0682,
+"tol": 21.636,
+"source": "Reserve Bank Handbook, yearly table",
+"level": 2,
+"status": "ok",
+"asof": "2024",
+"unit": "$bn",
+"note": "worst of 4 dates to 2025"
 },
 {
 "area": "India",
@@ -4195,6 +4629,34 @@
 },
 {
 "area": "India",
+"name": "Population of the states, summed",
+"ours": 1.3957,
+"theirs": 1.4381,
+"gap": -0.0424,
+"tol": 0.0431,
+"source": "United Nations, via the World Bank",
+"level": 1,
+"status": "ok",
+"asof": "2023-24",
+"unit": "billion",
+"note": "the states' figures are projections from the 2011 census"
+},
+{
+"area": "India",
+"name": "GDP of the states, summed",
+"ours": 272.9447,
+"theirs": 261.7701,
+"gap": 11.1746,
+"tol": 20.9416,
+"source": "Ministry of Statistics, national GDP",
+"level": 2,
+"status": "ok",
+"asof": "2022-23",
+"unit": "₹ trillion",
+"note": "states are on the 2011-12 base, the nation on the 2022-23 one"
+},
+{
+"area": "India",
 "name": "House prices, year over year",
 "ours": 4.2,
 "theirs": 4.5215,
@@ -4206,6 +4668,76 @@
 "asof": "2026-01-01",
 "unit": "pts",
 "note": "worst of 8 dates to 2026-04-01"
+},
+{
+"area": "India",
+"name": "Bad loans, % of all bank loans, year to March",
+"ours": 5.8,
+"theirs": 4.8119,
+"gap": 0.9881,
+"tol": 1.2,
+"source": "International Monetary Fund, via the World Bank",
+"level": 1,
+"status": "ok",
+"asof": "2022",
+"unit": "pts",
+"note": "the IMF nets out some loans between banks and dates some years differently; worst of 6 dates to 2025"
+},
+{
+"area": "India",
+"name": "Bank loans at the end of March, monthly against yearly table",
+"ours": 136752.4,
+"theirs": 136752.4,
+"gap": 0.0,
+"tol": 2735.048,
+"source": "Reserve Bank Handbook, yearly table",
+"level": 2,
+"status": "ok",
+"asof": "2023",
+"unit": "₹bn",
+"note": "worst of 4 dates to 2026"
+},
+{
+"area": "India",
+"name": "Non-bank lenders: loans by borrower add up to total loans",
+"ours": 40527.32,
+"theirs": 40430.69,
+"gap": 96.63,
+"tol": 1212.9207,
+"source": "Reserve Bank, total row of the same report",
+"level": 3,
+"status": "ok",
+"asof": "2024-03-31",
+"unit": "₹bn",
+"note": "worst of 8 dates to 2025-09-30"
+},
+{
+"area": "India",
+"name": "Mutual funds: flows by fund house add up to the total",
+"ours": 872.95,
+"theirs": 872.97,
+"gap": -0.02,
+"tol": 26.1891,
+"source": "Reserve Bank Handbook, total row",
+"level": 3,
+"status": "ok",
+"asof": "2019-20",
+"unit": "₹bn",
+"note": "worst of 8 dates to 2025-26"
+},
+{
+"area": "India",
+"name": "Credit by source adds up to the total",
+"ours": 323135.41,
+"theirs": 323135.42,
+"gap": -0.01,
+"tol": 6462.7084,
+"source": "Reserve Bank Bulletin, total row",
+"level": 3,
+"status": "ok",
+"asof": "2026-07-31",
+"unit": "₹bn",
+"note": "worst of 5 dates to 2026-10-31"
 },
 {
 "area": "India",
@@ -4362,98 +4894,7 @@
 "note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
 }
 ],
-"not_run": [
-[
-"external",
-"world_bank_ca",
-"TimeoutError: The read operation timed out"
-],
-[
-"people",
-"check growth",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"people",
-"check old",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"people",
-"check young",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"people",
-"check working",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"people",
-"check oadr",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"people",
-"birthrate",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"people",
-"check",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"people",
-"check",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"transport",
-"check",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"industry",
-"world_bank",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"world_trade",
-"world",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"united_kingdom",
-"trade",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"united_kingdom",
-"regions",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"united_kingdom",
-"front",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"india",
-"abroad",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"india",
-"parts",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-],
-[
-"india",
-"lenders",
-"SiteSkipped: api.worldbank.org did not answer earlier in this run"
-]
-],
+"not_run": [],
 "uncovered": [
 [
 "Commodities",
