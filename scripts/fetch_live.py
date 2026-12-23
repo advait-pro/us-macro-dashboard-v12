@@ -57,6 +57,24 @@ def tz_time(ts, gmt):
     return dt.datetime.fromtimestamp(ts + gmt, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M')
 
 
+def close_before(r, t):
+    """The close of the session before the one that time t falls in, or None if that day's close is missing."""
+    if not r or not t:
+        return None
+    m = r.get('meta') or {}
+    day = lambda x: dt.datetime.fromtimestamp(x + m.get('gmtoffset', 0), dt.timezone.utc).date()  # noqa: E731
+    cl = ((r.get('indicators') or {}).get('quote') or [{}])[0].get('close') or []
+    got = {day(x): c for x, c in zip(r.get('timestamp') or [], cl) if c is not None}
+    for d, c in C.seen_closes(m.get('symbol')).items():
+        got.setdefault(dt.date.fromisoformat(d), c)
+    before = max((d for d in got if d < day(t)), default=None)
+    if before is None:
+        return None
+    # a weekday in between is a holiday or a day Yahoo left out; it can't be told which, so keep Yahoo's own figure
+    skipped = [before + dt.timedelta(days=i) for i in range(1, (day(t) - before).days)]
+    return None if any(d.weekday() < 5 for d in skipped) else got[before]
+
+
 def main():
     C.QUIET = '--quiet' in sys.argv
     live = {'generated': C.now_utc().isoformat(timespec='seconds'), 'quotes': {}, 'curves': {}}
@@ -82,6 +100,8 @@ def main():
             if traded(named[gen]) and traded(nxt) - traded(named[gen]) > 12 * 3600:
                 log('Live', f'{mkt} front month', 'ok', f'{named[gen]} has stopped trading; quoting {nxt}')
                 named[gen], label[gen], first[mkt] = nxt, lab, ym
+        # Yahoo's "previous close" of an index can be a day too old overnight: read it off the daily closes instead
+        daily = spark([s for s in QUOTES if s not in named and not s.endswith('=F')], '5d', '1d')
         for sym, (key, name, unit) in QUOTES.items():
             r = data.get(named.get(sym)) if named.get(sym) in data else data.get(sym)
             if not r:
@@ -92,6 +112,7 @@ def main():
             m = r.get('meta') or {}
             price = m.get('regularMarketPrice')
             prev = m.get('chartPreviousClose') or m.get('previousClose')
+            prev = close_before(daily.get(sym), m.get('regularMarketTime')) or prev
             ts = r.get('timestamp') or []
             closes = ((r.get('indicators') or {}).get('quote') or [{}])[0].get('close') or []
             gmt = m.get('gmtoffset', -18000)

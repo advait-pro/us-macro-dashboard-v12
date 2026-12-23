@@ -1264,6 +1264,7 @@ def build_markets(offline):
         if prev.get('heat'):
             out['heat'] = prev['heat']
         log('Markets', 'heatmaps', 'FAILED', f'{type(e).__name__}: {e}')
+    C.save_closes()
     return out if out['series'] else None
 
 

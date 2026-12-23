@@ -190,16 +190,57 @@ def daily_bars(r):
     now = (m.get('currentTradingPeriod') or {}).get('regular') or {}
     is_open = stock and now.get('start') and now['start'] <= time.time() < now['end']
     day = lambda t: dt.datetime.fromtimestamp(t + m.get('gmtoffset', 0), dt.timezone.utc).date().isoformat()  # noqa: E731
-    out = []
+    out, seen = [], _closes().setdefault(m.get('symbol') or '', {}) if stock else {}
     for i, (t, c, v) in enumerate(zip(ts, close, vol)):
         if is_open and t >= now['start']:
             continue
         if c is None and stock and i == len(ts) - 1 and m.get('regularMarketPrice') and day(m.get('regularMarketTime') or 0) == day(t):
             c = m['regularMarketPrice']
         if c is None:
+            c = seen.get(day(t))
+        if c is None:
             continue
         if out and out[-1][0] == day(t):
             out[-1][1:] = [c, v]
         else:
             out.append([day(t), c, v])
+    if stock:
+        seen.update({d: c for d, c, _ in out[-10:]})
+        for d in sorted(seen)[:-10]:
+            del seen[d]
     return out
+
+
+# The last ten closes seen for each stock and index. Yahoo sometimes leaves a day blank for good once the next one starts.
+CLOSES = {}
+
+
+def _closes():
+    p = os.path.join(ARCH, 'market_closes.json')
+    if not CLOSES and os.path.exists(p):
+        with open(p, encoding='utf-8') as f:
+            CLOSES.update(json.load(f))
+    return CLOSES
+
+
+def seen_closes(sym):
+    return _closes().get(sym or '') or {}
+
+
+def save_closes():
+    p = os.path.join(ARCH, 'market_closes.json')
+    with open(p + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump({k: dict(sorted(v.items())) for k, v in sorted(CLOSES.items()) if k and v}, f, indent=0)
+    os.replace(p + '.tmp', p)
+
+
+def blank_day(r, after, before):
+    """A date between two closes when the market traded but Yahoo has no close for it, or None."""
+    m = r['meta']
+    day = lambda t: dt.datetime.fromtimestamp(t + m.get('gmtoffset', 0), dt.timezone.utc).date().isoformat()  # noqa: E731
+    blank = [day(t) for t, c in zip(r['timestamp'], r['indicators']['quote'][0]['close']) if c is None and after < day(t) < before]
+    if not blank or m.get('instrumentType') not in ('INDEX', 'EQUITY', 'ETF'):
+        return None
+    h = get_json(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(m["symbol"])}?range=5d&interval=1h', tries=2, timeout=20)['chart']['result'][0]
+    traded = {day(t) for t, c in zip(h['timestamp'], h['indicators']['quote'][0]['close']) if c is not None}
+    return next((d for d in blank if d in traded), None)  # no trades: a holiday, so nothing is missing
