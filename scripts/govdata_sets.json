@@ -1,0 +1,2831 @@
+{
+"note": "Datasets read from data.gov.in by scripts/govdata.py. live: re-read every 2 days. big: size and five sample rows only. table: re-read every 60 days.",
+"sets": [
+{
+"id": "9ef84268-d588-465a-a308-a864a43d0070",
+"t": "Current Daily Price of Various Commodities from Various Markets (Mandi)",
+"kind": "big",
+"by": "Ministry of Agriculture and Farmers Welfare"
+},
+{
+"id": "60eed46c-190a-45e1-9807-c5b37f960fff",
+"t": "Daily FCI Stock Position of the Commodity",
+"kind": "big",
+"by": "Ministry of Consumer Affairs, Food and Public Distribution"
+},
+{
+"id": "1fc2148c-fc41-46f5-a364-bdc03f77053f",
+"t": "Daily data of reservoir level of Central Water Commission (CWC) Agency during January 2022",
+"kind": "big",
+"by": "Department of Water Resources, River Development & Ganga Rejuvenation"
+},
+{
+"id": "ee03643a-ee4c-48c2-ac30-9f2ff26ab722",
+"t": "District-wise MGNREGA Data at a Glance",
+"kind": "big",
+"by": "Ministry of Rural Development"
+},
+{
+"id": "3b703c15-a41e-4545-82e5-4b743a7f62d8",
+"t": "National eTransaction Count - eTaal",
+"kind": "big",
+"by": "Ministry of Electronics and Information Technology (MeitY)"
+},
+{
+"id": "518e560e-7fa7-4f5b-8aed-3b90323ed965",
+"t": "Crude oil import and petroleum product import/export by Oil companies",
+"kind": "live",
+"by": "Ministry of Petroleum and Natural Gas"
+},
+{
+"id": "ae789703-638a-4942-b79e-17868103dec8",
+"t": "District Level Manufacturing MSME Registered Enterprises under UDYAM Registration till last date",
+"kind": "live",
+"by": "Ministry of Micro, Small and Medium Enterprises"
+},
+{
+"id": "f8cd85a1-f9b8-4ff1-b195-9f75c10eb338",
+"t": "District Wise Total MSME Registered Enterprises under UDYAM Registration till last date",
+"kind": "live",
+"by": "Ministry of Micro, Small and Medium Enterprises"
+},
+{
+"id": "c3dfe7e6-0cfd-4ddb-8f79-9cb3695d9866",
+"t": "District wise Services MSME Registered Enterprises under UDYAM Registration till last date",
+"kind": "live",
+"by": "Ministry of Micro, Small and Medium Enterprises"
+},
+{
+"id": "7b054340-590c-4135-8797-71a160d0d240",
+"t": "Eight Core Industries (Base Year 2011-12) till last financial year",
+"kind": "live",
+"by": "Department for Promotion of industry and Internal Trade,Ministry of Commerce and Industry,Office of the Economic Adviser"
+},
+{
+"id": "cc473f03-4db1-4c34-949e-481bdb3da490",
+"t": "Eight Core Industries (Base Year 2011-12) till last month",
+"kind": "live",
+"by": "Department for Promotion of industry and Internal Trade,Ministry of Commerce and Industry,Office of the Economic Adviser"
+},
+{
+"id": "e1c37ff8-df5a-43b8-bca2-f77ba6d2ac58",
+"t": "FDI Equity Inflows from the year 2000 till last quarter",
+"kind": "live",
+"by": "Ministry of Commerce and Industry"
+},
+{
+"id": "424d78ab-e958-4b8a-9208-ef084c07e096",
+"t": "Industry-wise IEM part-A data on Investment and Employment from August 1991 to till last month",
+"kind": "live",
+"by": "Department for Promotion of industry and Internal Trade, Ministry of Commerce and Industry"
+},
+{
+"id": "555dcb40-564a-496f-b83f-7638590cb46b",
+"t": "Last Month Industry-wise IEM part-A data on Investment and Employment",
+"kind": "live",
+"by": "Department for Promotion of industry and Internal Trade, Ministry of Commerce and Industry"
+},
+{
+"id": "70e8beb7-0807-40de-acb8-4279b4277784",
+"t": "Last Month State-wise IEM part-A Data on Investment and Employment",
+"kind": "live",
+"by": "Ministry of Commerce and Industry, Department of Industrial Policy and Promotion"
+},
+{
+"id": "7b624b4a-1456-4945-80d0-dfb5e40ddcff",
+"t": "Monthly Consumption of Petroleum Products",
+"kind": "live",
+"by": "Ministry of Petroleum and Natural Gas"
+},
+{
+"id": "8d3b6596-b09e-4077-aebf-425193185a5b",
+"t": "Monthly Crude Oil Processed by Refineries",
+"kind": "live",
+"by": "Ministry of Petroleum and Natural Gas"
+},
+{
+"id": "7932c3ed-c88d-4e0c-bc39-17e3e3170483",
+"t": "Monthly Indigenous Crude Oil Production",
+"kind": "live",
+"by": "Ministry of Petroleum and Natural Gas"
+},
+{
+"id": "8b75d7c2-814b-4eb2-9698-c96d69e5f128",
+"t": "Monthly Production of Petroleum Products by Refineries & Fractionators",
+"kind": "live",
+"by": "Ministry of Petroleum and Natural Gas"
+},
+{
+"id": "829137af-5e90-4400-bffe-5d65b66e5956",
+"t": "Production, Consumption, Import and Export Data of Steel from July 2024-25 onwards",
+"kind": "live",
+"by": "Ministry of Steel"
+},
+{
+"id": "651edf6f-1dbc-4528-8023-0e72911072ce",
+"t": "State-wise IEM part-A data on Investment and Employment from August 1991 to till last month",
+"kind": "live",
+"by": "Ministry of Commerce and Industry, Department of Industrial Policy and Promotion"
+},
+{
+"id": "239ac3d0-f08d-40d0-b03c-9b7a426a62d5",
+"t": "Wholesale Price Index (Base Year 2011-12) till last month",
+"kind": "live",
+"by": "Ministry of Commerce and Industry"
+},
+{
+"id": "ae2d1a6a-94f7-4a48-b014-802d7bc268bb",
+"t": "Agricultural Occupation-wise Details of Daily Average Nominal Wage Rates in Rural India from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ea61db0f-9509-44ff-a9cd-062fabfc0b3b",
+"t": "Airport-wise Details of Rates of User Development Fee (UDF) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "1d87d32d-092e-43cd-a211-691135aa8bc1",
+"t": "Airport-wise Details of Total Amount of User Fee Collected under User Development Fee (UDF) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "beaf21f1-0115-4815-9ff7-26b24da01ee5",
+"t": "Average Retail Prices of selected commodities from 1967-68 to 2022-23",
+"kind": "table",
+"by": "Punjab"
+},
+{
+"id": "fa7dc1ce-ee34-4d89-b13d-fc1729346bcc",
+"t": "Bank-wise Details of Loans Written-off by Public Sector Banks from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0583fc4e-969b-43eb-b29b-f1db97093b2a",
+"t": "Bank-wise Details of Non-performing Assets (NPA) Written-off by Scheduled Commercial Banks from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "03f6a037-370b-4a74-8c18-cdc44c871572",
+"t": "Bank-wise Details of Non-performing Assets (NPAs) Written off by Public Sector Banks (PSBs) for category Agriculture and Allied Activities from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5f2763ee-ff39-44d1-85e4-e3912e6e9b72",
+"t": "Bank-wise Details of Non-performing Assets (NPAs) Written off by Public Sector Banks (PSBs) from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "f388154a-97d3-4b23-954c-eb2b37117fce",
+"t": "Bank-wise Details of Recovery in Non-Performing Assets (NPAs) by Public Sector Banks from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "77c63097-ec5a-423f-aeb4-c224573ca271",
+"t": "Budget Head-wise Details of Budget Allocated to National Council of Science Museums (NCSM) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "2db91755-7094-41de-9a13-c4fdf30f7b80",
+"t": "Category-wise Details of Cesses and Surcharges Levied as Part of Principal Taxes from 2021-22 to 2026-27",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "15746369-5b77-4b8a-b96a-d07c7fc4264c",
+"t": "Category-wise Details of Coal India Limited (CIL) Conducted Multiple Rounds of Auctions under Para B and Erstwhile SHAKTI Policy, 2017 and Allocated Coal as Mentioned during 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b9adaeb1-c9fe-49d1-bde9-285fedccddb0",
+"t": "Category-wise Details of Diversion of Forest Land for Non-Forest Purposes by the Central Government under the Provisions of Forest (Conservation) Act.1980 from 2018-19 to 2022-23",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "14adbbe5-445a-4188-8d4a-efbdc49d7187",
+"t": "Category-wise Details of Electronics manufacturing in India under Electronics Component Manufacturing Scheme (ECMS) during 2014-15 and 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "fc7eda0f-6bc2-4491-83e7-5d6160e1ed2f",
+"t": "Category-wise Details of Expenditure on Safety Related Activities Increased Over on Indian Railways from 2013-14 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b56a8b10-6bb7-42ee-99df-080d0f1e79a6",
+"t": "Category-wise Details of Expenditure on Safety Related Activities Increased over the on Indian Railways from 2013-14 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "cab8c76e-b246-4034-a554-0123d4dbc7dc",
+"t": "Category-wise Details of Expenditure on Safety Related Activities on Indian Railways during 2013-14, 2022-23, 2023-24, 2024-25 and 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "9c1b9e39-88dc-49e5-92f4-b4b881efb378",
+"t": "Category-wise Details of Fee Plaza User Fee Revenue Collected Total Collection from 2014 to 2026",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "62233a2c-1938-4f39-bd69-b3d2d542b2d0",
+"t": "Category-wise Details of Forest Area Diverted for Non-forestry Purpose under the Van (Sanrakshan Evam Samvardhan) Adhiniyam, 1980 from 01-04-2020 to 31-03-2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d1be50a9-5e22-49b4-a498-c03e1900d2d3",
+"t": "Category-wise Details of Minor Forest Produce (MFP) With Notified Minimum Support Price (MSP) under Pradhan Mantri Janjatiya Vikas Mission (PMJVM) Scheme from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "140c59ad-a99f-4a7b-b2c2-3c96245d0cf0",
+"t": "Category-wise Details of Steel Authority of India Limited (SAIL) Plant Capacity and Average Capacity Utilization from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ccaae7d1-4d7d-43e1-a339-968b0c9654ea",
+"t": "Category-wise Details of Written-off Loans by Scheduled Commercial Banks from 2014-15 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "cf8516a3-dc3d-44f0-8560-dc4e4b58c30c",
+"t": "Category-wise Number of Accident Involving Scheduled Operator, Non-Scheduled Operator's Permit (NSOP) Fixed Wing and Helicopter form 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e9cbbf59-11db-4f8f-91cd-73070062fb93",
+"t": "Category-wise Number of Exports of Automobiles from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "27e9ad91-94a7-4e52-a06b-9faaef3cbfba",
+"t": "Category-wise Number of Road Accidents and Fatalities due to Traffic Rule Violations from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "927c303a-f9a3-4b75-8414-cdf3b9d9d99d",
+"t": "Category-wise Share of Electric Vehicles as per Society of Indian Automobile Manufacturers (SIAM) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "7524f54c-626c-4763-b911-7ad5d5605863",
+"t": "Commercial Crop-wise Details of Minimum Support Prices (MSP) from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "80db651f-483d-4c31-b241-0b5b941150d7",
+"t": "Commodity-wise Cargo Traffic Handled at Major Ports from 2000-01 to 2015-16",
+"kind": "table",
+"by": "Ministry of Statistics and Programme Implementation"
+},
+{
+"id": "55cedbfd-d6a1-4eac-9eb8-ddfbf1e84461",
+"t": "Commodity-wise Details of Import Duty Rates on Major Edible Oils from as on 27-11-2020 to as on 14-09-2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d03fb6ac-3fd6-4156-a36f-067976fcfebd",
+"t": "Commodity-wise Details of India's merchandise Exports, Import and Trade Balance with European union (EU) from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "53d18625-f069-47f2-8abc-980dad14b072",
+"t": "Commodity-wise Details of Total Value of Exports of Chemicals and Petrochemicals from India from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "619821ef-c99a-464c-94ab-209aa8c38c07",
+"t": "Company-wise Details of Coal Production Target for the Current Financial Year and Projections for next five years from 2023-24 to 2029-30",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "3dfc15de-42e1-4a4c-9734-d77cb680b91b",
+"t": "Company-wise Details of Coal Production Targets from 2024-25 to 2029-30",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "53837fb1-fcd8-44d5-a3bc-cb088f3ba7aa",
+"t": "Company-wise Details of Coal Production by Coal India Limited (CIL), Singareni Collieries Company Limited (SCCL) and Captive and Commercial from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0872553b-4bde-480f-af49-192503986bc8",
+"t": "Company-wise Details of Subsidy Paid to Ensure Adequate Availability of Fertilizers at Affordable Prices to the Farmers from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ce26b9d5-4405-407d-87d1-25481f6d6163",
+"t": "Company?wise Details of Sales under Production Linked Incentive (PLI) Scheme for Telecom and Networking Products from 2021-22 to 2026-27",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5c0ea71b-21bb-4089-a9d0-ee94e36d3abe",
+"t": "Component-wise Details of Union Government Debt and Debt to Gross Domestic Product (GDP) Ratio from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "8e3a1ca5-3387-4a4a-95f8-2c273d5fc2b2",
+"t": "Country-wise Complaints Received from Indian Migrant Workers Relating to Employment Issues, Non?payment of Wages, Passport Confiscation, Contract Violations, and Harassment by Employers from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "bfd7f48f-164a-42a3-a2b8-22336b8c944a",
+"t": "Country-wise Details of Exports of Egg Products from India to World from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "214edeef-92b3-462e-bc02-e9287f3fdb11",
+"t": "Country-wise Details of Import of Coking Coal and Non-Coking Coal to India from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d9999f9d-ceba-4174-9b36-2552b8e66864",
+"t": "Country-wise Number of Complaints Received and Resolved from Indian Migrant Workers Relating to Labour Issues including Wage Theft, Contract Substitution, Passport Confiscation from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c854b370-00ce-4810-9da2-b3f9038eb83d",
+"t": "Country/Territory-wise Number of Foreign Tourist Arrivals (FTAs) in India by Selected Countries and Territories during 2019, 2023 and 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "5adf64a4-b2d9-4289-934e-fe00a7b7eb6e",
+"t": "Crop-wise Details of Minimum Support Price (MSP) for Oilseeds during 2014-15 and 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "83fa3844-ea92-4f61-bdf5-d5fd49007498",
+"t": "Crop-wise Details of Minimum Support Price (MSP) for Pulses during 2014-15 and 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "751c2032-aa5c-458a-82c4-b2f339177392",
+"t": "Crop-wise Details of Procurement of Crops at Minimum Support Prices (MSP) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0deb103b-46a3-4c50-97f6-1a7afbaa9b8d",
+"t": "Crop?wise Number of Farmers Benefitted Selling Produce at Minimum Support Price (MSP) from 2020?21 to 2025?26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "9bea4f68-74c5-4606-8acb-354c34a2abfb",
+"t": "Date-wise Details of Total Budget Allocated and Utilized for Implementation of Innovation in Science Pursuit for Inspired Research (INSPIRE) Scheme from as on 01-04-2009 to as on 29-03-2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a1f9c613-d5bc-4ff8-b95d-18c25fdf318e",
+"t": "Destination-wise Details of Export of Automobile Components from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "6bb0994e-05cd-4c9f-9dd2-8e540997148f",
+"t": "Destination-wise Details of Export of Commercial Vehicle from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "f32319ee-d16a-4ec0-88e1-06ae2da70b26",
+"t": "Destination-wise Details of Export of Passenger Vehicles from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "2e71434f-b623-4e43-aa3d-a1341f190cbf",
+"t": "Destination-wise Details of Export of Three Wheelers from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "44a5b1d7-a6f2-4fe1-9fe7-6fce9a086ab1",
+"t": "Elephant Population from 1993 to 2017",
+"kind": "table",
+"by": "Ministry of Environment, Forest and Climate Change"
+},
+{
+"id": "408e2fc9-ac06-4212-8c7a-086477705713",
+"t": "Employment in village industries from 1968-69 to 2021-22",
+"kind": "table",
+"by": "Punjab"
+},
+{
+"id": "f6a89e6e-f900-4c59-975e-6967b85eef5c",
+"t": "Foreign Tourist Arrivals (FTAs) in India According to Age Group, 2001-2020",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "31b78802-8c93-47a9-b08a-ba6e745b9da3",
+"t": "Foreign Tourist Arrivals (FTAs), Arrivals of Non-Resident Indians (NRIs) and International Tourist Arrival (ITAs) from 1981 to 2017",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "16fc398d-0268-4b55-b4c8-f781e4299c12",
+"t": "Growth of Coastal Fleet by Age of Vessels from 1981 to 2020",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "0d53d83c-fc74-43b7-a7de-ddf005b62755",
+"t": "Growth of Coastal Fleet by Size of Vessels from 1981 to 2024",
+"kind": "table",
+"by": "Ministry of Ports"
+},
+{
+"id": "90ceedbb-e36c-400c-8e4c-52469e316513",
+"t": "Growth of Indian Fleet by Age of Vessels from 1981 to 2024",
+"kind": "table",
+"by": "Ministry of Ports"
+},
+{
+"id": "7e525ab8-d55b-45f6-a794-71c293fff865",
+"t": "Growth of Indian Fleet by Size of Vessels from 1989 to 2024",
+"kind": "table",
+"by": "Ministry of Ports"
+},
+{
+"id": "fdbdbfcc-6d0e-4e82-83e3-13779215b846",
+"t": "Growth of Indian Fleet by Type of Vessels from 1985 to 2024",
+"kind": "table",
+"by": "Ministry of Ports"
+},
+{
+"id": "05e1568c-ae09-44f0-974d-da13a92dad3e",
+"t": "Growth of Overseas Fleet by Age of Vessels from 1975 to 2024",
+"kind": "table",
+"by": "Ministry of Ports"
+},
+{
+"id": "dd6eca84-363e-40e2-9543-32ef3def04c7",
+"t": "Harmonized System Code-wise Details of Millet Exports from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "6c50c7a6-1cdf-4459-a57a-69f3296335dd",
+"t": "Inbound Tourism Foreign Tourist Arrivals (FTAs), Arrivals of Non-Resident Indians (NRIs) and Internationals Tourist Arrivals (ITAs) 1981, 1991, 2001 & 2011-2021",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "4e0ea34b-b0cd-41d9-a616-b789dd26541b",
+"t": "Industry-wise Number of entities which have been recognised as startups by Department for Promotion of Industry and Internal Trade (DPIIT) from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "8b912285-c2c0-4f42-9e29-aa95323dd513",
+"t": "Invention-wise Number of Patents Granted in India from 1985 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "8964cd47-e899-4b07-8c36-bb52f348b280",
+"t": "Item-wise Details of Indias Import Value of Active Pharmaceutical Ingredients (APIs), Key Starting Materials (KSMs) and Drug Intermediates from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "efc155f7-aa3e-48c1-8024-bf0e1c097184",
+"t": "Kharif Crop-wise Details of Minimum Support Prices (MSP) as per Marketing Season from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b215a428-4104-4c3b-b41c-da40169086e2",
+"t": "Major port-wise Details of Departures of Indian Nationals from India from 2017 to 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "fa2882f2-e368-4f51-9e46-56e3f44c869b",
+"t": "Mank-wise Details of Loans written-off by Public Sector Banks from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c6f9491b-63d9-4e79-b873-fa6d459419cc",
+"t": "Month-wise Details of Foreign Exchange Earnings (FEE) from Tourism (Rupees Crore) in India during 2019, 2023 and 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "763a13d5-2fde-4e4d-92d4-5a38bd0132de",
+"t": "Month-wise Details of Foreign Exchange Earnings (FEE) from Tourism (US Dollar Billion) in India during 2019, 2023 and 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "947f9ca7-4f95-45ee-bdfd-f0b24c629f38",
+"t": "Month-wise Details of Foreign Tourist Arrivals to India during 2019, 2023 and 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "5b25d1c6-8912-4015-a5a7-ab7cffc965b4",
+"t": "Month-wise Details of International Tourist Arrivals (ITAs) to India during 2019, 2023 and 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "28189b4b-af42-4b8d-bbe3-c8620f8d7ef3",
+"t": "Month-wise Details of Pucca Houses Completed for EWS/LIG and MIG Beneficiaries under Pradhan Mantri Awas Yojana-Urban (PMAY-U) from July 2019 to October 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "31d53713-46c6-48bd-951a-4d986272fd96",
+"t": "Monthly Indices of all India Index of Industrial Production (IIP) with base year 2011-12 at NIC (2008) 2 Digit & Sectoral levels from April 2012 to February 2023",
+"kind": "table",
+"by": "Ministry of Statistics and Programme Implementation"
+},
+{
+"id": "12c33936-da22-4664-9f8e-e94b2d9466c8",
+"t": "Non-Agricultural Occupation-wise Details of Daily Average Nominal Wage Rates in Rural India from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d375b99c-475b-4d01-a4ca-70f72a55d3c1",
+"t": "Number of bank offices, deposit and credit of scheduled bank for the year 2005-06 to 2023-24",
+"kind": "table",
+"by": "Gujarat"
+},
+{
+"id": "4a42fed6-4d0e-4910-bf56-966b76b33606",
+"t": "Patents filed and sealed in the years 1976-77 to 2010-11",
+"kind": "table",
+"by": "Ministry of Science and Technology"
+},
+{
+"id": "7736e9e4-6a2a-42ef-b1e0-f6d436d1de4e",
+"t": "Period-wise Details of Food Subsidy released to Food Corporation of India and the Decentralized Procurement States from 01-04-2020 to 31-12-2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "fd503098-09d6-472b-8ae0-5b1e640076b3",
+"t": "Period-wise Number of Wireless Subscribers across the Country from as on 31-03-2020 to as on 31-03-2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0c4f89b1-88af-4f55-8837-9c64a018eb10",
+"t": "Period-wise Total Number of Certificates Issued under the Digital Life Certificate from 2014 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "bc7fbcbc-aaba-4256-9452-d091dc8be941",
+"t": "Ports-wise Details of Average Container Dwell Time from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c90b88e5-34f3-4d57-8428-94d5295fd749",
+"t": "Ports-wise Details of Overall Vessel Turnaround Time from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5ae6df3c-e6cd-4018-b917-0c0ac02f6a9d",
+"t": "Product-wise Details of Average Prices of Fertiliser and Seeds of Bt. Cotton Seeds from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "179671b5-9e73-462b-86b3-637ea37522ef",
+"t": "Product-wise Exports of Major Chemicals from 2015-16 to 2024-25",
+"kind": "table",
+"by": "Ministry of Chemicals and Fertilizers"
+},
+{
+"id": "cb525a11-6cb1-4267-aa48-f63eaabe97b7",
+"t": "Product-wise Exports of Major Petrochemicals from 2015-16 to 2024-25",
+"kind": "table",
+"by": "Ministry of Chemicals and Fertilizers"
+},
+{
+"id": "1cdd0a0b-2355-47a5-af3f-788c7866c9f4",
+"t": "Product-wise Imports of Major Chemicals from 2015-16 to 2024-25",
+"kind": "table",
+"by": "Ministry of Chemicals and Fertilizers"
+},
+{
+"id": "b32764bf-dcb1-41c6-b174-61550537e5b6",
+"t": "Product-wise Imports of Major Petrochemicals from 2015-16 to 2024-25",
+"kind": "table",
+"by": "Ministry of Chemicals and Fertilizers"
+},
+{
+"id": "06c9065f-70eb-4cb8-a0c0-e560291cf7f5",
+"t": "Product-wise Production of Major Chemicals from 2015-16 to 2024-25",
+"kind": "table",
+"by": "Ministry of Chemicals and Fertilizers"
+},
+{
+"id": "19576aef-7071-4be2-ab07-ee6910e34ce5",
+"t": "Project-wise Details of National Highways (NH) Completed in North Eastern Region (NER) from 2014 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "cd0e7466-313c-4489-a8e5-8d97a29218a6",
+"t": "Projected population characteristics as on 1st March: 2001-2026- India",
+"kind": "table",
+"by": ""
+},
+{
+"id": "3b59ae55-a3b3-4ea1-a5bd-b0f36254f56a",
+"t": "Rabi Crop-wise Details of Minimum Support Prices (MSP) as per Marketing Season from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ded13c2a-df05-4563-8c44-4f4d8f19b552",
+"t": "Rank-wise Details of International Tourist Arrivals by Country of Destination during 2019, 2023 and 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "55a22cb5-ef85-4290-a510-0d742173218f",
+"t": "Rank-wise Details of Top 15 Countries by International Tourism Receipts during 2019, 2023 and 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "f6511e7c-5765-4ec1-a3de-30ded57d7149",
+"t": "Rank-wise Details of Top 15 Countries with Highest Growth in Foreign Tourist Arrivals (FTAs) to India during 2019, 2023 and 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "d4fadb0e-4ba8-4fdd-8cb0-bdb9fc4d7905",
+"t": "Rank-wise Details of Top 15 Source Countries for Foreign Tourist Arrivals (FTAs) in India during 2019, 2023 and 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "d80a525c-922b-4c9a-b619-7f8fa31365c3",
+"t": "Region-wise Comparison of International Tourist Arrivals in India and Other Countries during 2019 and 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "02462d3e-2edc-40ca-9fb8-f683a6325d65",
+"t": "Region-wise Details of Electric Commercial Vehicles Sales in India from 2019-20 to 2023-2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d01ae9a0-eaa2-4bb7-b81f-24331d030c85",
+"t": "Region/Sub Region-wise Details of Foreign Tourist Arrivals (FTAs) in India by Region during 2019, 2023 and 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "3c327a48-ba16-45d2-94ee-80f91d45a70e",
+"t": "Region/Sub Region-wise Details of International Tourism Receipts by (sub) Region during 2019, 2023 and 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "392390e5-5dfd-4335-ab58-944008cc958a",
+"t": "Region/Sub Region-wise Details of International Tourist Arrivals by (sub) Region during 2019, 2023 and 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "1df571f7-d47d-4164-b1cb-b5f2d80fa31e",
+"t": "Revenue Realisation from Direct Taxes from 2000-01 to 2015-16",
+"kind": "table",
+"by": "Ministry of Statistics and Programme Implementation"
+},
+{
+"id": "6ec17c6c-1dba-4c8f-8603-0b9c065af85a",
+"t": "Road Accidents 2001-2018",
+"kind": "table",
+"by": "Kerala"
+},
+{
+"id": "8fca0f41-bd54-479d-99c1-61692e3d1f0d",
+"t": "Scheme-wise Details of Budget Estimate (BE), Revised Estimate (RE) and Actual Expenditure (AE) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "96cbae9f-7972-4a02-8a72-8dd849c60411",
+"t": "Scheme-wise Details of Budget Estimate, Revised Estimate and Actual Expenditure from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0f160718-b5c8-4d0e-992e-f057b272d421",
+"t": "Scheme-wise Details of Subsidy on Domestic Liquefied Petroleum Gas (LPG) in the Country from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e9eefb78-bd5f-45ff-b963-a0889a90e535",
+"t": "Sectional Speed-wise Details of Speed Potential of Railway Tracks during 2013-14 and 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "95fbda02-bdf7-48f0-8c18-6cc925f729ae",
+"t": "Sector-wise Details of Foreign Direct Investment (FDI) Equity Inflow from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "771d1ae9-eb59-4ab2-91e3-266b5a8cfcb7",
+"t": "Segment-wise Details of Imports of Medical Devices, Surgical Supplies and Equipment from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "76216d56-a84e-434b-b7dd-8ae048835d6d",
+"t": "State-wise Details of Disbursement under North East Industrial and Investment Promotion Policy (NEIPP), 2007 from 2014-15 to 2023-24",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "80388607-97c5-408b-9967-1afcfbb0b20d",
+"t": "State-wise Details of Electricity Generated from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a441970c-5537-40ef-b03f-a33b5902a3cf",
+"t": "State-wise Details of Food Subsidy Reimbursed to DCP States from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "66ed8a53-c2fd-4a00-89c4-8a687ba8ada2",
+"t": "State-wise Details of Frozen Shrimp Exports from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "69b2ab66-6d78-42f6-9374-a11f894922ab",
+"t": "State-wise Details of In-situ Uranium Resources Augmented by Atomic Minerals Directorate for Exploration and Research (AMD) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "706956a0-84c7-4480-8d2d-8a3ec511bb82",
+"t": "State-wise Details of Loans Disbursed to SC/ST Entrepreneurs under Venture Capital Fund for Scheduled Tribes (VCF-SC) from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c1ec0057-7de4-4669-8d97-f72b01846d83",
+"t": "State-wise Details of Plantation carried out on National Highways from 2015-16 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "02bedcb2-73a5-461b-9253-42342542d9d8",
+"t": "State-wise Details of Procurement under Minimum Support Price (MSP) Operations by Cotton Corporation of India (CCI) and MSCCGMFL (a sub- agent of CCI) from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "1cd49e56-5769-45e4-ae05-a46f47817302",
+"t": "State-wise Details of Projects Sanctioned by National Highways Authority of India (NHAI) from 01-04-2019 to 31-03-2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "701677df-521e-406d-9008-a752fb8cd309",
+"t": "State-wise Details of Projects Sanctioned under Scheme Assistance to Central Agencies for Tourism Infrastructure Development from as on 08-03-2019 to as on 10-06-2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "f63ca748-7f3f-4c52-a66e-fd942578f4e8",
+"t": "State-wise Number of Accidents Reported in Coal Mines from 2019 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "394c8ce0-16d3-4772-bfc8-8007fcc90126",
+"t": "State-wise Number of Claim Filed, Titles Distributed, and Claims Rejected under the Scheduled Tribes and Other Traditional Forest Dwellers (Recognition of Forest Rights) Act, 2006 as on 30.11.2022",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "efa96b64-c444-4570-b204-d6dcc6b2bb90",
+"t": "State-wise Number of Crop Residue Management Machines Including Happy Seeders Provide from 2018-19 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "244443b6-85be-40f8-be34-cec4a9d93922",
+"t": "State/NES/UT-wise Details of Number of Houses Completed under Pradhan Mantri Awas Yojana- Urban (PMAY-U) 1.0 from 2015-16 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "50f7431b-5206-495b-9fae-0ff433115a27",
+"t": "State/Sector-wise Details of Debt Service Coverage Ratio (DSCR) as on 31 March 2020 to 31 March 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "1f9434e0-7bc3-44f9-80ef-a03154e0054b",
+"t": "State/UT-wise Central Share and State Share of Premium Subsidy under Pradhan Mantri Fasal Bima Yojna (PMFBY) and Restructured Weather Based Crop Insurance Scheme (RWBCIS) Combined from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "89b11b5c-8331-4b7a-99bc-2d4f215d898f",
+"t": "State/UT-wise Detail of Area Insured under Pradhan Mantri Fasal Bima Yojna (PMFBY) and Restructured Weather Based Crop Insurance Scheme (RWBCIS) Combined from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5039e042-9fd7-4582-89ac-b09a87c5afac",
+"t": "State/UT-wise Detail of Benefitted Farmer Applications under Pradhan Mantri Fasal Bima Yojna (PMFBY) and Restructured Weather Based Crop Insurance Scheme (RWBCIS) Combined from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "4d5a1ad3-1551-4fdf-b5be-4da45413150a",
+"t": "State/UT-wise Detail of Claims Paid under Pradhan Mantri Fasal Bima Yojna (PMFBY) and Restructured Weather Based Crop Insurance Scheme (RWBCIS) Combined from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "070b1901-ebcd-48b0-a3e0-fe9282014b03",
+"t": "State/UT-wise Detail of Pending Claims under Pradhan Mantri Fasal Bima Yojna (PMFBY) and Restructured Weather Based Crop Insurance Scheme (RWBCIS) Combined from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "edeea5ef-670f-4b4e-86a8-32ed4d4d4fee",
+"t": "State/UT-wise Details of Allocation of Public Distribution System (PDS) Non-Subsidized Superior Kerosene Oil (SKO) for Fishing and Allied Purposes from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "2754f56c-80b3-4697-948f-1f41a6cab145",
+"t": "State/UT-wise Details of Amount Approved to Selected Startups by the Selected Incubators from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b4eaa921-ba8b-49b6-a44b-4e0706e9e285",
+"t": "State/UT-wise Details of Amount Invested in Startups by Alternative Investment Funds (AIFs) from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ca8ae3f5-e1f1-437d-b577-60bdc31499ff",
+"t": "State/UT-wise Details of Applications Received and Religious Data for Loans under Pradhan Mantri Mudra Yojana (PMMY) from 2015-16 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "31033639-9b88-49df-afb3-e0f8dfa81b50",
+"t": "State/UT-wise Details of Area Approved for use of Forest Land for Non-forestry Purpose under the Van (Sanrakshan Evam Samvardhan) Adhiniyam, 1980 from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b34c2a60-b573-424e-abe8-d3af03e0ca8e",
+"t": "State/UT-wise Details of Average Air Quality Index (AQI) Levels from 2022 to 2026",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c452a376-dbac-4901-a5f0-a94c970e7f98",
+"t": "State/UT-wise Details of Beneficiary and Amount Released for Dr. Ambedkar CSIS Interest Subsidy Scheme for OBCs and EBCs under SHREYAS from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "4c5676fd-a82d-4d15-83d0-61725b04c38e",
+"t": "State/UT-wise Details of Budget Allocated to Metro Rail Projects in the country from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "6904d5a1-9516-4513-b172-2c0d13737bbe",
+"t": "State/UT-wise Details of Budget Allocation and Utilization under National Programme for the Health Care of the Elderly (NPHCE) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "272e63d3-d5a0-4845-9ec2-62ac48d3518e",
+"t": "State/UT-wise Details of Budget Approved and Expenditure for Accredited Social Health Activist (ASHA) Worker Remuneration under National Health Mission from 2018-19 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "4b044cc5-def2-444a-86a7-c28b701b5874",
+"t": "State/UT-wise Details of Collection of Sales Tax/VAT on POL Products from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "436a3334-db2a-4689-98e7-01310fb562e5",
+"t": "State/UT-wise Details of Comparative Statement for Milk Production and Productivity of Bovines during 2014-15 and 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "25071cca-9cf6-4e80-adfd-ddcdcf618f56",
+"t": "State/UT-wise Details of Computerisation of Registration - Physical Progress under Digital India Land Records Modernisation Programme (DILRMP) from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a8618f5c-5fd7-4cd4-ba02-e9371d17a6a2",
+"t": "State/UT-wise Details of Computerization of Land Records (CLR) under Digital India Land Records Modernisation Programme (DILRMP) from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ce47f6bc-da49-4a75-8920-6efcdfca7d31",
+"t": "State/UT-wise Details of Demand, Availability, Consumption and Closing Stock of Fertilizers during from Ongoing Rabi 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "7cc57a74-12aa-40c9-b9ee-1e653e9e5fe6",
+"t": "State/UT-wise Details of Domestic Production of Electricity in the Country and Import of Electricity from Bhutan from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "4bb437a4-261b-4006-b50f-627331d80b4d",
+"t": "State/UT-wise Details of Employment Provided (in person-days generated) Progress under Deendayal Antayodaya Yojana- National Rural Livelihood Mission (DAY- NRLM) from 2006-07 to 2023-24",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "df6391dc-0463-4e9d-9580-df738aa22ec3",
+"t": "State/UT-wise Details of Employment Provided (in person-days generated) under Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY) from 2006-07 to 2023-24",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "42c10a90-8123-4afe-bae6-657658ff35eb",
+"t": "State/UT-wise Details of Employment Provided (in person-days generated) under Mahatma Gandhi National Rural Employment Guarantee Scheme (NREGS) from 2006-07 to 2023-24",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e8b8eef2-95f7-42e2-bc15-d3b1dc8fcfbf",
+"t": "State/UT-wise Details of Employment Provided (in person-days generated) under Pradhan Mantri Awaas Yojana-Gramin (PMAY-G) from 2006-07 to 2023-24",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0f688192-0564-44e3-8a46-62a6895685a3",
+"t": "State/UT-wise Details of Employment Provided (in person-days generated) under Pradhan Mantri Gram Sadak Yojana (PMGSY) from 2006-07 to 2023-24",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "fb70eab1-f03b-4a53-825b-89118f45e13a",
+"t": "State/UT-wise Details of Employment Provided (in person-days generated) under Rural Self Employment Training Institutes from 2006-07 to 2023-24",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "2cbb2878-a4d9-49f9-ab7c-f7e5acab4519",
+"t": "State/UT-wise Details of Financial Assistance for Projects Related to the Development and Modernization of Ports and Waterways infrastructure under Sagarmala Scheme from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "08803423-90fc-42ac-9725-951f1f0a24bc",
+"t": "State/UT-wise Details of Foreign Direct Investment (FDI) Equity Inflow from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "174daa0a-da24-4389-835a-ae07f918c3bc",
+"t": "State/UT-wise Details of Foreign Direct Investment (FDI) Equity Inflow from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "82d2ac78-8873-46a6-b491-8c51e9c30a80",
+"t": "State/UT-wise Details of Foreign Direct Investment (FDI) Equity Inflow with More Than Rs. 100 Crores from October 2019 to September 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d61c46ff-97e1-46e6-9cf8-28bf8a79e398",
+"t": "State/UT-wise Details of Fund Release for Increasing Electricity Generation from Renewable Energy Sources under Major Programs/Schemes from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "938659f0-3fa1-4309-ac6b-5367027ce82d",
+"t": "State/UT-wise Details of Fund Release under Indira Gandhi National Old Age Pension Scheme (IGNOAPS) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e32ede86-6e26-4819-9e3b-ec20b2922460",
+"t": "State/UT-wise Details of Fund Released for Wage Component under Mahatma Gandhi National Rural Employment Guarantee Scheme (NREGS) from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "caa83deb-49c3-440c-9bef-f08c12ca030b",
+"t": "State/UT-wise Details of Funds Provided to Rural Self Employment Training Institutes (RSETIs) under the Scheme towards Reimbursement of Training Cost from 2014-15 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "888396e5-c910-4c85-bf62-1093b81987fb",
+"t": "State/UT-wise Details of Funds Released and Utilized under Pradhan Mantri Awaas Yojana-Gramin (PMAY-G) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "04dbf3f3-4572-4414-99ff-2184ed42112a",
+"t": "State/UT-wise Details of Funds Released under Mahatma Gandhi National Rural Employment Guarantee Schem (Mahatma Gandhi NREGS) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "67fa576c-1968-415b-98e6-9e394d3b6048",
+"t": "State/UT-wise Details of Funds Released under the National Clean Air Programme and 15th Finance Commission from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "680a78ee-343a-4ddb-b033-af105f5ff75d",
+"t": "State/UT-wise Details of Generation Data from Various Sources Including Thermal, Hydro, Nuclear and Renewable Energy form 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "9ad840e4-117c-4aa5-bbec-e01a1b44f88d",
+"t": "State/UT-wise Details of Generation from Non-Renewable Sources from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "43d2eb43-3abe-4232-867b-055e1784dd06",
+"t": "State/UT-wise Details of Generation from Renewable Sources from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5d0b81aa-d513-4dfd-9f57-84571829c049",
+"t": "State/UT-wise Details of Gross Goods and Service Tax (GST) Collection from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b12a4c51-4223-4f1e-bb62-dcc166a49fc8",
+"t": "State/UT-wise Details of Houses Sanctioned and Completed to the Slum Dwellers under PMAY-U and PMAY-U 2.0 from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "9e5ee05f-8bd5-4011-aac7-b8727ee6dd80",
+"t": "State/UT-wise Details of Inter-se Shares in the Net Proceeds of the Taxes from 2015-16 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "eda93f20-cf3d-4bf0-85c8-454b96c84ca4",
+"t": "State/UT-wise Details of Land Acquisition Expenditure by National Highways Authority of India (NHAI) from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b8d9b23f-5498-481a-bb7d-ba55b5149a61",
+"t": "State/UT-wise Details of Land Acquisition for Project Including under Bharatmala Pariyojana by National Highways Authority of India (NHAI) from 2021 to 2026",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5848e4ad-2a80-4045-bae6-e705bfc05493",
+"t": "State/UT-wise Details of Loan Accounts and Disbursed Amount under Pradhan Mantri Mudra Yojana (PMMY) from 08-04-2015 to 02-01-2026",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "9b04c496-a682-4cfc-8001-f7b4c2cb1039",
+"t": "State/UT-wise Details of Loans Disbursed to SC/ST Entrepreneurs under Ambedkar Social Innovation and Incubation Mission from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5df67c76-83ef-4a4e-b405-45ab08806b8b",
+"t": "State/UT-wise Details of Loans Disbursed to SC/ST Entrepreneurs under Pradhan Mantri Mudra Yojana (PMMY) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ceb4611a-6b59-47d8-9b9a-69353d6b6c77",
+"t": "State/UT-wise Details of Loans Disbursed under Pradhan Mantri Mudra Yojana (PMMY) from as on 08-04-2015 to as on 28-02-2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ea4b13ca-bfeb-4475-85bf-4b18c715dfef",
+"t": "State/UT-wise Details of Major Deficiencies, including Cave-in of Pavements in National Highways (NHs) Projects and Action Taken/Penalties Imposed (wherever applicable) from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "859a6bb9-acc0-4092-acd6-8f9596049d1c",
+"t": "State/UT-wise Details of Map Digitization under Digital India Land Records Modernisation Programme (DILRMP) from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "4baa7734-7490-411e-ac29-76540c48503e",
+"t": "State/UT-wise Details of Marine Fish Production from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5bf611ca-8b86-45e2-98c5-d78d380187d2",
+"t": "State/UT-wise Details of Micro Food Processing Enterprises (MFPE) Approved for Credit Linked Subsidy under the PMFME Scheme from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "956b6887-21d1-43af-aef8-748e767a676f",
+"t": "State/UT-wise Details of Nano Urea Production and Sale (Lakh Bottles of 500ml each) under Urea and Import of Urea Subsidy in the Country from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "657cb037-e73c-432c-b9fb-a3a0931e32a4",
+"t": "State/UT-wise Details of Plantation carried out on National Highways from 2015-16 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "dfc7c0a2-a935-46b5-8ebd-5deeafdfd078",
+"t": "State/UT-wise Details of Power Generation by Private Sector under Distribution Company (DISCOMs) in the Country from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "56fca085-b253-457c-a423-6cb8ec562720",
+"t": "State/UT-wise Details of Projects Sanctioned under Scheme Assistance to Central Agencies for Tourism Infrastructure Development from 2012-13 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "fa753d90-b1d0-4cac-86f1-bd1362fd5eb0",
+"t": "State/UT-wise Details of Public Sector Banks (PSBs) on Education Loan for Overseas Students from 01-04-2019 to 31-03-2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "38a513ce-1aec-49fb-aa0e-3bac01d707f6",
+"t": "State/UT-wise Details of Quantity of Fortified Rice Procured for the Central Pool during Kharif Marketing Season from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a5744dcf-da5e-42b3-b85d-98b1b55ad7a6",
+"t": "State/UT-wise Details of Raw Coal Dispatch from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "270a4dc1-79d4-44a3-9c64-328b2b22d0cd",
+"t": "State/UT-wise Details of Sale of Nano Urea in the Country from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "8af36db5-bba9-4687-b030-450651e1158a",
+"t": "State/UT-wise Details of Sale of Urea since Introduction of Nano Urea in the Country from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e1b35220-6f43-48cb-a11c-bbbe7e6ea23a",
+"t": "State/UT-wise Details of Share of Union Taxes and Duties Released from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a2a12721-ab47-4b9a-bc4b-615f9c53bdc9",
+"t": "State/UT-wise Details of Such Forest Areas Approved under Mining Category from as on 01-04-2019 to 31-03-2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "f619187d-aaed-43c9-983a-2b990d908df6",
+"t": "State/UT-wise Details of Total Central Funds Released under Mahatma Gandhi National Rural Employment Guarantee Schem (Mahatma Gandhi NREGS) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "531818f4-9890-4ff2-9ccf-8b2de2844c98",
+"t": "State/UT-wise Details of User Fee Collected at Fee Plazas on National Highways from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "233259fc-9202-4286-bc88-34015cc98ea2",
+"t": "State/UT-wise Details of User Fee Collection on National Highways from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "f51ed381-8ecd-4e02-bb6c-ef0f0a1337ae",
+"t": "State/UT-wise Details on Women Elected Representatives in Urban Local Bodies by Housing and Urban Affairs from 2018 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d10e0976-362c-49e1-935b-5d952ea620a9",
+"t": "State/UT-wise Estimated Number Mortality of Cervical, Breast and Ovarian Cancer Cases in India from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "8391da1d-d6ea-460b-b9a1-62c96c455607",
+"t": "State/UT-wise Number of Active Workers whose Jobcards were Deleted under Mahatma Gandhi National Rural Employment Guarantee Scheme (MGNREGS) from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "f87eda46-5365-4f3d-b6b7-dc87d423c023",
+"t": "State/UT-wise Number of Agriculture Start-ups under Innovation and Agri-Entrepreneurship Development of PM- Rashtriya Krishi Vikas Yojana (RKVY) from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "994a36b3-9b8e-444f-9333-0cfbf59cda1b",
+"t": "State/UT-wise Number of Beneficiaries Pension Stopped Due to Invalid Account under Indira Gandhi National Disability Pension Scheme (IGNDPS) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "86139520-095e-4fae-93ed-511baee02d2b",
+"t": "State/UT-wise Number of Beneficiaries Removed under Indira Gandhi National Disability Pension Scheme (IGNDPS) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "2950d1f2-9ea1-4e6a-81a9-14650041be88",
+"t": "State/UT-wise Number of Beneficiaries under Indira Gandhi National Disability Pension Scheme (IGNDPS) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "3d1bdabc-92cd-43d5-8d7f-0b9f71c5d0f2",
+"t": "State/UT-wise Number of CR, CCS, CON, CAQ and CPTEY under SC/ST (Prevention of Atrocities) Act (PoA Act) only (without IPC) and Protection of Civil Rights Act, 1955 (PCR Act ) under Crime against Scheduled Castes from 2020 to 2022",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c9fb0a96-3097-4bbf-bbf1-a4f705f2275e",
+"t": "State/UT-wise Number of CR, CCS, CON, CAQ and CPTEY under SC/ST (Prevention of Atrocities) Act only (without IPC) and Protection of Civil Rights Act, 1955 (PCR Act ) under Crime against Scheduled Tribes from 2020 to 2022",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a225efea-f0cb-42e5-a22d-2ce6f6288fed",
+"t": "State/UT-wise Number of Cases Registered under SC/ST (Prevention of Atrocities) Act only and Protection of Civil Rights Act,1955 for Crime/Atrocities against Scheduled Castes from 2020 to 2022",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "42ccce83-270f-48ff-9387-b88176a6a3b1",
+"t": "State/UT-wise Number of Cities with Very Poor and Severe Air Quality Index (AQI) from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e88dcf99-e103-4233-a84c-f602cbae08fe",
+"t": "State/UT-wise Number of Complaints related to irregularities and misappropriation of fund under Pradhan Mantri Awas Yojana-Gramin (PMAY-G) from 01-04-2016 to 30-01-2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b2182e5c-891b-4d29-8527-b6079828a7e4",
+"t": "State/UT-wise Number of Direct Jobs (Self-reported) Created by Entities Recognised as Startups by Promotion of Industry and Internal Trade from 2020 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b186bc48-25f3-4546-9903-5f4af492a558",
+"t": "State/UT-wise Number of Eligible Applications Received, Loans Sanctioned, Loans Disbursed and Loans Repaid under PM-SVANidhi Scheme from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "2f925777-34d4-4c0b-a594-28b3a0d1562c",
+"t": "State/UT-wise Number of Entities Recognised as Startups India by DPIIT from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0fff3771-8ab9-4f88-9b1a-84911a3659d3",
+"t": "State/UT-wise Number of Estimated Mortality of Cancer Cases in India of Both Sexes from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "823e056c-2342-4e97-9d30-279fcc4c6cb2",
+"t": "State/UT-wise Number of Estimated Mortality of Cervix Uteri (C53) Cancer Cases in India from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "db657a4b-6a12-4feb-bf80-975dfa468fb4",
+"t": "State/UT-wise Number of Fish Farmer Producer Organizations (FFPOs) Formed under Pradhan Mantri Matsya Sampada Yojana (PMMSY) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "80f22940-33b3-4ed5-b1b7-2192b814cb50",
+"t": "State/UT-wise Number of Fishers Insured, Central Share Released towards Insurance Premium under Pradhan Mantri Matsya Sampada Yojana (PMMSY) in the Country from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "3b63a914-e80f-4c10-812b-e03fc5afac80",
+"t": "State/UT-wise Number of Forest Fires Detected by Forest Survey of India using SNPP-VIIRS Sensors (Includes Large, Continuous and Repeated Forest Fires) from November 2019 to June 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0a5be486-c70a-419c-acd6-59811edfce1c",
+"t": "State/UT-wise Number of Forest Fires Detected by Forest Survey of India using SNPP-VIIRS Sensors in the Forest Fire Season from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d60efd93-2705-436b-aaf0-55ce314e93c5",
+"t": "State/UT-wise Number of Household with Tap Water Connection provided under Jal Jeevan Mission (JJM) 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "96026a1a-25a5-400d-90c4-6f8886335f9f",
+"t": "State/UT-wise Number of Houses Completed under Pradhan Mantri Awaas Yojana-Gramin (PMAY G) from 2016-17 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "bf6b0834-2fce-4e4e-bf80-9a08b4e01893",
+"t": "State/UT-wise Number of Houses Sanctioned by the State under Pradhan Mantri Awaas Yojana-Gramin (PMAY G) from 2016-17 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "9c9ab07e-4958-4208-92c0-1e1d462da4ae",
+"t": "State/UT-wise Number of Houses Sanctioned, Grounded and Completed/Delivered to the Beneficiaries under Pradhan Mantri Awas Yojana - Urban (PMAY-U) and PMAY-U 2.0 from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "8d06f015-46fe-4829-8964-4b0aaaa36a2d",
+"t": "State/UT-wise Number of LPG Consumers Surrendered/Given Up Gas Subsidy from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "3f90725f-8675-4646-8f36-f708e6ef4eb0",
+"t": "State/UT-wise Number of Loans Extended under Stand-Up India Scheme from April 2021 to March 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0d6d619d-5508-408b-8b9e-e3a1cd3b68b6",
+"t": "State/UT-wise Number of Population Growth Rate as per Report of the Technical Group on Population Projections from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "73610814-fc54-4dce-825e-71eac39f484f",
+"t": "State/UT-wise Number of Roads Constructed and Ongoing under Rural Connectivity Category under Mahatma Gandhi National Rural Employment Guarantee Scheme (MGNREGS) from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e5297cdf-a84e-4e47-9d39-716c384b3d9e",
+"t": "State/UT-wise Number of Slum Household and Population reported in Census 2011 in respect of 100 cities selected under Smart Cities Mission (SCM) (in Reply to Starred Question on 17 March 2025)",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d38be1f4-a2a4-4240-8b76-ef6f46566fc7",
+"t": "State/UT-wise Number of Tourist Visitors from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "bb2ff317-9512-4ddc-b71d-8c2da40ddc6b",
+"t": "State/UT-wise Number of Workers Died due to Accident at Work-Site in the Central Sphere under Building and Other Construction Workers (RE and CS) Act, 1996 from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "876adbff-b9f4-4ef1-a744-75795cf88f70",
+"t": "State/UT-wise Number of entities which have been recognised as startups by Department for Promotion of Industry and Internal Trade (DPIIT) from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "dd10dff1-11f8-4a60-abdc-107facb62999",
+"t": "State/UT-wise Number of unique buyers who have purchased subsidized fertilizers from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "172494f7-e8c8-4d5e-9cd2-28a8de44373d",
+"t": "State/UT-wise Total Number of Road Accidents Fatalities on National Highways in the Country from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "317c0105-52b8-4405-bc2e-7e33f6f42860",
+"t": "State/UT-wise Total Number of Road Accidents on National Highways in the Country from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "bcd0408b-17e8-40e0-b04f-85d28e51aa79",
+"t": "Subsidiary-wise Number of Dependents Provided Employment as per National Coal Wage Agreement (NCWA) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "af1de5be-d3e6-4faf-bc03-3a19dd36993b",
+"t": "Survey Period-wise Average Wage/Salary Earnings during the Preceding Calendar Month by Female Employees in Current Weekly Status (CWS) in India for each of the Quarters from July 2017 to June 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ca3f0b50-1d7f-4666-b025-2c9f45bbe886",
+"t": "Survey Period-wise Details of Average Gross Earnings during Last 30 Days from Self-Employment Work in CWS among Self-Employed Females in India for each of the Quarters from July 2017 to June 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "49c2b13b-2337-4edf-bb50-456636ce7e22",
+"t": "Traffic handled at Cochin Port from 1950-51 to 2024-25",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "b3d31129-f0db-4eea-8d55-e31efda27514",
+"t": "Traffic handled at Jawahar Lal Nehru Port from 1989-90 to 2019-20",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "c91103ac-a402-4545-8f38-4db04a101c33",
+"t": "Traffic handled at Kamarajar Port from 2001-02 to 2019-20",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "5513d0a3-4c4f-4296-8f52-943bcd0018f2",
+"t": "Traffic handled at Kandla Port from 1954-55 to 2019-20",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "747fc058-a58d-4bd1-9cd3-5d77df4e0f8c",
+"t": "Traffic handled at Mormugao Port from 1950-51 to 2019-20",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "b6680f97-06fe-4424-98a3-b238b8fc2f22",
+"t": "Traffic handled at Mormugao port upto 2024-25",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "3cde187a-0747-43e0-892d-4a454aa12ccf",
+"t": "Traffic handled at New Mangalore  port Trust from upto 2024-25",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "1c9e4ab2-89f0-4a5a-9c99-9aea71e5fa05",
+"t": "Traffic handled at New Mangalore Port from 1974-75 to 2019-20",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "fd2978d5-26ec-4467-bde5-9ca9bd33e596",
+"t": "Traffic handled at Paradip Port from 1966-67 to 2019-20",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "afbf1e13-1f86-47b7-9983-01d5294c1be9",
+"t": "Traffic handled at V.O Chidambaranar Port from 1974-75 to 2019-20",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "3e299907-6057-42ff-925b-fce99393af4d",
+"t": "Traffic handled at Vishakhapatnam Port from 1950-51 to 2019-20",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "e201604d-79fa-435e-9260-e2c8374db535",
+"t": "Traffic handled at Vishakhapatnam port from upto 2020-21",
+"kind": "table",
+"by": "Ministry of Ports, Shipping and Waterways"
+},
+{
+"id": "4a28e19a-a121-45fb-820f-699c37602126",
+"t": "Value of Import, Custom Revenue from Import Duties and Collection Rate from 2000-01 to 2016-17",
+"kind": "table",
+"by": "Ministry of Statistics and Programme Implementation"
+},
+{
+"id": "2b9bb982-7a2e-41d1-93af-18a4338818c1",
+"t": "Year and Quarter-wise Details of Foreign Tourist Arrivals (FTAs) to India from 2001, 2011 to 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "82e470b9-62a8-4000-b0b2-c273cadfaeab",
+"t": "Year wise Details of Total Foreign Direct Investment (FDI) Inflows Reported in India from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b98f3ef9-001a-4be2-987b-f79f06103354",
+"t": "Year wise Road Accidents, Persons Killed and Injured from 1970 to 2021",
+"kind": "table",
+"by": "Ministry of Road Transport and Highways"
+},
+{
+"id": "72186803-50af-4537-89b7-aa58ac1babcb",
+"t": "Year-wise Data on Road Accidents and Fatalities in India Report from 2004 to 2022",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "fcd7cbe2-0c53-4d5f-b29d-9197b9da0d45",
+"t": "Year-wise Detail of Break-up of Total Income Generated and Total Expenditure Incurred by Indian Railways from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "54a7d444-a820-475d-ba6f-c497829ca9fe",
+"t": "Year-wise Details of Actual Expenditure under Pradhan Mantri Shram Yogi Maan-dhan (PM-SYM) Pension Scheme from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e44ef06b-ece3-4b25-bf20-210e4c26aead",
+"t": "Year-wise Details of Air Lifting of Mortal Remains of Deceased Indian Nationals Abroad, Expenditure Incurred under Indian Community Welfare Fund (ICWF) from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "07860341-611f-4070-b38b-c924e133a14e",
+"t": "Year-wise Details of All India Power Supply Position in Energy Requirement in the Country from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a5cbfda7-4dad-4be6-a409-871973f2a0ca",
+"t": "Year-wise Details of All India Power Supply Position in Peak Demand in the Country from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e393fab0-3f1d-4d97-b15b-54ce1a163680",
+"t": "Year-wise Details of Allocations as per Budget Estimates and Expenditure under Indira Gandhi National Old Age Pension Scheme (IGNOAPS) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0d98b5e4-4b0a-44b8-9527-4b26dbf1f53b",
+"t": "Year-wise Details of Amount Recovered from Written-Off Loans from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "28dfcced-88c6-4518-b24b-c9026227294f",
+"t": "Year-wise Details of Annual Growth in Goods and Service Tax (GST) Collection from 2017-18 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "7e54c2b2-53ac-429c-a815-2d94b54f2c6e",
+"t": "Year-wise Details of Annual Toll Revenue Generated from National Highways (NH-66) Across All Five States from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "56374536-7d52-44b1-b030-69936c3036ca",
+"t": "Year-wise Details of Area Diverted under Crop Diversification Programme from 2013-14 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "98f775e2-be16-4e99-a2c0-cc9c88d25f43",
+"t": "Year-wise Details of Bitumen Imports, Production and Consumption from 2015-16 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "bc404159-3b9c-4c40-9493-d6751dbbec3f",
+"t": "Year-wise Details of Budget Allocated and Central Share of Funds Released to the States/UTs to Ensure the Smooth Functioning of the Courts from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "106be28b-eb48-40a0-acc9-d5fcc9c243c1",
+"t": "Year-wise Details of Budget Allocated and Expenditure Incurred under Pradhan Mantri Swasthya Suraksha Yojana (PMSSY) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "9d55e05c-932e-474e-ae48-41d1032efa5f",
+"t": "Year-wise Details of Budget Allocated to the Directorate of Enforcement (ED) from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "7de43258-55cf-4f89-9650-20d8b185a49f",
+"t": "Year-wise Details of Budget Allocated under Samagra Shiksha Scheme form 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d000fb29-61a0-43ec-8d98-3b0bad43c45d",
+"t": "Year-wise Details of Budget Allocation Increased for Consistent under Pradhan Mantri Uchchatar Shiksha Abhiyan (PM-USHA) in Higher Education from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5d4e5be4-69cb-4475-b6f0-746b5e5fa5ae",
+"t": "Year-wise Details of Budget Allocation and Actual Expenditure under Ayurswasthya Yojana from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "02e389c2-764f-4737-bcf4-f8f6e94b5ca8",
+"t": "Year-wise Details of Budget Allocation and Expenditure under the Scheme of Assistance to National Sports Federations (NSFs) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "6bb962c1-ef84-469e-8eaf-327ab0982811",
+"t": "Year-wise Details of Budget Allocation and Fund Released under Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan (PM-KUSUM) Scheme from 2019-20 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "eacb668a-f66b-47d5-9d98-29d81cdc4380",
+"t": "Year-wise Details of Budget Allocation and Utilisation under Sagarmala Scheme from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "7a310b42-f6b5-4da0-a293-8c54f5e31ac5",
+"t": "Year-wise Details of Budget Allocation for Ministry of Agriculture & Farmers Welfare and Department of Agricultural Research and Education (DARE) Detailed from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "2bbf13c4-2ecd-4fa0-bd95-511fa2db78c6",
+"t": "Year-wise Details of Budget Allocation for the Promotion of Various Languages from 2015-16 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "2d44a6a2-49c2-4dbb-b192-681f0aa1ee24",
+"t": "Year-wise Details of Budget Allocation under Nirbhaya Fund from 2013-14 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b9b4c586-b0f3-4d40-82db-b53690260747",
+"t": "Year-wise Details of Budget Allocation under North East Industrial and Investment Promotion Policy (NEIPP), 2007 from 2014-15 to 2023-24",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "2c3e7fab-ec51-44b7-a4af-b58fa467815a",
+"t": "Year-wise Details of Budget Allocation under Samagra Shiksha Scheme as per the Right of Children to Free and Compulsory Education Act, 2009 from 2021-22 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ba9e5217-5258-46ce-ad07-f26d2882e3f2",
+"t": "Year-wise Details of Budget Allocations and Actual Expenditure and Progress of the Expenditure under Development Action Plan for Scheduled Castes (DAPSC) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d70f8f0b-6f59-400f-a2d4-32462b8b225c",
+"t": "Year-wise Details of Budget Allocations for Department of Agriculture & Farmers Welfare (DA&FW) and Department of Agricultural Research and Education (DARE) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c3f76de6-f3b6-468a-b2e3-68455347d8e0",
+"t": "Year-wise Details of Budget Estimate (BE) and Gross Domestic Product (GDP) for DoHFW, DHR, and Ministry of AYUSH from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d6b2b19a-dfc6-408e-94b6-875296747a55",
+"t": "Year-wise Details of Budget Estimated, Revised Estimated and Actual Expenditure for Social Justice and Empowerment from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d0d2db7f-61b8-4de4-b270-5ba648e35982",
+"t": "Year-wise Details of Budget Estimates (BE), Revised Estimates (RE) and Actual Expenditure Incurred under Scheduled Caste Sub-Plan/Scheduled Caste Development Budget from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "15090c51-d257-45a9-9340-883ca7abecac",
+"t": "Year-wise Details of Budget Estimates (BE), Revised Estimates (RE) and Extra Budgetary Resources (EBR) under the Pradhan Mantri Awas Yojana-Urban (PMAY-U) from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "96d3adb3-e5ae-4477-9b72-f76c0f7ed554",
+"t": "Year-wise Details of Budget Estimates and Actual Expenditure Incurred for Implementation of Pradhan Mantri Matsya Sampada Yojana (PMMSY) from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "519c6e38-af3d-4880-99c6-c570babadf63",
+"t": "Year-wise Details of Budget for Saksham Anganwadi and Mission Poshan 2.0 from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "03fb8c73-bdca-4e79-87f7-9b6b2d345b3a",
+"t": "Year-wise Details of Coal Import in the Country from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "94b33a93-c3a2-4c8f-acd2-ce7f56ca21a4",
+"t": "Year-wise Details of Coal Production in Commercial Mines from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "3acd1812-758a-4ddc-8100-0b14bd349e2a",
+"t": "Year-wise Details of Coking Coal Production in India from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a21b581d-6cf7-41c8-996d-b0835912e0ea",
+"t": "Year-wise Details of Collection and Utilization under Goods and Services Tax Compensation Fund from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "6204c029-4690-45aa-b08d-aabb92bc5060",
+"t": "Year-wise Details of Construction Greenfield NHs and Inter-State Corridors undertaken in the Country Including by National Highways Authority of India (NHAI) from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "61f6cdad-9887-4bd4-b1bf-56131e13dcf0",
+"t": "Year-wise Details of Consumer Price Index (CPI) and Wholesale Price Index (WPI) of Milk Tabulated Index for the month of November from 2019 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "53991591-a01f-4a94-bf5d-2a82dcf7b4ac",
+"t": "Year-wise Details of Consumption and Demand of Coal in the Country from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "72e911c7-9ef9-4da1-9457-d8abae5107fe",
+"t": "Year-wise Details of Consumption of Urea from 2014-15 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "1218c39a-405f-40ad-a088-986750a10bb4",
+"t": "Year-wise Details of Cotton Procurement from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c6ae83e2-cc1e-4e5c-9598-56d5b0ac8fe9",
+"t": "Year-wise Details of Crude Import Dependence in the Country from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "af28aebd-1f71-41b3-bd62-070bb2abf770",
+"t": "Year-wise Details of Crude Oil and Liquefied Natural Gas (LNG) Imports in the Country from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "1654c847-1bcd-4be3-a272-d63b0303bdb9",
+"t": "Year-wise Details of Demand/Requirement of Fertilizers Urea, Diammonium Phosphate (DAP) and Muriate of Potash (MOP) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "77ea5ac9-ce1e-4ed1-9b84-6a8fcdae3356",
+"t": "Year-wise Details of Digital Payments Transactions including Transactions through Unified Payment Interface (UPI) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "7309f5bb-becd-405c-8df0-1a470caa7e0b",
+"t": "Year-wise Details of Direct Tax Collection from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "35ce4e54-0485-4aac-881e-92b74b85fbaf",
+"t": "Year-wise Details of Domestic Production of Urea and Diammonium Phosphate (DAP) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "6a1c946b-d88e-465d-9883-d70f2b63dbce",
+"t": "Year-wise Details of Domestic Wind Energy Capacity Addition in Country from 2014-15 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0f8b2e30-0c5b-47c7-929b-b0b8208c4f26",
+"t": "Year-wise Details of Domestic and Foreign Tourist Visits to States/UTs during 1991, 2001 and 2011 to 2021",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "80a3134a-eb8c-4193-96db-4776234264b5",
+"t": "Year-wise Details of Domestic and Foreign Tourist Visits to States/UTs during 1991, 2001 and 2011 to 2022",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "146c04bc-ef3a-4693-8dff-c1219e95b787",
+"t": "Year-wise Details of Domestic and Foreign Tourist Visits to States/Uts during 1991, 2001, and 2011 to 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "9624d8ea-242f-45f3-9c31-cebde9ca3cae",
+"t": "Year-wise Details of Expenditure Pradhan Mantri Shram Yogi Maandhan (PM-SYM) Pension Scheme in India from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "357ccd2b-5701-4fce-8d68-e4061caf2525",
+"t": "Year-wise Details of Expenditure under Pradhan Mantri Shram Yogi Maandhan (PM-SYM) Pension Scheme from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "cd4ab2f8-b79a-4e58-9610-3d6ad1aeca9e",
+"t": "Year-wise Details of Expenditure/Budget on Safety Related Activities in Indian Railways during 2013-14 and 2022-23 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5362204c-ac4b-462c-bfa7-5c1c5a2e8bcc",
+"t": "Year-wise Details of Export - Import and Trade Balance of Merchandise Trade between India and European Union (EU) from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "2f04563f-a6b0-4da5-99a9-2ce184feb28d",
+"t": "Year-wise Details of Export Data of Rice Including Broken Rice from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "77efcf88-f1f1-4dd7-82d9-f19cf627fb0e",
+"t": "Year-wise Details of Export of Fisheries and Fisheries Products under Pradhan Mantri Matsya Sampada Yojana (PMMSY) in the Country from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b89add44-acd4-4363-b798-33f5091c1c10",
+"t": "Year-wise Details of Export of Frozen Shrimp to United States from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "f9fbec5e-ed37-4055-8e37-e306780027ce",
+"t": "Year-wise Details of Food Subsidy Released to Food Corporation of India (FCI) and Decentralized Procurement (DCP) States from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "44e7e829-b07c-49f3-be42-f5c4b1827ad8",
+"t": "Year-wise Details of Foreign Direct Investment (FDI) Equity Inflow from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ec1482a3-4714-4431-acd4-30eec0464941",
+"t": "Year-wise Details of Foreign Direct Investment (FDI) Equity Inflow from Chemicals (other than Fertilizer) Sector from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d29c49c8-c8af-415a-8b7b-75c7993b668c",
+"t": "Year-wise Details of Foreign Direct Investment (FDI) Equity Inflow in Manufacturing Sector from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "f402bd1c-92c6-4e8c-a931-b97ef889c5dc",
+"t": "Year-wise Details of Foreign Direct Investment (FDI) Equity Inflows from European Union from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5559af8e-77d6-420b-a46a-18b49c0d5ee1",
+"t": "Year-wise Details of Foreign Direct Investment (FDI) Equity Inflows in Chemicals and Petrochemicals Sector from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "6e62895e-10da-4832-af72-c76b6044573a",
+"t": "Year-wise Details of Foreign Exchange Earnings (FEEs) from Tourism in India during 1991, 2001 and 2011 to 2023",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "7bf39f50-c52f-49ad-8bb2-04f09288bef6",
+"t": "Year-wise Details of Foreign Exchange Earnings from Tourism in india during 1991, 2001 and 2011 to 2021",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "d8647fa1-b437-4c88-8149-093f311cd648",
+"t": "Year-wise Details of Foreign Portfolio Investor (FPI) Net Investment Flows, Exhibited Alternating Phase of Inflow and Outflows from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "3a59b146-c168-4f99-a420-15d975441b42",
+"t": "Year-wise Details of Foreign Tourist Arrivals (FTAs) in India According to Age Group during 2001, 2011 to 2022",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "a6110436-098c-4530-9616-f3156cc54ebd",
+"t": "Year-wise Details of Foreign Tourist Arrivals (FTAs) in India According to Mode of Travel during 2001, 2011 to 2022",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "21a313df-bfa9-4e0b-b78e-ce10eadf998d",
+"t": "Year-wise Details of Foreign Tourist Arrivals (FTAs) in India through Gender Distribution during 2001 and 2011 to 2021",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "d07e8e36-3ddb-4bfc-afe7-6e525bf886fc",
+"t": "Year-wise Details of Foreign Tourist Arrivals (FTAs) in India through Major Ports during 2001, 2011 to 2022",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "b7068dc1-b4a1-4895-b53d-1198a86eecde",
+"t": "Year-wise Details of Foreign Tourist Arrivals (FTAs) in india according to Age Group during 2001 and 2011 to 2021",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "142e567d-b503-47fe-8cba-ce0b3f2c4858",
+"t": "Year-wise Details of Foreign Tourist Arrivals (FTAs) in india according to mode of travel during 2001 and 2011 to 2021",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "26df7d25-7f02-426d-a608-11a12b9263be",
+"t": "Year-wise Details of Foreign Tourist Arrivals (FTAs) in india according to quarter during 2001 and 2011 to 2021",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "c11344da-7d6e-4b52-9443-a81e18d2fe87",
+"t": "Year-wise Details of Foreign Tourist Arrivals (FTAs) in india through major ports during 2001 and 2011 to 2021",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "50f1c16a-9c5f-47f6-b943-1e45df27d64f",
+"t": "Year-wise Details of Foreign Tourist Arrivals in India by Gender from 2001, 2011 to 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "83e7004a-00c9-4914-a984-6138cc54a678",
+"t": "Year-wise Details of Foreign Tourist Arrivals in India by Mode of Transport from 2001, 2011 to 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "74af7294-3395-4501-99bb-86741b7ce6e5",
+"t": "Year-wise Details of Foreign Tourist Arrivals through Major Port of India from 2001, 2011 to 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "3ca2ebb0-ee88-4f4b-a695-c695bdb0f6a8",
+"t": "Year-wise Details of Foreign Tourist Arrivals to India from to Source Countries from 2001 to 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "96203da1-91a7-4da7-98f9-7db4ba5f4005",
+"t": "Year-wise Details of Frauds including Amount Involved as Reported by Banks under the Category of Card/Internet and Digital Payments from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "4cb9673d-44e5-476b-8faf-47196db99bf8",
+"t": "Year-wise Details of Freight Carried by Indian Railways (IR) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "46aa8c1c-2698-417f-b50f-b7de3d752bcf",
+"t": "Year-wise Details of Freight Carried by Indian Railways (IR) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5fb06c06-5c1e-4a55-86a8-507b089fc748",
+"t": "Year-wise Details of Freight Loading and Revenue by Indian Railway Several Measures from 2014-15 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "4e85c460-5b98-4321-977a-aeb1a5546aff",
+"t": "Year-wise Details of Fund Allocated, Utilized Including Subsidies and Unutilized under Development Action Plan for Scheduled Castes (DAPSC) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "da8bbb93-5999-4ed7-92c5-b24d185daba6",
+"t": "Year-wise Details of Fund Allocation at the Budget Estimate Stage, Revised Estimate Stage and Fund Released under Mahatma Gandhi National Rural Employment Guarantee Scheme (MGNREGS) from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a8962a99-b6ab-400d-ac00-e6c61bc7c780",
+"t": "Year-wise Details of Fund Disbursed under Digital Bharat Nidhi from 2002-03 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "f86983ff-b3a2-4cb0-996f-60e64f680f1b",
+"t": "Year-wise Details of Fund Estimate Depending on the Investment Opportunities and Fund Rquirements, Proposed Break-up under Aegis of IN-SPACe from 2025-26 to 2029-30",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5f174d78-5bca-47fe-8eda-ce3a0ddd510b",
+"t": "Year-wise Details of Funds Allocated by the Government of India for Implementation of Pradhan Mantri Fasal Bima Yojana and Restructured Weather Based Crop Insurance Scheme from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "8e4316a5-8bf7-49c7-bf19-a5439b43ccb0",
+"t": "Year-wise Details of Funds Allocated under Conservation and Safety of Coal Mines under Central Sector Scheme from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "fdee8430-5660-4d6b-9636-7378b2539729",
+"t": "Year-wise Details of Funds Allocated, Released and Utilised for Laying New Railway Lines from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "07aa4e75-8a75-484d-9004-0399f11359b1",
+"t": "Year-wise Details of Funds Allocated, Released and Utilised for Track Renewal of Railways from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c898c59e-1f0c-4c09-b195-7d3ac1cd19d4",
+"t": "Year-wise Details of Funds Allocated/Raised and Expenditure Incurred on Development and Maintenance of National Highways (NHs) under PM GatiShakti National Master Plan (NMP) from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5354fe2c-a682-410b-9ae9-8f4e6919ad26",
+"t": "Year-wise Details of Funds Allocation and Utilization under Domestic Liquefied Petroleum Gas (LPG) Subsidy Schemes from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "3f8e271d-8043-48f7-a4b7-a571cbef3578",
+"t": "Year-wise Details of Funds Released under Mahatma Gandhi National Rural Employment Guarantee Scheme (Mahatma Gandhi NREGS) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "2a3b38f2-0a8e-4a73-8153-a830dd341b8a",
+"t": "Year-wise Details of Gold Loan Portfolio of Non-Banking Financial Corporations (NBFCs) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c79fca40-5302-447f-adb0-b4f6a6f5614b",
+"t": "Year-wise Details of Goods and Service Tax (GST) Collection from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "6c98162e-7099-4c78-b639-60fe4cd394fd",
+"t": "Year-wise Details of Goods and Service Tax (GST) retained by the Union Government form 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "4e156a5b-037c-4293-810c-14e72e89eca4",
+"t": "Year-wise Details of Grade of Coking Coal from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d9a93ddc-3d99-4bdd-b073-6de05a75c133",
+"t": "Year-wise Details of Grade of Non-Coking Coal from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "1e383fbe-53ec-4d4c-918e-7fab359942e5",
+"t": "Year-wise Details of Grant Released to Tariff Authority for Major Port from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e2e04f2a-27bb-42dd-abaa-8d4a8158340f",
+"t": "Year-wise Details of Gross Fixed Capital Formation (GFCF) by Private Corporate Sector as a Percentage of Gross Domestic Product (GDP) Over the Past Decade from 2015-16 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a49bb4e6-662a-4cd1-83b7-6add74c1b984",
+"t": "Year-wise Details of Gross Goods and Services Tax (GST) Collection on all Supplies (Domestic + Imports) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ef8cee02-9176-4b47-a4f1-7c2ef75bed3f",
+"t": "Year-wise Details of Gross NPAs and Gross NPAs as a Percentage of Gross Loans and Advances of Scheduled Commercial Banks (SCBs) as per Data RBI from as on 31-03-2020 to as on 31-12-2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "3ec743aa-2ea4-4240-bef1-3c6e8a8b4100",
+"t": "Year-wise Details of Gross Tax and Non-Tax Revenue of the Union Government from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "144eeb9f-6213-487c-9056-52bfd18af271",
+"t": "Year-wise Details of Growth of Steel Production and Consumption from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "39ebc5ab-4881-47c7-9cbd-3f3b1da8dcea",
+"t": "Year-wise Details of Import and Export of Electricity with Neighbouring Countries from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "95bfbe18-1817-4e58-9d9c-6fe04ce1394b",
+"t": "Year-wise Details of Import of Urea from 2014-15 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "16f49556-795c-4ead-bba0-4f733ac45a4a",
+"t": "Year-wise Details of Inbound Tourism Foreign Tourist Arrivals (FTAs), Arrivals of Non-Resident Indians (NRIs) and Internationals Tourist Arrivals (ITAs) during 1981, 1991, 2001 and 2011 to 2021",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "1f6002ea-6d49-410c-9f05-ad5c5930e221",
+"t": "Year-wise Details of Inbound Tourism for International Tourist Arrivals (ITAs), Foreign Tourist Arrivals (FTAs) and Non-Resident Indians (NRIs) during 1981, 1991, 2001 and 2011 to 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "8d88508c-a404-42e9-9766-bdad6a60bec2",
+"t": "Year-wise Details of Internal and Externa Debt of Union Government from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "769428b7-9554-4fe9-95ee-32a5c729dcf9",
+"t": "Year-wise Details of International Tourism Receipts and Share of India and Rank from 2001 to 2021",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "a2d75174-96c7-4303-ba9e-6d35af17c51e",
+"t": "Year-wise Details of International Tourism Receipts for World and India from 2001 to 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "ba607e63-24a9-445c-8afc-85321048a854",
+"t": "Year-wise Details of International Tourist Arrivals (ITAs) in India from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "79b6317d-82db-4546-a330-d864f29d437a",
+"t": "Year-wise Details of International Tourist Arrivals in world and india from 2001 to 2021",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "ef8aa2d5-3f13-4d95-b014-0dfbba3e218e",
+"t": "Year-wise Details of Loans Sanctioned and Amount Disbursed for (Shishu, Kishor, Tarun and Tarun Plus) under Pradhan Mantri Mudra Yojana (PMMY) Scheme from 2015-16 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e57b710c-796b-4d26-8a48-4502cc639cf9",
+"t": "Year-wise Details of Loans Written-off and Amount Recovered by Public Sector Banks from Written-off Loans from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "7f419c0b-feec-45d9-9452-1a18ce1dd85a",
+"t": "Year-wise Details of Loans Written-off in Agriculture and Allied Activities Sector by Scheduled Commercial Banks (excluding RRBs and Payment Banks) from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "68a394f4-b486-4996-a4d6-49ea5da96b9b",
+"t": "Year-wise Details of MSP (Minimum Support Prices) for Soybean and Rapeseed from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a703eb9f-ee18-400b-89cc-2db1c9e67139",
+"t": "Year-wise Details of Minimum Support Prices (MSP) of Commercial Crop (Jute) from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "31d7fafc-e401-47bd-893c-5b0ff731e76e",
+"t": "Year-wise Details of National Coal Index (Base 2017-18) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "66bc38e4-bca8-4bba-b644-f9edc21bf350",
+"t": "Year-wise Details of Net Central Indirect Tax Collection from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "cf34e1c7-0062-4eff-8fee-be6d21b20568",
+"t": "Year-wise Details of Net Corporate Tax Collection from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c9a40823-643c-4272-8440-d5db7833d37d",
+"t": "Year-wise Details of Net Foreign Direct Investment (FDI) (Inflow Minus Outflow) form 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5c9e8332-897b-4555-9636-a78dee240658",
+"t": "Year-wise Details of New Investment Announced by Indian or Foreign Companies, or Joint Ventures, under the Production Linked Incentive (PLI) Scheme from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a1b7c0ee-7770-4908-86c6-af31cf512cfd",
+"t": "Year-wise Details of Nuclear Power Commercial Generation from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a0cba64c-efec-4e6c-aae1-526c29e6040f",
+"t": "Year-wise Details of Outstanding Debt on the Union Government from 2022-23 to 2026-27",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "3fcf9888-c5c1-4525-bf68-b18365887ff4",
+"t": "Year-wise Details of Per Passenger User Development Fee (UDF) levied on embarking passengers at Ahmedabad Airport from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "11bc8020-0d6a-4eec-bdf7-1c260088aceb",
+"t": "Year-wise Details of Power Generated in the Country from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e7cbba4d-1b1e-4583-804e-62692cd3586d",
+"t": "Year-wise Details of Power Supply Position in terms of Peak Demand and Energy Requirement from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c9e5be80-02d5-4918-89d2-6c43e72fef82",
+"t": "Year-wise Details of Power Supply Position in the Country from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "22419d15-bbd4-40e6-9985-a9e1bba218af",
+"t": "Year-wise Details of Power Supply of Energy Requirement and Energy Supplied in the Country from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "bec7622e-9a88-438c-85ef-72bf50249b2d",
+"t": "Year-wise Details of Power Supply of Peak Demand and Peak Met in the Country from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ffe9809c-766b-414c-8d93-39b02d4a6377",
+"t": "Year-wise Details of Premium Received from Farmers and Claims Paid by Insurance Companies to Farmers under of Pradhan Mantri Fasal Bima Yojana (PMFBY) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "deca9b81-f086-40be-8de9-40373c62dbbc",
+"t": "Year-wise Details of Price and Quantity of Imported Urea along with its Actual Market Price and Selling Price from 2019-2020 to 2023-2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "9af22d20-4468-4c55-9da3-0b349fbe40ee",
+"t": "Year-wise Details of Private Investment in National Highways (NHs) Development Projects under Public Private Partnership (PPP) from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "61d21495-2223-49ee-99b6-a0e7b8c5080c",
+"t": "Year-wise Details of Procurement Coarse Grains from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "4bd36d64-ef0c-4556-b364-efbf1cc928e2",
+"t": "Year-wise Details of Procurement of Pulses, Oilseeds and Copra Procured at MSP under Price Support Scheme (PSS) from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "937233ad-cdf3-4661-8652-6bcad58249bc",
+"t": "Year-wise Details of Production Plan of Coal India Limited (CIL) from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e9b590de-df1c-43da-8448-811826755b17",
+"t": "Year-wise Details of Production of All Fertilizers from 2014-15 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "85e64eb9-2e57-49af-85bd-e507d85a136e",
+"t": "Year-wise Details of Projects Implemented by Central/State and Private Sector Funded by Power Finance Corporation (PFC) from 2020 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ab4c7b92-9997-4902-9bab-c80b1a97a9a5",
+"t": "Year-wise Details of Quantity and Value of Steel Exported and Imported from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "74737aa4-e061-4af0-b9ce-7c2fa7fc17e6",
+"t": "Year-wise Details of Rate of Accident involving Non-Scheduled Operator's Permit (NSOP) Fixed Wing and Rate of Accident involving Helicopters Flying Hours form 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "01079ce8-7879-424f-b79e-9a2cf877c5c3",
+"t": "Year-wise Details of Renewable Energy Generation in the Country from 2014-15 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ff849ca5-85bd-4558-aa13-a99d47ad6e9c",
+"t": "Year-wise Details of Reserve Bank of India (RBI) Foreign Exchange Market Interventions from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "d87ce4fd-4e16-45b8-adf6-047449972a46",
+"t": "Year-wise Details of Revenue impact of major tax incentives due to tax exemptions and benefits under Income-tax Act,1961 in respect of corporates and Individuals/HUFs from 2019-20 to 2023-24",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0f0ec97a-5832-4f60-a8a1-c45afb5542c0",
+"t": "Year-wise Details of Road Accidents, Persons Killed and Injured from 1970 to 2022",
+"kind": "table",
+"by": "Ministry of Road Transport and Highways"
+},
+{
+"id": "c63e2908-7066-4706-b7ae-6a766d157b29",
+"t": "Year-wise Details of Road Accidents, Persons Killed and Injured from 1970 to 2023",
+"kind": "table",
+"by": "Ministry of Road Transport and Highways"
+},
+{
+"id": "1414414c-bab9-4fbd-afdb-294ec5ad9b80",
+"t": "Year-wise Details of Road Accidents, Persons Killed and Injured from 1970 to 2024",
+"kind": "table",
+"by": "Ministry of Road Transport and Highways"
+},
+{
+"id": "f23dd2a0-0f6c-42d3-98d8-d3df1a1a838f",
+"t": "Year-wise Details of Seasonal Forecasts for All India Summer Monsoon Rainfall from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "f75918c4-8e1c-4c82-af45-83241d0b47d8",
+"t": "Year-wise Details of Tax Devolution under Fifteenth Finance Commission from 2021 to 2026",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "5ea3846a-5282-461a-87b0-1cf5317293ef",
+"t": "Year-wise Details of Tax Imposed on Undisclosed Foreign Income and Assets under Black Money (Undisclosed Foreign Income and Assets) and Imposition of Tax, 2015 from 2023-24 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "f0df10c3-2735-4b19-9007-39c0bc823143",
+"t": "Year-wise Details of Toll Collected and Details of Funds Allocated for Development and Maintenance of National Highways from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "722355c4-0333-4de4-a274-a73b7209855d",
+"t": "Year-wise Details of Total Amount Allocated and Disbursed Towards Indigenous Urea & Import of Urea Subsidy from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "97db41a9-0d07-4e2e-8115-f689da1b8bcc",
+"t": "Year-wise Details of Total Budget Allocated, and Funds Utilized under Economic Empowerment of DNTs (SEED) Scheme from 2021-22 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b88c704f-93f5-4c6b-8cfb-dc3da3f670ab",
+"t": "Year-wise Details of Total Collections of Non-Corporate Tax and Corporate Tax and Annual Percentage Growth in Collections for Both Taxes from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0ebc34a5-b7a9-49e8-87fb-237791c1db70",
+"t": "Year-wise Details of Total Direct Tax Received in the Country from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "b6c962f5-4cbb-4e03-8a17-388336887579",
+"t": "Year-wise Details of Total Foreign Direct Investment (FDI) Inflow and FDI Outflow form 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "1689ea4d-48e9-4ac3-8419-e24fc3d08ffb",
+"t": "Year-wise Details of Total Funds Allocated to National Highways Authority of India (NHAI) under Budgetary Allocation from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "8612f13d-a867-4be5-83d2-89b629d7c5b9",
+"t": "Year-wise Details of Total Import of Water Soluble Fertilizers and Import of Water Soluble Fertilizers from China from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ef2d014a-3e29-4575-9e46-43717ceb93d2",
+"t": "Year-wise Details of Total Number and Amount of Motor Accident Claims Pending Before Claims Tribunals from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "1ebd5971-8a11-4dd7-8a39-128ec49ef9eb",
+"t": "Year-wise Details of Trend in Tax to Gross Domestic Product (GDP) Ratio of Central Government from 2016-17 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "207bb162-fc47-4552-b8d0-20f291814d49",
+"t": "Year-wise Details of User Fees Collected at Toll Fee Plazas on National Highways/Expressways from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "61e588e9-253e-43ad-b2f1-4c8fd937ef12",
+"t": "Year-wise Foreign Tourist Arrivals in India by Age Group from 2001, 2011 to 2024",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "a880c75a-6e20-419e-b5f6-f551c44e738f",
+"t": "Year-wise Growth of Goods and Services Tax (GST) Collections from 2017-18 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "13d83c61-ba5e-4a40-b40c-fb7f5f2b1d8a",
+"t": "Year-wise Import of Fertilizers Urea, Diammonium Phosphate (DAP) and Muriate of Potash (MOP) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "35aa3b86-0e95-4806-9e74-187136d970b9",
+"t": "Year-wise Number of 14.2 Kg Refills per Household Average Per Connection Consumption of Pradhan Mantri Ujjwala Yojana (PMUY) Beneficiaries from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e3a9c844-821e-4a48-a201-0d4ceefb48a6",
+"t": "Year-wise Number of Accidents and Fatality in Mines (Coal and Non-coal) from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "42be71cd-f153-40d2-a6a3-3943addaaa64",
+"t": "Year-wise Number of Ayushman Bharat Health Accounts (ABHA) created under the Ayushman Bharat Digital Mission (ABDM) from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a4d170a9-31fd-4513-9418-5d71a6705c61",
+"t": "Year-wise Number of Bomb Threats in Airlines as per the Bureau of Civil Aviation Security from 2020 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "dabeaac7-1164-4b41-b533-51781aae8bc4",
+"t": "Year-wise Number of Budget Allocation for Department of Space from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "7d089474-7b83-4f3d-be3d-3a437f384bf1",
+"t": "Year-wise Number of Cases Taken Up and Resolved during the Pension Adalat from 2019 to 2024.",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "2d747fbf-ae60-48ce-adb4-bfb6d0298e17",
+"t": "Year-wise Number of Contractual Staff Hired in Department of Chemicals and Petrochemicals from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c1fba00b-6383-48eb-97a7-08c2d5975f59",
+"t": "Year-wise Number of Contractual Staff Hired in Department of Fertilizers from 2021 to 2025",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "71813ac4-5f11-40b5-99ee-0cd8d7ff1d6a",
+"t": "Year-wise Number of Deaths including Fatal Mine Accidents and Non-accidental Deaths from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c689b591-5a63-484d-9813-65967e20934f",
+"t": "Year-wise Number of Exporters Benefited under Remission of Duties and Taxes on Exported Products (RoDTEP) from 2020-21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "a89078ff-58ee-467e-91fd-c0d1be068cd4",
+"t": "Year-wise Number of Films (both Digital and Video) Certified by Central Board of Film Certification (CBFC) and the Films Refused Certification from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "03b5fb0b-f3cf-4b1f-adbc-9dbb8280d3ee",
+"t": "Year-wise Number of Foreign Tourist Arrivals (FTAs) in India for Important Source Countries of 2021 during 1981, 1991 and 2001 to 2021",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "28ba9db4-2e49-494a-87e3-26f07376a9e9",
+"t": "Year-wise Number of Households Completed Hundred Days of Employment under Mahatma Gandhi National Rural Employment Guarantee Scheme (MGNREGS) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "8457419e-d4b0-467e-9a41-9f9e08b36bc3",
+"t": "Year-wise Number of Industrial Accidents Including Blasts Reported at the 41 Ordnance Factories (now DPSUs) from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "3ceddb09-6d3c-42d3-accf-89054aff8a14",
+"t": "Year-wise Number of Passengers Carried by Scheduled Indian Operators for Scheduled Domestic and International Operations from 2019 -20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "63757922-ed8f-4b55-b691-7c4871799b4b",
+"t": "Year-wise Number of Passengers Traveling in General/Unreserved Coaches from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "ae03af12-1296-4e2f-997f-5b68fd248722",
+"t": "Year-wise Number of Passengers in General/Unreserved Coaches from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "69d62ee6-b9e1-4cac-acd9-dfeb8dd02bc4",
+"t": "Year-wise Number of Patent Applications Filed and Granted under Educational Institute Applicant Category from 2020- 21 to 2025-26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "fc6bc819-9452-49e6-96d4-29c57d36a089",
+"t": "Year-wise Number of Patents by Startups and MSMEs as a result of above Measures from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "f085b717-4f1f-49e9-bc93-fd756102ca7d",
+"t": "Year-wise Number of Permanent Employees in Life Insurance Corporation of India (LIC) from March 2020 to March 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "28ea3345-3a15-4741-be23-b4647172356f",
+"t": "Year-wise Number of Total Goods and Services Tax (GST) of Input Tax Credit (ITC) Fraud Cases along with the Corresponding Value of Taxes Recovered from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "954a1170-9f30-4762-b6ed-07f0dc93fc15",
+"t": "Year-wise Number of Total Goods and Services Tax (GST) of Offence Cases along with the Corresponding Value of Taxes Recovered from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "adfe3e8b-19df-4afd-ad1f-e7af87751057",
+"t": "Year-wise Percentage Share of Distributed Renewable Energy (DRE) Component and these RE Sources Specified as Minimum Consumption of Non-fossil Fuel Sources (Renewable Energy) from 2024-25 to 2029-30",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "89eddefc-8af1-4dff-b3f2-2fc9ad79ef08",
+"t": "Year-wise Quantity of Coal Produced in the Country from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "4e54cbf9-e3b8-4e83-bf1a-b7fc297ac5f2",
+"t": "Year-wise Rates of Diammonium Phosphate (DAP) and Muriate of Potash (MOP) Fertilizers from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "3b701b29-bdf7-4e95-b611-8d70e1b9ab74",
+"t": "Year-wise Total Number of Ayushman Bharat Health Accounts (ABHAs) Created under Ayushman Bharat Digital Mission (ABDM) from 2020-21 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "005403cb-1776-49a0-b176-7421f82353cf",
+"t": "Year-wise Total Number of Commercial Pilot Licenses (CPL) Issued by Directorate General of Civil Aviation (DGCA) from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "c0ecaf28-f2fe-4648-951f-6dfdad165323",
+"t": "Year-wise Total Number of Deaths due to Accidents in Coal and Lignite Mines in the Country as per Director General of Mines Safety (DGMS) from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0538ae29-4fd4-4471-b6dd-3c7e4991e762",
+"t": "Year-wise Total Number of Pending Cases in All Benches (23 Benches) of Railway Claims Tribunal (RCT) from 2018-19 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "bb49294a-1da6-4b66-9456-2f81e5c26fc4",
+"t": "Year-wise Total Number of Start-Ups Recognised in the Renewable Energy Sector from 2020 to 2024",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "9a992693-e6b1-4327-ab75-6195cbd11a28",
+"t": "Year-wise Total Number of Workers (including women) who availed Employment under Mahatma Gandhi National Rural Employment Guarantee Scheme (MGNREGS) from 2019-20 to 2024-25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "1c43173f-f4c5-497e-a627-81217cb09c91",
+"t": "Year-wise details of Foreign Tourist Arrivals (FTAs) in India According to Quarter during 2001, 2011 to 2022",
+"kind": "table",
+"by": "Ministry of Tourism"
+},
+{
+"id": "879f2bfb-35fc-45fa-b78e-1c94bbb69617",
+"t": "Year?wise Details of Budget Sanctioned and Utilized under Krishi Vigyan Kendras (KVKs) from 2020?21 to 2024?25",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "e06655c1-34b0-4af7-b121-a6151246a5ec",
+"t": "Year?wise Details of Financial Assistance and Number of Beneficiaries under Marine Products Export Development Authority (MPEDA) from 2021?22 to 2025?26",
+"kind": "table",
+"by": "Rajya Sabha"
+},
+{
+"id": "0ad3578b-68c0-42eb-85e0-3a2c6f3eb079",
+"t": "Year?wise Details of Urea Production and Imports in the Country from 2020?21 to 2025?26",
+"kind": "table",
+"by": "Rajya Sabha"
+}
+]
+}

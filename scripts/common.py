@@ -49,7 +49,7 @@ class SiteSkipped(Exception):
 
 def scrub(text):
     """Remove API key values from text that goes into logs."""
-    for k in ('FRED_API_KEY', 'CENSUS_API_KEY', 'EIA_API_KEY', 'FDIC_API_KEY'):
+    for k in ('FRED_API_KEY', 'CENSUS_API_KEY', 'EIA_API_KEY', 'FDIC_API_KEY', 'DATA_GOV_IN_KEY'):
         v = os.environ.get(k, '').strip()
         if v:
             text = text.replace(v, '***')

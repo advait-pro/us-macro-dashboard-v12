@@ -1,0 +1,41 @@
+# Indian government datasets from data.gov.in, kept in archive/in/gov/. Runs apart from the full update so that it
+# cannot slow it down. Secret (Settings > Secrets and variables > Actions): DATA_GOV_IN_KEY, read by this job only.
+name: India government data
+
+on:
+  schedule:
+    - cron: '40 4 * * 2,4,6'
+  push:
+    branches: [main]
+    paths: ['scripts/govdata.py', 'scripts/govdata_sets.json', '.github/workflows/india-government-data.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: india-government-data
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Read what is due
+        env:
+          DATA_GOV_IN_KEY: ${{ secrets.DATA_GOV_IN_KEY }}
+        run: python scripts/govdata.py 900
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/in/gov
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -q -m "India government data $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && exit 0; sleep $((i * 5)); done
+          exit 1
