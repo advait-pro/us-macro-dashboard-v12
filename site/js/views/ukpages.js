@@ -196,7 +196,7 @@ export const ukfiscal = { SUBS: [['budget', 'Budget'], ['mix', 'Revenue and spen
   ], rc.x0) : chartGrid([
     chart('Public sector net debt', `${ONS}, monthly`, 'm', bn, [line('Net debt', debt)]),
     chart('Public sector net debt, % of GDP', ONS, 'm', pct(0), [line('Net debt / GDP', s('DEBTPCT'))], { tipFmt: P1 }),
-    ...(u.series.DEBTHH ? [chart('Debt by sector, % of GDP', 'Bank for International Settlements', 'q', pct(0), [line('Government', s('DEBTGOV')), line('Households', s('DEBTHH'), C.s3), line('Companies outside finance', s('DEBTCO'), C.s2)], { tipFmt: P1 })] : []),
+    ...(u.series.DEBTHH ? [chart('Debt by sector, % of GDP', 'Bank for International Settlements; government debt is gross, at face value', 'q', pct(0), [line('Government', s('DEBTGOV')), line('Households', s('DEBTHH'), C.s3), line('Companies outside finance', s('DEBTCO'), C.s2)], { tipFmt: P1 })] : []),
     chart('Household debt, % of disposable income', ONS, 'y', pct(0), [line('Household debt to income', s('DEBTINC'))], { tipFmt: P1 }),
     chart('Debt interest, % of receipts, last 12 months', ONS, 'm', P1, [line('Interest / receipts', ratio(i12, r12), C.accent)]),
   ], rc.x0);
