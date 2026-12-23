@@ -79,7 +79,8 @@ def http_get(url, tries=3, timeout=30, headers=None):
             last = e
             if e.code in (400, 401, 403, 404):
                 break
-            time.sleep(2 * (k + 1))
+            wait = (e.headers.get('Retry-After') or '') if e.code == 429 and e.headers else ''
+            time.sleep(min(int(wait) + 1, 65) if wait.isdigit() else 2 * (k + 1))  # too many requests: wait as long as the site asks
         except Exception as e:
             last = e
             time.sleep(2 * (k + 1))

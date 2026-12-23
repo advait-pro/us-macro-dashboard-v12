@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -170,10 +171,12 @@ def ods(data):
 
 def ons_file(page):
     """The newest workbook on an ONS dataset page."""
+    ons_turn()
     b = C.http_get(f'{ONS}/{page}', headers=PLAIN, timeout=60).decode('utf-8', 'replace')
     links = re.findall(r'href="(/file\?uri=[^"]+\.(?:xlsx?|csv|zip|ods))"', b)
     if not links:
         raise ValueError(f'no download on {page}')
+    ons_turn()
     return C.http_get(ONS + html.unescape(links[0]), headers=PLAIN, timeout=150)
 
 
@@ -216,7 +219,19 @@ def iso(ser):
 
 
 # ---- series ----
+ONS_GAP = 0.7  # seconds between requests: the ONS allows 15 in ten seconds on busy pages and 200 a minute (developer.ons.gov.uk/bots)
+ONS_LOCK, ONS_NEXT = threading.Lock(), [0.0]
+
+
+def ons_turn():
+    with ONS_LOCK:
+        at = max(time.time(), ONS_NEXT[0])
+        ONS_NEXT[0] = at + ONS_GAP
+    time.sleep(max(0, at - time.time()))
+
+
 def ons_series(path, cdid, ds, freq):
+    ons_turn()
     j = json.loads(C.http_get(f'{ONS}/{path}/timeseries/{cdid}/{ds}/data', headers=PLAIN, timeout=60))
     out = {}
     for r in j.get({'m': 'months', 'q': 'quarters', 'a': 'years'}[freq]) or []:
