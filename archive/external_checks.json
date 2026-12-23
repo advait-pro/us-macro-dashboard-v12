@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-23T06:02+00:00",
+"generated": "2026-12-23T07:39+00:00",
 "counts": {
 "checked": 298,
 "independent": 161,
@@ -2488,44 +2488,44 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 3 months change",
-"ours": 65021.4414,
+"ours": 65021.2033,
 "theirs": 65018.95,
-"gap": 2.4914,
+"gap": 2.2533,
 "tol": 130.0379,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
 "status": "ok",
 "asof": "2026-09-18",
 "unit": "points",
-"note": "FRED has data to 2026-12-21"
+"note": "FRED has data to 2026-12-22"
 },
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 6 months change",
-"ours": 72357.5079,
-"theirs": 72353.96,
-"gap": 3.5479,
-"tol": 144.7079,
+"ours": 69175.6263,
+"theirs": 69174.97,
+"gap": 0.6563,
+"tol": 138.3499,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
 "status": "ok",
-"asof": "2026-06-22",
+"asof": "2026-06-24",
 "unit": "points",
-"note": "FRED has data to 2026-12-21"
+"note": "FRED has data to 2026-12-22"
 },
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 12 months change",
-"ours": 49507.4617,
-"theirs": 49507.21,
-"gap": 0.2517,
-"tol": 99.0144,
+"ours": 50411.7159,
+"theirs": 50412.87,
+"gap": -1.1541,
+"tol": 100.8257,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
 "status": "ok",
-"asof": "2025-12-19",
+"asof": "2025-12-23",
 "unit": "points",
-"note": "FRED has data to 2026-12-21"
+"note": "FRED has data to 2026-12-22"
 },
 {
 "area": "Global markets",
@@ -3286,9 +3286,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.3792,
+"ours": 58.3795,
 "theirs": 58.55,
-"gap": -0.1708,
+"gap": -0.1705,
 "tol": 7.026,
 "source": "EIA spot price",
 "level": 1,
@@ -3300,9 +3300,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.3803,
+"ours": 62.3786,
 "theirs": 63.7,
-"gap": -1.3197,
+"gap": -1.3214,
 "tol": 7.644,
 "source": "EIA spot price",
 "level": 1,
