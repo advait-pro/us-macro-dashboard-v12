@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-23T15:18+00:00 UTC. 304 numbers compared: 161 with an independent source, 123 with the publisher's own figure, 20 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-23T16:43+00:00 UTC. 326 numbers compared: 169 with an independent source, 129 with the publisher's own figure, 28 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -37,6 +37,11 @@ None.
 - UK: Mortgage and business loan rates over gilts. calculated here from Bank of England monthly rates and the monthly average of its daily gilt yields; no agency publishes the gap
 - UK: Share of jobs, taxes and spending by nation and region, per person and as % of GDP. the Office for National Statistics publishes the amounts, not these shares; that the regions add up to the UK totals is checked
 - UK: What each industry added to growth. growth times share, an approximation labelled as such on the page
+- India: Population by state. state net domestic product over the same per person, both as published; that the states add up to the national figure is checked
+- India: What each sector added to growth. growth times share, an approximation labelled as such on the page
+- India: State budget balance, taxes, spending and debt as % of state GDP. the inputs are published by the Reserve Bank; it prints the ratios on other GDP estimates, so small gaps are expected
+- India: Net cash parked at the Reserve Bank. the sum the Reserve Bank prints for the day, with weekends and holidays before April 2022 left out
+- India: Reserves in months of imports. reserves over the average of 12 months of goods imports; the Reserve Bank uses imports on another basis
 - Front page: Counts and rankings of countries in the text. sorted by code from the IMF and central bank figures shown in the chart next to the text
 - States: Budget balance and debt as % of state GDP. no agency publishes the ratio by state; tax receipts and state GDP, two of its inputs, are checked
 
@@ -217,7 +222,7 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.9285 | 100.0 | % of Fed rate | BRL 2025-12-23 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.9311 | 100.0 | % of Fed rate | BRL 2025-12-23 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7764.5305 | 7764.64 | points | 2026-09-22 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7365.2073 | 7365.46 | points | 2026-06-23 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6878.5318 | 6878.49 | points | 2025-12-22 | SP500 via FRED (index owner) | 2 | ok |
@@ -278,10 +283,10 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 121.5 | 126.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 113.7 | 187.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.7 | 145.3 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.3783 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.3781 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.3787 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.3812 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 5900.0206 | 5814.8569 | $/tonne | 2025-12-23 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 5900.1746 | 5814.8569 | $/tonne | 2025-12-23 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
@@ -349,3 +354,25 @@ None.
 | UK | House prices, change on a year | 2.2434 | 2.1696 | pts | 2025-11-01 | recomputed from the UK House Price Index | 3 | ok |
 | Front page | GDP of Japan, $bn | 4207.63 | 4190.0082 | $bn | 2024 | World Bank | 1 | ok |
 | Front page | GDP of the United States, $bn | 30861.3 | 30769.7 | $bn | 2025 | World Bank | 1 | ok |
+| India | Real GDP growth, by financial year | 9.6474 | 9.7 | pts | 2021 | IMF World Economic Outlook, same financial years | 1 | ok |
+| India | Consumer price inflation, yearly average | 2.07 | 2 | pts | 2025 | IMF World Economic Outlook, same financial years | 1 | ok |
+| India | Rupees per dollar, monthly average | 90.748 | 90.9025 | ₹ | 2026-01-01 | Federal Reserve H.10, via FRED | 1 | ok |
+| India | Current account, % of GDP | -1.255 | -1.3 | pts | 2021 | IMF World Economic Outlook, same financial years | 1 | ok |
+| India | Balance of payments: all parts add up to zero | -0.001 | 0 | $bn | 2024-01-01 | accounting identity | 3 | ok |
+| India | Goods exports, calendar year | 453.262 | 453.415 | $bn | 2022 | World Bank (from the WTO) | 1 | ok |
+| India | Goods exports, months added up to financial years | 441.682 | 441.7301 | $bn | 2025 | Reserve Bank Handbook, yearly table | 2 | ok |
+| India | Goods imports, calendar year | 671.151 | 673.929 | $bn | 2023 | World Bank (from the WTO) | 1 | ok |
+| India | Goods imports, months added up to financial years | 721.132 | 721.2002 | $bn | 2024 | Reserve Bank Handbook, yearly table | 2 | ok |
+| India | Debt of centre and states, % of GDP | 81.13 | 84.8 | pts | 2024 | IMF World Economic Outlook, same financial years | 1 | ok |
+| India | Central deficit, monthly accounts against the budget papers | 15191.69 | 15584.92 | ₹bn | 2025-26 | Union Budget, actual figures | 2 | ok |
+| India | Central deficit, % of GDP | 5.6913 | 5.49 | pts | 2023 | Union Budget, published ratio | 2 | ok |
+| India | Central deficit, months added up | 16536.54 | 16536.7 | ₹bn | 2023 | Controller General of Accounts, running total | 3 | ok |
+| India | Sector shares, summed | 100.001 | 100 | % | 2022-23 | must be 100 | 3 | ok |
+| India | Sector shares, summed | 100.002 | 100 | % | 2023-24 | must be 100 | 3 | ok |
+| India | Sector shares, summed | 100.0 | 100 | % | 2024-25 | must be 100 | 3 | ok |
+| India | Sector shares, summed | 99.998 | 100 | % | 2025-26 | must be 100 | 3 | ok |
+| India | Sector shares, summed | 100.0 | 100 | % | 2014-15 | must be 100 | 3 | ok |
+| India | Sector shares, summed | 100.0 | 100 | % | 2020-21 | must be 100 | 3 | ok |
+| India | Population of the states, summed | 1.3957 | 1.4381 | billion | 2023-24 | United Nations, via the World Bank | 1 | ok |
+| India | GDP of the states, summed | 272.9447 | 261.7701 | ₹ trillion | 2022-23 | Ministry of Statistics, national GDP | 2 | ok |
+| India | House prices, year over year | 4.2 | 4.5215 | pts | 2026-01-01 | Bank for International Settlements, via FRED | 2 | ok |
