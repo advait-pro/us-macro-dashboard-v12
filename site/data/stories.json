@@ -6703,6 +6703,382 @@
     }
    ],
    "sources": "Moody's and US Treasury via FRED (Baa bond yields less the 10-year Treasury yield, monthly averages; daily figures for March and April 2020), S&P Dow Jones Indices (S&P 500, month-end), Federal Reserve (Z.1 debt of nonfinancial companies; Secondary Market Corporate Credit Facility announcements, purchases and sales), BEA (business investment), press and industry reports (record bond sales in 2020). The $750 billion was the combined limit for two schemes, one for new bonds, which was never used, and one for existing bonds."
+  },
+  {
+   "kind": "case",
+   "id": "taper-tantrum",
+   "tab": "rates",
+   "kicker": "Rates",
+   "title": "The Fed hinted that it might do a little less. The bond market panicked.",
+   "dek": "In May 2013 the chairman of the Federal Reserve told Congress that the Fed might, in the next few meetings, start buying bonds a little more slowly. Not selling. Not even stopping. Four months later the 10-year Treasury yield had gone from {v:DGS10@2013-04|pct2} to {v:DGS10@2013-09|pct2}, and currencies were falling from Jakarta to Johannesburg. Then the Fed really did slow down, and yields went the other way.",
+   "from": "2012-06",
+   "to": "2015-06",
+   "stats": [
+    {
+     "value": "{d:DGS10@2013-04..2013-09|pp2}",
+     "label": "change in the 10-year Treasury yield, April to September 2013"
+    },
+    {
+     "value": "{d:DGS2@2013-04..2013-09|pp2}",
+     "label": "change in the 2-year yield over the same months"
+    },
+    {
+     "value": "{d:MORTGAGE30US@2013-04..2013-09|pp2}",
+     "label": "change in the 30-year mortgage rate"
+    },
+    {
+     "value": "{d:DGS10@2013-12..2014-12|pp2}",
+     "label": "change in the 10-year yield in the year the Fed actually cut back"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A sentence in a hearing room",
+     "body": [
+      "By the spring of 2013 the Fed's policy rate had been near zero for more than four years. To help further, it was buying $85 billion of bonds a month, which pushed up their prices and so held long-term interest rates down. Everyone knew that it would stop one day. Nobody was in a hurry to ask when.",
+      "On 22 May Ben Bernanke was asked. If the economy kept improving, he said, the Fed could slow its purchases in the next few meetings. In June he gave a rough timetable. That was all. The press called it the taper, and what followed the taper tantrum."
+     ],
+     "chart": {
+      "title": "Long rates jump, short rates hardly stir",
+      "from": "2012-06",
+      "to": "2014-12",
+      "series": [
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DGS2",
+        "name": "2-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2013-05",
+        "label": "The remark"
+       },
+       {
+        "at": "2013-12",
+        "label": "Real taper"
+       }
+      ],
+      "caption": "Orange leaps between the spring and autumn of 2013. Blue, which depends mostly on where people expect the Fed's own rate to be, barely lifts. After the second dotted line, when the Fed really cuts back, orange drifts down.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "What exactly went up",
+     "body": [
+      "The split between the two lines is a clue. The 2-year yield rose {d:DGS2@2013-04..2013-09|pp2a} while the 10-year rose {d:DGS10@2013-04..2013-09|pp2a}. Investors were not mainly betting on early rate rises.",
+      "Economists divide a long-term yield into two parts: the short-term rates people expect over the years ahead, and a bit extra for the risk of tying money up. That extra is called the term premium. It can't be seen, only estimated. One widely used Fed estimate went from {v:THREEFYTP10@2013-04|pp2} in April to {v:THREEFYTP10@2013-09|pp2} in September. So more than half of the jump was the price of risk coming back. Expected inflation wasn't behind it either. The yield after inflation rose by {d:DFII10@2013-04..2013-09|pp2a}, more than the ordinary yield did."
+     ],
+     "chart": {
+      "title": "The yield, and the part that pays for risk",
+      "from": "2012-06",
+      "to": "2014-12",
+      "series": [
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "THREEFYTP10",
+        "name": "Estimated term premium",
+        "fmt": "pct1",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "DFII10",
+        "name": "10-year yield after inflation (TIPS)",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2013-05",
+        "label": "The remark"
+       }
+      ],
+      "caption": "All three rise together from May. Green had been slightly below zero, meaning that investors were accepting less for a ten-year bond than they expected to earn from rolling over short ones. The Fed's buying helps explain why.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     },
+     "quote": "The market wasn't surprised that the Fed would leave. It was surprised to be reminded."
+    },
+    {
+     "title": "People who had never heard of tapering",
+     "body": [
+      "The 30-year mortgage rate went from {v:MORTGAGE30US@2013-04|pct2} in April to {v:MORTGAGE30US@2013-09|pct2} in September. New homes had been selling at a pace of {v:HSN1F@2013-06|k0} a year in June. In July it was {v:HSN1F@2013-07|k0}.",
+      "Abroad it was rougher. For years investors had borrowed cheaply in dollars and bought whatever paid more. Now they brought the money home. India, Indonesia, Brazil, Turkey and South Africa saw their currencies fall sharply, and a bank analyst gave them a name that stuck: the Fragile Five."
+     ]
+    },
+    {
+     "title": "The Fed blinks",
+     "body": [
+      "By September almost everyone expected the first small cut. It didn't come. The Fed said that higher borrowing costs could slow the recovery, and it wanted more evidence. It had talked rates up so effectively that it no longer dared to act.",
+      "All this time it had been buying at full speed. Its balance sheet went from {v:WALCL@2013-05|tm2} in May to {v:WALCL@2013-12|tm2} in December. Nothing had changed except what people thought would happen."
+     ],
+     "chart": {
+      "title": "What the Fed did, and what the market did",
+      "from": "2012-06",
+      "to": "2015-06",
+      "series": [
+       {
+        "id": "WALCL",
+        "name": "Fed's total assets, $ trillion",
+        "fmt": "num1",
+        "color": "var(--color-ok)",
+        "scale": 1e-06
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2013-05",
+        "label": "The remark"
+       },
+       {
+        "at": "2013-12",
+        "label": "Real taper"
+       },
+       {
+        "at": "2014-10",
+        "label": "Buying ends"
+       }
+      ],
+      "caption": "Green climbs without a pause through the whole tantrum. It only flattens in late 2014. If the buying itself set yields from day to day, orange would have fallen in 2013 and risen in 2014. It did the opposite.",
+      "link": [
+       "#liquidity",
+       "Liquidity: the Fed's balance sheet"
+      ]
+     }
+    },
+    {
+     "title": "The real thing was a bore",
+     "body": [
+      "On 18 December 2013 the Fed finally cut its purchases, by $10 billion a month, and promised to keep its policy rate low for a long while. It cut again at every meeting until the buying ended in October 2014. The 10-year yield fell from {v:DGS10@2013-12|pct2} to {v:DGS10@2014-12|pct2} over the year.",
+      "Weak growth in Europe and falling oil prices helped. But so did the lesson the Fed had learned. When it came to do the same again in 2021 it talked about it for months beforehand, and hardly anyone flinched. The lesson has limits. In 2022 the Fed raised rates far faster than it had led anyone to expect, and bonds had one of their worst years on record."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "What a central bank says is a tool in its own right",
+     "body": "Sorting nearly thirty years of Fed announcements into surprises about today's rate, about future rates and about bond buying, one study finds that the last two moved yields, shares and the dollar by about as much as ordinary rate changes do in normal times. Most of the effects lasted.",
+     "cite": "Swanson (2021), *Measuring the Effects of Federal Reserve Forward Guidance and Asset Purchases on Financial Markets*, Journal of Monetary Economics."
+    },
+    {
+     "title": "It matters which bonds are bought",
+     "body": "A study of the first two rounds of bond buying finds that they worked through several routes at once, including what they signalled about future rates. Buying mortgage bonds brought down mortgage and company borrowing costs. Buying only Treasuries mostly moved Treasuries.",
+     "cite": "Krishnamurthy and Vissing-Jorgensen (2011), *The Effects of Quantitative Easing on Interest Rates: Channels and Implications for Policy*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "Being well run was not much protection",
+     "body": "Looking across emerging economies in the summer of 2013, researchers found that good economic fundamentals did little to shield a country. The hardest hit had let their currencies and trade gaps grow while money was pouring in, or simply had large markets that were easy to sell.",
+     "cite": "Eichengreen and Gupta (2015), *Tapering Talk: The Impact of Expectations of Reduced Federal Reserve Security Purchases on Emerging Markets*, Emerging Markets Review."
+    }
+   ],
+   "sources": "US Treasury (2-year, 10-year and inflation-protected yields), Federal Reserve (Kim-Wright term premium, a model estimate; balance sheet; statements of 22 May, 19 June, 18 September and 18 December 2013), Freddie Mac (30-year mortgage rate), Census Bureau (new homes sold, yearly rate). Everything is a monthly average, so single days went further: the 10-year yield came close to 3% in early September 2013."
+  },
+  {
+   "kind": "case",
+   "id": "golden-handcuffs",
+   "tab": "economy",
+   "kicker": "Economy",
+   "title": "Mortgage rates more than doubled. House prices barely noticed.",
+   "dek": "Anyone with a calculator could see what was coming in 2022. The mortgage rate had gone from below three per cent to nearly seven, the monthly cost of a typical loan was up by more than half, and house prices would have to fall. They slipped {pch:CSUSHPINSA@2022-06..2023-01|pct0a} in seven months and then went back up. What collapsed was something else. People stopped moving.",
+   "from": "2019-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:MORTGAGE30US@2021-01|pct2}",
+     "label": "30-year mortgage rate, January 2021"
+    },
+    {
+     "value": "{v:MORTGAGE30US@2023-10|pct2}",
+     "label": "October 2023, the peak"
+    },
+    {
+     "value": "{pch:CSUSHPINSA@2022-06..2026-09|spct0}",
+     "label": "national home prices, June 2022 to September 2026, before inflation"
+    },
+    {
+     "value": "{pch:MSPNHSUS@2022-10..2026-10|spct0}",
+     "label": "price of the typical new home, October 2022 to October 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The sum that didn't work",
+     "body": [
+      "In January 2021 a 30-year mortgage cost {v:MORTGAGE30US@2021-01|pct2} a year. In October 2022 it cost {v:MORTGAGE30US@2022-10|pct2}. For the same loan that adds about 60 per cent to the monthly payment. Prices had also risen by {pch:CSUSHPINSA@2021-01..2022-06|pct0} in between.",
+      "The memory of 2008 was fresh, and many forecasters pencilled in falls of ten per cent or more. The national index peaked in {maxd:CSUSHPINSA@2022-01..2022-12} and lost {pch:CSUSHPINSA@2022-06..2023-01|pct1a} by January 2023, part of it the dip that comes every winter. By that June it was within {pch:CSUSHPINSA@2022-06..2023-06|pct1a} of the old peak, and it went on to new highs."
+     ],
+     "chart": {
+      "title": "Mortgage rates and home prices",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "MORTGAGE30US",
+        "name": "30-year mortgage rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "CSUSHPINSA",
+        "name": "National home prices, index",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-06",
+        "label": "Prices peak"
+       }
+      ],
+      "caption": "Blue goes almost straight up through 2022. Orange stumbles, once, and then carries on climbing at a gentler pace. In a textbook the two would move in opposite directions.",
+      "link": [
+       "#economy?s=housing",
+       "Economy: housing"
+      ]
+     }
+    },
+    {
+     "title": "Handcuffs made of gold",
+     "body": [
+      "An American mortgage is an odd contract. The rate is fixed for thirty years, and if rates fall you can swap it for a cheaper one. In 2020 and 2021 millions did. When rates rose again they were sitting on loans at about three per cent that no bank would offer them today.",
+      "There is a catch. You can't take the loan with you. Sell the house and the three per cent mortgage disappears, and the next one costs six or seven. So people stayed. They put off the bigger house, the smaller house and the job in another city.",
+      "That is why the sum didn't work. High rates drove away buyers, as expected. But most sellers are also buyers, and high rates drove them away too. Demand fell and so did supply, and the price was left standing in the middle."
+     ],
+     "quote": "The rise in rates was supposed to bring out desperate sellers. It nailed them to the floor."
+    },
+    {
+     "title": "Two markets for the same thing",
+     "body": [
+      "Builders don't live in the houses they sell, so nothing held them back. The market for new homes behaved much more like the textbook. Unsold new homes piled up, from {v:MSACSR@2020-10|num1} months' worth in October 2020 to {v:MSACSR@2022-07|num1} in July 2022. Builders cut prices, built smaller, and paid part of the buyer's interest themselves.",
+      "The typical new home sold for {v:MSPNHSUS@2022-10|usd0} in October 2022. In October 2026 it was {v:MSPNHSUS@2026-10|usd0}. Existing homes went on getting dearer over most of that time. It isn't a perfect comparison, since new homes have been getting smaller and more of them are built in cheaper places."
+     ],
+     "chart": {
+      "title": "New homes: more to choose from, for less",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "MSPNHSUS",
+        "name": "Median price of a new home, $ thousand",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       },
+       {
+        "id": "MSACSR",
+        "name": "Months of new homes on the market",
+        "fmt": "num0",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-10",
+        "label": "New-home peak"
+       }
+      ],
+      "caption": "Green is how long it would take to sell every new home on the market. It triples between late 2020 and the summer of 2022. Orange, the price, turns down a few months later and hasn't been back.",
+      "link": [
+       "#economy?s=housing",
+       "Economy: housing"
+      ]
+     }
+    },
+    {
+     "title": "A slow leak",
+     "body": [
+      "Standing still is not the same as holding value. Prices in general kept rising. After inflation, home prices were {v:REAL_HOMES@2022-01|num0} on this index at the start of 2022, {v:REAL_HOMES@2024-10|num0} at the end of 2024 and {v:REAL_HOMES@2026-04|num0} in the spring of 2026. That is {pch:REAL_HOMES@2024-10..2026-04|pct0a} cheaper in a year and a half, and hardly anyone had to sell at a loss to bring it about."
+     ],
+     "chart": {
+      "title": "Home prices, with and without inflation",
+      "from": "2005-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "CSUSHPINSA",
+        "name": "National home prices, index",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "REAL_HOMES",
+        "name": "Home prices after inflation, index",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2006-07",
+        "label": "2006 peak"
+       },
+       {
+        "at": "2022-06",
+        "label": "2022 peak"
+       }
+      ],
+      "caption": "After 2006 both lines fell, and blue lost more than a third of its height. This time orange has kept edging up while blue went flat and then, from the end of 2024, began to slip.",
+      "link": [
+       "#economy?s=housing",
+       "Economy: housing"
+      ]
+     }
+    },
+    {
+     "title": "The thaw that keeps not coming",
+     "body": [
+      "Each year some people have to move, because of a baby, a divorce or a job, and give up their old loan. That slowly loosens the handcuffs. In 2025 and early 2026 mortgage rates also eased, to {v:MORTGAGE30US@2026-01|pct2} in January. Then they turned up again and averaged {v:MORTGAGE30US@2026-11|pct2} in November.",
+      "Sales of existing homes ran at a yearly pace of about three and a half million that month, the slowest since 2010, when the country was in a foreclosure crisis. The typical price was slightly lower than a year before. There is no foreclosure crisis this time. It is a market in which most owners are fine, provided they never want to leave."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Locked-in owners also miss out on better jobs",
+     "body": "Using credit records, two economists compare owners who took out their loans at different moments and so face different penalties for moving. The bigger the gap between their old rate and today's, the less they move, and the less they respond to better-paid work somewhere else.",
+     "cite": "Fonseca and Liu (2024), *Mortgage Lock-In, Mobility, and Labor Reallocation*, Journal of Finance."
+    },
+    {
+     "title": "Lock-in can push prices up, but only in a tight market",
+     "body": "In theory lock-in could move prices either way, because it removes buyers and sellers together. Federal Reserve economists estimate that in 2022 it raised prices by about 8%, because so few homes were for sale to begin with. In a balanced market like that of 2019, they find, it would have done little or nothing.",
+     "cite": "Aladangady, Krimmel and Scharlemann (2024), *Locked In: Mobility, Market Tightness, and House Prices*, Federal Reserve Board Finance and Economics Discussion Series."
+    },
+    {
+     "title": "Sellers hate a loss more than they like a sale",
+     "body": "In Boston's property slump of the 1990s, owners who stood to get less than they had paid asked for more than their neighbours and waited longer to sell. That is one reason why house sales usually fall before house prices do, with or without a cheap mortgage.",
+     "cite": "Genesove and Mayer (2001), *Loss Aversion and Seller Behavior: Evidence from the Housing Market*, Quarterly Journal of Economics."
+    }
+   ],
+   "sources": "Freddie Mac (30-year mortgage rate, monthly average of weekly figures), S&P Cotality Case-Shiller national index (existing homes, not seasonally adjusted, so part of any move within a year is the season), Census Bureau (new homes: median price and months of supply), National Association of Realtors (existing home sales and prices, November 2026), BLS (consumer prices). The change in the monthly payment is worked out here for a 30-year loan of the same size. Home prices after inflation are the Bank for International Settlements' series, set by this site to 100 in the first quarter of 2000."
   }
  ]
 }
