@@ -764,12 +764,18 @@ def f_gva():
 # ---- trade by country ----
 def f_debt():
     """Debt of households, companies and government, % of GDP, from the Bank for International Settlements."""
-    t = C.http_get('https://stats.bis.org/api/v1/data/WS_TC/Q.GB.H+N+G.A.M.770.A/all?format=csv&startPeriod=1990', headers=PLAIN, timeout=60).decode('utf-8-sig')
+    sector = {'H': 'DEBTHH', 'N': 'DEBTCO', 'G': 'DEBTGOV'}
+    try:
+        t = C.http_get('https://stats.bis.org/api/v1/data/WS_TC/Q.GB.H+N+G.A.M.770.A/all?format=csv&startPeriod=1990', headers=PLAIN, timeout=60).decode('utf-8-sig')
+        got = [(r['TC_BORROWERS'], r['TIME_PERIOD'], num(r['OBS_VALUE'])) for r in csv.DictReader(io.StringIO(t))]
+    except Exception:  # the data service has been down for hours at a time; the bulk file is on another server
+        got = [(c['TC_BORROWERS'], q, v) for c, ser in C.bis_bulk('WS_TC', FREQ='Q', BORROWERS_CTY='GB', TC_BORROWERS=list(sector), TC_LENDERS='A', VALUATION='M', UNIT_TYPE='770', TC_ADJUST='A')
+               for q, v in ser.items() if q >= '1990']
     out = {}
-    for r in csv.DictReader(io.StringIO(t)):
-        if num(r['OBS_VALUE']) is not None:
-            y, q = r['TIME_PERIOD'].split('-Q')
-            out.setdefault({'H': 'DEBTHH', 'N': 'DEBTCO', 'G': 'DEBTGOV'}[r['TC_BORROWERS']], {})[f'{y}-{int(q) * 3 - 2:02d}-01'] = num(r['OBS_VALUE'])
+    for b, t, v in got:
+        if v is not None:
+            y, q = t.split('-Q')
+            out.setdefault(sector[b], {})[f'{y}-{int(q) * 3 - 2:02d}-01'] = v
     if len(out) != 3:
         raise ValueError(f'expected three sectors, found {list(out)}')
     return out

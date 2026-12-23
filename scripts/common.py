@@ -1,6 +1,7 @@
 """Shared helpers for the dashboard updaters: downloads, the run log and the series archive."""
 import csv
 import datetime as dt
+import io
 import json
 import os
 import re
@@ -8,6 +9,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCH = os.path.join(ROOT, 'archive')
@@ -87,6 +89,22 @@ def http_get(url, tries=3, timeout=30, headers=None):
     if not (isinstance(last, urllib.error.HTTPError) and last.code in (400, 404)):
         HOST_FAILS[host] = HOST_FAILS.get(host, 0) + 1
     raise last
+
+
+def bis_bulk(flow, **want):
+    """Series from the bulk files of the Bank for International Settlements, for when its data service is down.
+    `want` picks rows by column, for example FREQ='D'. Returns [(row's columns, {period: value})]."""
+    z = zipfile.ZipFile(io.BytesIO(http_get(f'https://data.bis.org/static/bulk/{flow}_csv_col.zip', timeout=120)))
+    out = []
+    with z.open(z.namelist()[0]) as f:
+        rows = csv.reader(io.TextIOWrapper(f, 'utf-8-sig', newline=''))
+        head = next(rows)
+        n = head.index('Series') + 1
+        for r in rows:
+            c = dict(zip(head[:n], r))
+            if all(c[k] in (v if isinstance(v, (set, tuple, list)) else (v,)) for k, v in want.items()):
+                out.append((c, {t: float(x) for t, x in zip(head[n:], r[n:]) if x not in ('', 'NaN')}))
+    return out
 
 
 def get_json(url, **kw):

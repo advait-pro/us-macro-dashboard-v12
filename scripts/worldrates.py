@@ -187,15 +187,20 @@ def steps(ser):
 def policy(offline):
     if not offline:
         try:
-            t = _get(BIS + f'WS_CBPOL/1.0/D.{"+".join(a for a in POLICY if a != "XM")}?startPeriod={START}')
-            new = {}
-            for r in csv.DictReader(io.StringIO(t)):
-                v = _num(r['OBS_VALUE'])
-                if v is not None:
-                    new.setdefault(r['REF_AREA'], {})[dt.date.fromisoformat(r['TIME_PERIOD'])] = v
+            areas, new, how = [a for a in POLICY if a != 'XM'], {}, ''
+            try:
+                t = _get(BIS + f'WS_CBPOL/1.0/D.{"+".join(areas)}?startPeriod={START}')
+                for r in csv.DictReader(io.StringIO(t)):
+                    v = _num(r['OBS_VALUE'])
+                    if v is not None:
+                        new.setdefault(r['REF_AREA'], {})[dt.date.fromisoformat(r['TIME_PERIOD'])] = v
+            except Exception as e:  # the data service has been down for hours at a time; the bulk file is on another server
+                how = f', from the bulk file ({type(e).__name__} from the data service)'
+                new = {c['REF_AREA']: {dt.date.fromisoformat(d): v for d, v in ser.items() if len(d) == 10 and d >= START}
+                       for c, ser in C.bis_bulk('WS_CBPOL', FREQ='D', REF_AREA=areas)}
             for a, ser in new.items():
                 C.merge_series(f'POLICY_{a}', ser)
-            C.log('World rates', 'BIS policy rates', 'ok' if len(new) == len(POLICY) - 1 else 'review', f'{len(new)} central banks')
+            C.log('World rates', 'BIS policy rates', 'ok' if len(new) == len(POLICY) - 1 else 'review', f'{len(new)} central banks{how}')
         except Exception as e:
             C.log('World rates', 'BIS policy rates', 'FAILED', f'{type(e).__name__}: {e}')
         try:
