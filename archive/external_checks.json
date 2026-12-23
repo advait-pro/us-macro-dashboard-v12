@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-23T18:28+00:00",
+"generated": "2026-12-23T19:34+00:00",
 "counts": {
-"checked": 326,
-"independent": 169,
-"published": 129,
-"recalculated": 28,
+"checked": 346,
+"independent": 180,
+"published": 130,
+"recalculated": 36,
 "review": 0,
-"not_run": 0
+"not_run": 1
 },
 "checks": [
 {
@@ -1940,6 +1940,90 @@
 "note": "worst of 8 dates to 2026"
 },
 {
+"area": "Global markets",
+"name": "Country risk: total premium less country premium is the mature market premium",
+"ours": 0,
+"theirs": 0,
+"gap": 0,
+"tol": 0,
+"source": "Aswath Damodaran, the same file",
+"level": 3,
+"status": "ok",
+"asof": "2026-07-01",
+"unit": "countries that differ",
+"note": ""
+},
+{
+"area": "Global markets",
+"name": "Country risk: countries with one rating share one premium",
+"ours": 1,
+"theirs": 0,
+"gap": 1,
+"tol": 3,
+"source": "the method: the premium follows the rating",
+"level": 3,
+"status": "ok",
+"asof": "2026-07-01",
+"unit": "ratings with a spread",
+"note": "a few countries are read from market prices or another agency"
+},
+{
+"area": "Global markets",
+"name": "US stocks to 2016: net wealth created",
+"ours": 34.824,
+"theirs": 34.82,
+"gap": 0.004,
+"tol": 0.02,
+"source": "Bessembinder (2018), Journal of Financial Economics",
+"level": 1,
+"status": "ok",
+"asof": "2016",
+"unit": "$ trillion",
+"note": ""
+},
+{
+"area": "Global markets",
+"name": "US stocks to 2016: companies behind half",
+"ours": 90,
+"theirs": 90,
+"gap": 0,
+"tol": 1,
+"source": "Bessembinder (2018), Journal of Financial Economics",
+"level": 1,
+"status": "ok",
+"asof": "2016",
+"unit": "companies",
+"note": ""
+},
+{
+"area": "Global markets",
+"name": "US stocks to 2025: companies behind half",
+"ours": 46,
+"theirs": 46,
+"gap": 0,
+"tol": 1,
+"source": "Bessembinder (2026), One Hundred Years in the U.S. Stock Markets",
+"level": 1,
+"status": "ok",
+"asof": "2025",
+"unit": "companies",
+"note": ""
+},
+{
+"area": "Global markets",
+"name": "US stocks to 2025: net wealth created",
+"ours": 90.964,
+"theirs": 91,
+"gap": -0.036,
+"tol": 0.6,
+"source": "Bessembinder (2026), One Hundred Years in the U.S. Stock Markets",
+"level": 1,
+"status": "ok",
+"asof": "2025",
+"unit": "$ trillion",
+"note": ""
+},
+{
 "area": "GDP by industry",
 "name": "Sector shares add up to 100%",
 "ours": 100.2,
@@ -2432,9 +2516,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 100.9328,
+"ours": 100.9283,
 "theirs": 100.0,
-"gap": 0.9328,
+"gap": 0.9283,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -3286,9 +3370,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.3787,
+"ours": 58.3815,
 "theirs": 58.55,
-"gap": -0.1713,
+"gap": -0.1685,
 "tol": 7.026,
 "source": "EIA spot price",
 "level": 1,
@@ -3300,9 +3384,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.3778,
+"ours": 62.3815,
 "theirs": 63.7,
-"gap": -1.3222,
+"gap": -1.3185,
 "tol": 7.644,
 "source": "EIA spot price",
 "level": 1,
@@ -3328,9 +3412,9 @@
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 5900.2058,
+"ours": 5899.9384,
 "theirs": 5814.8569,
-"gap": 85.3488,
+"gap": 85.0814,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
@@ -3589,7 +3673,7 @@
 "status": "ok",
 "asof": "2026-11-20",
 "unit": "$",
-"note": "futures against spot; worst of 60 dates to 2026-12-15"
+"note": "futures against spot; worst of 60 dates to 2026-12-21"
 },
 {
 "area": "Energy",
@@ -3603,7 +3687,7 @@
 "status": "ok",
 "asof": "2026-12-08",
 "unit": "$",
-"note": "futures against spot; worst of 11 dates to 2026-12-15"
+"note": "futures against spot; worst of 16 dates to 2026-12-22"
 },
 {
 "area": "Energy",
@@ -3617,7 +3701,7 @@
 "status": "ok",
 "asof": "2026-12-04",
 "unit": "$",
-"note": "futures against spot: gas for delivery next month against gas for delivery tomorrow, so winter contracts can sit well above spot in mild weather; worst of 60 dates to 2026-12-15"
+"note": "futures against spot: gas for delivery next month against gas for delivery tomorrow, so winter contracts can sit well above spot in mild weather; worst of 60 dates to 2026-12-22"
 },
 {
 "area": "Global trade",
@@ -4584,9 +4668,211 @@
 "asof": "2026-01-01",
 "unit": "pts",
 "note": "worst of 8 dates to 2026-04-01"
+},
+{
+"area": "India",
+"name": "Bad loans, % of all bank loans, year to March",
+"ours": 5.8,
+"theirs": 4.8119,
+"gap": 0.9881,
+"tol": 1.2,
+"source": "International Monetary Fund, via the World Bank",
+"level": 1,
+"status": "ok",
+"asof": "2022",
+"unit": "pts",
+"note": "the IMF nets out some loans between banks and dates some years differently; worst of 6 dates to 2025"
+},
+{
+"area": "India",
+"name": "Bank loans at the end of March, monthly against yearly table",
+"ours": 136752.4,
+"theirs": 136752.4,
+"gap": 0.0,
+"tol": 2735.048,
+"source": "Reserve Bank Handbook, yearly table",
+"level": 2,
+"status": "ok",
+"asof": "2023",
+"unit": "₹bn",
+"note": "worst of 4 dates to 2026"
+},
+{
+"area": "India",
+"name": "Non-bank lenders: loans by borrower add up to total loans",
+"ours": 40527.32,
+"theirs": 40430.69,
+"gap": 96.63,
+"tol": 1212.9207,
+"source": "Reserve Bank, total row of the same report",
+"level": 3,
+"status": "ok",
+"asof": "2024-03-31",
+"unit": "₹bn",
+"note": "worst of 8 dates to 2025-09-30"
+},
+{
+"area": "India",
+"name": "Mutual funds: flows by fund house add up to the total",
+"ours": 872.95,
+"theirs": 872.97,
+"gap": -0.02,
+"tol": 26.1891,
+"source": "Reserve Bank Handbook, total row",
+"level": 3,
+"status": "ok",
+"asof": "2019-20",
+"unit": "₹bn",
+"note": "worst of 8 dates to 2025-26"
+},
+{
+"area": "India",
+"name": "Credit by source adds up to the total",
+"ours": 323135.41,
+"theirs": 323135.42,
+"gap": -0.01,
+"tol": 6462.7084,
+"source": "Reserve Bank Bulletin, total row",
+"level": 3,
+"status": "ok",
+"asof": "2026-07-31",
+"unit": "₹bn",
+"note": "worst of 5 dates to 2026-10-31"
+},
+{
+"area": "India",
+"name": "Vehicles registered, all vehicles",
+"ours": 30.8171,
+"theirs": 29.6711,
+"gap": 1.146,
+"tol": 3.2638,
+"source": "Federation of Automobile Dealers Associations, 2025-26, as reported in the press",
+"level": 1,
+"status": "ok",
+"asof": "2025-26",
+"unit": "million",
+"note": "FADA counts from the same register but leaves out some offices and vehicle types"
+},
+{
+"area": "India",
+"name": "Vehicles registered, two-wheelers",
+"ours": 22.1452,
+"theirs": 21.4204,
+"gap": 0.7249,
+"tol": 2.3562,
+"source": "Federation of Automobile Dealers Associations, 2025-26, as reported in the press",
+"level": 1,
+"status": "ok",
+"asof": "2025-26",
+"unit": "million",
+"note": "FADA counts from the same register but leaves out some offices and vehicle types"
+},
+{
+"area": "India",
+"name": "Vehicles registered, three-wheelers",
+"ours": 1.4181,
+"theirs": 1.3634,
+"gap": 0.0547,
+"tol": 0.15,
+"source": "Federation of Automobile Dealers Associations, 2025-26, as reported in the press",
+"level": 1,
+"status": "ok",
+"asof": "2025-26",
+"unit": "million",
+"note": "FADA counts from the same register but leaves out some offices and vehicle types"
+},
+{
+"area": "India",
+"name": "Vehicles registered, cars",
+"ours": 4.8754,
+"theirs": 4.7051,
+"gap": 0.1704,
+"tol": 0.5176,
+"source": "Federation of Automobile Dealers Associations, 2025-26, as reported in the press",
+"level": 1,
+"status": "ok",
+"asof": "2025-26",
+"unit": "million",
+"note": "FADA counts from the same register but leaves out some offices and vehicle types"
+},
+{
+"area": "India",
+"name": "Vehicles registered, goods vehicles and buses",
+"ours": 1.1612,
+"theirs": 1.0609,
+"gap": 0.1003,
+"tol": 0.1167,
+"source": "Federation of Automobile Dealers Associations, 2025-26, as reported in the press",
+"level": 1,
+"status": "ok",
+"asof": "2025-26",
+"unit": "million",
+"note": "FADA counts from the same register but leaves out some offices and vehicle types"
+},
+{
+"area": "India",
+"name": "Vehicles registered, tractors",
+"ours": 0.9857,
+"theirs": 1.0501,
+"gap": -0.0644,
+"tol": 0.1155,
+"source": "Federation of Automobile Dealers Associations, 2025-26, as reported in the press",
+"level": 1,
+"status": "ok",
+"asof": "2025-26",
+"unit": "million",
+"note": "FADA counts from the same register but leaves out some offices and vehicle types"
+},
+{
+"area": "India",
+"name": "Vehicles registered, by type, add up",
+"ours": 2062.004,
+"theirs": 2062.004,
+"gap": -0.0,
+"tol": 2.062,
+"source": "total of the same file",
+"level": 3,
+"status": "ok",
+"asof": "2025-07-01",
+"unit": "thousand",
+"note": "worst of 24 dates to 2026-09-01"
+},
+{
+"area": "India",
+"name": "Vehicles registered, by fuel, add up",
+"ours": 2314.503,
+"theirs": 2314.503,
+"gap": -0.0,
+"tol": 2.3145,
+"source": "total of the same file",
+"level": 3,
+"status": "ok",
+"asof": "2025-05-01",
+"unit": "thousand",
+"note": "worst of 24 dates to 2026-09-01"
+},
+{
+"area": "India",
+"name": "Vehicles registered, states add up to India",
+"ours": 2953.17,
+"theirs": 2953.17,
+"gap": -0.0,
+"tol": 2.9532,
+"source": "total of the same file",
+"level": 3,
+"status": "ok",
+"asof": "2024-10-01",
+"unit": "thousand",
+"note": "worst of 24 dates to 2026-09-01"
 }
 ],
-"not_run": [],
+"not_run": [
+[
+"india",
+"auctions",
+"HTTPError: HTTP Error 400: Bad Request {\"error_code\":400,\"error_message\":\"Bad Request.  The series does not exist.\"}"
+]
+],
 "uncovered": [
 [
 "Commodities",
@@ -4712,6 +4998,26 @@
 "UK",
 "What each industry added to growth",
 "growth times share, an approximation labelled as such on the page"
+],
+[
+"India",
+"Fund houses' share of inflows",
+"calculated by this site from the Reserve Bank's table; the industry body ranks houses by assets, not by new money. The houses add up to the total, which is checked"
+],
+[
+"India",
+"Vehicles registered per 1,000 people, by state",
+"registrations over population, both as published; no agency publishes the rate. The states add up to India, which is checked"
+],
+[
+"Global markets",
+"Median and quarter of country risk premiums",
+"a plain median of the figures in the source file for the countries it has covered throughout"
+],
+[
+"Global markets",
+"Odds of holding a big winner",
+"arithmetic on the study's counts, with every company equally likely to be picked"
 ],
 [
 "India",

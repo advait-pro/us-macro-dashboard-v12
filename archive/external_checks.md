@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-23T18:28+00:00 UTC. 326 numbers compared: 169 with an independent source, 129 with the publisher's own figure, 28 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-23T19:34+00:00 UTC. 346 numbers compared: 180 with an independent source, 130 with the publisher's own figure, 36 recalculated. 0 outside tolerance, 1 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,7 @@ None.
 
 ## Not run
 
-None.
+- india, auctions: HTTPError: HTTP Error 400: Bad Request {"error_code":400,"error_message":"Bad Request.  The series does not exist."}
 
 ## No outside figure exists
 
@@ -37,6 +37,10 @@ None.
 - UK: Mortgage and business loan rates over gilts. calculated here from Bank of England monthly rates and the monthly average of its daily gilt yields; no agency publishes the gap
 - UK: Share of jobs, taxes and spending by nation and region, per person and as % of GDP. the Office for National Statistics publishes the amounts, not these shares; that the regions add up to the UK totals is checked
 - UK: What each industry added to growth. growth times share, an approximation labelled as such on the page
+- India: Fund houses' share of inflows. calculated by this site from the Reserve Bank's table; the industry body ranks houses by assets, not by new money. The houses add up to the total, which is checked
+- India: Vehicles registered per 1,000 people, by state. registrations over population, both as published; no agency publishes the rate. The states add up to India, which is checked
+- Global markets: Median and quarter of country risk premiums. a plain median of the figures in the source file for the countries it has covered throughout
+- Global markets: Odds of holding a big winner. arithmetic on the study's counts, with every company equally likely to be picked
 - India: Population by state. state net domestic product over the same per person, both as published; that the states add up to the national figure is checked
 - India: What each sector added to growth. growth times share, an approximation labelled as such on the page
 - India: State budget balance, taxes, spending and debt as % of state GDP. the inputs are published by the Reserve Bank; it prints the ratios on other GDP estimates, so small gaps are expected
@@ -187,6 +191,12 @@ None.
 | Commodities | World corn left over at the end of the season | 314965 | 314965.0 | k tonnes | 2019 | USDA PSD, rebuilt from opening stocks, crop, trade and use | 3 | ok |
 | Commodities | World wheat left over at the end of the season | 298612 | 298612.0 | k tonnes | 2019 | USDA PSD, rebuilt from opening stocks, crop, trade and use | 3 | ok |
 | Commodities | World soybeans left over at the end of the season | 95214 | 95214.0 | k tonnes | 2019 | USDA PSD, rebuilt from opening stocks, crop, trade and use | 3 | ok |
+| Global markets | Country risk: total premium less country premium is the mature market premium | 0 | 0 | countries that differ | 2026-07-01 | Aswath Damodaran, the same file | 3 | ok |
+| Global markets | Country risk: countries with one rating share one premium | 1 | 0 | ratings with a spread | 2026-07-01 | the method: the premium follows the rating | 3 | ok |
+| Global markets | US stocks to 2016: net wealth created | 34.824 | 34.82 | $ trillion | 2016 | Bessembinder (2018), Journal of Financial Economics | 1 | ok |
+| Global markets | US stocks to 2016: companies behind half | 90 | 90 | companies | 2016 | Bessembinder (2018), Journal of Financial Economics | 1 | ok |
+| Global markets | US stocks to 2025: companies behind half | 46 | 46 | companies | 2025 | Bessembinder (2026), One Hundred Years in the U.S. Stock Markets | 1 | ok |
+| Global markets | US stocks to 2025: net wealth created | 90.964 | 91 | $ trillion | 2025 | Bessembinder (2026), One Hundred Years in the U.S. Stock Markets | 1 | ok |
 | GDP by industry | Sector shares add up to 100% | 100.2 | 100.0 | % | 1997 | Definition | 3 | ok |
 | GDP by industry | Sector contributions add up to real GDP growth | 3.28 | 3.4 | pts | 2023Q1 | BEA, published real GDP growth | 2 | ok |
 | GDP by industry | Real GDP growth, quarterly | 6.8 | 6.8 | % | 2021Q4 | BEA national accounts (a separate release) | 2 | ok |
@@ -222,7 +232,7 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.9328 | 100.0 | % of Fed rate | BRL 2025-12-23 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.9283 | 100.0 | % of Fed rate | BRL 2025-12-23 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7764.5305 | 7764.64 | points | 2026-09-22 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7365.2073 | 7365.46 | points | 2026-06-23 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6878.5318 | 6878.49 | points | 2025-12-22 | SP500 via FRED (index owner) | 2 | ok |
@@ -283,10 +293,10 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 121.5 | 126.9 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 113.7 | 187.4 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.7 | 145.3 | $bn | 2026-12-22 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.3787 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.3778 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.3815 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.3815 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 5900.2058 | 5814.8569 | $/tonne | 2025-12-23 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 5899.9384 | 5814.8569 | $/tonne | 2025-12-23 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
@@ -376,3 +386,17 @@ None.
 | India | Population of the states, summed | 1.3957 | 1.4381 | billion | 2023-24 | United Nations, via the World Bank | 1 | ok |
 | India | GDP of the states, summed | 272.9447 | 261.7701 | ₹ trillion | 2022-23 | Ministry of Statistics, national GDP | 2 | ok |
 | India | House prices, year over year | 4.2 | 4.5215 | pts | 2026-01-01 | Bank for International Settlements, via FRED | 2 | ok |
+| India | Bad loans, % of all bank loans, year to March | 5.8 | 4.8119 | pts | 2022 | International Monetary Fund, via the World Bank | 1 | ok |
+| India | Bank loans at the end of March, monthly against yearly table | 136752.4 | 136752.4 | ₹bn | 2023 | Reserve Bank Handbook, yearly table | 2 | ok |
+| India | Non-bank lenders: loans by borrower add up to total loans | 40527.32 | 40430.69 | ₹bn | 2024-03-31 | Reserve Bank, total row of the same report | 3 | ok |
+| India | Mutual funds: flows by fund house add up to the total | 872.95 | 872.97 | ₹bn | 2019-20 | Reserve Bank Handbook, total row | 3 | ok |
+| India | Credit by source adds up to the total | 323135.41 | 323135.42 | ₹bn | 2026-07-31 | Reserve Bank Bulletin, total row | 3 | ok |
+| India | Vehicles registered, all vehicles | 30.8171 | 29.6711 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
+| India | Vehicles registered, two-wheelers | 22.1452 | 21.4204 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
+| India | Vehicles registered, three-wheelers | 1.4181 | 1.3634 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
+| India | Vehicles registered, cars | 4.8754 | 4.7051 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
+| India | Vehicles registered, goods vehicles and buses | 1.1612 | 1.0609 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
+| India | Vehicles registered, tractors | 0.9857 | 1.0501 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
+| India | Vehicles registered, by type, add up | 2062.004 | 2062.004 | thousand | 2025-07-01 | total of the same file | 3 | ok |
+| India | Vehicles registered, by fuel, add up | 2314.503 | 2314.503 | thousand | 2025-05-01 | total of the same file | 3 | ok |
+| India | Vehicles registered, states add up to India | 2953.17 | 2953.17 | thousand | 2024-10-01 | total of the same file | 3 | ok |
