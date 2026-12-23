@@ -6333,6 +6333,376 @@
     }
    ],
    "sources": "BEA (goods balance on a balance of payments basis, quarterly since 1999 in this data; real GDP growth; investment in equipment; first estimate of GDP for the first quarter of 2025, published 30 April 2025), Federal Reserve (broad dollar index, monthly average), Supreme Court (February 2026 ruling), press reports of BEA's December 2026 release (computers and chips). Deficits are in current dollars, not adjusted for inflation or the size of the economy. Figures are revised, so growth rates differ from those first published."
+  },
+  {
+   "kind": "case",
+   "id": "svb-safe-bonds",
+   "tab": "banking",
+   "kicker": "Banking",
+   "title": "The safest investment in the world sank a bank",
+   "dek": "Silicon Valley Bank didn't lend to people who couldn't pay. It didn't gamble on strange securities. It took in deposits and bought bonds that were backed, almost all of them, by the American government or its agencies. Nobody thought they would fail to pay. In March 2023 it collapsed in two days. What killed it was a rise in interest rates, customers with far too much money in one place, and the speed of a phone.",
+   "from": "2020-01",
+   "to": "2024-12",
+   "stats": [
+    {
+     "value": "{v:DGS10@2020-08|pct2}",
+     "label": "10-year Treasury yield, August 2020"
+    },
+    {
+     "value": "{v:DGS10@2023-02|pct2}",
+     "label": "the same yield in February 2023, the month before the run"
+    },
+    {
+     "value": "{v:FEDFUNDS@2022-02|pct2} to {v:FEDFUNDS@2023-02|pct2}",
+     "label": "the Fed's policy rate, February 2022 to February 2023"
+    },
+    {
+     "value": "{d:WALCL@2023-02..2023-04|bm0}",
+     "label": "growth in the Fed's balance sheet, February to April 2023, after months of shrinking"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Too much money, nowhere to put it",
+     "body": [
+      "In 2020 and 2021 technology start-ups were showered with cash, and many of them kept it at Silicon Valley Bank. The bank's deposits roughly tripled in two years. It couldn't find enough borrowers, so it bought bonds: Treasuries and mortgage securities guaranteed by government agencies. They were as safe as anything gets, in one sense. You would be paid back.",
+      "But they paid very little. The 10-year Treasury yield averaged {v:DGS10@2021-07|pct2} in July 2021. The bank had tied up its customers' money for years at rates like that, while the customers could ask for it back any afternoon."
+     ]
+    },
+    {
+     "title": "How a safe bond loses a fifth of its value",
+     "body": [
+      "Then inflation arrived and the Federal Reserve raised rates from {v:FEDFUNDS@2022-02|pct2} in February 2022 to {v:FEDFUNDS@2023-02|pct2} a year later. New bonds paid much more, so nobody would pay full price for old ones. As a rule of thumb, a ten-year bond that pays 1.5% is worth about a fifth less once new ones pay 4%.",
+      "You lose nothing if you can wait ten years. Accounting rules let banks take that view: bonds they planned to keep could stay on the books at what they cost, with the loss mentioned further down the page. One team of researchers reckoned that a year of rising rates had cut the value of all American banks' bonds and loans by about $2 trillion."
+     ],
+     "chart": {
+      "title": "Bond yields and the Fed's policy rate",
+      "from": "2020-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed's policy rate",
+        "fmt": "pct1",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DGS2",
+        "name": "2-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-03",
+        "label": "First rise"
+       },
+       {
+        "at": "2023-03",
+        "label": "Bank fails"
+       }
+      ],
+      "caption": "Everything below two per cent on the left is where the bank bought. Everything on the right is what those bonds had to compete with a year or two later.",
+      "link": [
+       "#rates?s=history",
+       "Rates: history"
+      ]
+     },
+     "quote": "A government bond can't default on you. It can still ruin you if you have to sell it on a bad day."
+    },
+    {
+     "title": "Forty-two billion dollars in a day",
+     "body": [
+      "By early 2023 start-ups were burning through their savings and taking money out. On Wednesday 8 March the bank said it had sold $21 billion of bonds at a loss of $1.8 billion and needed to raise capital. The paper loss had become a real one, and everyone could now guess at the rest.",
+      "Most bank customers would not have cared, because deposits are insured up to $250,000. Almost none of this bank's money was. Its customers were companies with millions in one account, advised by the same few investors, and all of them had phones. On Thursday they pulled out about $42 billion. Another $100 billion was due to leave on Friday. Regulators closed the bank that morning."
+     ]
+    },
+    {
+     "title": "The weekend rescue",
+     "body": [
+      "On Sunday the government promised that every depositor would be paid, insured or not. The Fed opened a new lending scheme with an unusual feature. Banks could borrow against their old bonds at face value, as if the losses weren't there.",
+      "Within two weeks the Fed's loans to banks, and to the bodies set up to wind up failed ones, had passed $350 billion. Its balance sheet, which had been shrinking for months, grew from {v:WALCL@2023-02|tm2} on average in February to {v:WALCL@2023-04|tm2} in April. Investors rushed into Treasuries. The 2-year yield fell by about a full percentage point in three trading days."
+     ],
+     "chart": {
+      "title": "The Fed's balance sheet",
+      "from": "2022-06",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "WALCL",
+        "name": "Fed's total assets, $ trillion",
+        "fmt": "num2",
+        "color": "var(--color-accent)",
+        "scale": 1e-06
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-03",
+        "label": "Bank runs"
+       }
+      ],
+      "caption": "The Fed was letting its bond holdings run down to fight inflation. The bump in the spring of 2023 is emergency lending. By the summer the line is back on its old path.",
+      "link": [
+       "#liquidity",
+       "Liquidity: the Fed's balance sheet"
+      ]
+     }
+    },
+    {
+     "title": "The recession that was expected and didn't come",
+     "body": [
+      "Two more banks of a similar kind, Signature and First Republic, failed that spring. Banks grew more careful about lending. In the Fed's survey a net {v:DRTSCILM@2023-07|pct0} of them said in the summer that they were tightening terms for larger companies, a level seen before only around recessions.",
+      "Yet the economy grew {v:GDPC1:yoy@2023-10|pct1} over the year to the fourth quarter, and unemployment ended 2023 at {v:UNRATE@2023-12|pct1}. Banks had in fact begun tightening well before March, with {v:DRTSCILM@2023-01|pct0} doing so in January. The panic made lending a little scarcer. It did not start the change."
+     ],
+     "chart": {
+      "title": "Banks tightening loans, and unemployment",
+      "from": "2006-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "DRTSCILM",
+        "name": "Net share of banks tightening business loans, %",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct0",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-10",
+        "label": "2008"
+       },
+       {
+        "at": "2020-07",
+        "label": "2020"
+       },
+       {
+        "at": "2023-07",
+        "label": "2023"
+       }
+      ],
+      "caption": "There are three peaks in orange. After the first, green climbs for a year. In the second they rise together. After the third, green only edges up.",
+      "link": [
+       "#banking",
+       "Banking"
+      ]
+     }
+    },
+    {
+     "title": "Is it fixed?",
+     "body": [
+      "Not entirely. The 10-year yield averaged {v:DGS10@2026-11|pct2} in November 2026, against {v:DGS10@2023-02|pct2} just before the run. Bonds bought in 2020 and 2021 are still worth less than they cost. Every year brings them closer to being repaid in full, which is the slow cure.",
+      "The faster part of the problem hasn't gone away. A run used to need a queue on the pavement. Now it needs a group chat."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It takes losses and nervous depositors together",
+     "body": "Rising rates cut the value of American banks' assets by about 10% on average. By the researchers' reckoning, Silicon Valley Bank was not the worst hit. What set it apart was how much of its money came from customers without insurance, who have every reason to leave first.",
+     "cite": "Jiang, Matvos, Piskorski and Seru (2024), *Monetary Tightening and U.S. Bank Fragility in 2023: Mark-to-Market Losses and Uninsured Depositor Runs?*, Journal of Financial Economics."
+    },
+    {
+     "title": "Holding long bonds is not always reckless",
+     "body": "Banks normally pay very little on ordinary accounts, whatever the Fed does, because most customers don't bother to move. An influential study argues that this makes deposits behave like long-term borrowing, so long-term lending balances it. The argument depends on the customers staying put.",
+     "cite": "Drechsler, Savov and Schnabl (2021), *Banking on Deposits: Maturity Transformation without Interest Rate Risk*, Journal of Finance."
+    },
+    {
+     "title": "There were many more runs than failures",
+     "body": "Using records of payments between banks, Federal Reserve economists found that 22 banks suffered a run in March 2023, though two failed that month. A small number of large depositors did most of the running. The banks that survived borrowed fresh money and did not sell their bonds.",
+     "cite": "Cipriani, Eisenbach and Kovner (2024), *Tracing Bank Runs in Real Time*, Federal Reserve Bank of New York Staff Report."
+    }
+   ],
+   "sources": "Federal Reserve (policy rate, balance sheet and loans to banks from the H.4.1 release, senior loan officer survey), US Treasury (yields), BEA (real GDP), BLS (unemployment), testimony of the Fed's Vice Chair for Supervision, 28 March 2023, and the Fed's review of April 2023 (the bank's deposits, bond sale and withdrawals). Monthly averages unless stated. The fall in value of a ten-year bond is worked out here from the standard price formula."
+  },
+  {
+   "kind": "case",
+   "id": "promise-of-750-billion",
+   "tab": "markets",
+   "kicker": "Markets",
+   "title": "The Fed promised $750 billion, spent $14 billion, and it worked",
+   "dek": "In March 2020 the market where American companies borrow stopped working. The Federal Reserve said it would do something it had never done and buy company bonds, and it soon put the limit at $750 billion. The panic began to ease the same day. By the time the Fed bought its first individual bond, almost three months later, companies were already borrowing at a record pace. It looks like a very cheap rescue, unless you count what it taught people to expect.",
+   "from": "2019-01",
+   "to": "2021-12",
+   "stats": [
+    {
+     "value": "{v:BAA10Y@2020-02|num1} points",
+     "label": "extra yield on Baa company bonds, February 2020"
+    },
+    {
+     "value": "{v:BAA10Y@2020-04|num1} points",
+     "label": "April 2020, the highest month"
+    },
+    {
+     "value": "{v:BAA10Y@2020-12|num1} points",
+     "label": "December 2020"
+    },
+    {
+     "value": "{d:BCNSDODNS@2019-10..2020-04|tm1}",
+     "label": "rise in American companies' debt in two quarters"
+    }
+   ],
+   "sections": [
+    {
+     "title": "When cash is the only thing anyone wants",
+     "body": [
+      "Companies borrow by selling bonds. A middling one, rated Baa, has to pay more than the government does, and the gap is a measure of how nervous lenders are. In February 2020 it was {v:BAA10Y@2020-02|num2} points on average. On 23 March it was above four and a quarter.",
+      "Some of that was sensible. The country was shutting down and some companies were bound to fail. But the oddest thing was which bonds were hit. Investors who needed cash in a hurry sold whatever they could, and what they could sell was the good stuff. Bonds of strong companies fell further than the risk of default could explain."
+     ],
+     "chart": {
+      "title": "The price of being a middling company",
+      "from": "2019-01",
+      "to": "2021-12",
+      "series": [
+       {
+        "id": "BAA10Y",
+        "name": "Extra yield on Baa company bonds over Treasuries, points",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Fed steps in"
+       }
+      ],
+      "caption": "The jump takes one month. The way down takes most of a year. These are monthly averages, so the worst days in late March are hidden. By the spring of 2021 the gap is about as small as it was before the pandemic.",
+      "link": [
+       "#rates?s=history",
+       "Rates: history"
+      ]
+     }
+    },
+    {
+     "title": "Three sentences that moved a market",
+     "body": [
+      "On Monday 23 March the Fed announced that it would buy bonds of companies with good credit ratings. On 9 April it raised the ceiling to $750 billion and added companies that had only just lost their good rating. It had not bought anything. The staff were still writing the rules.",
+      "The daily gap peaked on the day of the first announcement and had fallen by about a point by the middle of April. The stock market also hit its low on 23 March. The S&P 500 ended that month at {v:SPX@2020-03|num0} and August at {v:SPX@2020-08|num0}, a rise of {pch:SPX@2020-03..2020-08|pct0}. The company bond scheme was only one of a dozen things the Fed and Congress did in those weeks, so it can't take all the credit."
+     ],
+     "chart": {
+      "title": "Company borrowing costs and the stock market",
+      "from": "2019-06",
+      "to": "2021-06",
+      "series": [
+       {
+        "id": "BAA10Y",
+        "name": "Extra yield on Baa company bonds over Treasuries, points",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "SPX",
+        "name": "S&P 500, month-end",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Fed steps in"
+       }
+      ],
+      "caption": "The two lines are close to mirror images. They turn within weeks of each other, in the spring of 2020, when unemployment was still climbing to its peak.",
+      "link": [
+       "#markets?s=equities",
+       "Equities"
+      ]
+     }
+    },
+    {
+     "title": "The purchases that hardly happened",
+     "body": [
+      "The Fed bought its first bond funds in May and its first individual bonds in June. By the end of the year it had spent about $14 billion, less than two cents of every dollar promised. It sold the lot in 2021.",
+      "It didn't need to buy, because everyone else did. Once lenders knew there was a buyer of last resort, they were happy to be the buyer of first resort. American companies' debt went from {v:BCNSDODNS@2019-10|tm1} at the end of 2019 to {v:BCNSDODNS@2020-04|tm1} by the middle of 2020. Sales of highly rated bonds set a record for the year."
+     ],
+     "quote": "A promise that is big enough doesn't have to be kept."
+    },
+    {
+     "title": "Compare 2008",
+     "body": [
+      "In the financial crisis the same gap averaged more than five points for seven months in a row, from October 2008 to April 2009, and touched {max:BAA10Y@2008-01..2009-12|num1} in {maxd:BAA10Y@2008-01..2009-12}. The Fed cut rates to zero and bought mortgage bonds, but it did not offer to buy company bonds. The gap took until August 2009 to get back below three.",
+      "Business investment tells a similar story. After 2008 it took years to recover. This time it was back above its level of late 2019 by the spring of 2021. The two crises were different in kind, and in 2020 Congress spent far more, so this is a comparison and not a proof."
+     ],
+     "chart": {
+      "title": "Two panics",
+      "from": "2006-01",
+      "to": "2021-12",
+      "series": [
+       {
+        "id": "BAA10Y",
+        "name": "Extra yield on Baa company bonds over Treasuries, points",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "PNFIC1",
+        "name": "Business investment after inflation, $ trillion",
+        "fmt": "num1",
+        "color": "var(--color-ok)",
+        "right": true,
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-09",
+        "label": "Lehman"
+       },
+       {
+        "at": "2020-03",
+        "label": "Fed steps in"
+       }
+      ],
+      "caption": "Orange is the panic and green is what businesses did next. The first orange hill is higher and much wider. Green falls for about a year after Lehman, and only for a couple of quarters after the second.",
+      "link": [
+       "#rates?s=history",
+       "Rates: history"
+      ]
+     }
+    },
+    {
+     "title": "The bill that comes later",
+     "body": [
+      "The Fed sold the bonds without trouble a year later. The cost, if there is one, is harder to see. Investors have now watched the Fed stand behind company bonds once. They may lend a little more cheaply next time, to companies that should pay more, because they expect to be rescued.",
+      "In November 2026 the gap averaged {v:BAA10Y@2026-11|num1} points, below its level before the pandemic, with the Fed's policy rate at {v:FEDFUNDS@2026-11|pct1}. That may mean companies are healthy. It may also mean that nobody quite believes in the next panic. The number can't tell you which."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "In a panic, good assets get sold first",
+     "body": "Bonds of the safest companies traded well below what the price of insuring them implied, which is a sign of forced selling and not of fear about default. The first announcement helped the safer bonds most. The second, in April, helped risky ones too.",
+     "cite": "Haddad, Moreira and Muir (2021), *When Selling Becomes Viral: Disruptions in Debt Markets in the COVID-19 Crisis and the Fed's Response*, Review of Financial Studies."
+    },
+    {
+     "title": "Words did a lot, but buying mattered too",
+     "body": "Comparing bonds that qualified with bonds that didn't, Federal Reserve Bank of New York economists find that the scheme itself improved the market. An earlier version of the study put about a third of the gain on the day of the announcement. Direct purchases of bonds had a clear effect, and purchases of bond funds much less.",
+     "cite": "Boyarchenko, Kovner and Shachar (2022), *It's What You Say and What You Buy: A Holistic Evaluation of the Corporate Credit Facilities*, Journal of Financial Economics."
+    },
+    {
+     "title": "A rescue that never loses money may be too timid",
+     "body": "Three of the four authors of this study had advised the Boston Fed on lending to smaller firms. They argue that the 2020 schemes were built to take very little risk, and that a government trying to save sound businesses in a crisis should be ready to lose some money.",
+     "cite": "Hanson, Stein, Sunderam and Zwick (2020), *Business Credit Programs in the Pandemic Era*, Brookings Papers on Economic Activity."
+    }
+   ],
+   "sources": "Moody's and US Treasury via FRED (Baa bond yields less the 10-year Treasury yield, monthly averages; daily figures for March and April 2020), S&P Dow Jones Indices (S&P 500, month-end), Federal Reserve (Z.1 debt of nonfinancial companies; Secondary Market Corporate Credit Facility announcements, purchases and sales), BEA (business investment), press and industry reports (record bond sales in 2020). The $750 billion was the combined limit for two schemes, one for new bonds, which was never used, and one for existing bonds."
   }
  ]
 }
