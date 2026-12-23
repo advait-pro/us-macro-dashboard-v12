@@ -1000,9 +1000,8 @@ def india():
                 if ok(n, y):
                     o.setdefault(d[:7] + '-01', []).append(v)
             return {d: sum(v) / len(v) for d, v in o.items()}
-        o = lambda sid: fred(sid, start='2025-01-01')  # noqa: E731
-        series('India', '91-day bill yield at auction, monthly average', monthly(lambda n, y: n == '91-day bill'), o('IR3TIB01INM156N'), 'OECD three-month rate, via FRED', 2, 0.15, 'pts', n=12)
-        series('India', 'About ten-year bond yield at auction, monthly average', monthly(lambda n, y: 9 <= y <= 11), o('INDIRLTLT01STM'), 'OECD ten-year yield, via FRED', 1, 0.2, 'pts', n=12, note='an auction is one day, the OECD figure a month')
+        series('India', '91-day bill yield at auction, monthly average', monthly(lambda n, y: n == '91-day bill'), S['RATE3M'], 'OECD three-month rate', 2, 0.15, 'pts', n=12)
+        series('India', 'About ten-year bond yield at auction, monthly average', monthly(lambda n, y: 9 <= y <= 11), S['Y10M'], 'OECD ten-year yield', 1, 0.2, 'pts', n=12, note='an auction is one day, the OECD figure a month')
     yield auctions
 
 
