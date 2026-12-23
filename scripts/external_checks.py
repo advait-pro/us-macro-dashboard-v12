@@ -98,12 +98,17 @@ def get(url, ua=None, timeout=90):
     if host in _down:
         raise C.SiteSkipped(f'{host} did not answer earlier in this run')
     if url not in _cache:
-        try:
-            _cache[url] = C.http_get(url, tries=1, timeout=min(timeout, 40 if 'gov' in host else 15), headers={'User-Agent': ua} if ua else {'User-Agent': 'Mozilla/5.0', 'Accept': '*/*'})
-        except (TimeoutError, OSError) as e:
-            if getattr(e, 'code', None) not in (400, 404):  # a missing page is not a dead site
-                _down.add(host)
-            raise
+        first = min(timeout, 40 if 'gov' in host else 15)
+        for wait in (first, 45):  # one slow answer is not a dead site: ask again, more patiently, before giving up on it
+            try:
+                _cache[url] = C.http_get(url, tries=1, timeout=wait, headers={'User-Agent': ua} if ua else {'User-Agent': 'Mozilla/5.0', 'Accept': '*/*'})
+                break
+            except (TimeoutError, OSError) as e:
+                if getattr(e, 'code', None) in (400, 404):  # a missing page is not a dead site
+                    raise
+                if wait != first:
+                    _down.add(host)
+                    raise
     return _cache[url]
 
 
