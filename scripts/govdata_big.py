@@ -46,7 +46,7 @@ def num(x):
 
 def ask(rid, want, offset=0, limit=PAGE, style='filters[{}]'):
     q = [('api-key', KEY), ('format', 'json'), ('offset', offset), ('limit', limit)] + [(style.format(k), v) for k, v in want.items()]
-    r = json.loads(C.http_get(f'{API}{rid}?{urllib.parse.urlencode(q)}', tries=2, timeout=45))
+    r = json.loads(C.http_get(f'{API}{rid}?{urllib.parse.urlencode(q)}', tries=2, timeout=30))
     if r.get('status') != 'ok' or 'records' not in r:
         raise ValueError(C.scrub(str(r.get('message') or r.get('error') or 'no records'))[:120])
     return r
@@ -273,8 +273,9 @@ def put(have, u, new):
     have.setdefault('at', {})[u] = new
 
 
-JOBS = [('prices', price_units, price_take, price_keep), ('grain', grain_units, grain_take, put), ('reservoirs', reservoir_units, reservoir_take, put),
-        ('jobs', job_units, job_take, put), ('services', service_units, service_take, service_keep)]
+# grain goes last: it is the slowest, and covers only what the Food Corporation holds itself, less than the official stock figures
+JOBS = [('prices', price_units, price_take, price_keep), ('jobs', job_units, job_take, put), ('reservoirs', reservoir_units, reservoir_take, put),
+        ('services', service_units, service_take, service_keep), ('grain', grain_units, grain_take, put)]
 
 
 def settled(name, u, n):
@@ -289,18 +290,20 @@ def refresh(budget=1200):
         return 'no DATA_GOV_IN_KEY: nothing read', []
     os.makedirs(OUT, exist_ok=True)
     t0, lines, bad = time.time(), [], []
-    for name, units, take, keep in JOBS:
+    for i_job, (name, units, take, keep) in enumerate(JOBS):
+        until = time.time() + max(0, t0 + budget - time.time()) / (len(JOBS) - i_job)  # an equal share of the time left, so that a slow one cannot use it all
+        C.HOST_FAILS.pop('api.data.gov.in', None)
         p = os.path.join(OUT, name + '.json')
         have = json.load(open(p)) if os.path.exists(p) else {'id': IDS[name], 'got': {}}
         todo, ok, fail, t1 = units(have), 0, [], time.time()
-        if name in KNOWN and time.time() - t0 < budget:
+        if name in KNOWN and time.time() < until:
             try:
                 learn(name)
             except Exception as e:
                 todo, fail = [], [(name, 'filter', C.scrub(str(e))[:140])]
 
         def go(u):
-            if time.time() - t0 > budget:
+            if time.time() > until:
                 return u, None, None
             try:
                 return u, take(u), None
@@ -308,7 +311,7 @@ def refresh(budget=1200):
                 return u, None, C.scrub(f'{type(e).__name__}: {e}')[:140]
         with cf.ThreadPoolExecutor(3) as ex:
             for i in range(0, len(todo), 24):
-                if time.time() - t0 > budget or C.HOST_FAILS.get('api.data.gov.in', 0) >= C.HOST_GIVE_UP:
+                if time.time() > until or C.HOST_FAILS.get('api.data.gov.in', 0) >= C.HOST_GIVE_UP:
                     break
                 for u, res, err in ex.map(go, todo[i:i + 24]):
                     if err:
