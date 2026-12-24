@@ -1,9 +1,9 @@
 {
-"generated": "2026-12-24T14:10+00:00",
+"generated": "2026-12-24T15:38+00:00",
 "counts": {
-"checked": 385,
+"checked": 388,
 "independent": 192,
-"published": 144,
+"published": 147,
 "recalculated": 49,
 "review": 0,
 "not_run": 0
@@ -2516,9 +2516,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 100.4082,
+"ours": 100.4094,
 "theirs": 100.0,
-"gap": 0.4082,
+"gap": 0.4094,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -3370,9 +3370,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.3496,
+"ours": 58.3484,
 "theirs": 58.72,
-"gap": -0.3704,
+"gap": -0.3716,
 "tol": 7.0464,
 "source": "EIA spot price",
 "level": 1,
@@ -3384,9 +3384,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.2402,
+"ours": 62.2378,
 "theirs": 63.7,
-"gap": -1.4598,
+"gap": -1.4622,
 "tol": 7.644,
 "source": "EIA spot price",
 "level": 1,
@@ -3412,9 +3412,9 @@
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 5910.0775,
+"ours": 5909.8894,
 "theirs": 5814.8569,
-"gap": 95.2206,
+"gap": 95.0325,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
@@ -5315,6 +5315,48 @@
 },
 {
 "area": "India",
+"name": "Reservoirs, share of capacity filled, 2016-10",
+"ours": 71.67,
+"theirs": 74,
+"gap": -2.33,
+"tol": 3,
+"source": "Central Water Commission bulletin, 29 September 2016",
+"level": 2,
+"status": "ok",
+"asof": "2016-10-01",
+"unit": "pts",
+"note": "a different day and list of reservoirs"
+},
+{
+"area": "India",
+"name": "Reservoirs, share of capacity filled, 2020-10",
+"ours": 88.51,
+"theirs": 86,
+"gap": 2.51,
+"tol": 3,
+"source": "Central Water Commission bulletin, 24 September 2020",
+"level": 2,
+"status": "ok",
+"asof": "2020-10-01",
+"unit": "pts",
+"note": "a different day and list of reservoirs"
+},
+{
+"area": "India",
+"name": "Reservoirs, share of capacity filled, 2024-06",
+"ours": 23.46,
+"theirs": 22,
+"gap": 1.46,
+"tol": 3,
+"source": "Central Water Commission bulletin, 13 June 2024",
+"level": 2,
+"status": "ok",
+"asof": "2024-06-01",
+"unit": "pts",
+"note": "a different day and list of reservoirs"
+},
+{
+"area": "India",
 "name": "Rural jobs scheme: days of work, districts add up",
 "ours": 3602.438,
 "theirs": 3633,
@@ -5414,6 +5456,11 @@
 ],
 "not_run": [],
 "uncovered": [
+[
+"India",
+"Reservoirs: level against usual, and by river basin",
+"the usual level is this site's own average, and the bulletins print basins on another list"
+],
 [
 "India",
 "Rural jobs scheme: wages per day, work by state, and years after 2023-24",

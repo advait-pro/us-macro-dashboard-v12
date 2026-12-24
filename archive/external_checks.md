@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-24T14:10+00:00 UTC. 385 numbers compared: 192 with an independent source, 144 with the publisher's own figure, 49 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-24T15:38+00:00 UTC. 388 numbers compared: 192 with an independent source, 147 with the publisher's own figure, 49 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -12,6 +12,7 @@ None.
 
 ## No outside figure exists
 
+- India: Reservoirs: level against usual, and by river basin. the usual level is this site's own average, and the bulletins print basins on another list
 - India: Rural jobs scheme: wages per day, work by state, and years after 2023-24. added up from the ministry's district file; its own totals are on a site that refuses automated downloads. National days, homes and people are checked up to 2023-24
 - India: Payroll additions, e-way bills, port cargo and AAA yields by month, bond issues, milk, fish, eggs, and food per person. copied from the Economic Survey, the only open source for them; four yearly editions are read against each other and the differences are the revisions
 - India: Rupee against 40 currencies. copied from the Economic Survey; the BIS index uses other partners and weights
@@ -237,7 +238,7 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.4082 | 100.0 | % of Fed rate | BRL 2026-06-25 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.4094 | 100.0 | % of Fed rate | BRL 2026-06-25 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7705.9426 | 7706.03 | points | 2026-09-23 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7358.5719 | 7358.22 | points | 2026-06-24 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6909.9457 | 6909.79 | points | 2025-12-23 | SP500 via FRED (index owner) | 2 | ok |
@@ -298,10 +299,10 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 122.4 | 126.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 73.6 | 145.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.3496 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.2402 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.3484 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.2378 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 5910.0775 | 5814.8569 | $/tonne | 2025-12-24 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 5909.8894 | 5814.8569 | $/tonne | 2025-12-24 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
@@ -437,6 +438,9 @@ None.
 | India | Bank deposits, states add up to India | 114298.52 | 114344.51 | ₹bn | 2018 | total row of the same table | 3 | ok |
 | India | Bank loans, states add up to India | 122544.72 | 122587.48 | ₹bn | 2022 | total row of the same table | 3 | ok |
 | India | Bank loans over deposits, by state | 0.0753 | 0 | pts | 2017 | Reserve Bank Handbook on Indian States | 2 | ok |
+| India | Reservoirs, share of capacity filled, 2016-10 | 71.67 | 74 | pts | 2016-10-01 | Central Water Commission bulletin, 29 September 2016 | 2 | ok |
+| India | Reservoirs, share of capacity filled, 2020-10 | 88.51 | 86 | pts | 2020-10-01 | Central Water Commission bulletin, 24 September 2020 | 2 | ok |
+| India | Reservoirs, share of capacity filled, 2024-06 | 23.46 | 22 | pts | 2024-06-01 | Central Water Commission bulletin, 13 June 2024 | 2 | ok |
 | India | Rural jobs scheme: days of work, districts add up | 3602.438 | 3633 | million | 2021 | Ministry of Rural Development, in the Economic Survey | 2 | ok |
 | India | Rural jobs scheme: days of work per home | 51.504 | 52.1 | days | 2023 | Ministry of Rural Development, in the Economic Survey | 2 | ok |
 | India | Rural jobs scheme: share of work done by women | 59.528 | 58.9 | pts | 2023 | Ministry of Rural Development, in the Economic Survey | 2 | ok |
