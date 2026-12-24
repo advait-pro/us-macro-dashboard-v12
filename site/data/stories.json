@@ -11042,6 +11042,362 @@
     }
    ],
    "sources": "Bureau of Economic Analysis (state output and income per person), State of Connecticut (UBS agreement of 2011), General Electric, and press reports of 2016 and 2019. Shares of US output are in the prices of the day. Changes in Connecticut's own output are after inflation."
+  },
+  {
+   "kind": "case",
+   "id": "paid-on-time-2020",
+   "tab": "banking",
+   "kicker": "Banking",
+   "title": "Twenty million people lost their jobs, and card bills were paid on time",
+   "dek": "In the spring of 2020 American banks put aside tens of billions of dollars for the loans that were about to go bad. It was the sensible thing to do. In every recession people lose their jobs and then stop paying their credit cards. This time they lost their jobs and paid their credit cards off.",
+   "from": "1991-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:UNRATE@2020-04|pct1}",
+     "label": "unemployment in April 2020"
+    },
+    {
+     "value": "{v:DRCCLACBS@2020-01|pct1} to {v:DRCCLACBS@2021-07|pct1}",
+     "label": "card debt at least 30 days late, early 2020 and summer 2021"
+    },
+    {
+     "value": "{max:DRCCLACBS@2008-01..2010-12|pct1}",
+     "label": "the worst of the recession before, in {maxd:DRCCLACBS@2008-01..2010-12|q}"
+    },
+    {
+     "value": "{max:DRCCLACBS@2022-01..2026-07|pct1}",
+     "label": "the peak once the help had ended, in {maxd:DRCCLACBS@2022-01..2026-07|q}"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The rule",
+     "body": [
+      "A credit card is one of the first things people stop paying. Nobody can take back the dinner. So when unemployment goes up, late payments follow. In the recession of 2008 unemployment reached {max:UNRATE@2008-01..2010-12|pct1}, and {max:DRCCLACBS@2008-01..2010-12|pct1} of all card debt at banks was more than a month late.",
+      "In April 2020 unemployment was {v:UNRATE@2020-04|pct1}. Bankers can do sums."
+     ],
+     "chart": {
+      "title": "Jobs lost, and cards unpaid",
+      "from": "1991-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "DRCCLACBS",
+        "name": "Card debt 30 days late or more, %",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-04",
+        "label": "The rule"
+       },
+       {
+        "at": "2020-04",
+        "label": "The exception"
+       }
+      ],
+      "caption": "In 2008 and 2009 the two lines climb together. In 2020 blue goes up like a rocket and orange goes down.",
+      "link": [
+       "#banking?s=cards",
+       "Banking: credit cards"
+      ]
+     }
+    },
+    {
+     "title": "A cheque and a pause",
+     "body": [
+      "Two things happened on a scale that nobody had seen before. The first was money. Congress sent out three rounds of cheques and, for a time, added $600 a week to unemployment pay. The personal saving rate went from {v:PSAVERT@2020-02|pct1} in February to {v:PSAVERT@2020-04|pct1} in April, the highest ever recorded. There was nowhere to spend it.",
+      "The second was permission. Lenders let people skip payments on mortgages, student loans, cars and cards without marking them as late. By May 2021 more than 70 million people had used this, on loans worth $2.3 trillion."
+     ],
+     "chart": {
+      "title": "Saving more, falling behind less",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "DRCCLACBS",
+        "name": "Card debt 30 days late or more, %",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "PSAVERT",
+        "name": "Personal saving rate",
+        "fmt": "pct0",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "First cheques"
+       },
+       {
+        "at": "2021-03",
+        "label": "Third cheques"
+       }
+      ],
+      "caption": "Each spike in the green line is a round of cheques. Orange reaches its lowest point a few months after the last one, and starts to rise when saving falls below its old level.",
+      "link": [
+       "#economy?s=consumer",
+       "Economy: consumer"
+      ]
+     }
+    },
+    {
+     "title": "What people did with the money",
+     "body": [
+      "The New York Fed asked. Of the first cheque people spent 29% by the end of June 2020. They saved 36%, and used 35% to pay off debt. The next two went much the same way. Politicians had called it a stimulus. A good part of it was used to stimulate Visa. Card balances fell from $927 billion at the end of 2019 to $770 billion in early 2021.",
+      "By the summer of 2021 only {v:DRCCLACBS@2021-07|pct2} of card debt was late, the least since these figures begin in 1991."
+     ],
+     "quote": "It turns out that a great many people who don't pay their debts would like to."
+    },
+    {
+     "title": "The bill arrives",
+     "body": [
+      "Then it ran out. The cheques stopped, prices rose, and by June 2022 people were saving {v:PSAVERT@2022-06|pct1} of their income, less than before the pandemic. Card balances passed their old record at the end of that year. The Fed raised rates, and the interest on a card goes up with them.",
+      "Late payments doubled, from {v:DRCCLACBS@2021-07|pct1} to {max:DRCCLACBS@2022-01..2026-07|pct1} by {maxd:DRCCLACBS@2022-01..2026-07|q}. That happened with unemployment at about {v:UNRATE@2024-04|pct0}. The old rule had been broken a second time, in the other direction."
+     ]
+    },
+    {
+     "title": "What it showed",
+     "body": [
+      "Some of the good behaviour was borrowed. Banks lent more freely in 2021 to people whose records looked clean, partly because nobody had been allowed to spoil them. When normal rules came back, so did the late payments.",
+      "But the main point stands. In 2009 people who lost their jobs were largely left to sort it out, and more than one dollar in fifteen of card debt was late. In 2020 they were given far more money. It cost trillions, and probably some of the inflation that followed. It is also good evidence in an old argument about whether people who fall behind are careless or short of cash. By {maxd:DRCCLACBS@2026-07..2026-07|q} the late share had come down to {v:DRCCLACBS@2026-07|pct1}, close to where it was before any of this began."
+     ],
+     "chart": {
+      "title": "Two recessions, two endings",
+      "from": "2006-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "DRCCLACBS",
+        "name": "Card debt 30 days late or more, %",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-04",
+        "label": "No cheques"
+       },
+       {
+        "at": "2021-07",
+        "label": "Cheques"
+       }
+      ],
+      "caption": "The low point of 2021 is less than a quarter of the peak of 2009. The rise afterwards stops at about half of it.",
+      "link": [
+       "#banking?s=cards",
+       "Banking: credit cards"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Many of the missing defaults were on pause",
+     "body": "Following loan records, the authors find that skipped payments allowed by lenders explain a significant part of why so few people defaulted. Most of the relief was required by law, and over half went to people with weaker credit records but above-average incomes.",
+     "cite": "Cherry, Jiang, Matvos, Piskorski and Seru (2021), *Government and Private Household Debt Relief during COVID-19*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "People at their limit borrow what they are given",
+     "body": "When a card company raises a limit, debt goes up at once, by about 10 to 14 cents for each extra dollar of room. The effect is largest for people who were already close to the old limit.",
+     "cite": "Gross and Souleles (2002), *Do Liquidity Constraints and Interest Rates Matter for Consumer Behavior? Evidence from Credit Card Data*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "Banks lend to those who don't need it",
+     "body": "Given a higher limit, people with poor credit scores borrow 59 cents of each extra dollar and people with the best scores almost nothing. Banks profit least from raising limits for the first group, so that is where they are least willing to do it.",
+     "cite": "Agarwal, Chomsisengphet, Mahoney and Stroebel (2018), *Do Banks Pass Through Credit Expansions to Consumers Who Want to Borrow?*, Quarterly Journal of Economics."
+    }
+   ],
+   "sources": "Federal Reserve (late payments on cards at commercial banks, by quarter), BLS (unemployment), BEA (saving rate), Federal Reserve Bank of New York (survey of October 2020, card balances), and the study by Cherry and others (skipped payments)."
+  },
+  {
+   "kind": "case",
+   "id": "productivity-nineties",
+   "tab": "economy",
+   "kicker": "Economy",
+   "title": "The inflation that didn't turn up",
+   "dek": "In 1996 unemployment was falling below the level at which, according to most economists, inflation takes off. The Federal Reserve's own staff expected it. Alan Greenspan, who was in charge, said he thought the figures were wrong. It is a dangerous thing for a central banker to say. He happened to be right.",
+   "from": "1990-01",
+   "to": "2005-12",
+   "stats": [
+    {
+     "value": "{v:UNRATE@1996-07|pct1} to {v:UNRATE@2000-04|pct1}",
+     "label": "unemployment, July 1996 and April 2000"
+    },
+    {
+     "value": "{v:CPILFESL:yoy@1996-07|pct1} to {v:CPILFESL:yoy@1999-12|pct1}",
+     "label": "inflation without food and energy, July 1996 and December 1999"
+    },
+    {
+     "value": "{pch:OPHNFB@1995-07..2001-01|spct0}",
+     "label": "output per hour of work, mid-1995 to the start of 2001"
+    },
+    {
+     "value": "{pch:OPHNFB@1990-01..1995-07|spct0}",
+     "label": "and in the five and a half years before that"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The speed limit",
+     "body": [
+      "Economists in the 1990s had a number in their heads. If unemployment went below it, employers would have to compete for workers, wages would rise and prices would follow. The Fed's staff put it at about 6%. Others said a little less. In July 1996 unemployment was {v:UNRATE@1996-07|pct1}.",
+      "So the Fed should raise rates. Several members of its committee said so in the summer of 1996. Two of its governors, Janet Yellen and Laurence Meyer, went to tell Greenspan that they couldn't stay with him much longer if he kept putting it off."
+     ],
+     "chart": {
+      "title": "Unemployment falls, and inflation doesn't rise",
+      "from": "1990-01",
+      "to": "2005-12",
+      "series": [
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "CPILFESL",
+        "name": "Consumer prices without food and energy, % over a year",
+        "fmt": "pct0",
+        "color": "var(--color-accent)",
+        "t": "yoy"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1996-09",
+        "label": "The Fed waits"
+       }
+      ],
+      "caption": "From 1992 to 2000 the blue line goes down year after year. By the book orange should turn up somewhere around 1996. It keeps drifting down until the end of 1999.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: jobs"
+      ]
+     }
+    },
+    {
+     "title": "A man who read footnotes",
+     "body": [
+      "Greenspan had spent his career with industrial statistics, which he is said to have read in the bath. Something didn't add up. Profits were good, wages were rising a little and prices weren't. That could happen only if each worker was producing more. But the official figures for output per hour showed nothing much. As the economist Robert Solow had put it in 1987, you could see the computer age everywhere but in the productivity statistics.",
+      "In September 1996 he told the committee that he believed the figures were missing it. Companies had been buying computers for years. Perhaps they had finally worked out what to do with them. He persuaded the others to leave the rate at 5.25%. Until the middle of 1999 the Fed raised it only once, by a quarter of a point, and it cut it in 1998 when there was a crisis abroad."
+     ],
+     "quote": "American workers were getting more done every hour. The people counting them had fallen behind."
+    },
+    {
+     "title": "There it was",
+     "body": [
+      "Revised figures later found what he had guessed. Output per hour grew {pch:OPHNFB@1995-07..2001-01|pct0} between the summer of 1995 and the start of 2001, against {pch:OPHNFB@1990-01..1995-07|pct0} in the five and a half years before. When people produce more in an hour, a firm can pay them more without charging more.",
+      "It was a wonderful time to have a job. Unemployment was {v:UNRATE@2000-04|pct1} in April 2000, the lowest for thirty years."
+     ],
+     "chart": {
+      "title": "Output per hour of work",
+      "from": "1990-01",
+      "to": "2005-12",
+      "series": [
+       {
+        "id": "OPHNFB",
+        "name": "Output per hour, business outside farming, 2017 = 100",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1995-07",
+        "label": "Speeds up"
+       }
+      ],
+      "caption": "The line gets steeper in about 1996 and stays that way for the rest of the chart. At the time the early figures hardly showed it.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: jobs"
+      ]
+     }
+    },
+    {
+     "title": "Luck helped",
+     "body": [
+      "He was also lucky. Oil fell from {v:DCOILWTICO@1996-12|usd0} a barrel at the end of 1996 to {v:DCOILWTICO@1998-12|usd0} at the end of 1998. Asia's crisis made imports cheap. Health insurance had stopped getting dearer for a while. Take those away and the story might have ended sooner.",
+      "And there was a bill. Low inflation and easy confidence are good for share prices too. The S&P 500 went from {v:SPX@1996-07|num0} in July 1996 to {v:SPX@2000-03|num0} in March 2000. Greenspan worried about that aloud in December 1996, with a phrase about irrational exuberance, and then on the whole let it be."
+     ],
+     "chart": {
+      "title": "The Fed waits, and shares don't",
+      "from": "1993-01",
+      "to": "2002-12",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed's overnight rate",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "SPX",
+        "name": "S&P 500",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "1996-09",
+        "label": "The Fed waits"
+       },
+       {
+        "at": "2000-03",
+        "label": "Share peak"
+       }
+      ],
+      "caption": "From 1996 to the middle of 1999 blue moves less than a point either way, and orange more than doubles. The rises that mattered came in 1999 and 2000.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "Everybody's favourite precedent",
+     "body": [
+      "Whenever a new machine arrives, someone recalls 1996 and says that the central bank should relax. It is a good story, and it is one case. Faster productivity can't be seen while it is happening. Greenspan inferred it from evidence that others read differently, and if he had been wrong we would tell the story as a warning.",
+      "It also didn't last. Between the summer of 2010 and the start of 2016 output per hour grew {pch:OPHNFB@2010-07..2016-01|pct0}. There were a great many more computers by then."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A new machine takes decades to pay",
+     "body": "Electric power stations opened in the 1880s, and factories got little out of them for about forty years, until they were rebuilt around the motor. The author suggested in 1990 that computers would go the same way.",
+     "cite": "David (1990), *The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox*, American Economic Review."
+    },
+    {
+     "title": "Pay follows productivity late",
+     "body": "Workers' idea of a fair raise adjusts slowly. When productivity speeds up, wages lag behind for a while, and unemployment can be lower without pushing prices up. In American data this explains the good years after 1995.",
+     "cite": "Ball and Moffitt (2001), *Productivity Growth and the Phillips Curve*, NBER Working Paper 8421."
+    },
+    {
+     "title": "Computers did it first, and other things later",
+     "body": "Looking back over many studies, the authors find that information technology was central to the speed-up of the middle 1990s. After the crash of 2000 it mattered less, although productivity went on growing.",
+     "cite": "Jorgenson, Ho and Stiroh (2008), *A Retrospective Look at the U.S. Productivity Growth Resurgence*, Journal of Economic Perspectives."
+    }
+   ],
+   "sources": "BLS (unemployment, consumer prices and output per hour), Federal Reserve (overnight rate), EIA (oil), S&P Dow Jones Indices, the minutes and transcripts of the Fed's meetings in 1996, and later accounts by the Federal Reserve Banks of St. Louis and Richmond."
   }
  ]
 }
