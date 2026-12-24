@@ -1038,6 +1038,20 @@ def india():
             series('India', name, Y[k], N[line], 'statistics ministry, national accounts', 1, 0.02, '₹bn', n=3, rel=True)
     yield household_wealth
 
+    def sector_growth():
+        G, out, tot = u['gva'], {}, {}
+        W, y1 = G['weight'], max(G['weight']['TOTAL'])
+        for k in W:
+            v = sorted(G['index'][k].items())
+            for i in range(7, len(v)):
+                g = (sum(x for _, x in v[i - 3:i + 1]) / sum(x for _, x in v[i - 7:i - 3]) - 1) * 100
+                if k == 'TOTAL':
+                    tot[v[i][0]] = g
+                else:
+                    out[v[i][0]] = out.get(v[i][0], 0) + W[k][y1] / 100 * g
+        series('India', 'Growth added by each sector, summed', out, tot, 'Ministry of Statistics, growth of the whole economy', 3, 0.2, 'pts', n=4)
+    yield sector_growth
+
     def energy():
         D, M = J('in_energy.json'), 'Ministry of Statistics, its published total'
         E, P = D['years'], D['printed']
