@@ -11398,6 +11398,387 @@
     }
    ],
    "sources": "BLS (unemployment, consumer prices and output per hour), Federal Reserve (overnight rate), EIA (oil), S&P Dow Jones Indices, the minutes and transcripts of the Fed's meetings in 1996, and later accounts by the Federal Reserve Banks of St. Louis and Richmond."
+  },
+  {
+   "kind": "case",
+   "id": "debt-doubled-interest-didnt",
+   "tab": "fiscal",
+   "kicker": "Fiscal",
+   "title": "America doubled its debt, and the interest bill hardly moved",
+   "dek": "Between 2007 and 2015 the federal government borrowed as much again as it had in its whole history. You would expect it to notice when the interest came due. It paid almost the same as before. A lot of clever people drew conclusions from this. Then the other half of the sum changed.",
+   "from": "2000-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{pch:GFDEBTN@2007-10..2015-10|spct0}",
+     "label": "federal debt, end of 2007 to end of 2015"
+    },
+    {
+     "value": "{pch:A091RC1Q027SBEA@2007-10..2015-10|spct0}",
+     "label": "yearly interest payments over the same eight years"
+    },
+    {
+     "value": "{v:DGS10@2007-06|pct1} to {v:DGS10@2012-07|pct1}",
+     "label": "yield on ten-year Treasuries, June 2007 and July 2012"
+    },
+    {
+     "value": "{pch:A091RC1Q027SBEA@2020-10..2026-07|spct0}",
+     "label": "interest payments since the end of 2020, against {pch:GFDEBTN@2020-10..2026-07|spct0} for the debt"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A sum with two halves",
+     "body": [
+      "What a borrower pays depends on how much is owed and on the rate. Most arguments about the national debt mention only the first. It is the bigger number and it sounds frightening.",
+      "At the end of 2007 the debt was {v:GFDEBTN@2007-10|tm1}. By the end of 2015, after a financial crisis and a long, slow recovery, it was {v:GFDEBTN@2015-10|tm1}. Interest payments went from ${v:A091RC1Q027SBEA@2007-10|num0} billion a year to ${v:A091RC1Q027SBEA@2015-10|num0} billion."
+     ],
+     "chart": {
+      "title": "Twice the debt, for the same money",
+      "from": "2005-01",
+      "to": "2015-12",
+      "series": [
+       {
+        "id": "GFDEBTN",
+        "name": "Federal debt, end of 2007 = 100",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 1.0835208185523036e-05
+       },
+       {
+        "id": "A091RC1Q027SBEA",
+        "name": "Interest paid in a year, end of 2007 = 100",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.2416480396302785
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-09",
+        "label": "Lehman fails"
+       }
+      ],
+      "caption": "Both lines pass through 100 at the end of 2007. Eight years later blue is above 200, and orange is still close to 100.",
+      "link": [
+       "#fiscal?s=debt",
+       "Fiscal: debt"
+      ]
+     }
+    },
+    {
+     "title": "The other half",
+     "body": [
+      "Rates had collapsed. The Fed cut its own rate to nearly zero in December 2008 and left it there for seven years. It bought bonds. Inflation was low, savers all over the world were nervous, and Treasuries were what they bought. In June 2007 the government paid {v:DGS10@2007-06|pct1} to borrow for ten years. In July 2012 it paid {v:DGS10@2012-07|pct1}. For three months it paid {v:DGS3MO@2012-07|pct2}.",
+      "Government debt is never really paid off. Old bonds come due and are replaced with new ones. So every year a slice of the debt that had been borrowed at 4% or 5% was borrowed again at 2%. New debt pushed the bill up, and cheap replacements pulled it down. For eight years they more or less cancelled out."
+     ],
+     "chart": {
+      "title": "What the government pays to borrow",
+      "from": "2000-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "DGS10",
+        "name": "Ten years",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DGS3MO",
+        "name": "Three months",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-12",
+        "label": "Fed near zero"
+       },
+       {
+        "at": "2022-03",
+        "label": "Fed starts to raise"
+       }
+      ],
+      "caption": "From 2009 to 2015 the blue line lies on the floor. In 2023 both lines are back where they were before the crisis, on a debt more than three times the size.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "Is debt free, then?",
+     "body": [
+      "By 2019 this had become a serious question. In January that year Olivier Blanchard, who had been chief economist at the International Monetary Fund, told a room full of economists that American interest rates had usually been lower than the growth rate of the economy. When that is true a country can borrow, roll the debt over, and watch it shrink next to its income without ever raising taxes. He took care to say that he wasn't arguing for more debt. It wasn't the part that people quoted.",
+      "Then came the pandemic. At the end of 2020 the debt was {v:GFDEBTN@2020-10|tm1}, and interest payments, at ${v:A091RC1Q027SBEA@2020-10|num0} billion a year, were lower than they had been a year before."
+     ],
+     "quote": "Cheap debt has the same small print as a cheap mortgage. The rate may change."
+    },
+    {
+     "title": "The rate changed",
+     "body": [
+      "Inflation arrived in 2021 and the Fed began raising rates in March 2022. By {maxd:DGS10@2023-01..2023-12} the ten-year yield was {max:DGS10@2023-01..2023-12|pct1}, and three-month bills cost more than that.",
+      "The machine that had pulled the bill down now ran backwards. Bonds sold at 1% or 2% came due and had to be replaced at 4% or 5%, and there was a new deficit to pay for as well. Interest payments passed a trillion dollars a year in {mind:A091RC1Q027SBEA@2023-10..2024-01|q}. In 2024 the government spent more on interest than on defence. By {maxd:A091RC1Q027SBEA@2026-07..2026-07|q} the bill was {v:A091RC1Q027SBEA@2026-07|tb1}."
+     ],
+     "chart": {
+      "title": "The bill arrives",
+      "from": "2015-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "GFDEBTN",
+        "name": "Federal debt, end of 2020 = 100",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 3.6038895771116683e-06
+       },
+       {
+        "id": "A091RC1Q027SBEA",
+        "name": "Interest paid in a year, end of 2020 = 100",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.19353178082138758
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-10",
+        "label": "Pandemic debt"
+       },
+       {
+        "at": "2022-03",
+        "label": "Rates rise"
+       }
+      ],
+      "caption": "Both lines pass through 100 at the end of 2020. In 2020 itself blue jumps and orange falls. From 2022 blue goes on much as before, and it is orange that takes off.",
+      "link": [
+       "#fiscal?s=debt",
+       "Fiscal: debt"
+      ]
+     }
+    },
+    {
+     "title": "What it showed",
+     "body": [
+      "Neither side had it quite right. People who said that doubling the debt would ruin the country in 2010 waited more than ten years for the bill. People who said that debt was nearly free were describing the rate of the day.",
+      "The size of the debt is decided by Congress. The rate isn't decided by anybody in particular: it depends on inflation, on the Fed, and on how much savers want something safe. A large debt is a bet on that second number. In the 2010s the bet paid. It would be unwise to call it a plan."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It matters whether rates are below growth",
+     "body": "When safe interest rates stay below the growth rate, a government can roll its debt over and may never need to raise taxes for it. In American history that has been more common than the reverse. The author adds that it is not an argument for more debt.",
+     "cite": "Blanchard (2019), *Public Debt and Low Interest Rates*, American Economic Review."
+    },
+    {
+     "title": "More debt does push rates up a little",
+     "body": "Using thirty years of official budget forecasts, the author finds that long-term rates rise by about 0.03 to 0.04 points for each extra point of expected debt relative to GDP. That is small enough to be hidden for years by everything else that moves rates.",
+     "cite": "Laubach (2009), *New Evidence on the Interest Rate Effects of Budget Deficits and Debt*, Journal of the European Economic Association."
+    },
+    {
+     "title": "Short debt is cheaper and riskier",
+     "body": "Investors pay extra for very short, very safe government paper, which tempts a treasury to borrow short. The price is that the debt must be renewed more often, at whatever rate applies on the day.",
+     "cite": "Greenwood, Hanson and Stein (2015), *A Comparative-Advantage Approach to Government Debt Maturity*, Journal of Finance."
+    }
+   ],
+   "sources": "BEA (federal interest payments in the national accounts, at a yearly rate), Treasury (debt and yields), Federal Reserve, Congressional Budget Office and Council on Foreign Relations (interest and defence in 2024). The budget's own figure for net interest is lower than the one here, because it leaves out what one part of the government pays another."
+  },
+  {
+   "kind": "case",
+   "id": "gulf-war-oil-1991",
+   "tab": "oilgas",
+   "kicker": "Oil & Gas",
+   "title": "The bombs fell on Baghdad, and the price of oil fell by a third",
+   "dek": "In January 1991 everybody who traded oil knew what would happen when the war began. The price would go to $50, perhaps more. The war began. By the end of the next day oil had had the biggest one-day fall anyone had seen. The market had spent five months paying for a disaster and was asking for its money back.",
+   "from": "1990-01",
+   "to": "1991-12",
+   "stats": [
+    {
+     "value": "{v:DCOILWTICO@1990-07|usd0} to {v:DCOILWTICO@1990-10|usd0}",
+     "label": "a barrel of oil, July and October 1990 (monthly averages)"
+    },
+    {
+     "value": "{v:DCOILWTICO@1991-02|usd0}",
+     "label": "a barrel in February 1991, with the war still on"
+    },
+    {
+     "value": "{v:UMCSENT@1990-07|num0} to {v:UMCSENT@1990-10|num0}",
+     "label": "consumer confidence, July and October 1990"
+    },
+    {
+     "value": "{pch:EIA_CRUDE_IMP@1990-07..1990-10|spct0}",
+     "label": "America's crude oil imports over the same months"
+    }
+   ],
+   "sections": [
+    {
+     "title": "August",
+     "body": [
+      "On August 2, 1990, Iraq invaded Kuwait. Within days the world had stopped buying oil from either. About 4.3 million barrels a day went missing, roughly 8% of the world's supply. Iraq's army was now next door to Saudi Arabia, which had the largest fields of all.",
+      "Oil had averaged {v:DCOILWTICO@1990-07|usd0} a barrel in July. In October it averaged {v:DCOILWTICO@1990-10|usd0}."
+     ],
+     "chart": {
+      "title": "Up in August, down in January",
+      "from": "1990-01",
+      "to": "1991-12",
+      "series": [
+       {
+        "id": "DCOILWTICO",
+        "name": "US crude oil, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1990-08",
+        "label": "Iraq invades Kuwait"
+       },
+       {
+        "at": "1991-01",
+        "label": "War begins"
+       }
+      ],
+      "caption": "The price peaks in October, three months before the first bomb. By February, the only full month of the war, it is most of the way back.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: oil and gas prices"
+      ]
+     }
+    },
+    {
+     "title": "Where was the shortage?",
+     "body": [
+      "It was hard to find one. Other producers had wells standing idle, and they opened them. Saudi Arabia raised its capacity from about 5.5 to 8.5 million barrels a day between August and December. By the end of the year most of the missing oil had been replaced.",
+      "What people were paying for was the oil that might go missing next. If you run a refinery and think that Saudi Arabia may be on fire by Christmas, you fill every tank you own. So does everyone else. The price goes up as if there were a shortage, which there is, because the oil is in your tank."
+     ],
+     "chart": {
+      "title": "America buys less abroad",
+      "from": "1990-01",
+      "to": "1991-12",
+      "series": [
+       {
+        "id": "EIA_CRUDE_IMP",
+        "name": "US crude oil imports, thousand barrels a day",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1990-08",
+        "label": "Iraq invades Kuwait"
+       }
+      ],
+      "caption": "Imports fall by about a quarter between July and October. They stay low through the winter.",
+      "link": [
+       "#oilgas?s=trade",
+       "Oil and gas: trade"
+      ]
+     },
+     "quote": "They were paying in October for a fire that never started."
+    },
+    {
+     "title": "At the petrol station",
+     "body": [
+      "Fear costs the same as scarcity when you are filling a car. Petrol went from {v:GASREGW@1990-08|usd2} a gallon in August to {v:GASREGW@1990-12|usd2} in December. The University of Michigan's index of consumer confidence went from {v:UMCSENT@1990-07|num1} to {v:UMCSENT@1990-10|num1} in three months.",
+      "The economy was already in trouble. The recession is dated from July 1990, the month before the invasion, and banks had stopped lending freely. But a country that was slipping was now pushed as well."
+     ],
+     "chart": {
+      "title": "Dear oil and gloomy people",
+      "from": "1990-01",
+      "to": "1991-12",
+      "series": [
+       {
+        "id": "DCOILWTICO",
+        "name": "US crude oil, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "UMCSENT",
+        "name": "Consumer confidence",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "1990-08",
+        "label": "Iraq invades Kuwait"
+       },
+       {
+        "at": "1991-01",
+        "label": "War begins"
+       }
+      ],
+      "caption": "The two lines are close to mirror images. Confidence comes back in March 1991, when the war has been won and petrol is cheap again.",
+      "link": [
+       "#economy?s=consumer",
+       "Economy: consumer"
+      ]
+     }
+    },
+    {
+     "title": "January 17",
+     "body": [
+      "The air attack started on the evening of January 16 in Washington. In the first hours the price did jump. Then the reports came in. The Saudi fields hadn't been touched. Iraq's air force was hardly to be seen. Washington said that it would sell oil from its emergency reserve, and other rich countries said they would do the same.",
+      "At the close of trading on January 17 a barrel cost $21.44, down from about $32 the day before. Nothing had happened to the supply of oil. What had gone was the worst case, and a third of the price had been riding on it."
+     ]
+    },
+    {
+     "title": "It keeps happening",
+     "body": [
+      "Something similar happened in 2022. Oil was at {v:DCOILWTICO@2022-01|usd0} in January, Russia invaded Ukraine in February, and by June the price averaged {v:DCOILWTICO@2022-06|usd0}. In December it was {v:DCOILWTICO@2022-12|usd0}. Russia's oil had found other buyers, and the world economy was slowing.",
+      "It would be wrong to say that the fear was silly. In October 1990 nobody could know that the Saudi fields would be safe, and in the 1970s the supply really had been cut for longer. A price like that is insurance. It looks like a waste of money in every year when the house doesn't burn down."
+     ],
+     "chart": {
+      "title": "Another invasion, another hump",
+      "from": "2021-06",
+      "to": "2023-06",
+      "series": [
+       {
+        "id": "DCOILWTICO",
+        "name": "US crude oil, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-02",
+        "label": "Russia invades Ukraine"
+       }
+      ],
+      "caption": "Up for four months, then down for six. By the end of 2022 oil is cheaper than before the invasion.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: oil and gas prices"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Ask why the price went up",
+     "body": "A rise caused by lost supply, by a booming world economy or by fear of a future shortage looks the same on a chart. The author separates the three and finds that they have different effects on the economy.",
+     "cite": "Kilian (2009), *Not All Oil Price Shocks Are Alike: Disentangling Demand and Supply Shocks in the Crude Oil Market*, American Economic Review."
+    },
+    {
+     "title": "Look in the tanks",
+     "body": "Oil bought out of worry ends up in storage, so stocks show when fear is moving the price. The authors find that it mattered in episodes such as 1990. In the long climb from 2003 to 2008 they find no sign of it, only growing demand.",
+     "cite": "Kilian and Murphy (2014), *The Role of Inventories and Speculative Trading in the Global Market for Crude Oil*, Journal of Applied Econometrics."
+    },
+    {
+     "title": "Rises hurt more than falls help",
+     "body": "Dearer oil slows the economy more than cheaper oil speeds it up, and a rise that only undoes an earlier fall matters little. The damage seems to come from people and firms putting off spending on big things.",
+     "cite": "Hamilton (2003), *What Is an Oil Shock?*, Journal of Econometrics."
+    }
+   ],
+   "sources": "EIA (oil prices, petrol prices, imports, and the supply lost in 1990), University of Michigan (consumer confidence), NBER (recession dates), Oil & Gas Journal (prices on January 17, 1991, and Saudi output), and US Department of Energy (the emergency reserve)."
   }
  ]
 }

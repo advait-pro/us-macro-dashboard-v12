@@ -136,6 +136,7 @@ FRED = {
     'NCBEILQ027S': ('Market value of corporate equities', '$ millions', 'Federal Reserve Z.1'),
     'GFDEBTN': ('Federal debt, total public', '$ millions', 'Treasury'),
     'GFDEGDQ188S': ('Federal debt to GDP', '%', 'OMB / Federal Reserve Bank of St. Louis'),
+    'A091RC1Q027SBEA': ('Federal interest payments, annual rate', '$ billions', 'BEA'),
     'FYFSD': ('Federal surplus or deficit, fiscal year', '$ millions', 'OMB'),
     'FYFSGDA188S': ('Federal surplus or deficit to GDP', '%', 'OMB'),
     # Balance of payments (BEA international transactions, quarterly, $ millions, seasonally adjusted)
