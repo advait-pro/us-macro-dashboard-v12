@@ -1357,6 +1357,20 @@ def united_kingdom():
         series('UK', 'Electricity lost on the wires, share of output', {y: e['elec']['lost'] / gross[y] * 100 for y, e in E.items()}, wb('EG.ELC.LOSS.ZS', 'GBR'), 'World Bank (EG.ELC.LOSS.ZS)', 1, 0.6, '% of output', n=6)
     yield energy
 
+    def industry_growth():
+        W, ix, out, tot = u['gva']['weight'], u['gva']['index'], {}, {}
+        y1 = max(W['TOTAL'])
+        for k in W:
+            v = sorted(ix[k].items())
+            for i in range(7, len(v)):
+                g = (sum(x for _, x in v[i - 3:i + 1]) / sum(x for _, x in v[i - 7:i - 3]) - 1) * 100
+                if k == 'TOTAL':
+                    tot[v[i][0]] = g
+                else:
+                    out[v[i][0]] = out.get(v[i][0], 0) + W[k][y1] / 1000 * g
+        series('UK', 'Growth added by each industry, summed', out, tot, 'ONS, growth of all industries together', 3, 0.2, 'pts', n=4)
+    yield industry_growth
+
     def oilgas():
         D = J('uk_oilgas.json')
         O = {k: dict(map(tuple, v)) for k, v in D['series'].items()}
