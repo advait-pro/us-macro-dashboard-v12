@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-24T01:06+00:00 UTC. 360 numbers compared: 186 with an independent source, 133 with the publisher's own figure, 41 recalculated. 1 outside tolerance, 0 not run.
+Run 2026-12-24T01:58+00:00 UTC. 370 numbers compared: 191 with an independent source, 135 with the publisher's own figure, 44 recalculated. 1 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -12,6 +12,8 @@ None.
 
 ## No outside figure exists
 
+- India: Payroll additions, e-way bills, port cargo and AAA yields by month, bond issues, milk, fish, eggs, and food per person. copied from the Economic Survey, the only open source for them; four yearly editions are read against each other and the differences are the revisions
+- India: Rupee against 40 currencies. copied from the Economic Survey; the BIS index uses other partners and weights
 - Commodities: Stocks against usual, price against five years, and the link between them. the comparison is this site's own. The stocks, use and prices that go into it are checked
 - Commodities: Years of oil, gas, coal and metal reserves. one USGS or EIA figure divided by another; they print neither the ratio nor a second estimate
 - Transport: Ships through chokepoints, weekly and four-week averages. sums of IMF PortWatch daily counts; no other free source counts the same ships. The sums are checked against PortWatch's own totals
@@ -295,8 +297,8 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 122.4 | 126.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 73.6 | 145.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.3795 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.3781 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.3818 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.3811 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5899.9384 | 5814.8569 | $/tonne | 2025-12-23 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
@@ -414,5 +416,15 @@ None.
 | India | Share of electricity from nuclear | 3.1071 | 2.7254 | pts | 2024 | International Energy Agency, via the World Bank | 1 | ok |
 | India | Share of electricity from hydropower | 10.7107 | 9.5458 | pts | 2022 | International Energy Agency, via the World Bank | 1 | ok |
 | India | Mudra loans, sizes add up | 3117.55 | 3117.54 | ₹bn | 2020-10-01 | total of the same table | 3 | ok |
+| India | Real growth since 1960, before the new base | -0.0552 | -0.0553 | pts | 1966 | the same accounts, via the World Bank | 1 | ok |
+| India | Fixed investment, share of GDP since 1960 | 15.5371 | 15.5362 | pts | 1970 | the same accounts, via the World Bank | 1 | ok |
+| India | Exports, share of GDP since 1960 | 6.3831 | 6.3832 | pts | 1977 | the same accounts, via the World Bank | 1 | ok |
+| India | Imports, share of GDP since 1960 | 6.647 | 6.6469 | pts | 1975 | the same accounts, via the World Bank | 1 | ok |
+| India | Reserves at the end of March, Economic Survey | 141.514 | 141.51 | $bn | 2004 | Reserve Bank weekly and monthly tables | 2 | ok |
+| India | Power stations by type add up | 66.0 | 66.1 | GW | 1990 | total column of the same table | 3 | ok |
+| India | Shares sold by listed companies, types add up | 681.06 | 681.05 | ₹bn | 2012 | total column of the same table | 3 | ok |
+| India | Saving by households, companies and government adds up | 11.8 | 11.9 | pts | 1968 | total column of the same table | 3 | ok |
+| India | Electricity made by power companies, Economic Survey | 1617.9 | 1617.7232 | TWh | 2022 | Central Electricity Authority | 2 | ok |
+| India | People who can read and write | 52.2 | 48.22 | pts | 1991 | UNESCO, via the World Bank, age 15 and over | 1 | ok |
 | India | 91-day bill yield at auction, monthly average | 5.7455 | 5.69 | pts | 2026-10-01 | OECD three-month rate | 2 | ok |
 | India | About ten-year bond yield at auction, monthly average | 6.4881 | 6.633 | pts | 2025-12-01 | OECD ten-year yield | 1 | ok |
