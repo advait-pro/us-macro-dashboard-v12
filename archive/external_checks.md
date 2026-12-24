@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-24T20:36+00:00 UTC. 424 numbers compared: 206 with an independent source, 156 with the publisher's own figure, 62 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-24T21:10+00:00 UTC. 429 numbers compared: 208 with an independent source, 158 with the publisher's own figure, 63 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -409,6 +409,11 @@ None.
 | India | Net interest margin of banks | 3.27 | 3.3 | pts | 2024-03-31 | Reserve Bank of India, published margin | 2 | ok |
 | India | Return on assets of banks | 0.063 | 0.15 | pts | 2020-03-31 | Reserve Bank of India, published ratio | 2 | ok |
 | India | Capital of banks, % of risk-weighted assets | 13.8 | 13.8 | pts | 2018-03-31 | Reserve Bank of India, its summary table | 1 | ok |
+| India | Household money and investments, sum of the kinds | 441313.53 | 441313.51 | ₹bn | 2024-06-01 | Reserve Bank of India, its published total | 2 | ok |
+| India | Household debts, sum of the lenders | 124189.35 | 124189.35 | ₹bn | 2024-06-01 | Reserve Bank of India, its published total | 2 | ok |
+| India | New financial saving less new debt, quarters added up | 13910.62 | 13910.63 | ₹bn | 2022 | Reserve Bank of India, its published year | 3 | ok |
+| India | New financial saving of households | 36018.39 | 35756.57 | ₹bn | 2023-24 | statistics ministry, national accounts | 1 | ok |
+| India | New debts of households | 19094.25 | 18790.0 | ₹bn | 2023-24 | statistics ministry, national accounts | 1 | ok |
 | India | Real GDP growth, by financial year | 9.6474 | 9.7 | pts | 2021 | IMF World Economic Outlook, same financial years | 1 | ok |
 | India | Consumer price inflation, yearly average | 2.07 | 2 | pts | 2025 | IMF World Economic Outlook, same financial years | 1 | ok |
 | India | Rupees per dollar, monthly average | 90.748 | 90.9025 | ₹ | 2026-01-01 | Federal Reserve H.10, via FRED | 1 | ok |
