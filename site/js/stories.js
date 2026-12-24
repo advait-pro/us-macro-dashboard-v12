@@ -213,7 +213,7 @@ export async function renderStories(root, view, params, setParam) {
     ...(story.kind === 'case' ? [] : [h('div', { class: 'story-head' }, h('h2', {}, story.title), h('p', { class: 'story-dek' }, fill(story.dek, hist, onMissing)))]),
     ctl, chips, h('div', { class: 'panel' }, legendBox, chartBox, linksBox),
     ...(story.kind === 'case' ? [] : [chaptersBox]),
-    note(`Shaded grey: recessions as dated by the NBER. ${story.kind === 'case' ? '' : "Shaded orange: the story's chapters. "}Every figure in the text is calculated from the charted data (monthly averages of daily series) when the page loads. You can add up to four more indicators from the list; they keep their own units. Sources: ${[...new Set(story.series.map((s) => hist.meta?.[s.id]?.s).filter(Boolean))].join('; ')}.${story.note ? ` ${story.note}` : ''}`));
+    note(`Shaded grey: recessions as dated by the NBER. ${story.kind === 'case' ? '' : "Shaded orange: the story's chapters. "}Figures in the text for the listed data series are calculated from that data (monthly averages of daily series) when the page loads. Facts from the public record, such as a company's announcement, are fixed${story.sources ? ' and come from the sources named above' : ''}. You can add up to four more indicators from the list; they keep their own units. Sources: ${[...new Set(story.series.map((s) => hist.meta?.[s.id]?.s).filter(Boolean))].join('; ')}.${story.note ? ` ${story.note}` : ''}`));
   draw();
 }
 
