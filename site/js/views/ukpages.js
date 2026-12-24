@@ -327,7 +327,7 @@ export const ukrates = { SUBS: [['yields', 'Yields and the curve'], ['history', 
   let u, cv;
   try { [u, cv] = await Promise.all([uk(), sub === 'yields' ? load('uk_curve.json') : null]); } catch (e) { root.append(viewHead(H, intro), failed('UK rates', e)); return; }
   if (!isCurrent()) return;
-  root.append(viewHead(H, intro));
+  root.append(viewHead(H, [intro, ' For the rate that neither speeds the economy up nor slows it down, see ', h('a', { href: '#markets?s=rstar' }, 'Neutral rate (r*)'), '.']));
   const s = (id, k = 1) => S(u, id, k);
   if (sub === 'yields') {
     root.append(panels(4, ...[['BANKRATE', 'Bank Rate'], ['SPOT2', '2-year gilt'], ['SPOT10', '10-year gilt'], ['SPOT30', '30-year gilt']].map(([id, n]) => { const p = s(id), b = last(p), a = at(p, b[0] - 30 * DAY); const d = a ? (b[1] - a[1]) * 100 : null; return readingCell({ label: n, value: P2(b[1]), delta: d, deltaText: d == null ? null : `${sg(d, 0, ' bp')} in a month`, when: fmt.date(b[0]) }); })));

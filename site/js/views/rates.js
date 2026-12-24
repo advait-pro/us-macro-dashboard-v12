@@ -14,7 +14,7 @@ export async function render(root, params, ctx) {
   const { setParam, sub } = ctx;
   const sink = document.createElement('div');
   const R = (id) => (sub === id ? root : sink);
-  root.append(viewHead('Rates and credit', 'The policy rate, the Treasury curve on any day since 2015, term spreads, real yields and corporate credit spreads.'));
+  root.append(viewHead('Rates and credit', ['The policy rate, the Treasury curve on any day since 2015, term spreads, real yields and corporate credit spreads.', ' For the rate that neither speeds the economy up nor slows it down, see ', h('a', { href: '#markets?s=rstar' }, 'Neutral rate (r*)'), '.']));
   let m;
   try { m = await load('macro.json'); } catch (e) { root.append(failed('Rates data', e)); return; }
 

@@ -457,7 +457,7 @@ export const inrates = { SUBS: [['yields', 'Yields and the curve'], ['history', 
   let u, cv, sv;
   try { [u, cv, sv] = await Promise.all([india(), sub === 'yields' ? load('in_curve.json') : null, sub === 'history' ? load('in_survey.json').catch(() => null) : null]); } catch (e) { root.append(viewHead(H, intro), failed('India rates', e)); return; }
   if (!isCurrent()) return;
-  root.append(viewHead(H, intro));
+  root.append(viewHead(H, [intro, ' For the rate that neither speeds the economy up nor slows it down, see ', h('a', { href: '#markets?s=rstar' }, 'Neutral rate (r*)'), '.']));
   const s = (id, k = 1) => S(u, id, k), repoM = monthlyOf(s('REPO'));
   if (sub === 'yields') {
     const cell = (n, p, f = fmt.month) => { const b = last(p), a = at(p, b[0] - 27 * DAY), d = a && a !== b ? (b[1] - a[1]) * 100 : null; return readingCell({ label: n, value: P2(b[1]), delta: d, deltaText: d == null ? null : `${sg(d, 0, ' bp')} on the month before`, when: f(b[0]) }); };
