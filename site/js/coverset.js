@@ -120,6 +120,7 @@ export const COVERSET = {
     rates: { title: ['What banks charge, ', 'and what they pay'], scene: 'bondladder', seed: 93, sub: 'Loan and savings rates against Bank Rate.' },
     quality: { title: ['Loans that ', 'will not come back'], scene: 'ledger', seed: 94, sub: 'Write-offs by type of loan, and money set aside for losses.' },
     profit: { title: ['What banks in the UK ', 'earn'], scene: 'banks', seed: 95, sub: 'Interest, fees, trading, costs, bad loans and profit.' },
+    households: { title: ['What UK households ', 'own and owe'], scene: 'skyline', seed: 101, sub: 'Homes, pensions, deposits, shares and debts.' },
   },
   'uk-liquidity': { _: { title: ['Money at the ', 'Bank of England'], scene: 'reservoir', seed: 38, sub: 'Bank reserves, what creates them, the money supply and sterling.' } },
   'in-economy': {

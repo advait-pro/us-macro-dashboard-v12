@@ -7,8 +7,9 @@ import { rangeControl, controls, C } from './common.js';
 import { chartGrid, combinePanel } from './grid.js';
 import { pct, gbn, tileRow } from './ukeconomy.js';
 import { sg } from './regions.js';
+import { wealth } from './ukwealth.js';
 
-export const SUBS = [['lending', 'Lending'], ['deposits', 'Deposits'], ['rates', 'What banks charge and pay'], ['quality', 'Bad debts'], ['profit', 'Profit']];
+export const SUBS = [['lending', 'Lending'], ['deposits', 'Deposits'], ['rates', 'What banks charge and pay'], ['quality', 'Bad debts'], ['profit', 'Profit'], ['households', 'Household wealth']];
 const BOE = 'Bank of England', P0 = pct(0), P1 = pct(1), P2 = pct(2), Y = 365 * 864e5;
 const line = (name, points, color = C.s1, more = {}) => ({ name, color, points, ...more });
 const chart = (title, src, freq, yFmt, series, more = {}) => ({ title, src, freq, yFmt, series, legend: series.length > 1, ...more });
@@ -21,6 +22,7 @@ const INTRO = {
   rates: 'What UK banks charge borrowers and pay savers, and how much of each change in Bank Rate reaches them.',
   quality: 'Loans that UK banks have given up collecting, by type of loan, in pounds and against what they lent.',
   profit: 'What banks in the UK earn from interest and fees, what they spend, what they lose on bad loans and what is left.',
+  households: 'What households in the UK own and owe: homes, pensions, deposits, shares and debts, and how much of their income they save.',
 };
 const INDUSTRY = [['IREAL', 'Real estate and business services'], ['IRETAIL', 'Wholesale and retail'], ['ITRANS', 'Transport, storage and communication'], ['IMANU', 'Manufacturing'], ['IPOWER', 'Electricity, gas and water'], ['IBUILD', 'Construction'],
   ['IHOTEL', 'Hotels and restaurants'], ['IHEALTH', 'Health and social work'], ['IAGRI', 'Farming, forestry and fishing'], ['IPUBLIC', 'Public administration and defence'], ['ILEISURE', 'Leisure and personal services'], ['IEDU', 'Education'], ['IMINE', 'Mining and quarrying']];
@@ -137,6 +139,7 @@ const PAGES = {
 };
 
 export async function render(root, params, { setParam, sub, isCurrent }) {
+  if (sub === 'households') { root.append(viewHead('Banking', INTRO[sub])); await wealth(root, params, setParam, isCurrent); return; }
   let D, u;
   try { [D, u] = await Promise.all([load('uk_banking.json'), load('uk.json')]); } catch (e) { root.append(viewHead('Banking', INTRO[sub]), failed('UK banking', e)); return; }
   if (!isCurrent()) return;

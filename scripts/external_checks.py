@@ -1252,6 +1252,18 @@ def united_kingdom():
         series('UK', 'Bank costs, staff plus other costs', total('YSTAFF', 'YOTHER'), total('YCOST'), boe, 1, 0.005, '£bn', n=5, rel=True)
     yield banking
 
+    def wealth():
+        W = {k: dict(map(tuple, v)) for k, v in J('uk_wealth.json')['series'].items()}
+        B = dict(map(tuple, J('uk_banking.json')['series']['LMORT']))
+        end = lambda q: f'{q[:5]}{int(q[5:7]) + 2:02d}-01'  # the last month of a quarter  # noqa: E731
+        series('UK', 'Mortgages owed by households, end of quarter', {q: v / 1000 for q, v in W['MORTGAGES'].items()}, {q: B[end(q)] / 1000 for q in W['MORTGAGES'] if end(q) in B}, 'Bank of England, mortgages', 3, 0.02, '£bn', n=8, rel=True)
+        gdp = [(d, v) for d, v in J('uk.json')['series']['GDPCASH']]
+        year = {gdp[i][0]: sum(v for _, v in gdp[i - 3:i + 1]) for i in range(3, len(gdp))}
+        series('UK', 'Household loans, share of GDP', {q: v / year[q] * 100 for q, v in W['LOANSNP'].items() if q in year}, fred('QGBHAM770A'), 'BIS via FRED (QGBHAM770A)', 2, 1.0, '% of GDP', n=8)
+        series('UK', 'Household net worth, sum of the parts', {y: (W['YPHYS'][y] + W['YFIN'][y] - W['YDEBTS'][y]) / 1000 for y in W['YNET']}, {y: v / 1000 for y, v in W['YNET'].items()}, 'its published total', 3, 0.001, '£bn', n=8, rel=True)
+        series('UK', 'Household money and investments, year end', {q[:4]: v / 1000 for q, v in W['FIN'].items() if q[5:7] == '10'}, {y[:4]: v / 1000 for y, v in W['YFIN'].items()}, 'National Balance Sheet, yearly', 3, 0.015, '£bn', n=8, rel=True)
+    yield wealth
+
     def oilgas():
         D = J('uk_oilgas.json')
         O = {k: dict(map(tuple, v)) for k, v in D['series'].items()}
