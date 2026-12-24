@@ -9966,6 +9966,364 @@
     }
    ],
    "sources": "EIA (Henry Hub spot price, marketed gas output, exports of liquefied gas in 2022 and 2025), Cheniere Energy (history of Sabine Pass). Prices are monthly averages."
+  },
+  {
+   "kind": "case",
+   "id": "visitors-2020",
+   "tab": "external",
+   "kicker": "Balance of payments",
+   "title": "The export that walks in through the airport",
+   "dek": "When a Brazilian family pays for a hotel in Orlando, America has exported something. When a student from Mumbai pays tuition in Ohio, America has exported a great deal. Nothing is loaded on a ship. In March 2020 the customers were told to stay at home, and one of the country's best exports all but stopped.",
+   "from": "1999-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:IEAXSTV@2019-10|bm0} to {v:IEAXSTV@2020-07|bm0}",
+     "label": "what foreign visitors spent in America, last quarter of 2019 and summer quarter of 2020"
+    },
+    {
+     "value": "{pch:IEAXSTV@2019-10..2020-07|spct0}",
+     "label": "the fall, in nine months"
+    },
+    {
+     "value": "{pch:IEAMSTV@2019-10..2020-04|spct0}",
+     "label": "fall in what Americans spent abroad, last quarter of 2019 to spring quarter of 2020"
+    },
+    {
+     "value": "{v:IEAXSTV@2026-07|bm0} and {v:IEAMSTV@2026-07|bm0}",
+     "label": "spent by visitors here and by Americans abroad, Q3 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A strange sort of export",
+     "body": [
+      "An export is anything a foreigner pays an American for. It doesn't have to leave the country. A visitor's hotel, meals, theme park ticket and car hire all count, and so do a foreign student's fees and rent and a foreign patient's operation. The statisticians call the whole thing travel.",
+      "It grew quietly for twenty years, from {v:IEAXSTV@1999-01|bm0} in the first quarter of 1999 to {v:IEAXSTV@2019-10|bm0} in the last quarter of 2019. In 2019 there were 79.4 million visits. Americans went abroad too, but they spent much less, {v:IEAMSTV@2019-10|bm0} in that quarter. In travel, America ran a surplus that it could only dream of in cars or clothes."
+     ],
+     "chart": {
+      "title": "Visitors to America, and Americans abroad",
+      "from": "1999-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "IEAXSTV",
+        "name": "Spent by foreign visitors in America, $ billion a quarter",
+        "fmt": "num0",
+        "color": "var(--color-ok)",
+        "scale": 0.001
+       },
+       {
+        "id": "IEAMSTV",
+        "name": "Spent by Americans abroad, $ billion a quarter",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2001-10",
+        "label": "September 11"
+       },
+       {
+        "at": "2020-04",
+        "label": "Covid"
+       }
+      ],
+      "caption": "For most of these years the green line is well above the orange one. Both collapse together in 2020. Look at where they are now.",
+      "link": [
+       "#external?s=bop",
+       "Balance of payments and trade"
+      ]
+     }
+    },
+    {
+     "title": "A rehearsal",
+     "body": [
+      "It had happened once before, on a smaller scale. After the attacks of September 2001, visitors' spending went from {v:IEAXSTV@2001-07|bm0} in the summer quarter to {v:IEAXSTV@2001-10|bm0} in the next one. It didn't get back to where it had been in the middle of 2000 until the end of 2006.",
+      "The travel industry blamed the new visa rules. Two economists later checked. The drop was largest among people from countries that needed no visa at all. Whatever was keeping them away, it wasn't mainly the paperwork."
+     ]
+    },
+    {
+     "title": "Everybody stays at home",
+     "body": [
+      "In March 2020 the government barred most travellers who had been in Europe, having already done the same for China. Other countries closed their doors to Americans. In the summer quarter foreign visitors spent {v:IEAXSTV@2020-07|bm0}. Much of what was left must have been students and other people who were already here.",
+      "You would expect this to wreck America's services surplus. It went from {v:IEABCS@2019-10|bm0} in the last quarter of 2019 to {v:IEABCS@2020-07|bm0} in the summer of 2020. That is a big fall, but nothing like the fall in visitors. The reason is that Americans had stopped spending abroad as well. In the spring quarter they spent {v:IEAMSTV@2020-04|bm0}, about a fifteenth of what they had spent six months earlier. Software, finance and film rights went on selling down the wire."
+     ],
+     "quote": "America lost its visitors and its tourists in the same month, and the trade figures only noticed half of it."
+    },
+    {
+     "title": "One door opens first",
+     "body": [
+      "The worst quarter for the surplus came a year later. By the summer of 2021 vaccinated Americans could holiday in Mexico and in much of Europe. Most Europeans still couldn't come here: the ban on 33 countries stayed until 8 November 2021. So Americans spent {v:IEAMSTV@2021-07|bm0} abroad while visitors spent {v:IEAXSTV@2021-07|bm0} here. The services surplus shrank to {v:IEABCS@2021-07|bm0}, the lowest since late 2011."
+     ],
+     "chart": {
+      "title": "America's surplus in services",
+      "from": "2015-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "IEABCS",
+        "name": "Services balance, $ billion a quarter",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Travel stops"
+       },
+       {
+        "at": "2021-07",
+        "label": "Low point"
+       }
+      ],
+      "caption": "The low point is in 2021, not 2020. By 2024 the surplus was back at its level of late 2019, and it is higher now. Travel isn't the reason.",
+      "link": [
+       "#external?s=bop",
+       "Balance of payments and trade"
+      ]
+     }
+    },
+    {
+     "title": "They came back. So did we.",
+     "body": [
+      "Visitors' spending passed its old record in early 2024 and reached {max:IEAXSTV@2023-01..2026-07|bm0} in {maxd:IEAXSTV@2023-01..2026-07|q}. It has drifted down since, to {v:IEAXSTV@2026-07|bm0} in the third quarter of 2026. That is before inflation, so in real terms it is well below 2019.",
+      "Americans didn't pause. They spent {v:IEAMSTV@2026-07|bm0} abroad in the same quarter, against {v:IEAMSTV@2019-07|bm0} in the summer of 2019. A surplus that seemed as permanent as the Grand Canyon has almost gone, and it wasn't the pandemic that finished it off. The visitors' money came back, if not quite all the visitors: there were 72.4 million visits in 2024. It is just that the hosts have taken to going out."
+     ],
+     "chart": {
+      "title": "Before, during and after",
+      "from": "2018-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "IEAXSTV",
+        "name": "Spent by foreign visitors in America, $ billion a quarter",
+        "fmt": "num0",
+        "color": "var(--color-ok)",
+        "scale": 0.001
+       },
+       {
+        "id": "IEAMSTV",
+        "name": "Spent by Americans abroad, $ billion a quarter",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-10",
+        "label": "Ban lifted"
+       }
+      ],
+      "caption": "The two lines leave 2019 far apart and arrive in 2026 almost touching. These are dollars of the day, so part of the rise in both is inflation.",
+      "link": [
+       "#external?s=bop",
+       "Balance of payments and trade"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Fear keeps visitors away more than forms do",
+     "body": "Comparing travellers who needed a visa after September 2001 with those who didn't, two economists find that tighter visa rules were not an important cause of the drop. Entries fell most among people who could come without one.",
+     "cite": "Neiman and Swagel (2009), *The Impact of Post-9/11 Visa Policies on Travel to the United States*, Journal of International Economics."
+    },
+    {
+     "title": "A foreign student pays part of somebody else's bill",
+     "body": "When states cut the money they gave to public research universities between 1996 and 2012, those universities took more students from abroad, who pay full fees. A cut of 10% went with about 16% more foreign students. Without them, the authors think that spending would have been cut further or local fees raised.",
+     "cite": "Bound, Braga, Khanna and Turner (2020), *A Passage to America: University Funding and International Students*, American Economic Journal: Economic Policy."
+    },
+    {
+     "title": "Tourism helps a place more than it helps the country",
+     "body": "Along Mexico's coast, places with better beaches drew more tourists, and gained jobs, people and even factories. For the country as a whole most of that gain in factories was cancelled out by losses in places without beaches.",
+     "cite": "Faber and Gaubert (2019), *Tourism and Economic Development: Evidence from Mexico's Coastline*, American Economic Review."
+    }
+   ],
+   "sources": "Bureau of Economic Analysis (travel exports and imports and the services balance, by quarter, seasonally adjusted, not adjusted for inflation), National Travel and Tourism Office (visits in 2019 and 2024), and press reports of November 2021. Travel leaves out air fares, which are counted under transport."
+  },
+  {
+   "kind": "case",
+   "id": "great-resignation",
+   "tab": "demographics",
+   "kicker": "People and work",
+   "title": "Everybody was quitting. Almost nobody stopped working.",
+   "dek": "In 2021 Americans walked out of their jobs in record numbers. There were essays about burnout, and about a generation that had looked at death and decided against spreadsheets. Meanwhile the share of people with a job was going up every season. Both things were true, and the explanation is less romantic than the essays.",
+   "from": "2000-12",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:JTSQUR@2021-11|pct1}",
+     "label": "of all workers quit in November 2021, a record matched the next April"
+    },
+    {
+     "value": "{v:JTSQUR@2009-08|pct1}",
+     "label": "quit in August 2009, the lowest month on record"
+    },
+    {
+     "value": "{v:LNS12300060@2020-12|pct1} to {v:LNS12300060@2022-12|pct1}",
+     "label": "people aged 25 to 54 with a job, December 2020 to December 2022"
+    },
+    {
+     "value": "{v:JTSQUR@2026-10|pct1}",
+     "label": "quit in October 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The professor's phrase",
+     "body": [
+      "In May 2021 a management professor in Texas, Anthony Klotz, told a reporter that “the great resignation is coming”. He thought people had been putting off leaving, and had used the pandemic to think about their lives. For a forecast it did very well. Over the year Americans quit more than 47 million times.",
+      "The phrase did even better than the forecast. A resignation sounds like an ending. Readers pictured people clearing their desks and going to live by a lake."
+     ],
+     "chart": {
+      "title": "How many workers quit each month",
+      "from": "2000-12",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "JTSQUR",
+        "name": "Quits, % of all workers",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-08",
+        "label": "Lowest"
+       },
+       {
+        "at": "2021-11",
+        "label": "Record"
+       }
+      ],
+      "caption": "People quit when times are good and stay put when they are frightened. The figures start in December 2000. The peak of 2021 and 2022 is the highest in them.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: jobs"
+      ]
+     }
+    },
+    {
+     "title": "Where did they all go?",
+     "body": [
+      "To work, mostly. In November 2021, when about 4.5 million people quit, employers took on 6.9 million. When Pew Research asked people who had left a job in 2021 what they were doing a few months later, 55% were working full time and 23% part time. Pew left out those who had retired.",
+      "The share of people aged 25 to 54 with a job went from {v:LNS12300060@2020-12|pct1} at the end of 2020 to {v:LNS12300060@2021-12|pct1} a year later, right through the year of the great resignation. By March 2023 it was {v:LNS12300060@2023-03|pct1}, higher than just before the pandemic."
+     ],
+     "chart": {
+      "title": "Quitting and working, together",
+      "from": "2019-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "JTSQUR",
+        "name": "Quits, % of all workers",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "LNS12300060",
+        "name": "People aged 25 to 54 with a job, %",
+        "fmt": "pct0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Lockdown"
+       },
+       {
+        "at": "2021-11",
+        "label": "Record quits"
+       }
+      ],
+      "caption": "If people had been leaving work, blue would fall as orange rises. They climb together.",
+      "link": [
+       "#demographics",
+       "Demographics"
+      ]
+     },
+     "quote": "It was called the Great Resignation. The Great Job Swap would have been more accurate and sold fewer magazines."
+    },
+    {
+     "title": "Why then?",
+     "body": [
+      "Because they could. There were {v:JTSJOL@2021-01|mb1} vacancies in January 2021 and {v:JTSJOL@2022-03|mb1} in March 2022. Every restaurant had a sign in the window. A cook who disliked the boss could cross the street and earn more by dinner time.",
+      "One person's exit is another's opening. Somebody leaves the warehouse for the office, and somebody leaves the café for the warehouse. Economists call it a vacancy chain, and in a good year the chains get long. In the Pew survey the reasons people gave were old ones: low pay, no prospects and not being respected."
+     ]
+    },
+    {
+     "title": "What it did to pay",
+     "body": [
+      "The Atlanta Fed follows the same people from one year to the next. Their typical raise went from {v:FRBATLWGT3MMAUMHWGO@2021-05|pct1} in May 2021 to {v:FRBATLWGT3MMAUMHWGO@2022-07|pct1} in July 2022, the largest in a record that goes back to 1997. The biggest gains went to the worst paid, which undid part of a forty-year trend.",
+      "It wasn't pure profit. In June 2022 prices were {v:CPIAUCSL:yoy@2022-06|pct1} higher than a year before, so the typical raise bought less than the old wage had. Swapping jobs was how many people kept up."
+     ],
+     "chart": {
+      "title": "Quits come first, and raises follow",
+      "from": "2001-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "JTSQUR",
+        "name": "Quits, % of all workers",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "FRBATLWGT3MMAUMHWGO",
+        "name": "Typical raise over a year, %",
+        "fmt": "pct0",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-11",
+        "label": "Record quits"
+       }
+      ],
+      "caption": "Raises peak more than half a year after quits do. The two have come down together since. That they move together doesn't show which moves the other.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: jobs"
+      ]
+     }
+    },
+    {
+     "title": "The part that was true",
+     "body": [
+      "Some people did leave for good. The share of everyone over 16 who is working or looking was {v:CIVPART@2020-02|pct1} in February 2020 and {v:CIVPART@2022-12|pct1} at the end of 2022. The missing were largely older people. Some had retired early, and many had simply reached the age for it.",
+      "Then it ended, without an essay. By 2024 the quits rate was back below its level of 2019, and in October 2026 it was {v:JTSQUR@2026-10|pct1}. Hardly anyone writes about people who would like to leave and don't. The typical raise is {v:FRBATLWGT3MMAUMHWGO@2026-11|pct1}, much what it was in 2019."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It happens in every fast recovery",
+     "body": "Older records from factories show waves of quitting in all the fast recoveries since the Second World War, some of them as large. This one stood out because of who took part: mainly young and less educated workers in the trades that the pandemic had hit hardest.",
+     "cite": "Hobijn (2022), *“Great Resignations” Are Common During Fast Recoveries*, FRBSF Economic Letter 2022-08."
+    },
+    {
+     "title": "When the worst paid can leave, their pay goes up",
+     "body": "After the pandemic wages rose fastest at the bottom, mainly for young workers without a degree who changed employer. The authors reckon that this undid about a third of the rise in the gap between high and low pay since 1980. It is a working paper.",
+     "cite": "Autor, Dube and McGrew (2023), *The Unexpected Compression: Competition at Work in the Low Wage Labor Market*, NBER Working Paper 31010."
+    },
+    {
+     "title": "Quitting is good news about the economy",
+     "body": "Many more people leave their jobs by choice when unemployment is low. A tight job market lets people who are unhappy in their work trade places, so on average people end up in jobs that they like better.",
+     "cite": "Akerlof, Rose and Yellen (1988), *Job Switching and Job Satisfaction in the U.S. Labor Market*, Brookings Papers on Economic Activity."
+    }
+   ],
+   "sources": "Bureau of Labor Statistics (quits, hires, vacancies, employment and prices), Federal Reserve Bank of Atlanta (Wage Growth Tracker, three-month average), Pew Research Center (survey of February 2022), Bloomberg Businessweek (May 2021)."
   }
  ]
 }

@@ -142,6 +142,8 @@ FRED = {
     'IEABC': ('Current account balance', '$ millions', 'BEA'),
     'IEABCG': ('Balance on goods', '$ millions', 'BEA'),
     'IEABCS': ('Balance on services', '$ millions', 'BEA'),
+    'IEAXSTV': ('Exports of services: travel, for all purposes including education', '$ millions', 'BEA'),
+    'IEAMSTV': ('Imports of services: travel, for all purposes including education', '$ millions', 'BEA'),
     'IEABCPI': ('Balance on primary income', '$ millions', 'BEA'),
     'IEABCSI': ('Balance on secondary income', '$ millions', 'BEA'),
     'IEABCP': ('Capital account balance', '$ millions', 'BEA'),
