@@ -11779,6 +11779,367 @@
     }
    ],
    "sources": "EIA (oil prices, petrol prices, imports, and the supply lost in 1990), University of Michigan (consumer confidence), NBER (recession dates), Oil & Gas Journal (prices on January 17, 1991, and Saudi output), and US Department of Energy (the emergency reserve)."
+  },
+  {
+   "kind": "case",
+   "id": "paid-to-owe",
+   "tab": "external",
+   "kicker": "External",
+   "title": "America owed the world trillions, and the world paid it for the trouble",
+   "dek": "Most people who owe more than they own have to pay interest. For at least a quarter of a century the United States was in debt to the rest of the world and collected money from it nearly every quarter all the same. Economists had a name for it, exorbitant privilege. At the end of 2023 the money began to flow the other way.",
+   "from": "1999-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{max:IEABCPI@1999-01..2023-12|bm0}",
+     "label": "most earned from abroad in one quarter, after paying foreigners, in {maxd:IEABCPI@1999-01..2023-12|q}"
+    },
+    {
+     "value": "{v:IEABCPI@2024-07|bm0}",
+     "label": "the same balance in the third quarter of 2024"
+    },
+    {
+     "value": "{v:DGS3MO@2021-01|pct1} to {v:DGS3MO@2024-01|pct1}",
+     "label": "what the Treasury paid to borrow for three months, January 2021 and January 2024"
+    },
+    {
+     "value": "{v:IEABC@2026-07|bm0}",
+     "label": "the whole current account in the third quarter of 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A debtor who gets paid",
+     "body": [
+      "Every year since the early 1980s, with one tiny exception, America has bought more from the world than it has sold. It pays for the difference with IOUs: Treasury bonds, company bonds, shares, office blocks. By the end of 2025 foreigners owned over $20 trillion more of America than Americans owned of everywhere else.",
+      "Then look at the income. Interest, dividends and profits flow both ways across the border. In the first quarter of 2018 Americans received {v:IEABCPI@2018-01|bm0} more than they paid out."
+     ],
+     "chart": {
+      "title": "Income from abroad, less income paid to foreigners",
+      "from": "1999-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "IEABCPI",
+        "name": "Balance, $ billions a quarter",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-10",
+        "label": "Below zero"
+       }
+      ],
+      "caption": "Above zero, America is being paid. The line rises for most of twenty years while the debt behind it grows, and drops below zero at the end of 2023.",
+      "link": [
+       "#external",
+       "Balance of payments and trade"
+      ]
+     }
+    },
+    {
+     "title": "How it was done",
+     "body": [
+      "It ran the business of a bank. Foreigners who buy America mostly want something safe, so they take Treasuries and other bonds that pay modest interest. Americans who invest abroad buy companies. They own factories in Ireland and shares in Japan, and those earn more, because they are riskier.",
+      "A bank does the same with your savings account and somebody's mortgage. The rest of the world was the depositor.",
+      "Some of it was bookkeeping. American firms in drugs and software like to report profits in countries with low taxes, and those profits count as income from abroad."
+     ],
+     "quote": "The world wanted a safe place to put its money and America charged for the parking."
+    },
+    {
+     "title": "Cheap money made it better",
+     "body": [
+      "After 2008 the Fed cut its rate to nearly nothing. The government's foreign lenders found that they had lent at almost no interest. In {mind:DGS3MO@2011-01..2015-12} a three-month Treasury bill paid {min:DGS3MO@2011-01..2015-12|pct2}. America's income from its factories abroad carried on.",
+      "The balance went from {v:IEABCPI@2007-01|bm0} in the first quarter of 2007 to {v:IEABCPI@2012-01|bm0} in the first quarter of 2012."
+     ]
+    },
+    {
+     "title": "The depositor asks for interest",
+     "body": [
+      "In 2022 and 2023 the Fed raised rates faster than at any time since the early 1980s. Three-month bills paid {v:DGS3MO@2021-01|pct1} at the start of 2021 and {v:DGS3MO@2024-01|pct1} three years later. By then foreigners held a great many of them. Americans were still earning more abroad than before, but the cost of the debt was rising faster.",
+      "In the last quarter of 2023 the balance was {v:IEABCPI@2023-10|bm0}. By the third quarter of 2026 it was {v:IEABCPI@2026-07|bm0}, and in the three years between only one quarter had been above zero."
+     ],
+     "chart": {
+      "title": "Rates go up, and the income goes away",
+      "from": "2015-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "IEABCPI",
+        "name": "Income balance, $ billions a quarter",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       },
+       {
+        "id": "DGS3MO",
+        "name": "Three-month Treasury bill, %",
+        "fmt": "pct0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-03",
+        "label": "Fed raises rates"
+       }
+      ],
+      "caption": "Blue goes from zero to above 5% in under two years. Orange was already sliding, and it crosses zero soon after.",
+      "link": [
+       "#external",
+       "Balance of payments and trade"
+      ]
+     }
+    },
+    {
+     "title": "Does it matter?",
+     "body": [
+      "Not very much by itself. Set beside the trade deficit the sums are small. The current account was {v:IEABC@2026-07|bm0} in the third quarter of 2026, and lost income made up {v:IEABCPI@2026-07|bm0a} of it.",
+      "But something useful has gone. For years people who worried about America's foreign debt were told that it cost nothing, which was true. It isn't true now. A country that pays its creditors out of new borrowing has a debt that grows by itself, slowly, whatever it does about trade. Rates may fall and the old arrangement may come back. It would be a mistake to think of it as a law of nature."
+     ],
+     "chart": {
+      "title": "The income was always the small part",
+      "from": "1999-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "IEABC",
+        "name": "Current account, $ billions a quarter",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       },
+       {
+        "id": "IEABCPI",
+        "name": "Income balance",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-10",
+        "label": "Income turns negative"
+       }
+      ],
+      "caption": "Orange used to fill in a little of the hole that blue shows. Now it makes the hole slightly deeper.",
+      "link": [
+       "#external",
+       "Balance of payments and trade"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "America turned from the world's banker into its investor",
+     "body": "Using market values since 1952, the authors find that America earned clearly more on what it owned abroad than it paid on what it owed, and that the gap grew after 1973. Part of it came from borrowing short and safe and investing long and risky.",
+     "cite": "Gourinchas and Rey (2007), *From World Banker to World Venture Capitalist: US External Adjustment and the Exorbitant Privilege*, in G7 Current Account Imbalances, University of Chicago Press."
+    },
+    {
+     "title": "The gap may have been smaller than it looked",
+     "body": "Working from monthly records of shares and bonds, these authors find that the difference in returns was far smaller than others had reported. Mismatched data had exaggerated it, and they doubt that America can count on it. The question isn't settled.",
+     "cite": "Curcuru, Dvorak and Warnock (2008), *Cross-Border Returns Differentials*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "The gain is small, and it turns into a loss in a crisis",
+     "body": "A later study goes through the holdings one security at a time. On shares and bonds America earned about half a point a year more than it paid. The gain is large in calm years and becomes a loss in a global crisis, as it would for an insurer.",
+     "cite": "Bertaut, Curcuru, Faia and Gourinchas (2024), *New Evidence on the US Excess Return on Foreign Portfolios*, IMF Working Paper."
+    }
+   ],
+   "sources": "BEA (international transactions by quarter and the international investment position), Treasury and Federal Reserve (interest rates). The income balance is what BEA calls the balance on primary income. It is seasonally adjusted and is revised every June."
+  },
+  {
+   "kind": "case",
+   "id": "fed-lost-its-rate",
+   "tab": "liquidity",
+   "kicker": "Liquidity",
+   "title": "For ten weeks in 2008 the Federal Reserve couldn't set its own interest rate",
+   "dek": "The Fed has one famous lever, the rate at which banks lend to each other overnight. In October 2008, in the middle of the worst panic in seventy years, it said the rate should be 1.5%. Over the month it averaged less than 1%. Nobody had disobeyed. The Fed had put so much money into the banks that the lever had come off in its hand.",
+   "from": "2008-01",
+   "to": "2016-12",
+   "stats": [
+    {
+     "value": "{v:FEDFUNDS@2008-08|pct2}",
+     "label": "the overnight rate in August 2008, exactly on target"
+    },
+    {
+     "value": "{v:FEDFUNDS@2008-11|pct2}",
+     "label": "the overnight rate in November 2008, with the target at 1%"
+    },
+    {
+     "value": "{v:WRESBAL@2008-08|bm0}",
+     "label": "money banks held at the Fed in August 2008"
+    },
+    {
+     "value": "{v:WRESBAL@2008-11|bm0}",
+     "label": "and in November"
+    }
+   ],
+   "sections": [
+    {
+     "title": "How the lever used to work",
+     "body": [
+      "Banks keep accounts at the Fed. Until 2008 those accounts paid nothing, so banks left as little in them as the rules allowed. In August 2008 it was {v:WRESBAL@2008-08|bm0} for the entire country. At the end of each day some banks were a little short and others had a little over, and they lent to one another until the morning.",
+      "Because there was so little to go round, the Fed could move the price by adding or removing a few billion dollars. It wanted 2%. It got {v:FEDFUNDS@2008-08|pct2}."
+     ]
+    },
+    {
+     "title": "Too much of a good thing",
+     "body": [
+      "Lehman Brothers failed on September 15. The Fed lent to banks, to dealers, to money funds, to foreign central banks, to an insurance company. Every dollar it lent ended up in somebody's account at the Fed. Its assets went from {v:WALCL@2008-08|bm0} in August to {v:WALCL@2008-11|tm1} in November.",
+      "It tried to mop up. The Treasury borrowed money it didn't need and left it at the Fed so that the banks wouldn't have it. That wasn't enough. By November banks had {v:WRESBAL@2008-11|bm0} in their accounts, more than fifty times as much as in the summer. When everybody has money over, nobody pays to borrow it."
+     ],
+     "chart": {
+      "title": "The flood",
+      "from": "2008-01",
+      "to": "2009-12",
+      "series": [
+       {
+        "id": "WALCL",
+        "name": "Everything the Fed owns, $ billions",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       },
+       {
+        "id": "WRESBAL",
+        "name": "Bank money at the Fed, $ billions",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-09",
+        "label": "Lehman fails"
+       }
+      ],
+      "caption": "Until September orange lies along the bottom, because there is almost nothing there to see.",
+      "link": [
+       "#liquidity",
+       "Liquidity"
+      ]
+     }
+    },
+    {
+     "title": "A target nobody could hit",
+     "body": [
+      "The Fed cut its target to 1.5% on October 8 and to 1% on October 29. The rate averaged {v:FEDFUNDS@2008-10|pct2} in October and {v:FEDFUNDS@2008-11|pct2} in November.",
+      "There was an answer on the shelf. If the Fed paid interest on those accounts, no bank would lend to another for less. Congress had agreed to that in 2006, to begin in 2011. The bank rescue law of October 2008 brought it forward by three years, and the Fed started on October 9. At first it paid three quarters of a point below its target. Two weeks later it was about a third of a point, and in November it was the target itself."
+     ],
+     "chart": {
+      "title": "The rate slips away",
+      "from": "2008-01",
+      "to": "2009-06",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Overnight rate between banks",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DGS3MO",
+        "name": "Three-month Treasury bill",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-09",
+        "label": "Lehman fails"
+       },
+       {
+        "at": "2008-12",
+        "label": "Target becomes 0 to 0.25%"
+       }
+      ],
+      "caption": "The target was 2% until October 8, 1.5% until October 29 and 1% until the middle of December. From October orange is below it every month.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     },
+     "quote": "A bank won't lend for less than it can earn by doing nothing. It took a while to see who wasn't a bank."
+    },
+    {
+     "title": "The hole in the floor",
+     "body": [
+      "It still didn't work. The rate stayed below what the Fed was paying. That should have been impossible.",
+      "The reason was a detail. Fannie Mae, Freddie Mac and the Federal Home Loan Banks also have accounts at the Fed, and by law those can't earn interest. They had spare cash every night and nowhere to put it. Banks took it off them at a price that suited the banks, handed it to the Fed and kept the difference.",
+      "In December the Fed stopped pretending. It gave up on a single number and announced a range from zero to a quarter of a point. The rate was already in it."
+     ]
+    },
+    {
+     "title": "A new lever",
+     "body": [
+      "The old way of doing things never came back. When the Fed was ready to raise rates in December 2015 there were still trillions of dollars in the banks. So it used two floors. It paid interest to banks, and it offered everyone else, money funds and Fannie Mae included, a place to leave cash overnight for a little less. The rate went from {v:FEDFUNDS@2015-11|pct2} in November to {v:FEDFUNDS@2016-01|pct2} in January, inside the new range.",
+      "It has worked more or less like that since. The Fed no longer makes money scarce in order to make it dear. It just says what it will pay."
+     ],
+     "chart": {
+      "title": "The second attempt",
+      "from": "2015-01",
+      "to": "2016-12",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Overnight rate between banks",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DFEDTARU",
+        "name": "Top of the Fed's range",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DFEDTARL",
+        "name": "Bottom of the Fed's range",
+        "fmt": "pct2",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2015-12",
+        "label": "First rise"
+       }
+      ],
+      "caption": "Orange moves up with the range and stays inside it. In 2008 it would have fallen through the bottom.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A central bank can have both",
+     "body": "If it pays its target rate on the money banks hold with it, a central bank can put in as much money as a crisis needs without losing control of the rate. The two decisions come apart. This was published in the very month that Lehman failed.",
+     "cite": "Keister, Martin and McAndrews (2008), *Divorcing Money from Monetary Policy*, Federal Reserve Bank of New York Economic Policy Review."
+    },
+    {
+     "title": "Those left out can break the floor",
+     "body": "Lenders that can't earn interest at the Fed will accept less from banks, and banks with bargaining power will offer less. The authors show that this explains why the rate traded below what the Fed was paying.",
+     "cite": "Bech and Klee (2011), *The Mechanics of a Graceful Exit: Interest on Reserves and Segmentation in the Federal Funds Market*, Journal of Monetary Economics."
+    },
+    {
+     "title": "Full accounts didn't mean that banks were hoarding",
+     "body": "The total in banks' accounts at the Fed is decided by what the Fed lends and buys. A bank that makes a loan only moves the money to another bank. So the pile said how much the Fed had done, and little about whether banks were willing to lend.",
+     "cite": "Keister and McAndrews (2009), *Why Are Banks Holding So Many Excess Reserves?*, Current Issues in Economics and Finance, Federal Reserve Bank of New York."
+    }
+   ],
+   "sources": "Federal Reserve (overnight rate, target range, bank reserves, balance sheet, and its announcements of October and November 2008), Treasury (bills and the Supplementary Financing Program). Figures are monthly averages."
   }
  ]
 }
