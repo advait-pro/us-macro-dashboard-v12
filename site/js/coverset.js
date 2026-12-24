@@ -189,9 +189,10 @@ export const COVERSET = {
     funds: { title: ['Savings move into ', 'mutual funds'], scene: 'vault', seed: 86, sub: 'Assets, flows and the fund houses taking in the money.' },
     places: { title: ['Where India ', 'saves and borrows'], scene: 'patchwork', seed: 90, sub: 'Bank deposits and loans in every state, and how they have grown.' },
   },
+  'in-energyflows': { _: { title: ['Where India\'s energy ', 'comes from and goes'], scene: 'power', seed: 104, sub: 'From coalfields, tankers and solar parks to factories, trucks and homes.' } },
   'in-liquidity': { _: { title: ['Money at the ', 'Reserve Bank'], scene: 'reservoir', seed: 79, sub: 'Cash parked by banks, what adds to it or drains it, reserves and the rupee.' } },
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
   'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-liquidity': 'UK · Liquidity',
   'de-economy': 'Germany · Economy',
-  'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-liquidity': 'India · Liquidity' };
+  'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-energyflows': 'India · Energy flows', 'in-liquidity': 'India · Liquidity' };

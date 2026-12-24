@@ -1038,6 +1038,17 @@ def india():
             series('India', name, Y[k], N[line], 'statistics ministry, national accounts', 1, 0.02, '₹bn', n=3, rel=True)
     yield household_wealth
 
+    def energy():
+        D, M = J('in_energy.json'), 'Ministry of Statistics, its published total'
+        E, P = D['years'], D['printed']
+        series('India', 'Energy supplied, sum of the fuels', {y: sum(f.get('supply', 0) for f in e.values()) for y, e in E.items()}, {y: p['supply'] for y, p in P.items()}, M, 3, 0.001, 'Mtoe', n=10, rel=True)
+        series('India', 'Energy used, sum of the fuels and users', {y: sum(f.get(k, 0) for f in e.values() for k in ('ind', 'tra', 'res', 'serv', 'farm', 'rest', 'raw')) for y, e in E.items()}, {y: p['final'] for y, p in P.items()}, M, 3, 0.001, 'Mtoe', n=10, rel=True)
+        tonnes = {f'{int(d[:4])}-{int(d[2:4]) + 1:02d}': v for d, v in u['series']['CRUDEIN']}
+        series('India', 'Crude oil imports', {y: e['oil']['crude'] / 1.023 for y, e in E.items() if 'crude' in e['oil']}, tonnes, 'Reserve Bank of India, crude oil imports in tonnes', 1, 0.02, 'Mt', n=6, rel=True)
+        cea = {f'{d[:4]}-{int(d[2:4]) + 1:02d}': v for d, v in J('in_gov.json')['series']['HYDRO']}
+        series('India', 'Hydropower', {y: e['hydro']['prod'] * 11.63 for y, e in E.items()}, cea, 'Central Electricity Authority, large hydro', 1, 0.02, 'TWh', n=4, rel=True)
+    yield energy
+
     def half(s):  # {half-year: sum}, full halves only
         out = {}
         for d, v in s.items():
