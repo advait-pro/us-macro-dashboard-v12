@@ -1,11 +1,11 @@
 {
-"generated": "2026-12-23T22:20+00:00",
+"generated": "2026-12-24T01:06+00:00",
 "counts": {
-"checked": 348,
-"independent": 181,
-"published": 131,
-"recalculated": 36,
-"review": 0,
+"checked": 360,
+"independent": 186,
+"published": 133,
+"recalculated": 41,
+"review": 1,
 "not_run": 0
 },
 "checks": [
@@ -2516,16 +2516,16 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 100.9334,
+"ours": 102.4322,
 "theirs": 100.0,
-"gap": 0.9334,
+"gap": 2.4322,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
-"status": "ok",
-"asof": "BRL 2025-12-23",
+"status": "REVIEW",
+"asof": "KRW 2025-12-24",
 "unit": "% of Fed rate",
-"note": "close against noon rate; worst of 51 dates to ZAR 2026-09-23"
+"note": "close against noon rate; worst of 51 dates to ZAR 2026-09-24"
 },
 {
 "area": "Global markets",
@@ -2539,7 +2539,7 @@
 "status": "ok",
 "asof": "2026-09-23",
 "unit": "points",
-"note": "FRED has data to 2026-12-22"
+"note": "FRED has data to 2026-12-23"
 },
 {
 "area": "Global markets",
@@ -2553,7 +2553,7 @@
 "status": "ok",
 "asof": "2026-06-24",
 "unit": "points",
-"note": "FRED has data to 2026-12-22"
+"note": "FRED has data to 2026-12-23"
 },
 {
 "area": "Global markets",
@@ -2567,7 +2567,7 @@
 "status": "ok",
 "asof": "2025-12-23",
 "unit": "points",
-"note": "FRED has data to 2026-12-22"
+"note": "FRED has data to 2026-12-23"
 },
 {
 "area": "Global markets",
@@ -3370,30 +3370,30 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.3819,
+"ours": 58.3795,
 "theirs": 58.55,
-"gap": -0.1681,
+"gap": -0.1705,
 "tol": 7.026,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
 "asof": "2025-12-23",
 "unit": "$",
-"note": "futures against spot; 2026-12-23"
+"note": "futures against spot; 2026-12-24"
 },
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.3816,
+"ours": 62.3781,
 "theirs": 63.7,
-"gap": -1.3184,
+"gap": -1.3219,
 "tol": 7.644,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
 "asof": "2025-12-23",
 "unit": "$",
-"note": "futures against spot; 2026-12-23"
+"note": "futures against spot; 2026-12-24"
 },
 {
 "area": "Global markets",
@@ -4867,6 +4867,174 @@
 },
 {
 "area": "India",
+"name": "Crude oil imported, months added up",
+"ours": 246.6008,
+"theirs": 246.0,
+"gap": 0.6008,
+"tol": 7.38,
+"source": "Reserve Bank Handbook, financial years",
+"level": 2,
+"status": "ok",
+"asof": "2025",
+"unit": "Mt",
+"note": "worst of 3 dates to 2025"
+},
+{
+"area": "India",
+"name": "Crude oil pumped at home without condensate, months added up",
+"ours": 26.5,
+"theirs": 26.0,
+"gap": 0.5,
+"tol": 0.78,
+"source": "Reserve Bank Handbook, financial years",
+"level": 2,
+"status": "ok",
+"asof": "2024",
+"unit": "Mt",
+"note": "worst of 3 dates to 2025"
+},
+{
+"area": "India",
+"name": "Oil imports less exports equal net imports",
+"ours": 17.2543,
+"theirs": 17.2542,
+"gap": 0.0001,
+"tol": 0.0173,
+"source": "net row of the same file",
+"level": 3,
+"status": "ok",
+"asof": "2026-03-01",
+"unit": "Mt",
+"note": "worst of 24 dates to 2026-09-01"
+},
+{
+"area": "India",
+"name": "Price paid for imported crude, half-year averages",
+"ours": 67.9193,
+"theirs": 66.2967,
+"gap": 1.6227,
+"tol": 9.9445,
+"source": "EIA Brent spot price, via FRED",
+"level": 1,
+"status": "ok",
+"asof": "2025-07",
+"unit": "$/barrel",
+"note": "India buys heavier and discounted grades, and pays for some cargoes weeks later; worst of 5 dates to 2026-01"
+},
+{
+"area": "India",
+"name": "Arrivals from abroad, foreigners and Indians abroad together",
+"ours": 17.43,
+"theirs": 17.423,
+"gap": 0.007,
+"tol": 0.3485,
+"source": "UN Tourism, via the World Bank",
+"level": 1,
+"status": "ok",
+"asof": "2018",
+"unit": "million",
+"note": "2018 and 2019: the World Bank ends in 2019 and holds older estimates for the years before 2018; worst of 2 dates to 2019"
+},
+{
+"area": "India",
+"name": "Deaths on national highways, states add up",
+"ours": 50251.0,
+"theirs": 50251,
+"gap": 0.0,
+"tol": 0,
+"source": "total row of the same table",
+"level": 3,
+"status": "ok",
+"asof": "2020",
+"unit": "people",
+"note": "worst of 5 dates to 2024"
+},
+{
+"area": "India",
+"name": "Road deaths per 100,000 people",
+"ours": 12.5,
+"theirs": 12.0224,
+"gap": 0.4776,
+"tol": 0.4809,
+"source": "the same deaths over United Nations population",
+"level": 3,
+"status": "ok",
+"asof": "2023",
+"unit": "per 100,000",
+"note": "the ministry used lower population figures before 2021, so earlier rates run about 6% above this; worst of 4 dates to 2024"
+},
+{
+"area": "India",
+"name": "What foreign visitors spend",
+"ours": 22.428,
+"theirs": 22.427,
+"gap": 0.001,
+"tol": 1.7942,
+"source": "UN Tourism travel receipts, via the World Bank",
+"level": 1,
+"status": "ok",
+"asof": "2016",
+"unit": "$bn",
+"note": "worst of 5 dates to 2020"
+},
+{
+"area": "India",
+"name": "Electricity made, sources add up",
+"ours": 1617.7232,
+"theirs": 1617.7232,
+"gap": 0.0,
+"tol": 1.6177,
+"source": "total of the same table",
+"level": 3,
+"status": "ok",
+"asof": "2022-10-01",
+"unit": "TWh",
+"note": "worst of 5 dates to 2024-10-01"
+},
+{
+"area": "India",
+"name": "Share of electricity from nuclear",
+"ours": 3.1071,
+"theirs": 2.7254,
+"gap": 0.3817,
+"tol": 1.5,
+"source": "International Energy Agency, via the World Bank",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "pts",
+"note": "the agency also counts power that factories make for themselves; worst of 3 dates to 2024"
+},
+{
+"area": "India",
+"name": "Share of electricity from hydropower",
+"ours": 10.7107,
+"theirs": 9.5458,
+"gap": 1.1649,
+"tol": 1.5,
+"source": "International Energy Agency, via the World Bank",
+"level": 1,
+"status": "ok",
+"asof": "2022",
+"unit": "pts",
+"note": "the agency also counts power that factories make for themselves; worst of 3 dates to 2024"
+},
+{
+"area": "India",
+"name": "Mudra loans, sizes add up",
+"ours": 3117.55,
+"theirs": 3117.54,
+"gap": 0.01,
+"tol": 3.1175,
+"source": "total of the same table",
+"level": 3,
+"status": "ok",
+"asof": "2020-10-01",
+"unit": "₹bn",
+"note": "worst of 8 dates to 2023-10-01"
+},
+{
+"area": "India",
 "name": "91-day bill yield at auction, monthly average",
 "ours": 5.7455,
 "theirs": 5.69,
@@ -4945,6 +5113,16 @@
 "Banking",
 "Incremental loan-to-deposit ratio",
 "defined by this site; its loan and deposit inputs are checked"
+],
+[
+"India",
+"Fuel use, refinery output, rail freight, tolls, renewable power, startups, small firms, loans written off, village taps and time at the ports",
+"the ministries are the only source, through data.gov.in. Years a table leaves unfinished are found by comparing it with a later table, and left out"
+],
+[
+"India",
+"Foreign investment by industry since the last March",
+"the difference between two running totals the department publishes; no other source splits those months"
 ],
 [
 "Stories",

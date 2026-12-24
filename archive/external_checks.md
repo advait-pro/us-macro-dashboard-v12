@@ -1,10 +1,10 @@
 # External checks
 
-Run 2026-12-23T22:20+00:00 UTC. 348 numbers compared: 181 with an independent source, 131 with the publisher's own figure, 36 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-24T01:06+00:00 UTC. 360 numbers compared: 186 with an independent source, 133 with the publisher's own figure, 41 recalculated. 1 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
-None.
+- **Global markets: Exchange rates behind the 3, 6 and 12-month changes**: ours 102.4322, theirs 100.0 % of Fed rate (KRW 2025-12-24; Federal Reserve H.10 noon rates; allowed gap 1.6). close against noon rate; worst of 51 dates to ZAR 2026-09-24
 
 ## Not run
 
@@ -22,6 +22,8 @@ None.
 - Oil and gas: Regional groupings of trade partners. the groups are defined by this site; country figures add up to the EIA total, which is checked
 - Oil and gas: Pennsylvania well totals. the state publishes wells, not a statewide unconventional total by month
 - Banking: Incremental loan-to-deposit ratio. defined by this site; its loan and deposit inputs are checked
+- India: Fuel use, refinery output, rail freight, tolls, renewable power, startups, small firms, loans written off, village taps and time at the ports. the ministries are the only source, through data.gov.in. Years a table leaves unfinished are found by comparing it with a later table, and left out
+- India: Foreign investment by industry since the last March. the difference between two running totals the department publishes; no other source splits those months
 - Stories: Regression of mortgage delinquency on the earlier share of loans to low scores. calculated by this site; both inputs are New York Fed figures as published
 - Stories: Household shares against later price growth, and the asset-fall calculator. calculated by this site; the inputs are Federal Reserve, OECD, BIS and BLS figures as published
 - Banking: Deposit and loan betas. every analyst picks different dates and rates; the deposit cost, loan yield and Fed funds rate behind them are published or checked
@@ -232,7 +234,7 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.9334 | 100.0 | % of Fed rate | BRL 2025-12-23 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 102.4322 | 100.0 | % of Fed rate | KRW 2025-12-24 | Federal Reserve H.10 noon rates | 1 | REVIEW |
 | Global markets | S&P 500: level at the start of the 3 months change | 7705.9426 | 7706.03 | points | 2026-09-23 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7358.5719 | 7358.22 | points | 2026-06-24 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6909.9457 | 6909.79 | points | 2025-12-23 | SP500 via FRED (index owner) | 2 | ok |
@@ -293,8 +295,8 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 122.4 | 126.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 73.6 | 145.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.3819 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.3816 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.3795 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.3781 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5899.9384 | 5814.8569 | $/tonne | 2025-12-23 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
@@ -400,5 +402,17 @@ None.
 | India | Vehicles registered, by type, add up | 2062.004 | 2062.004 | thousand | 2025-07-01 | total of the same file | 3 | ok |
 | India | Vehicles registered, by fuel, add up | 2314.503 | 2314.503 | thousand | 2025-05-01 | total of the same file | 3 | ok |
 | India | Vehicles registered, states add up to India | 2953.17 | 2953.17 | thousand | 2024-10-01 | total of the same file | 3 | ok |
+| India | Crude oil imported, months added up | 246.6008 | 246.0 | Mt | 2025 | Reserve Bank Handbook, financial years | 2 | ok |
+| India | Crude oil pumped at home without condensate, months added up | 26.5 | 26.0 | Mt | 2024 | Reserve Bank Handbook, financial years | 2 | ok |
+| India | Oil imports less exports equal net imports | 17.2543 | 17.2542 | Mt | 2026-03-01 | net row of the same file | 3 | ok |
+| India | Price paid for imported crude, half-year averages | 67.9193 | 66.2967 | $/barrel | 2025-07 | EIA Brent spot price, via FRED | 1 | ok |
+| India | Arrivals from abroad, foreigners and Indians abroad together | 17.43 | 17.423 | million | 2018 | UN Tourism, via the World Bank | 1 | ok |
+| India | Deaths on national highways, states add up | 50251.0 | 50251 | people | 2020 | total row of the same table | 3 | ok |
+| India | Road deaths per 100,000 people | 12.5 | 12.0224 | per 100,000 | 2023 | the same deaths over United Nations population | 3 | ok |
+| India | What foreign visitors spend | 22.428 | 22.427 | $bn | 2016 | UN Tourism travel receipts, via the World Bank | 1 | ok |
+| India | Electricity made, sources add up | 1617.7232 | 1617.7232 | TWh | 2022-10-01 | total of the same table | 3 | ok |
+| India | Share of electricity from nuclear | 3.1071 | 2.7254 | pts | 2024 | International Energy Agency, via the World Bank | 1 | ok |
+| India | Share of electricity from hydropower | 10.7107 | 9.5458 | pts | 2022 | International Energy Agency, via the World Bank | 1 | ok |
+| India | Mudra loans, sizes add up | 3117.55 | 3117.54 | ₹bn | 2020-10-01 | total of the same table | 3 | ok |
 | India | 91-day bill yield at auction, monthly average | 5.7455 | 5.69 | pts | 2026-10-01 | OECD three-month rate | 2 | ok |
 | India | About ten-year bond yield at auction, monthly average | 6.4881 | 6.633 | pts | 2025-12-01 | OECD ten-year yield | 1 | ok |
