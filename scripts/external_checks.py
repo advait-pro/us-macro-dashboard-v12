@@ -33,6 +33,7 @@ BUDGET = 300  # seconds; checks not started by then are listed as not run
 
 # numbers with no outside equivalent, and why
 UNCOVERED = [
+    ('India', 'Reservoirs: level against usual, and by river basin', 'the usual level is this site\'s own average, and the bulletins print basins on another list'),
     ('India', 'Rural jobs scheme: wages per day, work by state, and years after 2023-24', 'added up from the ministry\'s district file; its own totals are on a site that refuses automated downloads. National days, homes and people are checked up to 2023-24'),
     ('India', 'Payroll additions, e-way bills, port cargo and AAA yields by month, bond issues, milk, fish, eggs, and food per person', 'copied from the Economic Survey, the only open source for them; four yearly editions are read against each other and the differences are the revisions'),
     ('India', 'Rupee against 40 currencies', 'copied from the Economic Survey; the BIS index uses other partners and weights'),
@@ -1084,6 +1085,14 @@ def india():
             gap = [(abs(b['crd'][y] / b['dep'][y] * 100 - t[c][y]), c, y) for c, b in B.items() for y in b['crd'] if b['crd'][y] and y not in SV['redone'] and t.get(c, {}).get(y)]
             add('India', 'Bank loans over deposits, by state', max(gap)[0], 0, 'Reserve Bank Handbook on Indian States', 2, 0.15, 'pts', max(gap)[2], note=f'largest gap over {len(gap)} state-years')
         yield owed
+    if os.path.exists(os.path.join(C.ROOT, 'site', 'data', 'in_water.json')):
+        WT = J('in_water.json')
+
+        def water():
+            # the Commission's weekly bulletins nearest the first of a month
+            for d, v, when in (('2016-10-01', 74, '29 September 2016'), ('2020-10-01', 86, '24 September 2020'), ('2024-06-01', 22, '13 June 2024')):
+                add('India', f'Reservoirs, share of capacity filled, {d[:7]}', WT['full'][d], v, f'Central Water Commission bulletin, {when}', 2, 3, 'pts', d, note='a different day and list of reservoirs')
+        yield water
 
     if os.path.exists(os.path.join(C.ROOT, 'site', 'data', 'in_work.json')):
         WK = J('in_work.json')

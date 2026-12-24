@@ -54,6 +54,19 @@ export const toShare = (dates, parts) => { // each part over the sum of the part
 };
 
 const ES = 'Economic Survey 2025-26';
+// how full the large reservoirs are: scripts/india_water.py
+function waterGroup(w) {
+  if (!w?.october) return [];
+  const src = 'Central Water Commission, via data.gov.in, calculated', day = (o) => Object.entries(o).sort().map(([d, v]) => [Date.parse(`${d}T00:00:00Z`), v]);
+  const oct = (b) => Object.entries(w.october[b]).sort().map(([y, v]) => [Date.UTC(+y, 9, 1), v]), us = day(w.usual), o = { zero: true, full: true, tipFmt: P1 };
+  const river = (name, b, color) => line(name, oct(b), color, { dots: true, maxGap: 400 * 864e5 });
+  return [['Water in the reservoirs', `How full ${w.count} large reservoirs are on the first of the month. They fill in the rains and are drawn down for winter crops, power and drinking water until the next June.`, [
+    chart('Share of capacity filled', src, 'm', pct(0), [line('All reservoirs that reported', day(w.full), C.s1, { dots: 2, maxGap: 100 * 864e5 })], { ...o, span: true }),
+    chart('Against the usual level for the time of year', src, 'm', pct(0), [line('Water held / the average for that month since 2012', us, C.accent, { dots: 2, maxGap: 100 * 864e5 }), line('Usual', us.map(([t]) => [t, 100]), C.ref, { dash: true })], { full: true, span: true, tipFmt: P1 }),
+    chart('On 1 October, as the rains end: southern rivers', src, 'y', pct(0), [river('Krishna', 'krishna', C.s1), river('Cauvery', 'cauvery', C.accent)], o),
+    chart('On 1 October, as the rains end: north and centre', src, 'y', pct(0), [river('Ganga', 'ganga', C.s1), river('Narmada', 'narmada', C.accent)], o),
+  ], note(`The national list in this file ends in ${new Date(us[us.length - 1][0]).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}. Not every reservoir reports each month, so a month is shown only when at least 70% of the capacity reported and those reservoirs are normally about as full as the whole list; the gaps are months that fall short. Usual is each reservoir's own average for that month since 2012, not the ten-year average the Commission prints.`)]];
+}
 function pages(u, st, sv) {
   const y = (k) => fyPts(sv?.y?.[k]), m = (k) => pts(sv?.m?.[k] || []);
   const au = st?.kind ? st : null, reg = (k, o = au?.kind) => pts(Object.entries(o?.[k] || {}).sort()), regAll = pts(Object.entries(au?.total || {}).sort());
@@ -147,6 +160,7 @@ function pages(u, st, sv) {
           chart('Farm output, real growth on a year', MOSPI, 'q', P1, [line('Farming, forestry and fishing', yoyQ(gva('AGR')), C.s1, { type: 'bar' })]),
           chart('Government grain stocks', `${RBI}, Food Corporation of India`, 'y', mt, [line('Rice', s('STOCKRICE', 0.1)), line('Wheat', s('STOCKWHEAT', 0.1), C.accent)], { zero: true, tipFmt: (v) => `${v.toFixed(1)} Mt` }),
         ]],
+        ...waterGroup(st),
         ['Milk, eggs and fish since 1950', 'India produces more milk than any other country. Before 2006 there is one point every ten years.', [
           chart('Milk, a year', `Department of Animal Husbandry, via the ${ES}`, 'y', mt, [line('Milk', y('MILK'), C.s1)], { zero: true, full: true, tipFmt: (v) => `${v.toFixed(1)} Mt` }),
           chart('Fish, a year', `Department of Fisheries, via the ${ES}`, 'y', mt, [line('Fish', y('FISH'), C.accent)], { zero: true, full: true, tipFmt: (v) => `${v.toFixed(1)} Mt` }),
@@ -639,7 +653,7 @@ const INTRO = {
 export async function render(root, params, { setParam, sub, isCurrent }) {
   let u, x = null, sv = null;
   try {
-    [u, sv, x] = await Promise.all([load('in.json'), ['labour', 'farms', 'energy', 'business', 'travel', 'since1950'].includes(sub) ? load('in_survey.json').catch(() => null) : null, sub === 'rbi' ? load('in_rbi.json') : sub === 'labour' ? load('in_states.json').catch(() => null) : sub === 'autos' ? load('in_autos.json').catch(() => null) : sub === 'energy' || sub === 'business' || sub === 'travel' ? load('in_gov.json').catch(() => null) : null]);
+    [u, sv, x] = await Promise.all([load('in.json'), ['labour', 'farms', 'energy', 'business', 'travel', 'since1950'].includes(sub) ? load('in_survey.json').catch(() => null) : null, sub === 'rbi' ? load('in_rbi.json') : sub === 'labour' ? load('in_states.json').catch(() => null) : sub === 'autos' ? load('in_autos.json').catch(() => null) : sub === 'energy' || sub === 'business' || sub === 'travel' ? load('in_gov.json').catch(() => null) : sub === 'farms' ? load('in_water.json').catch(() => null) : null]);
   } catch (e) { root.append(viewHead('Economy'), failed('India data', e)); return; }
   if (!isCurrent()) return;
   if (INTRO[sub]) {
