@@ -12140,6 +12140,184 @@
     }
    ],
    "sources": "Federal Reserve (overnight rate, target range, bank reserves, balance sheet, and its announcements of October and November 2008), Treasury (bills and the Supplementary Financing Program). Figures are monthly averages."
+  },
+  {
+   "kind": "case",
+   "id": "back-to-the-bedroom",
+   "tab": "demographics",
+   "kicker": "Demographics",
+   "title": "A generation moved back into its childhood bedroom, and America stopped building houses",
+   "dek": "A household is a simple thing to start. You need a door and a way to pay for it. After 2008 a great many young Americans couldn't pay, so they stayed with their parents or went back to them. By 2011 there were 5.9 million of them, over a million more than four years before. Builders looked at all the empty houses, decided that nobody needed another one, and went on thinking so for ten years. Then the young people wanted to leave.",
+   "from": "1990-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:HOUST@2006-01|mb1}",
+     "label": "new homes started a year, at the pace of January 2006"
+    },
+    {
+     "value": "{min:HOUST@2008-01..2011-12|k0}",
+     "label": "the pace in {mind:HOUST@2008-01..2011-12}"
+    },
+    {
+     "value": "{v:LNS12300060@2007-01|pct1} to {v:LNS12300060@2010-01|pct1}",
+     "label": "people aged 25 to 54 with a job, January 2007 and January 2010"
+    },
+    {
+     "value": "{pch:CSUSHPINSA@2020-01..2022-06|spct0}",
+     "label": "house prices, January 2020 to June 2022"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Where households come from",
+     "body": [
+      "A country needs more homes when it has more households, which isn't the same as more people. Four friends in a flat are one household. When each of them moves out they are four. A daughter who loses her job and goes back to her parents takes one away.",
+      "So the number of homes a country needs can stand almost still while its population grows. In a deep recession that is roughly what happens."
+     ]
+    },
+    {
+     "title": "Going home",
+     "body": [
+      "Between January 2008 and January 2010 unemployment went from {v:UNRATE@2008-01|pct1} to {v:UNRATE@2010-01|pct1}. People at the start of their working lives were hit hard. In 2005, 14% of American men aged 25 to 34 lived with their parents. In 2011 it was 19%. For women it went from 8% to 10%.",
+      "It was a sensible arrangement. A parent's spare room is the oldest unemployment insurance there is. It pays out at once and there are no forms, although there may be remarks."
+     ],
+     "chart": {
+      "title": "Fewer jobs, and far fewer houses",
+      "from": "2003-01",
+      "to": "2015-12",
+      "series": [
+       {
+        "id": "HOUST",
+        "name": "New homes started, thousands a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2006-01",
+        "label": "Building peaks"
+       }
+      ],
+      "caption": "Orange turns down about two years before blue turns up. By the time people were losing their jobs there were already too many houses.",
+      "link": [
+       "#economy?s=housing",
+       "Economy: housing"
+      ]
+     }
+    },
+    {
+     "title": "The builders go home too",
+     "body": [
+      "In the boom America had built for buyers who couldn't really pay. When they defaulted, the houses came back on the market, and nobody orders a new house while the one next door is being auctioned. Building fell by {pch:HOUST@2006-01..2009-04|pct0a} from January 2006 to April 2009.",
+      "Firms closed. Carpenters and electricians found other work. What surprised people was how long it lasted. In January 2015 unemployment was down to {v:UNRATE@2015-01|pct1} and builders were starting homes at a pace of {v:HOUST@2015-01|mb1} a year. The average pace in the 1990s had been well above that."
+     ],
+     "quote": "An empty bedroom upstairs looked, to a builder, like proof that nobody needed a house."
+    },
+    {
+     "title": "The missing decade",
+     "body": [
+      "Young people didn't rush out again when the jobs came back. A study by the Pew Research Center found that 12% of Americans aged 25 to 35 were living at their parents' home in 2010 and 15% in 2016. Rent had gone up. Lenders had become choosy, and many people in their twenties had student debt.",
+      "Each side could point at the other. Builders saw weak demand. The young saw homes they couldn't afford, partly because so few were being built."
+     ],
+     "chart": {
+      "title": "Homes started, since 1990",
+      "from": "1990-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "HOUST",
+        "name": "New homes started, thousands a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-04",
+        "label": "Lowest month"
+       },
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Before 2008 the line was hardly ever below a million, even in recessions. Afterwards it took until 2014 to get back there for more than a month or two.",
+      "link": [
+       "#economy?s=housing",
+       "Economy: housing"
+      ]
+     }
+    },
+    {
+     "title": "Everybody wants a door",
+     "body": [
+      "One of the largest groups of Americans ever born turned thirty at about the time the pandemic arrived. They had been shut in with their parents or their flatmates, mortgages cost less than 3%, and they wanted somewhere of their own. There weren't enough places. House prices rose {pch:CSUSHPINSA@2020-01..2022-06|pct0} in two and a half years.",
+      "Freddie Mac, which buys mortgages, reckoned in 2024 that the country was 3.7 million homes short. Others get much smaller numbers, and one can get to almost none by choosing the assumptions. The prices are not in doubt. In July 2026 builders were starting homes at a pace of {v:HOUST@2026-07|mb1} a year."
+     ],
+     "chart": {
+      "title": "What a shortage looks like",
+      "from": "2006-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "CSUSHPINSA",
+        "name": "House prices, January 2000 = 100",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2012-02",
+        "label": "Lowest since the crash"
+       },
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Prices take ten years to get back to where they were in 2006. The next climb of that size takes about two.",
+      "link": [
+       "#economy?s=housing",
+       "Economy: housing"
+      ]
+     }
+    },
+    {
+     "title": "What it showed",
+     "body": [
+      "Recessions are supposed to be about income: people lose some, and later they get it back. This one also changed how many homes there were, and houses take years to put up. The people who paid for it were often too young to have had anything to do with the boom.",
+      "It is also a warning about reading demand from what people do when they are broke. The young hadn't stopped wanting homes. They were waiting upstairs."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A parent's home is insurance",
+     "body": "Following young workers month by month, the author finds that they move back when work goes wrong, and that having the option lets them hold out for better jobs. It helps explain why they can live with so few savings.",
+     "cite": "Kaplan (2012), *Moving Back Home: Insurance against Labor Market Risk*, Journal of Political Economy."
+    },
+    {
+     "title": "Dear housing means fewer households",
+     "body": "An older population has more households for its size. Allowing for that, the share of adults who head a household has fallen, largely because housing costs more. The poor job market after 2008 pushed it down further.",
+     "cite": "Paciorek (2016), *The Long and the Short of Household Formation*, Real Estate Economics."
+    },
+    {
+     "title": "Losing credit sends people home as well",
+     "body": "In the recession banks cut the limits on many credit cards. Young adults whose limits were cut were about 5% more likely to move back in with their parents, and stayed about 4% longer.",
+     "cite": "Dettling and Hsu (2018), *Returning to the Nest: Debt and Parental Co-residence among Young Adults*, Labour Economics."
+    }
+   ],
+   "sources": "Census Bureau (homes started, and young adults living with their parents, release of November 2011), Population Reference Bureau (numbers at home in 2007 and 2011), BLS (unemployment and employment), S&P Cotality Case-Shiller (house prices), Pew Research Center (2017), Freddie Mac (November 2024) and the Cato Institute (criticism of shortage estimates). Homes started are at a yearly rate, seasonally adjusted."
   }
  ]
 }
