@@ -161,6 +161,7 @@ export const COVERSET = {
   },
   'in-banking': {
     banks: { title: ['What Indian banks ', 'lend and owe'], scene: 'banks', seed: 83, sub: 'Loans, deposits, borrowings and bad loans, by type of bank.' },
+    profit: { title: ['What Indian banks ', 'earn'], scene: 'vault', seed: 96, sub: 'Profit, what loans and deposits cost, bad loans and capital.' },
     borrowers: { title: ['Who borrows, ', 'and from whom'], scene: 'market', seed: 84, sub: 'Credit by borrower, and the lenders outside the banks.' },
     nonbank: { title: ['Lending without ', 'a bank licence'], scene: 'ledger', seed: 85, sub: 'Finance and housing finance companies: size, borrowers and funding.' },
     funds: { title: ['Savings move into ', 'mutual funds'], scene: 'vault', seed: 86, sub: 'Assets, flows and the fund houses taking in the money.' },

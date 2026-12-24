@@ -1339,6 +1339,8 @@ def main():
             import india_site
             done, bad = ([], []) if a.offline else india.refresh()
             o = india_site.build()
+            import india_profit
+            india_profit.build(a.offline)
             C.log('India', 'in.json', 'partial' if bad else 'ok', f"{len(o['series'])} series; refreshed {', '.join(done) or 'nothing'}" + (f"; failed: {', '.join(map(str, bad))[:120]}" if bad else ''))
         except Exception as e:
             log('India', 'in.json', 'FAILED', f'{type(e).__name__}: {e}; last files kept')

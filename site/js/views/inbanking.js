@@ -1,4 +1,4 @@
-// India, Banking: banks, who borrows, non-bank lenders and mutual funds. Data: scripts/india_banks.py, from Reserve Bank of India tables.
+// India, Banking: banks, who borrows, non-bank lenders and mutual funds. Data: scripts/india_banks.py and scripts/india_profit.py, from Reserve Bank of India tables.
 // Money is in billions of rupees. Points dated March 31 are the end of the financial year.
 import { h, timeChart, legend } from '../charts.js';
 import { load, S, T, yoy, combine, last, fmt } from '../data.js';
@@ -11,7 +11,7 @@ import { RBI, inr, rs, fyName, line, chart, fyPts, tileRow, mix, toShare } from 
 import { sg } from './regions.js';
 import { stateExplorer, withMap } from './inpages.js';
 
-export const SUBS = [['banks', 'Banks'], ['borrowers', 'Who borrows'], ['nonbank', 'Non-bank lenders'], ['funds', 'Mutual funds'], ['places', 'State by state']];
+export const SUBS = [['banks', 'Banks'], ['profit', 'Profit'], ['borrowers', 'Who borrows'], ['nonbank', 'Non-bank lenders'], ['funds', 'Mutual funds'], ['places', 'State by state']];
 const P1 = pct(1), P0 = pct(0), rupee = (v) => inr(v);
 const HB = `${RBI}, Handbook of Statistics`, TP = `${RBI}, Report on Trend and Progress of Banking`;
 const of = (o) => pts(Object.entries(o || {}).sort());
@@ -88,6 +88,52 @@ function banks(u, B, gov) {
       ]],
     ],
     note: 'All from tables the Reserve Bank publishes in its monthly Bulletin and yearly Handbook of Statistics. Monthly figures are the last reporting Friday or fortnight of the month. HDFC, a housing lender, merged into HDFC Bank on July 1, 2023: that moved its loans into the bank totals and lifted loan growth until June 2024.',
+  };
+}
+
+// what banks earn: the Reserve Bank's yearly report, financial years dated at their end
+function profit(u, D) {
+  const A = D.profit.all, G = D.glance, F = D.funds, K = D.capital, R = D.returns, days = Object.keys(A.net).sort(), y = days[days.length - 1], fy = `${+y.slice(0, 4) - 1}-${y.slice(2, 4)}`;
+  const from = (o, d = '2016') => of(Object.fromEntries(Object.entries(o || {}).filter(([k]) => k >= d)));  // two years are missing before March 2016
+  const yr = { full: true }, z = { full: true, zero: true };
+  const who = [['public', 'Public sector', C.s1], ['private', 'Private', C.accent], ['foreign', 'Foreign', C.s3], ['small', 'Small finance', C.ok]];
+  const lines = (o, d) => who.map(([k, n, c]) => line(n, from(o(k), d), c));
+  const row = (n, k, minus) => ({ n, v: (g) => D.profit[g]?.[k]?.[y], minus });
+  const rows = [row('Interest earned', 'interest'), row('Interest paid', 'paid', true), row('Fees and other income', 'other'), row('Running costs', 'costs', true), row('Set aside for risks and tax', 'setaside', true), row('Net profit', 'net')];
+  const cell = (r, g) => { const v = r.v(g); return v == null ? 'n/a' : `${r.minus ? '−' : ''}${rupee(v)}`; };
+  return {
+    tiles: [[of(A.net), 'Net profit in the year', rupee, 'financial year, all banks'], [of(R.roa.all), 'Profit, % of assets', P1, 'return on assets'], [of(K.all), 'Capital, % of risk-weighted assets', P1, 'end of March']],
+    pick: [0, 1],
+    groups: [
+      ['What banks make', 'All scheduled commercial banks apart from regional rural banks. India\'s financial year ends in March, so 2025 is the year from April 2024 to March 2025.', [
+        chart('Net profit, a year', TP, 'y', rupee, [line('Net profit', of(A.net), C.s1, { type: 'bar' })], z),
+        chart('Net profit by type of bank', TP, 'y', rupee, lines((k) => D.profit[k]?.net, '2019'), z),
+        chart('Profit as a share of assets', `${TP}, return on assets`, 'y', P1, [line('Return on assets', of(R.roa.all))], { ...z, tipFmt: pct(2) }),
+        chart('Profit as a share of shareholders\' money', `${TP}, return on equity`, 'y', P0, [line('Return on equity', of(R.roe.all), C.accent)], { ...z, tipFmt: P1 }),
+      ]],
+      ['Where the money comes from and goes', `Income and spending in ${fy}, by type of bank.`, [
+        chart('Net interest, other income and running costs', TP, 'y', rupee, [line('Interest earned less interest paid', from(A.nii)), line('Running costs', from(A.costs), C.accent), line('Fees and other income', from(A.other), C.s3)], z),
+        chart('Set aside for bad loans, tax and other risks', TP, 'y', rupee, [line('Set aside in the year', from(A.setaside), C.accent, { type: 'bar' })], z),
+        chart('Running costs, % of income', `${TP}, calculated`, 'y', P0, lines((k) => D.costratio[k], '2019'), { ...yr, tipFmt: P1 }),
+        chart('What banks keep from interest, % of assets', `${TP}, calculated`, 'y', P1, [line('Net interest margin', from(D.margin, '2018'))], { ...yr, tipFmt: pct(2) }),
+      ], [box(h('div', { class: 'panel-head' }, h('h3', {}, `Income and spending, ${fy}`), h('span', { class: 'src' }, TP)), table([{ label: '', get: (r) => r.n }, ...[['all', 'All banks'], ...who].map(([k, n]) => ({ label: n, num: true, get: (r) => cell(r, k) }))], rows))]],
+      ['What banks charge and what they pay', 'Interest received over loans and interest paid over deposits, for everything outstanding in the year, old and new.', [
+        chart('Loans and deposits, average rate', TP, 'y', P1, [line('Earned on loans', from(F.all.loans), C.accent), line('Earned on bonds and other investments', from(F.all.bonds), C.s3), line('Paid on deposits', from(F.all.deposits))], z),
+        chart('Average rate on loans, by type of bank', TP, 'y', P0, lines((k) => F[k]?.loans), { ...yr, tipFmt: P1 }),
+        chart('Average rate on deposits, by type of bank', TP, 'y', P0, lines((k) => F[k]?.deposits), { ...yr, tipFmt: P1 }),
+        chart('Earned on all funds less paid on all funds', `${TP}, percentage points`, 'y', (v) => `${v.toFixed(1)} pts`, lines((k) => F[k]?.spread), { ...yr }),
+      ]],
+      ['Bad loans and the cushion against them', 'Capital is the owners\' money that takes the first losses. The rule in India is at least 9% of risk-weighted assets, and 11.5% with the buffer that banks are expected to hold.', [
+        chart('Loans that turned bad in the year, % of good loans', TP, 'y', P1, [line('Slippage ratio', from(G.slippage, '2017'), C.accent)], z),
+        chart('Bad loans covered by money set aside, %', `${TP}, provision coverage`, 'y', P0, [line('Covered by money set aside', from(G.covered, '2017'))], { ...z, tipFmt: P1 }),
+        chart('Capital, % of risk-weighted assets', `${TP}, end of March`, 'y', P0, who.slice(0, 3).map(([k, n, c]) => line(n, from(K[k]), c)), { ...yr, span: true, tipFmt: P1 }),
+      ]],
+      ['Cards in issue', `Cards, not people: one person can have several. India has about ${Math.round(last(of(G.debit))[1] / last(of(G.credit))[1])} debit cards for every credit card.`, [
+        chart('Credit cards', `${TP}, end of March`, 'y', (v) => `${v.toFixed(0)}M`, [line('Credit cards', from(G.credit, '2017'), C.accent)], z),
+        chart('Debit cards', `${TP}, end of March`, 'y', (v) => `${fmt.num(v)}M`, [line('Debit cards', from(G.debit, '2017'))], z),
+      ]],
+    ],
+    note: `From the Reserve Bank's Report on Trend and Progress of Banking in India, which comes out each December. Its reports for 2013-14 to 2015-16 left out most of these tables, so net profit has no bars for the two years to March 2015 and the lines start after them. The Reserve Bank changed how it works out the net interest margin in its 2023 report, so the margin here is calculated the same way for every year: net interest over the average of assets at the start and the end of the year. In 2022-23 HDFC, a lender for homes, was still separate; it joined HDFC Bank on July 1, 2023, which adds to every figure from 2023-24. The US page is quarterly and also shows results for each kind of loan, bank by bank, and fees from investment banking; the Reserve Bank does not publish those in its report.`,
   };
 }
 
@@ -183,7 +229,8 @@ function funds(root, u, B, params, setParam) {
   draw();
 }
 
-const INTRO = { banks: 'What Indian banks lend, what they collect in deposits and borrow, and how much of it is not being repaid.', borrowers: 'Where credit goes in India, sector by sector, and how much now comes from outside the banks.',
+const INTRO = { banks: 'What Indian banks lend, what they collect in deposits and borrow, and how much of it is not being repaid.',
+  profit: 'What Indian banks earn, what they pay savers and charge borrowers, what bad loans cost them, and the capital behind it all.', borrowers: 'Where credit goes in India, sector by sector, and how much now comes from outside the banks.',
   nonbank: 'Finance companies that lend without being banks: how big they are, who they lend to and where their own money comes from.', funds: 'How much Indians hold in mutual funds, how much new money goes in each year, and which fund houses it goes to.',
   places: 'Where in India the money in banks comes from and where it is lent, and how both have grown in each state.' };
 // deposits and credit by state: Reserve Bank figures printed in the Economic Survey
@@ -213,6 +260,12 @@ async function places(root, params, setParam, isCurrent) {
 }
 export async function render(root, params, { setParam, sub, isCurrent }) {
   if (sub === 'places') return places(root, params, setParam, isCurrent);
+  if (sub === 'profit') {
+    let D; try { D = await load('in_profit.json'); } catch (e) { root.append(viewHead('Banking', INTRO.profit), failed('India bank profits', e)); return; }
+    if (!isCurrent()) return;
+    root.append(viewHead('Banking', INTRO.profit));
+    return layout(root, profit(null, D), params, setParam);
+  }
   let u, B, G;
   try { [u, B, G] = await Promise.all([load('in.json'), load('in_banks.json'), sub === 'banks' || sub === 'borrowers' ? load('in_gov.json').catch(() => null) : null]); } catch (e) { root.append(viewHead('Banking', INTRO[sub]), failed('India banking', e)); return; }
   if (!isCurrent()) return;

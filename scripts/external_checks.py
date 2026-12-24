@@ -955,6 +955,18 @@ def india():
             out.setdefault(str(int(d[:4]) - (d[5:7] < '04')), []).append(v)
         return {y: sum(v) for y, v in out.items() if len(v) == n}
 
+    def bank_profit():
+        D = J('in_profit.json')
+        A, G, RB = D['profit']['all'], D['glance'], 'Reserve Bank of India'
+        series('India', 'Net profit of banks, by year', A['net'], G['netpub'], f'{RB}, its summary table', 1, 0.011, '₹bn', n=8, rel=True)
+        series('India', 'Net profit, sum of the types of bank', {d: sum(v['net'].get(d, 0) for g, v in D['profit'].items() if g != 'all') for d in D['profit']['public']['net']}, A['net'], f'{RB}, its total for all banks', 1, 0.001, '₹bn', n=7, rel=True)
+        series('India', 'Bank income less interest, costs and provisions', {d: A['income'][d] - A['paid'][d] - A['costs'][d] - A['setaside'][d] for d in A['net']}, A['net'], 'recomputed from the income and spending lines', 3, 1.1, '₹bn', n=10)
+        series('India', 'Net interest margin of banks', D['margin'], {d: v for d, v in G['nimpub'].items() if d[:4] not in ('2022', '2023')}, f'{RB}, published margin', 2, 0.12, 'pts', n=8, note='2021-22 and 2022-23 are left out: the published margin was on another basis')
+        a = G['assets']
+        series('India', 'Return on assets of banks', {d: v / ((a[d] + a[b]) / 2) * 100 for d, v in A['net'].items() for b in [f'{int(d[:4]) - 1}-03-31'] if d in a and b in a}, D['returns']['roa']['all'], f'{RB}, published ratio', 2, 0.12, 'pts', n=8)
+        series('India', 'Capital of banks, % of risk-weighted assets', D['capital']['all'], G['crarpub'], f'{RB}, its summary table', 1, 0.11, 'pts', n=8)
+    yield bank_profit
+
     def half(s):  # {half-year: sum}, full halves only
         out = {}
         for d, v in s.items():
