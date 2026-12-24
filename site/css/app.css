@@ -317,6 +317,7 @@ noscript p { padding: var(--space-xl); }
 .fan path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .fan path.old { stroke: var(--series-1); stroke-width: 1; stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: fan-draw 1.6s var(--ease-out) forwards; }
 .fan path.now { stroke: var(--color-accent); stroke-width: 3.5; filter: drop-shadow(0 2px 6px oklch(63% 0.17 38 / 0.35)); stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: fan-draw 2.2s 0.9s var(--ease-out) forwards; }
+.fan-grid { stroke: var(--color-muted); stroke-width: 1; opacity: 0.16; }
 .fan-lab { fill: var(--color-muted); font-size: 11px; font-family: var(--font-outlier); }
 @keyframes fan-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .fan path.old, .fan path.now { animation: none; stroke-dashoffset: 0; } }
