@@ -159,11 +159,11 @@ def job_units(have):
     out, y, m = [], TODAY.year, TODAY.month
     while y >= 2018:
         k = f'{y}-{m:02d}'
-        redo = k == '2026-03' and 'odd' not in have['at'].get(k, {})  # Madhya Pradesh was counted twice in the first reading
+        redo = k in ('2026-02', '2026-03') and 'parts' not in have['at'].get(k, {})  # Madhya Pradesh doubles between the two: keep its districts to see why
         if k not in have['got'] or redo or (TODAY - dt.date(y, m, 1)).days < 62:  # recent months are still being filled in
             out.append(k)
         y, m = (y, m - 1) if m > 1 else (y - 1, 12)
-    return sorted(out, key=lambda k: k[5:] != '03')  # March first: the figures run up from April, so March holds the whole year
+    return sorted(out, key=lambda k: (k not in ('2026-02', '2026-03'), k[5:] != '03'))  # March first: the figures run up from April, so March holds the whole year
 
 
 def job_take(u):
@@ -189,7 +189,10 @@ def job_take(u):
         for i, c in enumerate(ADD):
             o[i] += num(r[c]) or 0
         o[-1] += 1
-    return u, len(rs), {'by': {s: [round(x, 1) for x in o] for s, o in by.items()}, 'odd': odd}
+    out = {'by': {s: [round(x, 1) for x in o] for s, o in by.items()}, 'odd': odd}
+    if u in ('2026-02', '2026-03'):
+        out['parts'] = [[r['district_code'], r['district_name'], *(num(r[c]) for c in (ADD[0], ADD[4], ADD[7], ADD[10]))] for r in rs if str(r['state_name']).strip() == 'MADHYA PRADESH']
+    return u, len(rs), out
 
 
 def no_totals(rs, best):
