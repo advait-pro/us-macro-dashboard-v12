@@ -9263,6 +9263,367 @@
     }
    ],
    "sources": "Federal Reserve (policy rate, survey of loan officers, company debt, consumer credit), US Treasury (10-year yield), Bureau of Labor Statistics (jobs, unemployment), Federal Deposit Insurance Corporation (bank failures and the insurance fund), Federal Reserve History (savings and loans). Company debt is bonds and loans of non-financial corporations. The survey figure is the share of banks tightening minus the share easing."
+  },
+  {
+   "kind": "case",
+   "id": "oil-147",
+   "tab": "energy",
+   "kicker": "Energy",
+   "title": "Oil at $147: the recession's forgotten accomplice",
+   "dek": "Ask anyone what caused the recession of 2008 and they'll say houses and banks. But for most of that year, before Lehman Brothers fell, what Americans talked about was the price of gasoline. Oil had doubled in a year. It emptied car showrooms, frightened central banks, and then, in five months, lost three-quarters of its value.",
+   "from": "2006-01",
+   "to": "2009-12",
+   "stats": [
+    {
+     "value": "{v:DCOILWTICO@2007-06|usd0} to {v:DCOILWTICO@2008-06|usd0}",
+     "label": "a barrel of US crude, June 2007 to June 2008"
+    },
+    {
+     "value": "{v:GASREGW@2008-07|usd2}",
+     "label": "a gallon of gasoline in July 2008, against {v:GASREGW@2007-02|usd2} in February 2007"
+    },
+    {
+     "value": "{pch:TOTALSA@2007-07..2008-07|spct0}",
+     "label": "car and light truck sales, July 2007 to July 2008, before the banks failed"
+    },
+    {
+     "value": "{pch:DCOILWTICO@2008-07..2008-12|spct0}",
+     "label": "price of oil, July to December 2008"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Nobody turned off a tap",
+     "body": [
+      "The oil shocks of the 1970s had villains. There was an embargo, then a revolution, then a war. In 2007 nothing was blown up and nobody stopped selling. The price just climbed, from {v:DCOILWTICO@2007-01|usd0} a barrel in January 2007 to {v:DCOILWTICO@2008-01|usd0} a year later. On 11 July 2008 it touched $147.27.",
+      "China and other fast-growing countries wanted more oil every year, and the world wasn't producing any more of it. When supply is stuck, the price has to rise until somebody goes without. Congress held hearings about speculators. In May a well-known bank said that $200 was possible."
+     ],
+     "chart": {
+      "title": "Oil and gasoline",
+      "from": "2003-01",
+      "to": "2009-12",
+      "series": [
+       {
+        "id": "DCOILWTICO",
+        "name": "US crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "GASREGW",
+        "name": "Regular gasoline, $ a gallon",
+        "fmt": "usd2",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-07",
+        "label": "$147"
+       },
+       {
+        "at": "2008-12",
+        "label": "Bottom"
+       }
+      ],
+      "caption": "Five years up and five months down. These are averages for each month, so the peak is lower than the famous $147, which lasted for part of a single day.",
+      "link": [
+       "#energy",
+       "Energy: oil and gas prices"
+      ]
+     }
+    },
+    {
+     "title": "Four dollars",
+     "body": [
+      "Gasoline passed $4 in June 2008. People can't quickly stop driving to work, so they paid, and had less left for everything else. Households' spending after inflation was {pch:PCEC96@2007-11..2008-08|pct1a} lower in August than the November before, and that was before the crash.",
+      "What they stopped buying was big cars. In May sales of General Motors' pickups and sport utility vehicles were 37% lower than a year earlier. On 3 June the company said that it would close four truck factories and might sell Hummer. Detroit went into the financial crisis already bleeding."
+     ],
+     "chart": {
+      "title": "When gas goes up, showrooms empty",
+      "from": "2006-01",
+      "to": "2009-12",
+      "series": [
+       {
+        "id": "TOTALSA",
+        "name": "Cars and light trucks sold, millions a year",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "GASREGW",
+        "name": "Regular gasoline, $ a gallon",
+        "fmt": "usd2",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-06",
+        "label": "$4 a gallon"
+       },
+       {
+        "at": "2008-09",
+        "label": "Lehman"
+       }
+      ],
+      "caption": "Green falls while orange rises, well before the second line. After it, orange collapses and green falls faster still. From then on it wasn't fuel that people lacked. It was credit, and jobs. The spike in August 2009 is a government scheme that paid people to trade in old cars.",
+      "link": [
+       "#economy?s=autos",
+       "Economy: cars"
+      ]
+     }
+    },
+    {
+     "title": "The wrong alarm",
+     "body": [
+      "Inflation reached {v:CPIAUCSL:yoy@2008-07|pct1} in July 2008. People told a regular survey that they expected prices to go up {max:MICH@2008-01..2008-09|pct1} over the next year. Central bankers remembered the 1970s. That month the European Central Bank raised its rate. The Fed, with banks already in trouble, stopped cutting and held at 2%.",
+      "It was the wrong fire. By December inflation had vanished, and the next summer prices were {v:CPIAUCSL:yoy@2009-07|pct1a} lower than a year before. Oil makes inflation jump, but unless wages follow it doesn't last, and in 2008 wages had no reason to follow."
+     ],
+     "chart": {
+      "title": "Inflation, and what people expected",
+      "from": "2006-01",
+      "to": "2009-12",
+      "series": [
+       {
+        "id": "CPIAUCSL",
+        "name": "Consumer prices, % on a year earlier",
+        "fmt": "pct0",
+        "color": "var(--color-accent)",
+        "t": "yoy"
+       },
+       {
+        "id": "MICH",
+        "name": "Inflation people expect over the next year, %",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-07",
+        "label": "Oil peaks"
+       }
+      ],
+      "caption": "Blue follows orange up, then down. People judge inflation largely by what they pay at the pump. Orange goes from more than five to below zero in about half a year.",
+      "link": [
+       "#economy?s=inflation",
+       "Economy: inflation"
+      ]
+     },
+     "quote": "Oil that was going to run out in July was filling every tank in the world by Christmas."
+    },
+    {
+     "title": "The other half of the crash",
+     "body": [
+      "Then it all went into reverse. Lehman failed in September, factories around the world stopped, and the demand that had pushed oil up disappeared. By December a barrel averaged {v:DCOILWTICO@2008-12|usd0}. It had dropped below $34 on its worst day.",
+      "For drivers it was the one good thing about that winter. Gasoline went back to {v:GASREGW@2008-12|usd2}. For companies that had borrowed to drill at $100 it was a disaster. But the ones that survived had learned something from the high prices: there was oil in shale rock, and at the right price it could be got out."
+     ]
+    },
+    {
+     "title": "How much was oil to blame?",
+     "body": [
+      "The recession officially began in December 2007. For its first nine months it was mild, and oil may be most of the reason it was a recession at all. What turned it into a catastrophe was the collapse of the banks. Without the houses, 2008 might be remembered as the year of the oil shock.",
+      "The two were linked, too. Some of the people hit hardest had bought houses far from town, with a big mortgage and a long drive. A rise of two dollars a gallon arrived in the same months as the higher mortgage payments."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Oil may have tipped the economy over",
+     "body": "Earlier oil shocks came from lost supply. This one, the study argues, came from strong demand meeting world output that wasn't growing. The effect on spending and car sales was much the same. Without it, the author doubts that the year to the autumn of 2008 would have counted as a recession.",
+     "cite": "Hamilton (2009), *Causes and Consequences of the Oil Shock of 2007–08*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "It wasn't the speculators",
+     "body": "If traders had driven up the price by hoarding, stocks of oil should have piled up. Looking at the stocks, two economists rule out both speculation and lost supply as the cause of the rise from 2003 to 2008. They put it down to a booming world economy using more oil. Many economists agree, though not all.",
+     "cite": "Kilian and Murphy (2014), *The Role of Inventories and Speculative Trading in the Global Market for Crude Oil*, Journal of Applied Econometrics."
+    },
+    {
+     "title": "Car buyers do the sums",
+     "body": "When gasoline goes up, thirsty cars lose market share if they are new and lose value if they are used. From the size of those changes, three economists work out how much weight buyers give to future fuel bills. They find little sign that people are short-sighted about it.",
+     "cite": "Busse, Knittel and Zettelmeyer (2013), *Are Consumers Myopic? Evidence from New and Used Car Purchases*, American Economic Review."
+    }
+   ],
+   "sources": "EIA (oil and gasoline prices), Bureau of Economic Analysis (car sales, household spending), Bureau of Labor Statistics (prices), University of Michigan (expected inflation), press reports of 2008 (daily oil prices, General Motors, the forecast of $200). Oil and gasoline are monthly averages."
+  },
+  {
+   "kind": "case",
+   "id": "dash-for-cash-2020",
+   "tab": "liquidity",
+   "kicker": "Liquidity",
+   "title": "For ten days in March nobody wanted the safest asset in the world",
+   "dek": "When frightened, investors buy US Treasuries. It has worked that way for so long that it's almost a law of nature. In the second week of March 2020, with the world shutting its doors, it stopped. People were selling Treasuries too. They didn't want safe. They wanted cash, that day, and there was only one institution that could make enough of it.",
+   "from": "2019-07",
+   "to": "2021-06",
+   "stats": [
+    {
+     "value": "{pch:SPX@2020-01..2020-03|spct0}",
+     "label": "S&P 500, end of January to end of March 2020"
+    },
+    {
+     "value": "{d:WALCL@2020-02..2020-06|tm1}",
+     "label": "growth of the Fed's balance sheet, February to June 2020"
+    },
+    {
+     "value": "{pch:DTWEXBGS@2020-01..2020-04|spct1}",
+     "label": "rise in the dollar against other currencies, January to April 2020"
+    },
+    {
+     "value": "{v:NFCI@2020-04|num2}",
+     "label": "index of financial stress in April 2020; above zero is tighter than usual"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The normal kind of fear",
+     "body": [
+      "Until 9 March it was an ordinary panic. Shares fell and people bought Treasuries. The 10-year yield went from about 1.5% in the middle of February to 0.55%, lower than it had ever been. Anyone who held shares and bonds together was losing on one and making it back on the other.",
+      "Then the bonds began to fall as well. Over the next nine days the yield rose by 0.64 points while shares went on dropping. Dealers who normally quote a price in an instant gave bad prices, or didn't pick up the phone."
+     ]
+    },
+    {
+     "title": "Who was selling",
+     "body": [
+      "Mutual funds were, because their customers were taking money out, and you sell what you can sell. Foreign central banks were, because they needed dollars to steady their own currencies. Hedge funds were, because they had borrowed heavily to earn a sliver of difference between Treasuries and Treasury futures, and the sliver had turned against them.",
+      "None of them thought America wouldn't pay. A Treasury is a promise of money later. They had bills to pay now."
+     ],
+     "chart": {
+      "title": "Everybody wants dollars",
+      "from": "2019-07",
+      "to": "2021-06",
+      "series": [
+       {
+        "id": "DTWEXBGS",
+        "name": "Broad dollar index",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "NFCI",
+        "name": "Financial stress index (above 0 is tight)",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Dash for cash"
+       }
+      ],
+      "caption": "Both lines jump together. The dollar isn't rising because America is doing well. It is rising because so many debts have to be paid in it. Stress eases by May. The dollar takes until late summer to come back down.",
+      "link": [
+       "#external?s=bop",
+       "Balance of payments and trade"
+      ]
+     },
+     "quote": "In a real panic there are two kinds of asset. There's cash, and there's everything else."
+    },
+    {
+     "title": "The pipes were too narrow",
+     "body": [
+      "Treasuries are traded through a small group of big banks, which buy from one customer and hold the bonds until they find another. After 2008 they were told to keep more capital against everything they own, however safe. That made them sturdier. It also meant that their shelves were nearly full.",
+      "Meanwhile the shop had grown. Federal debt was {v:GFDEBTN@2008-01|tm1} in early 2008 and {v:GFDEBTN@2020-01|tm1} in early 2020. When everyone came to sell on the same day, there was nowhere to put it all."
+     ]
+    },
+    {
+     "title": "The buyer of last resort",
+     "body": [
+      "On Sunday 15 March the Fed cut its rate to nearly zero and promised to buy at least $500 billion of Treasuries. Yields kept rising. Four days later it stopped being polite and bought on a scale never seen before. By the end of the month it had taken about $1 trillion, and the yields came down.",
+      "The Fed pays by creating reserves, which are banks' deposits at the Fed. Its balance sheet went from {v:WALCL@2020-02|tm1} to {v:WALCL@2020-06|tm1} in four months. It took more than five years to grow by that much after 2008."
+     ],
+     "chart": {
+      "title": "The Fed's balance sheet",
+      "from": "2019-07",
+      "to": "2021-06",
+      "series": [
+       {
+        "id": "WALCL",
+        "name": "Everything the Fed owns, $ trillions",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 1e-06
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Fed starts buying"
+       }
+      ],
+      "caption": "The steep part is about ten weeks long. The line goes flat in the summer and then climbs again steadily, because the Fed went on buying long after the emergency was over.",
+      "link": [
+       "#liquidity",
+       "Liquidity"
+      ]
+     }
+    },
+    {
+     "title": "Where the cash went",
+     "body": [
+      "Banks' reserves rose from {v:WRESBAL@2020-02|tm1} to {v:WRESBAL@2020-05|tm1} by May. But a good part of the new money ended up in a place few people look: the government's own bank account. The Treasury was borrowing in a hurry to pay for cheques and small business loans, and its balance at the Fed went from {v:WTREGEN@2020-02|tm1} to {v:WTREGEN@2020-07|tm1}.",
+      "The rescue worked, and it left a question. If the safest market in the world needs a rescue, how safe is it? In 2023 regulators decided that most trades should go through a central clearing house, so that one weak dealer can't jam the pipes. The debt has gone on growing in the meantime."
+     ],
+     "chart": {
+      "title": "Two accounts at the Fed",
+      "from": "2019-07",
+      "to": "2021-06",
+      "series": [
+       {
+        "id": "WRESBAL",
+        "name": "Banks' reserves, $ trillions",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 1e-06
+       },
+       {
+        "id": "WTREGEN",
+        "name": "The Treasury's account, $ trillions",
+        "fmt": "num1",
+        "color": "var(--color-accent)",
+        "scale": 1e-06
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Dash for cash"
+       },
+       {
+        "at": "2020-07",
+        "label": "Peak"
+       }
+      ],
+      "caption": "Blue jumps first. In the summer it slips back while orange climbs, because money the Treasury collects leaves the banks. When the Treasury spends it in 2021, blue goes up again.",
+      "link": [
+       "#liquidity",
+       "Liquidity"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It took purchases, not promises",
+     "body": "Announcing the programme on 15 March didn't stop the selling, since the sellers needed cash whatever the Fed said. Yields turned when the buying was stepped up on 19 March. The study names the sellers as mutual funds, foreign official holders and hedge funds.",
+     "cite": "Vissing-Jorgensen (2021), *The Treasury Market in Spring 2020 and the Response of the Federal Reserve*, Journal of Monetary Economics."
+    },
+    {
+     "title": "Safer banks, narrower pipes",
+     "body": "In 2008 Treasuries became dearer in the panic. In 2020 they became cheaper. This study's explanation is that since then dealers have faced limits on the size of their balance sheets, so when large holders sell, dealers need to be paid to take the bonds.",
+     "cite": "He, Nagel and Song (2022), *Treasury Inconvenience Yields during the COVID-19 Crisis*, Journal of Financial Economics."
+    },
+    {
+     "title": "Hedge funds were hurt by it more than they caused it",
+     "body": "Funds that had borrowed to bet on the gap between Treasuries and futures sold a great deal in March 2020, and got much of the blame. Two researchers find that they were more likely reacting to the trouble than starting it. Others give them a larger part.",
+     "cite": "Barth and Kahn (2021), *Hedge Funds and the Treasury Cash-Futures Disconnect*, Office of Financial Research Working Paper 21-01."
+    }
+   ],
+   "sources": "Federal Reserve (balance sheet, reserves, the Treasury's account, dollar index), Federal Reserve Bank of Chicago (financial conditions index), US Treasury (debt), Vissing-Jorgensen (2021) and the Federal Reserve Bank of New York on daily yields. The daily jump in yields can't be seen in monthly averages, so it is given in the text and not in a chart."
   }
  ]
 }
