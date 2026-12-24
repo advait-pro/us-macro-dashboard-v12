@@ -1280,7 +1280,7 @@ def build_markets(offline):
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
-    ap.add_argument('--only', default='', help='comma-separated: fred,world,uk,india,worldrates,lessons,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
+    ap.add_argument('--only', default='', help='comma-separated: fred,world,uk,india,worldrates,rstar,lessons,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
@@ -1304,6 +1304,14 @@ def main():
                 C.write_json('worldrates.json', wr)
         except Exception as e:
             log('World rates', 'worldrates.json', 'FAILED', f'{type(e).__name__}: {e}')
+    if run('rstar'):  # after the policy rates, which it reads
+        try:
+            import rstar
+            rs = rstar.build(a.offline)
+            if rs:
+                C.write_json('rstar.json', rs)
+        except Exception as e:
+            log('Neutral rate', 'rstar.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')
     if run('lessons'):  # country risk premiums and long-run stock returns, from the authors' own files
         try:
             import stocklessons

@@ -55,6 +55,9 @@ UNCOVERED = [
     ('Banking', 'Card limits and balances per adult in today\'s dollars', 'no agency publishes them; they divide New York Fed totals by the BLS adult population and restate them with the CPI, all as published'),
     ('Banking', 'Typical (median) noninterest share by bank size, and any single bank\'s mix', 'calculated by this site from each bank\'s FDIC call report as published'),
     ('Banking', 'Big-ten and big-five fee shares', 'shares of banks chosen by this site; each bank\'s fee total is checked'),
+    ('Neutral rate', 'Each central bank\'s r*, except the Fed\'s', 'read by hand in the bank\'s own publication, which is the only source; the page links to each one. New Zealand and South Korea were read second hand, and the page says so'),
+    ('Neutral rate', 'Restrictive or accommodative', 'this site\'s own comparison of the policy rate, inflation and r*, by the rule printed on the page'),
+    ('Neutral rate', 'r* from models since 1961', 'copied from the New York Fed and the Reserve Bank of Australia, the only publishers'),
     ('World rates', 'Policy rate decisions added by hand', 'newer than the BIS file; each carries its source on the page and gives way to the BIS figure when it arrives'),
     ('Global markets', 'Lines rebased to 100', 'plain rescaling of prices; the price changes are checked'),
     ('Stories', 'Differences and extremes quoted in the text', 'taken from series on the site by code; the calculated series behind them (growth rates, spreads, state shares) are checked'),
@@ -806,6 +809,36 @@ def world_rates():
     yield ecb_rate
 
 
+def neutral_rate():
+    B = (J('rstar.json') or {}).get('banks')
+    if not B:
+        return
+
+    def fed_longer_run():
+        for k, j, nm in (('mid', 'median', 'median'), ('lo', 'ctLo', 'bottom of the central range'), ('hi', 'ctHi', 'top of the central range')):
+            page = {}
+            for m in J('sep.json')['meetings']:
+                r = m['table'].get('ffr') or m['table'].get('fedfunds') or {}
+                if 'LR' in r.get('years', []):
+                    page[f"{m['date'][:4]}-{m['date'][4:6]}-{m['date'][6:]}"] = r[j][r['years'].index('LR')]
+            series('Neutral rate', f'Fed longer-run rate, {nm}', {e['d']: e.get(k) for e in B['US']['est']}, page, 'Federal Reserve, the projections page of each meeting', 2, 0.001, n=60)
+    yield fed_longer_run
+
+    for a, sid, nm, src in (('US', 'CPIAUCNS', 'US', 'BLS'), ('XM', 'CP0000EZ19M086NEST', 'euro area', 'Eurostat')):
+        yield lambda a=a, sid=sid, nm=nm, src=src: series('Neutral rate', f'Inflation used for the {nm}', dict(B[a]['cpi']), fred(sid, 'pc1'), f'{src} via FRED ({sid})', 2, 0.11, n=120, note='the BIS euro area follows its changing membership' if a == 'XM' else '')
+
+    def uk_cpi():
+        ix = dict(J('uk.json')['series']['CPI'])
+        theirs = {d: (v / ix[f'{int(d[:4]) - 1}{d[4:]}'] - 1) * 100 for d, v in ix.items() if f'{int(d[:4]) - 1}{d[4:]}' in ix}
+        series('Neutral rate', 'Inflation used for the UK', dict(B['GB']['cpi']), theirs, 'worked out from the ONS index', 2, 0.15, n=120, note='the index is published to one decimal, which moves the rate by up to 0.1, and the published rate is rounded')
+    yield uk_cpi
+
+    def fed_real():
+        ff, p = fred('FEDFUNDS'), fred('CPIAUCNS', 'pc1')
+        series('Neutral rate', 'US policy rate after inflation', dict(B['US']['real']), {d: ff[d] - p[d] for d in ff if d in p}, 'Fed funds rate (FEDFUNDS) less CPI inflation (CPIAUCNS), FRED', 3, 0.8, n=120, note='a month-end target against a monthly average of the market rate, so months with a rate change differ')
+    yield fed_real
+
+
 # ------------------------------------------------------------------ energy
 def energy():
     o = J('oilgas.json')
@@ -1264,7 +1297,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

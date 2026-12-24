@@ -34,6 +34,7 @@ export const COVERSET = {
     world: { title: ['Around the world ', 'in 30 markets'], scene: 'tickerboard', seed: 41, sub: 'Thirty stock indexes from Tokyo to São Paulo, grouped by region and coloured by how far they have moved in their own currency.' },
     commodities: { title: ['Gold, copper, ', 'oil and wheat'], scene: 'tickerboard', seed: 57, sub: 'Commodity futures, from metals to grains and livestock, coloured by how far their prices have moved, with ten years of prices below.' },
     rates: { title: ['What governments pay, ', 'country by country'], scene: 'bondladder', sub: 'How far 10-year government bond yields have moved around the world, and ten years of central bank policy rates.' },
+    rstar: { title: ['Neither brake ', 'nor accelerator'], scene: 'level', seed: 91, sub: 'Where 15 central banks think interest rates are neutral, how that view has changed, and where their rates stand today.' },
     forex: { title: ['The dollar against ', 'the world'], scene: 'exchange', sub: 'The dollar index and USD/INR, then major currencies sized by how much they trade against the dollar and coloured by how far they have moved.' },
     risk: { title: ['What investors charge ', 'each country'], scene: 'lighthouse', seed: 81, sub: 'Country risk and equity risk premiums since 2000 for more than 150 countries and territories.' },
     longrun: { title: ['A few stocks ', 'make the market'], scene: 'skyline', seed: 82, sub: 'What every US stock since 1926 returned over its life, and how few companies made the gains.' },

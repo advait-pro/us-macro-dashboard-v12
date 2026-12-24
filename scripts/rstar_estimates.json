@@ -1,0 +1,76 @@
+{
+ "read": "2026-12-24",
+ "banks": {
+  "US": {"target": 2, "kind": "Policymakers' own views, published every quarter", "note": "The Fed does not vote on one r*. Each policymaker writes down where the funds rate settles in the long run. The bar leaves out the three highest and three lowest answers; the mark is the middle one. The Fed's rate is a quarter-point range, and its midpoint is used here.", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "est": []},
+  "XM": {"target": 2, "kind": "Range across Eurosystem models", "note": "The ECB stresses that this range covers only the choice of model. Statistical uncertainty is much larger. No newer range was found.", "est": [
+    {"d": "2024-02-07", "lo": -0.75, "hi": 0.5, "basis": "real", "as": "since mid-2023", "src": "ECB Economic Bulletin 1/2024", "url": "https://www.ecb.europa.eu/press/economic-bulletin/focus/2024/html/ecb.ebbox202401_07~72edc611d3.en.html"},
+    {"d": "2025-02-07", "lo": -0.5, "hi": 1, "nom": [1.75, 3], "basis": "real", "as": "late 2024", "src": "ECB Economic Bulletin 1/2025", "url": "https://www.ecb.europa.eu/press/economic-bulletin/focus/2025/html/ecb.ebbox202501_08~3be5a005f9.en.html"}]},
+  "GB": {"target": 2, "kind": "Range across models, as described by the Deputy Governor", "note": "The Bank says its models give anything from 2% to 4% for Bank Rate. Policymaker Alan Taylor puts his own estimate at 3%.", "est": [
+    {"d": "2018-08-02", "lo": 0, "hi": 1, "mid": 0.25, "basis": "real", "src": "Inflation Report, August 2018", "url": "https://www.bankofengland.co.uk/-/media/boe/files/inflation-report/2018/august/inflation-report-august-2018.pdf"},
+    {"d": "2026-04-30", "lo": 2, "hi": 4, "basis": "nominal", "src": "Press conference, April 2026", "url": "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-report/2026/april/mpr-press-conference-transcript-april-2026.pdf"}]},
+  "JP": {"target": 2, "kind": "Range across six staff models", "note": "The Bank says it is hard to pin the level down in advance.", "est": [
+    {"d": "2024-12-19", "lo": -1, "hi": 0.5, "basis": "real", "as": "early 2023", "src": "Broad-Perspective Review, quoted in BOJ Review 2026-E-4", "url": "https://www.boj.or.jp/en/research/wps_rev/rev_2026/data/rev26e04a.pdf"},
+    {"d": "2026-03-27", "day": "March 2026", "lo": -0.9, "hi": 0.5, "basis": "real", "as": "Q3 2025", "src": "BOJ Review 2026-E-4", "url": "https://www.boj.or.jp/en/research/wps_rev/rev_2026/data/rev26e04a.pdf"}]},
+  "IN": {"target": 4, "kind": "Staff study in the RBI Bulletin", "note": "RBI staff estimate, in the RBI's own journal; the RBI says such articles are the authors' views. India's target is 4%, so the same r* means a higher neutral repo rate than elsewhere.", "est": [
+    {"d": "2022-06-16", "lo": 0.8, "hi": 1, "basis": "real", "as": "Oct to Dec 2021", "src": "RBI Bulletin, June 2022, quoted in July 2024", "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=22718"},
+    {"d": "2024-07-18", "lo": 1.4, "hi": 1.9, "basis": "real", "as": "Jan to Mar 2024", "src": "RBI Bulletin, July 2024", "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=22718"}]},
+  "CN": {"target": 2, "kind": "No official estimate", "none": "The People's Bank of China publishes no r*. A 2021 study by a PBoC official and a BIS economist put it at about 2% to 3%, down from 3% to 5% between the late 1990s and 2010.", "url": "https://www.bis.org/publ/work949.pdf", "est": []},
+  "CA": {"target": 2, "kind": "Staff assessment, updated every spring", "note": "The Bank publishes the neutral policy rate; the 2% inflation target is taken off here to get r*.", "est": [
+    {"d": "2016-04-13", "lo": 2.75, "hi": 3.75, "basis": "nominal", "src": "Monetary Policy Report, April 2016", "url": "https://www.bankofcanada.ca/wp-content/uploads/2016/04/mpr-2016-04-13.pdf"},
+    {"d": "2017-04-12", "lo": 2.5, "hi": 3.5, "basis": "nominal", "src": "Monetary Policy Report, April 2017", "url": "https://www.bankofcanada.ca/wp-content/uploads/2017/04/mpr-2017-04-12.pdf"},
+    {"d": "2019-04-24", "lo": 2.25, "hi": 3.25, "basis": "nominal", "src": "Staff Analytical Note 2019-11", "url": "https://www.bankofcanada.ca/2019/04/staff-analytical-note-2019-11/"},
+    {"d": "2021-04-21", "lo": 1.75, "hi": 2.75, "basis": "nominal", "src": "Staff Analytical Note 2021-6", "url": "https://www.bankofcanada.ca/2021/04/staff-analytical-note-2021-6/"},
+    {"d": "2022-04-13", "lo": 2, "hi": 3, "basis": "nominal", "src": "Staff Analytical Note 2022-3", "url": "https://www.bankofcanada.ca/2022/04/staff-analytical-note-2022-3/"},
+    {"d": "2023-05-04", "day": "May 2023", "lo": 2, "hi": 3, "basis": "nominal", "src": "Staff Analytical Note 2023-6", "url": "https://www.bankofcanada.ca/2023/05/staff-analytical-note-2023-6/"},
+    {"d": "2024-04-10", "lo": 2.25, "hi": 3.25, "basis": "nominal", "src": "Staff Analytical Note 2024-9", "url": "https://www.bankofcanada.ca/2024/04/staff-analytical-note-2024-9/"},
+    {"d": "2025-06-15", "day": "June 2025", "lo": 2.25, "hi": 3.25, "basis": "nominal", "src": "Staff Analytical Note 2025-16", "url": "https://www.bankofcanada.ca/2025/06/staff-analytical-note-2025-16/"},
+    {"d": "2026-04-29", "lo": 2.25, "hi": 3.25, "basis": "nominal", "src": "Monetary Policy Report, April 2026", "url": "https://www.bankofcanada.ca/publications/mpr/mpr-2026-04-29/appendix/"}]},
+  "AU": {"target": 2.5, "kind": "Range of central estimates across the RBA's models", "note": "The RBA's target is the middle of 2% to 3%.", "est": [
+    {"d": "2017-09-21", "day": "September 2017", "mid": 1, "basis": "real", "src": "RBA Bulletin, September 2017", "url": "https://www.rba.gov.au/publications/bulletin/2017/sep/2.html"},
+    {"d": "2024-03-01", "day": "March 2024 estimates", "lo": 0.53, "hi": 0.9, "basis": "real", "src": "Speech data, November 2026", "url": "https://www.rba.gov.au/speeches/2026/sp-so-2026-11-25.html"},
+    {"d": "2026-11-25", "lo": 0.5, "hi": 1.5, "basis": "real", "src": "Speech, November 2026", "url": "https://www.rba.gov.au/speeches/2026/sp-so-2026-11-25.html"}]},
+  "KR": {"target": 2, "kind": "Staff study, from press reports", "note": "Presented by a Bank of Korea economist at its May 2024 conference. These figures come from press reports of the talk; no newer official range was found.", "est": [
+    {"d": "2000-01-01", "day": "estimate for early 2000", "lo": 1.4, "hi": 3.1, "basis": "real", "back": true, "src": "Bank of Korea conference, May 2024", "url": "https://www.asiae.co.kr/en/article/2024053108234725456"},
+    {"d": "2020-01-01", "day": "estimate for early 2020", "lo": -1.1, "hi": 0.5, "basis": "real", "back": true, "src": "Bank of Korea conference, May 2024", "url": "https://www.asiae.co.kr/en/article/2024053108234725456"},
+    {"d": "2024-05-31", "lo": -0.2, "hi": 1.3, "basis": "real", "as": "early 2024", "src": "Bank of Korea conference, May 2024", "url": "https://www.asiae.co.kr/en/article/2024053108234725456"}]},
+  "CH": {"target": null, "kind": "Single figure: about 0%", "note": "The SNB aims for inflation between 0% and 2% and names no exact target, so no neutral policy rate is worked out here. The SNB sees r* as more likely to be rising than falling.", "est": [
+    {"d": "1987-07-01", "day": "estimate for 1985 to 1989", "lo": 1.3, "hi": 2.9, "basis": "real", "back": true, "src": "SNB Economic Studies 14/2025", "url": "https://www.snb.ch/en/publications/research/economic-studies/2025/economic_studies_2025_14"},
+    {"d": "2024-05-30", "mid": 0, "basis": "real", "src": "Speech by Thomas Jordan, May 2024", "url": "https://www.snb.ch/en/publications/communication/speeches/2024/ref_20240530_tjn"},
+    {"d": "2025-12-01", "day": "2025", "mid": 0, "basis": "real", "src": "SNB Economic Studies 14/2025", "url": "https://www.snb.ch/en/publications/research/economic-studies/2025/economic_studies_2025_14"}]},
+  "SE": {"target": 2, "kind": "The Riksbank's official range", "note": "The Riksbank publishes the neutral policy rate; the 2% inflation target is taken off here to get r*.", "est": [
+    {"d": "2017-02-15", "lo": 2.5, "hi": 4, "basis": "nominal", "src": "February 2017 report, quoted in December 2024", "url": "https://www.riksbank.se/globalassets/media/rapporter/ppr/penningpolitiska-rapporter-och-uppdateringar/engelska/2024/monetary-policy-report-december-2024.pdf"},
+    {"d": "2024-12-19", "lo": 1.5, "hi": 3, "basis": "nominal", "src": "Monetary Policy Report, December 2024", "url": "https://www.riksbank.se/globalassets/media/rapporter/ppr/penningpolitiska-rapporter-och-uppdateringar/engelska/2024/monetary-policy-report-december-2024.pdf"},
+    {"d": "2026-12-16", "lo": 1.5, "hi": 3, "basis": "nominal", "src": "Monetary Policy Report, December 2026", "url": "https://www.riksbank.se/globalassets/media/rapporter/ppr/penningpolitiska-rapporter-och-uppdateringar/engelska/2026/monetary-policy-report-december-2026.pdf"}]},
+  "NO": {"target": 2, "kind": "Norges Bank's official range", "note": "Reviewed at least once a year. Inside this range, the bank's model uses a neutral policy rate of 3.15%.", "est": [
+    {"d": "2023-06-22", "lo": -0.5, "hi": 0.5, "basis": "real", "src": "Monetary Policy Report 2/2023 (money market basis)", "url": "https://www.norges-bank.no/en/news-events/publications/Monetary-Policy-Report/2023/mpr-22023/web-report-mpr-22023/"},
+    {"d": "2024-06-20", "lo": -0.3, "hi": 0.7, "basis": "real", "src": "Monetary Policy Report 2/2024, quoted in 2/2025", "url": "https://www.norges-bank.no/en/news-events/publications/Monetary-Policy-Report/2025/mpr-22025/web-report-mpr-22025/"},
+    {"d": "2025-06-19", "lo": 0.25, "hi": 1.5, "basis": "real", "src": "Monetary Policy Report 2/2025", "url": "https://www.norges-bank.no/en/news-events/publications/Monetary-Policy-Report/2025/mpr-22025/web-report-mpr-22025/"},
+    {"d": "2026-06-18", "lo": 0.25, "hi": 1.75, "basis": "real", "src": "Monetary Policy Report 2/2026", "url": "https://www.norges-bank.no/en/news-events/publications/Monetary-Policy-Report/2026/mpr-22026/web-report-mpr-22026/"},
+    {"d": "2026-12-16", "lo": 0.25, "hi": 1.75, "basis": "real", "src": "Monetary Policy Report 4/2026", "url": "https://www.norges-bank.no/en/news-events/publications/Monetary-Policy-Report/2026/mpr-42026/web-report-mpr-42026/"}]},
+  "NZ": {"target": 2, "kind": "Long-run range, as stated by the Governor", "note": "The bank's own site turns away automated reading, so its latest figures were read through a search service and not in the original document.", "est": [
+    {"d": "2017-07-26", "lo": 2.6, "hi": 4.6, "mid": 3.5, "basis": "nominal", "src": "Speech by John McDermott, July 2017", "url": "https://www.bis.org/review/r170808e.pdf"},
+    {"d": "2019-08-20", "mid": 3.25, "basis": "nominal", "src": "Speech, August 2019", "url": "https://www.bis.org/speeches/20190829-inflation-dynamics-upside-down-down-under.pdf"},
+    {"d": "2020-03-10", "mid": 3, "basis": "nominal", "src": "Speech by Adrian Orr, March 2020", "url": "https://www.bis.org/speeches/20200311-navigating-low-altitude-monetary-policy-very-low-interest-rates.pdf"},
+    {"d": "2025-01-29", "lo": 2.5, "hi": 3.5, "basis": "nominal", "src": "Speech by Paul Conway, January 2025", "url": "https://www.rbnz.govt.nz/news-and-events/news/2025/01/beyond-the-cycle"},
+    {"d": "2026-10-15", "day": "October 2026", "lo": 2.5, "hi": 3.5, "mid": 3, "basis": "nominal", "src": "Media conference, October 2026", "url": "https://www.rbnz.govt.nz/news-and-events/media-conferences"}]},
+  "BR": {"target": 3, "kind": "Single figure used in the bank's projections", "note": "Copom chooses this figure after weighing several methods.", "est": [
+    {"d": "2020-12-17", "mid": 3, "basis": "real", "src": "Inflation Report, December 2020", "url": "https://www.bcb.gov.br/content/ri/inflationreport/202012/ri202012i.pdf"},
+    {"d": "2021-12-16", "mid": 3.5, "basis": "real", "src": "Inflation Report, December 2021", "url": "https://www.bcb.gov.br/content/ri/inflationreport/202112/ri202112i.pdf"},
+    {"d": "2022-06-30", "mid": 4, "basis": "real", "src": "Inflation Report, June 2022", "url": "https://www.bcb.gov.br/content/ri/inflationreport/202206/ri202206i.pdf"},
+    {"d": "2023-06-29", "mid": 4.5, "basis": "real", "src": "Inflation Report, June 2023", "url": "https://www.bcb.gov.br/content/ri/inflationreport/202306/ri202306i.pdf"},
+    {"d": "2024-06-27", "mid": 4.75, "basis": "real", "src": "Inflation Report, June 2024", "url": "https://www.bcb.gov.br/content/ri/inflationreport/202406/ri202406i.pdf"},
+    {"d": "2024-12-19", "mid": 5, "basis": "real", "src": "Inflation Report, December 2024", "url": "https://www.bcb.gov.br/content/ri/inflationreport/202412/ri202412i.pdf"},
+    {"d": "2026-09-24", "mid": 5, "basis": "real", "src": "Monetary Policy Report, September 2026", "url": "https://www.bcb.gov.br/content/ri/inflationreport/202609/rpm202609i.pdf"}]},
+  "MX": {"target": 3, "kind": "Banxico's official range", "note": "Reviewed every few years.", "est": [
+    {"d": "2017-01-01", "day": "before August 2019", "lo": 1.7, "hi": 3.3, "mid": 2.5, "basis": "real", "src": "Quarterly Report, April to June 2026", "url": "https://www.banxico.org.mx/publications-and-press/quarterly-reports/%7B5C46B8D5-DCB3-4276-1BF2-4C5CFD674495%7D.pdf"},
+    {"d": "2019-08-28", "lo": 1.8, "hi": 3.4, "mid": 2.6, "basis": "real", "src": "Quarterly Report, April to June 2026", "url": "https://www.banxico.org.mx/publications-and-press/quarterly-reports/%7B5C46B8D5-DCB3-4276-1BF2-4C5CFD674495%7D.pdf"},
+    {"d": "2024-08-28", "lo": 1.8, "hi": 3.6, "mid": 2.7, "basis": "real", "src": "Quarterly Report, April to June 2026", "url": "https://www.banxico.org.mx/publications-and-press/quarterly-reports/%7B5C46B8D5-DCB3-4276-1BF2-4C5CFD674495%7D.pdf"}]},
+  "ZA": {"target": 3, "kind": "Single figure used in the bank's forecasts", "note": "The estimate for 2026. The bank expects r* to settle at 2.5% in the long run. The inflation target was lowered to 3% in 2025.", "est": [
+    {"d": "2018-06-01", "day": "2018", "mid": 2, "basis": "real", "src": "Occasional Bulletin of Economic Notes 18/01", "url": "https://www.resbank.co.za/content/dam/sarb/publications/occasional-bulletin-of-economic-notes/2018/8281/OBEN1801.pdf"},
+    {"d": "2024-04-30", "day": "April 2024, for 2024", "mid": 2.7, "basis": "real", "src": "Monetary Policy Review, April 2024", "url": "https://www.resbank.co.za/content/dam/sarb/publications/monetary-policy-review/2024/Monetary%20Policy%20Review%20April%202024.pdf"},
+    {"d": "2025-11-20", "mid": 2.76, "basis": "real", "src": "MPC forecast report, November 2025", "url": "https://www.resbank.co.za/content/dam/sarb/publications/statements/monetary-policy-statements/2025/november/forecast.pdf"},
+    {"d": "2026-11-19", "mid": 2.81, "basis": "real", "src": "MPC forecast report, November 2026", "url": "https://www.resbank.co.za/content/dam/sarb/publications/statements/monetary-policy-statements/2026/november/forecast.pdf"}]},
+  "ID": {"target": 2.5, "kind": "No official estimate", "none": "No r* published by Bank Indonesia was found.", "est": []},
+  "TR": {"target": 5, "kind": "No official estimate", "none": "No r* published by the Central Bank of Turkey was found.", "est": []}
+ }
+}

@@ -330,6 +330,17 @@ export const SCENES = {
       + `<text x="${cx - 165}" y="282" text-anchor="middle" font-size="19" font-family="system-ui,sans-serif" font-weight="700" fill="${p.ink}" opacity=".7">earned</text><text x="${cx + 165}" y="282" text-anchor="middle" font-size="19" font-family="system-ui,sans-serif" font-weight="700" fill="${p.ink}" opacity=".7">paid</text></g>`;
     return s;
   },
+  // Neutral rate: the same balance, level, with nothing outweighing anything
+  level(r, p = PAL.dawn) {
+    let s = sky(p, 'g19') + sun(p, 1110, 90, 30) + hills(r, 330, 26, p.far, 3) + `<rect y="350" width="${W}" height="50" fill="${p.mid}"/>`;
+    const cx = 910, gold = '#e8b85a', edge = '#b98a34';
+    s += `<rect x="${cx - 5}" y="120" width="10" height="230" fill="${p.ink}"/><rect x="${cx - 60}" y="342" width="120" height="10" rx="4" fill="${p.ink}"/><circle cx="${cx}" cy="120" r="10" fill="${p.ink}"/>`;
+    s += `<g transform="rotate(0 ${cx} 128)"><rect x="${cx - 175}" y="124" width="350" height="8" rx="4" fill="${p.ink}"/>`
+      + `<path d="M${cx - 165},132 L${cx - 215},230 M${cx - 165},132 L${cx - 115},230 M${cx + 165},132 L${cx + 115},230 M${cx + 165},132 L${cx + 215},230" stroke="${p.ink}" stroke-width="2"/>`
+      + `<path d="M${cx - 227},230 h124 q-10,24 -62,24 q-52,0 -62,-24z" fill="${p.ink}"/><path d="M${cx + 103},230 h124 q-10,24 -62,24 q-52,0 -62,-24z" fill="${p.ink}"/>`
+      + coins(cx - 165, 224, 5, gold, edge, 40) + coins(cx + 165, 224, 5, gold, edge, 40) + `</g>`;
+    return s;
+  },
   // Profitability: a bank front with stacks of coins rising beside it like a bar chart
   profits(r, p = PAL.dawn) {
     let s = sky(p, 'g19') + sun(p, 1100, 100, 40) + cloud(860, 80, 1, '#fff', 0.6) + `<rect y="340" width="${W}" height="60" fill="${p.mid}"/>`;
