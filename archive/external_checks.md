@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-24T15:38+00:00 UTC. 388 numbers compared: 192 with an independent source, 147 with the publisher's own figure, 49 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-24T16:08+00:00 UTC. 392 numbers compared: 196 with an independent source, 147 with the publisher's own figure, 49 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -300,9 +300,9 @@ None.
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 73.6 | 145.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | WTI crude: price a year ago | 58.3484 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.2378 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.2411 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 5909.8894 | 5814.8569 | $/tonne | 2025-12-24 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 5909.8912 | 5814.8569 | $/tonne | 2025-12-24 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
@@ -355,6 +355,10 @@ None.
 | UK | Borrowing by financial year | 135.911 | 135.92 | £bn | 2023-24 | recomputed as spending minus receipts | 3 | ok |
 | UK | Monthly borrowing | -31.67 | -31.67 | £bn | 2026-01-01 | recomputed as current deficit plus net investment | 3 | ok |
 | UK | Borrowing, 2025-26 | 130.69 | 132.74 | £bn | 2025-26 | Office for Budget Responsibility, 2026-03 | 1 | ok |
+| UK | Household deposits by type, plus notes and coins | 2060.475 | 2065.38 | £bn | 2026-09-01 | Bank of England, published total | 1 | ok |
+| UK | Mortgages, cards and other loans to people | 1978.628 | 1978.627 | £bn | 2026-06-01 | Bank of England, published total | 1 | ok |
+| UK | Bank loans, sum of the industries | 605.604 | 605.606 | £bn | 2026-08-01 | Bank of England, published total | 1 | ok |
+| UK | Bank costs, staff plus other costs | 87.931 | 87.931 | £bn | 2021-01-01 | Bank of England, published total | 1 | ok |
 | UK | GDP of the 12 nations and regions, summed | 2858.867 | 2884.006 | £bn | 2024 | Office for National Statistics, UK total in the same release | 2 | ok |
 | UK | Receipts of the 12 nations and regions, summed | 1138.796 | 1138.796 | £bn | 2025 | Office for National Statistics, UK total | 3 | ok |
 | UK | Spending of the 12 nations and regions, summed | 1290.563 | 1290.561 | £bn | 2025 | Office for National Statistics, UK total | 3 | ok |
