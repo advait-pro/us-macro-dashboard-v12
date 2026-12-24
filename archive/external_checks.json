@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-24T05:06+00:00",
+"generated": "2026-12-24T05:31+00:00",
 "counts": {
 "checked": 370,
 "independent": 191,
@@ -3370,28 +3370,28 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.3791,
-"theirs": 58.55,
-"gap": -0.1709,
-"tol": 7.026,
+"ours": 58.3496,
+"theirs": 58.72,
+"gap": -0.3704,
+"tol": 7.0464,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
-"asof": "2025-12-23",
+"asof": "2025-12-24",
 "unit": "$",
 "note": "futures against spot; 2026-12-24"
 },
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.38,
+"ours": 62.2411,
 "theirs": 63.7,
-"gap": -1.32,
+"gap": -1.4589,
 "tol": 7.644,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
-"asof": "2025-12-23",
+"asof": "2025-12-24",
 "unit": "$",
 "note": "futures against spot; 2026-12-24"
 },
@@ -3407,14 +3407,14 @@
 "status": "ok",
 "asof": "2025-12",
 "unit": "$",
-"note": "front-month futures in both; the page shows the price on 2025-12-23"
+"note": "front-month futures in both; the page shows the price on 2025-12-24"
 },
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 5899.9384,
+"ours": 5899.9176,
 "theirs": 5814.8569,
-"gap": 85.0814,
+"gap": 85.0607,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
