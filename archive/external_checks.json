@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-24T21:38+00:00",
+"generated": "2026-12-24T22:08+00:00",
 "counts": {
-"checked": 437,
-"independent": 204,
+"checked": 445,
+"independent": 210,
 "published": 170,
-"recalculated": 63,
+"recalculated": 65,
 "review": 0,
-"not_run": 1
+"not_run": 0
 },
 "checks": [
 {
@@ -357,7 +357,7 @@
 "status": "ok",
 "asof": "2023-09-12",
 "unit": "pts",
-"note": "worst of 1000 dates to 2026-12-23"
+"note": "worst of 1000 dates to 2026-12-24"
 },
 {
 "area": "Rates",
@@ -371,7 +371,7 @@
 "status": "ok",
 "asof": "2023-08-14",
 "unit": "pts",
-"note": "worst of 1000 dates to 2026-12-23"
+"note": "worst of 1000 dates to 2026-12-24"
 },
 {
 "area": "Rates",
@@ -4251,6 +4251,62 @@
 },
 {
 "area": "UK",
+"name": "Household deposits by type, plus notes and coins",
+"ours": 2060.475,
+"theirs": 2065.38,
+"gap": -4.905,
+"tol": 10.3269,
+"source": "Bank of England, published total",
+"level": 1,
+"status": "ok",
+"asof": "2026-09-01",
+"unit": "£bn",
+"note": "worst of 6 dates to 2026-10-01"
+},
+{
+"area": "UK",
+"name": "Mortgages, cards and other loans to people",
+"ours": 1978.628,
+"theirs": 1978.627,
+"gap": 0.001,
+"tol": 9.8931,
+"source": "Bank of England, published total",
+"level": 1,
+"status": "ok",
+"asof": "2026-06-01",
+"unit": "£bn",
+"note": "worst of 6 dates to 2026-10-01"
+},
+{
+"area": "UK",
+"name": "Bank loans, sum of the industries",
+"ours": 605.604,
+"theirs": 605.606,
+"gap": -0.002,
+"tol": 3.028,
+"source": "Bank of England, published total",
+"level": 1,
+"status": "ok",
+"asof": "2026-08-01",
+"unit": "£bn",
+"note": "worst of 6 dates to 2026-10-01"
+},
+{
+"area": "UK",
+"name": "Bank costs, staff plus other costs",
+"ours": 87.931,
+"theirs": 87.931,
+"gap": 0.0,
+"tol": 0.4397,
+"source": "Bank of England, published total",
+"level": 1,
+"status": "ok",
+"asof": "2021-01-01",
+"unit": "£bn",
+"note": "worst of 5 dates to 2025-01-01"
+},
+{
+"area": "UK",
 "name": "Mortgages owed by households, end of quarter",
 "ours": 1659.225,
 "theirs": 1665.75,
@@ -5046,6 +5102,62 @@
 "asof": "2023-24",
 "unit": "₹bn",
 "note": "worst of 3 dates to 2024-25"
+},
+{
+"area": "India",
+"name": "Energy supplied, sum of the fuels",
+"ours": 675.394,
+"theirs": 675.395,
+"gap": -0.001,
+"tol": 0.6754,
+"source": "Ministry of Statistics, its published total",
+"level": 3,
+"status": "ok",
+"asof": "2015-16",
+"unit": "Mtoe",
+"note": "worst of 10 dates to 2024-25"
+},
+{
+"area": "India",
+"name": "Energy used, sum of the fuels and users",
+"ours": 492.73,
+"theirs": 492.728,
+"gap": 0.002,
+"tol": 0.4927,
+"source": "Ministry of Statistics, its published total",
+"level": 3,
+"status": "ok",
+"asof": "2018-19",
+"unit": "Mtoe",
+"note": "worst of 10 dates to 2024-25"
+},
+{
+"area": "India",
+"name": "Crude oil imports",
+"ours": 232.4721,
+"theirs": 233.0,
+"gap": -0.5279,
+"tol": 4.66,
+"source": "Reserve Bank of India, crude oil imports in tonnes",
+"level": 1,
+"status": "ok",
+"asof": "2022-23",
+"unit": "Mt",
+"note": "worst of 6 dates to 2024-25"
+},
+{
+"area": "India",
+"name": "Hydropower",
+"ours": 149.0385,
+"theirs": 148.634,
+"gap": 0.4045,
+"tol": 2.9727,
+"source": "Central Electricity Authority, large hydro",
+"level": 1,
+"status": "ok",
+"asof": "2024-25",
+"unit": "TWh",
+"note": "worst of 4 dates to 2024-25"
 },
 {
 "area": "India",
@@ -6140,13 +6252,7 @@
 "note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
 }
 ],
-"not_run": [
-[
-"united_kingdom",
-"banking",
-"ValueError: refused LPMVVHR,LPMBZ2A"
-]
-],
+"not_run": [],
 "uncovered": [
 [
 "India",

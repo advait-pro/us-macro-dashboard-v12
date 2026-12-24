@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-24T21:38+00:00 UTC. 437 numbers compared: 204 with an independent source, 170 with the publisher's own figure, 63 recalculated. 0 outside tolerance, 1 not run.
+Run 2026-12-24T22:08+00:00 UTC. 445 numbers compared: 210 with an independent source, 170 with the publisher's own figure, 65 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,7 @@ None.
 
 ## Not run
 
-- united_kingdom, banking: ValueError: refused LPMVVHR,LPMBZ2A
+None.
 
 ## No outside figure exists
 
@@ -367,6 +367,10 @@ None.
 | UK | Borrowing by financial year | 135.911 | 135.92 | £bn | 2023-24 | recomputed as spending minus receipts | 3 | ok |
 | UK | Monthly borrowing | -31.67 | -31.67 | £bn | 2026-01-01 | recomputed as current deficit plus net investment | 3 | ok |
 | UK | Borrowing, 2025-26 | 130.69 | 132.74 | £bn | 2025-26 | Office for Budget Responsibility, 2026-03 | 1 | ok |
+| UK | Household deposits by type, plus notes and coins | 2060.475 | 2065.38 | £bn | 2026-09-01 | Bank of England, published total | 1 | ok |
+| UK | Mortgages, cards and other loans to people | 1978.628 | 1978.627 | £bn | 2026-06-01 | Bank of England, published total | 1 | ok |
+| UK | Bank loans, sum of the industries | 605.604 | 605.606 | £bn | 2026-08-01 | Bank of England, published total | 1 | ok |
+| UK | Bank costs, staff plus other costs | 87.931 | 87.931 | £bn | 2021-01-01 | Bank of England, published total | 1 | ok |
 | UK | Mortgages owed by households, end of quarter | 1659.225 | 1665.75 | £bn | 2025-01-01 | Bank of England, mortgages | 3 | ok |
 | UK | Household loans, share of GDP | 71.9412 | 72.2 | % of GDP | 2026-04-01 | BIS via FRED (QGBHAM770A) | 2 | ok |
 | UK | Household net worth, sum of the parts | 9826.681 | 9826.681 | £bn | 2018-01-01 | its published total | 3 | ok |
@@ -424,6 +428,10 @@ None.
 | India | New financial saving less new debt, quarters added up | 13910.62 | 13910.63 | ₹bn | 2022 | Reserve Bank of India, its published year | 3 | ok |
 | India | New financial saving of households | 36018.39 | 35756.57 | ₹bn | 2023-24 | statistics ministry, national accounts | 1 | ok |
 | India | New debts of households | 19094.25 | 18790.0 | ₹bn | 2023-24 | statistics ministry, national accounts | 1 | ok |
+| India | Energy supplied, sum of the fuels | 675.394 | 675.395 | Mtoe | 2015-16 | Ministry of Statistics, its published total | 3 | ok |
+| India | Energy used, sum of the fuels and users | 492.73 | 492.728 | Mtoe | 2018-19 | Ministry of Statistics, its published total | 3 | ok |
+| India | Crude oil imports | 232.4721 | 233.0 | Mt | 2022-23 | Reserve Bank of India, crude oil imports in tonnes | 1 | ok |
+| India | Hydropower | 149.0385 | 148.634 | TWh | 2024-25 | Central Electricity Authority, large hydro | 1 | ok |
 | India | Real GDP growth, by financial year | 9.6474 | 9.7 | pts | 2021 | IMF World Economic Outlook, same financial years | 1 | ok |
 | India | Consumer price inflation, yearly average | 2.07 | 2 | pts | 2025 | IMF World Economic Outlook, same financial years | 1 | ok |
 | India | Rupees per dollar, monthly average | 90.748 | 90.9025 | ₹ | 2026-01-01 | Federal Reserve H.10, via FRED | 1 | ok |
