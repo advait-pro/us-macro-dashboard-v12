@@ -1331,6 +1331,8 @@ def main():
             uk.build(a.offline)
             import uk_banking
             uk_banking.build(a.offline)
+            import uk_oilgas
+            uk_oilgas.build(a.offline)
         except Exception as e:
             log('UK', 'uk.json', 'FAILED', f'{type(e).__name__}: {e}; last files kept')
     if run('india'):

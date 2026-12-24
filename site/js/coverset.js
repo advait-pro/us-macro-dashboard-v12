@@ -108,6 +108,12 @@ export const COVERSET = {
     yields: { title: ['The gilt curve, ', 'any day since 2016'], scene: 'curveroad', seed: 36, sub: 'What the UK government pays to borrow, from two years to thirty.' },
     history: { title: ['Bank Rate and ', 'what borrowers pay'], scene: 'bondladder', seed: 37, sub: 'Policy and market rates, spreads, real yields, mortgages and business loans.' },
   },
+  'uk-oilgas': {
+    output: { title: ['What is left ', 'in the North Sea'], scene: 'lighthouse', seed: 97, sub: 'Yearly output since 1960 and every month since the 1990s.' },
+    trade: { title: ['Where Britain gets ', 'its oil and gas'], scene: 'harbor', seed: 98, sub: 'Imports, exports, routes and the countries at the other end.' },
+    refining: { title: ['From crude oil ', 'to the filling station'], scene: 'refinery', seed: 99, sub: 'What refineries make, what is burned and what is in the tanks.' },
+    gas: { title: ['Who burns ', 'the gas'], scene: 'pipeline', seed: 100, sub: 'Homes, power stations and industry, and how much comes from abroad.' },
+  },
   'uk-banking': {
     lending: { title: ['Who owes what ', 'in the UK'], scene: 'market', seed: 91, sub: 'Mortgages, cards, personal loans and business loans.' },
     deposits: { title: ['Where the UK ', 'keeps its money'], scene: 'vault', seed: 92, sub: 'Household and company deposits, by type.' },
@@ -170,5 +176,5 @@ export const COVERSET = {
   'in-liquidity': { _: { title: ['Money at the ', 'Reserve Bank'], scene: 'reservoir', seed: 79, sub: 'Cash parked by banks, what adds to it or drains it, reserves and the rupee.' } },
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
-  'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-liquidity': 'UK · Liquidity',
+  'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-oilgas': 'UK · Oil and gas', 'uk-liquidity': 'UK · Liquidity',
   'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-liquidity': 'India · Liquidity' };

@@ -1252,6 +1252,27 @@ def united_kingdom():
         series('UK', 'Bank costs, staff plus other costs', total('YSTAFF', 'YOTHER'), total('YCOST'), boe, 1, 0.005, '£bn', n=5, rel=True)
     yield banking
 
+    def oilgas():
+        D = J('uk_oilgas.json')
+        O = {k: dict(map(tuple, v)) for k, v in D['series'].items()}
+        desnz = 'Energy Security and Net Zero, yearly history'
+
+        def year(*ks):
+            out = {}
+            for k in ks:
+                for d, v in O[k].items():
+                    out.setdefault(d[:4], {}).setdefault(k, []).append(v)
+            return {y: sum(sum(v) for v in o.values()) / 1000 for y, o in out.items() if all(len(o.get(k, [])) == 12 for k in ks)}
+        for name, ks, y, unit in (('Oil output', ('CRUDE',), 'CRUDEY', 'Mt'), ('Crude and feedstock imports', ('CRUDEIN', 'FEEDIN'), 'CRUDEINY', 'Mt'), ('Oil processed by refineries', ('THROUGH',), 'THROUGHY', 'Mt'),
+                                  ('Gas output', ('GAS',), 'GASY', 'TWh'), ('Gas imports', ('GASIN',), 'GASINY', 'TWh'), ('Gas exports', ('GASOUT',), 'GASOUTY', 'TWh')):
+            series('UK', f'{name}, months added up', year(*ks), {d[:4]: v / 1000 for d, v in O[y].items()}, desnz, 1, 0.01, unit, n=8, rel=True)
+        series('UK', 'Gas imports, sum of the routes', {d: (v + O['BELPIPE'][d] + O['NLPIPE'][d] + O['LNG'][d]) / 1000 for d, v in O['NORPIPE'].items()}, {d: v / 1000 for d, v in O['GASIN'].items()}, 'its published total', 3, 0.02, 'TWh', n=24, rel=True)
+        for w, t, a, b in (('from', 'Total imports', 'CRUDEIN', 'FUELIN'), ('to', 'Total exports', 'CRUDEOUT', 'FUELOUT')):
+            last = sorted(O[a])[-12:]
+            for i, k, n in ((0, a, 'crude'), (1, b, 'fuels')):
+                add('UK', f'{t[6:].capitalize()} of {n}, sum of the countries', sum(o['last'][i] for c, o in D[w]['by'].items() if c != t and 'last' in o) / 1000, sum(O[k][d] for d in last) / 1000, 'its monthly total', 3, 0.01, 'Mt', D[w]['to'], rel=True)
+    yield oilgas
+
     def regions():
         R = [c for c in reg['names'] if c != 'UK']
         g = reg['money']['gdp']
