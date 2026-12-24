@@ -168,6 +168,7 @@ export const COVERSET = {
     history: { title: ['The repo rate and ', 'what borrowers pay'], scene: 'bondladder', seed: 78, sub: 'Policy and market rates, spreads, bank rates and lending.' },
   },
   'in-banking': {
+    households: { title: ['What Indian households ', 'own and owe'], scene: 'ledger', seed: 103, sub: 'Deposits, shares, insurance, cash and loans, quarter by quarter.' },
     banks: { title: ['What Indian banks ', 'lend and owe'], scene: 'banks', seed: 83, sub: 'Loans, deposits, borrowings and bad loans, by type of bank.' },
     profit: { title: ['What Indian banks ', 'earn'], scene: 'vault', seed: 96, sub: 'Profit, what loans and deposits cost, bad loans and capital.' },
     borrowers: { title: ['Who borrows, ', 'and from whom'], scene: 'market', seed: 84, sub: 'Credit by borrower, and the lenders outside the banks.' },

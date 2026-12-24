@@ -10,8 +10,9 @@ import { pct, pts } from './ukeconomy.js';
 import { RBI, inr, rs, fyName, line, chart, fyPts, tileRow, mix, toShare } from './ineconomy.js';
 import { sg } from './regions.js';
 import { stateExplorer, withMap } from './inpages.js';
+import { wealth } from './inwealth.js';
 
-export const SUBS = [['banks', 'Banks'], ['profit', 'Profit'], ['borrowers', 'Who borrows'], ['nonbank', 'Non-bank lenders'], ['funds', 'Mutual funds'], ['places', 'State by state']];
+export const SUBS = [['banks', 'Banks'], ['profit', 'Profit'], ['borrowers', 'Who borrows'], ['nonbank', 'Non-bank lenders'], ['funds', 'Mutual funds'], ['households', 'Household wealth'], ['places', 'State by state']];
 const P1 = pct(1), P0 = pct(0), rupee = (v) => inr(v);
 const HB = `${RBI}, Handbook of Statistics`, TP = `${RBI}, Report on Trend and Progress of Banking`;
 const of = (o) => pts(Object.entries(o || {}).sort());
@@ -229,7 +230,8 @@ function funds(root, u, B, params, setParam) {
   draw();
 }
 
-const INTRO = { banks: 'What Indian banks lend, what they collect in deposits and borrow, and how much of it is not being repaid.',
+const INTRO = { households: 'The money and investments Indian households hold, what they owe, what they add each quarter, and what the last official survey found on homes and land.',
+  banks: 'What Indian banks lend, what they collect in deposits and borrow, and how much of it is not being repaid.',
   profit: 'What Indian banks earn, what they pay savers and charge borrowers, what bad loans cost them, and the capital behind it all.', borrowers: 'Where credit goes in India, sector by sector, and how much now comes from outside the banks.',
   nonbank: 'Finance companies that lend without being banks: how big they are, who they lend to and where their own money comes from.', funds: 'How much Indians hold in mutual funds, how much new money goes in each year, and which fund houses it goes to.',
   places: 'Where in India the money in banks comes from and where it is lent, and how both have grown in each state.' };
@@ -260,6 +262,7 @@ async function places(root, params, setParam, isCurrent) {
 }
 export async function render(root, params, { setParam, sub, isCurrent }) {
   if (sub === 'places') return places(root, params, setParam, isCurrent);
+  if (sub === 'households') { root.append(viewHead('Banking', INTRO.households)); return wealth(root, params, setParam, isCurrent); }
   if (sub === 'profit') {
     let D; try { D = await load('in_profit.json'); } catch (e) { root.append(viewHead('Banking', INTRO.profit), failed('India bank profits', e)); return; }
     if (!isCurrent()) return;

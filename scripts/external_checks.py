@@ -967,6 +967,20 @@ def india():
         series('India', 'Capital of banks, % of risk-weighted assets', D['capital']['all'], G['crarpub'], f'{RB}, its summary table', 1, 0.11, 'pts', n=8)
     yield bank_profit
 
+    def household_wealth():
+        D, RB = J('in_wealth.json'), 'Reserve Bank of India'
+        K, F, Y = D['stock'], D['flow'], D['year']
+        series('India', 'Household money and investments, sum of the kinds', {d: sum(K[k][d] for k in ('dep', 'otherdep', 'life', 'cash', 'inv', 'ppf', 'pension', 'small')) for d in K['all']}, K['all'], f'{RB}, its published total', 2, 0.001, '₹bn', n=8, rel=True)
+        series('India', 'Household debts, sum of the lenders', {d: K['bank'][d] + K['nonbank'][d] for d in K['debt']}, K['debt'], f'{RB}, its published total', 2, 0.001, '₹bn', n=8, rel=True)
+        by = {}
+        for d, v in F['net'].items():
+            by.setdefault(str(int(d[:4]) - (d[5:7] < '04')), []).append(v)
+        series('India', 'New financial saving less new debt, quarters added up', {y: sum(v) for y, v in by.items() if len(v) == 4}, {y[:4]: v for y, v in Y['net'].items()}, f'{RB}, its published year', 3, 0.001, '₹bn', n=4, rel=True)
+        N = u['house']['save']
+        for name, k, line in (('New financial saving of households', 'all', 'Financial saving, gross'), ('New debts of households', 'debt', 'Financial liabilities')):
+            series('India', name, Y[k], N[line], 'statistics ministry, national accounts', 1, 0.02, '₹bn', n=3, rel=True)
+    yield household_wealth
+
     def half(s):  # {half-year: sum}, full halves only
         out = {}
         for d, v in s.items():
