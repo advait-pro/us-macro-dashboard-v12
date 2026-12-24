@@ -256,8 +256,9 @@ def price_take(u):
 
 
 def price_keep(have, u, new):
-    for d, crops in new['days'].items():
-        old = have.setdefault('days', {}).get(d)
+    have.setdefault('days', {})
+    for d, crops in new['days'].items():  # empty early in the morning in India, before the markets report
+        old = have['days'].get(d)
         if not old or sum(v[1] for v in crops.values()) >= sum(v[1] for v in old.values()):  # a day is read again until its file is complete
             have['days'][d] = crops
     months = {}
@@ -316,7 +317,11 @@ def refresh(budget=1200):
                         continue
                     key, n, new = res
                     if n:
-                        keep(have, key, new)
+                        try:
+                            keep(have, key, new)
+                        except Exception as e:  # one bad reading must not stop the others
+                            fail.append((name, u, f'{type(e).__name__}: {e}'[:140]))
+                            continue
                         ok += 1
                     if settled(name, key, n):
                         have['got'][key] = n
