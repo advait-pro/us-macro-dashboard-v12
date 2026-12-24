@@ -340,21 +340,26 @@ FBX = {'FBX': ('freightos-baltic-index-global-container-pricing-index', 'Global 
 
 
 def freightos():
+    why = []
+
     def one(k):
         base = 'https://terminal.freightos.com/' if k == 'FBX' else 'https://www.freightos.com/enterprise/terminal/'
         url = base + FBX[k][0] + '/'
         try:
             t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<(script|style).*?</\1>|<[^>]+>', ' ', get(url, tries=2).decode('utf-8', 'ignore'), flags=re.S)))
             v = re.search(r'Current F[BA]X\s*\$\s*([\d,]+\.?\d*)', t)
+            if not v:
+                why.append(f'no price on a page of {len(t)} characters')
             return k, url, float(v.group(1).replace(',', '')) if v else None
-        except Exception:
+        except Exception as e:
+            why.append(f'{type(e).__name__}: {str(e)[:80]}')
             return k, url, None
     with ThreadPoolExecutor(3) as ex:
         got = list(ex.map(one, FBX))
     day = C.now_utc().date().isoformat()
     ok = [[k, day, v] for k, _, v in got if v]
     if len(ok) < 5:
-        raise ValueError(f'only {len(ok)} lanes read')
+        raise ValueError(f'only {len(ok)} lanes read ({why[0] if why else "no reason given"})')
     s = {}
     for c, d, v in save_rows('freightos.csv', ['item', 'date', 'value'], ok, 2):
         s.setdefault(c, []).append([d, float(v)])

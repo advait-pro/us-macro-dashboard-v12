@@ -9624,6 +9624,348 @@
     }
    ],
    "sources": "Federal Reserve (balance sheet, reserves, the Treasury's account, dollar index), Federal Reserve Bank of Chicago (financial conditions index), US Treasury (debt), Vissing-Jorgensen (2021) and the Federal Reserve Bank of New York on daily yields. The daily jump in yields can't be seen in monthly averages, so it is given in the text and not in a chart."
+  },
+  {
+   "kind": "case",
+   "id": "downgrade-2011",
+   "tab": "fiscal",
+   "kicker": "Fiscal",
+   "title": "America lost its perfect credit rating, and lenders charged it less",
+   "dek": "On a Friday evening in August 2011 a rating agency announced that the United States was no longer among the world's safest borrowers. By the rules of finance, a borrower who gets riskier pays more. Investors took the weekend to think it over. On Monday they sold everything they could and bought American government debt.",
+   "from": "2010-06",
+   "to": "2012-12",
+   "stats": [
+    {
+     "value": "{v:DGS10@2011-07|pct1} to {v:DGS10@2011-09|pct1}",
+     "label": "what America paid to borrow for ten years, the month before the downgrade and the month after"
+    },
+    {
+     "value": "{pch:SPX@2011-07..2011-09|spct0}",
+     "label": "S&P 500 over the same two months"
+    },
+    {
+     "value": "{v:UMCSENT@2011-08|num0}",
+     "label": "consumer confidence in August 2011, down from {v:UMCSENT@2011-05|num0} in May"
+    },
+    {
+     "value": "{v:GFDEGDQ188S@2011-07|pct0}",
+     "label": "federal debt as a share of GDP, up from {v:GFDEGDQ188S@2007-07|pct0} four years before"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A bill for things already bought",
+     "body": [
+      "Congress decides what the government spends and what taxes it collects. Then, separately, it votes on whether the government may borrow the difference. For most of its history that second vote was a formality with speeches. In the summer of 2011 the new majority in the House said it would vote yes only in exchange for deep spending cuts.",
+      "The Treasury said it would run out of ways to pay on 2 August. A deal was reached two days before and signed on the day itself. Government auditors later worked out that the delay had cost taxpayers about $1.3 billion in extra interest that year."
+     ],
+     "chart": {
+      "title": "Consumer confidence",
+      "from": "2010-06",
+      "to": "2012-12",
+      "series": [
+       {
+        "id": "UMCSENT",
+        "name": "University of Michigan consumer confidence index",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-08",
+        "label": "Debt limit and downgrade"
+       }
+      ],
+      "caption": "The line drops for three months while Washington argues, and it takes until the winter to climb back. Nobody's taxes or wages had changed yet.",
+      "link": [
+       "#economy?s=consumer",
+       "Economy: consumer"
+      ]
+     }
+    },
+    {
+     "title": "A mistake of two trillion dollars",
+     "body": [
+      "Standard & Poor's had given America its top grade since 1941. On 5 August it took it away. Hours earlier, officials at the Treasury had been shown a draft and found an error in it of about $2 trillion. The agency corrected the number, changed the argument and published anyway.",
+      "Its point was about politics more than arithmetic. A country that prints the money it owes can always pay. S&P's worry was that America had shown it might choose not to. Critics replied that this was the same firm that had given its top grade to bundles of bad mortgages."
+     ],
+     "quote": "The agency said America might not pay. Investors heard that the world was in trouble, and asked America to hold their money."
+    },
+    {
+     "title": "The wrong thing went up",
+     "body": [
+      "On Monday 8 August the S&P 500 fell more than 6%, its worst day since 2008. Treasuries, the very thing that had been marked down, rose. The 10-year yield averaged {v:DGS10@2011-07|pct2} in July and {v:DGS10@2011-09|pct2} in September, the lowest month in data that begin in 1990.",
+      "The downgrade wasn't the only news. The euro area's debt crisis had spread to Italy and Spain, American growth was weak, and on 9 August the Fed said it would keep rates near zero for about two more years. In a frightened world there was no other market big enough to hide in."
+     ],
+     "chart": {
+      "title": "Shares fall, and the downgraded bonds rise",
+      "from": "2010-06",
+      "to": "2012-12",
+      "series": [
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "SPX",
+        "name": "S&P 500",
+        "fmt": "num0",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-08",
+        "label": "Downgrade"
+       }
+      ],
+      "caption": "Both lines fall together in the summer of 2011. A falling yield means a rising price, so whoever owned the bonds made money. Shares are back above their old level by early 2012. The yield keeps going down.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "The privilege",
+     "body": [
+      "Economists have a name for what America enjoys. Investors accept a lower return on Treasuries than on anything similar, because Treasuries are easy to sell and no one doubts them. Between 1926 and 2008 this was worth about 0.7 points a year on average. On a debt of trillions that is a great deal of money.",
+      "It is also why the argument about the debt limit is so strange. The privilege rests on the belief that the question of paying never comes up."
+     ]
+    },
+    {
+     "title": "Two more, and a different answer",
+     "body": [
+      "Fitch, the second of the three big agencies, cut its grade in August 2023, and Moody's followed in May 2025. The debt was {v:GFDEGDQ188S@2026-07|pct0} of GDP in the summer of 2026. America no longer has a perfect grade from any of them.",
+      "It would be a mistake to conclude that ratings and debts don't matter. In 2011 inflation was low, the Fed had been buying bonds and everyone was afraid of something else. In November 2026 the government was paying {v:DGS10@2026-11|pct1} for ten years, on a debt more than two and a half times as large as in 2011."
+     ],
+     "chart": {
+      "title": "More debt, and what it costs",
+      "from": "2000-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "GFDEGDQ188S",
+        "name": "Federal debt, % of GDP",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-08",
+        "label": "S&P"
+       },
+       {
+        "at": "2023-08",
+        "label": "Fitch"
+       }
+      ],
+      "caption": "For twenty years orange went up and blue went down, and it began to look as if debt were free. Since 2020 both have been high at the same time.",
+      "link": [
+       "#fiscal?s=debt",
+       "Fiscal: debt"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "People pay for safety, and it can be measured",
+     "body": "Over more than eighty years, investors accepted about 0.7 points less on Treasuries than their other features would explain, because they are safe and easy to sell. The advantage shrinks when there is more government debt to go round.",
+     "cite": "Krishnamurthy and Vissing-Jorgensen (2012), *The Aggregate Demand for Treasury Debt*, Journal of Political Economy."
+    },
+    {
+     "title": "The argument itself does damage",
+     "body": "Counting newspaper articles about uncertain policy, three economists find that their index jumped in the debt limit fight of 2011, as it did after the attacks of 2001 and the fall of Lehman. When it rises, investment, output and jobs tend to weaken afterwards. That is a pattern, and doesn't prove which causes which.",
+     "cite": "Baker, Bloom and Davis (2016), *Measuring Economic Policy Uncertainty*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "Even a near miss has a price",
+     "body": "Comparing what the Treasury paid with what similar private borrowers paid, government auditors estimated that the delay of 2011 raised borrowing costs by about $1.3 billion in that fiscal year. The bonds sold in those weeks went on costing more for years. The auditors say that they couldn't allow for every other influence.",
+     "cite": "US Government Accountability Office (2012), *Debt Limit: Analysis of 2011–2012 Actions Taken and Effect of Delayed Increase on Borrowing Costs*, GAO-12-701."
+    }
+   ],
+   "sources": "US Treasury (yields), S&P Dow Jones Indices (month-end closes), University of Michigan (confidence), Office of Management and Budget and Federal Reserve Bank of St. Louis (debt to GDP), Government Accountability Office, and press reports of August 2011. Yields are monthly averages."
+  },
+  {
+   "kind": "case",
+   "id": "lng-backwards",
+   "tab": "oilgas",
+   "kicker": "Oil & Gas",
+   "title": "They built a terminal to import gas. Then they had to turn it round.",
+   "dek": "In 2008 a company opened one of the world's biggest terminals for bringing foreign gas into America. It was the obvious thing to build, because the country was running out. Within months it was plain that the country was not running out at all. Eight years and many billions of dollars later the same dock sent its first cargo the other way.",
+   "from": "2003-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:DHHNGSP@2008-06|usd2}",
+     "label": "price of natural gas in June 2008, the summer the import terminal was new"
+    },
+    {
+     "value": "{v:DHHNGSP@2016-03|usd2}",
+     "label": "price in March 2016, the month after the first export"
+    },
+    {
+     "value": "{pch:EIA_GAS_PROD@2005-01..2016-02|spct0}",
+     "label": "US gas output, January 2005 to February 2016"
+    },
+    {
+     "value": "{pch:EIA_GAS_PROD@2016-02..2026-09|spct0}",
+     "label": "and from then to September 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Everybody knew",
+     "body": [
+      "In the early 2000s American gas fields were tiring. Output had been stuck at about {v:EIA_GAS_PROD@2003-01|num0} billion cubic feet a day for years, however many wells were drilled, and the price kept rising. The experts, the government and the companies agreed on the answer: buy it from abroad, as Japan did.",
+      "Gas is awkward to ship. It has to be cooled to about −160 °C, when it turns into a liquid and takes up a six-hundredth of the space. It travels in floating flasks and is warmed up at the other end. Dozens of terminals to receive it were planned along the coasts. The one at Sabine Pass, in Louisiana, opened in 2008."
+     ],
+     "chart": {
+      "title": "The price that made imports look wise",
+      "from": "2003-01",
+      "to": "2016-12",
+      "series": [
+       {
+        "id": "DHHNGSP",
+        "name": "Natural gas at Henry Hub, $ per million Btu",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-04",
+        "label": "Import terminal opens"
+       },
+       {
+        "at": "2016-02",
+        "label": "First export"
+       }
+      ],
+      "caption": "The terminal opened close to the top. A year later the price had fallen by about two-thirds, and it never came back. Nobody would ship gas across an ocean to sell it for that.",
+      "link": [
+       "#energy",
+       "Energy: oil and gas prices"
+      ]
+     }
+    },
+    {
+     "title": "Meanwhile, in Pennsylvania",
+     "body": [
+      "Drillers had worked out how to get gas from shale, a rock so tight that it had been thought worthless. Output began to climb in 2006, slowly and then very fast. By February 2016 it was {v:EIA_GAS_PROD@2016-02|num0} billion cubic feet a day.",
+      "So America had the cheapest gas in the rich world, and Sabine Pass had tanks, a dock, a deep channel and nothing to do. Its owner, Cheniere Energy, was close to ruin. It proposed to add the one thing the site lacked: a machine to turn gas into liquid. That is much the most expensive part. Many people thought it was mad twice."
+     ],
+     "chart": {
+      "title": "How much gas America produces",
+      "from": "2000-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "EIA_GAS_PROD",
+        "name": "US natural gas output, billion cubic feet a day",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-04",
+        "label": "Import terminal opens"
+       },
+       {
+        "at": "2016-02",
+        "label": "First export"
+       }
+      ],
+      "caption": "Flat for six years, and then more than doubled. The sharp dips are hurricanes in 2005 and 2008 and the Texas freeze of 2021.",
+      "link": [
+       "#oilgas?s=markets",
+       "Oil & Gas: markets"
+      ]
+     },
+     "quote": "They were wrong about the gas and right about the harbour."
+    },
+    {
+     "title": "The first ship out",
+     "body": [
+      "On 24 February 2016 a tanker called the Asia Vision left Sabine Pass for Brazil with 3.3 billion cubic feet of gas. Apart from a small plant in Alaska, America had hardly exported any by sea before. In 2025 it exported 15.1 billion cubic feet every day, 26% of all the liquefied gas traded in the world and more than any other country.",
+      "In 2022 those ships turned out to matter. Russia cut off most of the gas it sent to Europe by pipe. Europe would pay almost anything, and 69% of America's cargoes went there, against 34% the year before."
+     ]
+    },
+    {
+     "title": "Whose gas is it?",
+     "body": [
+      "Not everyone was pleased. Factories and households had got used to cheap gas, and every cargo that leaves is one that isn't sold at home. In August 2022 the American price averaged {v:DHHNGSP@2022-08|usd2}, the highest month since 2008.",
+      "It didn't last. Drillers answered with more gas, and by {mind:DHHNGSP@2023-01..2024-12} the price was {min:DHHNGSP@2023-01..2024-12|usd2}. So far output has grown faster than the ships can take it away. But an American winter is no longer the only thing that moves the American price."
+     ],
+     "chart": {
+      "title": "The price since exports began",
+      "from": "2016-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "DHHNGSP",
+        "name": "Natural gas at Henry Hub, $ per million Btu",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-08",
+        "label": "Europe's crisis"
+       },
+       {
+        "at": "2026-01",
+        "label": "Winter storm"
+       }
+      ],
+      "caption": "Three spikes stand out. The first, in early 2021, and the last are winter storms at home. The one in the middle is a war in Europe, and before 2016 it would hardly have touched this line.",
+      "link": [
+       "#energy",
+       "Energy: oil and gas prices"
+      ]
+     }
+    },
+    {
+     "title": "The lesson that isn't one",
+     "body": [
+      "It would be easy to laugh at the people who built import terminals. But they read the evidence correctly. So did nearly everyone else. What saved Cheniere wasn't foresight. It had a permit, a dock and pipes in the right place, and those are useful whichever way the gas is flowing.",
+      "Now the bet is the other way round. Tens of billions of dollars are going into export plants, here and in Qatar, on the assumption that the world will want this much gas for decades. Everybody knows it will."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Cheap gas made most people better off, but not the producers",
+     "body": "By 2013 the shale boom had cut the price of gas in America by about $3.45 per thousand cubic feet. Consumers gained about $74 billion a year from that. Producers, taken together, lost about $26 billion, because they were selling more gas for much less.",
+     "cite": "Hausman and Kellogg (2015), *Welfare and Distributional Implications of Shale Gas*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "If you can't ship the gas, ship what you make with it",
+     "body": "Gas is costly to move, so the American price fell far below everyone else's and stayed there. Factories that use a lot of energy had an advantage. This study credits it with raising exports of American manufactures by about 10%.",
+     "cite": "Arezki, Fetzer and Pisch (2017), *On the Comparative Advantage of U.S. Manufacturing: Evidence from the Shale Gas Revolution*, Journal of International Economics."
+    },
+    {
+     "title": "The groundwork was laid by dull reforms",
+     "body": "For decades the government set the price of gas at the well, and the result was shortages. This history argues that freeing prices and opening the pipelines to everyone, long before shale, built the market that let the surprise happen so quickly.",
+     "cite": "Joskow (2013), *Natural Gas: From Shortages to Abundance in the United States*, American Economic Review: Papers and Proceedings."
+    }
+   ],
+   "sources": "EIA (Henry Hub spot price, marketed gas output, exports of liquefied gas in 2022 and 2025), Cheniere Energy (history of Sabine Pass). Prices are monthly averages."
   }
  ]
 }
