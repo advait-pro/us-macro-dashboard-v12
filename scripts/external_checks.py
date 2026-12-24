@@ -704,7 +704,7 @@ def markets():
                     base = x['px'] / (1 + x[h] / 100) if quoted_usd else x['px'] * (1 + x[h] / 100)
                     A[f'{x["c"]} {day}'], B[f'{x["c"]} {day}'] = base, v[day]
         ratio = {k: A[k] / B[k] * 100 for k in A}
-        series('Global markets', 'Exchange rates behind the 3, 6 and 12-month changes', ratio, {k: 100.0 for k in ratio}, 'Federal Reserve H.10 noon rates', 1, 1.6, '% of Fed rate', n=999, note='close against noon rate')
+        series('Global markets', 'Exchange rates behind the 3, 6 and 12-month changes', ratio, {k: 100.0 for k in ratio}, 'Federal Reserve H.10 noon rates', 1, 1.6, '% of Fed rate', n=999, note='close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it')
     yield fx
 
     def indexes():

@@ -307,13 +307,32 @@ def equities(prev):
             'src': 'Prices: Yahoo Finance. Shares: SEC EDGAR company filings. Sector groups assigned by this site.'}
 
 
+# Pages of the Federal Reserve's H.10 release, which has an official noon rate for each day, quoted the same way round as Yahoo's
+H10 = {'EUR': 'eu', 'JPY': 'ja', 'GBP': 'uk', 'CNY': 'ch', 'CAD': 'ca', 'AUD': 'al', 'MXN': 'mx', 'CHF': 'sz', 'INR': 'in', 'KRW': 'ko', 'BRL': 'bz',
+       'SEK': 'sd', 'NOK': 'no', 'NZD': 'nz', 'SGD': 'si', 'ZAR': 'sf', 'HKD': 'hk'}
+
+
+def mend(c, pts):
+    """Put the Fed's noon rate in place of a past Yahoo close that is more than 1.5% away from it: Yahoo's daily close is
+    sometimes the day's first quote or a stray one, which would make a 3, 6 or 12-month change wrong by as much."""
+    if c not in H10:
+        return pts
+    try:
+        t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', C.http_get(f'https://www.federalreserve.gov/releases/h10/hist/dat00_{H10[c]}.htm', tries=2).decode('utf-8', 'replace')))
+        fed = {dt.datetime.strptime(d.title(), '%d-%b-%y').date().isoformat(): float(v) for d, v in re.findall(r'(\d{1,2}-[A-Za-z]{3}-\d{2}) (\d+\.\d+)', t)}
+    except Exception as e:
+        C.log('Heatmap', f'{c} H.10', 'review', f'closes not compared with the Fed: {type(e).__name__}')
+        return pts
+    return [[d, fed[d]] if d in fed and v and i < len(pts) - 1 and abs(v / fed[d] - 1) > 0.015 else [d, v] for i, (d, v) in enumerate(pts)]
+
+
 def fx(prev):
     pc = {i['c']: i for i in (prev or {}).get('items', [])}
     vol, survey = fx_turnover(prev)
     items = []
     for c, name, sym, usd_per in FX:
         try:
-            pts = closes(sym)
+            pts = mend(c, closes(sym))
             # move of the currency against the US dollar (positive = currency stronger)
             pts_c = [[d, v if usd_per else 1 / v] for d, v in pts if v]
             items.append({'c': c, 'name': name, 'symbol': sym, 'px': round(pts[-1][1], 4),
@@ -325,7 +344,7 @@ def fx(prev):
         time.sleep(0.25)
     return {'items': items, 'asof': max((i['asof'] for i in items), default=None), 'survey': survey,
             'size': 'Average daily turnover against the US dollar (spot, forwards, FX swaps and options), North America',
-            'src': f'Prices: Yahoo Finance. Turnover: {survey}, Federal Reserve Bank of New York.'}
+            'src': f'Prices: Yahoo Finance; where a past close is more than 1.5% from the Federal Reserve\'s noon rate that day, the Fed\'s rate is used. Turnover: {survey}, Federal Reserve Bank of New York.'}
 
 
 def fx_turnover(prev):
