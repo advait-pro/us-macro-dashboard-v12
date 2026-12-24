@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-24T05:31+00:00 UTC. 370 numbers compared: 191 with an independent source, 135 with the publisher's own figure, 44 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-24T07:32+00:00 UTC. 370 numbers compared: 191 with an independent source, 135 with the publisher's own figure, 44 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -240,9 +240,9 @@ None.
 | Global markets | S&P 500: level at the start of the 3 months change | 7705.9426 | 7706.03 | points | 2026-09-23 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7358.5719 | 7358.22 | points | 2026-06-24 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6909.9457 | 6909.79 | points | 2025-12-23 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 3 months change | 65021.2033 | 65018.95 | points | 2026-09-18 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 6 months change | 69175.6263 | 69174.97 | points | 2026-06-24 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 12 months change | 50411.7159 | 50412.87 | points | 2025-12-23 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 3 months change | 65515.9857 | 65513.99 | points | 2026-09-24 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 6 months change | 72367.9441 | 72366.34 | points | 2026-06-25 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 12 months change | 50345.0083 | 50344.1 | points | 2025-12-24 | NIKKEI225 via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 3 months change | 26936.031 | 26936.04 | points | 2026-09-23 | NASDAQCOM via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 6 months change | 25477.3616 | 25476.64 | points | 2026-06-24 | NASDAQCOM via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 12 months change | 23561.1033 | 23561.84 | points | 2025-12-23 | NASDAQCOM via FRED (index owner) | 2 | ok |
@@ -297,8 +297,8 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 122.4 | 126.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 73.6 | 145.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.3496 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.2411 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.3502 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.2383 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5899.9176 | 5814.8569 | $/tonne | 2025-12-23 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
