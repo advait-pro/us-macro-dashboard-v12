@@ -1191,8 +1191,6 @@ def lessons():
         add('Global markets', 'US stocks to 2025: net wealth created', y[2025]['net'], 91, 'Bessembinder (2026), One Hundred Years in the U.S. Stock Markets', 1, 0.6, '$ trillion', '2025')
     yield wealth
 
-
-
 def united_kingdom():
     u, reg, pub, w = J('uk.json'), J('uk_regions.json'), J('uk_public.json'), J('world.json')
     S = {k: dict(map(tuple, v)) for k, v in u['series'].items()}
@@ -1263,6 +1261,19 @@ def united_kingdom():
         series('UK', 'Household net worth, sum of the parts', {y: (W['YPHYS'][y] + W['YFIN'][y] - W['YDEBTS'][y]) / 1000 for y in W['YNET']}, {y: v / 1000 for y, v in W['YNET'].items()}, 'its published total', 3, 0.001, '£bn', n=8, rel=True)
         series('UK', 'Household money and investments, year end', {q[:4]: v / 1000 for q, v in W['FIN'].items() if q[5:7] == '10'}, {y[:4]: v / 1000 for y, v in W['YFIN'].items()}, 'National Balance Sheet, yearly', 3, 0.015, '£bn', n=8, rel=True)
     yield wealth
+
+    def energy():
+        D = J('uk_energy.json')
+        E, L, desnz = D['years'], {k: {d[:4]: v for d, v in s} for k, s in D['series'].items()}, 'Energy Security and Net Zero, long table'
+        gross = {y: e['elec']['power'] + e['elec']['moved'] for y, e in E.items()}
+        series('UK', 'Energy used, sum of the fuels in the balance', {y: sum(f['supply'] for f in e.values()) - sum(f['raw'] for f in e.values()) for y, e in E.items()}, L['ALL'], desnz, 3, 0.005, 'TWh', n=10, rel=True)
+        series('UK', 'Energy by user, sum of the fuels in the balance', {y: sum(f[k] for f in e.values() for k in ('ind', 'tra', 'other')) for y, e in E.items()}, L['UALL'], desnz, 3, 0.005, 'TWh', n=10, rel=True)
+        months = {}
+        for d, v in D['series']['MALL']:
+            months.setdefault(d[:4], []).append(v)
+        series('UK', 'Energy used, months added up', {y: sum(v) for y, v in months.items() if len(v) == 12}, L['ALL'], desnz, 3, 0.01, 'TWh', n=8, rel=True)
+        series('UK', 'Electricity lost on the wires, share of output', {y: e['elec']['lost'] / gross[y] * 100 for y, e in E.items()}, wb('EG.ELC.LOSS.ZS', 'GBR'), 'World Bank (EG.ELC.LOSS.ZS)', 1, 0.6, '% of output', n=6)
+    yield energy
 
     def oilgas():
         D = J('uk_oilgas.json')

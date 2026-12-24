@@ -25,6 +25,7 @@ import { in_home, in_markets, indemographics, instates, infiscal, inexternal, in
 import * as inbanking from './views/inbanking.js';
 import * as ukbanking from './views/ukbanking.js';
 import * as ukoilgas from './views/ukoilgas.js';
+import * as ukenergy from './views/ukenergy.js';
 import * as oilgas from './views/oilgas.js';
 import * as markets from './views/markets.js';
 import { econhome, usmarkets, globalmarkets, industries } from './views/groups.js';
@@ -36,7 +37,7 @@ import { COVERSET, COVER_KICKER } from './coverset.js';
 const FLUID = new Set(['banking']); // trial of the smoother, more presented layout
 const PLACES = [['nav-us', 'US'], ['nav-uk', 'UK'], ['nav-in', 'India']]; // country menus
 const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, energyflows, sectormix, rates, liquidity, markets, worldtrade, external, banking, oilgas, overlay, guide, sources,
-  'uk-home': uk_home, 'uk-economy': ukeconomy, 'uk-demographics': ukdemographics, 'uk-regions': ukregions, 'uk-fiscal': ukfiscal, 'uk-external': ukexternal, 'uk-markets': uk_markets, 'uk-rates': ukrates, 'uk-banking': ukbanking, 'uk-oilgas': ukoilgas, 'uk-liquidity': ukliquidity,
+  'uk-home': uk_home, 'uk-economy': ukeconomy, 'uk-demographics': ukdemographics, 'uk-regions': ukregions, 'uk-fiscal': ukfiscal, 'uk-external': ukexternal, 'uk-markets': uk_markets, 'uk-rates': ukrates, 'uk-banking': ukbanking, 'uk-energyflows': ukenergy, 'uk-oilgas': ukoilgas, 'uk-liquidity': ukliquidity,
   'in-home': in_home, 'in-economy': ineconomy, 'in-demographics': indemographics, 'in-states': instates, 'in-fiscal': infiscal, 'in-external': inexternal, 'in-markets': in_markets, 'in-rates': inrates, 'in-banking': inbanking, 'in-liquidity': inliquidity };
 const main = document.getElementById('main');
 
