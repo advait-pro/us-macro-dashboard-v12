@@ -10324,6 +10324,367 @@
     }
    ],
    "sources": "Bureau of Labor Statistics (quits, hires, vacancies, employment and prices), Federal Reserve Bank of Atlanta (Wage Growth Tracker, three-month average), Pew Research Center (survey of February 2022), Bloomberg Businessweek (May 2021)."
+  },
+  {
+   "kind": "case",
+   "id": "five-dollar-gas",
+   "tab": "energy",
+   "kicker": "Energy",
+   "title": "Gasoline had never cost so much. Oil had.",
+   "dek": "In June 2022 a gallon of regular cost five dollars, the most ever. Everyone knew why: the war in Ukraine had made oil expensive. But oil had been dearer in 2008, when gasoline was almost a dollar cheaper. Something between the barrel and the pump had gone missing, and it wasn't only the oil companies' sense of shame.",
+   "from": "2005-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:GASREGW@2008-07|usd2} to {v:GASREGW@2022-06|usd2}",
+     "label": "average price of a gallon of regular, July 2008 and June 2022"
+    },
+    {
+     "value": "{v:DCOILWTICO@2008-07|usd0} to {v:DCOILWTICO@2022-06|usd0}",
+     "label": "average price of a barrel of US crude in the same two months"
+    },
+    {
+     "value": "{v:UMCSENT@2022-06|num0}",
+     "label": "consumer confidence in June 2022, then the lowest on record"
+    },
+    {
+     "value": "{pch:GASREGW@2022-06..2022-12|spct0}",
+     "label": "gasoline over the next six months"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The wrong record",
+     "body": [
+      "On 13 June 2022 the motoring club AAA put the national average at $5.016. Over the month as a whole the government's figure was {v:GASREGW@2022-06|usd2}, which is {pch:GASREGW@2008-07..2022-06|pct0} more than in July 2008, the peak of the last great oil boom.",
+      "Crude oil was {pch:DCOILWTICO@2008-07..2022-06|pct0a} cheaper than in July 2008. A barrel holds 42 gallons, and oil is what gasoline is made of. If the pump simply followed the barrel, June 2022 should not have been a record at all."
+     ],
+     "chart": {
+      "title": "The pump and the barrel",
+      "from": "2005-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "GASREGW",
+        "name": "Regular gasoline, $ a gallon",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DCOILWTICO",
+        "name": "US crude oil, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-07",
+        "label": "2008 peak"
+       },
+       {
+        "at": "2022-06",
+        "label": "Record"
+       }
+      ],
+      "caption": "In 2008 both lines peak together. In 2022 orange goes past its old record and blue doesn't. The two scales are different, so compare each line with its own past.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: prices"
+      ]
+     }
+    },
+    {
+     "title": "You can't burn crude",
+     "body": [
+      "Between the well and the car there is a refinery. In 2020, when nobody was driving, refineries lost money, and some old ones closed for good. By the start of 2022 America had lost about a million barrels a day of capacity, roughly one barrel in nineteen. It seemed sensible. The future was electric.",
+      "Then everybody went back to driving at once. Europe stopped buying much of its fuel from Russia and went shopping elsewhere. In June the plants that were left ran at 94% of what they could do. There was oil to be had. There was nowhere left to boil it."
+     ],
+     "quote": "The world was not short of oil that summer. It was short of very large kettles."
+    },
+    {
+     "title": "A letter to the kettles",
+     "body": [
+      "On 15 June President Biden wrote to seven oil companies. Margins well above normal, he said, were “not acceptable”. The refiners replied that they were already running flat out, which was true. They were also making more money than they had for years, which was true as well.",
+      "Both were the same fact. When everyone wants a thing and no more can be made this month, the price rises until some people give up. That is a miserable way to share out gasoline. It is also a signal to build, but nobody spends billions on a refinery because of one good summer."
+     ]
+    },
+    {
+     "title": "The price on a pole",
+     "body": [
+      "No other price is written in figures a foot high beside the road. Confidence fell to {v:UMCSENT@2022-06|num0} in June 2022, lower than in the crash of 2008 ({min:UMCSENT@2008-01..2008-12|num0} at its worst), although almost anyone who wanted a job had one. Inflation peaked in the same month at {v:CPIAUCSL:yoy@2022-06|pct1}.",
+      "In one way the gloom was overdone. Prices in general had risen too, and in the money of June 2022 the gasoline of July 2008 had cost about $5.47. Measured like that it was not a record. Nobody has ever been cheered up at a filling station by being told this."
+     ],
+     "chart": {
+      "title": "Gasoline up, spirits down",
+      "from": "2019-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "GASREGW",
+        "name": "Regular gasoline, $ a gallon",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "UMCSENT",
+        "name": "University of Michigan consumer confidence index",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Lockdown"
+       },
+       {
+        "at": "2022-06",
+        "label": "Record price"
+       }
+      ],
+      "caption": "From early 2021 the lines move apart, and they start to come back in the summer of 2022. Other prices were rising too, so gasoline can't take all the blame.",
+      "link": [
+       "#economy?s=inflation",
+       "Economy: inflation"
+      ]
+     }
+    },
+    {
+     "title": "Going down, slowly",
+     "body": [
+      "By 11 August the average was under $4, and in December it was {v:GASREGW@2022-12|usd2}. Crude had fallen, the government had sold oil from its reserve, and people had driven a little less. The recession that many expected didn't come.",
+      "It has nearly happened again. In 2026 war closed the Strait of Hormuz. Gasoline averaged {v:GASREGW@2026-05|usd2} in May, with crude at {v:DCOILWTICO@2026-05|usd0}. Oil was dearer in 2012 and gasoline was cheaper. By December it was {v:GASREGW@2026-12|usd2}, but the refineries that closed in 2020 have not come back."
+     ],
+     "chart": {
+      "title": "Two wars, one pump",
+      "from": "2020-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "GASREGW",
+        "name": "Regular gasoline, $ a gallon",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DCOILWTICO",
+        "name": "US crude oil, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-06",
+        "label": "Record"
+       },
+       {
+        "at": "2026-05",
+        "label": "Hormuz"
+       }
+      ],
+      "caption": "Two spikes, four years apart. Look at how long orange stays up in the summer of 2026 after blue has turned down.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: prices"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A tax holiday mostly reaches the driver, but not all of it",
+     "body": "In 2000 Illinois and Indiana suspended a 5% sales tax on gasoline. About 60% to 70% of the cut showed up in lower prices. When the tax came back, 80% to 100% of it went straight on to the price.",
+     "cite": "Doyle and Samphantharak (2008), *$2.00 Gas! Studying the Effects of a Gas Tax Moratorium*, Journal of Public Economics."
+    },
+    {
+     "title": "A cost that everyone shares is a cost that you pay",
+     "body": "When one refinery's costs change, its prices hardly move, because rivals hold them in place. When the costs of all of them change together, nearly the whole change is passed on. That is why a world shock reaches the pump and one company's troubles don't.",
+     "cite": "Muehlegger and Sweeney (2022), *Pass-Through of Own and Rival Cost Shocks: Evidence from the U.S. Fracking Boom*, Review of Economics and Statistics."
+    },
+    {
+     "title": "People read the economy off the sign",
+     "body": "In daily surveys people become gloomier about the whole economy when gasoline gets dearer where they live. The effect is strongest among those who lived through the oil crises of the 1970s.",
+     "cite": "Binder and Makridis (2022), *Stuck in the Seventies: Gas Prices and Consumer Sentiment*, Review of Economics and Statistics."
+    }
+   ],
+   "sources": "EIA (gasoline and crude prices, refinery capacity), University of Michigan (confidence), BLS (consumer prices), AAA (daily averages) and press reports of June and August 2022. Prices are monthly averages. The 2008 price in 2022 money is calculated from the consumer price index."
+  },
+  {
+   "kind": "case",
+   "id": "death-of-equities",
+   "tab": "markets",
+   "kicker": "Markets",
+   "title": "The magazine that buried the stock market, and was nearly right",
+   "dek": "In August 1979 BusinessWeek put a headline on its cover: “The Death of Equities”. It is now the most famous wrong call in financial journalism, and people who enjoy laughing at journalists bring it up every year. They leave out two things. The magazine was describing something real, and it went on being right for three more years.",
+   "from": "1957-01",
+   "to": "2000-12",
+   "stats": [
+    {
+     "value": "{pch:REAL_STOCKS@1968-10..1982-07|spct0}",
+     "label": "US share prices after inflation, end of 1968 to summer 1982, before dividends"
+    },
+    {
+     "value": "{pch:REAL_STOCKS@1979-07..1982-07|spct0}",
+     "label": "and in the three years after the cover"
+    },
+    {
+     "value": "{v:HH_EQ_SHARE@1968-10|pct0} to {v:HH_EQ_SHARE@1982-04|pct0}",
+     "label": "stocks as a share of what households hold in financial assets, end of 1968 and spring 1982"
+    },
+    {
+     "value": "{pch:REAL_STOCKS@1982-07..2000-01|spct0}",
+     "label": "share prices after inflation from summer 1982 to the start of 2000"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A thousand, again",
+     "body": [
+      "The Dow Jones average first touched 1,000 in January 1966. It closed above that for the first time in November 1972, and rose above it to stay only at the end of 1982. A child who was born at the first attempt could have been in high school before it held.",
+      "Even that flatters it, because the dollars were shrinking. After inflation, American share prices fell {pch:REAL_STOCKS@1968-10..1982-07|pct0a} between the end of 1968 and the summer of 1982. It didn't happen in one great crash. It went in stages over fourteen years, the worst of them in 1973 and 1974, and each recovery stopped short."
+     ],
+     "chart": {
+      "title": "Share prices after inflation",
+      "from": "1957-01",
+      "to": "2000-12",
+      "series": [
+       {
+        "id": "REAL_STOCKS",
+        "name": "US share prices after inflation, first quarter of 2000 = 100",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1968-10",
+        "label": "Peak"
+       },
+       {
+        "at": "1979-07",
+        "label": "The cover"
+       },
+       {
+        "at": "1982-07",
+        "label": "Low"
+       }
+      ],
+      "caption": "The cover comes near the bottom, and the line still goes lower. Dividends aren't included. They were generous in those years and made the real loss smaller than this.",
+      "link": [
+       "#markets?s=longrun",
+       "Global markets: long-run stock returns"
+      ]
+     }
+    },
+    {
+     "title": "What the magazine said",
+     "body": [
+      "The full headline was “How Inflation Is Destroying the Stock Market”. At least 7 million people had given up on shares since 1970, it reported. They were putting money into things you could touch, or into the new money market funds, which paid high rates and never went down. The old habit of building a retirement on solid shares had gone. The magazine called it a near-permanent condition.",
+      "Households agreed. Shares were {v:HH_EQ_SHARE@1968-10|pct0} of their financial assets at the end of 1968 and {v:HH_EQ_SHARE@1979-07|pct0} when the cover appeared."
+     ],
+     "chart": {
+      "title": "How much of their savings Americans kept in shares",
+      "from": "1957-01",
+      "to": "2000-12",
+      "series": [
+       {
+        "id": "HH_EQ_SHARE",
+        "name": "Stocks as a share of household financial assets",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1968-10",
+        "label": "Peak"
+       },
+       {
+        "at": "1982-04",
+        "label": "Low"
+       }
+      ],
+      "caption": "Much of the fall is just falling prices, since a share that halves becomes a smaller part of what you own. But not many people were buying more.",
+      "link": [
+       "#markets?s=longrun",
+       "Global markets: long-run stock returns"
+      ]
+     }
+    },
+    {
+     "title": "Inflation was supposed to be good for shares",
+     "body": [
+      "In theory it should have been. A share is a piece of a real business. If prices double, so do sales, and in the end profits. Textbooks called shares a hedge against inflation. A house worked that way: prices of homes rose {pch:REAL_HOMES@1970-01..1979-07|pct0} more than other prices between the start of 1970 and the summer of 1979.",
+      "Shares did the opposite, and economists have argued about it ever since. In the same year as the cover, Franco Modigliani and Richard Cohn suggested that investors were simply making a mistake. They were marking down future profits for inflation and forgetting that inflation would raise those profits. If so, shares were absurdly cheap. Almost nobody acted on it."
+     ],
+     "quote": "Everyone who had read the evidence was out of the market. That was the evidence."
+    },
+    {
+     "title": "Then it rose from the dead",
+     "body": [
+      "In August 1982, with inflation falling and the Federal Reserve letting go of the brake, shares began to climb. After inflation they more than doubled in five years, and by early 2000 they were more than five times as high as at the bottom. The worst ten years in our figures end in the summer of 1982, at {v:STOCKS_10Y@1982-07|pct1} a year. The ten that started then brought {v:STOCKS_10Y@1992-07|pct1} a year.",
+      "Even so, prices after inflation didn't pass their level of 1968 until the beginning of 1993. Somebody who bought at the top at forty was sixty-four. Dividends would have got them home sooner. That is still a long time to be told to be patient."
+     ],
+     "chart": {
+      "title": "What ten years of patience paid",
+      "from": "1967-01",
+      "to": "2000-12",
+      "series": [
+       {
+        "id": "STOCKS_10Y",
+        "name": "Growth a year over the past ten years, after inflation",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1979-07",
+        "label": "The cover"
+       },
+       {
+        "at": "1982-07",
+        "label": "Worst"
+       }
+      ],
+      "caption": "Each point looks back over ten years. In 1979 the last ten years looked terrible, and that was all that anybody could see.",
+      "link": [
+       "#markets?s=longrun",
+       "Global markets: long-run stock returns"
+      ]
+     }
+    },
+    {
+     "title": "How to be wrong with good evidence",
+     "body": [
+      "The article had the facts. It explained them sensibly. Its mistake was to look at a long and miserable trend and conclude that the trend was a law. By then almost everyone who was going to sell had sold.",
+      "It is tempting to turn that into a rule, and to buy whatever a magazine buries. But anyone who bought on that cover lost another {pch:REAL_STOCKS@1979-07..1982-07|pct0a} of their buying power, before dividends, in three years. Some things on magazine covers really are dead."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Investors may mix up two kinds of money",
+     "body": "This study splits the market's price into what can be justified and what can't. The part that can't follows inflation closely: shares look too cheap when inflation is high and too dear when it is low. That fits the idea of Modigliani and Cohn. Others explain it by risk instead.",
+     "cite": "Campbell and Vuolteenaho (2004), *Inflation Illusion and Stock Prices*, American Economic Review."
+    },
+    {
+     "title": "A bad decade can last a lifetime",
+     "body": "People who have lived through poor returns on shares are less likely to own any, put less into them if they do and expect less from them. Recent years count for most, above all among the young.",
+     "cite": "Malmendier and Nagel (2011), *Depression Babies: Do Macroeconomic Experiences Affect Risk Taking?*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "Shares were a poor shield",
+     "body": "Two economists had already tested the textbook idea on figures from 1953 to 1971. When inflation was higher, or was expected to be, shares did worse, not better. Later work over much longer periods is kinder to shares.",
+     "cite": "Fama and Schwert (1977), *Asset Returns and Inflation*, Journal of Financial Economics."
+    }
+   ],
+   "sources": "OECD share price index and BLS consumer prices through FRED (share prices after inflation, calculated), Federal Reserve financial accounts (household holdings, including funds and pensions), BIS (home prices), S&P Dow Jones Indices, and BusinessWeek of August 13, 1979. Share figures are quarterly averages without dividends."
   }
  ]
 }
