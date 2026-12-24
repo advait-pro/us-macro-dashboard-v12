@@ -33,6 +33,8 @@ BUDGET = 300  # seconds; checks not started by then are listed as not run
 
 # numbers with no outside equivalent, and why
 UNCOVERED = [
+    ('India', 'Payroll additions, e-way bills, port cargo and AAA yields by month, bond issues, milk, fish, eggs, and food per person', 'copied from the Economic Survey, the only open source for them; four yearly editions are read against each other and the differences are the revisions'),
+    ('India', 'Rupee against 40 currencies', 'copied from the Economic Survey; the BIS index uses other partners and weights'),
     ('Commodities', 'Stocks against usual, price against five years, and the link between them', 'the comparison is this site\'s own. The stocks, use and prices that go into it are checked'),
     ('Commodities', 'Years of oil, gas, coal and metal reserves', 'one USGS or EIA figure divided by another; they print neither the ratio nor a second estimate'),
     ('Transport', 'Ships through chokepoints, weekly and four-week averages', 'sums of IMF PortWatch daily counts; no other free source counts the same ships. The sums are checked against PortWatch\'s own totals'),
@@ -1041,6 +1043,27 @@ def india():
             G = {k: dict(map(tuple, v)) for k, v in GV['series'].items()}
             series('India', 'Mudra loans, sizes add up', {d: G['MUDRAS'][d] + G['MUDRAK'][d] + G['MUDRAT'][d] for d in G['MUDRA']}, G['MUDRA'], 'total of the same table', 3, 0.001, '₹bn', True, n=8)
         yield credit
+
+    if os.path.exists(os.path.join(C.ROOT, 'site', 'data', 'in_survey.json')):
+        SV = J('in_survey.json')
+
+        def survey():
+            Y = {k: {y[:4]: v for y, v in s.items()} for k, s in SV['y'].items()}
+            WB = 'the same accounts, via the World Bank'
+            old = lambda s, a='1960', b='2021': {y: v for y, v in s.items() if a <= y <= b}  # noqa: E731
+            series('India', 'Real growth since 1960, before the new base', old(Y['GROWTH']), wb('NY.GDP.MKTP.KD.ZG', 'IND'), WB, 1, 0.5, 'pts', n=60)
+            for k, ind, nm in (('INVEST', 'NE.GDI.FTOT.ZS', 'Fixed investment'), ('EXP', 'NE.EXP.GNFS.ZS', 'Exports'), ('IMP', 'NE.IMP.GNFS.ZS', 'Imports')):
+                series('India', f'{nm}, share of GDP since 1960', Y[k], wb(ind, 'IND'), WB, 1, 0.5, 'pts', n=60)
+            res = {str(int(d[:4]) - 1): v for d, v in S['FXRES'].items() if d[5:7] == '03'}
+            series('India', 'Reserves at the end of March, Economic Survey', Y['RESERVES'], res, 'Reserve Bank weekly and monthly tables', 2, 0.01, '$bn', True, n=30)
+            series('India', 'Power stations by type add up', {y: sum(Y['CAP' + k][y] for k in ('hydro', 'thermal', 'renew', 'nuclear')) for y in Y['CAPutilities']}, Y['CAPutilities'], 'total column of the same table', 3, 0.03, 'GW', True, n=45)
+            series('India', 'Shares sold by listed companies, types add up', {y: sum(Y['EQ' + k][y] for k in ('public', 'rights', 'qip', 'pref')) for y in Y['EQall']}, Y['EQall'], 'total column of the same table', 3, 0.01, '₹bn', True, n=14)
+            series('India', 'Saving by households, companies and government adds up', {y: Y['SAVEH'][y] + Y['SAVEC'][y] + Y['SAVEG'][y] for y in Y['SAVE']}, Y['SAVE'], 'total column of the same table', 3, 0.21, 'pts', n=70)
+            if os.path.exists(os.path.join(C.ROOT, 'site', 'data', 'in_gov.json')):
+                g = {d[:4]: v for d, v in J('in_gov.json')['series']['PALL']}
+                series('India', 'Electricity made by power companies, Economic Survey', Y['GENERATED'], g, 'Central Electricity Authority', 2, 0.005, 'TWh', True, n=5)
+            series('India', 'People who can read and write', dict(zip(('1981', '1991', '2001', '2011'), SV['literacy']['All India'][3:])), wb('SE.ADT.LITR.ZS', 'IND'), 'UNESCO, via the World Bank, age 15 and over', 1, 5, 'pts', n=4, note='children who can read lift the census rate for age 7 and over')
+        yield survey
 
     def auctions():
         def monthly(ok):

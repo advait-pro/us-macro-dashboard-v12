@@ -123,6 +123,7 @@ export const COVERSET = {
     business: { title: ['What companies ', 'build and borrow'], scene: 'factory', seed: 62, sub: 'Investment, factories, foreign money by industry, and small firms and startups by state.' },
     payments: { title: ['Paying ', 'by phone'], scene: 'market', seed: 63, sub: 'UPI, cards, cheques and cash.' },
     travel: { title: ['Goods, people ', 'and roads'], scene: 'port', seed: 87, sub: 'Rail freight, tolls, flights, visitors, and road safety since 1970.' },
+    since1950: { title: ['Seventy-five years ', 'of growth'], scene: 'skyline', seed: 88, sub: 'Growth, income, saving, trade and daily life since the republic began.' },
   },
   'in-demographics': {
     population: { title: ['Who lives ', 'where in India'], scene: 'crowd', seed: 64, sub: 'Population, growth, and villages and cities, across 28 states and 8 territories.' },

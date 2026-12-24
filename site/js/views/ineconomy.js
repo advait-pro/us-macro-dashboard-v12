@@ -12,7 +12,7 @@ import { sg } from './regions.js';
 
 export const SUBS = [
   ['growth', 'Growth'], ['industries', 'GDP by industry'], ['services', 'Services and money from abroad'], ['labour', 'Labour'], ['farms', 'Monsoon and food'], ['inflation', 'Inflation'], ['energy', 'Oil and energy'],
-  ['rbi', 'Reserve Bank forecasts'], ['housing', 'Housing'], ['autos', 'Autos'], ['consumer', 'Consumer'], ['business', 'Business'], ['payments', 'Digital payments'], ['travel', 'Transport and travel'],
+  ['rbi', 'Reserve Bank forecasts'], ['housing', 'Housing'], ['autos', 'Autos'], ['consumer', 'Consumer'], ['business', 'Business'], ['payments', 'Digital payments'], ['travel', 'Transport and travel'], ['since1950', 'Since 1950'],
 ];
 
 export const MOSPI = 'Ministry of Statistics', RBI = 'Reserve Bank of India';
@@ -53,7 +53,9 @@ export const toShare = (dates, parts) => { // each part over the sum of the part
   return parts.map(([n, c, v]) => [n, c, Object.fromEntries(dates.map((d) => [d, ((v[d] || 0) / sum[d]) * 100]))]);
 };
 
-function pages(u, st) {
+const ES = 'Economic Survey 2025-26';
+function pages(u, st, sv) {
+  const y = (k) => fyPts(sv?.y?.[k]), m = (k) => pts(sv?.m?.[k] || []);
   const au = st?.kind ? st : null, reg = (k, o = au?.kind) => pts(Object.entries(o?.[k] || {}).sort()), regAll = pts(Object.entries(au?.total || {}).sort());
   const evs = au ? combine(reg('ev', au.fuel), [pts(Object.entries(au.fueltotal).sort())], (a, b) => (a / b) * 100, 3) : [];
   const th = (v) => (v >= 1000 ? `${(v / 1000).toFixed(v >= 1e4 ? 1 : 2)}M` : `${fmt.num(v)}K`);
@@ -123,12 +125,15 @@ function pages(u, st) {
           chart('Cities: working or looking for work', `${MOSPI}, by quarter`, 'q', pct(0), [line('Men', s('PARTQM')), line('Women', s('PARTQF'), C.accent)], { tipFmt: P1 }),
           chart('Kind of work', `${MOSPI}, share of all workers`, 'y', pct(0), [line('Self-employed, including on family farms', inw('self'), C.accent), line('Regular wage or salary', inw('regular')), line('Casual labour', inw('casual'), C.s3)], { tipFmt: P1 }),
         ]],
+        ['Payrolls', 'The provident fund is the retirement scheme for regular jobs, mostly at firms with 20 or more staff. Joining it means a job has moved onto the books, which is not always a new job. Early 2020 shows the lockdown. Figures are revised for months.', [
+          chart('People added to provident fund payrolls, a month', `Employees' Provident Fund Organisation, via the ${ES}`, 'm', (v) => `${v.toFixed(1)}M`, [line('Joined or came back, minus left', m('PAYROLL'), C.s1, { type: 'bar' })], { span: true, tipFmt: (v) => `${v.toFixed(2)}M` }),
+        ]],
         ['Pay', 'Before inflation. Figures to 2021-22 are the average of the four quarters of the survey, which this site calculates.', [
           chart('Average pay in a regular job, a month', MOSPI, 'y', rs, [line('Regular wage or salary', inw('wage'))]),
           chart('Average pay for casual work, a day', MOSPI, 'y', rs, [line('Casual labour', inw('daily'), C.accent)]),
         ]],
       ],
-      note: 'India publishes no monthly count of payrolls, vacancies or jobless claims that is open to use, so the three survey rates stand in for the US charts of those. The quarterly chart for cities has no figure for men from April to September 2025, because the ministry\'s table files other numbers there.',
+      note: 'India publishes no monthly count of all jobs, vacancies or jobless claims that is open to use, so the survey rates and the provident fund stand in for the US charts of those. The quarterly chart for cities has no figure for men from April to September 2025, because the ministry\'s table files other numbers there.',
     },
     farms: {
       pick: [0, 4],
@@ -141,6 +146,11 @@ function pages(u, st) {
           chart('Rice, wheat and pulses', `${RBI}, Ministry of Agriculture`, 'y', mt, [line('Rice', s('RICE')), line('Wheat', s('WHEAT'), C.accent), line('Pulses', s('PULSES'), C.s3)], { zero: true }),
           chart('Farm output, real growth on a year', MOSPI, 'q', P1, [line('Farming, forestry and fishing', yoyQ(gva('AGR')), C.s1, { type: 'bar' })]),
           chart('Government grain stocks', `${RBI}, Food Corporation of India`, 'y', mt, [line('Rice', s('STOCKRICE', 0.1)), line('Wheat', s('STOCKWHEAT', 0.1), C.accent)], { zero: true, tipFmt: (v) => `${v.toFixed(1)} Mt` }),
+        ]],
+        ['Milk, eggs and fish since 1950', 'India produces more milk than any other country. Before 2006 there is one point every ten years.', [
+          chart('Milk, a year', `Department of Animal Husbandry, via the ${ES}`, 'y', mt, [line('Milk', y('MILK'), C.s1)], { zero: true, full: true, tipFmt: (v) => `${v.toFixed(1)} Mt` }),
+          chart('Fish, a year', `Department of Fisheries, via the ${ES}`, 'y', mt, [line('Fish', y('FISH'), C.accent)], { zero: true, full: true, tipFmt: (v) => `${v.toFixed(1)} Mt` }),
+          chart('Eggs, a year', `Department of Animal Husbandry, via the ${ES}`, 'y', (v) => `${v.toFixed(0)}B`, [line('Eggs', y('EGGS'), C.s3)], { zero: true, full: true, span: true, tipFmt: (v) => `${v.toFixed(1)}B` }),
         ]],
         ['Food prices', 'The government sets a minimum price for the main crops each season.', [
           chart('Food prices against all prices, year over year', MOSPI, 'm', P1, [line('Food', s('FOODY'), C.accent), line('All consumer prices', s('CPIY'), C.ref)], { zero: true }),
@@ -199,6 +209,11 @@ function pages(u, st) {
           chart('Highest demand for power in the year', 'Ministry of Power, via data.gov.in', 'y', (v) => `${v.toFixed(0)} GW`, [line('Peak demand', go('PEAK'), C.accent)], { full: true, tipFmt: (v) => `${v.toFixed(1)} GW` }),
           chart('Part of the peak that could not be met', 'Ministry of Power, via data.gov.in', 'y', P1, [line('Shortfall at the peak', go('PEAKGAP'), C.s1, { type: 'bar' })], { full: true, tipFmt: pct(2) }),
         ], sources(st)],
+        ['Building power stations', 'Coal and gas plants more than doubled between 2009 and 2017. Solar and wind have grown fastest since. A gigawatt of solar makes less electricity in a year than a gigawatt of coal, because the sun sets.', [
+          chart('Power stations at the end of each year', `Ministry of Power, via the ${ES}`, 'y', (v) => `${v.toFixed(0)} GW`, [line('Coal, gas and diesel', y('CAPthermal'), C.ref), line('Solar, wind and other renewables', y('CAPrenew'), C.accent), line('Large hydro', y('CAPhydro')), line('Nuclear', y('CAPnuclear'), C.s3)], { zero: true, full: true, span: true, tall: true, tipFmt: (v) => `${v.toFixed(1)} GW` }),
+          chart('Electricity made by power companies, a year', `Ministry of Power, via the ${ES}`, 'y', tw, [line('All sources', y('GENERATED'))], { zero: true, full: true }),
+          chart('Coal mined, a year', `Ministry of Coal, via the ${ES}`, 'y', mt, [line('Coal', y('COAL'), C.accent)], { zero: true, full: true }),
+        ]],
         ['Power and household energy', 'Electricity output is a fair guide to activity as well as to energy use.', [
           chart('Electricity output, year over year', MOSPI, 'm', P1, [line('Electricity', calm(s('IIPELECY')))], { zero: true }),
           chart('Household fuel and power prices, year over year', `${MOSPI}, 2012 index, which ended in December 2025`, 'm', P1, [line('Fuel and light', s('FUELY'), C.accent)], { zero: true }),
@@ -291,6 +306,10 @@ function pages(u, st) {
           chart('Machinery and building goods output, year over year', MOSPI, 'm', P1, [line('Machinery and equipment', calm(s('IIPCAPY')), C.accent), line('Goods for construction', calm(s('IIPINFRAY')))], { zero: true }),
           chart('Industrial output, level', `${MOSPI}, 2022-23 = 100`, 'm', idx, [line('All industry', s('IIP')), line('Manufacturing', s('IIPMFG'), C.accent)], { tipFmt: (v) => v.toFixed(1) }),
         ]],
+        ['Raising money from investors', 'Share sales rise and fall with the stock market. Most bonds are sold privately to banks, insurers and funds. These are company totals before inflation.', [
+          chart('Bonds sold by companies, a year', `Securities and Exchange Board of India, via the ${ES}`, 'y', (v) => inr(v), [line('To chosen investors', y('BDprivate'), C.s1, { type: 'bar', stack: true }), line('To the public', y('BDpublic'), C.accent, { type: 'bar', stack: true })], { full: true }),
+          chart('Shares sold by listed companies, a year', `Securities and Exchange Board of India, via the ${ES}`, 'y', (v) => inr(v), [line('To the public, including first listings', y('EQpublic'), C.accent, { type: 'bar', stack: true }), line('To existing holders', y('EQrights'), C.s1, { type: 'bar', stack: true }), line('To big investors', y('EQqip'), C.s3, { type: 'bar', stack: true }), line('To chosen holders', y('EQpref'), C.ok, { type: 'bar', stack: true })], { full: true }),
+        ]],
         ['Confidence and credit', '', [
           chart('Business confidence', `${RBI} survey, via the OECD, long-term average = 100`, 'm', idx, [line('Confidence', s('BIZCONF'))], { tipFmt: (v) => v.toFixed(1) }),
           chart('Bank loans, year over year', RBI, 'm', P1, [line('Industry', yoy(s('LIND'))), line('Services', yoy(s('LSERV')), C.accent)], { zero: true }),
@@ -328,6 +347,10 @@ function pages(u, st) {
           chart('Freight carried by rail, a year', 'Indian Railways, via data.gov.in', 'y', (v) => `${fmt.num(v)} Mt`, [line('Freight', go('RAIL'), C.s1, { type: 'bar' })], { full: true }),
           chart('Tolls collected on national highways, a year', 'Ministry of Road Transport, via data.gov.in', 'y', (v) => inr(v), [line('Tolls', go('TOLL'), C.accent, { type: 'bar' })], { full: true }),
         ]],
+        ['Goods on the move, month by month', 'Trucks need an electronic permit, or e-way bill, for most loads worth more than ₹50,000, so the count follows trade by road. The big ports are the ones the central government owns.', [
+          chart('E-way bills issued, a month', `Goods and Services Tax Network, via the ${ES}`, 'm', (v) => `${v.toFixed(0)}M`, [line('E-way bills', m('EWAY'), C.accent)], { zero: true }),
+          chart('Cargo through the big ports, a month', `Ministry of Ports, via the ${ES}`, 'm', (v) => `${v.toFixed(0)} Mt`, [line('Cargo', m('PORTS'))], { tipFmt: (v) => `${v.toFixed(1)} Mt` }),
+        ]],
         ['Flights and visitors', 'COVID-19 closed borders and grounded flights in 2020 and 2021. Trips are visits to any state by people who live in India, so one holiday through three states counts three times.', [
           chart('Passengers on Indian airlines, a year', 'Directorate General of Civil Aviation, via data.gov.in', 'y', (v) => `${v.toFixed(0)}M`, [line('Within India', go('FLYHOME')), line('To and from abroad', go('FLYAWAY'), C.accent)], { zero: true, full: true, tipFmt: (v) => `${v.toFixed(1)}M` }),
           chart('Arrivals from abroad, a calendar year', 'Ministry of Tourism, via data.gov.in', 'y', (v) => `${v.toFixed(0)}M`, [line('Foreign tourists', go('VISIT'), C.accent), line('Indians who live abroad', go('VISITNRI'))], { zero: true, full: true, tipFmt: (v) => `${v.toFixed(2)}M` }),
@@ -347,7 +370,50 @@ function pages(u, st) {
       after: (root, params, setParam) => (st?.states?.roaddeaths ? highways(root, st, params, setParam) : null),
       note: `Mt is million tonnes. ${FYNOTE} Road deaths are the ones the police recorded; the World Health Organization estimates that the true number is higher. The ministry counts fewer residents before 2021 than later population figures do, which makes the earlier rates a little high. The air passenger figure for 2024-25 is left out because the source stops partway through the year.`,
     },
+    since1950: {
+      pick: [2, 3], whole: true,
+      intro: 'Seventy-five years of the Indian economy on one page: how growth picked up, how farming gave way to services, and what changed in daily life. Republic Day was January 26, 1950, and the national accounts start with that financial year.',
+      tiles: [[y('GROWTH'), 'Real GDP growth', P1, MOSPI], [y('INCOME'), 'Income per person, at 2011-12 prices', rs, MOSPI], [y('INVEST'), 'Investment, share of GDP', P1, MOSPI]],
+      groups: [
+        ['Growth and income', 'Growth averaged under 4% a year until 1980 and about 6% since. Income per person is national income divided by population, after inflation.', [
+          chart('Real GDP growth, each financial year', `${MOSPI}, via the ${ES}`, 'y', P1, [line('Real GDP', y('GROWTH'), C.s1, { type: 'bar' })], { full: true, span: true, tall: true }),
+          chart('Income per person, a year, at 2011-12 prices', `${MOSPI}, via the ${ES}`, 'y', rs, [line('Net national income per person', y('INCOME'), C.accent)], { zero: true, full: true, span: true }),
+        ]],
+        ['Saving and investment', 'When a country invests more than it saves, the rest comes from abroad. Homes and family businesses count as households.', [
+          chart('Investment, share of GDP', `${MOSPI}, via the ${ES}`, 'y', pct(0), [line('Fixed investment', y('INVEST'), C.accent), line('All saving', y('SAVE'))], { zero: true, full: true, tipFmt: P1 }),
+          chart('Who saves, share of GDP', `${MOSPI}, via the ${ES}`, 'y', pct(0), [line('Households', y('SAVEH'), C.accent), line('Companies', y('SAVEC')), line('Government and its companies', y('SAVEG'), C.s3)], { zero: true, full: true, tipFmt: P1 }),
+        ]],
+        ['Trade and reserves', 'India was nearly closed to trade until the reforms of 1991. That year its reserves of foreign money had fallen to about three months of imports.', [
+          chart('Exports and imports of goods and services, share of GDP', `${MOSPI}, via the ${ES}`, 'y', pct(0), [line('Exports', y('EXP')), line('Imports', y('IMP'), C.accent)], { zero: true, full: true, tipFmt: P1 }),
+          chart('Reserves, in months of goods imports', `${RBI} and Ministry of Commerce, via the ${ES}, calculated`, 'y', (v) => v.toFixed(0), [line('Months of imports', y('COVER'), C.accent)], { zero: true, full: true, tipFmt: (v) => `${v.toFixed(1)} months` }),
+        ]],
+        ['Daily life', 'Averages across everyone. Before 2000 most of these have one point every ten years.', [
+          chart('People who can read and write', `Census of India, via the ${ES}`, 'y', pct(0), [line('Literate', reads(sv), C.accent, { dots: true })], { zero: true, full: true, tipFmt: P1 }),
+          chart('Electricity used at home, units per person a year', `Central Electricity Authority, via the ${ES}`, 'y', (v) => fmt.num(v), [line('Kilowatt-hours', y('EATpower'))], { zero: true, full: true }),
+          chart('Cooking oil and sugar, kilograms per person a year', `Ministry of Consumer Affairs, via the ${ES}`, 'y', (v) => v.toFixed(0), [line('Cooking oil', y('EAToil'), C.accent), line('Sugar', y('EATsugar'))], { zero: true, full: true, span: true, tipFmt: (v) => `${v.toFixed(1)} kg` }),
+        ]],
+      ],
+      after: (root) => { if (sv) { eras(root, sv); said(root, sv); } },
+      note: `The ${ES} still uses national accounts on the 2011-12 base. Growth from 2023-24, and investment and trade as shares of GDP from 2022-23, are on the new 2022-23 base used on the other pages, so small steps at those joins come from the change of method. Saving on the new base is not in the Survey yet. Years before 2004-05 are older accounts that the ministry joined on, which is one reason company saving steps up there. The census counted people aged 5 and over up to 1971 and 7 and over since. The 2021 census was postponed. These series are updated once a year, when the Survey comes out. ${FYNOTE}`,
+    },
   };
+}
+
+const reads = (sv) => (sv?.literacy?.['All India'] || []).map((v, i) => [Date.UTC(1951 + i * 10, 2, 1), v]).filter((p) => p[1] != null);
+const FIVE = [['farm', 'Farming, fishing and mining', C.s2], ['industry', 'Factories, building and power', C.s1], ['trade', 'Trade, hotels, transport and telecoms', C.accent], ['finance', 'Finance, property and professional work', C.s3], ['public', 'Public administration and other services', C.ok]];
+function eras(root, sv) {
+  const ys = Object.keys(sv.y.MIXfarm).sort(), avg = (a, b) => { const v = Object.entries(sv.y.GROWTH).filter(([k]) => k >= a && k < b).map(([, x]) => x); return v.reduce((x, z) => x + Math.log(1 + z / 100), 0) / v.length; };
+  root.append(...section('What the economy makes', 'Farming and mining were half of the economy in 1950 and are under a fifth now, though farming still employs more than four in ten workers.', mix('Share of the economy by type of work, each financial year', `${MOSPI}, via the ${ES}, value added before inflation`, ys, FIVE.map(([k, n, c]) => [n, c, sv.y[`MIX${k}`]]), pct(0), (d) => d)));
+  const last1 = Object.keys(sv.y.GROWTH).sort().pop(), dec = ['1951', '1961', '1971', '1981', '1991', '2001', '2011', '2021'].map((a) => ({ a, b: String(+a + 10) }));
+  const at = (k, a) => { const o = sv.y[k], f = Object.keys(o).filter((q) => q >= a && q < String(+a + 10)); return f.length ? f.reduce((x, q) => x + o[q], 0) / f.length : null; }, n1 = (v) => (v == null ? 'n/a' : P1(v));
+  root.append(...section('Decade by decade', 'Averages over the years of each decade that have figures. Growth is the steady yearly rate that gives the same total rise.', panels(1, h('section', { class: 'panel' }, table([
+    { label: 'Financial years', get: (r) => `${r.a}-${String(+r.a + 1).slice(2)} to ${+r.b > +last1.slice(0, 4) ? last1 : `${+r.b - 1}-${r.b.slice(2)}`}` }, { label: 'Real growth a year', num: true, get: (r) => P1((Math.exp(avg(r.a, r.b)) - 1) * 100) }, { label: 'Saving, % of GDP', num: true, get: (r) => n1(at('SAVE', r.a)) }, { label: 'Investment, % of GDP', num: true, get: (r) => n1(at('INVEST', r.a)) }, { label: 'Exports, % of GDP', num: true, get: (r) => n1(at('EXP', r.a)) }, { label: 'Farming and mining, % of output', num: true, get: (r) => n1(at('MIXfarm', r.a)) }], dec)))));
+}
+function said(root, sv) {
+  const n1 = (v) => (v == null ? 'not yet known' : P1(v));
+  root.append(...section('What the Economic Survey expected', 'The government\'s chief economic adviser publishes the Survey just before the budget, with a range for growth in the year ahead.', panels(1, h('section', { class: 'panel' }, table([
+    { label: 'Financial year', get: (r) => r[0] }, { label: 'Expected in the Survey of', get: (r) => r[1] }, { label: 'Range for real growth', num: true, get: (r) => `${r[2].toFixed(1)}% to ${r[3].toFixed(1)}%` }, { label: 'Latest figure', num: true, get: (r) => n1(r[4]) }, { label: 'Against the range', get: (r) => (r[4] == null ? '' : r[4] > r[3] ? 'above it' : r[4] < r[2] ? 'below it' : 'inside it') }], sv.said.slice().reverse()))))
+    , note('The latest figures are on the new 2022-23 base and the ranges were given for the old one, so part of a miss can come from that.'));
 }
 
 // every part of the consumer price basket on the 2024 index
@@ -571,9 +637,9 @@ const INTRO = {
 };
 
 export async function render(root, params, { setParam, sub, isCurrent }) {
-  let u, x = null;
+  let u, x = null, sv = null;
   try {
-    [u, x] = await Promise.all([load('in.json'), sub === 'rbi' ? load('in_rbi.json') : sub === 'labour' ? load('in_states.json').catch(() => null) : sub === 'autos' ? load('in_autos.json').catch(() => null) : sub === 'energy' || sub === 'business' || sub === 'travel' ? load('in_gov.json').catch(() => null) : null]);
+    [u, sv, x] = await Promise.all([load('in.json'), ['labour', 'farms', 'energy', 'business', 'travel', 'since1950'].includes(sub) ? load('in_survey.json').catch(() => null) : null, sub === 'rbi' ? load('in_rbi.json') : sub === 'labour' ? load('in_states.json').catch(() => null) : sub === 'autos' ? load('in_autos.json').catch(() => null) : sub === 'energy' || sub === 'business' || sub === 'travel' ? load('in_gov.json').catch(() => null) : null]);
   } catch (e) { root.append(viewHead('Economy'), failed('India data', e)); return; }
   if (!isCurrent()) return;
   if (INTRO[sub]) {
@@ -581,11 +647,11 @@ export async function render(root, params, { setParam, sub, isCurrent }) {
     if (sub === 'rbi') forecasts(root, u, x, params, setParam); else industries(root, u, params, setParam);
     return;
   }
-  const page = pages(u, x)[sub];
+  const page = pages(u, x, sv)[sub];
   root.append(viewHead('Economy', page.intro), tileRow(page.tiles));
   const grids = [];
   const rc = rangeControl(params, setParam, (x0) => grids.forEach((g) => g.draw(x0)));
-  root.append(controls(rc.node));
+  if (page.whole) rc.x0 = Date.UTC(1950, 0, 1); else root.append(controls(rc.node)); // every chart on the page covers all years
   for (const [title, subtitle, specs, extra] of page.groups) {
     const have = specs.filter((sp) => sp.series.some((q) => q.points.length));
     if (!have.length && !extra) continue;

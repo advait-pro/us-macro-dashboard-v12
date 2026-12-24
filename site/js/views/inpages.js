@@ -41,8 +41,8 @@ const DEMO_SUBS = [['population', 'Population'], ['age', 'Age and births'], ['in
 export const indemographics = { SUBS: DEMO_SUBS, async render(root, params, { setParam, sub, isCurrent }) {
   const intro = { population: 'Who lives where in India, how fast each state is growing, and how many people live in cities.', age: 'How many children are born, how long people live and how the age mix is changing, in India and in each state.', income: 'What each state produces per person, what work pays, what households spend and how many people work.',
     education: 'Time in school, and basics at home such as electricity, sanitation and clean cooking fuel, in each state.', industries: 'What people do for work in each state, and where it differs from the country as a whole.' }[sub];
-  let R, u, gov;
-  try { [R, u, gov] = await Promise.all([withMap(), india(), sub === 'education' ? load('in_gov.json').catch(() => null) : null]); } catch (e) { root.append(viewHead('Demographics', intro), failed('India demographics', e)); return; }
+  let R, u, gov, sv;
+  try { [R, u, gov, sv] = await Promise.all([withMap(), india(), sub === 'education' ? load('in_gov.json').catch(() => null) : null, sub === 'education' ? load('in_survey.json').catch(() => null) : null]); } catch (e) { root.append(viewHead('Demographics', intro), failed('India demographics', e)); return; }
   if (!isCurrent()) return;
   root.append(viewHead('Demographics', intro));
   const t = R.t, W = R.work, N = R.nation, s = (id, k = 1) => S(u, id, k), cal = (k) => (c) => calPts(t[k]?.[c]), fin = (k) => (c) => fyPts(t[k]?.[c]), wk = (k) => (c) => datePts(W[k]?.[c]);
@@ -100,6 +100,7 @@ export const indemographics = { SUBS: DEMO_SUBS, async render(root, params, { se
   } else if (sub === 'education') {
     stateExplorer(root, R, {
       sec: { label: 'Enrolment in classes 9 to 12, % of the age group', short: 'Secondary school', f: P1, src: `Ministry of Education, via the Reserve Bank`, per: fyName, about: 'Pupils in classes 9 to 12 over the number of people of that age. It can pass 100% where older or younger pupils are enrolled, or children come from another state.', hist: fin('secondary') },
+      ...(sv ? { read: { label: 'People who can read and write, age 7 and over', short: 'Literacy', f: P1, src: 'Census of India, via the Economic Survey 2025-26', per: (t) => String(new Date(t).getUTCFullYear()), noUK: true, about: 'Share of people aged seven and over who can read and write, at each census since 1981. The 2021 census was postponed. The 1981 census was not held in Assam, nor the 1991 one in Jammu and Kashmir, and Himachal Pradesh has no figure for 1981. Andhra Pradesh includes what is now Telangana.', hist: (c) => (sv.literacy[c === 'IN' ? 'All India' : R.names[c]] || []).map((v, i) => [Date.UTC(1951 + i * 10, 2, 1), v]).slice(3).filter((p) => p[1] != null) } } : {}),
       girls: { label: 'Women and girls who ever went to school', short: 'Ever at school', f: P1, src: NFHS, per: fyName, about: 'Share of women and girls aged six and over who ever attended school.', hist: fin('girlschool') },
       power: { label: 'People in homes with electricity', short: 'Electricity', f: P1, src: NFHS, per: fyName, about: 'Share of people whose home has electricity.', hist: fin('power24') },
       toilet: { label: 'People in homes with their own improved toilet', short: 'Sanitation', f: P1, src: NFHS, per: fyName, about: 'Share of people whose home has a hygienic toilet not shared with other households.', hist: fin('toilet') },
@@ -289,7 +290,8 @@ function inPlan(root, p) {
 export const inexternal = { SUBS: [['bop', 'Balance of payments'], ['trade', 'Trade in goods']], async render(root, params, { setParam, sub, isCurrent }) {
   const H = 'Balance of payments and trade', intro = 'What India earns from and pays to the rest of the world, how the gap is financed, and goods trade by partner and product. In US dollars, as the Reserve Bank reports it.';
   let u, tr;
-  try { [u, tr] = await Promise.all([india(), sub === 'trade' ? load('in_trade.json') : null]); } catch (e) { root.append(viewHead(H, intro), failed('India trade data', e)); return; }
+  let sv = null;
+  try { [u, tr, sv] = await Promise.all([india(), sub === 'trade' ? load('in_trade.json') : null, sub === 'bop' ? load('in_survey.json').catch(() => null) : null]); } catch (e) { root.append(viewHead(H, intro), failed('India trade data', e)); return; }
   if (!isCurrent()) return;
   root.append(viewHead(H, intro));
   if (sub === 'trade') return inTrade(root, u, tr, params, setParam);
@@ -326,6 +328,10 @@ export const inexternal = { SUBS: [['bop', 'Balance of payments'], ['trade', 'Tr
     tbl.replaceChildren(h('div', { style: 'margin-top:var(--space-md)' }, panels(1, box.node)));
   }
   draw();
+  if (sv) root.append(...section('Is the rupee cheap or dear?', 'The rupee against the currencies of 40 trading partners, weighted by trade. The second line also counts prices: when it rises, Indian goods get more expensive than those of its partners.', chartGrid([
+    chart('The rupee against 40 currencies', `${RBI}, via the Economic Survey 2025-26, 2015-16 = 100`, 'y', (v) => v.toFixed(0), [line('Exchange rates only', fyPts(sv.y.NEER), C.ref), line('After differences in inflation', fyPts(sv.y.REER), C.accent)], { full: true, span: true, tipFmt: (v) => v.toFixed(1) }),
+    chart('Foreign exchange reserves since 1950', `${RBI}, via the Economic Survey 2025-26, end of March`, 'y', (v) => usb(v), [line('Reserves, with gold', fyPts(sv.y.RESERVES))], { full: true, span: true, zero: true, tipFmt: (v) => usb(v, 1) }),
+  ], x0).node), note('Averages for each financial year. The Reserve Bank has older figures on another base that cannot be joined to these.'));
   const w = last(S(u, 'FXWEEK'));
   root.append(note(`The latest weekly figure this site has for reserves is ${usb(w[1])} on ${fmt.date(w[0])}. In the table, investment and loans is net money coming in, reserves is the change in what the Reserve Bank holds, and % of GDP is the current account. The split by type starts in 2022, where the Reserve Bank's quarterly table begins; before that one bar shows investment and loans together. The change in reserves here leaves out gains and losses on gold and currencies. GDP in dollars is calculated at the average exchange rate of the period. The Reserve Bank's summary does not separate the small capital account. ${FYS}`));
 } };
@@ -386,8 +392,8 @@ function auctionYields(root, A, params, setParam) {
 // ---------------------------------------------------------------- Rates and credit
 export const inrates = { SUBS: [['yields', 'Yields and the curve'], ['history', 'Policy, spreads and credit']], async render(root, params, { setParam, sub, isCurrent }) {
   const H = 'Rates and credit', intro = 'The repo rate, government bond yields, term spreads, real yields, and what banks pay savers and charge borrowers.';
-  let u, cv;
-  try { [u, cv] = await Promise.all([india(), sub === 'yields' ? load('in_curve.json') : null]); } catch (e) { root.append(viewHead(H, intro), failed('India rates', e)); return; }
+  let u, cv, sv;
+  try { [u, cv, sv] = await Promise.all([india(), sub === 'yields' ? load('in_curve.json') : null, sub === 'history' ? load('in_survey.json').catch(() => null) : null]); } catch (e) { root.append(viewHead(H, intro), failed('India rates', e)); return; }
   if (!isCurrent()) return;
   root.append(viewHead(H, intro));
   const s = (id, k = 1) => S(u, id, k), repoM = monthlyOf(s('REPO'));
@@ -414,6 +420,8 @@ export const inrates = { SUBS: [['yields', 'Yields and the curve'], ['history', 
     chart('What borrowers pay over the repo rate', `${RBI}, calculated`, 'y', bp, [line('New loans minus repo rate', combine(s('LENDNEW'), [step(s('REPO'))], (x, y) => (x - y) * 100, 400))], { zero: true }),
     chart('The Reserve Bank\'s corridor', RBI, 'd', P2, [line('Lending to banks overnight (MSF)', step(s('MSF')), C.s3), line('Repo rate', step(s('REPO')), C.accent), line('Taking deposits from banks (SDF)', step(s('SDF')))], { minX: Date.UTC(2018, 0, 1) }),
     chart('Bank loans, year over year', RBI, 'm', P1, [line('All bank loans', yoy(s('LTOTAL')), C.accent)], { zero: true }),
+    ...(sv ? [chart('What the safest companies pay to borrow for ten years', 'Economic Survey 2025-26', 'm', P1, [line('AAA-rated companies', pts(sv.m.AAA), C.accent), line('Government', pts(sv.m.G10))], {}),
+      chart('What the safest companies pay over the government', 'Economic Survey 2025-26, calculated from yields rounded to 0.1%', 'm', bp, [line('AAA minus government, 10-year', combine(pts(sv.m.AAA), [pts(sv.m.G10)], (a, b) => Math.round((a - b) * 10) * 10), C.accent)], { zero: true })] : []),
   ];
   const g = chartGrid(specs, rc.x0); grids.push(g);
   root.append(...section('History', 'The repo rate is what the Reserve Bank charges banks for overnight loans, and the one its committee sets.', g.node));
