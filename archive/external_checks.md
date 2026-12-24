@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-24T21:10+00:00 UTC. 429 numbers compared: 208 with an independent source, 158 with the publisher's own figure, 63 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-24T21:38+00:00 UTC. 437 numbers compared: 204 with an independent source, 170 with the publisher's own figure, 63 recalculated. 0 outside tolerance, 1 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,7 @@ None.
 
 ## Not run
 
-None.
+- united_kingdom, banking: ValueError: refused LPMVVHR,LPMBZ2A
 
 ## No outside figure exists
 
@@ -34,6 +34,8 @@ None.
 - Banking: Card limits and balances per adult in today's dollars. no agency publishes them; they divide New York Fed totals by the BLS adult population and restate them with the CPI, all as published
 - Banking: Typical (median) noninterest share by bank size, and any single bank's mix. calculated by this site from each bank's FDIC call report as published
 - Banking: Big-ten and big-five fee shares. shares of banks chosen by this site; each bank's fee total is checked
+- Germany: Shares of electricity by source, and totals over 12 months. sums and shares of Eurostat's monthly figures; the national figures use another definition of output
+- Germany: House prices after inflation, hours per person, and output since 2019. one published index divided by another by this site
 - Neutral rate: Each central bank's r*, except the Fed's. read by hand in the bank's own publication, which is the only source; the page links to each one. New Zealand and South Korea were read second hand, and the page says so
 - Neutral rate: Restrictive or accommodative. this site's own comparison of the policy rate, inflation and r*, by the rule printed on the page
 - Neutral rate: r* from models since 1961. copied from the New York Fed and the Reserve Bank of Australia, the only publishers
@@ -365,10 +367,6 @@ None.
 | UK | Borrowing by financial year | 135.911 | 135.92 | £bn | 2023-24 | recomputed as spending minus receipts | 3 | ok |
 | UK | Monthly borrowing | -31.67 | -31.67 | £bn | 2026-01-01 | recomputed as current deficit plus net investment | 3 | ok |
 | UK | Borrowing, 2025-26 | 130.69 | 132.74 | £bn | 2025-26 | Office for Budget Responsibility, 2026-03 | 1 | ok |
-| UK | Household deposits by type, plus notes and coins | 2060.475 | 2065.38 | £bn | 2026-09-01 | Bank of England, published total | 1 | ok |
-| UK | Mortgages, cards and other loans to people | 1978.628 | 1978.627 | £bn | 2026-06-01 | Bank of England, published total | 1 | ok |
-| UK | Bank loans, sum of the industries | 605.604 | 605.606 | £bn | 2026-08-01 | Bank of England, published total | 1 | ok |
-| UK | Bank costs, staff plus other costs | 87.931 | 87.931 | £bn | 2021-01-01 | Bank of England, published total | 1 | ok |
 | UK | Mortgages owed by households, end of quarter | 1659.225 | 1665.75 | £bn | 2025-01-01 | Bank of England, mortgages | 3 | ok |
 | UK | Household loans, share of GDP | 71.9412 | 72.2 | % of GDP | 2026-04-01 | BIS via FRED (QGBHAM770A) | 2 | ok |
 | UK | Household net worth, sum of the parts | 9826.681 | 9826.681 | £bn | 2018-01-01 | its published total | 3 | ok |
@@ -403,6 +401,18 @@ None.
 | UK | House prices, change on a year | 2.2434 | 2.1696 | pts | 2025-11-01 | recomputed from the UK House Price Index | 3 | ok |
 | Front page | GDP of Japan, $bn | 4207.63 | 4190.0082 | $bn | 2024 | World Bank | 1 | ok |
 | Front page | GDP of the United States, $bn | 30861.3 | 30769.7 | $bn | 2025 | World Bank | 1 | ok |
+| Germany | Real GDP, year over year | -3.2517 | -3.3 | % | 2020-07-01 | Eurostat, its own published growth rate | 2 | ok |
+| Germany | Household spending, year over year | 11.0487 | 11.0 | % | 2022-01-01 | Eurostat, its own published growth rate | 2 | ok |
+| Germany | Investment, year over year | -2.5508 | -2.6 | % | 2021-10-01 | Eurostat, its own published growth rate | 2 | ok |
+| Germany | Real GDP, quarter on quarter | 0.848 | 0.8 | % | 2017-07-01 | Eurostat, its own published growth rate | 2 | ok |
+| Germany | Factory output, year over year | -3.4588 | -3.8 | % | 2024-08-01 | Eurostat, its own published growth rate | 2 | ok |
+| Germany | Output of cars and parts, year over year | 5.0262 | 4.6 | % | 2025-12-01 | Eurostat, its own published growth rate | 2 | ok |
+| Germany | Producer prices, year over year | 17.3496 | 17.3 | % | 2023-01-01 | Eurostat, its own published growth rate | 2 | ok |
+| Germany | House prices, year over year | 5.8 | 5.6985 | % | 2017-07-01 | worked out from Eurostat's index | 2 | ok |
+| Germany | Exports, share of GDP | 42.0498 | 42.0 | % | 2017-07-01 | Eurostat, its own published share | 2 | ok |
+| Germany | The ten industries add up to the economy | 2015.92 | 2015.9 | €bn | 2003-01-01 | Eurostat, published total | 2 | ok |
+| Germany | New cars by engine add up to all new cars | 2633.595 | 2651.357 | thousand | 2022-01-01 | Eurostat, published total | 2 | ok |
+| Germany | 10-year Bund, monthly average | 2.9267 | 2.8067 | % | 2026-01-01 | OECD via FRED (IRLTLT01DEM156N) | 2 | ok |
 | India | Net profit of banks, by year | -324.38 | -324.38 | ₹bn | 2018-03-31 | Reserve Bank of India, its summary table | 1 | ok |
 | India | Net profit, sum of the types of bank | 109.1 | 109.11 | ₹bn | 2020-03-31 | Reserve Bank of India, its total for all banks | 1 | ok |
 | India | Bank income less interest, costs and provisions | 4011.79 | 4011.8 | ₹bn | 2025-03-31 | recomputed from the income and spending lines | 3 | ok |

@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-24T21:10+00:00",
+"generated": "2026-12-24T21:38+00:00",
 "counts": {
-"checked": 429,
-"independent": 208,
-"published": 158,
+"checked": 437,
+"independent": 204,
+"published": 170,
 "recalculated": 63,
 "review": 0,
-"not_run": 0
+"not_run": 1
 },
 "checks": [
 {
@@ -4251,62 +4251,6 @@
 },
 {
 "area": "UK",
-"name": "Household deposits by type, plus notes and coins",
-"ours": 2060.475,
-"theirs": 2065.38,
-"gap": -4.905,
-"tol": 10.3269,
-"source": "Bank of England, published total",
-"level": 1,
-"status": "ok",
-"asof": "2026-09-01",
-"unit": "£bn",
-"note": "worst of 6 dates to 2026-10-01"
-},
-{
-"area": "UK",
-"name": "Mortgages, cards and other loans to people",
-"ours": 1978.628,
-"theirs": 1978.627,
-"gap": 0.001,
-"tol": 9.8931,
-"source": "Bank of England, published total",
-"level": 1,
-"status": "ok",
-"asof": "2026-06-01",
-"unit": "£bn",
-"note": "worst of 6 dates to 2026-10-01"
-},
-{
-"area": "UK",
-"name": "Bank loans, sum of the industries",
-"ours": 605.604,
-"theirs": 605.606,
-"gap": -0.002,
-"tol": 3.028,
-"source": "Bank of England, published total",
-"level": 1,
-"status": "ok",
-"asof": "2026-08-01",
-"unit": "£bn",
-"note": "worst of 6 dates to 2026-10-01"
-},
-{
-"area": "UK",
-"name": "Bank costs, staff plus other costs",
-"ours": 87.931,
-"theirs": 87.931,
-"gap": 0.0,
-"tol": 0.4397,
-"source": "Bank of England, published total",
-"level": 1,
-"status": "ok",
-"asof": "2021-01-01",
-"unit": "£bn",
-"note": "worst of 5 dates to 2025-01-01"
-},
-{
-"area": "UK",
 "name": "Mortgages owed by households, end of quarter",
 "ours": 1659.225,
 "theirs": 1665.75,
@@ -4780,6 +4724,174 @@
 "asof": "2025",
 "unit": "$bn",
 "note": "worst of 2 dates to 2025"
+},
+{
+"area": "Germany",
+"name": "Real GDP, year over year",
+"ours": -3.2517,
+"theirs": -3.3,
+"gap": 0.0483,
+"tol": 0.06,
+"source": "Eurostat, its own published growth rate",
+"level": 2,
+"status": "ok",
+"asof": "2020-07-01",
+"unit": "%",
+"note": "worst of 40 dates to 2026-07-01"
+},
+{
+"area": "Germany",
+"name": "Household spending, year over year",
+"ours": 11.0487,
+"theirs": 11.0,
+"gap": 0.0487,
+"tol": 0.06,
+"source": "Eurostat, its own published growth rate",
+"level": 2,
+"status": "ok",
+"asof": "2022-01-01",
+"unit": "%",
+"note": "worst of 40 dates to 2026-07-01"
+},
+{
+"area": "Germany",
+"name": "Investment, year over year",
+"ours": -2.5508,
+"theirs": -2.6,
+"gap": 0.0492,
+"tol": 0.06,
+"source": "Eurostat, its own published growth rate",
+"level": 2,
+"status": "ok",
+"asof": "2021-10-01",
+"unit": "%",
+"note": "worst of 40 dates to 2026-07-01"
+},
+{
+"area": "Germany",
+"name": "Real GDP, quarter on quarter",
+"ours": 0.848,
+"theirs": 0.8,
+"gap": 0.048,
+"tol": 0.06,
+"source": "Eurostat, its own published growth rate",
+"level": 2,
+"status": "ok",
+"asof": "2017-07-01",
+"unit": "%",
+"note": "worst of 40 dates to 2026-07-01"
+},
+{
+"area": "Germany",
+"name": "Factory output, year over year",
+"ours": -3.4588,
+"theirs": -3.8,
+"gap": 0.3412,
+"tol": 1.0,
+"source": "Eurostat, its own published growth rate",
+"level": 2,
+"status": "ok",
+"asof": "2024-08-01",
+"unit": "%",
+"note": "Eurostat works this out before adjusting for the season; worst of 36 dates to 2026-10-01"
+},
+{
+"area": "Germany",
+"name": "Output of cars and parts, year over year",
+"ours": 5.0262,
+"theirs": 4.6,
+"gap": 0.4262,
+"tol": 1.0,
+"source": "Eurostat, its own published growth rate",
+"level": 2,
+"status": "ok",
+"asof": "2025-12-01",
+"unit": "%",
+"note": "Eurostat works this out before adjusting for the season; worst of 36 dates to 2026-10-01"
+},
+{
+"area": "Germany",
+"name": "Producer prices, year over year",
+"ours": 17.3496,
+"theirs": 17.3,
+"gap": 0.0496,
+"tol": 0.1,
+"source": "Eurostat, its own published growth rate",
+"level": 2,
+"status": "ok",
+"asof": "2023-01-01",
+"unit": "%",
+"note": "worst of 60 dates to 2026-11-01"
+},
+{
+"area": "Germany",
+"name": "House prices, year over year",
+"ours": 5.8,
+"theirs": 5.6985,
+"gap": 0.1015,
+"tol": 0.15,
+"source": "worked out from Eurostat's index",
+"level": 2,
+"status": "ok",
+"asof": "2017-07-01",
+"unit": "%",
+"note": "the index has one decimal, which moves the rate by up to 0.1, and the published rate is rounded; worst of 36 dates to 2026-04-01"
+},
+{
+"area": "Germany",
+"name": "Exports, share of GDP",
+"ours": 42.0498,
+"theirs": 42.0,
+"gap": 0.0498,
+"tol": 0.06,
+"source": "Eurostat, its own published share",
+"level": 2,
+"status": "ok",
+"asof": "2017-07-01",
+"unit": "%",
+"note": "worst of 40 dates to 2026-07-01"
+},
+{
+"area": "Germany",
+"name": "The ten industries add up to the economy",
+"ours": 2015.92,
+"theirs": 2015.9,
+"gap": 0.02,
+"tol": 2.0159,
+"source": "Eurostat, published total",
+"level": 2,
+"status": "ok",
+"asof": "2003-01-01",
+"unit": "€bn",
+"note": "worst of 26 dates to 2025-01-01"
+},
+{
+"area": "Germany",
+"name": "New cars by engine add up to all new cars",
+"ours": 2633.595,
+"theirs": 2651.357,
+"gap": -17.762,
+"tol": 53.0271,
+"source": "Eurostat, published total",
+"level": 2,
+"status": "ok",
+"asof": "2022-01-01",
+"unit": "thousand",
+"note": "gas-powered and other cars, under 2%, are not shown; worst of 9 dates to 2025-01-01"
+},
+{
+"area": "Germany",
+"name": "10-year Bund, monthly average",
+"ours": 2.9267,
+"theirs": 2.8067,
+"gap": 0.12,
+"tol": 0.2,
+"source": "OECD via FRED (IRLTLT01DEM156N)",
+"level": 2,
+"status": "ok",
+"asof": "2026-01-01",
+"unit": "%",
+"note": "the OECD may use a different benchmark bond; worst of 60 dates to 2026-11-01"
 },
 {
 "area": "India",
@@ -6028,7 +6140,13 @@
 "note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
 }
 ],
-"not_run": [],
+"not_run": [
+[
+"united_kingdom",
+"banking",
+"ValueError: refused LPMVVHR,LPMBZ2A"
+]
+],
 "uncovered": [
 [
 "India",
@@ -6139,6 +6257,16 @@
 "Banking",
 "Big-ten and big-five fee shares",
 "shares of banks chosen by this site; each bank's fee total is checked"
+],
+[
+"Germany",
+"Shares of electricity by source, and totals over 12 months",
+"sums and shares of Eurostat's monthly figures; the national figures use another definition of output"
+],
+[
+"Germany",
+"House prices after inflation, hours per person, and output since 2019",
+"one published index divided by another by this site"
 ],
 [
 "Neutral rate",
