@@ -1,10 +1,10 @@
 {
-"generated": "2026-12-24T16:08+00:00",
+"generated": "2026-12-24T16:38+00:00",
 "counts": {
-"checked": 392,
+"checked": 399,
 "independent": 196,
-"published": 147,
-"recalculated": 49,
+"published": 153,
+"recalculated": 50,
 "review": 0,
 "not_run": 0
 },
@@ -3370,9 +3370,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.3484,
+"ours": 58.3508,
 "theirs": 58.72,
-"gap": -0.3716,
+"gap": -0.3692,
 "tol": 7.0464,
 "source": "EIA spot price",
 "level": 1,
@@ -3384,9 +3384,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.2411,
+"ours": 62.2417,
 "theirs": 63.7,
-"gap": -1.4589,
+"gap": -1.4583,
 "tol": 7.644,
 "source": "EIA spot price",
 "level": 1,
@@ -3412,9 +3412,9 @@
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 5909.8912,
+"ours": 5909.751,
 "theirs": 5814.8569,
-"gap": 95.0343,
+"gap": 94.8941,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
@@ -3534,6 +3534,104 @@
 "asof": "2015-12-01",
 "unit": "%",
 "note": "worst of 4041 dates to 2026-12-23"
+},
+{
+"area": "Neutral rate",
+"name": "Fed longer-run rate, median",
+"ours": 2.5,
+"theirs": 2.5,
+"gap": 0.0,
+"tol": 0.001,
+"source": "Federal Reserve, the projections page of each meeting",
+"level": 2,
+"status": "ok",
+"asof": "2022-06-15",
+"unit": "%",
+"note": "worst of 19 dates to 2026-12-09"
+},
+{
+"area": "Neutral rate",
+"name": "Fed longer-run rate, bottom of the central range",
+"ours": 2.3,
+"theirs": 2.3,
+"gap": 0.0,
+"tol": 0.001,
+"source": "Federal Reserve, the projections page of each meeting",
+"level": 2,
+"status": "ok",
+"asof": "2022-06-15",
+"unit": "%",
+"note": "worst of 19 dates to 2026-12-09"
+},
+{
+"area": "Neutral rate",
+"name": "Fed longer-run rate, top of the central range",
+"ours": 2.5,
+"theirs": 2.5,
+"gap": 0.0,
+"tol": 0.001,
+"source": "Federal Reserve, the projections page of each meeting",
+"level": 2,
+"status": "ok",
+"asof": "2022-06-15",
+"unit": "%",
+"note": "worst of 19 dates to 2026-12-09"
+},
+{
+"area": "Neutral rate",
+"name": "Inflation used for the US",
+"ours": 4.98,
+"theirs": 4.985,
+"gap": -0.005,
+"tol": 0.11,
+"source": "BLS via FRED (CPIAUCNS)",
+"level": 2,
+"status": "ok",
+"asof": "2023-03-01",
+"unit": "%",
+"note": "worst of 120 dates to 2026-11-01"
+},
+{
+"area": "Neutral rate",
+"name": "Inflation used for the euro area",
+"ours": 1.68,
+"theirs": 1.6357,
+"gap": 0.0443,
+"tol": 0.11,
+"source": "Eurostat via FRED (CP0000EZ19M086NEST)",
+"level": 2,
+"status": "ok",
+"asof": "2026-01-01",
+"unit": "%",
+"note": "the BIS euro area follows its changing membership; worst of 120 dates to 2026-11-01"
+},
+{
+"area": "Neutral rate",
+"name": "Inflation used for the UK",
+"ours": 2.1,
+"theirs": 1.9849,
+"gap": 0.1151,
+"tol": 0.15,
+"source": "worked out from the ONS index",
+"level": 2,
+"status": "ok",
+"asof": "2019-07-01",
+"unit": "%",
+"note": "the index is published to one decimal, which moves the rate by up to 0.1, and the published rate is rounded; worst of 120 dates to 2026-11-01"
+},
+{
+"area": "Neutral rate",
+"name": "US policy rate after inflation",
+"ours": -6.15,
+"theirs": -6.8448,
+"gap": 0.6948,
+"tol": 0.8,
+"source": "Fed funds rate (FEDFUNDS) less CPI inflation (CPIAUCNS), FRED",
+"level": 3,
+"status": "ok",
+"asof": "2022-07-01",
+"unit": "%",
+"note": "a month-end target against a monthly average of the market rate, so months with a rate change differ; worst of 120 dates to 2026-11-01"
 },
 {
 "area": "Energy",
@@ -5621,6 +5719,21 @@
 "Banking",
 "Big-ten and big-five fee shares",
 "shares of banks chosen by this site; each bank's fee total is checked"
+],
+[
+"Neutral rate",
+"Each central bank's r*, except the Fed's",
+"read by hand in the bank's own publication, which is the only source; the page links to each one. New Zealand and South Korea were read second hand, and the page says so"
+],
+[
+"Neutral rate",
+"Restrictive or accommodative",
+"this site's own comparison of the policy rate, inflation and r*, by the rule printed on the page"
+],
+[
+"Neutral rate",
+"r* from models since 1961",
+"copied from the New York Fed and the Reserve Bank of Australia, the only publishers"
 ],
 [
 "World rates",

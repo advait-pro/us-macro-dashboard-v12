@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-24T16:08+00:00 UTC. 392 numbers compared: 196 with an independent source, 147 with the publisher's own figure, 49 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-24T16:38+00:00 UTC. 399 numbers compared: 196 with an independent source, 153 with the publisher's own figure, 50 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -34,6 +34,9 @@ None.
 - Banking: Card limits and balances per adult in today's dollars. no agency publishes them; they divide New York Fed totals by the BLS adult population and restate them with the CPI, all as published
 - Banking: Typical (median) noninterest share by bank size, and any single bank's mix. calculated by this site from each bank's FDIC call report as published
 - Banking: Big-ten and big-five fee shares. shares of banks chosen by this site; each bank's fee total is checked
+- Neutral rate: Each central bank's r*, except the Fed's. read by hand in the bank's own publication, which is the only source; the page links to each one. New Zealand and South Korea were read second hand, and the page says so
+- Neutral rate: Restrictive or accommodative. this site's own comparison of the policy rate, inflation and r*, by the rule printed on the page
+- Neutral rate: r* from models since 1961. copied from the New York Fed and the Reserve Bank of Australia, the only publishers
 - World rates: Policy rate decisions added by hand. newer than the BIS file; each carries its source on the page and gives way to the BIS figure when it arrives
 - Global markets: Lines rebased to 100. plain rescaling of prices; the price changes are checked
 - Stories: Differences and extremes quoted in the text. taken from series on the site by code; the calculated series behind them (growth rates, spreads, state shares) are checked
@@ -299,10 +302,10 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 122.4 | 126.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 73.6 | 145.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.3484 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.2411 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.3508 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.2417 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 5909.8912 | 5814.8569 | $/tonne | 2025-12-24 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 5909.751 | 5814.8569 | $/tonne | 2025-12-24 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
@@ -311,6 +314,13 @@ None.
 | World rates | Australia: 10-year yield, average of the month | 4.4236 | 4.423 | % | 2025-02-01 | OECD via FRED (IRLTLT01AUM156N) | 1 | ok |
 | World rates | Fed policy rate (middle of the target range) | 0.375 | 0.375 | % | 2015-12-28 | Federal Reserve via FRED (DFEDTARU, DFEDTARL) | 2 | ok |
 | World rates | ECB deposit facility rate | -0.2 | -0.2 | % | 2015-12-01 | ECB via FRED (ECBDFR) | 2 | ok |
+| Neutral rate | Fed longer-run rate, median | 2.5 | 2.5 | % | 2022-06-15 | Federal Reserve, the projections page of each meeting | 2 | ok |
+| Neutral rate | Fed longer-run rate, bottom of the central range | 2.3 | 2.3 | % | 2022-06-15 | Federal Reserve, the projections page of each meeting | 2 | ok |
+| Neutral rate | Fed longer-run rate, top of the central range | 2.5 | 2.5 | % | 2022-06-15 | Federal Reserve, the projections page of each meeting | 2 | ok |
+| Neutral rate | Inflation used for the US | 4.98 | 4.985 | % | 2023-03-01 | BLS via FRED (CPIAUCNS) | 2 | ok |
+| Neutral rate | Inflation used for the euro area | 1.68 | 1.6357 | % | 2026-01-01 | Eurostat via FRED (CP0000EZ19M086NEST) | 2 | ok |
+| Neutral rate | Inflation used for the UK | 2.1 | 1.9849 | % | 2019-07-01 | worked out from the ONS index | 2 | ok |
+| Neutral rate | US policy rate after inflation | -6.15 | -6.8448 | % | 2022-07-01 | Fed funds rate (FEDFUNDS) less CPI inflation (CPIAUCNS), FRED | 3 | ok |
 | Energy | Energy production by source adds up to the total | 97.652 | 97.651 | quads | 2019 | EIA, published total | 2 | ok |
 | Energy | Energy use by sector adds up to the total | 94.268 | 94.478 | quads | 2015 | EIA, published total | 2 | ok |
 | Oil and gas | Crude imports by country add up to the US total | 6259.0 | 6257.0 |  | 2026-04-01 | EIA, published total | 2 | ok |
