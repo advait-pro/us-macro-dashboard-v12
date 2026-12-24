@@ -55,6 +55,8 @@ UNCOVERED = [
     ('Banking', 'Card limits and balances per adult in today\'s dollars', 'no agency publishes them; they divide New York Fed totals by the BLS adult population and restate them with the CPI, all as published'),
     ('Banking', 'Typical (median) noninterest share by bank size, and any single bank\'s mix', 'calculated by this site from each bank\'s FDIC call report as published'),
     ('Banking', 'Big-ten and big-five fee shares', 'shares of banks chosen by this site; each bank\'s fee total is checked'),
+    ('Germany', 'Shares of electricity by source, and totals over 12 months', 'sums and shares of Eurostat\'s monthly figures; the national figures use another definition of output'),
+    ('Germany', 'House prices after inflation, hours per person, and output since 2019', 'one published index divided by another by this site'),
     ('Neutral rate', 'Each central bank\'s r*, except the Fed\'s', 'read by hand in the bank\'s own publication, which is the only source; the page links to each one. New Zealand and South Korea were read second hand, and the page says so'),
     ('Neutral rate', 'Restrictive or accommodative', 'this site\'s own comparison of the policy rate, inflation and r*, by the rule printed on the page'),
     ('Neutral rate', 'r* from models since 1961', 'copied from the New York Fed and the Reserve Bank of Australia, the only publishers'),
@@ -839,6 +841,61 @@ def neutral_rate():
     yield fed_real
 
 
+def germany():
+    import de
+    D = J('de.json')
+    if not D:
+        return
+    sr = {k: dict(v) for k, v in D['series'].items()}
+
+    def growth(s, lag, months):  # change on `lag` periods of `months` months before
+        out = {}
+        for d, v in s.items():
+            m = int(d[:4]) * 12 + int(d[5:7]) - 1 - lag * months
+            b = s.get(f'{m // 12}-{m % 12 + 1:02d}-01')
+            if b:
+                out[d] = (v / b - 1) * 100
+        return out
+
+    def eu(ds, **f):
+        r = de.euro(ds, since='2014', **f)
+        if len(r) != 1:
+            raise ValueError(f'{ds}: {len(r)} series')
+        return next(iter(r.values()))
+    ES = 'Eurostat, its own published growth rate'
+    sca = dict(s_adj='SCA')
+    for k, nm, item in (('GDP', 'Real GDP', 'B1GQ'), ('CONS', 'Household spending', 'P31_S14_S15'), ('INVEST', 'Investment', 'P51G')):
+        yield lambda k=k, nm=nm, item=item: series('Germany', f'{nm}, year over year', growth(sr[k], 4, 3), eu('namq_10_gdp', unit='CLV_PCH_SM', na_item=item, **sca), ES, 2, 0.06, n=40)
+    yield lambda: series('Germany', 'Real GDP, quarter on quarter', growth(sr['GDP'], 1, 3), eu('namq_10_gdp', unit='CLV_PCH_PRE', na_item='B1GQ', **sca), ES, 2, 0.06, n=40)
+    for k, nm, ds, f in (('MANUF', 'Factory output', 'sts_inpr_m', dict(indic_bt='PRD', nace_r2='C')), ('CARS', 'Output of cars and parts', 'sts_inpr_m', dict(indic_bt='PRD', nace_r2='C29'))):
+        yield lambda k=k, nm=nm, ds=ds, f=f: series('Germany', f'{nm}, year over year', growth(sr[k], 12, 1), eu(ds, s_adj='CA', unit='PCH_SM', **f), ES, 2, 1.0, n=36, note='Eurostat works this out before adjusting for the season')
+    yield lambda: series('Germany', 'Producer prices, year over year', growth(sr['PPI'], 12, 1), eu('sts_inppd_m', s_adj='NSA', unit='PCH_SM', nace_r2='B-E36'), ES, 2, 0.1, n=60)
+    yield lambda: series('Germany', 'House prices, year over year', sr['HOUSEPRICEY'], growth(sr['HOUSEPRICE'], 4, 3), 'worked out from Eurostat\'s index', 2, 0.15, n=36, note='the index has one decimal, which moves the rate by up to 0.1, and the published rate is rounded')
+
+    def exports():
+        gdp = eu('namq_10_gdp', unit='PC_GDP', na_item='P6', **sca)
+        series('Germany', 'Exports, share of GDP', {d: v / sr['GDPCASH'][d] * 100 for d, v in sr['EXPORTS'].items() if d in sr['GDPCASH']}, gdp, 'Eurostat, its own published share', 2, 0.06, n=40)
+    yield exports
+
+    def industries():
+        parts = ('A', 'B-E', 'F', 'G-I', 'J', 'K', 'L', 'M_N', 'O-Q', 'R-U')
+        t = D['sectors']['TOTAL']
+        series('Germany', 'The ten industries add up to the economy', {f'{y}-01-01': sum(D['sectors'][p][y] for p in parts) for y in t if all(y in D['sectors'][p] for p in parts)}, {f'{y}-01-01': v for y, v in t.items()}, 'Eurostat, published total', 2, 0.001, '€bn', True, n=30)
+    yield industries
+
+    def cars():
+        ks = ('CARPETROL', 'CARDIESEL', 'CARHYBRID', 'CARPLUGIN', 'CARELECTRIC')
+        series('Germany', 'New cars by engine add up to all new cars', {d: sum(sr[k][d] for k in ks) for d in sr['CARPETROL'] if all(d in sr[k] for k in ks)}, sr['CARTOTAL'], 'Eurostat, published total', 2, 0.02, 'thousand', True, n=9, note='gas-powered and other cars, under 2%, are not shown')
+    yield cars
+
+    def bund():
+        by = {}
+        for d, v in sr['BUND10'].items():
+            by.setdefault(d[:7] + '-01', []).append(v)
+        series('Germany', '10-year Bund, monthly average', {d: sum(v) / len(v) for d, v in list(by.items())[1:-1]}, fred('IRLTLT01DEM156N'), 'OECD via FRED (IRLTLT01DEM156N)', 2, 0.2, n=60, note='the OECD may use a different benchmark bond')
+    yield bund
+
+
 # ------------------------------------------------------------------ energy
 def energy():
     o = J('oilgas.json')
@@ -1367,7 +1424,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

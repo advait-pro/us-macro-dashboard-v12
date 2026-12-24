@@ -2,8 +2,7 @@
 and the Deutsche Bundesbank; no key needed. Each download is kept in archive/de/<name>.json.
 
 python3 scripts/de.py            ask for everything
-python3 scripts/de.py eu,states  only those parts
-Not part of the daily update until the pages exist."""
+python3 scripts/de.py eu,states  only those parts"""
 import concurrent.futures as cf
 import csv
 import datetime as dt
@@ -71,8 +70,8 @@ SERIES = {
     'WAGES': ('lc_lci_r2_q', dict(s_adj='SCA', unit='PCH_SM', nace_r2='B-S', lcstruct='D11')), 'LABCOST': ('lc_lci_r2_q', dict(s_adj='SCA', unit='PCH_SM', nace_r2='B-S', lcstruct='D1_D4_MD5')),
     'PRODY': ('namq_10_lp_ulc', dict(s_adj='SCA', unit='PCH_SM', na_item='RLPR_HW')), 'ULC': ('namq_10_lp_ulc', dict(s_adj='SCA', unit='PCH_SM', na_item='NULC_HW')),
     'CPI': ('prc_hicp_minr', dict(unit='RCH_A', coicop18='TOTAL')), 'CORE': ('prc_hicp_minr', dict(unit='RCH_A', coicop18='TOT_X_NRG_FOOD')),
-    'CPISERV': ('prc_hicp_minr', dict(unit='RCH_A', coicop18='SERV')), 'CPIGOODS': ('prc_hicp_minr', dict(unit='RCH_A', coicop18='IGD_NNRG')), 'CPIFOOD': ('prc_hicp_minr', dict(unit='RCH_A', coicop18='FOOD')), 'CPIENERGY': ('prc_hicp_minr', dict(unit='RCH_A', coicop18='NRG')),
-    'PPI': ('sts_inppd_m', dict(s_adj='NSA', unit='I21', nace_r2='B-E36')), 'HOUSEPRICE': ('prc_hpi_q', dict(unit='I15_Q', purchase='TOTAL')), 'PERMITS': ('sts_cobp_m', dict(I21, indic_bt='BPRM_DW', cpa2_1='CPA_F41001_X_410014')),
+    'CPIX': ('prc_hicp_minr', dict(unit='I25', coicop18='TOTAL')), 'CPISERV': ('prc_hicp_minr', dict(unit='RCH_A', coicop18='SERV')), 'CPIGOODS': ('prc_hicp_minr', dict(unit='RCH_A', coicop18='IGD_NNRG')), 'CPIFOOD': ('prc_hicp_minr', dict(unit='RCH_A', coicop18='FOOD')), 'CPIENERGY': ('prc_hicp_minr', dict(unit='RCH_A', coicop18='NRG')),
+    'PPI': ('sts_inppd_m', dict(s_adj='NSA', unit='I21', nace_r2='B-E36')), 'HOUSEPRICEY': ('prc_hpi_q', dict(unit='RCH_A', purchase='TOTAL')), 'HOUSEPRICE': ('prc_hpi_q', dict(unit='I15_Q', purchase='TOTAL')), 'PERMITS': ('sts_cobp_m', dict(I21, indic_bt='BPRM_DW', cpa2_1='CPA_F41001_X_410014')),
     'CONSCONF': ('ei_bsco_m', dict(s_adj='SA', indic='BS-CSMCI', unit='BAL')), 'INDCONF': ('ei_bsin_m_r2', dict(s_adj='SA', indic='BS-ICI', unit='BAL')), 'CAPUSE': ('ei_bsin_q_r2', dict(s_adj='SA', indic='BS-ICU-PC')),
     'SAVING': ('nasq_10_ki', dict(s_adj='SCA', na_item='SRG_S14_S15', sector='S14_S15')), 'HHDEBT': ('nasa_10_f_bs', dict(unit='PC_GDP', sector='S14_S15', na_item='F4', finpos='LIAB', co_nco='CO')),
     'GOVBAL': ('gov_10a_main', dict(unit='PC_GDP', sector='S13', na_item='B9')), 'GOVREV': ('gov_10a_main', dict(unit='MIO_EUR', sector='S13', na_item='TR')), 'GOVEXP': ('gov_10a_main', dict(unit='MIO_EUR', sector='S13', na_item='TE')), 'GOVINT': ('gov_10a_main', dict(unit='MIO_EUR', sector='S13', na_item='D41PAY')),
@@ -92,6 +91,10 @@ def part(name, fn):
     try:
         d = fn()
         os.makedirs(OUT, exist_ok=True)
+        path = os.path.join(OUT, name + '.json')
+        if os.path.exists(path):  # anything that did not answer this time keeps its last figures
+            with open(path, encoding='utf-8') as f:
+                d = {**json.load(f)['data'], **d}
         with open(os.path.join(OUT, name + '.json'), 'w') as f:
             json.dump({'at': C.now_utc().isoformat(timespec='minutes'), 'data': d}, f, separators=(',', ':'), ensure_ascii=False)
         return d
@@ -162,6 +165,12 @@ def f_tables():
         'function': ('gov_10a_exp', dict(unit='MIO_EUR', sector='S13', na_item='TE')), 'taxes': ('gov_10a_taxag', dict(unit='MIO_EUR', sector='S13_S212')),
         'bop': ('bop_c6_q', dict(currency='MIO_EUR', bop_item=['CA', 'G', 'S', 'IN1', 'IN2', 'KA', 'FA'], stk_flow='BAL', sector10='S1', sectpart='S1', partner='WRL_REST')),
         'power': ('nrg_cb_pem', dict(unit='GWH')), 'newcars': ('road_eqr_carpda', {}), 'insolvency': ('sts_rb_q', dict(s_adj='SCA', unit='I21')),
+        'age': ('demo_pjanbroad', dict(sex='T')), 'citizens': ('migr_pop1ctz', dict(sex='T', age='TOTAL', citizen=['TOTAL', 'DE', 'TR', 'UA', 'SY', 'RO', 'PL'])),
+        'arrive': ('migr_imm8', dict(agedef='REACH', age='TOTAL', unit='NR', sex='T')), 'leave': ('migr_emi2', dict(agedef='REACH', age='TOTAL', unit='NR', sex='T')),
+        'spend': ('nama_10_co3_p3', dict(unit='CP_MEUR')), 'wealth': ('nasa_10_f_bs', dict(unit='MIO_EUR', sector='S14_S15', finpos='ASS', co_nco='CO')),
+        'goods': ('ext_lt_intertrd', dict(partner='WORLD')), 'gas': ('nrg_cb_gasm', dict(unit='MIO_M3')), 'jobs': ('namq_10_a10_e', dict(s_adj='SCA', unit='THS_PER', na_item='EMP_DC')),
+        'hours': ('namq_10_a10_e', dict(s_adj='SCA', unit='THS_HW', na_item='EMP_DC')), 'nights': ('tour_occ_nim', dict(c_resid=['TOTAL', 'DOM', 'FOR'], unit='NR', nace_r2='I551-I553')),
+        'govdebt': ('gov_10dd_ggd', dict(unit='PC_GDP', na_item='GD')),
     }
 
     def go(k):

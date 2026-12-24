@@ -83,6 +83,19 @@ export const COVERSET = {
     consumer: { title: ['How British households ', 'are doing'], scene: 'market', seed: 21, sub: 'Spending, income, saving, confidence and credit.' },
     business: { title: ['What companies ', 'build and plan'], scene: 'factory', seed: 22, sub: 'Investment, output, construction, and what finance chiefs say about prices and pay.' },
   },
+  'de-economy': {
+    growth: { title: ['How fast Germany ', 'grows'], scene: 'skyline', seed: 92, sub: 'Real GDP, and the spending, investment and industries behind it.' },
+    industries: { title: ['What Germany ', 'makes and does'], scene: 'industries', seed: 93, sub: 'Every industry\'s share of the economy, how it has grown and how the mix has shifted.' },
+    factories: { title: ['Factories ', 'and the wider world'], scene: 'factory', seed: 94, sub: 'Cars, machines, chemicals and metals, how busy the plants are, and what is sold abroad.' },
+    labour: { title: ['Who is working ', 'in Germany'], scene: 'commute', seed: 95, sub: 'Jobs, unemployment, open positions, hours, pay and output per hour.' },
+    inflation: { title: ['What things cost ', 'in Germany'], scene: 'groceries', seed: 96, sub: 'Consumer prices, services, food and energy, and prices at the factory gate.' },
+    energy: { title: ['From coal and atoms ', 'to wind and sun'], scene: 'windsolar', seed: 97, sub: 'Where the power comes from, where the gas comes from, and what homes and firms pay.' },
+    housing: { title: ['Homes, permits ', 'and loan rates'], scene: 'framing', seed: 98, sub: 'House prices, building permits, construction and the cost of a new home loan.' },
+    autos: { title: ['New cars and ', 'what powers them'], scene: 'cars', seed: 99, sub: 'Registrations by engine, and output of the country\'s largest factory industry.' },
+    consumer: { title: ['How German households ', 'are doing'], scene: 'market', seed: 100, sub: 'Spending, saving, confidence, debt, and where the money goes.' },
+    business: { title: ['What companies ', 'build and plan'], scene: 'blueprint', seed: 101, sub: 'Investment, capacity, confidence, new firms and firms that close.' },
+    travel: { title: ['A night away ', 'in Germany'], scene: 'terraces', seed: 102, sub: 'Nights in hotels and guest houses, from home and abroad.' },
+  },
   'uk-demographics': {
     population: { title: ['Who lives ', 'where in the UK'], scene: 'crowd', seed: 23, sub: 'Population, growth, density and migration across the 12 nations and regions.' },
     age: { title: ['A country ', 'growing older'], scene: 'family', seed: 24, sub: 'Median age, births, the age mix and life expectancy.' },
@@ -180,4 +193,5 @@ export const COVERSET = {
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
   'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-liquidity': 'UK · Liquidity',
+  'de-economy': 'Germany · Economy',
   'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-liquidity': 'India · Liquidity' };

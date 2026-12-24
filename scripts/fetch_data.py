@@ -1281,7 +1281,7 @@ def build_markets(offline):
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
-    ap.add_argument('--only', default='', help='comma-separated: fred,world,uk,india,worldrates,rstar,lessons,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
+    ap.add_argument('--only', default='', help='comma-separated: fred,world,uk,germany,india,worldrates,rstar,lessons,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
@@ -1340,6 +1340,15 @@ def main():
             uk_energy.build(a.offline)
         except Exception as e:
             log('UK', 'uk.json', 'FAILED', f'{type(e).__name__}: {e}; last files kept')
+    if run('germany'):
+        try:
+            import de
+            import de_site
+            bad = [] if a.offline else [n for n in ('eu', 'buba', 'states', 'tables') if not de.part(n, getattr(de, 'f_' + n))]
+            C.write_json('de.json', de_site.build(C.now_utc().isoformat(timespec='minutes')))
+            C.log('Germany', 'de.json', 'partial' if bad or de.FAILED else 'ok', f"not refreshed: {', '.join(dict.fromkeys(bad + de.FAILED))}"[:200] if bad or de.FAILED else '')
+        except Exception as e:
+            log('Germany', 'de.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')
     if run('india'):
         try:
             import india
