@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-24T09:30+00:00 UTC. 370 numbers compared: 191 with an independent source, 135 with the publisher's own figure, 44 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-24T11:27+00:00 UTC. 370 numbers compared: 191 with an independent source, 135 with the publisher's own figure, 44 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -297,10 +297,10 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 122.4 | 126.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 73.6 | 145.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.3514 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.2408 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.3495 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.239 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 5872.823 | 5814.8569 | $/tonne | 2025-12-23 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 5910.0731 | 5814.8569 | $/tonne | 2025-12-24 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
