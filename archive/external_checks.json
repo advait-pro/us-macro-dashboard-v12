@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-24T01:58+00:00",
+"generated": "2026-12-24T02:35+00:00",
 "counts": {
-"checked": 370,
+"checked": 367,
 "independent": 191,
 "published": 135,
-"recalculated": 44,
-"review": 1,
-"not_run": 0
+"recalculated": 41,
+"review": 0,
+"not_run": 1
 },
 "checks": [
 {
@@ -1898,48 +1898,6 @@
 "note": "Ours is read between two weekly surveys.; worst of 6 dates to 202609"
 },
 {
-"area": "Commodities",
-"name": "World corn left over at the end of the season",
-"ours": 314965,
-"theirs": 314965.0,
-"gap": 0.0,
-"tol": 629.93,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
-"area": "Commodities",
-"name": "World wheat left over at the end of the season",
-"ours": 298612,
-"theirs": 298612.0,
-"gap": 0.0,
-"tol": 597.224,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
-"area": "Commodities",
-"name": "World soybeans left over at the end of the season",
-"ours": 95214,
-"theirs": 95214.0,
-"gap": 0.0,
-"tol": 190.428,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
 "area": "Global markets",
 "name": "Country risk: total premium less country premium is the mature market premium",
 "ours": 0,
@@ -2516,16 +2474,16 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 102.4322,
+"ours": 100.9269,
 "theirs": 100.0,
-"gap": 2.4322,
+"gap": 0.9269,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
-"status": "REVIEW",
-"asof": "KRW 2025-12-24",
+"status": "ok",
+"asof": "BRL 2025-12-23",
 "unit": "% of Fed rate",
-"note": "close against noon rate; worst of 51 dates to ZAR 2026-09-24"
+"note": "close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it; worst of 51 dates to ZAR 2026-09-24"
 },
 {
 "area": "Global markets",
@@ -3370,9 +3328,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.3818,
+"ours": 58.3782,
 "theirs": 58.55,
-"gap": -0.1682,
+"gap": -0.1718,
 "tol": 7.026,
 "source": "EIA spot price",
 "level": 1,
@@ -3384,9 +3342,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 62.3811,
+"ours": 62.3809,
 "theirs": 63.7,
-"gap": -1.3189,
+"gap": -1.3191,
 "tol": 7.644,
 "source": "EIA spot price",
 "level": 1,
@@ -5202,7 +5160,13 @@
 "note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
 }
 ],
-"not_run": [],
+"not_run": [
+[
+"inventories",
+"crops",
+"URLError: <urlopen error timed out>"
+]
+],
 "uncovered": [
 [
 "India",

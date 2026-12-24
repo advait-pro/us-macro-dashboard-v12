@@ -1,14 +1,14 @@
 # External checks
 
-Run 2026-12-24T01:58+00:00 UTC. 370 numbers compared: 191 with an independent source, 135 with the publisher's own figure, 44 recalculated. 1 outside tolerance, 0 not run.
+Run 2026-12-24T02:35+00:00 UTC. 367 numbers compared: 191 with an independent source, 135 with the publisher's own figure, 41 recalculated. 0 outside tolerance, 1 not run.
 
 ## Outside tolerance
 
-- **Global markets: Exchange rates behind the 3, 6 and 12-month changes**: ours 102.4322, theirs 100.0 % of Fed rate (KRW 2025-12-24; Federal Reserve H.10 noon rates; allowed gap 1.6). close against noon rate; worst of 51 dates to ZAR 2026-09-24
+None.
 
 ## Not run
 
-None.
+- inventories, crops: URLError: <urlopen error timed out>
 
 ## No outside figure exists
 
@@ -192,9 +192,6 @@ None.
 | Commodities | US crude stocks at month end | 424.3 | 416.392 | m barrels | 202608 | EIA monthly statistics | 2 | ok |
 | Commodities | US gasoline stocks at month end | 212.9 | 219.4411 | m barrels | 202606 | EIA monthly statistics | 2 | ok |
 | Commodities | US distillate stocks at month end | 102.2 | 106.3018 | m barrels | 202605 | EIA monthly statistics | 2 | ok |
-| Commodities | World corn left over at the end of the season | 314965 | 314965.0 | k tonnes | 2019 | USDA PSD, rebuilt from opening stocks, crop, trade and use | 3 | ok |
-| Commodities | World wheat left over at the end of the season | 298612 | 298612.0 | k tonnes | 2019 | USDA PSD, rebuilt from opening stocks, crop, trade and use | 3 | ok |
-| Commodities | World soybeans left over at the end of the season | 95214 | 95214.0 | k tonnes | 2019 | USDA PSD, rebuilt from opening stocks, crop, trade and use | 3 | ok |
 | Global markets | Country risk: total premium less country premium is the mature market premium | 0 | 0 | countries that differ | 2026-07-01 | Aswath Damodaran, the same file | 3 | ok |
 | Global markets | Country risk: countries with one rating share one premium | 1 | 0 | ratings with a spread | 2026-07-01 | the method: the premium follows the rating | 3 | ok |
 | Global markets | US stocks to 2016: net wealth created | 34.824 | 34.82 | $ trillion | 2016 | Bessembinder (2018), Journal of Financial Economics | 1 | ok |
@@ -236,7 +233,7 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 102.4322 | 100.0 | % of Fed rate | KRW 2025-12-24 | Federal Reserve H.10 noon rates | 1 | REVIEW |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.9269 | 100.0 | % of Fed rate | BRL 2025-12-23 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7705.9426 | 7706.03 | points | 2026-09-23 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7358.5719 | 7358.22 | points | 2026-06-24 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6909.9457 | 6909.79 | points | 2025-12-23 | SP500 via FRED (index owner) | 2 | ok |
@@ -297,8 +294,8 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 122.4 | 126.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 73.6 | 145.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.3818 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.3811 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.3782 | 58.55 | $ | 2025-12-23 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.3809 | 63.7 | $ | 2025-12-23 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5899.9384 | 5814.8569 | $/tonne | 2025-12-23 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
