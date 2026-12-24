@@ -10,7 +10,7 @@ import { renderScroll } from '../scrollstory.js';
 import { page, pageCards, write } from './groups.js';
 import { explorerFor, sg, yOf } from './regions.js';
 import { pct, pts } from './ukeconomy.js';
-import { MOSPI, RBI, inr, usb, rs, line, chart, fyPts, fyName, tileRow } from './ineconomy.js';
+import { MOSPI, RBI, inr, usb, rs, line, chart, fyPts, fyName, tileRow, mix, toShare } from './ineconomy.js';
 
 const DAY = 864e5, P1 = pct(1), P2 = pct(2), Y = 365 * DAY;
 const india = () => load('in.json');
@@ -37,14 +37,17 @@ export const stateExplorer = mk('India'), stateTotals = mk('All states');
 const stackPanel = (title, src, cats, sr, yFmt = pct(0), stacked = true) => { const p = panel(title, src, { cls: 'span-all', chartCls: 'tall' }); p.head.after(legend(sr.map((x) => ({ name: x.name, color: x.color, box: true })))); requestAnimationFrame(() => barChart(p.body, { cats, series: sr, stacked, yFmt, label: title })); return p.node; };
 
 const SRS = 'Sample Registration System, via the Reserve Bank', NFHS = 'National Family Health Survey', HB = `${RBI}, Handbook of Statistics on Indian States`;
-const DEMO_SUBS = [['population', 'Population'], ['age', 'Age and births'], ['income', 'Income and work'], ['education', 'Education and living standards'], ['industries', 'Jobs by industry']];
+const DEMO_SUBS = [['population', 'Population'], ['age', 'Age and births'], ['income', 'Income and work'], ['education', 'Education and living standards'], ['industries', 'Jobs by industry'], ['rural', 'Rural jobs scheme']];
 export const indemographics = { SUBS: DEMO_SUBS, async render(root, params, { setParam, sub, isCurrent }) {
   const intro = { population: 'Who lives where in India, how fast each state is growing, and how many people live in cities.', age: 'How many children are born, how long people live and how the age mix is changing, in India and in each state.', income: 'What each state produces per person, what work pays, what households spend and how many people work.',
-    education: 'Time in school, and basics at home such as electricity, sanitation and clean cooking fuel, in each state.', industries: 'What people do for work in each state, and where it differs from the country as a whole.' }[sub];
+    education: 'Time in school, and basics at home such as electricity, sanitation and clean cooking fuel, in each state.', industries: 'What people do for work in each state, and where it differs from the country as a whole.',
+    rural: 'India promises paid manual work to village homes that ask for it. How much work was given, who did it and what it paid, in India and in each state.' }[sub];
   let R, u, gov, sv;
   try { [R, u, gov, sv] = await Promise.all([withMap(), india(), sub === 'education' ? load('in_gov.json').catch(() => null) : null, sub === 'education' ? load('in_survey.json').catch(() => null) : null]); } catch (e) { root.append(viewHead('Demographics', intro), failed('India demographics', e)); return; }
+  const rw = sub === 'rural' ? await load('in_work.json').catch(() => null) : null;
   if (!isCurrent()) return;
   root.append(viewHead('Demographics', intro));
+  if (sub === 'rural') { if (rw) ruralJobs(root, R, rw, params, setParam); else root.append(note('The figures for this page could not be loaded. Please try again later.')); return; }
   const t = R.t, W = R.work, N = R.nation, s = (id, k = 1) => S(u, id, k), cal = (k) => (c) => calPts(t[k]?.[c]), fin = (k) => (c) => fyPts(t[k]?.[c]), wk = (k) => (c) => datePts(W[k]?.[c]);
   if (sub === 'population') {
     const po = (c) => fyPts(t.pop?.[c]), allPop = (() => { const o = {}; for (const c of CODES) for (const [x, v] of po(c)) o[x] = (o[x] || 0) + v; return o; })();
@@ -117,6 +120,40 @@ export const indemographics = { SUBS: DEMO_SUBS, async render(root, params, { se
   } else jobsView(root, R, params, setParam);
 } };
 const idx0 = (v) => v.toFixed(0);
+
+// the rural jobs scheme: in_work.json, from the ministry's district file
+function ruralJobs(root, R, w, params, setParam) {
+  const N = w.nation, src = 'Ministry of Rural Development, via data.gov.in, calculated', own = 'Ministry of Rural Development, in part via the Economic Survey', st = (k, k2 = k) => (c) => fyPts(c === 'IN' ? N[k2] : w.states[k]?.[c]);
+  const mil = (v) => (v >= 1000 ? `${(v / 1000).toFixed(1)}B` : v >= 10 ? `${v.toFixed(0)}M` : `${v.toFixed(1)}M`), n0 = (v) => v.toFixed(0), y = (k) => fyPts(N[k]);
+  root.append(tileRow([[y('days'), 'Days of paid work', mil, 'all states'], [y('homes'), 'Homes that got work', mil, 'at least a day'], [y('perhome'), 'Days of work per home', n0, 'homes that got work'], [y('women'), 'Share of the work done by women', P1, 'of days worked'], [y('pay'), 'Wages per day of work', (v) => `₹${v.toFixed(0)}`, 'average'], [y('hundred'), 'Homes that got 100 days or more', P1, 'of homes that got work']]));
+  const bar = (name, k, color = C.s1) => line(name, y(k), color, { type: 'bar' }), o = { zero: true, full: true };
+  const mon = pts(Object.entries(w.months || {}).sort());
+  const g = chartGrid([
+    chart('Days of paid work in the year', own, 'y', mil, [bar('Days worked', 'days', C.accent)], o),
+    chart('Homes that got work', own, 'y', mil, [bar('Homes', 'homes')], o),
+    chart('Days of work per home', own, 'y', n0, [line('Days', y('perhome'), C.accent, { dots: true })], { ...o, tipFmt: (v) => v.toFixed(1) }),
+    chart('Homes that got 100 days or more, % of homes that got work', src, 'y', pct(0), [line('Homes', y('hundred'), C.s1, { dots: true })], { ...o, tipFmt: P1 }),
+    chart('Who did the work, % of days worked', src, 'y', pct(0), [line('Women', y('women'), C.accent, { dots: true }), line('Scheduled Castes', y('sc'), C.s1, { dots: true }), line('Scheduled Tribes', y('st'), C.ok, { dots: true })], { ...o, tipFmt: P1 }),
+    chart('Wages per day of work', src, 'y', (v) => `₹${v.toFixed(0)}`, [line('As paid', y('pay'), C.accent, { dots: true }), line(`At ${fyName(last(y('payreal'))[0])} prices`, y('payreal'), C.s1, { dots: true })], { full: true }),
+    chart('Wages paid in the year', src, 'y', (v) => inr(v, 2), [bar('Wages', 'wages')], o),
+    ...(mon.length > 11 ? [chart('Days of work in each month', src, 'm', mil, [line('Days worked', mon, C.accent, { type: 'bar' })], o)] : []),
+  ], undefined);
+  root.append(...section('The country as a whole', 'Work under the scheme peaked in 2020-21, when COVID-19 sent many people back to their villages. All years are financial years, April to March.', g.node));
+  const box = h('div');
+  root.append(...section('State by state', 'Pick a measure, a year and a state.', box));
+  const drop = { per: fyName, src };
+  stateExplorer(box, R, {
+    perhome: { ...drop, label: 'Days of work per home that got work', short: 'Days per home', f: n0, cd: 0, about: 'Days worked over the homes that got at least a day. The law allowed each home 100 days a year; some states pay for more.', hist: st('perhome') },
+    days: { ...drop, label: 'Days of paid work, millions', short: 'Days of work', f: (v) => (v >= 1000 ? `${(v / 1000).toFixed(1)}B` : v >= 10 ? `${v.toFixed(0)}M` : v >= 0.1 ? `${v.toFixed(1)}M` : v ? 'under 0.1M' : '0'), change: 'pct', noUK: true, about: 'One person working one day is one day of work.', hist: st('days') },
+    head: { ...drop, label: 'Days of work for every 100 residents', short: 'Days per 100 people', f: n0, cd: 0, noUK: true, about: 'Days worked over everyone who lives in the state, in cities too, so that large and small states can be compared.', hist: st('head') },
+    women: { ...drop, label: 'Share of the work done by women', short: 'Women', f: P1, about: 'Days worked by women over all days worked. The law asks for at least a third.', hist: st('women') },
+    scst: { ...drop, label: 'Share of the work done by Scheduled Castes and Tribes', short: 'Castes and Tribes', f: P1, about: 'Days worked by people from Scheduled Castes and Scheduled Tribes over all days worked. It follows who lives in the state\'s villages as well as who takes part.', hist: st('scst') },
+    pay: { ...drop, label: 'Wages per day of work', short: 'Wages per day', f: (v) => `₹${v.toFixed(0)}`, change: 'pct', about: 'Wages paid in the year over days worked in the year. Wages can be paid late, so a single year can be off; states with under 10 million days are left out.', hist: st('pay') },
+    hundred: { ...drop, label: 'Homes that got 100 days or more', short: '100 days', f: P1, about: 'Homes with 100 days of work or more, over homes that got any.', hist: st('hundred') },
+  }, params, setParam);
+  const gaps = Object.entries(w.incomplete || {}), tg = gaps.filter(([, c]) => c === 'TG').map(([k]) => k), other = gaps.filter(([, c]) => c !== 'TG');
+  root.append(note(`This is the scheme set up under the Mahatma Gandhi National Rural Employment Guarantee Act of 2005. A new law, which promises 125 days instead of 100, replaced it on 1 July 2026, so 2025-26 is its last full year. National days, days per home and the share of women up to 2023-24 are the ministry's totals as printed in the Economic Survey; everything else adds up the ministry's district figures as they stood at the end of each March. Work reported late is missing from those, so the newest years can end up a few percent higher.${tg.length ? ` The district file has no figures for Telangana in ${tg.join(' and ')}, so national wages and shares for those years leave it out, and homes are the ministry's days over its days per home.` : ''}${other.map(([k, c]) => ` ${R.names[c]} is left out of ${k} until its figures, which do not add up in the source, have been checked.`).join('')}${(w.halved || []).length ? ' In March 2026 the source\'s last reading for Madhya Pradesh is exactly twice what it should be in every district; it is halved here.' : ''} West Bengal shows almost no work from 2022-23 because the central government stopped paying for the scheme there in March 2022. Wages at constant prices use consumer prices averaged over each financial year.`));
+}
 
 const SECT = { A: 'Farming, forestry and fishing', B: 'Mining', C: 'Manufacturing', D: 'Electricity and gas', E: 'Water and waste', F: 'Construction', G: 'Shops and vehicle repair', H: 'Transport and storage', I: 'Hotels and restaurants', J: 'Information and communication', K: 'Finance and insurance', L: 'Real estate', M: 'Professional and scientific', N: 'Business support', O: 'Government and defence', P: 'Education', Q: 'Health and social care', R: 'Arts and recreation', S: 'Other services', T: 'Household staff' };
 function jobsView(root, R, params, setParam) {
@@ -219,8 +256,8 @@ const MIXC = [C.s1, C.accent, C.s3, C.ok, C.s2, 'var(--color-cool-soft)', C.ref,
 const CGA = 'Controller General of Accounts', BUD = `Union Budget, via the ${RBI}`;
 export const infiscal = { SUBS: [['budget', 'Budget'], ['mix', 'Revenue and spending mix'], ['plan', 'Budgeted vs actual'], ['debt', 'Debt']], async render(root, params, { setParam, sub, isCurrent }) {
   const H = 'Public finances and debt';
-  let u, p;
-  try { [u, p] = await Promise.all([india(), load('in_public.json')]); } catch (e) { root.append(viewHead(H), failed('India public finances', e)); return; }
+  let u, p, sv;
+  try { [u, p, sv] = await Promise.all([india(), load('in_public.json'), sub === 'budget' ? load('in_survey.json').catch(() => null) : null]); } catch (e) { root.append(viewHead(H), failed('India public finances', e)); return; }
   if (!isCurrent()) return;
   if (sub === 'mix') return inMix(root, p, params, setParam);
   if (sub === 'plan') return inPlan(root, p);
@@ -253,6 +290,17 @@ export const infiscal = { SUBS: [['budget', 'Budget'], ['mix', 'Revenue and spen
   ], rc.x0);
   grids.push(g);
   root.append(...(sub === 'budget' ? section('Budget', 'The deficit is everything spent minus everything received other than loans. The 12-month sums remove the swings within a year.', g.node) : section('Debt', `About ${pct(0)(last(debtPts)[1])} of a year's output is owed by the central and state governments together (March ${+yk.slice(0, 4) + 1}). Loans between them are counted once.`, g.node)));
+  if (sv?.general) {
+    const q = (k) => fyPts(sv.general[k]), src = 'Budget papers, via the Economic Survey 2025-26';
+    const g2 = chartGrid([
+      chart('All governments: money in and money out, % of GDP', src, 'y', pct(0), [line('Spending', q('spend')), line('Revenue', q('rev'), C.s3), line('of which taxes', q('tax'), C.ref)], { tipFmt: P1, zero: true }),
+      chart('The states alone: money in and money out, % of GDP', src, 'y', pct(0), [line('Spending', q('sspend')), line('Revenue', q('srev'), C.s3)], { tipFmt: P1, zero: true }),
+      chart('All governments: investment spending, % of GDP', src, 'y', P1, [line('Centre and states', q('build'), C.accent), line('States alone', q('sbuild'))], { zero: true }),
+      chart('Share of all government spending done by the states', `${src}, calculated`, 'y', pct(0), [line('States', ratio(q('sspend'), q('spend')), C.accent)], { zero: true, tipFmt: P1 }),
+    ], rc.x0);
+    grids.push(g2);
+    root.append(...section('The centre and the states together', 'States run most schools, hospitals and police, so the central budget is only part of the picture. Money the centre passes to the states is counted once in the total.', g2.node), note('In these four charts 2025-26 is the budget and 2024-25 the revised estimate. The states\' share counts what they spend out of money received from the centre, so the two shares would add up to more than 100%.'));
+  }
   root.append(note(sub === 'budget' ? `The monthly accounts are provisional and unaudited. Figures for 2025-26 and 2026-27 in the yearly charts are the revised estimate and the budget. ${FYS}` : `The market value shown is of companies listed in Mumbai; the Reserve Bank's table starts in 2021. Debt includes what the government owes to small savers and provident funds. The latest years are estimates from budget papers. ${FYS}`));
 } };
 
@@ -332,6 +380,20 @@ export const inexternal = { SUBS: [['bop', 'Balance of payments'], ['trade', 'Tr
     chart('The rupee against 40 currencies', `${RBI}, via the Economic Survey 2025-26, 2015-16 = 100`, 'y', (v) => v.toFixed(0), [line('Exchange rates only', fyPts(sv.y.NEER), C.ref), line('After differences in inflation', fyPts(sv.y.REER), C.accent)], { full: true, span: true, tipFmt: (v) => v.toFixed(1) }),
     chart('Foreign exchange reserves since 1950', `${RBI}, via the Economic Survey 2025-26, end of March`, 'y', (v) => usb(v), [line('Reserves, with gold', fyPts(sv.y.RESERVES))], { full: true, span: true, zero: true, tipFmt: (v) => usb(v, 1) }),
   ], x0).node), note('Averages for each financial year. The Reserve Bank has older figures on another base that cannot be joined to these.'));
+  if (sv?.owed) {
+    const O = sv.owed, src = 'Ministry of Finance, via the Economic Survey 2025-26', at0 = (o) => Object.entries(o || {}).sort().map(([y, v]) => [y.length > 4 ? Date.UTC(+y.slice(0, 4), 8, 30) : Date.UTC(+y, 2, 31), v]);
+    const yrs = Object.keys(O.credit).filter((y) => y.length === 4).sort(), lab = (y) => `Mar ${y}`, up = (ks) => Object.fromEntries(yrs.map((y) => [y, ks.reduce((a, k) => a + O[k][y], 0)]));
+    const parts = [['Company and bank borrowing', C.s1, up(['firms'])], ['Deposits of Indians abroad', C.accent, up(['nri'])], ['Short-term, mostly trade credit', C.s3, up(['short'])], ['World Bank and other lenders', C.ok, up(['multi'])], ['Other governments', C.ref, up(['bi'])], ['IMF, long trade credit, rupee debt', 'var(--color-cool-soft)', up(['imf', 'credit', 'rupee'])]];
+    const M = sv.money, my = Object.keys(M.usd).filter((y) => y.length === 4).sort(), mp = [['US dollar', C.s1, M.usd], ['Indian rupee', C.accent, M.inr], ['Yen', C.s3, M.jpy], ['IMF units (SDR)', C.ok, M.sdr], ['Euro, pound and others', 'var(--color-cool-soft)', Object.fromEntries(my.map((y) => [y, M.eur[y] + M.gbp[y] + M.other[y]]))]];
+    const gap = h('div', { style: 'height:var(--space-md)' }), res0 = Object.fromEntries(fyPts(sv.y.RESERVES).map(([t, v]) => [String(new Date(t).getUTCFullYear() + 1), v]));
+    const cov = Object.fromEntries(yrs.filter((y) => res0[y]).map((y) => [y, (res0[y] / O.all[y]) * 100]));
+    root.append(...section('What India owes abroad', `Everything companies, banks and the government owe to lenders outside India came to ${usb(O.all[yrs[yrs.length - 1]])} in March ${yrs[yrs.length - 1]}.`,
+      chartGrid([
+        chart('External debt, % of GDP', `${src}, calculated`, 'y', pct(0), [line('Debt / GDP', at0(O.gdp), C.accent)], { full: true, zero: true, tipFmt: P1 }),
+        chart('Reserves, % of external debt', `${RBI} and ${src}, calculated`, 'y', pct(0), [line('Reserves / debt', at0(cov))], { full: true, zero: true, tipFmt: P1 }),
+      ], x0).node, gap, mix('Who is owed, $ billions', src, yrs, parts, (v) => usb(v), lab), h('div', { style: 'height:var(--space-md)' }), mix('Which currency it is owed in, % of the total', src, my, toShare(my, mp), pct(0), lab)),
+      note('At the end of March each year. Debt in rupees does not grow when the rupee falls; debt in dollars does. Short-term means due within a year of being taken out. The newest two years are still being revised. The rise in the IMF part in 2022 is a grant of IMF units to all members in August 2021, which counts as debt.'));
+  }
   const w = last(S(u, 'FXWEEK'));
   root.append(note(`The latest weekly figure this site has for reserves is ${usb(w[1])} on ${fmt.date(w[0])}. In the table, investment and loans is net money coming in, reserves is the change in what the Reserve Bank holds, and % of GDP is the current account. The split by type starts in 2022, where the Reserve Bank's quarterly table begins; before that one bar shows investment and loans together. The change in reserves here leaves out gains and losses on gold and currencies. GDP in dollars is calculated at the average exchange rate of the period. The Reserve Bank's summary does not separate the small capital account. ${FYS}`));
 } };

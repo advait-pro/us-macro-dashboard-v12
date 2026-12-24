@@ -13,6 +13,7 @@ import common as C
 import india_banks as IB
 import india_gov as IG
 import india_survey as IS
+import india_work as IW
 from india import OUT
 
 MON = {m: i + 1 for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'])}
@@ -62,7 +63,7 @@ def code(name):
     n = re.sub(r'[^a-z]', '', re.sub(r'\bislands?\b|\band\b|&|\(.*?\)|union territory|\bN\.', ' ', name, flags=re.I).lower())
     if n.startswith(('nctof', 'delhi', 'nctdelhi')):
         return 'DL'
-    alias = {'orissa': 'OD', 'odisha': 'OD', 'uttaranchal': 'UK', 'pondicherry': 'PY', 'jammukashmir': 'JK', 'dadranagarhavelidamandiu': 'DN', 'telengana': 'TG', 'chattisgarh': 'CT', 'andamannicobar': 'AN', 'andaman': 'AN', 'tamilnadu': 'TN', 'allindia': 'IN', 'india': 'IN'}
+    alias = {'orissa': 'OD', 'odisha': 'OD', 'uttaranchal': 'UK', 'pondicherry': 'PY', 'jammukashmir': 'JK', 'dadranagarhavelidamandiu': 'DN', 'dnhaveliddd': 'DN', 'dnhavelidd': 'DN', 'puducherry': 'PY', 'telengana': 'TG', 'chattisgarh': 'CT', 'andamannicobar': 'AN', 'andaman': 'AN', 'tamilnadu': 'TN', 'allindia': 'IN', 'india': 'IN'}
     if n in alias:
         return alias[n]
     for c, s in STATES.items():
@@ -1235,9 +1236,12 @@ def build():
     gov = IG.build(at, STATES)
     if gov:
         C.write_json('in_gov.json', gov)
-    survey = IS.build(at, S)
+    survey = IS.build(at, S, code, st['cdratio'])
     if survey:
         C.write_json('in_survey.json', survey)
+    scheme = IW.build(at, code, st['pop'], S['CPI'])
+    if scheme:
+        C.write_json('in_work.json', scheme)
     C.write_json('in_public.json', {'generated': at, **pub})
     C.write_json('in_curve.json', {'generated': at, 'dates': sorted(curve), 'tenors': list(range(1, 31)), 'yields': [[curve[d].get(t) for t in range(1, 31)] for d in sorted(curve)], 'auctions': IB.auctions(L('auctions'), num)})
     C.write_json('in_trade.json', {'generated': at, 'partners': P, 'groups': G, 'goods': X})

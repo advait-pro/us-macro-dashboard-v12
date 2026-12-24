@@ -131,6 +131,7 @@ export const COVERSET = {
     income: { title: ['What people ', 'earn and spend'], scene: 'commute', seed: 66, sub: 'Income per person, pay, household spending, poverty and work.' },
     education: { title: ['School, power ', 'and a clean stove'], scene: 'campus', seed: 67, sub: 'Time in school and the basics at home, state by state.' },
     industries: { title: ['What people ', 'do for work'], scene: 'industries', seed: 68, sub: 'Jobs by industry in each state, against India as a whole.' },
+    rural: { title: ['A promise of ', 'paid work'], scene: 'terraces', seed: 89, sub: 'The rural jobs scheme: days worked, wages and who took part, state by state.' },
   },
   'in-states': {
     finances: { title: ['Thirty-one budgets, ', 'one country'], scene: 'ledger', seed: 69, sub: 'What each state collects, spends, borrows and owes.' },
@@ -155,6 +156,7 @@ export const COVERSET = {
     borrowers: { title: ['Who borrows, ', 'and from whom'], scene: 'market', seed: 84, sub: 'Credit by borrower, and the lenders outside the banks.' },
     nonbank: { title: ['Lending without ', 'a bank licence'], scene: 'ledger', seed: 85, sub: 'Finance and housing finance companies: size, borrowers and funding.' },
     funds: { title: ['Savings move into ', 'mutual funds'], scene: 'vault', seed: 86, sub: 'Assets, flows and the fund houses taking in the money.' },
+    places: { title: ['Where India ', 'saves and borrows'], scene: 'patchwork', seed: 90, sub: 'Bank deposits and loans in every state, and how they have grown.' },
   },
   'in-liquidity': { _: { title: ['Money at the ', 'Reserve Bank'], scene: 'reservoir', seed: 79, sub: 'Cash parked by banks, what adds to it or drains it, reserves and the rupee.' } },
 };

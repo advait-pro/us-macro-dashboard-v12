@@ -33,6 +33,7 @@ BUDGET = 300  # seconds; checks not started by then are listed as not run
 
 # numbers with no outside equivalent, and why
 UNCOVERED = [
+    ('India', 'Rural jobs scheme: wages per day, work by state, and years after 2023-24', 'added up from the ministry\'s district file; its own totals are on a site that refuses automated downloads. National days, homes and people are checked up to 2023-24'),
     ('India', 'Payroll additions, e-way bills, port cargo and AAA yields by month, bond issues, milk, fish, eggs, and food per person', 'copied from the Economic Survey, the only open source for them; four yearly editions are read against each other and the differences are the revisions'),
     ('India', 'Rupee against 40 currencies', 'copied from the Economic Survey; the BIS index uses other partners and weights'),
     ('Commodities', 'Stocks against usual, price against five years, and the link between them', 'the comparison is this site\'s own. The stocks, use and prices that go into it are checked'),
@@ -1064,6 +1065,42 @@ def india():
                 series('India', 'Electricity made by power companies, Economic Survey', Y['GENERATED'], g, 'Central Electricity Authority', 2, 0.005, 'TWh', True, n=5)
             series('India', 'People who can read and write', dict(zip(('1981', '1991', '2001', '2011'), SV['literacy']['All India'][3:])), wb('SE.ADT.LITR.ZS', 'IND'), 'UNESCO, via the World Bank, age 15 and over', 1, 5, 'pts', n=4, note='children who can read lift the census rate for age 7 and over')
         yield survey
+
+        def owed():
+            O, M, G, B = SV['owed'], SV['money'], SV['general'], SV['banked']
+            series('India', 'External debt, types add up', {y: sum(O[k][y] for k in ('multi', 'bi', 'imf', 'credit', 'firms', 'nri', 'rupee', 'short')) for y in O['credit']}, O['all'], 'total of the same table', 3, 0.001, '$bn', True, n=15)
+            series('India', 'External debt by currency adds up', {y: sum(o[y] for o in M.values()) for y in M['usd']}, {y: 100 for y in M['usd']}, 'total of the same table', 3, 0.21, '%', n=16)
+            add('India', 'External debt, % of GDP, March 2024', O['gdp']['2024'], 18.7, 'Economic Survey 2023-24', 2, 1, 'pts', '2024-03', note='the Survey used the accounts before their 2022-23 base')
+            ten = [O['gdp'][str(y)] for y in range(2016, 2026)]
+            add('India', 'External debt, % of GDP, average of March 2016 to 2025', sum(ten) / 10, 20.2, 'Economic Survey 2025-26', 2, 1, 'pts', '2025-03', note='the same')
+            debt = {str(int(y) + 1): v / 1e9 for y, v in wb('DT.DOD.DECT.CD', 'IND').items()}  # December against the March after
+            series('India', 'External debt', {y: v for y, v in O['all'].items() if len(y) == 4}, debt, 'World Bank debt statistics, the December before', 1, 0.08, '$bn', True, n=12)
+            PU = J('in_public.json')['pct']
+            series('India', 'All governments: day-to-day, investment and lending add up to spending', {y: G['run'][y] + G['build'][y] + G['lend'][y] for y in G['spend']}, G['spend'], 'total row of the same table', 3, 0.21, 'pts', n=13)
+            series('India', 'Deficit of all governments together, % of GDP', G['gap'], PU['cdeficit'], 'Reserve Bank Handbook', 2, 0.25, 'pts', n=8)
+            for k, n in (('dep', 'deposits'), ('crd', 'loans')):
+                series('India', f'Bank {n}, states add up to India', {y: sum(b[k].get(y) or 0 for c, b in B.items() if c != 'IN') for y in B['IN'][k]}, B['IN'][k], 'total row of the same table', 3, 0.001, '₹bn', True, n=9)
+            t = J('in_states.json')['t']['cdratio']
+            gap = [(abs(b['crd'][y] / b['dep'][y] * 100 - t[c][y]), c, y) for c, b in B.items() for y in b['crd'] if b['crd'][y] and y not in SV['redone'] and t.get(c, {}).get(y)]
+            add('India', 'Bank loans over deposits, by state', max(gap)[0], 0, 'Reserve Bank Handbook on Indian States', 2, 0.15, 'pts', max(gap)[2], note=f'largest gap over {len(gap)} state-years')
+        yield owed
+
+    if os.path.exists(os.path.join(C.ROOT, 'site', 'data', 'in_work.json')):
+        WK = J('in_work.json')
+
+        def scheme():
+            import india_gov as IG
+            import india_work as IW
+            ours = lambda k, to='2023-24': {y[:4]: o[k] for y, o in WK['sums'].items() if o and y <= to}  # noqa: E731
+            printed = lambda k: {y[:4]: v for y, v in IW.SURVEY[k].items()}  # noqa: E731
+            ES = 'Ministry of Rural Development, in the Economic Survey'
+            series('India', 'Rural jobs scheme: days of work, districts add up', ours('days'), printed('days'), ES, 2, 0.01, 'million', True, n=4)
+            series('India', 'Rural jobs scheme: days of work per home', ours('perhome'), printed('perhome'), ES, 2, 1, 'days', n=4)
+            series('India', 'Rural jobs scheme: share of work done by women', ours('women'), printed('women'), ES, 2, 1, 'pts', n=4)
+            rows = lambda k: (IG.file(k) or {'rows': []})['rows']  # noqa: E731
+            series('India', 'Rural jobs scheme: people who worked', ours('people'), {r[0][:4]: r[2] / 10 for r in rows('9a992693') if r[0].endswith('Total')}, 'reply to the Rajya Sabha', 2, 0.01, 'million', True, n=4)
+            series('India', 'Rural jobs scheme: homes with 100 days', ours('hundreds'), {r[0][:4]: r[1] / 10 for r in rows('28ba9db4')}, 'reply to the Rajya Sabha', 2, 0.01, 'million', True, n=4)
+        yield scheme
 
     def auctions():
         def monthly(ok):

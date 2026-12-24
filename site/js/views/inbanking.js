@@ -7,10 +7,11 @@ import { rangeControl, controls, C } from './common.js';
 import { chartGrid, combinePanel } from './grid.js';
 import { barChart, swatchLegend } from '../bars.js';
 import { pct, pts } from './ukeconomy.js';
-import { RBI, inr, line, chart, fyPts, tileRow, mix, toShare } from './ineconomy.js';
+import { RBI, inr, rs, fyName, line, chart, fyPts, tileRow, mix, toShare } from './ineconomy.js';
 import { sg } from './regions.js';
+import { stateExplorer, withMap } from './inpages.js';
 
-export const SUBS = [['banks', 'Banks'], ['borrowers', 'Who borrows'], ['nonbank', 'Non-bank lenders'], ['funds', 'Mutual funds']];
+export const SUBS = [['banks', 'Banks'], ['borrowers', 'Who borrows'], ['nonbank', 'Non-bank lenders'], ['funds', 'Mutual funds'], ['places', 'State by state']];
 const P1 = pct(1), P0 = pct(0), rupee = (v) => inr(v);
 const HB = `${RBI}, Handbook of Statistics`, TP = `${RBI}, Report on Trend and Progress of Banking`;
 const of = (o) => pts(Object.entries(o || {}).sort());
@@ -183,8 +184,35 @@ function funds(root, u, B, params, setParam) {
 }
 
 const INTRO = { banks: 'What Indian banks lend, what they collect in deposits and borrow, and how much of it is not being repaid.', borrowers: 'Where credit goes in India, sector by sector, and how much now comes from outside the banks.',
-  nonbank: 'Finance companies that lend without being banks: how big they are, who they lend to and where their own money comes from.', funds: 'How much Indians hold in mutual funds, how much new money goes in each year, and which fund houses it goes to.' };
+  nonbank: 'Finance companies that lend without being banks: how big they are, who they lend to and where their own money comes from.', funds: 'How much Indians hold in mutual funds, how much new money goes in each year, and which fund houses it goes to.',
+  places: 'Where in India the money in banks comes from and where it is lent, and how both have grown in each state.' };
+// deposits and credit by state: Reserve Bank figures printed in the Economic Survey
+async function places(root, params, setParam, isCurrent) {
+  let R, V;
+  try { [R, V] = await Promise.all([withMap(), load('in_survey.json')]); } catch (e) { root.append(viewHead('Banking', INTRO.places), failed('India bank figures by state', e)); return; }
+  if (!isCurrent()) return;
+  root.append(viewHead('Banking', INTRO.places));
+  const B = V.banked, day = (o) => Object.keys(o || {}).sort().map((y) => [Date.UTC(+y, 2, 31), o[y]]).filter((p) => p[1] != null), src = `${RBI}, via the Economic Survey 2025-26`, own = `${src}, calculated`, t = R.t;
+  const div = (k, f) => (c) => day(Object.fromEntries(Object.entries(B[c]?.[k] || {}).map(([y, v]) => [y, f(c, y, v)])));
+  const fyOf = (y) => `${+y - 1}-${y.slice(2)}`; // March 2025 closes 2024-25
+  const people = (c, y) => (c === 'IN' ? null : t.pop?.[c]?.[fyOf(y)] ?? null), gdp = (c, y) => (c === 'IN' ? null : t.gsdp?.[c]?.[fyOf(y)] ?? null); // millions; ₹ lakh
+  const k = (v) => `₹${fmt.num(v / 1000)}K`, over = (a, b) => (a == null || !b ? null : a / b), tot = (o) => day(B.IN[o]);
+  const a = last(tot('dep')), b = last(tot('crd')), yr = String(new Date(a[0]).getUTCFullYear());
+  const top = (o) => Object.keys(B).filter((c) => c !== 'IN').sort((x, y) => B[y][o][yr] - B[x][o][yr]).slice(0, 5).reduce((s, c) => s + B[c][o][yr], 0) / B.IN[o][yr] * 100;
+  root.append(panels(3, readingCell({ label: 'Money in bank accounts', value: rupee(a[1]), when: `all states, March ${yr}` }), readingCell({ label: 'Bank loans', value: rupee(b[1]), when: `all states, March ${yr}` }), readingCell({ label: 'Held by the five largest states', value: `${P0(top('dep'))} of deposits`, deltaText: `${P0(top('crd'))} of loans`, when: `March ${yr}` })));
+  const per = (x) => `Mar ${new Date(x).getUTCFullYear()}`;
+  stateExplorer(root, R, {
+    ratio: { label: 'Loans for every ₹100 of deposits', short: 'Loans per ₹100', f: (v) => `₹${v.toFixed(0)}`, cd: 0, src: `${RBI}, Handbook of Statistics on Indian States`, per, about: 'Loans over deposits. Below 100, more is saved in the state\'s banks than is lent there. Loans are counted where they were approved, so states with company head offices, such as Maharashtra, look higher.', hist: (c) => day(t.cdratio?.[c]) },
+    dephead: { label: 'Bank deposits per person', short: 'Deposits per person', f: k, change: 'pct', noUK: true, src: own, per, about: 'Deposits of people, companies and government bodies, over everyone who lives in the state.', hist: div('dep', (c, y, v) => over(v * 1000, people(c, y))) },
+    crdhead: { label: 'Bank loans per person', short: 'Loans per person', f: k, change: 'pct', noUK: true, src: own, per, about: 'Loans to people and companies, over everyone who lives in the state.', hist: div('crd', (c, y, v) => over(v * 1000, people(c, y))) },
+    crdgdp: { label: 'Bank loans, % of state GDP', short: 'Loans / GDP', f: P0, noUK: true, src: own, per, about: 'Loans at the end of March over the size of the state\'s economy in the year just ended.', hist: div('crd', (c, y, v) => over(v * 1e6, gdp(c, y))) },
+    dep: { label: 'Bank deposits', short: 'Deposits', f: rupee, change: 'pct', noUK: true, src, per, about: 'Deposits in banks in the state, leaving out what banks hold with each other.', hist: div('dep', (c, y, v) => v) },
+    crd: { label: 'Bank loans', short: 'Loans', f: rupee, change: 'pct', noUK: true, src, per, about: 'Loans approved by bank branches in the state.', hist: div('crd', (c, y, v) => v) },
+  }, params, setParam);
+  root.append(note(`Commercial banks only, at the end of March. Ladakh was part of Jammu and Kashmir until 2019 and is shown from 2020. Before inflation.${V.redone?.length ? ` The Survey prints loans for March ${V.redone.join(' and ')} on another basis, so for that date they are worked out from deposits and the Reserve Bank\'s ratio of loans to deposits.` : ''}`));
+}
 export async function render(root, params, { setParam, sub, isCurrent }) {
+  if (sub === 'places') return places(root, params, setParam, isCurrent);
   let u, B, G;
   try { [u, B, G] = await Promise.all([load('in.json'), load('in_banks.json'), sub === 'banks' || sub === 'borrowers' ? load('in_gov.json').catch(() => null) : null]); } catch (e) { root.append(viewHead('Banking', INTRO[sub]), failed('India banking', e)); return; }
   if (!isCurrent()) return;

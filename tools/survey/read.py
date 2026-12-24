@@ -114,6 +114,77 @@ def literacy(text):
     return out
 
 
+# Tables with the years across the top: id: (words on its pages, {column: (row starts with, section it stands in)})
+ACROSS = {
+    'general': (r'Table 2\.7: Receipts and Disb', {
+        'rev': (r'A\. Revenue Receipts', 'General Government'), 'tax': (r'1\. ?Tax Receipts', 'General Government'), 'spend': (r'II\. ?Total Disbursements', 'General Government'),
+        'run': (r'a\) ?Revenue', 'General Government'), 'build': (r'b\) ?Capital', 'General Government'), 'lend': (r'c\) ?Loans and adv', 'General Government'), 'gap': (r'IV\. ?Gross Fiscal', 'General Government'),
+        'srev': (r'A\. Revenue Receipts', 'State Governments'), 'sspend': (r'II\. ?Total Disbursements', 'State Governments'), 'sbuild': (r'b\) ?Capital', 'State Governments')}),
+    'owed': (r"7\.2 ?\(B\)\. India's External", {
+        'multi': (r'I\. +Multilateral', None), 'bi': (r'II\. +Bilateral', None), 'imf': (r'III\. +IMF', None), 'credit': (r'IV\. +Trade Credit', None), 'firms': (r'V\. +Commercial', None),
+        'nri': (r'VI\. +NRI', None), 'rupee': (r'VII\. +Rupee', None), 'long': (r'VIII\. +Total Long', None), 'short': (r'IX\. +Short-Term', None), 'all': (r'X\. +Grand Total', None)}),
+    'money': (r"7\.4 ?:? ?India's External Debt: Curr", {'usd': (r'US Dollar', None), 'inr': (r'Indian Rupee', None), 'jpy': (r'Japanese Yen', None), 'sdr': (r'SDR', None), 'eur': (r'Euro', None), 'gbp': (r'Pound', None), 'other': (r'Others', None)}),
+}
+
+
+def across(text, head, rows):
+    """{column: {year: figure}}. Years as printed on top (2017-18, or 2014 for the end of March); a last column without a year of
+    its own on that line is the end of September of the newest year."""
+    out = {}
+    for page in text.split('\f'):
+        page = re.sub('[\u2018\u2019]', "'", page)
+        if not re.search(head, '\n'.join(page.split('\n')[:9])):
+            continue
+        years, part = [], None
+        for line in page.split('\n'):
+            y = re.findall(r'(?<![\d,.])(20[012]\d(?:-\d\d)?)(?![\d,.])', line)
+            if len(y) >= 6:
+                years = y
+                continue
+            t = line.strip()
+            if t in ('State Governments', 'General Government'):
+                part = t
+            for col, (start, sec) in rows.items():
+                if col in out or (sec and sec != part) or not re.match(start, t):
+                    continue
+                v = []
+                for x in reversed(t.split()):
+                    if not re.match(r'^-?[\d,]+(\.\d+)?$', x):
+                        break
+                    v.append(value(x))
+                v = v[::-1]
+                if len(v) == len(years) + 1 and '-' not in years[0]:
+                    ks = years + [years[-1] + '-09']
+                elif len(v) == len(years):
+                    ks = years if years[-1] != years[-2] else years[:-1] + [years[-1] + '-09']
+                else:
+                    print('   not read:', head[:12], col, len(v), 'figures for', len(years), 'years')
+                    continue
+                out[col] = dict(zip(ks, v))
+    return out
+
+
+def by_state(text):
+    """table 3.3: deposits and bank credit by state at the end of March, in crore"""
+    out, years = {}, []
+    for page in text.split('\f'):
+        if 'State-wise Deposit and Bank Credit' not in '\n'.join(page.split('\n')[:9]):
+            continue
+        for line in page.split('\n'):
+            y = re.findall(r'\b20[12]\d\b', line)
+            if len(y) >= 8 and y[:len(y) // 2] == y[len(y) // 2:]:
+                years = y[:len(y) // 2]
+                continue
+            m = re.match(r'^\s*([A-Z][A-Za-z& ]+?)\s{2,}([\d][\d,\s]*)$', line)
+            if m and years:
+                v = [value(x) for x in m[2].split()]
+                if len(v) == 2 * len(years):
+                    out[m[1].replace('&', 'and')] = [dict(zip(years, v)), dict(zip(years, v[len(years):]))]
+                else:
+                    print('   not read: 3.3', m[1], len(v))
+    return out
+
+
 def main(d):
     eds = sorted(os.path.basename(p)[:7] for p in glob.glob(os.path.join(d, '*_Stat_Appendix.txt')))
     T = {e: pages(open(os.path.join(d, f'{e}_Stat_Appendix.txt')).read()) for e in eds}
@@ -140,6 +211,28 @@ def main(d):
             ks = sorted({k for o in got.values() for k in o})
             print(f'{name:9} {tab:6} {len(ks):3} {ks[0] if ks else "-"} to {ks[-1] if ks else "-"}', '| not read:' if bads else '', bads[:6])
             out[kind][name] = {c: dict(sorted(o.items())) for c, o in got.items()}
+    raw = {e: open(os.path.join(d, f'{e}_Stat_Appendix.txt')).read() for e in eds}
+    out['across'], out['banked'] = {}, {}
+    for name, (head, rows) in ACROSS.items():
+        got = {}
+        for e in reversed(eds):
+            for col, o in across(raw[e], head, rows).items():
+                for k, v in o.items():
+                    if k.endswith('-09') and e != eds[-1]:
+                        continue  # only the newest half-year reading
+                    old = got.setdefault(col, {}).setdefault(k, v)
+                    if abs(old - v) > max(.02 * abs(old), .35) and k < '2021':
+                        print(f'  differs  {name}.{col} {k}: {old} now, {v} in {e}')
+        print(name, {c: (len(o), min(o), max(o)) for c, o in got.items()}, '| missing', sorted(set(rows) - set(got)))
+        out['across'][name] = {c: dict(sorted(o.items())) for c, o in got.items()}
+    for e in reversed(eds):
+        for n, pair in by_state(raw[e]).items():
+            o = out['banked'].setdefault(n, [{}, {}])
+            for i in (0, 1):
+                for k, v in pair[i].items():
+                    o[i].setdefault(k, v)
+    out['banked'] = {n: [dict(sorted(x.items())) for x in o] for n, o in out['banked'].items()}
+    print('banked', len(out['banked']), {n: (min(o[0]), max(o[0]), len(o[0])) for n, o in out['banked'].items() if n in ('ALL INDIA', 'Telangana', 'Ladakh')})
     out['literacy'] = literacy(T[eds[-1]].get('8.5', ''))
     print('literacy', len(out['literacy']))
     json.dump(out, open(os.path.join(ROOT, 'archive', 'in', 'survey.json'), 'w'), separators=(',', ':'))

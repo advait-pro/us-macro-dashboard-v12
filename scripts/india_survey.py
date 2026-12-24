@@ -22,7 +22,7 @@ def years(s):
     return {y: sum(v) for y, v in o.items() if len(v) == 4 and None not in v}
 
 
-def build(at, S):
+def build(at, S, code, ratios):
     if not os.path.exists(SRC):
         return None
     V = json.load(open(SRC))
@@ -60,4 +60,30 @@ def build(at, S):
     mon = {'PAYROLL': (M['epfo']['net'], .1), 'NEWEPF': (M['epfo']['new'], .1), 'PORTS': (M['hfi1']['ports'], .1), 'EWAY': (M['hfi1']['eway'], 10), 'AAA': (M['hfi3']['aaa10'], 1), 'G10': (M['hfi3']['g10'], 1)}
     fix = {'Manipur a': 'Manipur', 'Jammu & Kashmir': 'Jammu and Kashmir', 'A & N Islands': 'Andaman and Nicobar Islands'}
     lit = {('All India' if k.startswith('All India') else fix.get(k, k)): v for k, v in V['literacy'].items()}
-    return {'generated': at, 'edition': V['editions'][-1], 'y': out, 'm': {k: [[d + '-01', round(v * m, 3)] for d, v in s.items()] for k, (s, m) in mon.items()}, 'literacy': lit, 'said': [[*r, out['GROWTH'].get(r[0])] for r in SAID]}
+    A = V['across']
+    owed = {k: {y: round(v / 1000, 3) for y, v in o.items()} for k, o in A['owed'].items()}  # billions of dollars, end of March
+    money = {k: o for k, o in A['money'].items()}
+    # against a year's output: the debt at the end of March over the four quarters just ended, in dollars at each month's rate
+    usd = S['USDM']
+    gdp = {}
+    for d, v in S['GDPC'].items():
+        y, m = int(d[:4]), int(d[5:7])
+        r = [usd[f'{y}-{k:02d}-01'] for k in range(m, m + 3) if f'{y}-{k:02d}-01' in usd]
+        if len(r) == 3:
+            gdp.setdefault(y - (m < 4), []).append(v / (sum(r) / 3))
+    owed['gdp'] = {y: round(v / sum(gdp[int(y) - 1]) * 100, 3) for y, v in owed['all'].items() if len(y) == 4 and len(gdp.get(int(y) - 1, [])) == 4}
+    banked = {}
+    for n, (dep, crd) in V['banked'].items():
+        c = 'IN' if n == 'ALL INDIA' else code('Dadra and Nagar Haveli and Daman and Diu' if n.startswith('Dadra') else n) if not n.isupper() else None
+        if c:
+            banked[c] = {'dep': {y: v / 100 for y, v in dep.items()}, 'crd': {y: v / 100 for y, v in crd.items()}}  # crore to billions
+        elif not n.isupper():
+            raise SystemExit(f'no state called {n}')
+    # the Survey's loans by state for March 2022 are on another basis than its other years; the Reserve Bank's own ratio of
+    # loans to deposits agrees with the Survey in every other year, so loans for that date are deposits times that ratio
+    odd = sorted({y for c, b in banked.items() for y, v in b['crd'].items() if ratios.get(c, {}).get(y) and abs(v / b['dep'][y] * 100 - ratios[c][y]) > 0.5})
+    for y in odd:
+        for c, b in banked.items():
+            if c != 'IN' and y in b['crd']:
+                b['crd'][y] = round(b['dep'][y] * ratios[c][y] / 100, 2) if ratios.get(c, {}).get(y) else None
+    return {'generated': at, 'edition': V['editions'][-1], 'y': out, 'general': A['general'], 'owed': owed, 'money': money, 'banked': banked, 'redone': odd, 'm': {k: [[d + '-01', round(v * m, 3)] for d, v in s.items()] for k, (s, m) in mon.items()}, 'literacy': lit, 'said': [[*r, out['GROWTH'].get(r[0])] for r in SAID]}
