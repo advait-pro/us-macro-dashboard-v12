@@ -10685,6 +10685,363 @@
     }
    ],
    "sources": "OECD share price index and BLS consumer prices through FRED (share prices after inflation, calculated), Federal Reserve financial accounts (household holdings, including funds and pensions), BIS (home prices), S&P Dow Jones Indices, and BusinessWeek of August 13, 1979. Share figures are quarterly averages without dividends."
+  },
+  {
+   "kind": "case",
+   "id": "cut-that-raised-rates",
+   "tab": "rates",
+   "kicker": "Rates",
+   "title": "The Fed cut its rate by a full point. Mortgages got dearer.",
+   "dek": "In September 2024 the Federal Reserve began to cut interest rates, and millions of Americans who had been waiting to buy a house got ready. By January the Fed had taken off a whole percentage point. The rate on a 30-year mortgage had gone up by three-quarters of one. Nobody had made a mistake, exactly.",
+   "from": "2023-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:FEDFUNDS@2024-08|pct2} to {v:FEDFUNDS@2025-01|pct2}",
+     "label": "the Fed's overnight rate, August 2024 to January 2025"
+    },
+    {
+     "value": "{v:MORTGAGE30US@2024-09|pct2} to {v:MORTGAGE30US@2025-01|pct2}",
+     "label": "average 30-year mortgage, September 2024 to January 2025"
+    },
+    {
+     "value": "{v:DGS10@2024-09|pct2} to {v:DGS10@2025-01|pct2}",
+     "label": "10-year Treasury yield over the same months"
+    },
+    {
+     "value": "{v:THREEFYTP10@2024-09|pct2} to {v:THREEFYTP10@2025-01|pct2}",
+     "label": "of which, extra pay for lending long (the term premium, an estimate)"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The long wait",
+     "body": [
+      "For more than a year the Fed had held its rate at about {v:FEDFUNDS@2024-08|pct1}, the highest since 2001. Mortgages had touched {max:MORTGAGE30US@2023-06..2024-08|pct2} in {maxd:MORTGAGE30US@2023-06..2024-08}, as a monthly average. The advice from estate agents, newspapers and brothers-in-law was all the same: wait for the Fed.",
+      "On 18 September 2024 it came. The cut was half a point, twice the usual size, with more promised. Mortgages were already down to {v:MORTGAGE30US@2024-09|pct2} that month. Anyone could see where this was going."
+     ],
+     "chart": {
+      "title": "The Fed goes down, mortgages go up",
+      "from": "2023-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed's overnight rate",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "MORTGAGE30US",
+        "name": "30-year mortgage",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2024-09",
+        "label": "First cut"
+       },
+       {
+        "at": "2026-09",
+        "label": "First rise"
+       }
+      ],
+      "caption": "Blue steps down twice, in late 2024 and late 2025. Orange goes up during the first set of cuts and falls a little before and during the second.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "Up it went",
+     "body": [
+      "The Fed cut again in November and in December, a full point in all. The 10-year Treasury yield, which mortgages follow, went from {v:DGS10@2024-09|pct2} in September to {v:DGS10@2025-01|pct2} in January. The people who had waited were offered {v:MORTGAGE30US@2025-01|pct2}.",
+      "This isn't how it usually goes. In the first months of cutting in 2007 the 10-year yield fell from {v:DGS10@2007-08|pct2} in August to {v:DGS10@2007-12|pct2} in December. In 2019 it went from {v:DGS10@2019-07|pct2} in July to {v:DGS10@2019-10|pct2} in October. The St. Louis Fed called the rise of 2024 highly unusual."
+     ],
+     "quote": "Buyers were waiting for the Fed. The bond market had not been asked to."
+    },
+    {
+     "title": "They had already had the cut",
+     "body": [
+      "The Fed sets the price of money overnight. A mortgage is priced off what lenders think money will cost for years. By September they had been expecting cuts for months, and the 10-year yield had come down from {v:DGS10@2024-04|pct2} in April. The good news was in the price before it was in the news.",
+      "Then the news changed. Hiring turned out stronger than people had feared, and inflation stopped falling. An election brought promises of tariffs and tax cuts. Investors concluded that there would be fewer cuts than they had paid for, and gave some of the money back."
+     ]
+    },
+    {
+     "title": "The price of not knowing",
+     "body": [
+      "There was something else. A lender for ten years wants paying for the risk of having got the next ten years wrong. Economists call it the term premium. It can't be seen, only estimated, and by the Fed's own model it had been close to nothing. It went from {v:THREEFYTP10@2024-09|pct2} to {v:THREEFYTP10@2025-01|pct2} in four months, which is about two-thirds of the whole rise in the yield.",
+      "Nobody can say for certain why. Large deficits with no war or recession to explain them are one candidate. Doubt about inflation is another."
+     ],
+     "chart": {
+      "title": "What lenders want for lending long",
+      "from": "2019-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "THREEFYTP10",
+        "name": "Term premium, estimated",
+        "fmt": "pct1",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2024-09",
+        "label": "First cut"
+       }
+      ],
+      "caption": "The green line is below zero in 2020: lenders were in effect paying for safety. It has climbed since, and in October 2026 it passed one point.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "And again, the other way round",
+     "body": [
+      "In late 2025 the Fed cut three more times. The 10-year yield hardly moved, from {v:DGS10@2025-09|pct2} in September to {v:DGS10@2025-12|pct2} in December. In September 2026 it began to raise rates again, with the 10-year already at {v:DGS10@2026-09|pct2}.",
+      "Add it all up. In November 2026 the Fed's rate was {v:FEDFUNDS@2026-11|pct2}, well below the {v:FEDFUNDS@2024-08|pct2} of August 2024. The 10-year yield was {v:DGS10@2026-11|pct2}, more than a point above where it was then, and a mortgage cost {v:MORTGAGE30US@2026-11|pct2}. Those who were told to wait for the Fed are, some of them, still waiting."
+     ],
+     "chart": {
+      "title": "The Fed's rate and the market's",
+      "from": "2023-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed's overnight rate",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2024-09",
+        "label": "First cut"
+       },
+       {
+        "at": "2026-09",
+        "label": "First rise"
+       }
+      ],
+      "caption": "At the start of the chart it cost more to borrow overnight than for ten years. By the end it is the usual way round, and the change since the first cut came from a lower Fed rate and a higher market rate in about equal parts.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Markets move on the part they didn't expect",
+     "body": "Splitting the Fed's moves into what traders had foreseen and what surprised them, this study finds that Treasury yields react strongly to the surprise. The part that was expected does little.",
+     "cite": "Kuttner (2001), *Monetary Policy Surprises and Interest Rates: Evidence from the Fed Funds Futures Market*, Journal of Monetary Economics."
+    },
+    {
+     "title": "Long rates follow for a day and then forget",
+     "body": "Since 2000 long-term rates have jumped with short-term ones from day to day even more than before. Over six months or a year the link has become much weaker. The authors blame waves of buying and selling that wear off.",
+     "cite": "Hanson, Lucca and Wright (2021), *Rate-Amplifying Demand and the Excess Sensitivity of Long-Term Rates*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "Expected deficits cost something",
+     "body": "Using thirty years of official budget forecasts, a Fed economist found that each extra percentage point of GDP in the expected deficit went with long-term rates about a quarter of a point higher. Other studies find more or less than that.",
+     "cite": "Laubach (2009), *New Evidence on the Interest Rate Effects of Budget Deficits and Debt*, Journal of the European Economic Association."
+    }
+   ],
+   "sources": "Federal Reserve (overnight rate and the Kim and Wright estimate of the term premium), US Treasury (yields), Freddie Mac (mortgage rates), Federal Reserve Bank of St. Louis (note of May 2025). All are monthly averages."
+  },
+  {
+   "kind": "case",
+   "id": "connecticut-stood-still",
+   "tab": "states",
+   "kicker": "States",
+   "title": "The richest state in America forgot to grow",
+   "dek": "Connecticut has hedge funds, Yale, a good deal of coastline and the highest income per person of any state. In 2007 it also had a thriving economy. It then took fifteen years to get back to the same size. New York and Massachusetts had the same crash and were over it within three.",
+   "from": "1997-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "{v:CT_GDP_SHARE@2007-01|pct2} to {v:CT_GDP_SHARE@2025-01|pct2}",
+     "label": "Connecticut's share of US output, 2007 and 2025"
+    },
+    {
+     "value": "{pch:CT_GDP_SHARE@2007-01..2025-01|spct0}",
+     "label": "the change in that share"
+    },
+    {
+     "value": "{pch:MA_GDP_SHARE@2007-01..2025-01|spct0}",
+     "label": "the same for Massachusetts, next door"
+    },
+    {
+     "value": "{pch:FL_GDP_SHARE@2007-01..2025-01|spct0}",
+     "label": "and for Florida, where some of the hedge funds went"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Money town",
+     "body": [
+      "In 2002 the Swiss bank UBS finished a trading floor in Stamford that was said to be the largest in the world. There was room for 1,400 traders. The Royal Bank of Scotland built one down the road. Greenwich, along the coast, filled up with hedge funds. In 2018 there were still 82 of them.",
+      "It suited everybody. New York was under an hour away by train, and the taxes were lower. Until 1991 Connecticut had not taxed wages at all. Finance grew to about a seventh of everything the state produced."
+     ],
+     "chart": {
+      "title": "Connecticut's slice of America",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "CT_GDP_SHARE",
+        "name": "Connecticut, share of US output",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2007-01",
+        "label": "Before the crash"
+       },
+       {
+        "at": "2016-01",
+        "label": "GE leaves"
+       }
+      ],
+      "caption": "Flat for ten years, and then a slide that goes on for more than ten. It has levelled off since 2022.",
+      "link": [
+       "#states?s=gdp",
+       "States: economy"
+      ]
+     }
+    },
+    {
+     "title": "The slowest recovery",
+     "body": [
+      "After 2008 banks were made to take fewer risks, and computers took over much of the trading. UBS shrank, in spite of a $20 million loan from the state to stay. It moved out of the building in 2016. The trading floor went to a wrestling company, which wanted it for television.",
+      "Other states had crashes too, and then they grew. Connecticut's output, after inflation, was 7% lower in 2013 than in 2007. It didn't pass its level of 2007 until 2022. Finance alone was still a fifth smaller in 2021 than it had been before the crash."
+     ]
+    },
+    {
+     "title": "A company packs its bags",
+     "body": [
+      "In June 2015 the state raised taxes, and General Electric, in Fairfield since the 1970s, said publicly that it might go. In January 2016 it chose Boston, which with Massachusetts had offered up to $145 million in grants and tax breaks. About 800 people worked at the head office.",
+      "It was taken as proof that high taxes were driving business away. But Massachusetts is not famous for low taxes either. GE said that it wanted to be among universities and young engineers. In Fairfield it had been among trees."
+     ],
+     "chart": {
+      "title": "Next door",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "CT_GDP_SHARE",
+        "name": "Connecticut, share of US output",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "MA_GDP_SHARE",
+        "name": "Massachusetts, share of US output",
+        "fmt": "pct1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-01",
+        "label": "GE moves"
+       }
+      ],
+      "caption": "Two small, rich, expensive states side by side. Blue wobbles and ends close to where it was in 2007. Orange doesn't. The scales are different, so compare the shapes.",
+      "link": [
+       "#states?s=gdp",
+       "States: economy"
+      ]
+     },
+     "quote": "Connecticut lost the company. Boston, as it turned out, won about 250 desks."
+    },
+    {
+     "title": "What Boston got",
+     "body": [
+      "In 2019, after its share price had collapsed, GE gave up its plan for a twelve-storey tower. It handed back $87 million to Massachusetts and kept room for about 250 people. In 2024 the company split itself into pieces, and the part that makes jet engines, and kept the old name, is run from Ohio.",
+      "So neither state has it. Massachusetts did well all the same, on medicine, software and universities. None of that had waited for GE."
+     ]
+    },
+    {
+     "title": "Rich and still",
+     "body": [
+      "Some of the rich did leave. Edward Lampert took his hedge fund to Florida in 2012, and Paul Tudor Jones moved there a few years later. Tax collectors noticed each one. Researchers who have followed every million-dollar earner in the country find that most of them stay where they are.",
+      "Connecticut is not poor. By income per person it was first among the states in 2025, just ahead of Massachusetts, and its economy has been growing again. For most people who live there the lost years were not a disaster. The state just stopped, comfortably, while the rest of the country got on with it."
+     ],
+     "chart": {
+      "title": "Where some of it went",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "CT_GDP_SHARE",
+        "name": "Connecticut, share of US output",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "FL_GDP_SHARE",
+        "name": "Florida, share of US output",
+        "fmt": "pct1",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2007-01",
+        "label": "Before the crash"
+       }
+      ],
+      "caption": "Florida's crash was worse than Connecticut's, and it was growing faster than the country again by 2013. Most of that is people moving in from everywhere, not hedge funds.",
+      "link": [
+       "#states?s=gdp",
+       "States: economy"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Few millionaires run from taxes",
+     "body": "From the tax returns of every American who earned a million dollars over 13 years, the authors find that only about 2.4% move to another state in a year. Moves for lower tax do happen, but they are few, and most are to Florida.",
+     "cite": "Young, Varner, Lurie and Prisinzano (2016), *Millionaire Migration and Taxation of the Elite: Evidence from Administrative Data*, American Sociological Review."
+    },
+    {
+     "title": "Companies do move some work",
+     "body": "Firms with plants in several states cut jobs and sites where business taxes go up. About half of the effect is work shifted to a state where they already have a site. It is strongest in trades that can be done anywhere.",
+     "cite": "Giroud and Rauh (2019), *State Taxation and the Reallocation of Business Activity: Evidence from Establishment-Level Data*, Journal of Political Economy."
+    },
+    {
+     "title": "Buying a company doesn't buy growth",
+     "body": "Places that win a large firm with special tax breaks do gain jobs in its industry. The authors don't find strong evidence that the wider local economy grows any faster than in the places that came second.",
+     "cite": "Slattery and Zidar (2020), *Evaluating State and Local Business Incentives*, Journal of Economic Perspectives."
+    }
+   ],
+   "sources": "Bureau of Economic Analysis (state output and income per person), State of Connecticut (UBS agreement of 2011), General Electric, and press reports of 2016 and 2019. Shares of US output are in the prices of the day. Changes in Connecticut's own output are after inflation."
   }
  ]
 }
