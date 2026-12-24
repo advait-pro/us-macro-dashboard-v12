@@ -107,6 +107,13 @@ export const COVERSET = {
     yields: { title: ['The gilt curve, ', 'any day since 2016'], scene: 'curveroad', seed: 36, sub: 'What the UK government pays to borrow, from two years to thirty.' },
     history: { title: ['Bank Rate and ', 'what borrowers pay'], scene: 'bondladder', seed: 37, sub: 'Policy and market rates, spreads, real yields, mortgages and business loans.' },
   },
+  'uk-banking': {
+    lending: { title: ['Who owes what ', 'in the UK'], scene: 'market', seed: 91, sub: 'Mortgages, cards, personal loans and business loans.' },
+    deposits: { title: ['Where the UK ', 'keeps its money'], scene: 'vault', seed: 92, sub: 'Household and company deposits, by type.' },
+    rates: { title: ['What banks charge, ', 'and what they pay'], scene: 'bondladder', seed: 93, sub: 'Loan and savings rates against Bank Rate.' },
+    quality: { title: ['Loans that ', 'will not come back'], scene: 'ledger', seed: 94, sub: 'Write-offs by type of loan, and money set aside for losses.' },
+    profit: { title: ['What banks in the UK ', 'earn'], scene: 'banks', seed: 95, sub: 'Interest, fees, trading, costs, bad loans and profit.' },
+  },
   'uk-liquidity': { _: { title: ['Money at the ', 'Bank of England'], scene: 'reservoir', seed: 38, sub: 'Bank reserves, what creates them, the money supply and sterling.' } },
   'in-economy': {
     growth: { title: ['How fast India ', 'grows'], scene: 'skyline', seed: 51, sub: 'Real GDP by quarter, what drives it, and factory output.' },
@@ -161,5 +168,5 @@ export const COVERSET = {
   'in-liquidity': { _: { title: ['Money at the ', 'Reserve Bank'], scene: 'reservoir', seed: 79, sub: 'Cash parked by banks, what adds to it or drains it, reserves and the rupee.' } },
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
-  'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-liquidity': 'UK · Liquidity',
+  'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-liquidity': 'UK · Liquidity',
   'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-liquidity': 'India · Liquidity' };

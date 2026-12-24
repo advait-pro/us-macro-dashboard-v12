@@ -1193,6 +1193,20 @@ def united_kingdom():
         add('UK', 'Borrowing, 2025-26', pub['actual']['psnb']['2025-26'], fc[fd]['2025-26'], f'Office for Budget Responsibility, {fd[:7]}', 1, 0.05, '£bn', '2025-26', rel=True, note='the forecast made in the last weeks of the year')
     yield borrowing
 
+    def banking():
+        B = {k: dict(map(tuple, v)) for k, v in J('uk_banking.json')['series'].items()}
+        import uk
+        pub_ = {c: {d.replace(day=1).isoformat(): v for d, v in s.items()} for c, s in uk.boe_csv(['LPMVVHR', 'LPMBZ2A']).items()}
+
+        def total(*ks):
+            return {d: sum(B[k][d] for k in ks) / 1000 for d in B[ks[0]] if all(d in B[k] for k in ks)}
+        boe = 'Bank of England, published total'
+        series('UK', 'Household deposits by type, plus notes and coins', total('DHFREE', 'DHSIGHT', 'DHTIME', 'DHISA', 'NOTESH'), {d: v / 1000 for d, v in pub_['LPMVVHR'].items()}, boe, 1, 0.005, '£bn', n=6, rel=True)
+        series('UK', 'Mortgages, cards and other loans to people', total('LMORT', 'LCARD', 'LOTHER'), {d: v / 1000 for d, v in pub_['LPMBZ2A'].items()}, boe, 1, 0.005, '£bn', n=6, rel=True)
+        series('UK', 'Bank loans, sum of the industries', total(*[k for k in B if k[0] == 'I' and k != 'IALL']), total('IALL'), boe, 1, 0.005, '£bn', n=6, rel=True)
+        series('UK', 'Bank costs, staff plus other costs', total('YSTAFF', 'YOTHER'), total('YCOST'), boe, 1, 0.005, '£bn', n=5, rel=True)
+    yield banking
+
     def regions():
         R = [c for c in reg['names'] if c != 'UK']
         g = reg['money']['gdp']
