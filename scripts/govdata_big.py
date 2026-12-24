@@ -159,7 +159,8 @@ def job_units(have):
     out, y, m = [], TODAY.year, TODAY.month
     while y >= 2018:
         k = f'{y}-{m:02d}'
-        if k not in have['got'] or (TODAY - dt.date(y, m, 1)).days < 62:  # recent months are still being filled in
+        redo = k == '2026-03' and 'odd' not in have['at'].get(k, {})  # Madhya Pradesh was counted twice in the first reading
+        if k not in have['got'] or redo or (TODAY - dt.date(y, m, 1)).days < 62:  # recent months are still being filled in
             out.append(k)
         y, m = (y, m - 1) if m > 1 else (y - 1, 12)
     return sorted(out, key=lambda k: k[5:] != '03')  # March first: the figures run up from April, so March holds the whole year
@@ -181,13 +182,36 @@ def job_take(u):
         k, v = r['district_code'], num(r[ADD[0]]) or 0
         if k not in best or v > (num(best[k][ADD[0]]) or 0):
             best[k] = r
+    best, odd = no_totals(rs, best)
     by = {}
     for r in best.values():
         o = by.setdefault(str(r['state_name']).strip(), [0] * len(ADD) + [0])
         for i, c in enumerate(ADD):
             o[i] += num(r[c]) or 0
         o[-1] += 1
-    return u, len(rs), {'by': {s: [round(x, 1) for x in o] for s, o in by.items()}}
+    return u, len(rs), {'by': {s: [round(x, 1) for x in o] for s, o in by.items()}, 'odd': odd}
+
+
+def no_totals(rs, best):
+    """Now and then one district's row holds the total of its whole state, which would count the state twice. Such a row is as
+    large as all the other districts together: use the district's own row if there is one, else leave the row out.
+    Returns the rows to add up and a note of what was changed."""
+    size = lambda r: num(r['Total_No_of_Active_Workers']) or 0  # noqa: E731
+    states, odd = {}, {}
+    for k, r in best.items():
+        states.setdefault(str(r['state_name']).strip(), []).append(k)
+    for s, ks in states.items():
+        big = max(ks, key=lambda k: size(best[k]))
+        rest = sum(size(best[k]) for k in ks if k != big)
+        if len(ks) < 6 or size(best[big]) < 0.8 * rest:
+            continue
+        own = [r for r in rs if r['district_code'] == big and size(r) < 0.5 * rest]
+        odd[s] = [str(best[big]['district_name']), round(size(best[big])), round(rest), len(own)]
+        if own:
+            best[big] = max(own, key=lambda r: num(r[ADD[0]]) or 0)
+        else:
+            del best[big]
+    return best, odd
 
 
 def service_units(have):
