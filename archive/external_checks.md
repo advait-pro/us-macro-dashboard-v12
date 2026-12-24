@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-24T13:31+00:00 UTC. 370 numbers compared: 191 with an independent source, 135 with the publisher's own figure, 44 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-24T14:10+00:00 UTC. 385 numbers compared: 192 with an independent source, 144 with the publisher's own figure, 49 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -12,6 +12,7 @@ None.
 
 ## No outside figure exists
 
+- India: Rural jobs scheme: wages per day, work by state, and years after 2023-24. added up from the ministry's district file; its own totals are on a site that refuses automated downloads. National days, homes and people are checked up to 2023-24
 - India: Payroll additions, e-way bills, port cargo and AAA yields by month, bond issues, milk, fish, eggs, and food per person. copied from the Economic Survey, the only open source for them; four yearly editions are read against each other and the differences are the revisions
 - India: Rupee against 40 currencies. copied from the Economic Survey; the BIS index uses other partners and weights
 - Commodities: Stocks against usual, price against five years, and the link between them. the comparison is this site's own. The stocks, use and prices that go into it are checked
@@ -297,10 +298,10 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 122.4 | 126.9 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.5 | 187.4 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 73.6 | 145.3 | $bn | 2026-12-23 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.3484 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.2397 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.3496 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 62.2402 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 5909.9744 | 5814.8569 | $/tonne | 2025-12-24 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 5910.0775 | 5814.8569 | $/tonne | 2025-12-24 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
@@ -426,5 +427,20 @@ None.
 | India | Saving by households, companies and government adds up | 11.8 | 11.9 | pts | 1968 | total column of the same table | 3 | ok |
 | India | Electricity made by power companies, Economic Survey | 1617.9 | 1617.7232 | TWh | 2022 | Central Electricity Authority | 2 | ok |
 | India | People who can read and write | 52.2 | 48.22 | pts | 1991 | UNESCO, via the World Bank, age 15 and over | 1 | ok |
+| India | External debt, types add up | 529.292 | 529.29 | $bn | 2018 | total of the same table | 3 | ok |
+| India | External debt by currency adds up | 100.1 | 100 | % | 2022 | total of the same table | 3 | ok |
+| India | External debt, % of GDP, March 2024 | 19.051 | 18.7 | pts | 2024-03 | Economic Survey 2023-24 | 2 | ok |
+| India | External debt, % of GDP, average of March 2016 to 2025 | 20.5976 | 20.2 | pts | 2025-03 | Economic Survey 2025-26 | 2 | ok |
+| India | External debt | 446.178 | 427.3416 | $bn | 2014 | World Bank debt statistics, the December before | 1 | ok |
+| India | All governments: day-to-day, investment and lending add up to spending | 30.0 | 30.1 | pts | 2021-22 | total row of the same table | 3 | ok |
+| India | Deficit of all governments together, % of GDP | 5.8 | 5.8 | pts | 2018-19 | Reserve Bank Handbook | 2 | ok |
+| India | Bank deposits, states add up to India | 114298.52 | 114344.51 | ₹bn | 2018 | total row of the same table | 3 | ok |
+| India | Bank loans, states add up to India | 122544.72 | 122587.48 | ₹bn | 2022 | total row of the same table | 3 | ok |
+| India | Bank loans over deposits, by state | 0.0753 | 0 | pts | 2017 | Reserve Bank Handbook on Indian States | 2 | ok |
+| India | Rural jobs scheme: days of work, districts add up | 3602.438 | 3633 | million | 2021 | Ministry of Rural Development, in the Economic Survey | 2 | ok |
+| India | Rural jobs scheme: days of work per home | 51.504 | 52.1 | days | 2023 | Ministry of Rural Development, in the Economic Survey | 2 | ok |
+| India | Rural jobs scheme: share of work done by women | 59.528 | 58.9 | pts | 2023 | Ministry of Rural Development, in the Economic Survey | 2 | ok |
+| India | Rural jobs scheme: people who worked | 112.025 | 111.733 | million | 2020 | reply to the Rajya Sabha | 2 | ok |
+| India | Rural jobs scheme: homes with 100 days | 7.178 | 7.197 | million | 2020 | reply to the Rajya Sabha | 2 | ok |
 | India | 91-day bill yield at auction, monthly average | 5.7455 | 5.69 | pts | 2026-10-01 | OECD three-month rate | 2 | ok |
 | India | About ten-year bond yield at auction, monthly average | 6.4881 | 6.633 | pts | 2025-12-01 | OECD ten-year yield | 1 | ok |
