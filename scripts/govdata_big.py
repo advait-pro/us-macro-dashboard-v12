@@ -6,7 +6,8 @@ Each is read one date or month at a time, added up here, and only the totals are
   grain       food grain held by the Food Corporation of India, by region and grain, once a month
   reservoirs  water stored in each reservoir, once a month
   jobs        the rural jobs scheme by state and month (figures run up from April within each year)
-  services    online government transactions, by day and by state or ministry for each month
+  services    online government transactions on the 15th of each month, by state or ministry and by kind (a day takes half a minute
+              to read and there are 5,000 of them, so this is a sample, not a total)
 Needs DATA_GOV_IN_KEY; without it nothing is read. A run reads the newest dates first and works backwards until its time
 is up, and the next run carries on. `got` in each file lists what has been read and how many rows it had.
 A reply is used only when every row in it is for the date asked for and no row is missing.
@@ -161,7 +162,7 @@ def job_units(have):
         if k not in have['got'] or (TODAY - dt.date(y, m, 1)).days < 62:  # recent months are still being filled in
             out.append(k)
         y, m = (y, m - 1) if m > 1 else (y - 1, 12)
-    return out
+    return sorted(out, key=lambda k: k[5:] != '03')  # March first: the figures run up from April, so March holds the whole year
 
 
 def job_take(u):
@@ -190,12 +191,11 @@ def job_take(u):
 
 
 def service_units(have):
-    d, out = TODAY - dt.timedelta(7), []  # the last week is still being filled in
-    while d >= dt.date(2013, 1, 1):
-        if d.isoformat() not in have['got']:
-            out.append(d.isoformat())
-        d -= dt.timedelta(1)
-    return out
+    if 'days' in have:  # left from when every day was read
+        for k in ('days', 'by', 'kind', 'again'):
+            have.pop(k, None)
+        have['got'] = {}
+    return [d for d in (f.replace(day=15).isoformat() for f in first_days(2013)) if d not in have['got'] and (TODAY - dt.date.fromisoformat(d)).days >= 7]
 
 
 def service_take(u):
@@ -212,16 +212,6 @@ def service_take(u):
         a, b = str(k[0]).strip(), str(r['eservice_standardservicename']).strip()
         by[a], kind[b] = by.get(a, 0) + v, kind.get(b, 0) + v
     return u, len(rs), {'by': by, 'kind': kind, 'again': again}
-
-
-def service_keep(have, u, new):
-    have.setdefault('days', {})[u] = round(sum(new['by'].values()))
-    if new['again']:
-        have.setdefault('again', {})[u] = new['again']
-    for part in ('by', 'kind'):
-        o = have.setdefault(part, {}).setdefault(u[:7], {})
-        for k, v in new[part].items():
-            o[k] = round(o.get(k, 0) + v)
 
 
 def price_units(have):
@@ -275,7 +265,7 @@ def put(have, u, new):
 
 # grain goes last: it is the slowest, and covers only what the Food Corporation holds itself, less than the official stock figures
 JOBS = [('prices', price_units, price_take, price_keep), ('jobs', job_units, job_take, put), ('reservoirs', reservoir_units, reservoir_take, put),
-        ('services', service_units, service_take, service_keep), ('grain', grain_units, grain_take, put)]
+        ('services', service_units, service_take, put), ('grain', grain_units, grain_take, put)]
 
 
 def settled(name, u, n):
