@@ -343,6 +343,184 @@
     }
    ],
    "sources": "Rupee, reserves, dollar sales, deposits, policy rates and balance of payments: Reserve Bank of India; three-month and 10-year rates: OECD. The deficit as a share of GDP and the gold duty are from the government and the Reserve Bank; the terms of the swap offer from the Reserve Bank's circular of 6 September 2013; the total raised from the Finance Ministry's answer to parliament and press reports."
+  },
+  {
+   "kind": "case",
+   "id": "bad-loans-2018",
+   "tab": "in-banking",
+   "kicker": "India · Banking",
+   "title": "The day India's banks were told to count their bad loans",
+   "dek": "In 2015 Indian banks reported that {v:NPA@2015-03-31|pct1} of their loans had gone bad. The central bank thought this was optimistic and sent inspectors to look at the books. Three years later the figure was {v:NPA@2018-03-31|pct1}. Most of those loans had not suddenly got worse. People had stopped pretending.",
+   "from": "2004-03",
+   "to": "2025-03",
+   "stats": [
+    {
+     "value": "{v:NPA@2015-03-31|pct1} to {v:NPA@2018-03-31|pct1}",
+     "label": "share of bank loans that had gone bad, March 2015 and March 2018"
+    },
+    {
+     "value": "{v:NPAPUB@2018-03-31|pct1}",
+     "label": "the same share at government-owned banks in 2018. At private banks it was {v:NPAPRIV@2018-03-31|pct1}"
+    },
+    {
+     "value": "{v:ROAPUB@2018-03-31|pct2}",
+     "label": "profit of government-owned banks that year, as a share of their assets. It was a loss"
+    },
+    {
+     "value": "{v:NPA@2025-03-31|pct1}",
+     "label": "bad loans in March 2025"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The party",
+     "body": [
+      "In the middle of the 2000s India was growing fast, and everybody could see that it needed power stations, steel mills and roads. The banks lent. In the year to March 2006 bank loans grew by {v:BKLOANY:yoy@2006-03-31|pct0}. The government owned most of the banking system and was in favour of power stations.",
+      "Then the world economy fell over, permits took years, and some of the power stations turned out to have no coal. Companies that had borrowed to build things had half-built things and whole debts."
+     ],
+     "chart": {
+      "title": "Lending, year by year",
+      "from": "2000-03",
+      "to": "2026-04",
+      "series": [
+       {
+        "id": "BKLOANY",
+        "name": "Growth of bank loans over a year",
+        "fmt": "pct0",
+        "color": "var(--color-cool)",
+        "t": "yoy"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2006-03",
+        "label": "The boom"
+       },
+       {
+        "at": "2017-03",
+        "label": "The hangover"
+       }
+      ],
+      "caption": "Three years of growth near 30%, then a slide that lasts more than a decade. The jump in 2024 is partly a merger, which moved a large home lender's loans onto a bank's books.",
+      "link": [
+       "#in-banking?s=banks",
+       "India banking: banks"
+      ]
+     }
+    },
+    {
+     "title": "Extend and pretend",
+     "body": [
+      "When a borrower cannot pay, a bank has two choices. It can say so, set money aside for the loss and explain itself to its shareholders. Or it can give the borrower longer to pay, perhaps with a new loan to cover the interest on the old one, and call the whole thing healthy.",
+      "After 2008 the Reserve Bank allowed the second one, for a while, to help firms through the crisis. It was meant to be a bridge. A good many people moved in and lived on it. In March 2014 the banks were reporting {v:NPA@2014-03-31|pct1} of loans as bad."
+     ],
+     "quote": "A bad loan is embarrassing on the day you admit it, and expensive on every day that you don't."
+    },
+    {
+     "title": "The inspectors",
+     "body": [
+      "In 2015 the Reserve Bank, then run by Raghuram Rajan, ended the special treatment and began what it called an asset quality review. Its inspectors went through the banks' large loans and told them which ones to call bad.",
+      "The figure went from {v:NPA@2015-03-31|pct1} in March 2015 to {v:NPA@2016-03-31|pct1} a year later and {v:NPA@2018-03-31|pct1} in March 2018. At the government's banks it was {v:NPAPUB@2018-03-31|pct1}, about one rupee in seven."
+     ],
+     "chart": {
+      "title": "Bad loans come out of hiding",
+      "from": "2014-03",
+      "to": "2025-04",
+      "series": [
+       {
+        "id": "NPAPUB",
+        "name": "Government-owned banks, % of loans",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "NPAPRIV",
+        "name": "Private banks",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-03",
+        "label": "After the review"
+       },
+       {
+        "at": "2018-03",
+        "label": "The peak"
+       }
+      ],
+      "caption": "Orange nearly doubles in a single year. That is how long it takes to change a label. Paying for it takes most of a decade.",
+      "link": [
+       "#in-banking?s=banks",
+       "India banking: banks"
+      ]
+     }
+    },
+    {
+     "title": "The bill",
+     "body": [
+      "A bank that admits a loss must cover it. India's banks as a group lost money in the years to March 2018 and March 2019, and the government's banks lost {v:ROAPUB@2018-03-31|pct2a} of their assets in the first of them. They needed ₹3.2 trillion of new capital over five years, and most of it came from the government, which owned them. Taxpayers had paid for the power stations after all.",
+      "There was a new weapon too. A bankruptcy law passed in 2016 meant that the owners of a company that didn't pay could lose it. Indian tycoons had not generally thought of this as one of the risks.",
+      "Not much of the money came back. In the five years to March 2025 the government's banks wrote off loans of ₹{s:OFF5|num1} trillion and recovered ₹{s:BACK5|num1} trillion from loans that had been written off. A good part of the fall in bad loans is simply that they were crossed out."
+     ],
+     "chart": {
+      "title": "Who made money and who didn't",
+      "from": "2009-03",
+      "to": "2020-04",
+      "series": [
+       {
+        "id": "ROAPRIV",
+        "name": "Private banks, profit as % of assets",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "ROAPUB",
+        "name": "Government-owned banks",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-03",
+        "label": "After the review"
+       }
+      ],
+      "caption": "The lines start close together. Orange is sliding for years before the inspectors arrive, which is a hint that something was wrong. The table this comes from stops giving the split after 2020.",
+      "link": [
+       "#in-banking?s=profit",
+       "India banking: profit"
+      ]
+     }
+    },
+    {
+     "title": "Clean",
+     "body": [
+      "By March 2025 bad loans were {v:NPA@2025-03-31|pct1} of the total, and government banks at {v:NPAPUB@2025-03-31|pct1} were not far behind private ones at {v:NPAPRIV@2025-03-31|pct1}. Banks as a whole earned {v:ROA@2025-03-31|pct1} on their assets, more than before the trouble started.",
+      "It had taken ten years. In the meantime a lot of ordinary firms had found it hard to borrow, because their bank was busy. The numbers of 2014 looked much better than those of 2018. They described a much worse banking system."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Leniency spreads to the wrong firms",
+     "body": "The authors study India's special treatment of troubled loans after 2008. Weak banks used it to protect firms that were beyond help, not only those in passing difficulty. In places with many such firms, healthy ones got less credit.",
+     "cite": "Chari, Jain and Kulkarni (2021), *The Unholy Trinity: Regulatory Forbearance, Stressed Banks and Zombie Firms*, NBER Working Paper 28435."
+    },
+    {
+     "title": "Admitting the losses is only half the job",
+     "body": "The review doubled the bad loans that banks declared. The authors find that investors did not then rush to give them new capital. Banks that were short of it lent less and kept some hopeless borrowers going, and growth suffered. Honest accounts need money behind them.",
+     "cite": "Chopra, Subramanian and Tantri (2021), *Bank Cleanups, Capitalization, and Lending: Evidence from India*, Review of Financial Studies."
+    },
+    {
+     "title": "Japan had tried it first",
+     "body": "In the 1990s large Japanese banks kept lending to firms that could not pay. The authors call them zombies. Industries full of them created fewer jobs and became less productive, and healthy firms there invested less, because they had to compete with rivals that did not need to make a profit.",
+     "cite": "Caballero, Hoshi and Kashyap (2008), *Zombie Lending and Depressed Restructuring in Japan*, American Economic Review."
+    }
+   ],
+   "sources": "Bad loans, profits and lending: Reserve Bank of India, at the end of March each year. Bad loans are what the Reserve Bank calls gross non-performing assets. The new capital for government-owned banks, ₹3.19 trillion in the five years to March 2019, is from the Finance Ministry; loans written off and recovered are from its answers to parliament, added up here. One trillion rupees is one lakh crore."
   }
  ]
 }

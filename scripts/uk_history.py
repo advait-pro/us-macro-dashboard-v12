@@ -1,5 +1,5 @@
 """UK case studies: the series that the UK stories quote and draw, in one small file.
-Writes site/data/uk_history.json from uk.json and uk_oilgas.json, so nothing is downloaded here. Run after both (scripts/fetch_data.py does).
+Writes site/data/uk_history.json from uk.json, uk_banking.json and uk_oilgas.json, so nothing is downloaded here. Run after both (scripts/fetch_data.py does).
 
 Daily series are turned into monthly averages, as in history.py. For the weeks around the gilt crisis of 2022 three of them are also kept
 day by day, under a name ending in _D. Gas trade is turned from gigawatt-hours into terawatt-hours; a name ending in _Y is the sum of a full
@@ -21,6 +21,11 @@ FROM_UK = {  # name in uk.json: (title, units, source)
     'CPIY': ('Consumer prices, change over a year', '%', ONS), 'COREY': ('Core consumer prices, change over a year', '%', ONS),
     'GASCPI': ('Price of gas for homes, 2015 = 100', 'index', ONS), 'UNRATE': ('Unemployment rate', '%', ONS),
     'GASWHOLE': ('Wholesale gas, system average price', 'p/kWh', 'National Gas via Office for National Statistics'),
+}
+BANK = {  # name in uk_banking.json: (title, units, divide by)
+    'RSIGHT': ('Interest on easy-access savings', '%', 1), 'RTIMENEW': ('Interest on new fixed-term savings', '%', 1), 'RMORT': ('Average rate on all mortgages', '%', 1),
+    'RMORTNEW': ('Interest on new mortgages', '%', 1),
+    'DHSIGHT': ('Household savings in easy-access accounts', '£ billion', 1000), 'DHTIME': ('Household savings in fixed-term accounts', '£ billion', 1000), 'DHFREE': ('Household money in accounts that pay nothing', '£ billion', 1000),
 }
 DAILY = ('SPOT30', 'SPOT10', 'GBPUSD')
 WINDOW = ('2022-08-01', '2022-12-31')
@@ -54,6 +59,13 @@ def build(offline=False):
     for sid in DAILY:
         title, unit, src = FROM_UK[sid]
         add(f'{sid}_D', [[d, v] for d, v in uk['series'][sid] if WINDOW[0] <= d <= WINDOW[1] and v is not None], f'{title}, day by day in late 2022', unit, src)
+    bank = C.read_json('uk_banking.json')['series']
+    for sid, (title, unit, k) in BANK.items():
+        add(sid, [[d, round(v / k, 4)] for d, v in bank[sid] if v is not None], title, unit, BOE)
+    # what easy-access savers would have earned in a year at Bank Rate, less what they were paid: the balance times the gap between the two rates
+    rate, base = dict(map(tuple, series['RSIGHT'])), dict(map(tuple, series['BANKRATE']))
+    add('SAVERSGAP', [[d, round(v * (base[d] - rate[d]) / 100, 3)] for d, v in series['DHSIGHT'] if d in base and d in rate], 'Bank Rate less the rate paid, on all easy-access savings (calculated)', '£ billion a year', BOE)
+    add('RATEGAP', [[d, round(base[d] - v, 3)] for d, v in series['RSIGHT'] if d in base], 'Bank Rate less the rate on easy-access savings (calculated)', '%', BOE)
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)

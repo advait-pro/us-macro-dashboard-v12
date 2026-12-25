@@ -359,6 +359,201 @@
     }
    ],
    "sources": "Gas trade and output: Department for Energy Security and Net Zero, Energy Trends (yearly figures are the sum of the twelve months); wholesale price: National Gas through the Office for National Statistics; price of gas for homes: Office for National Statistics. The record for ship-borne gas and the ranking of terminals are from the department's Supply of Liquefied Natural Gas in the UK, 2022. The price gap with the continent and the closing of the Rough storage site are from press reports at the time. A terawatt-hour is a billion kilowatt-hours; a typical home uses about 11,500 kilowatt-hours of gas a year."
+  },
+  {
+   "kind": "case",
+   "id": "lazy-savings-2023",
+   "tab": "uk-banking",
+   "kicker": "UK · Banking",
+   "title": "Interest rates went up fourteen times and forgot to tell the savers",
+   "dek": "Between December 2021 and August 2023 the Bank of England raised its rate fourteen times in a row. Borrowers heard about it straight away. People with money in an ordinary savings account heard about it eventually, in small print. The difference was worth billions of pounds a year, and most of them left the money where it was.",
+   "from": "2005-01",
+   "to": "2026-10",
+   "stats": [
+    {
+     "value": "{v:BANKRATE@2023-10|pct2}",
+     "label": "Bank Rate in October 2023, up from {v:BANKRATE@2021-10|pct2} two years before"
+    },
+    {
+     "value": "{v:RSIGHT@2023-10|pct2}",
+     "label": "what easy-access savings paid that month"
+    },
+    {
+     "value": "£{v:SAVERSGAP@2023-10|num0} billion",
+     "label": "a year: the gap between the two, on all the money in those accounts (calculated)"
+    },
+    {
+     "value": "{v:RSIGHT@2007-07|pct2}",
+     "label": "what the same accounts paid in July 2007, when Bank Rate was {v:BANKRATE@2007-07|pct2}"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Fast and slow",
+     "body": [
+      "In October 2021 Bank Rate was {v:BANKRATE@2021-10|pct2} and easy-access savings paid {v:RSIGHT@2021-10|pct2}. Nobody could complain. There was nothing to be had anywhere.",
+      "Then prices took off, and the Bank started to raise rates. By October 2022 Bank Rate had reached {v:BANKRATE@2022-10|pct2}. A new mortgage cost {v:RMORTNEW@2022-10|pct2}. Easy-access savings paid {v:RSIGHT@2022-10|pct2}.",
+      "A year later the scores were {v:BANKRATE@2023-10|pct2} for the Bank, {v:RMORTNEW@2023-10|pct2} for the mortgage and {v:RSIGHT@2023-10|pct2} for the saver. Banks are quick to notice that money costs more, and slow to notice that they are holding yours."
+     ],
+     "chart": {
+      "title": "Up like a rocket, up like a snail",
+      "from": "2021-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "BANKRATE",
+        "name": "Bank Rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "RMORTNEW",
+        "name": "New mortgages",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "RSIGHT",
+        "name": "Easy-access savings",
+        "fmt": "pct1",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-12",
+        "label": "First rise"
+       },
+       {
+        "at": "2023-08",
+        "label": "Last rise"
+       }
+      ],
+      "caption": "Orange keeps up with blue and sometimes gets ahead of it. Green sets off late and stops less than halfway.",
+      "link": [
+       "#uk-banking?s=rates",
+       "UK banking: what banks charge and pay"
+      ]
+     }
+    },
+    {
+     "title": "It had not always been like this",
+     "body": [
+      "In July 2007 Bank Rate was {v:BANKRATE@2007-07|pct2}, a little higher than in 2023. Easy-access accounts paid {v:RSIGHT@2007-07|pct2}. Banks needed the money then, and some were offering silly rates to get it. A few of those turned out to be Icelandic.",
+      "By 2021 they had more than they could use. People had saved through the lockdowns, and the Bank of England had pumped hundreds of billions into the system by buying bonds. A shop with a full warehouse doesn't pay its suppliers extra."
+     ],
+     "chart": {
+      "title": "The same Bank Rate, a different deal",
+      "from": "2005-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "BANKRATE",
+        "name": "Bank Rate",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "RSIGHT",
+        "name": "Easy-access savings",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2007-07",
+        "label": "2007"
+       },
+       {
+        "at": "2023-10",
+        "label": "2023"
+       }
+      ],
+      "caption": "Look at the two peaks of the blue line. They are nearly the same height. The green line under the second one is a good deal lower.",
+      "link": [
+       "#uk-banking?s=rates",
+       "UK banking: what banks charge and pay"
+      ]
+     }
+    },
+    {
+     "title": "People who moved, and people who didn't",
+     "body": [
+      "It was not hard to do better. Lock the money up for a year or two and a bank would pay {v:RTIMENEW@2023-10|pct2}. Some people did. Money in fixed-term accounts went from £{v:DHTIME@2021-12|num0} billion at the end of 2021 to £{v:DHTIME@2023-12|num0} billion at the end of 2023.",
+      "But easy-access accounts still held £{v:DHSIGHT@2023-12|num0} billion, against £{v:DHSIGHT@2021-12|num0} billion before. Another £{v:DHFREE@2023-12|num0} billion sat in accounts that paid nothing at all."
+     ],
+     "quote": "The most profitable customer a bank can have is one who keeps meaning to do something about it.",
+     "chart": {
+      "title": "Where the money sat",
+      "from": "2019-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "DHSIGHT",
+        "name": "Easy-access accounts, £ billion",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "DHTIME",
+        "name": "Fixed-term accounts",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DHFREE",
+        "name": "Accounts that pay nothing",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-12",
+        "label": "First rise"
+       }
+      ],
+      "caption": "Orange nearly doubles. Green dips and carries on. In October 2022 about £50 billion leaves the green line and joins the blue one in a single month, which looks like a change in how accounts are counted and not a decision by savers. Tax-free accounts (ISAs) are counted separately and are not shown.",
+      "link": [
+       "#uk-banking?s=deposits",
+       "UK banking: deposits"
+      ]
+     }
+    },
+    {
+     "title": "The regulator asks",
+     "body": [
+      "In July 2023 members of parliament and the Financial Conduct Authority asked the banks to explain themselves. The authority had looked at the nine biggest. Between January 2022 and May 2023 they had passed on 28% of the rise in Bank Rate to easy-access savers, and 51% to savers who fixed. Smaller banks paid more.",
+      "The banks were told to justify their rates or change them. The average crept from {v:RSIGHT@2023-07|pct2} in July 2023 to {max:RSIGHT@2023-08..2025-12|pct2} in {maxd:RSIGHT@2023-08..2025-12}, and stopped there."
+     ]
+    },
+    {
+     "title": "What it adds up to",
+     "body": [
+      "Suppose every pound in an easy-access account had earned Bank Rate. In October 2023 that would have been worth £{v:SAVERSGAP@2023-10|num0} billion a year more than savers got. Nobody should expect all of it. A bank has to run the branches and the app, and instant access is worth something. But in July 2007 the gap between the two rates was {v:RATEGAP@2007-07|pp1a}. In October 2023 it was {v:RATEGAP@2023-10|pp1a}.",
+      "When Bank Rate came down, the gap narrowed by itself, because savings rates had not much further to fall. By October 2026 Bank Rate was {v:BANKRATE@2026-10|pct2} and easy-access savings paid {v:RSIGHT@2026-10|pct2}. Rates that were slow on the way up were also slow on the way down. Savers may take what comfort they can from that."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Banks use rate rises to widen the gap",
+     "body": "When the central bank raises its rate, banks raise what they pay on deposits by much less, above all where they have few rivals. The authors show that some money then leaves for better places, and that banks which lose it lend less. In this view the gap is a large part of how higher rates slow an economy.",
+     "cite": "Drechsler, Savov and Schnabl (2017), *The Deposits Channel of Monetary Policy*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "Telling people is not enough",
+     "body": "A trial with 124,000 savers at five British firms gave some of them clear information about better accounts, including better ones at their own bank. Moving took about 15 minutes and was worth about £120 a year. Very few moved. Many expected it to be more trouble than it was.",
+     "cite": "Adams, Hunt, Palmer and Zaliauskas (2021), *Testing the Effectiveness of Consumer Financial Disclosure: Experimental Evidence from Savings Accounts*, Journal of Financial Economics."
+    },
+    {
+     "title": "Slow up, quick down is an old habit",
+     "body": "A study of American banks in the 1980s found that they were slow to change what they paid on deposits, and slower to raise it than to cut it. It was most marked where a few banks had most of the market.",
+     "cite": "Hannan and Berger (1991), *The Rigidity of Prices: Evidence from the Banking Industry*, American Economic Review."
+    }
+   ],
+   "sources": "All rates and balances: Bank of England. Savings rates are averages over everything held by households in accounts of that kind; Bank Rate is a monthly average. The gap in pounds is calculated: the balance in easy-access accounts times the difference between Bank Rate and the rate paid. The review of the nine largest savings providers is the Financial Conduct Authority's, published on 31 July 2023."
   }
  ]
 }
