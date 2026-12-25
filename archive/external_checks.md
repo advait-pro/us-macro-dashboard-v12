@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-25T13:57+00:00 UTC. 454 numbers compared: 213 with an independent source, 170 with the publisher's own figure, 71 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-25T15:25+00:00 UTC. 467 numbers compared: 212 with an independent source, 187 with the publisher's own figure, 68 recalculated. 0 outside tolerance, 1 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,7 @@ None.
 
 ## Not run
 
-None.
+- india, owed: TimeoutError: The read operation timed out
 
 ## No outside figure exists
 
@@ -35,6 +35,7 @@ None.
 - Banking: Typical (median) noninterest share by bank size, and any single bank's mix. calculated by this site from each bank's FDIC call report as published
 - Banking: Big-ten and big-five fee shares. shares of banks chosen by this site; each bank's fee total is checked
 - Germany: Shares of electricity by source, and totals over 12 months. sums and shares of Eurostat's monthly figures; the national figures use another definition of output
+- Germany: States: taxes and equalisation per resident, debt against GDP, and shares of jobs. published totals divided by Eurostat's population, output or jobs by this site; the totals themselves are checked
 - Germany: House prices after inflation, hours per person, and output since 2019. one published index divided by another by this site
 - Neutral rate: Each central bank's r*, except the Fed's. read by hand in the bank's own publication, which is the only source; the page links to each one. New Zealand and South Korea were read second hand, and the page says so
 - Neutral rate: Restrictive or accommodative. this site's own comparison of the policy rate, inflation and r*, by the rule printed on the page
@@ -418,6 +419,25 @@ None.
 | Germany | The ten industries add up to the economy | 2015.92 | 2015.9 | €bn | 2003-01-01 | Eurostat, published total | 2 | ok |
 | Germany | New cars by engine add up to all new cars | 2633.595 | 2651.357 | thousand | 2022-01-01 | Eurostat, published total | 2 | ok |
 | Germany | 10-year Bund, monthly average | 2.9267 | 2.8067 | % | 2026-01-01 | OECD via FRED (IRLTLT01DEM156N) | 2 | ok |
+| Germany | GDP of the 16 states adds up to Germany | 2799.2803 | 2799.28 | €bn | 2012-01-01 | Eurostat, published total | 2 | ok |
+| Germany | Population of the 16 states adds up to Germany | 82.1635 | 82.1635 | million | 2000-01-01 | Eurostat, published total | 2 | ok |
+| Germany | Births in the 16 states add up to Germany | 672.624 | 672.724 | thousand | 2006-01-01 | Eurostat, published total | 2 | ok |
+| Germany | Jobs by industry add up, Germany | 39976 | 39976 | thousand | 2000-01-01 | Eurostat, published total | 2 | ok |
+| Germany | Jobs by industry add up, North Rhine-Westphalia | 8672.31 | 8672.28 | thousand | 2007-01-01 | Eurostat, published total | 2 | ok |
+| Germany | Jobs by industry add up, Bavaria | 6398.79 | 6398.77 | thousand | 2004-01-01 | Eurostat, published total | 2 | ok |
+| Germany | Jobs by industry add up, Bremen | 394.54 | 394.52 | thousand | 2000-01-01 | Eurostat, published total | 2 | ok |
+| Germany | Aged 65 and over, Germany | 16.2496 | 16.2 | % | 2000-01-01 | Eurostat, its own published share | 2 | ok |
+| Germany | Aged 65 and over, Saxony-Anhalt | 28.0498 | 28.0 | % | 2024-01-01 | Eurostat, its own published share | 2 | ok |
+| Germany | Aged 65 and over, Hamburg | 18.1526 | 18.2 | % | 2022-01-01 | Eurostat, its own published share | 2 | ok |
+| Germany | Births per 1,000 people | 8.5513 | 8.6 |  | 2004-01-01 | Eurostat, its own published rate | 2 | ok |
+| Germany | East, west and Berlin average to national income per person | 20833.7244 | 20900 | € | 2014-01-01 | Eurostat, national figure | 2 | ok |
+| Germany | East, west and Berlin average to national unemployment | 3.1682 | 3.1 | % | 2019-01-01 | Eurostat, national figure | 2 | ok |
+| Germany | East, west and Berlin average to national GDP per person | 28133.6099 | 28200 | € | 2004-01-01 | Eurostat, national figure | 2 | ok |
+| Germany | State budgets: revenue less spending | 19.867 | 19.868 | €bn | 2018-01-01 | Bundesbank, its own published balance | 2 | ok |
+| Germany | Equalisation: paid in equals paid out | 8.3224 | 8.3227 | €bn | 2008-01-01 | Federal Statistical Office, the other side of the same payments | 2 | ok |
+| Germany | Debt per resident, Bavaria | 2612.0 | 2591.8919 | € | 2016-04-01 | Total debt divided by Eurostat's population | 2 | ok |
+| Germany | Debt per resident, Bremen | 32984.0 | 32596.2153 | € | 2016-01-01 | Total debt divided by Eurostat's population | 2 | ok |
+| Germany | Debt per resident, North Rhine-Westphalia | 13285.0 | 13148.9065 | € | 2016-10-01 | Total debt divided by Eurostat's population | 2 | ok |
 | India | Net profit of banks, by year | -324.38 | -324.38 | ₹bn | 2018-03-31 | Reserve Bank of India, its summary table | 1 | ok |
 | India | Net profit, sum of the types of bank | 109.1 | 109.11 | ₹bn | 2020-03-31 | Reserve Bank of India, its total for all banks | 1 | ok |
 | India | Bank income less interest, costs and provisions | 4011.79 | 4011.8 | ₹bn | 2025-03-31 | recomputed from the income and spending lines | 3 | ok |
@@ -503,12 +523,6 @@ None.
 | India | External debt by currency adds up | 100.1 | 100 | % | 2022 | total of the same table | 3 | ok |
 | India | External debt, % of GDP, March 2024 | 19.051 | 18.7 | pts | 2024-03 | Economic Survey 2023-24 | 2 | ok |
 | India | External debt, % of GDP, average of March 2016 to 2025 | 20.5976 | 20.2 | pts | 2025-03 | Economic Survey 2025-26 | 2 | ok |
-| India | External debt | 446.178 | 427.3416 | $bn | 2014 | World Bank debt statistics, the December before | 1 | ok |
-| India | All governments: day-to-day, investment and lending add up to spending | 30.0 | 30.1 | pts | 2021-22 | total row of the same table | 3 | ok |
-| India | Deficit of all governments together, % of GDP | 5.8 | 5.8 | pts | 2018-19 | Reserve Bank Handbook | 2 | ok |
-| India | Bank deposits, states add up to India | 114298.52 | 114344.51 | ₹bn | 2018 | total row of the same table | 3 | ok |
-| India | Bank loans, states add up to India | 122544.72 | 122587.48 | ₹bn | 2022 | total row of the same table | 3 | ok |
-| India | Bank loans over deposits, by state | 0.0753 | 0 | pts | 2017 | Reserve Bank Handbook on Indian States | 2 | ok |
 | India | Reservoirs, share of capacity filled, 2016-10 | 71.67 | 74 | pts | 2016-10-01 | Central Water Commission bulletin, 29 September 2016 | 2 | ok |
 | India | Reservoirs, share of capacity filled, 2020-10 | 88.51 | 86 | pts | 2020-10-01 | Central Water Commission bulletin, 24 September 2020 | 2 | ok |
 | India | Reservoirs, share of capacity filled, 2024-06 | 23.46 | 22 | pts | 2024-06-01 | Central Water Commission bulletin, 13 June 2024 | 2 | ok |
