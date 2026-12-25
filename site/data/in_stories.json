@@ -1201,6 +1201,169 @@
     }
    ],
    "sources": "Trade by country: CEPII's BACI database, built from the United Nations' customs records, by calendar year. Prices are calculated as value over weight at 7.33 barrels a tonne. They leave out shipping and insurance, and oil comes in better and worse grades, so the gap is a guide and not an exact discount. Sanctions, tariffs and the price cap are from official announcements and press reports."
+  },
+  {
+   "kind": "case",
+   "id": "kerala-wage",
+   "tab": "in-states",
+   "kicker": "India · States",
+   "title": "The same day's work pays more than twice as much in Kerala as in Bihar",
+   "dek": "In 2024-25 a man labouring on a building site in a Kerala village earned ₹{v:WAGE_KL@2024-10|num0} a day. In a village in Bihar he earned ₹{v:WAGE_BR@2024-10|num0}. It is one country with one currency and a railway. The puzzle is why everybody isn't on the train.",
+   "from": "2011-04",
+   "to": "2024-12",
+   "stats": [
+    {
+     "value": "₹{v:WAGE_KL@2024-10|num0} against ₹{v:WAGE_BR@2024-10|num0}",
+     "label": "a day's pay for a building worker in a village, Kerala and Bihar, 2024-25"
+    },
+    {
+     "value": "{v:INCGAP@2011-10|num1} to {v:INCGAP@2024-10|num1} times",
+     "label": "output per person in Karnataka over Bihar, 2011-12 and 2024-25 (calculated)"
+    },
+    {
+     "value": "{v:POP_BR@2024-10|num0} million",
+     "label": "people in Bihar"
+    },
+    {
+     "value": "{v:POP_KL@2024-10|num0} million",
+     "label": "people in Kerala"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Two villages",
+     "body": [
+      "The Reserve Bank publishes what a labourer is paid for a day's work in the villages of each large state. The job hardly varies. It is carrying bricks. The pay does. In 2024-25 it was ₹{v:WAGE_KL@2024-10|num0} in Kerala, ₹{v:WAGE_TN@2024-10|num0} in Tamil Nadu, ₹{v:WAGE_BR@2024-10|num0} in Bihar and ₹{v:WAGE_MP@2024-10|num0} in Madhya Pradesh. Farm work shows the same pattern a little lower down.",
+      "Living in Kerala costs more, so the true gap is smaller than it looks. It is still large enough to be worth a long train ride."
+     ],
+     "chart": {
+      "title": "A day on a building site",
+      "from": "2014-04",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "WAGE_KL",
+        "name": "Kerala, ₹ a day",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "WAGE_TN",
+        "name": "Tamil Nadu",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "WAGE_IN",
+        "name": "India",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "WAGE_BR",
+        "name": "Bihar",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [],
+      "caption": "Kerala is in a class of its own. Bihar follows the national average at a respectful distance.",
+      "link": [
+       "#in-states",
+       "India: states"
+      ]
+     }
+    },
+    {
+     "title": "The gap that grew",
+     "body": [
+      "Textbooks say that this shouldn't last. Workers go where the pay is, employers go where the workers are cheap, and the two ends meet somewhere in the middle. It happened between the American states and between the regions of Europe, though slowly.",
+      "In India it has gone the other way. In 2011-12 Karnataka produced ₹{v:INC_KA@2011-10|num0},000 a head and Bihar ₹{v:INC_BR@2011-10|num0},000. Thirteen years on, in the same prices, it was ₹{v:INC_KA@2024-10|num0},000 and ₹{v:INC_BR@2024-10|num0},000. Bihar had grown by {pch:INC_BR@2011-10..2024-10|pct0}, which many countries would be glad of. Karnataka, which has Bengaluru, had grown by {pch:INC_KA@2011-10..2024-10|pct0}."
+     ],
+     "chart": {
+      "title": "Output per person, state by state",
+      "from": "2011-04",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "INC_KA",
+        "name": "Karnataka, ₹ thousand in 2011-12 prices",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "INC_TN",
+        "name": "Tamil Nadu",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "INC_KL",
+        "name": "Kerala",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "INC_BR",
+        "name": "Bihar",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Lockdown"
+       }
+      ],
+      "caption": "The southern states started well ahead and pulled further away.",
+      "link": [
+       "#in-states",
+       "India: states"
+      ]
+     }
+    },
+    {
+     "title": "The people who do go",
+     "body": [
+      "Plenty of people move. The government's Economic Survey once counted railway tickets and put the number who cross a state border for work at close to nine million a year, which was more than anybody had supposed. Some researchers thought it was too many. A study backed by Kerala's planning board counted about 3.1 million workers from other states there, or a quarter of its workforce.",
+      "You can perhaps see them in the wages. Between 2014-15 and 2024-25 the building worker's pay went up by {pch:WAGE_BR@2014-10..2024-10|pct0} in Bihar and {pch:WAGE_KL@2014-10..2024-10|pct0} in Kerala. The second figure is less than prices rose. The gap was once well over three to one. The textbook is not entirely wrong. It is only in no hurry."
+     ]
+    },
+    {
+     "title": "The people who don't",
+     "body": [
+      "Most men who could go don't, or go for a season and come home. Pay is only part of what a village provides. If the roof falls in or a child is ill, the money comes from relatives and people of the same caste, who will want the favour returned one day. It is an insurance company without an office. It is also hard to claim on from a thousand miles away.",
+      "The state doesn't travel well either. Subsidised grain, places at state colleges and state jobs have mostly been for people who belong to that state. The ration card was fixed in 2022, when the last state joined a scheme that lets it be used anywhere in the country. The rest still stops at the border."
+     ],
+     "quote": "A man in Bihar doesn't compare ₹{v:WAGE_BR@2024-10|num0} with ₹{v:WAGE_KL@2024-10|num0}. He compares a poor wage among people who know him with a better one among people who don't."
+    },
+    {
+     "title": "Whose problem it is",
+     "body": [
+      "Kerala needs the workers, because its own young people have few children and many jobs in the Gulf. Bihar has {v:POP_BR@2024-10|num0} million people and not enough for them to do. On paper the two were made for each other. In practice one speaks Malayalam and the other speaks Hindi, and it takes about two days to get from one to the other.",
+      "The alternative is for the work to go to Bihar. That has been the plan for some time."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Insurance you can't take with you",
+     "body": "The authors ask why so few men leave Indian villages when city wages are so much higher. Their answer is the caste network that lends and gives in bad times. A family that sends a man away risks losing its place in it. Better insurance from elsewhere would let more people go.",
+     "cite": "Munshi and Rosenzweig (2016), *Networks and Misallocation: Insurance, Migration, and the Rural-Urban Wage Gap*, American Economic Review."
+    },
+    {
+     "title": "An invisible border",
+     "body": "Take two neighbouring districts. If they are in the same state, at least half as many people again move between them as when a state border runs down the middle, even where the language is the same. Benefits that stop at the border are the likeliest reason.",
+     "cite": "Kone, Liu, Mattoo, Özden and Sharma (2018), *Internal Borders and Migration in India*, Journal of Economic Geography."
+    },
+    {
+     "title": "Thirty-five per cent less, and home for supper",
+     "body": "Villagers who used to leave for the season were offered public work near home that paid 35% less than they could earn away. Many took it. The authors conclude that the main cost of going isn't the fare. It is the rough living and being away.",
+     "cite": "Imbert and Papp (2020), *Costs and Benefits of Rural-Urban Migration: Evidence from India*, Journal of Development Economics."
+    }
+   ],
+   "sources": "Wages, population and output per person: Reserve Bank of India, Handbook of Statistics on Indian States. Years run from April to March and each is drawn at its middle. Wages are averages for men in villages and are not adjusted for the cost of living. Output per person is net state domestic product in 2011-12 prices. The number of people crossing state borders is from the Economic Survey of 2016-17, and the number in Kerala from a study sponsored by its State Planning Board, as reported in the press."
   }
  ]
 }

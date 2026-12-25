@@ -1189,6 +1189,184 @@
     }
    ],
    "sources": "Reserves, loans to banks and bonds held: Bank of England, monthly averages of its weekly figures. Bonds are counted at the price the Bank paid. The two kinds of loan are added up here. The profits sent to the Treasury up to the third quarter of 2022 and the payment for 2026-27 are estimates published by the Institute for Fiscal Studies."
+  },
+  {
+   "kind": "case",
+   "id": "london-stands-still",
+   "tab": "uk-regions",
+   "kicker": "UK · Nations and regions",
+   "title": "London house prices went up for so long that people forgot they could stop",
+   "dek": "Between January 2011 and July 2016 the average London home gained {pch:HP_LON@2011-01..2016-07|pct0}. In the ten years after that it gained {pch:HP_LON@2016-07..2026-10|pct0}. Everywhere else carried on. The rest of the country has been catching up with London, though perhaps not in the way that ministers had in mind.",
+   "from": "2011-01",
+   "to": "2026-10",
+   "stats": [
+    {
+     "value": "{pch:HP_LON@2011-01..2016-07|spct0}, then {pch:HP_LON@2016-07..2026-10|spct0}",
+     "label": "London house prices, January 2011 to July 2016 and July 2016 to October 2026"
+    },
+    {
+     "value": "{pch:HP_NE@2011-01..2016-07|spct0}, then {pch:HP_NE@2016-07..2026-10|spct0}",
+     "label": "the same for the North East of England"
+    },
+    {
+     "value": "{pch:HPREAL_LON@2016-07..2026-10|spct0}",
+     "label": "London prices since July 2016 after inflation (calculated)"
+    },
+    {
+     "value": "{v:HPRATIO@2016-07|num1} to {v:HPRATIO@2026-10|num1}",
+     "label": "North East homes that one London home would buy, 2016 and 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "One flat, four houses",
+     "body": [
+      "At the start of 2011 the average home in London cost £{v:HP_LON@2011-01|num0},000. By July 2016 it cost £{v:HP_LON@2016-07|num0},000. In a good year an owner could make more by sleeping in the house than by going out to work from it.",
+      "The North East had a different experience. Prices there rose from £{v:HP_NE@2011-01|num0},000 to £{v:HP_NE@2016-07|num0},000 in the same five and a half years, which was less than nothing once inflation had been taken off. In the summer of 2016 one average London home would have paid for {v:HPRATIO@2016-07|num1} in the North East."
+     ],
+     "chart": {
+      "title": "London, and everybody else",
+      "from": "2011-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "HP_LON",
+        "name": "London, £ thousand",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "HP_UK",
+        "name": "UK average",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "HP_NE",
+        "name": "North East of England",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-06",
+        "label": "Referendum"
+       }
+      ],
+      "caption": "London climbs steeply, then wanders about. The North East does nothing much for years and then gets going.",
+      "link": [
+       "#uk-regions",
+       "UK: nations and regions"
+      ]
+     }
+    },
+    {
+     "title": "Why it went up",
+     "body": [
+      "There were several reasons and they all pushed the same way. Interest rates were close to nothing, so a large loan cost little to carry. The jobs were in London. Money from abroad arrived whenever something alarming happened abroad, which was often. And hardly anything could be built to meet all this, because the people who already had houses in London took a close interest in planning applications.",
+      "When a place can't add homes, extra demand goes into the price. That works splendidly on the way up. It also means that when the demand eases there is nothing underneath."
+     ]
+    },
+    {
+     "title": "Why it stopped",
+     "body": [
+      "Nobody rang a bell. In 2014 the Bank of England limited how many large mortgages, measured against the borrower's income, a lender could hand out. That mattered little in Sunderland. In December of that year the government cut stamp duty for most buyers and raised it for homes above £937,500, most of which are in London and around it. The tax on a £3 million house went from £210,000 to £273,750. In April 2016 it added 3% for anyone buying a second home, which made it £363,750. From 2017 landlords began to lose their tax relief on mortgage interest.",
+      "Then in June 2016 the country voted to leave the European Union. It is tempting to give that the credit, because the date fits so neatly. But the taxes had come first, and so had the arithmetic. Buyers had run out of income to borrow against."
+     ],
+     "quote": "Prices in London did not crash. They stood still while everything else got more expensive, which comes to much the same and is less embarrassing."
+    },
+    {
+     "title": "The slow crash",
+     "body": [
+      "London prices did reach a new high of £{v:HP_LON@2022-08|num0},000 in August 2022. Within weeks mortgage rates had jumped. The bigger the loan, the more that hurts, and the biggest loans are in London. In October 2026 the average was £{v:HP_LON@2026-10|num0},000, which was {pch:HP_LON@2025-10..2026-10|pct1a} less than a year before.",
+      "Adjusted for inflation it looks worse. In today's money the average London home was worth £{v:HPREAL_LON@2016-07|num0},000 in July 2016 and has lost {pch:HPREAL_LON@2016-07..2026-10|pct0a} of that. Had it happened in a single year there would have been an inquiry."
+     ],
+     "chart": {
+      "title": "The same prices in today's money",
+      "from": "2011-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "HPREAL_LON",
+        "name": "London, £ thousand in October 2026 money",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "HPREAL_UK",
+        "name": "UK average",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-06",
+        "label": "Referendum"
+       },
+       {
+        "at": "2022-09",
+        "label": "Rates jump"
+       }
+      ],
+      "caption": "After inflation London is most of the way back to where it was at the start of 2011. The UK as a whole is about a tenth up.",
+      "link": [
+       "#uk-regions",
+       "UK: nations and regions"
+      ]
+     }
+    },
+    {
+     "title": "Where everyone went",
+     "body": [
+      "More people leave London for the rest of the country every year than come the other way. In the year to June 2012 the difference was {v:LONLEFT@2012-06|num0},000. In 2016 it was {v:LONLEFT@2016-06|num0},000, in the pandemic year to June 2021 it was {v:LONLEFT@2021-06|num0},000, and it has stayed above 120,000 since. Many of them had sold something in London, and brought the money.",
+      "Meanwhile prices have risen by {pch:HP_NW@2016-07..2026-10|pct0} in the North West since July 2016 and by {pch:HP_NI@2016-07..2026-10|pct0} in Northern Ireland, which had been getting over a crash of its own. One London home now buys {v:HPRATIO@2026-10|num1} in the North East. That is still a great many. But a Londoner who bought in 2016 and an owner in Durham have had very different decades, and for once it was the one in Durham who came out ahead."
+     ],
+     "chart": {
+      "title": "Net departures from London",
+      "from": "2012-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "LONLEFT",
+        "name": "People leaving for the rest of the UK, less those arriving, thousand a year",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Lockdown"
+       }
+      ],
+      "caption": "The figure doubled between 2012 and 2016 as London grew dearer. People moving in from abroad are not counted here.",
+      "link": [
+       "#uk-regions",
+       "UK: nations and regions"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It is the planning, mostly",
+     "body": "The authors compare hundreds of English local authorities over 35 years. Where planning is tight, prices react much more strongly when local earnings rise, and more so in booms than in slumps.",
+     "cite": "Hilber and Vermeulen (2016), *The Impact of Supply Constraints on House Prices in England*, Economic Journal."
+    },
+    {
+     "title": "Other people's troubles",
+     "body": "When politics turns dangerous somewhere in the world, house prices rise in the parts of London where people from that place already live. The authors traced this ward by ward. The effect lasts, and some of it is people looking for somewhere safe for themselves as well as their money.",
+     "cite": "Badarinza and Ramadorai (2018), *Home Away from Home? Foreign Demand and London House Prices*, Journal of Financial Economics."
+    },
+    {
+     "title": "Cheap money, dear houses",
+     "body": "Two economists worked out how much of the rise in British house prices since the 1980s came from falling interest rates after inflation. A great deal of it did. They reckon that a lasting rise of one percentage point could in time take just under a fifth off prices in real terms.",
+     "cite": "Miles and Monro (2021), *UK House Prices and Three Decades of Decline in the Risk-free Real Interest Rate*, Economic Policy."
+    }
+   ],
+   "sources": "Average prices: HM Land Registry's UK House Price Index. The latest months are often revised. Prices after inflation are calculated here with the consumer prices index. Moves within the UK: Office for National Statistics, years to June. Stamp duty on a £3 million home is worked out from the published rates."
   }
  ]
 }

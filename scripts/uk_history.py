@@ -117,6 +117,17 @@ def build(offline=False):
         add(new, [[d, round(v / 1000, 3)] for d, v in monthly({dt.date.fromisoformat(d): v for d, v in uk['series'][sid] if v is not None})], title, '£ billion', BOE)
     six = dict(map(tuple, series['ILTR']))
     add('BANKLOANS', [[d, round(v + six[d], 3)] for d, v in series['STREPO'] if d in six], 'Lent to banks in the regular weekly auctions, both kinds (added up)', '£ billion', BOE)
+    # average house prices by nation and region, in thousands of pounds, and London's in the money of the newest month
+    homes, cpi = uk['hpi']['price'], dict(map(tuple, uk['series']['CPI']))
+    for c, name in (('UK', 'the UK'), ('LON', 'London'), ('NE', 'the North East'), ('NW', 'the North West'), ('NI', 'Northern Ireland')):
+        add(f'HP_{c}', [[d, round(v / 1000, 3)] for d, v in homes[c]], f'Average house price, {name}', '£ thousand', 'HM Land Registry')
+    newest = max(d for d, _ in homes['LON'] if d in cpi)
+    for c, name in (('LON', 'London'), ('UK', 'the UK')):
+        add(f'HPREAL_{c}', [[d, round(v / 1000 * cpi[newest] / cpi[d], 3)] for d, v in homes[c] if d in cpi], f'Average house price after inflation, {name} (calculated, in the money of the newest month)', '£ thousand', f'HM Land Registry; {ONS}')
+    north = dict(map(tuple, homes['NE']))
+    add('HPRATIO', [[d, round(v / north[d], 3)] for d, v in homes['LON'] if d in north], 'Average price in London over the average price in the North East (calculated)', 'times', 'HM Land Registry')
+    moves = C.read_json('uk_regions.json')['flows']['LON']['internal_net']
+    add('LONLEFT', [[f'{y}-06-01', round(-v / 1000, 2)] for y, v in sorted(moves.items()) if v is not None], 'People who left London for the rest of the UK, less those who came, year to June', 'thousand', ONS)
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)

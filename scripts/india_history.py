@@ -71,6 +71,21 @@ def build(offline=False):
     series['EUFUEL'] = [[f'{y}-07-01', round(sum(t for c, t, _ in w['by'] if c in EU), 3)] for y, w in sorted(oil['fuelout'].items())]
     meta['EUFUEL'] = {'t': 'Fuel sold to the European Union and Britain', 'u': 'million tonnes', 's': CEPII}
     series['CRUDEPX'], meta['CRUDEPX'] = [[d, round(v, 2)] for d, v in C.read_json('in_gov.json')['series']['CRUDEPX']], {'t': 'Average price paid for a barrel of imported crude (calculated)', 'u': '$', 's': 'Ministry of Petroleum and Natural Gas'}
+    # income and wages by state; both in the money of the time unless the name says otherwise
+    HB = "Reserve Bank of India, Handbook of Statistics on Indian States"
+    T = states['t']
+    for c in ('BR', 'UP', 'KA', 'KL', 'TN'):
+        name = states['names'][c]
+        series[f'INC_{c}'] = [[f'{y[:4]}-10-01', round(v / 1000, 3)] for y, v in sorted(T['percapitareal'][c].items()) if v is not None]
+        meta[f'INC_{c}'] = {'t': f'Output per person in {name}, in 2011-12 prices', 'u': '₹ thousand', 's': HB}
+        series[f'POP_{c}'] = [[f'{y[:4]}-10-01', round(v, 3)] for y, v in sorted(T['pop'][c].items()) if v is not None]
+        meta[f'POP_{c}'] = {'t': f'Population of {name}', 'u': 'million', 's': HB}
+    for c in ('IN', 'BR', 'UP', 'KL', 'TN', 'MP'):
+        for k, sid, job in (('wageconstr', 'WAGE', 'building worker'), ('wagefarm', 'FARMWAGE', 'farm worker')):
+            series[f'{sid}_{c}'] = [[f'{y[:4]}-10-01', v] for y, v in sorted(T[k][c].items()) if v is not None]
+            meta[f'{sid}_{c}'] = {'t': f"Daily wage of a male {job} in a village, {states['names'][c]}", 'u': '₹ a day', 's': HB}
+    rich, poor = dict(map(tuple, series['INC_KA'])), dict(map(tuple, series['INC_BR']))
+    series['INCGAP'], meta['INCGAP'] = [[d, round(v / poor[d], 3)] for d, v in sorted(rich.items()) if d in poor], {'t': 'Output per person in Karnataka over that in Bihar (calculated)', 'u': 'times', 's': HB}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):
