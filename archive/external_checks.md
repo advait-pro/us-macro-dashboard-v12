@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-25T20:00+00:00 UTC. 473 numbers compared: 213 with an independent source, 189 with the publisher's own figure, 71 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-25T20:29+00:00 UTC. 473 numbers compared: 213 with an independent source, 189 with the publisher's own figure, 71 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
