@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-25T15:25+00:00 UTC. 467 numbers compared: 212 with an independent source, 187 with the publisher's own figure, 68 recalculated. 0 outside tolerance, 1 not run.
+Run 2026-12-25T20:00+00:00 UTC. 473 numbers compared: 213 with an independent source, 189 with the publisher's own figure, 71 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,7 @@ None.
 
 ## Not run
 
-- india, owed: TimeoutError: The read operation timed out
+None.
 
 ## No outside figure exists
 
@@ -523,6 +523,12 @@ None.
 | India | External debt by currency adds up | 100.1 | 100 | % | 2022 | total of the same table | 3 | ok |
 | India | External debt, % of GDP, March 2024 | 19.051 | 18.7 | pts | 2024-03 | Economic Survey 2023-24 | 2 | ok |
 | India | External debt, % of GDP, average of March 2016 to 2025 | 20.5976 | 20.2 | pts | 2025-03 | Economic Survey 2025-26 | 2 | ok |
+| India | External debt | 446.178 | 427.3416 | $bn | 2014 | World Bank debt statistics, the December before | 1 | ok |
+| India | All governments: day-to-day, investment and lending add up to spending | 30.0 | 30.1 | pts | 2021-22 | total row of the same table | 3 | ok |
+| India | Deficit of all governments together, % of GDP | 5.8 | 5.8 | pts | 2018-19 | Reserve Bank Handbook | 2 | ok |
+| India | Bank deposits, states add up to India | 114298.52 | 114344.51 | ₹bn | 2018 | total row of the same table | 3 | ok |
+| India | Bank loans, states add up to India | 122544.72 | 122587.48 | ₹bn | 2022 | total row of the same table | 3 | ok |
+| India | Bank loans over deposits, by state | 0.0753 | 0 | pts | 2017 | Reserve Bank Handbook on Indian States | 2 | ok |
 | India | Reservoirs, share of capacity filled, 2016-10 | 71.67 | 74 | pts | 2016-10-01 | Central Water Commission bulletin, 29 September 2016 | 2 | ok |
 | India | Reservoirs, share of capacity filled, 2020-10 | 88.51 | 86 | pts | 2020-10-01 | Central Water Commission bulletin, 24 September 2020 | 2 | ok |
 | India | Reservoirs, share of capacity filled, 2024-06 | 23.46 | 22 | pts | 2024-06-01 | Central Water Commission bulletin, 13 June 2024 | 2 | ok |

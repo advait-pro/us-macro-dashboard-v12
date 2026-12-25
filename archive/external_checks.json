@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-25T15:25+00:00",
+"generated": "2026-12-25T20:00+00:00",
 "counts": {
-"checked": 467,
-"independent": 212,
-"published": 187,
-"recalculated": 68,
+"checked": 473,
+"independent": 213,
+"published": 189,
+"recalculated": 71,
 "review": 0,
-"not_run": 1
+"not_run": 0
 },
 "checks": [
 {
@@ -6421,6 +6421,90 @@
 },
 {
 "area": "India",
+"name": "External debt",
+"ours": 446.178,
+"theirs": 427.3416,
+"gap": 18.8364,
+"tol": 34.1873,
+"source": "World Bank debt statistics, the December before",
+"level": 1,
+"status": "ok",
+"asof": "2014",
+"unit": "$bn",
+"note": "worst of 12 dates to 2025"
+},
+{
+"area": "India",
+"name": "All governments: day-to-day, investment and lending add up to spending",
+"ours": 30.0,
+"theirs": 30.1,
+"gap": -0.1,
+"tol": 0.21,
+"source": "total row of the same table",
+"level": 3,
+"status": "ok",
+"asof": "2021-22",
+"unit": "pts",
+"note": "worst of 13 dates to 2025-26"
+},
+{
+"area": "India",
+"name": "Deficit of all governments together, % of GDP",
+"ours": 5.8,
+"theirs": 5.8,
+"gap": 0.0,
+"tol": 0.25,
+"source": "Reserve Bank Handbook",
+"level": 2,
+"status": "ok",
+"asof": "2018-19",
+"unit": "pts",
+"note": "worst of 8 dates to 2025-26"
+},
+{
+"area": "India",
+"name": "Bank deposits, states add up to India",
+"ours": 114298.52,
+"theirs": 114344.51,
+"gap": -45.99,
+"tol": 114.3445,
+"source": "total row of the same table",
+"level": 3,
+"status": "ok",
+"asof": "2018",
+"unit": "₹bn",
+"note": "worst of 9 dates to 2025"
+},
+{
+"area": "India",
+"name": "Bank loans, states add up to India",
+"ours": 122544.72,
+"theirs": 122587.48,
+"gap": -42.76,
+"tol": 122.5875,
+"source": "total row of the same table",
+"level": 3,
+"status": "ok",
+"asof": "2022",
+"unit": "₹bn",
+"note": "worst of 9 dates to 2025"
+},
+{
+"area": "India",
+"name": "Bank loans over deposits, by state",
+"ours": 0.0753,
+"theirs": 0,
+"gap": 0.0753,
+"tol": 0.15,
+"source": "Reserve Bank Handbook on Indian States",
+"level": 2,
+"status": "ok",
+"asof": "2017",
+"unit": "pts",
+"note": "largest gap over 285 state-years"
+},
+{
+"area": "India",
 "name": "Reservoirs, share of capacity filled, 2016-10",
 "ours": 71.67,
 "theirs": 74,
@@ -6560,13 +6644,7 @@
 "note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
 }
 ],
-"not_run": [
-[
-"india",
-"owed",
-"TimeoutError: The read operation timed out"
-]
-],
+"not_run": [],
 "uncovered": [
 [
 "India",
