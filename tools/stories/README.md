@@ -112,4 +112,5 @@ daily figure differs (the April 2020 negative oil price was a daily settlement).
 The UK's stories are in `site/data/uk_stories.json` and quote `site/data/uk_history.json`, which `scripts/uk_history.py`
 builds from the UK pages' own files. The tab is the page's name in the address (`uk-rates`). Check them with
 `python3 tools/stories/check.py uk`. Money is written with the pound sign outside the placeholder (`£{v:...|num1}`).
+India's are `in_stories.json` and `in_history.json` (`scripts/india_history.py`), checked with `check.py in`.
 A placeholder or a chart can name a single day (`@2022-09-27`), for a series kept day by day (`..._D`).

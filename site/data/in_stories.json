@@ -1,0 +1,348 @@
+{
+ "stories": [
+  {
+   "kind": "case",
+   "id": "demonetisation-2016",
+   "tab": "in-liquidity",
+   "kicker": "India · Liquidity",
+   "title": "India abolished most of its cash, and then printed it again",
+   "dek": "At eight in the evening on 8 November 2016 the prime minister went on television to say that most of the money in the country would stop being money at midnight. The idea was to catch people with sacks of undeclared cash. Nearly all of the cash came back to the banks. The sacks, presumably, were reused.",
+   "from": "2010-03",
+   "to": "2026-09",
+   "stats": [
+    {
+     "value": "{pch:CURRENCY@2016-03-31..2017-03-31|spct0}",
+     "label": "cash in circulation, March 2016 to March 2017"
+    },
+    {
+     "value": "{v:CASHGDP@2016-03-31|pct1} to {v:CASHGDP@2017-03-31|pct1}",
+     "label": "cash as a share of GDP, the same two dates"
+    },
+    {
+     "value": "{min:IIPBIKEY@2016-11..2017-03|pct0}",
+     "label": "output of motorbikes and other non-car vehicles in {mind:IIPBIKEY@2016-11..2017-03}, against a year before"
+    },
+    {
+     "value": "{v:CASHGDP@2026-03-31|pct1}",
+     "label": "cash as a share of GDP in March 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Four hours' notice",
+     "body": [
+      "India had two large notes, for ₹500 and ₹1,000. The larger one was worth about fifteen dollars. Together they were 86% of all the cash in circulation. Narendra Modi announced that after midnight they could be paid into a bank but not spent.",
+      "There were three reasons. People who hid income from the tax office were thought to keep it in big notes. Some of the notes were forged. And a country that paid by card and phone would be easier to tax. If the hidden money could not be explained to a bank clerk, its owners would have to burn it."
+     ]
+    },
+    {
+     "title": "The queue",
+     "body": [
+      "The weak point was the replacement. It had been kept secret, so too little of it had been printed. The new ₹2,000 note was a different size and did not fit the cash machines, which had to be adjusted one at a time. For weeks a person could take ₹2,500 a day from a machine that had been adjusted, if it had anything in it.",
+      "At the end of March 2016 there was ₹{v:CURRENCY@2016-03-31|num1} trillion of cash in circulation. A year later, after months of printing, there was ₹{v:CURRENCY@2017-03-31|num1} trillion. In all the years since 1990 it is the only time that the figure has gone down."
+     ],
+     "chart": {
+      "title": "Cash, with a bite taken out",
+      "from": "2008-03",
+      "to": "2026-04",
+      "series": [
+       {
+        "id": "CURRENCY",
+        "name": "Cash in circulation at the end of March, ₹ trillion",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2017-03",
+        "label": "After the ban"
+       }
+      ],
+      "caption": "One dip, then two years to get back on the old path. The line today shows no sign that anything happened.",
+      "link": [
+       "#in-economy?s=payments",
+       "India economy: digital payments"
+      ]
+     }
+    },
+    {
+     "title": "What people stopped buying",
+     "body": [
+      "Most Indians were paid in cash and paid in cash. A motorbike was often bought with a bundle of it. In December 2016 the output of two-wheelers and other vehicles that are not cars was {min:IIPBIKEY@2016-11..2017-03|pct0a} lower than a year before. It was still falling in February.",
+      "The economy as a whole slowed from {v:GDPY@2016-07|pct1} in the summer of 2016 to {v:GDPY@2017-01|pct1} in the first quarter of 2017 and {v:GDPY@2017-07|pct1} by the third. Not all of that was the ban, because a new national sales tax arrived in July 2017. The figures also probably missed part of the damage. Small businesses that deal in cash are the ones that statisticians find hardest to count."
+     ],
+     "chart": {
+      "title": "Motorbikes are a cash business",
+      "from": "2015-01",
+      "to": "2018-12",
+      "series": [
+       {
+        "id": "IIPBIKEY",
+        "name": "Output of two-wheelers and other vehicles that are not cars, change over a year",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "IIPY",
+        "name": "All industrial output",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-11",
+        "label": "Notes banned"
+       }
+      ],
+      "caption": "Blue hardly moves. Orange drops below zero for three months. The cost fell on whatever people bought with notes.",
+      "link": [
+       "#in-economy?s=autos",
+       "India economy: autos"
+      ]
+     }
+    },
+    {
+     "title": "The cash comes back",
+     "body": [
+      "The plan needed some of the money not to return. In August 2018 the Reserve Bank finished counting. Of ₹15.41 trillion in old notes, ₹15.31 trillion had been handed in, which is 99.3%. Either there had been very little hidden cash, or its owners knew somebody with a bank account.",
+      "The banks were stuffed. Deposits grew {pch:BKDEPY@2016-03-31..2017-03-31|pct0} in the year to March 2017 and loans grew {pch:BKLOANY@2016-03-31..2017-03-31|pct0}."
+     ],
+     "quote": "A tax dodge kept in banknotes turned out to be easy to turn into a deposit. It mostly took patience and a cousin."
+    },
+    {
+     "title": "The phone",
+     "body": [
+      "One thing did change. Shopkeepers who had never taken anything but notes put a printed square by the till, and customers paid by phone. The national payment system, UPI, had opened a few months before the ban. Nobody could have planned the timing better, and there is not much evidence that anybody had. In September 2026 it handled ₹{v:UPIV@2026-09|num1} trillion, against ₹{v:UPIV@2019-11|num1} trillion in November 2019, when the figures here begin.",
+      "But phones did not replace notes. India had ₹{v:CURRENCY@2026-03-31|num1} trillion of cash in March 2026, more than twice as much as on the evening of the speech. As a share of the economy it was {v:CASHGDP@2026-03-31|pct1}. Ten years earlier it had been {v:CASHGDP@2016-03-31|pct1}."
+     ],
+     "chart": {
+      "title": "Back where it started",
+      "from": "2012-03",
+      "to": "2026-04",
+      "series": [
+       {
+        "id": "CASHGDP",
+        "name": "Cash in circulation at the end of March, % of GDP",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2017-03",
+        "label": "After the ban"
+       },
+       {
+        "at": "2021-03",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "It falls by a third, recovers, jumps when people hoard notes in the pandemic, and ends within a whisker of where it began.",
+      "link": [
+       "#in-economy?s=payments",
+       "India economy: digital payments"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Cash is not just paper",
+     "body": "Some districts ran shorter of new notes than others, by the luck of where the lorries went. The authors compare them. Places with less cash had less work, less light at night and less lending, for a few months. Taken together, that is a loss of at least 2% of output in the last quarter of 2016.",
+     "cite": "Chodorow-Reich, Gopinath, Mishra and Narayanan (2020), *Cash and the Economy: Evidence from India's Demonetization*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "It mostly missed its targets",
+     "body": "The author looks back after three years at hidden income, forged notes, the tax base and the move out of cash. The evidence of success is thin on each. The costs in jobs and output were real, though the loss of output seems to have been brief.",
+     "cite": "Lahiri (2020), *The Great Indian Demonetization*, Journal of Economic Perspectives."
+    },
+    {
+     "title": "A short shock can change a habit for good",
+     "body": "Shops that took up electronic payment when notes ran out kept using it after the notes came back, because their customers and neighbours had taken it up too. It worked best where some people were using it already.",
+     "cite": "Crouzet, Gupta and Mezzanotti (2023), *Shocks and Technology Adoption: Evidence from Electronic Payment Systems*, Journal of Political Economy."
+    }
+   ],
+   "sources": "Cash, deposits, loans and payments: Reserve Bank of India; GDP and industrial output: Ministry of Statistics and Programme Implementation; cash as a share of GDP is calculated from the two, using GDP of the year that ends on the same day. The count of returned notes is from the Reserve Bank's annual report for 2017-18, and the withdrawal limit from its circulars of November 2016. The share of notes withdrawn is from the first two studies above. One trillion rupees is one lakh crore. The output series for two-wheelers also covers trains, ships and aircraft. Its growth in the spring of 2021 is left out, because it was measured against the lockdown a year before, when factories were shut."
+  },
+  {
+   "kind": "case",
+   "id": "taper-tantrum-2013",
+   "tab": "in-external",
+   "kicker": "India · Balance of payments",
+   "title": "A sentence in Washington cost the rupee a seventh of its value",
+   "dek": "On 22 May 2013 Ben Bernanke told Congress that the Federal Reserve might, at one of its next few meetings, start to buy fewer bonds. He wasn't talking about India and it is unlikely that he was thinking about it. By September a dollar cost Indians {pch:USDM@2013-05..2013-09|pct0} more.",
+   "from": "2012-01",
+   "to": "2014-12",
+   "stats": [
+    {
+     "value": "₹{v:USDM@2013-05|num0} to ₹{v:USDM@2013-09|num0}",
+     "label": "to the dollar, May and September 2013 (monthly averages)"
+    },
+    {
+     "value": "${min:BOPCAN@2012-01..2013-12|num0a} billion",
+     "label": "the current account deficit in the last quarter of 2012"
+    },
+    {
+     "value": "{v:RATE3M@2013-06|pct1} to {v:RATE3M@2013-08|pct1}",
+     "label": "the three-month interest rate, June and August 2013"
+    },
+    {
+     "value": "${d:NRI@2013-08..2013-12|num0} billion",
+     "label": "extra deposits from Indians abroad, August to December 2013"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Living on other people's dollars",
+     "body": [
+      "For four years American interest rates had been close to nothing, and money had gone looking for something better. A good deal of it went to India. That was handy, because India was buying far more from the world than it sold. The gap is called the current account deficit, and somebody has to lend you the difference.",
+      "In the last quarter of 2012 the gap was ${min:BOPCAN@2012-01..2013-12|num0a} billion, a record at the time. Oil was dear. Indians had also been buying gold by the hundred tonnes, because inflation was high and gold felt safer than a bank. For the year to March 2013 the deficit was 4.8% of GDP. It had been about the most comfortable way possible to become dependent on strangers."
+     ],
+     "chart": {
+      "title": "The gap that somebody else has to fill",
+      "from": "2008-01",
+      "to": "2015-12",
+      "series": [
+       {
+        "id": "BOPCAN",
+        "name": "Current account balance, $ billion a quarter",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2012-10",
+        "label": "The worst quarter"
+       },
+       {
+        "at": "2013-04",
+        "label": "Bernanke speaks"
+       }
+      ],
+      "caption": "It gets worse for years and nobody minds. Then, in the summer of 2013, most of it closes in a single quarter. That is what running out of lenders looks like.",
+      "link": [
+       "#in-external?s=bop",
+       "India: balance of payments"
+      ]
+     }
+    },
+    {
+     "title": "The summer",
+     "body": [
+      "The money left first from places that needed it most and were easy to leave. A bank gave the group a name, the Fragile Five: India, Brazil, Indonesia, South Africa and Turkey. The rupee averaged {v:USDM@2013-05|num1} to the dollar in May, {v:USDM@2013-06|num1} in June and {v:USDM@2013-08|num1} in August.",
+      "The Reserve Bank sold dollars, ${v:RBIUSD@2013-07|num1a} billion of them in July. Its reserves fell from ${v:FXRES@2013-04|num0} billion in April to ${v:FXRES@2013-08|num0} billion in August. That is a lot of money, but the bigger problem with selling your reserves is that everybody can read the total."
+     ],
+     "chart": {
+      "title": "The price of a dollar, and the pile of them",
+      "from": "2012-06",
+      "to": "2014-12",
+      "series": [
+       {
+        "id": "USDM",
+        "name": "Rupees to the dollar",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "FXRES",
+        "name": "Foreign exchange reserves, $ billion",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2013-05",
+        "label": "Bernanke speaks"
+       },
+       {
+        "at": "2013-09",
+        "label": "Swap offer"
+       }
+      ],
+      "caption": "The lines pull apart from May to August 2013 and stop in September. The reserves then climb by more than they had lost.",
+      "link": [
+       "#in-liquidity",
+       "India: liquidity"
+      ]
+     }
+    },
+    {
+     "title": "Pulling every lever",
+     "body": [
+      "On 15 July the Reserve Bank raised the rate at which it lends to banks in a hurry from {v:MSF@2013-07-14|pct2} to {v:MSF@2013-07-15|pct2} in one go. It wanted to make rupees expensive to bet against. It also made them expensive to run a business with. The three-month rate went from {v:RATE3M@2013-06|pct1} in June to {v:RATE3M@2013-08|pct1} in August.",
+      "In August the government put the duty on gold up to 10%, the third rise in eight months. Indians have been getting gold past customs officers since there were customs officers, but imports did fall. None of it calmed anybody down. Each new measure told the market that the last one hadn't worked."
+     ],
+     "chart": {
+      "title": "Money gets dear in a hurry",
+      "from": "2012-06",
+      "to": "2014-12",
+      "series": [
+       {
+        "id": "RATE3M",
+        "name": "Three-month rate",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "Y10M",
+        "name": "10-year government bond",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2013-07",
+        "label": "Emergency rate up"
+       }
+      ],
+      "caption": "Short money normally costs about the same as long money or less. In August 2013 it cost three points more. That is what an emergency looks like.",
+      "link": [
+       "#in-rates?s=history",
+       "India rates: policy and credit"
+      ]
+     }
+    },
+    {
+     "title": "Ask the relatives",
+     "body": [
+      "Raghuram Rajan took over the Reserve Bank on 4 September. On his first day he announced, among other things, an offer to the banks. If they could get Indians living abroad to deposit dollars for three years or more, the Reserve Bank would insure the banks against the rupee falling, at a cut price of 3.5% a year.",
+      "It was a subsidy, and it worked like one. Banks were expected to raise about $10 billion. They raised $34 billion by the end of November, counting a second offer that let the banks themselves borrow abroad. Some lent wealthy customers the money to deposit. Deposits from Indians abroad rose from ${v:NRI@2013-08|num0} billion in August to ${v:NRI@2013-12|num0} billion in December. In November alone the Reserve Bank took in ${v:RBIUSD@2013-11|num0} billion.",
+      "There was some luck as well. On 18 September the Fed met, and decided to carry on buying bonds as before."
+     ],
+     "quote": "The rupee was knocked over by something that the Fed might do, and helped up when the Fed did not do it."
+    },
+    {
+     "title": "The real thing",
+     "body": [
+      "The Fed did start to cut its purchases, in December 2013. The rupee went from {v:USDM@2013-12|num1} to the dollar that month to {v:USDM@2014-01|num1} in January. Not much happened, because by then there wasn't much to be afraid of. The current account deficit was down to ${v:BOPCAN@2014-01|num1a} billion in the first quarter of 2014.",
+      "India drew a simple conclusion, which was to own a great many dollars. Its reserves were ${v:FXRES@2013-08|num0} billion at the low point and ${v:FXRES@2026-05|num0} billion in May 2026. The rupee has gone on losing value, to {v:USDM@2026-11|num1} in November 2026. But it has taken its time about it, and people can plan for slow."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "The easiest place to leave gets left first",
+     "body": "The authors ask why some countries were hit harder. It helped little to have sound budgets or high growth. Countries suffered more if money had poured in before, pushing up the currency and the deficit, and if their markets were large. Investors sell what they can sell.",
+     "cite": "Eichengreen and Gupta (2014), *Tapering Talk: The Impact of Expectations of Reduced Federal Reserve Security Purchases on Emerging Markets*, World Bank Policy Research Working Paper 6754."
+    },
+    {
+     "title": "The repairs are done beforehand",
+     "body": "A study of India in 2013 finds that most of the measures taken in the middle of the storm did little to calm it. What helps is boring and comes earlier: a small deficit, a large stock of reserves and lines of credit agreed in good times.",
+     "cite": "Basu, Eichengreen and Gupta (2014), *From Tapering to Tightening: The Impact of the Fed's Exit on India*, World Bank Policy Research Working Paper 7071."
+    },
+    {
+     "title": "A floating currency does not make you independent",
+     "body": "Textbooks say a country that lets its currency float can set its own interest rates. The author finds that credit and capital move with a worldwide cycle that American policy helps to drive, whatever the currency does. India in the summer of 2013 had a floating rupee, and an interest rate chosen with Washington in mind.",
+     "cite": "Rey (2015), *Dilemma not Trilemma: The Global Financial Cycle and Monetary Policy Independence*, NBER Working Paper 21162."
+    }
+   ],
+   "sources": "Rupee, reserves, dollar sales, deposits, policy rates and balance of payments: Reserve Bank of India; three-month and 10-year rates: OECD. The deficit as a share of GDP and the gold duty are from the government and the Reserve Bank; the terms of the swap offer from the Reserve Bank's circular of 6 September 2013; the total raised from the Finance Ministry's answer to parliament and press reports."
+  }
+ ]
+}
