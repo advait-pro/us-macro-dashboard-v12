@@ -1,0 +1,364 @@
+{
+ "stories": [
+  {
+   "kind": "case",
+   "id": "gilt-crisis-2022",
+   "tab": "uk-rates",
+   "kicker": "UK · Rates and credit",
+   "title": "The safest pensions in Britain nearly broke the bond market",
+   "dek": "In September 2022 the British government announced tax cuts and did not say how it would pay for them. Lenders were unimpressed. That should have been bad news for the government. It turned out to be worse news for pension funds, which had bought insurance against exactly the wrong thing.",
+   "from": "2022-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{v:SPOT30_D@2022-09-22|pct2} to {v:SPOT30_D@2022-09-27|pct2}",
+     "label": "30-year government borrowing cost, 22 to 27 September 2022"
+    },
+    {
+     "value": "{d:SPOT30_D@2022-09-27..2022-09-28|pp1}",
+     "label": "the change on 28 September, the day the Bank of England stepped in"
+    },
+    {
+     "value": "{v:MORT2@2022-08|pct1} to {v:MORT2@2022-10|pct1}",
+     "label": "a new two-year fixed mortgage, August and October 2022"
+    },
+    {
+     "value": "{max:SPOT30@2023-01..2026-12|pct1}",
+     "label": "the highest month since for the 30-year rate, {maxd:SPOT30@2023-01..2026-12}"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Three trading days",
+     "body": [
+      "On Friday 23 September the new chancellor, Kwasi Kwarteng, announced the biggest tax cuts in fifty years. They were to be paid for by borrowing. The government borrows by selling bonds, which in Britain are called gilts. When people don't want them, the price falls and the interest rate goes up.",
+      "They didn't want them. The rate on 30-year gilts was {v:SPOT30_D@2022-09-22|pct2} on the Thursday. By Friday night it was {v:SPOT30_D@2022-09-23|pct2}, on Monday {v:SPOT30_D@2022-09-26|pct2} and on Tuesday {v:SPOT30_D@2022-09-27|pct2}. It often takes that rate a year or more to move so far. The pound went from ${v:GBPUSD_D@2022-09-22|num2} to ${v:GBPUSD_D@2022-09-28|num2}, and for a few minutes early on the Monday it was the cheapest it had ever been."
+     ],
+     "chart": {
+      "title": "Up in three days, down in one, and up again",
+      "from": "2022-09-01",
+      "to": "2022-11-30",
+      "series": [
+       {
+        "id": "SPOT30_D",
+        "name": "30-year gilt yield",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "SPOT10_D",
+        "name": "10-year gilt yield",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-09-23",
+        "label": "Tax cuts"
+       },
+       {
+        "at": "2022-09-28",
+        "label": "Bank buys"
+       },
+       {
+        "at": "2022-10-14",
+        "label": "Bank stops"
+       }
+      ],
+      "caption": "The orange line is usually the calm one. In the last week of September it moves further than the blue one, in both directions. That is the sign that somebody in the 30-year market has to sell.",
+      "link": [
+       "#uk-rates?s=yields",
+       "UK rates: yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "The insurance",
+     "body": [
+      "An old company pension scheme owes money for the next fifty years. When interest rates fall, those promises get more expensive. So the schemes had bought protection: funds that gain when rates fall and lose when rates rise. The name is liability-driven investment, or LDI. The funds borrowed to buy more gilts than the schemes could pay for, and put up some of their gilts as security.",
+      "Rising rates should be wonderful for a pension scheme. What it owes shrinks faster than what it owns. But the gain is on paper and arrives over decades, while the lender wants more security by this afternoon. The schemes were getting richer and running out of cash.",
+      "To raise the cash they sold what they had. They had gilts."
+     ],
+     "quote": "Selling pushed the price down, and the lower price brought a bigger demand for cash. Each fund was being prudent."
+    },
+    {
+     "title": "The Bank buys",
+     "body": [
+      "On Wednesday 28 September the Bank of England said it would buy long gilts, up to £5 billion a day, for thirteen working days. The 30-year rate fell from {v:SPOT30_D@2022-09-27|pct2} to {v:SPOT30_D@2022-09-28|pct2} before the day was out.",
+      "The Bank had a problem of its own. It was trying to bring down inflation of {v:CPIY@2022-09|pct1}, and buying bonds is what central banks do to push inflation up. So it gave an end date and stuck to it. Rates crept back to {v:SPOT30_D@2022-10-12|pct2} by 12 October. The governor, Andrew Bailey, told the funds that they had three days left to sort themselves out.",
+      "They managed. The Bank had offered to buy up to £65 billion of gilts and in the end bought £19.3 billion. By the middle of January it had sold them all, for £23.1 billion. It had been trying to stop a panic and had accidentally made a very good trade."
+     ]
+    },
+    {
+     "title": "Who paid",
+     "body": [
+      "Mr Kwarteng lost his job on 14 October, the day the Bank stopped buying. His successor cancelled nearly all of the tax cuts the following Monday, and the 30-year rate fell to {v:SPOT30_D@2022-10-17|pct2} that evening. Liz Truss announced that she was going the same week.",
+      "The other bill went to people buying houses. Lenders set the price of a fixed mortgage from gilt rates, and some simply took theirs off sale. A two-year fix cost {v:MORT2@2022-08|pct2} in August and {v:MORT2@2022-10|pct2} in October. The Bank's own rate was going up anyway, so some of that rise was coming. But by {mind:MORT2@2022-11..2023-06} the same mortgage was down to {min:MORT2@2022-11..2023-06|pct2}, although Bank Rate had gone up from {v:BANKRATE@2022-10|pct2} to over 4%. Banks approved {v:APPROVALS@2022-08|num0} mortgages in August and {v:APPROVALS@2023-01|num0} in January."
+     ],
+     "chart": {
+      "title": "The mortgage bill came early",
+      "from": "2022-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "MORT2",
+        "name": "New two-year fixed mortgage",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "BANKRATE",
+        "name": "Bank Rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-09",
+        "label": "Tax cuts"
+       }
+      ],
+      "caption": "Blue climbs steadily all year. Orange jumps ahead of it in October 2022, then falls back for months while blue is still climbing. The bump is the crisis. When orange rises again in the summer of 2023 the reason is stubborn inflation.",
+      "link": [
+       "#uk-rates?s=history",
+       "UK rates: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "The strange part",
+     "body": [
+      "In the week everyone remembers, the government paid less than 5% to borrow for thirty years. By {maxd:SPOT30@2023-01..2026-12} it was paying {max:SPOT30@2023-01..2026-12|pct1} on average, and no pension fund had to be rescued.",
+      "Some of the reason is that regulators had made the funds hold much more cash. The rest is speed. A rate that rises by a point in three years is a problem for the Treasury. A rate that rises by a point in three working days is a problem for everybody who has promised to pay by the evening."
+     ],
+     "chart": {
+      "title": "Higher since, and quieter",
+      "from": "2021-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "SPOT30",
+        "name": "30-year gilt yield, monthly average",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-10",
+        "label": "The crisis"
+       }
+      ],
+      "caption": "On monthly averages the crisis is a small bump. The rate was above it a year later, and has been ever since.",
+      "link": [
+       "#uk-rates?s=yields",
+       "UK rates: yields and the curve"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A few sellers are enough",
+     "body": "The author matched every gilt trade to the firm behind it. Three firms that ran pension money made most of the forced sales. A market can be large and still depend on a handful of people not needing cash on the same day.",
+     "cite": "Pinter (2023), *An anatomy of the 2022 gilt market crisis*, Bank of England Staff Working Paper 1,019."
+    },
+    {
+     "title": "Cash problems and price problems feed each other",
+     "body": "When lenders ask for more security, traders sell. Selling moves prices, and lenders see the move and ask for more. The authors call this a liquidity spiral. They described it thirteen years before British pension funds tried it out.",
+     "cite": "Brunnermeier and Pedersen (2009), *Market Liquidity and Funding Liquidity*, Review of Financial Studies."
+    },
+    {
+     "title": "A rescue works better with an end date",
+     "body": "A central bank that lends or buys in a panic can teach people to expect it. The authors look at what the Bank of England did and draw lessons for the next central bank that must calm a market while it is fighting inflation.",
+     "cite": "Chen and Kemp (2023), *Putting Out the NBFire: Lessons from the UK's Liability-Driven Investment (LDI) Crisis*, IMF Working Paper 2023/210."
+    }
+   ],
+   "sources": "Gilt yields, Bank Rate, the pound and mortgage rates: Bank of England; inflation: Office for National Statistics. Yields are end-of-day figures from the Bank's fitted curve, so they differ a little from the prices quoted in the news at the time. The size and dates of the Bank's purchases and sales, and the quotation from the governor, are from the Bank's own statements and press reports from October 2022 and January 2023."
+  },
+  {
+   "kind": "case",
+   "id": "gas-dock-2022",
+   "tab": "uk-oilgas",
+   "kicker": "UK · Oil and gas",
+   "title": "The year Britain became Europe's gas dock",
+   "dek": "Britain has bought more gas than it sells for almost twenty years. In 2022 it sold Europe more than it ever had. Most of it had never been British. What Britain had was three terminals where ships could unload, two pipes to the continent, and neighbours who had suddenly found that they needed both.",
+   "from": "2018-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "{v:GASOUT_Y@2021-01|num0} to {v:GASOUT_Y@2022-01|num0} TWh",
+     "label": "gas sent abroad, 2021 and 2022"
+    },
+    {
+     "value": "{v:LNG_Y@2022-01|num0} TWh",
+     "label": "gas unloaded from ships in 2022, a record"
+    },
+    {
+     "value": "{v:LNGUS_Y@2022-01|num0} TWh",
+     "label": "of that came from the United States, against {v:LNGUS_Y@2021-01|num0} the year before"
+    },
+    {
+     "value": "{v:GASWHOLE@2022-05|num1}p",
+     "label": "wholesale gas per kWh in May 2022, down from {v:GASWHOLE@2022-03|num1}p in March"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The missing pipe",
+     "body": [
+      "In 2021 Russia sold the European Union about two-fifths of the gas it used. Most of it came by pipe. In 2022 Russia invaded Ukraine and, one country and one excuse at a time, turned the taps off.",
+      "Gas can also travel by ship. Somebody chills it to minus 160 degrees, it becomes a liquid, and a tanker takes it anywhere that has a terminal to warm it up again. Germany, the biggest customer for Russian gas, had not one terminal. Britain had three, the second largest set in Europe after Spain's. They had been built in the 2000s, when the North Sea started to run down, and as recently as 2018 they had stood mostly idle."
+     ]
+    },
+    {
+     "title": "In at Wales, out at Norfolk",
+     "body": [
+      "Ships went where they could unload. In 2022 Britain took in {v:LNG_Y@2022-01|num0} terawatt-hours of gas by sea, {pch:LNG_Y@2021-01..2022-01|pct0} more than in 2021. Then it pumped the gas out at the other side of the country. The pipe from Bacton in Norfolk to Zeebrugge in Belgium carried {v:OUTBE_Y@2021-01|num0} terawatt-hours in 2021 and {v:OUTBE_Y@2022-01|num0} in 2022.",
+      "From April to October the Belgian pipe never carried less than {min:OUTBE@2022-04..2022-10|num0} terawatt-hours a month. The most it managed was {max:OUTBE@2022-04..2022-10|num0}. A line that flat usually means that the pipe is full."
+     ],
+     "chart": {
+      "title": "Unloaded in Britain, sent to Belgium",
+      "from": "2020-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "LNG",
+        "name": "Liquefied gas unloaded in the UK, TWh a month",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "OUTBE",
+        "name": "Gas sent to Belgium, TWh a month",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-02",
+        "label": "Russia invades Ukraine"
+       }
+      ],
+      "caption": "Orange is close to nothing for most of 2020 and 2021. In the spring of 2022 it climbs to a flat top and stays there until the autumn.",
+      "link": [
+       "#uk-oilgas?s=trade",
+       "UK oil and gas: imports and exports"
+      ]
+     }
+    },
+    {
+     "title": "Whose gas was it?",
+     "body": [
+      "American, mostly. The United States sent Britain {v:LNGUS_Y@2021-01|num0} terawatt-hours in 2021 and {v:LNGUS_Y@2022-01|num0} in 2022, half of everything that came by ship. Russia had sent {v:LNGRU_Y@2021-01|num0}, and its last cargoes in early 2022 brought that down to {v:LNGRU_Y@2022-01|num0}. Since then the figure has been zero.",
+      "Britain's own gas fields had a better year too, with output up from {v:GAS_Y@2021-01|num0} to {v:GAS_Y@2022-01|num0} terawatt-hours after a poor 2021. That helped, but exports rose three times as much."
+     ],
+     "chart": {
+      "title": "Gas by ship: one sender replaced another",
+      "from": "2017-01",
+      "to": "2025-01",
+      "series": [
+       {
+        "id": "LNGUS_Y",
+        "name": "From the United States, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "LNGQA_Y",
+        "name": "From Qatar",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "LNGRU_Y",
+        "name": "From Russia",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-01",
+        "label": "2022"
+       }
+      ],
+      "caption": "Red disappears after 2022. Blue more than triples in one year. Green, which used to be the largest, has almost gone as well.",
+      "link": [
+       "#uk-oilgas?s=trade",
+       "UK oil and gas: imports and exports"
+      ]
+     }
+    },
+    {
+     "title": "The cheap spell",
+     "body": [
+      "Here is the odd thing. In the middle of the worst gas shortage Europe had known, gas in Britain got cheap. In May 2022 the wholesale price averaged {v:GASWHOLE@2022-05|num1}p per kilowatt-hour, about a third of March's {v:GASWHOLE@2022-03|num1}p. Traders said the price on the other side of the sea was higher by a record amount.",
+      "The ships kept coming, and the pipes out were full. Britain had nowhere to put the rest: its biggest storage site had been closed in 2017 because it cost too much to repair. Gas that cannot be moved or stored has to be sold where it is. By August the ships had thinned out, and the price was {v:GASWHOLE@2022-08|num1}p."
+     ],
+     "quote": "For a few weeks the most useful thing you could own in Europe was a hole in the ground with a valve on it.",
+     "chart": {
+      "title": "A full pipe and a falling price",
+      "from": "2021-06",
+      "to": "2023-06",
+      "series": [
+       {
+        "id": "GASWHOLE",
+        "name": "Wholesale gas, pence per kWh",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "OUTBE",
+        "name": "Gas sent to Belgium, TWh a month",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-05",
+        "label": "Cheap in May"
+       }
+      ],
+      "caption": "The price dips twice, in May and in October 2022. Both times the blue line is at its ceiling.",
+      "link": [
+       "#uk-economy?s=energy",
+       "UK economy: energy prices"
+      ]
+     }
+    },
+    {
+     "title": "What it did not do",
+     "body": [
+      "It did not make anybody's gas bill smaller. Suppliers buy months ahead, at prices set by the fear of winter, and the price of gas for homes rose {pch:GASCPI@2022-03..2022-12|pct0} between March and December even with the government paying part of it.",
+      "It did not last, either. Germany opened its first terminal in December 2022 and others followed. British exports were {v:GASOUT_Y@2023-01|num0} terawatt-hours in 2023 and {v:GASOUT_Y@2024-01|num0} in 2024. Gas by ship fell to {v:LNG_Y@2024-01|num0}, less than half of the record.",
+      "But for one year Europe's lights depended partly on some terminals in Wales and Kent that had been far too big for years. Spare capacity always looks like waste. That is how you can tell it is spare."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "People find another way, given a few months",
+     "body": "Before the cut-off some warned of ruin for German industry. The authors look back at what happened. Germany replaced much of the Russian gas with imports from elsewhere, and used about a fifth less. Even a small ability to switch makes a shock far cheaper than no ability at all.",
+     "cite": "Moll, Schularick and Zachmann (2023), *The Power of Substitution: The Great German Gas Debate in Retrospect*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "A high price saves gas",
+     "body": "The authors take out the effect of the weather. In the second half of 2022 Germany used 23% less gas than would have been normal, with homes, offices and industry all cutting back.",
+     "cite": "Ruhnau, Stiewe, Muessel and Hirth (2023), *Natural gas savings in Germany during the 2022 energy crisis*, Nature Energy."
+    },
+    {
+     "title": "A pipe makes two markets one, until it is full",
+     "body": "Once the pipe between Bacton and Zeebrugge was in use, the price of gas at the two ends moved together almost exactly. That is what trade does. The spring of 2022 shows the other half of the rule: when no more can go through, the prices come apart.",
+     "cite": "Neumann, Siliverstovs and von Hirschhausen (2006), *Convergence of European spot market prices for natural gas? A real-time analysis of market integration using the Kalman filter*, Applied Economics Letters."
+    }
+   ],
+   "sources": "Gas trade and output: Department for Energy Security and Net Zero, Energy Trends (yearly figures are the sum of the twelve months); wholesale price: National Gas through the Office for National Statistics; price of gas for homes: Office for National Statistics. The record for ship-borne gas and the ranking of terminals are from the department's Supply of Liquefied Natural Gas in the UK, 2022. The price gap with the continent and the closing of the Rough storage site are from press reports at the time. A terawatt-hour is a billion kilowatt-hours; a typical home uses about 11,500 kilowatt-hours of gas a year."
+  }
+ ]
+}

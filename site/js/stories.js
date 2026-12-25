@@ -16,11 +16,16 @@ import { load, fmt } from './data.js';
 import { section, note, seg, control, select, failed } from './ui.js';
 
 // sections with a Stories sub-tab
-export const TAB_NAMES = { economy: 'Economy', demographics: 'Demographics', states: 'States', fiscal: 'Federal fiscal and debt', external: 'Balance of payments and trade', rates: 'Rates and credit', liquidity: 'Liquidity', energy: 'Energy', markets: 'Global markets', banking: 'Banking and financial services', oilgas: 'Oil and gas' };
-export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas'];
+export const TAB_NAMES = { economy: 'Economy', demographics: 'Demographics', states: 'States', fiscal: 'Federal fiscal and debt', external: 'Balance of payments and trade', rates: 'Rates and credit', liquidity: 'Liquidity', energy: 'Energy', markets: 'Global markets', banking: 'Banking and financial services', oilgas: 'Oil and gas',
+  'uk-rates': 'Rates and credit', 'uk-oilgas': 'Oil and gas' };
+export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas', 'uk-rates', 'uk-oilgas'];
+// a country's stories have their own two files: the text, and the series it quotes. The rest are about the United States
+const FILES = { uk: ['uk_history.json', 'uk_stories.json'] };
+const filesFor = (view) => FILES[/^([a-z]{2})-/.exec(view)?.[1]] || ['history.json', 'stories.json'];
 const COLORS = ['var(--color-cool)', 'var(--color-accent)', 'var(--color-ok)', 'var(--color-bad)', 'var(--series-4)', 'var(--series-3)'];
 
 const T = (ym) => Date.parse(`${ym.length === 7 ? `${ym}-01` : ym}T00:00:00Z`);
+const endOf = (ym) => T(ym) + (ym.length === 7 ? 27 * 864e5 : 0); // a month runs to its end, a day is a day
 const ymOf = (t) => new Date(t).toISOString().slice(0, 7);
 
 // series transforms on monthly (or quarterly) points [[ms, v]]
@@ -39,7 +44,7 @@ function transform(pts, how) {
 function valueAt(pts, ym) {
   const t = T(ym);
   let best = null;
-  for (const p of pts) { if (p[0] <= t + 5 * 864e5) best = p; else break; }
+  for (const p of pts) { if (p[0] <= t + (ym.length === 7 ? 5 * 864e5 : 0)) best = p; else break; }
   // a quarterly point dated at the quarter's start covers the next two months
   if (best && t - best[0] > 100 * 864e5) return null;
   return best;
@@ -77,7 +82,7 @@ export function fill(text, hist, onMissing) {
     if (v == null) { onMissing?.(`${all}: no such result`); return '—'; }
     return format(v, f);
   });
-  return text.replace(/\{(v|d|pch|max|min|maxd|mind):([A-Za-z0-9_]+)(?::(yoy|chg|none))?@(\d{4}-\d{2})(?:\.\.(\d{4}-\d{2}))?(?:\|([a-z]+\d?a?))?\}/g, (all, op, id, tr, a, b, f) => {
+  return text.replace(/\{(v|d|pch|max|min|maxd|mind):([A-Za-z0-9_]+)(?::(yoy|chg|none))?@(\d{4}-\d{2}(?:-\d{2})?)(?:\.\.(\d{4}-\d{2}(?:-\d{2})?))?(?:\|([a-z]+\d?a?))?\}/g, (all, op, id, tr, a, b, f) => {
     const raw = (hist.series?.[id] || []).map(([d, v]) => [T(d), v]);
     const pts = transform(raw, tr);
     const miss = (why) => { onMissing?.(`${all}: ${why}`); return '—'; };
@@ -89,7 +94,7 @@ export function fill(text, hist, onMissing) {
       if (!p || !q) return miss('no value');
       return op === 'd' ? format(q[1] - p[1], f) : format((q[1] / p[1] - 1) * 100, f || 'spct0');
     }
-    const win = pts.filter(([t]) => t >= T(a) && t <= T(b) + 27 * 864e5);
+    const win = pts.filter(([t]) => t >= T(a) && t <= endOf(b));
     if (!win.length) return miss('empty range');
     const pick = win.reduce((m, p) => ((op.startsWith('max') ? p[1] > m[1] : p[1] < m[1]) ? p : m));
     return op.endsWith('d') ? when(pick[0], f) : format(pick[1], f);
@@ -99,7 +104,7 @@ export function fill(text, hist, onMissing) {
 // Story reader for one section
 export async function renderStories(root, view, params, setParam) {
   let hist, lib;
-  try { [hist, lib] = await Promise.all([load('history.json'), load('stories.json')]); } catch (e) { root.append(failed('Stories', e)); return; }
+  try { [hist, lib] = await Promise.all(filesFor(view).map((f) => load(f))); } catch (e) { root.append(failed('Stories', e)); return; }
   const list = (lib.stories || []).filter((s) => s.tab === view);
   if (!list.length) { root.append(note('Stories for this section are being written. Check back soon.')); return; }
   let story = list.find((s) => s.id === params.get('story')) || list[0];
@@ -117,7 +122,7 @@ export async function renderStories(root, view, params, setParam) {
     const all = [];
     // only rates, spreads and % changes share one axis sensibly; levels (jobs, starts, index points) are one click away in the add list
     for (const sec of story.sections) for (const sr of sec.chart?.series || []) {
-      if (!/^(pct|pp|spct)/.test(sr.fmt || '') || all.some((x) => x.id === sr.id && x.t === sr.t)) continue;
+      if (!/^(pct|pp|spct)/.test(sr.fmt || '') || /_D$/.test(sr.id) || all.some((x) => x.id === sr.id && x.t === sr.t)) continue;
       const { right, ...rest } = sr;
       all.push({ ...rest, color: sr.color || COLORS[sec.chart.series.indexOf(sr) % COLORS.length], link: sec.chart.link });
     }
@@ -199,7 +204,7 @@ export async function renderStories(root, view, params, setParam) {
       if (id && !added.some((x) => x.id === id) && added.length < 4) { const s = addedOf(id); added.push(s); on.add(key(s)); setAdded(); draw(); }
     } }, h('option', { value: '' }, '+ Add an indicator'),
     ...Object.keys(hist.meta || {}).filter((id) => !all.some((x) => x.id === id && !x.t) && id !== 'USREC')
-      .sort((a, b) => metaOf(a).t.localeCompare(metaOf(b).t)).map((id) => h('option', { value: id }, metaOf(id).t))));
+      .filter((id) => !/_D$/.test(id)).sort((a, b) => metaOf(a).t.localeCompare(metaOf(b).t)).map((id) => h('option', { value: id }, metaOf(id).t))));
     const links = new Map();
     for (const s of story.series) if (s.link) links.set(s.link[0], s.link[1]);
     linksBox.replaceChildren(h('span', {}, 'Full charts:'), ...[...links].map(([href, text]) => h('a', { href }, `${text} →`)));
@@ -213,7 +218,7 @@ export async function renderStories(root, view, params, setParam) {
     ...(story.kind === 'case' ? [] : [h('div', { class: 'story-head' }, h('h2', {}, story.title), h('p', { class: 'story-dek' }, fill(story.dek, hist, onMissing)))]),
     ctl, chips, h('div', { class: 'panel' }, legendBox, chartBox, linksBox),
     ...(story.kind === 'case' ? [] : [chaptersBox]),
-    note(`Shaded grey: recessions as dated by the NBER. ${story.kind === 'case' ? '' : "Shaded orange: the story's chapters. "}Figures in the text for the listed data series are calculated from that data (monthly averages of daily series) when the page loads. Facts from the public record, such as a company's announcement, are fixed${story.sources ? ' and come from the sources named above' : ''}. You can add up to four more indicators from the list; they keep their own units. Sources: ${[...new Set(story.series.map((s) => hist.meta?.[s.id]?.s).filter(Boolean))].join('; ')}.${story.note ? ` ${story.note}` : ''}`));
+    note(`${rec.length ? 'Shaded grey: recessions as dated by the NBER. ' : ''}${story.kind === 'case' ? '' : "Shaded orange: the story's chapters. "}Figures in the text for the listed data series are calculated from that data (monthly averages of daily series) when the page loads. Facts from the public record, such as a company's announcement, are fixed${story.sources ? ' and come from the sources named above' : ''}. You can add up to four more indicators from the list; they keep their own units. Sources: ${[...new Set(story.series.map((s) => hist.meta?.[s.id]?.s).filter(Boolean))].join('; ')}.${story.note ? ` ${story.note}` : ''}`));
   draw();
 }
 
@@ -237,7 +242,7 @@ function caseChart(c, hist, onMissing) {
   for (const [d, v] of hist.series?.USREC || []) { const t = T(d); if (v >= 1 && st == null) st = t; if (v < 1 && st != null) { rec.push({ t0: st, t1: t, kind: 'recession', label: 'Recession (NBER)' }); st = null; } }
   const draw = () => timeChart(box, {
     series: c.series.map((sr, i) => ({ name: sr.name, color: colorOf(sr, i), points: pts(sr), right: !!sr.right && left.length > 0 })),
-    x0: T(c.from), x1: T(c.to) + 27 * 864e5, freq: 'm', label: c.title,
+    x0: T(c.from), x1: endOf(c.to), freq: c.from.length === 7 ? 'm' : 'd', label: c.title,
     yFmt: pctAxis(left.length ? left : c.series), y2Fmt: pctAxis(c.series.filter((x) => x.right)),
     tipFmt: (v) => (Math.abs(v) >= 1000 ? fmt.num(v, 0) : v.toFixed(2)),
     notes: (c.notes || []).map((n) => ({ t: T(n.at), label: n.label })), bands: rec,
@@ -247,7 +252,7 @@ function caseChart(c, hist, onMissing) {
     legend(c.series.map((sr, i) => ({ name: `${sr.name}${sr.right && left.length ? ' (right axis)' : ''}`, color: colorOf(sr, i) }))),
     box,
     c.caption ? h('p', { class: 'case-fig-note' }, h('strong', {}, 'What to notice: '), ...inline(fill(c.caption, hist, onMissing))) : '',
-    h('p', { class: 'case-fig-src' }, `Source: ${[...new Set(c.series.map((sr) => hist.meta?.[sr.id]?.s).filter(Boolean))].join('; ')}. Grey: recessions${c.from < '1990' ? ' since 1990' : ''}.`, c.link ? [' ', h('a', { href: c.link[0] }, `${c.link[1]} →`)] : ''));
+    h('p', { class: 'case-fig-src' }, `Source: ${[...new Set(c.series.map((sr) => hist.meta?.[sr.id]?.s).filter(Boolean))].join('; ')}.${rec.length ? ` Grey: recessions${c.from < '1990' ? ' since 1990' : ''}.` : ''}`, c.link ? [' ', h('a', { href: c.link[0] }, `${c.link[1]} →`)] : ''));
   requestAnimationFrame(draw);
   return wrap;
 }

@@ -1338,6 +1338,8 @@ def main():
             uk_wealth.build(a.offline)
             import uk_energy
             uk_energy.build(a.offline)
+            import uk_history
+            uk_history.build(a.offline)
         except Exception as e:
             log('UK', 'uk.json', 'FAILED', f'{type(e).__name__}: {e}; last files kept')
     if run('germany'):

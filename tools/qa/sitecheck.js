@@ -120,7 +120,7 @@ async function routesOf(page) {
     if (subs.length) routes.push(...subs); else routes.push(v);
   }
   // the menu leads to each tab's list of stories, not into one: open the newest story of every tab too
-  const newest = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'stories.json'), 'utf8')).stories.map((x) => [x.tab, x.id]));
+  const newest = Object.fromEntries(['stories.json', 'uk_stories.json'].flatMap((f) => JSON.parse(fs.readFileSync(path.join(SITE, 'data', f), 'utf8')).stories).map((x) => [x.tab, x.id]));
   routes.push(...Object.entries(newest).map(([tab, id]) => `${tab}?s=stories&story=${id}`));
   const only = process.argv[3] && new RegExp(process.argv[3]);
   return [...new Set(routes)].filter((r) => !only || only.test(r));
