@@ -143,6 +143,12 @@ def build(offline=False):
     america = [p for p in C.read_json('history.json')['series']['SPX'] if p[0] >= '2000-01']
     for sid, pts, name, src in (('IDX100', shares['FTSE100'], 'FTSE 100', 'FTSE Russell, via Yahoo Finance'), ('IDX250', shares['FTSE250'], 'FTSE 250, the middling companies', 'FTSE Russell, via Yahoo Finance'), ('IDXSPX', america, 'S&P 500, in dollars', 'S&P Dow Jones Indices, via Yahoo Finance')):
         add(sid, [[d, round(v / pts[0][1] * 100, 2)] for d, v in pts], f'{name}, January 2000 = 100 (calculated)', 'index', src)
+    # the parts of inflation, and where prices would be had they kept to the 2% target since July 2021
+    for sid, new, title in (('FOODY', 'FOODP', 'Food and soft drink prices, change over a year'), ('ENERGYY', 'ENERGYP', 'Household energy prices, change over a year'), ('SERVY', 'SERVP', 'Prices of services, change over a year')):
+        add(new, [[d, v] for d, v in uk['series'][sid] if v is not None], title, '%', ONS)
+    base, start = '2021-07-01', dt.date(2021, 7, 1)
+    add('CPILEVEL', [[d, round(v / cpi[base] * 100, 2)] for d, v in uk['series']['CPI'] if v is not None], 'Consumer prices, July 2021 = 100 (calculated)', 'index', ONS)
+    add('CPIPATH', [[d, round(100 * 1.02 ** (((int(d[:4]) - start.year) * 12 + int(d[5:7]) - start.month) / 12), 2)] for d, _ in uk['series']['CPI'] if d >= base], 'Prices had they risen by 2% a year since July 2021 (calculated)', 'index', ONS)
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)

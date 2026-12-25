@@ -1670,6 +1670,185 @@
     }
    ],
    "sources": "Share indices: FTSE Russell and S&P Dow Jones Indices, via Yahoo Finance. British indices are monthly averages and the American one is the close of each month. None includes dividends. After inflation means the consumer prices index of the Office for National Statistics, calculated here. Who owns British shares is from the same office's survey for 2022. The sum with dividends is a rough one, at 3.5% a year before tax and costs."
+  },
+  {
+   "kind": "case",
+   "id": "inflation-2022",
+   "tab": "uk-economy",
+   "kicker": "UK · Economy",
+   "title": "Inflation came down in the end. Prices didn't",
+   "dek": "In October 2022 British prices were {v:CPIY@2022-10|pct1} higher than a year before, the most for forty-one years. It took until the spring of 2024 for inflation to get back to about 2%. Ministers were pleased and voters were not, and both were looking at the same figures.",
+   "from": "2019-01",
+   "to": "2026-11",
+   "stats": [
+    {
+     "value": "{v:CPIY@2022-10|pct1}",
+     "label": "inflation in October 2022, the peak"
+    },
+    {
+     "value": "{v:ENERGYP@2022-10|pct0}",
+     "label": "rise in household energy prices over the same year"
+    },
+    {
+     "value": "{v:FOODP@2023-03|pct1}",
+     "label": "rise in food prices over the year to March 2023"
+    },
+    {
+     "value": "{pch:CPILEVEL@2021-07..2026-11|spct0}",
+     "label": "prices in November 2026 against July 2021"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The gas bill",
+     "body": [
+      "In the summer of 2021 the Bank of England had very little to worry about. Inflation was {v:CPIY@2021-07|pct1} and its target is 2%. Then the world reopened all at once and wanted ships, chips and gas, and Russia began to send Europe less of the last of these than it had been expected to.",
+      "British households are shielded from the gas market by a price cap, which is reset every so often. It is a shield that arrives late and then falls on your foot. In April 2022 the cap for a typical home went from £1,277 to £1,971 a year. In October it was due to go to £3,549. The government stepped in and held it at £2,500, and even so household energy cost {v:ENERGYP@2022-10|pct0} more than a year earlier."
+     ],
+     "chart": {
+      "title": "One thing after another",
+      "from": "2019-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "ENERGYP",
+        "name": "Household energy, change over a year",
+        "fmt": "pct0",
+        "color": "var(--color-cool)",
+        "right": true
+       },
+       {
+        "id": "FOODP",
+        "name": "Food",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "SERVP",
+        "name": "Services",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-02",
+        "label": "Ukraine"
+       }
+      ],
+      "caption": "Energy goes first and food follows. Services are last to arrive and last to leave.",
+      "link": [
+       "#uk-economy?s=inflation",
+       "UK economy: prices"
+      ]
+     }
+    },
+    {
+     "title": "Into the shopping",
+     "body": [
+      "Gas doesn't stay in the boiler. It makes fertiliser, heats greenhouses and bakes bread. Food prices were rising by {v:FOODP@2022-01|pct1} a year at the start of 2022 and by {v:FOODP@2023-03|pct1} in March 2023, by which time wholesale gas had been falling for half a year. People who had put up with the gas bill were surprised by the price of cheese.",
+      "It fell hardest on those with least. The poorer a household is, the more of its money goes on heating and eating, and there is no cheaper brand of gas."
+     ]
+    },
+    {
+     "title": "Then the wages",
+     "body": [
+      "Economists had one real fear, which was the 1970s. Prices go up, so workers ask for more, so prices go up again. For a while it looked possible. Nurses, train drivers and barristers went on strike. Regular pay was rising by {v:PAYREG@2023-08|pct1} in the summer of 2023, and since a haircut or a hotel is mostly somebody's wages, the price of services was rising by {v:SERVP@2023-07|pct1}.",
+      "But pay was following prices and not leading them. For twenty months it lagged behind. In October 2022 the average worker's pay bought {v:REALPAY@2022-10|num1a}% less than it had a year before."
+     ],
+     "chart": {
+      "title": "Pay after inflation",
+      "from": "2019-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "REALPAY",
+        "name": "Regular pay less prices, change over a year",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-11",
+        "label": "Below zero"
+       },
+       {
+        "at": "2023-07",
+        "label": "Above"
+       }
+      ],
+      "caption": "Below the line, pay is falling behind. It spent twenty months there. In October 2026 it had just dipped under again.",
+      "link": [
+       "#uk-economy?s=labour",
+       "UK economy: jobs and pay"
+      ]
+     }
+    },
+    {
+     "title": "Who brought it down",
+     "body": [
+      "The Bank of England raised its rate from 0.1% to {v:BANKRATE@2023-09|pct2} between December 2021 and August 2023. By May 2024 inflation was back at {v:CPIY@2024-05|pct1}. How far the one caused the other is still argued over. Much of the fall was arithmetic. When a price that has doubled stays where it is, the rise over a year drops to nothing twelve months later. In October 2023 household energy went from up 5% to down {v:ENERGYP@2023-10|num0a}% on a year before in a single month.",
+      "The more stubborn part was services, and that is the part that interest rates are supposed to reach. In November 2026 those were still rising by {v:SERVP@2026-11|pct1}."
+     ],
+     "quote": "A fever that has gone leaves the patient well. Inflation that has gone leaves everything where it got to."
+    },
+    {
+     "title": "Up is up",
+     "body": [
+      "This is the point that politicians found hard to get across, or perhaps found it wiser not to. When inflation falls from {v:CPIY@2022-10|num0}% to 2%, prices are not falling. They are rising more slowly from a higher place. Had they kept to the target since July 2021 they would be up by {d:CPIPATH@2021-07..2026-11|num0}%. They are up by {pch:CPILEVEL@2021-07..2026-11|pct0}.",
+      "Pay has caught up by now, more or less. That is not how people see it. The rise in pay they earned. The rise in prices was done to them."
+     ],
+     "chart": {
+      "title": "Where prices went, and where they were supposed to go",
+      "from": "2019-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "CPILEVEL",
+        "name": "Consumer prices, July 2021 = 100",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "CPIPATH",
+        "name": "At 2% a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-07",
+        "label": "July 2021"
+       }
+      ],
+      "caption": "Most of the gap opened in two years. It has widened slowly since, and nobody has suggested closing it. The Bank's target lets bygones be bygones.",
+      "link": [
+       "#uk-economy?s=inflation",
+       "UK economy: prices"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It started with energy and ended with jobs",
+     "body": "The authors take apart British inflation quarter by quarter. In 2021 they put it down to energy and broken supply chains. In 2022 and 2023 food prices joined in, and so did a shortage of workers. People's expectations of inflation stayed calmer than their model thought they should.",
+     "cite": "Haskel, Martin and Brandt (2025), *What Explains Recent UK Inflation? An Application of the Bernanke-Blanchard Model*, ESCoE Discussion Paper 2025-12."
+    },
+    {
+     "title": "People think that it robs them",
+     "body": "Ask Americans why they dislike inflation and most give the same answer: prices go up faster than wages. They seldom connect a rise in pay with a rise in prices. They think of the first as something that they earned and of the second as something that the government let happen.",
+     "cite": "Stantcheva (2024), *Why Do We Dislike Inflation?*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "The cheap brands went up most",
+     "body": "Two economists collected prices from big shops in ten countries, Britain among them. Between 2020 and 2024 the cheapest brands went up more than the dear ones. Those who already bought the cheapest had nothing to switch to.",
+     "cite": "Cavallo and Kryvtsov (2024), *Price Discounts and Cheapflation during the Post-Pandemic Inflation Surge*, Journal of Monetary Economics."
+    }
+   ],
+   "sources": "Prices and pay: Office for National Statistics. Regular pay leaves out bonuses and is a three-month average. Pay after inflation is one rate less the other, and the 2% path is worked out here from July 2021. Bank Rate: Bank of England. Energy bills are Ofgem's price cap for a typical home paying by direct debit, and the government's guarantee."
   }
  ]
 }

@@ -106,6 +106,15 @@ def build(offline=False):
         meta[f'HH{k.upper()}'] = {'t': f"What households own in {name}", 'u': '₹ trillion', 's': RBIH}
         series[f'PUT{k.upper()}'] = [[f'{y[:4]}-10-01', round(v / 1000, 3)] for y, v in sorted(wealth['year'][k].items())]
         meta[f'PUT{k.upper()}'] = {'t': f"Net purchases by households of {name}, by financial year", 'u': '₹ trillion', 's': RBIH}
+    # the crisis of 1991: the two parts of the reserves, and how many weeks of imports the foreign money would have paid for
+    for sid, title in (('FXCUR', 'Foreign money held by the Reserve Bank'), ('FXGOLD', "The Reserve Bank's gold")):
+        series[sid], meta[sid] = monthly({dt.date.fromisoformat(d): v for d, v in S[sid] if v is not None}), {'t': title, 'u': '$ billion', 's': 'Reserve Bank of India'}
+    bought = [(d, v) for d, v in series['GM']]
+    year = {bought[n][0]: sum(v for _, v in bought[max(0, n - 11):n + 1]) / len(bought[max(0, n - 11):n + 1]) for n in range(8, len(bought))}
+    series['WEEKS'] = [[d, round(v / year[d] * 52 / 12, 2)] for d, v in series['FXCUR'] if d in year]
+    meta['WEEKS'] = {'t': 'Foreign money in hand, weeks of goods imports at the pace of the past year (calculated)', 'u': 'weeks', 's': 'Reserve Bank of India; Ministry of Commerce'}
+    growth = C.read_json('in_survey.json')['y']['GROWTH']
+    series['GROWTHY'], meta['GROWTHY'] = [[f'{y[:4]}-10-01', round(v, 2)] for y, v in sorted(growth.items())], {'t': 'Real GDP, change over the financial year', 'u': '%', 's': 'Economic Survey 2025-26'}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):

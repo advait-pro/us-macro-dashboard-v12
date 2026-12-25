@@ -1670,6 +1670,148 @@
     }
    ],
    "sources": "Share prices and the India VIX: National Stock Exchange of India, via Yahoo Finance, before dividends. Money managed by funds and what households own and buy: Reserve Bank of India; the household figures begin in June 2022. The number of accounts and the losses on options are from the Securities and Exchange Board of India, foreign ownership from the National Stock Exchange, and foreign sales in 2025 from depository figures, all as reported in the press."
+  },
+  {
+   "kind": "case",
+   "id": "gold-to-london-1991",
+   "tab": "in-external",
+   "kicker": "India · Balance of payments and trade",
+   "title": "In 1991 India put its gold on an aeroplane and sent it to the pawnshop",
+   "dek": "In June 1991 the Reserve Bank of India held {v:FXCUR@1991-06|usd1} billion of foreign money. It was enough to pay for {v:WEEKS@1991-06|num1} weeks of imports. India had never missed a payment to anybody and did not mean to start. So it sent 47 tonnes of gold to London and borrowed against it.",
+   "from": "1990-03",
+   "to": "1996-12",
+   "stats": [
+    {
+     "value": "{v:FXCUR@1991-06|usd1} billion",
+     "label": "foreign money held by the Reserve Bank, June 1991"
+    },
+    {
+     "value": "{v:WEEKS@1991-06|num1} weeks",
+     "label": "of imports that it would have paid for (calculated)"
+    },
+    {
+     "value": "{pch:GM@1990-11..1991-07|spct0}",
+     "label": "goods imports, November 1990 to July 1991"
+    },
+    {
+     "value": "{v:FXCUR@1994-12|usd0} billion",
+     "label": "foreign money held by December 1994"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Living beyond its means",
+     "body": [
+      "India spent the 1980s growing faster than it was used to and borrowing to do it. The government ran large deficits. When cheap loans from other governments no longer covered the bill, it turned to commercial banks and to Indians abroad, who were offered good interest on dollar deposits. Both kinds of lender can change their minds.",
+      "In August 1990 Iraq invaded Kuwait. The price of oil doubled. Well over 100,000 Indians who worked in Kuwait and Iraq came home, and stopped sending money back because they were in the room. In the first quarter of 1991 the country paid the rest of the world {v:BOPCAN@1991-01|usd1a} billion more than it earned from it."
+     ]
+    },
+    {
+     "title": "Counting the days",
+     "body": [
+      "At the same time India had three prime ministers in nineteen months. Foreign banks stopped renewing their loans and the depositors began to leave. The Reserve Bank's foreign money went from {v:FXCUR@1990-08|usd1} billion in August 1990 to {v:FXCUR@1990-12|usd1} billion at the end of the year. A loan from the International Monetary Fund in January bought a few months.",
+      "The usual remedy was applied, which was to stop buying things. Importers had to put up cash in advance, and then a good deal more cash. Goods imports fell from {v:GM@1990-11|usd1} billion in November to {v:GM@1991-07|usd1} billion in July. Factories that needed foreign parts did without, and so did without customers."
+     ],
+     "chart": {
+      "title": "What was in the drawer",
+      "from": "1990-03",
+      "to": "1993-12",
+      "series": [
+       {
+        "id": "FXCUR",
+        "name": "Foreign money, $ billion",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "FXGOLD",
+        "name": "Gold",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1990-08",
+        "label": "Kuwait"
+       },
+       {
+        "at": "1991-07",
+        "label": "Gold flown out"
+       }
+      ],
+      "caption": "The jump in gold in October 1990 is not a discovery. It had been in the books at an old official price and was marked up to what it would fetch.",
+      "link": [
+       "#in-external",
+       "India: balance of payments"
+      ]
+     }
+    },
+    {
+     "title": "The gold",
+     "body": [
+      "That left the gold. In May 1991 the government sold 20 tonnes, most of it taken from smugglers, to a Swiss bank, with the right to buy it back. It wasn't enough. In July the Reserve Bank flew 47 tonnes of its own to London, and the Bank of England and the Bank of Japan lent $405 million against it.",
+      "It was meant to be a secret and a newspaper had it within days. In most countries this would have been a technical matter. In India gold is what a family sells last, after the land and the cattle, and everybody knew what it meant."
+     ],
+     "quote": "A country can run out of money for years. It runs out of other people's money on a particular afternoon."
+    },
+    {
+     "title": "Five weeks",
+     "body": [
+      "A new government took office on 21 June. The finance minister was an economist called Manmohan Singh, who had not been expecting the call. On 1 July the rupee was devalued by 9% and on 3 July by another 11%. The Reserve Bank's code name for it was Hop, Skip and Jump. The prime minister asked for the second step to be stopped. He was told that they had already jumped.",
+      "On 24 July most of the system under which a business needed a licence to make anything, or to make more of it, was abolished. The budget came on the same day. It cut the highest import duty from over 300% to 150%, which gives an idea of where things had been."
+     ],
+     "chart": {
+      "title": "Weeks of imports in hand",
+      "from": "1990-12",
+      "to": "1996-12",
+      "series": [
+       {
+        "id": "WEEKS",
+        "name": "Foreign money, in weeks of goods imports",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1991-07",
+        "label": "Devaluation"
+       }
+      ],
+      "caption": "Three months' worth, or thirteen weeks, is the usual rule of thumb. India went from less than three weeks to more than that in under a year.",
+      "link": [
+       "#in-external",
+       "India: balance of payments"
+      ]
+     }
+    },
+    {
+     "title": "What it bought",
+     "body": [
+      "The year was a poor one. The economy grew by {v:GROWTHY@1991-10|pct1} in 1991-92. The next year it grew by {v:GROWTHY@1992-10|pct1}, and by 1995-96 {v:GROWTHY@1995-10|pct1}. By December 1994 the Reserve Bank had {v:FXCUR@1994-12|usd0} billion of foreign money. The loan against the gold had been paid off before the end of 1991.",
+      "The habit stayed. In May 2026 India's reserves were {v:FXRES@2026-05|usd0} billion, gold included, and the Reserve Bank has been bringing its gold home from abroad, 60 tonnes of it in the six months to September. Nobody has said that they expect to need it. Nobody said so in 1990 either."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It was not just bad luck",
+     "body": "Two economists at the IMF asked what had caused the crisis. The rupee had been held too high, they found, and that mattered. So did the size of the deficit with the rest of the world, and the nerves of investors. Kuwait was the push. The country had been standing near the edge for some time.",
+     "cite": "Cerra and Saxena (2002), *What Caused the 1991 Currency Crisis in India?*, IMF Staff Papers."
+    },
+    {
+     "title": "Competition woke up the firms",
+     "body": "When the duties came down, Indian companies became more productive. Some of that was foreign competition. More of it seems to have been that they could at last buy decent parts and machines from abroad.",
+     "cite": "Topalova and Khandelwal (2011), *Trade Liberalization and Firm Productivity: The Case of India*, Review of Economics and Statistics."
+    },
+    {
+     "title": "But not everybody was at the party",
+     "body": "Poverty fell all over India in the 1990s. It fell more slowly in rural districts whose main trades had lost their protection. The author found that people did not move to where things were going better, least of all in states where the labour laws were stiff.",
+     "cite": "Topalova (2010), *Factor Immobility and Regional Impacts of Trade Liberalization: Evidence on Poverty from India*, American Economic Journal: Applied Economics."
+    }
+   ],
+   "sources": "Reserves, trade and the balance of payments: Reserve Bank of India and the Ministry of Commerce. Weeks of imports divide the foreign money by goods imports over the past year, or since April 1990 where that is shorter; gold is left out. Other accounts give two weeks or three, depending on the day and on what is counted. Growth: Economic Survey, by financial year. The gold, the devaluation and the politics are from published histories and press reports."
   }
  ]
 }
