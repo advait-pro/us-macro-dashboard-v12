@@ -39,6 +39,15 @@ def build(offline=False):
         if not series[sid]:
             raise ValueError(f'{sid}: no data')
         meta[sid] = {'t': title, 'u': unit, 's': src}
+    UN = 'United Nations World Population Prospects, via the World Bank'
+    for sid, title, unit, k in (('TFR', 'Children per woman', 'children', 1), ('POP', 'Population', 'billion', 1e9), ('YOUNG', 'Aged under 15, share of the population', '%', 1), ('OLD', 'Aged 65 and over, share of the population', '%', 1), ('LIFE', 'Life expectancy at birth', 'years', 1)):
+        series[sid], meta[sid] = [[d, round(v / k, 5)] for d, v in S[sid] if v is not None], {'t': title, 'u': unit, 's': UN}
+    people = dict(map(tuple, series['POP']))
+    series['BABIES'], meta['BABIES'] = [[d, round(v * people[d], 3)] for d, v in S['BIRTH'] if d in people], {'t': 'Babies born in the year (calculated from the birth rate)', 'u': 'million', 's': UN}
+    states = C.read_json('in_states.json')
+    for c in ('BR', 'UP', 'KL', 'TN', 'WB'):  # the government's own yearly sample of births, by state
+        series[f'TFR_{c}'] = [[f'{y}-07-01', v] for y, v in sorted(states['t']['fertility'][c].items()) if v is not None]
+        meta[f'TFR_{c}'] = {'t': f"Children per woman, {states['names'][c]}", 'u': 'children', 's': 'Sample Registration System, via the Reserve Bank of India'}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):

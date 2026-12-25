@@ -867,6 +867,174 @@
     }
    ],
    "sources": "Interest, receipts, debt and prices: Office for National Statistics; spending on defence and education: HM Treasury. Interest is what the central government owes for the period, including the amount added to index-linked bonds. It has been revised since it was first published. The size of the index-linked debt in March 2022 is from the statistics office. A financial year runs from April to March."
+  },
+  {
+   "kind": "case",
+   "id": "pound-brexit-2016",
+   "tab": "uk-external",
+   "kicker": "UK · Balance of payments and trade",
+   "title": "The pound had its worst day on record, and exports hardly noticed",
+   "dek": "Britain voted to leave the European Union on Thursday 23 June 2016. By the next evening a pound bought eight per cent fewer dollars. There is a respectable theory that this ought to have been good news for factories in the Midlands. It was tested, and the results are in.",
+   "from": "2014-01",
+   "to": "2019-12",
+   "stats": [
+    {
+     "value": "${v:GBP16_D@2016-06-23|num2} to ${v:GBP16_D@2016-06-24|num2}",
+     "label": "to the pound, the day of the vote and the day after"
+    },
+    {
+     "value": "{pch:STER16_D@2016-06-23..2016-10-17|spct0}",
+     "label": "the pound against a basket of currencies, from the vote to 17 October 2016"
+    },
+    {
+     "value": "{v:GOODSY@2015-01|pct1} and {v:GOODSY@2018-01|pct1}",
+     "label": "of GDP: trade in goods, 2015 and 2018"
+    },
+    {
+     "value": "{v:CPIY@2016-06|pct1} to {max:CPIY@2016-06..2018-06|pct1}",
+     "label": "inflation, June 2016 and {maxd:CPIY@2016-06..2018-06}"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Friday",
+     "body": [
+      "The betting markets had been confident. So had the currency market, where the pound went up on the day of the vote itself. Then Sunderland declared, a little after midnight, and dealers in Asia began to sell. It ended the Friday at ${v:GBP16_D@2016-06-24|num2}, down from ${v:GBP16_D@2016-06-23|num2}. In the records of the modern pound, no other day comes near it.",
+      "It fell again on the Monday. By the middle of October, when the prime minister had made it clear that she meant to leave the single market as well, the pound had lost {pch:STER16_D@2016-06-23..2016-10-17|pct0a} against a basket of other currencies. Nothing had yet changed in how anybody traded. A currency is a price for the future."
+     ],
+     "chart": {
+      "title": "A bad summer",
+      "from": "2016-05-01",
+      "to": "2016-10-31",
+      "series": [
+       {
+        "id": "STER16_D",
+        "name": "The pound against a basket of currencies, index",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-06-23",
+        "label": "The vote"
+       }
+      ],
+      "caption": "The step is one night. The slope after it is the market working out what the vote meant.",
+      "link": [
+       "#uk-liquidity",
+       "UK: liquidity"
+      ]
+     }
+    },
+    {
+     "title": "The theory",
+     "body": [
+      "When a currency falls, a country's goods get cheaper for foreigners and foreign goods get dearer at home. So it sells more, buys less, and the gap in its trade closes. This is on page one of the textbook. Britain bought far more goods than it sold, so it had a gap to close.",
+      "There was some support for it. Goods exports were worth £{v:GDSX@2016-01|num1} billion in the first quarter of 2016 and £{v:GDSX@2018-01|num1} billion two years later. Newspapers wrote about an export boom."
+     ]
+    },
+    {
+     "title": "The result",
+     "body": [
+      "Look closer and most of the boom was the pound itself. A car sold in Germany for the same number of euros is worth more pounds than it used to be. That is pleasant for the car company. It is not the same as selling another car.",
+      "Imports rose as well, from £{v:GDSM@2016-01|num1} billion to £{v:GDSM@2018-01|num1} billion, because they now cost more and people went on buying them. The gap in goods was {v:GOODSY@2015-01|pct1a} of GDP in 2015 and {v:GOODSY@2018-01|pct1a} in 2018. The pound had fallen by a tenth or more, and the trade balance had moved by a rounding error."
+     ],
+     "quote": "Many exporters had a choice between cutting their prices abroad and enjoying their profits at home. They chose sensibly.",
+     "chart": {
+      "title": "Trade in goods and services",
+      "from": "2008-01",
+      "to": "2020-01",
+      "series": [
+       {
+        "id": "GOODSY",
+        "name": "Goods: exports less imports, % of GDP",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "SERVY",
+        "name": "Services: exports less imports",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-01",
+        "label": "The vote"
+       }
+      ],
+      "caption": "If you covered up the dates you could not say when the vote was. Britain pays for a good part of its cars and televisions by selling advice.",
+      "link": [
+       "#uk-external?s=bop",
+       "UK: balance of payments"
+      ]
+     }
+    },
+    {
+     "title": "Who paid",
+     "body": [
+      "Shoppers did. Inflation was {v:CPIY@2016-06|pct1} in the month of the vote and {max:CPIY@2016-06..2018-06|pct1} by {maxd:CPIY@2016-06..2018-06}. Pay did not keep up. In the summer of 2017 it was buying {v:REALPAY@2017-07|pct1a} less than a year before.",
+      "The other reply came from boardrooms. Firms put off decisions, which is what one does when nobody can say what the rules will be. In the four years before the vote business investment had grown by {pch:BUSINV@2012-01..2016-01|pct0}. In nearly four years after it, it grew by {pch:BUSINV@2016-01..2019-10|pct0}. A cheap pound is no use for a factory that you have not built."
+     ],
+     "chart": {
+      "title": "Prices up, pay left behind",
+      "from": "2015-01",
+      "to": "2018-12",
+      "series": [
+       {
+        "id": "CPIY",
+        "name": "Consumer prices, change over a year",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "REALPAY",
+        "name": "Pay less prices, change over a year",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-06",
+        "label": "The vote"
+       }
+      ],
+      "caption": "Orange starts to climb about three months after the vote, once the cheaper stock in warehouses had been sold. Blue goes the other way until it is under zero.",
+      "link": [
+       "#uk-economy?s=inflation",
+       "UK economy: inflation"
+      ]
+     }
+    },
+    {
+     "title": "Why it didn't work",
+     "body": [
+      "Britain's factories are not separate from the world. A car made in Sunderland is full of parts from abroad, so when the pound falls the parts get dearer too. Much of what Britain sells is not sold on price in the first place. Nobody picks a law firm because sterling is down.",
+      "The pound never went back. Its index had been {v:STERLING@2015-11|num0} in November 2015 and averaged {v:STERLING@2019-07|num0} in July 2019. Economists still argue about what leaving the European Union has cost in all. This part is less in dispute. A cheap currency was tried, and it made people poorer more reliably than it made things."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Nearly £900 a household",
+     "body": "The authors compare goods with a lot of imports in them to goods with few. The fall of the pound after the vote put prices up by 2.9% and cost the average household £870 a year. Shops passed on all of what they paid.",
+     "cite": "Breinlich, Leromain, Novy and Sampson (2022), *The Brexit Vote, Inflation and UK Living Standards*, International Economic Review."
+    },
+    {
+     "title": "The damage began before anything happened",
+     "body": "The authors build a twin of the British economy out of other countries that had moved in step with it. By the end of 2018, before Britain had left anything, the real one was 1.7% to 2.5% behind. Most of that came from people expecting less of the future.",
+     "cite": "Born, Müller, Schularick and Sedláček (2019), *The Costs of Economic Nationalism: Evidence from the Brexit Experiment*, Economic Journal."
+    },
+    {
+     "title": "It depends whose money is on the invoice",
+     "body": "Customs records show British exporters billing in several currencies, sometimes for the same product and the same customer's country. Firms that billed in the buyer's money changed their profit margins as the pound moved. Those that billed in pounds or dollars mostly did not. The mix hardly changed after the vote.",
+     "cite": "Corsetti, Crowley and Han (2022), *Invoicing and the Dynamics of Pricing-to-market: Evidence from UK Export Prices around the Brexit Referendum*, Journal of International Economics."
+    }
+   ],
+   "sources": "Exchange rates: Bank of England, rates at the end of the London afternoon; trade, prices, pay and investment: Office for National Statistics. Goods exports and imports are in the money of the day and jump about because of gold. Yearly shares of GDP are the average of four quarters. Business investment is after inflation. The course of the referendum night is from press reports."
   }
  ]
 }

@@ -21,8 +21,10 @@ FROM_UK = {  # name in uk.json: (title, units, source)
     'CPIY': ('Consumer prices, change over a year', '%', ONS), 'COREY': ('Core consumer prices, change over a year', '%', ONS),
     'GASCPI': ('Price of gas for homes, 2015 = 100', 'index', ONS), 'UNRATE': ('Unemployment rate', '%', ONS),
     'OPH': ('Output per hour worked', 'index', ONS), 'GDPREAL': ('Real GDP, a quarter', '£ million', ONS), 'EMPRATE': ('Share of people aged 16 to 64 in work', '%', ONS),
-    'PAYREG': ('Regular pay, change over a year', '%', ONS), 'BUSINV': ('Business investment, a quarter, after inflation', '£ million', ONS),
+    'PAYREG': ('Regular pay, change over a year', '%', ONS), 'BUSINV': ('Business investment, a quarter, after inflation', '£ billion', ONS),
     'RPIY': ('Retail prices (RPI), change over a year', '%', ONS), 'DEBTPCT': ('Public sector debt, share of GDP', '%', ONS),
+    'STERLING': ('The pound against a basket of currencies', 'index', BOE), 'GDSPCT': ('Balance of trade in goods, share of GDP', '%', ONS), 'SVSPCT': ('Balance of trade in services, share of GDP', '%', ONS),
+    'CAPCT': ('Current account balance, share of GDP', '%', ONS), 'GDSX': ('Goods exports, a quarter', '£ billion', ONS), 'GDSM': ('Goods imports, a quarter', '£ billion', ONS),
     'GASWHOLE': ('Wholesale gas, system average price', 'p/kWh', 'National Gas via Office for National Statistics'),
 }
 BANK = {  # name in uk_banking.json: (title, units, divide by)
@@ -76,6 +78,8 @@ def build(offline=False):
 
     for sid, (title, unit, src) in FROM_UK.items():
         add(sid, monthly({dt.date.fromisoformat(d): v for d, v in uk['series'][sid]}), title, unit, src)
+    for sid in ('GDSX', 'GDSM', 'BUSINV'):  # millions to billions
+        series[sid] = [[d, round(v / 1000, 4)] for d, v in series[sid]]
     for sid in DAILY:
         title, unit, src = FROM_UK[sid]
         add(f'{sid}_D', [[d, v] for d, v in uk['series'][sid] if WINDOW[0] <= d <= WINDOW[1] and v is not None], f'{title}, day by day in late 2022', unit, src)
@@ -100,6 +104,14 @@ def build(offline=False):
     rate, base = dict(map(tuple, series['RSIGHT'])), dict(map(tuple, series['BANKRATE']))
     add('SAVERSGAP', [[d, round(v * (base[d] - rate[d]) / 100, 3)] for d, v in series['DHSIGHT'] if d in base and d in rate], 'Bank Rate less the rate paid, on all easy-access savings (calculated)', '£ billion a year', BOE)
     add('RATEGAP', [[d, round(base[d] - v, 3)] for d, v in series['RSIGHT'] if d in base], 'Bank Rate less the rate on easy-access savings (calculated)', '%', BOE)
+    for sid, new in (('GDSPCT', 'GOODSY'), ('SVSPCT', 'SERVY'), ('CAPCT', 'CURRY')):  # one quarter is noisy: the average of the four quarters of each full year
+        by = {}
+        for d, v in series[sid]:
+            by.setdefault(d[:4], []).append(v)
+        add(new, [[f'{y}-01-01', round(sum(v) / 4, 3)] for y, v in sorted(by.items()) if len(v) == 4], f'{FROM_UK[sid][0]}, average of the year (calculated)', '%', ONS)
+    for sid, new in (('GBPUSD', 'GBP16_D'), ('STERLING', 'STER16_D')):  # the weeks around the referendum of June 2016
+        title, unit, src = FROM_UK[sid]
+        add(new, [[d, v] for d, v in uk['series'][sid] if '2016-05-01' <= d <= '2016-10-31' and v is not None], f'{title}, day by day in 2016', unit, src)
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)

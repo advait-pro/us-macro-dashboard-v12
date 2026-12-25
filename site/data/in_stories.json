@@ -851,6 +851,176 @@
     }
    ],
    "sources": "Spending, receipts, interest and the deficit: Controller General of Accounts, with years before 2017-18 and all subsidies from the Reserve Bank of India's Handbook; GDP and total investment: Ministry of Statistics and Programme Implementation; freight and tolls: the railway and road ministries, via data.gov.in. Investment spending is the central government's capital account, which includes loans to the states for the same purpose. Shares of GDP and of receipts are calculated. One trillion rupees is one lakh crore. A financial year runs from April to March."
+  },
+  {
+   "kind": "case",
+   "id": "fewer-babies-india",
+   "tab": "in-demographics",
+   "kicker": "India · Demographics",
+   "title": "India spent fifty years worrying about too many babies, and then there weren't",
+   "dek": "In the 1970s the Indian government was so frightened of its own population that it sterilised men by force. It was cruel, and it turned out to be unnecessary as well. By 2020 Indian women were having about two children each, which is not quite enough to replace their parents. They managed it by themselves.",
+   "from": "1990-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "{v:TFR@1990-07|num1} to {v:TFR@2024-07|num1}",
+     "label": "children per woman, 1990 and 2024"
+    },
+    {
+     "value": "{v:TFR_BR@2023-07|num1} and {v:TFR_TN@2023-07|num1}",
+     "label": "the same in Bihar and in Tamil Nadu, 2023"
+    },
+    {
+     "value": "{max:BABIES@1990-07..2024-07|num0} to {v:BABIES@2024-07|num0} million",
+     "label": "babies born in a year, {maxd:BABIES@1990-07..2024-07|yr} and 2024"
+    },
+    {
+     "value": "{v:YOUNG@2025-07|pct0}",
+     "label": "of Indians are under 15, down from {v:YOUNG@1990-07|pct0} in 1990"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The fear",
+     "body": [
+      "When India became independent its women had about six children each. Medicine had stopped killing the children, and the population was going up by more than a third every fifteen years. Foreign experts wrote books that began with famine. The government agreed with them.",
+      "In 1975 Indira Gandhi suspended democracy, and the following year her government went after the birth rate. Officials were given quotas. Men were sterilised in return for a radio, a plot of land or not being arrested. About eight million people had the operation in one year, more than six million of them men. At the election of 1977 the voters ended the programme and her government together."
+     ]
+    },
+    {
+     "title": "The fall",
+     "body": [
+      "What did the work was slower and duller. Girls went to school. Children stopped dying, so parents no longer had to allow for losing some. Families moved to town, where a child is an expense and not a farmhand. Clinics offered an operation that women could choose, and very many did.",
+      "In 1990 the average was {v:TFR@1990-07|num1} children per woman. It was {v:TFR@2000-07|num1} in 2000, {v:TFR@2010-07|num1} in 2010 and {v:TFR@2020-07|num1} in 2020. The number that keeps a population level is about 2.1, and India went below it around then. Official targets had been dropped in the 1990s, and the line does not even flicker."
+     ],
+     "chart": {
+      "title": "Children per woman",
+      "from": "1990-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "TFR",
+        "name": "Children per woman, India",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-07",
+        "label": "Below 2.1"
+       }
+      ],
+      "caption": "There is no year in which something happened. That is usually how the big things happen.",
+      "link": [
+       "#in-demographics?s=age",
+       "India: age and births"
+      ]
+     }
+    },
+    {
+     "title": "Two countries",
+     "body": [
+      "An average hides a lot in a country this size. Kerala, which taught its girls to read early, was already at {v:TFR_KL@2003-07|num1} in 2003. Tamil Nadu was at {v:TFR_TN@2003-07|num1}. In the same year Uttar Pradesh was at {v:TFR_UP@2003-07|num1} and Bihar at {v:TFR_BR@2003-07|num1}.",
+      "Twenty years later Bihar is at {v:TFR_BR@2023-07|num1} and Tamil Nadu at {v:TFR_TN@2023-07|num1}, lower than the European average. The poor north supplies the workers and the older south supplies the jobs. Seats in parliament are meant to be shared out by population, so the states that did what they were asked stand to lose influence to those that didn't. They have noticed."
+     ],
+     "chart": {
+      "title": "North and south",
+      "from": "2003-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "TFR_BR",
+        "name": "Bihar, children per woman",
+        "fmt": "num1",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "TFR_UP",
+        "name": "Uttar Pradesh",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "TFR_KL",
+        "name": "Kerala",
+        "fmt": "num1",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "TFR_TN",
+        "name": "Tamil Nadu",
+        "fmt": "num1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [],
+      "caption": "The two upper lines come down much faster than the two lower ones, which had less far to go. The gap has narrowed a lot and is still more than one child.",
+      "link": [
+       "#in-demographics?s=age",
+       "India: age and births"
+      ]
+     }
+    },
+    {
+     "title": "Still growing",
+     "body": [
+      "The population is still going up. It was {v:POP@2025-07|num2} billion in 2025, more than China's. That sounds like a contradiction and it isn't. The large families of the 1990s have grown up and are having small families, and there are a great many of them.",
+      "But the number of births has been falling for more than twenty years. It was {max:BABIES@1990-07..2024-07|num1} million in {maxd:BABIES@1990-07..2024-07|yr} and {v:BABIES@2024-07|num1} million in 2024. The United Nations expects the total to reach about 1.7 billion around 2060 and then to shrink."
+     ],
+     "quote": "A population is like a supertanker. It keeps going for thirty years after you have switched off the engine.",
+     "chart": {
+      "title": "Fewer children, more grandparents",
+      "from": "1990-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "YOUNG",
+        "name": "Under 15, % of the population",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "OLD",
+        "name": "65 and over",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [],
+      "caption": "In 1990 there were almost ten children for every old person. Now there are about three.",
+      "link": [
+       "#in-demographics?s=population",
+       "India: population"
+      ]
+     }
+    },
+    {
+     "title": "The clock",
+     "body": [
+      "For about a generation a country in this position has a lot of workers with few children and few old people to support. East Asia used that time to get rich. It happens once.",
+      "India is in the middle of it now, with a problem that East Asia did not have. Most of its women do not work for pay. Life expectancy is up from {v:LIFE@1990-07|num0} to {v:LIFE@2024-07|num0}, so the bill for old age is on its way. It is a strange thing to say about a country of nearly one and a half billion, but it hasn't got long."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Soap operas did what officials could not",
+     "body": "Between 2001 and 2003 cable television reached villages at different times. The authors follow them. Where it arrived, women had fewer children, mostly by waiting longer between them, and were more likely to have a say at home. The women in the soaps lived in cities and had small families.",
+     "cite": "Jensen and Oster (2009), *The Power of TV: Cable Television and Women's Status in India*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "Small families made the missing girls worse",
+     "body": "Many parents want at least one son. With five children that nearly always happens by itself, and with two it often doesn't. The author finds that smaller families account for about half of the rise in the ratio of boys to girls in India over thirty years.",
+     "cite": "Jayachandran (2017), *Fertility Decline and Missing Women*, American Economic Journal: Applied Economics."
+    },
+    {
+     "title": "The dividend is largely women's work",
+     "body": "Across many countries, when women have fewer children more of them take jobs, and that is a large part of why growth speeds up. It is not automatic. India's births have fallen a long way, and its women have been slower to enter paid work than this would suggest.",
+     "cite": "Bloom, Canning, Fink and Finlay (2009), *Fertility, Female Labor Force Participation, and the Demographic Dividend*, Journal of Economic Growth."
+    }
+   ],
+   "sources": "Children per woman, population, ages and life expectancy for India: United Nations World Population Prospects, via the World Bank; the last few years are estimates, because India has not completed a census since 2011. Births in a year are calculated from the birth rate and the population. State figures are from the government's Sample Registration System, via the Reserve Bank of India's Handbook, so they do not match the national line exactly. The figures for the sterilisation campaign of 1976-77 are from published histories."
   }
  ]
 }
