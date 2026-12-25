@@ -58,6 +58,8 @@ UNCOVERED = [
     ('Banking', 'Big-ten and big-five fee shares', 'shares of banks chosen by this site; each bank\'s fee total is checked'),
     ('Germany', 'Shares of electricity by source, and totals over 12 months', 'sums and shares of Eurostat\'s monthly figures; the national figures use another definition of output'),
     ('Germany', 'States: taxes and equalisation per resident, debt against GDP, and shares of jobs', 'published totals divided by Eurostat\'s population, output or jobs by this site; the totals themselves are checked'),
+    ('Germany', 'Public finances: shares of revenue and spending by category, share of debt by holder, and debt due within a year', 'published amounts divided by their published total by this site; the totals themselves are checked'),
+    ('Germany', 'Federal budgets: planned, revised and actual amounts, and the special funds', 'read by hand from the Federal Court of Audit\'s reports, which are the source; their own sums are checked, and every document is linked on the page'),
     ('Germany', 'House prices after inflation, hours per person, and output since 2019', 'one published index divided by another by this site'),
     ('Neutral rate', 'Each central bank\'s r*, except the Fed\'s', 'read by hand in the bank\'s own publication, which is the only source; the page links to each one. New Zealand and South Korea were read second hand, and the page says so'),
     ('Neutral rate', 'Restrictive or accommodative', 'this site\'s own comparison of the policy rate, inflation and r*, by the rule printed on the page'),
@@ -900,6 +902,30 @@ def germany():
 
 # ------------------------------------------------------------------ energy
 
+    F = J('de_public.json')
+    if F:
+        yr = lambda o: {f'{y}-01-01': v for y, v in o.items()}  # noqa: E731
+        gdpq, qs = dict(F['gdp']), sorted(d for d, _ in F['gdp'])
+        gdpy = {y: sum(gdpq[f'{y}-{m}-01'] for m in ('01', '04', '07', '10')) for y in {q[:4] for q in qs} if all(f'{y}-{m}-01' in gdpq for m in ('01', '04', '07', '10'))}
+        four = {q: sum(gdpq[x] for x in qs[i - 3:i + 1]) for i, q in enumerate(qs) if i > 2}
+
+        def purse():
+            Y_, PUB = F['year'], 'Eurostat, its own published share of GDP'
+            for k, nm in (('B9', 'Surplus or deficit'), ('TR', 'Public revenue'), ('TE', 'Public spending'), ('P51G', 'Public investment'), ('D41PAY', 'Public interest paid')):
+                series('Germany', f'{nm}, % of GDP', {d: v / gdpy[d[:4]] * 100 for d, v in Y_['all'][k] if d[:4] in gdpy}, dict(F['share'][k]), PUB, 2, 0.08, n=26)
+            series('Germany', 'Deficits of the four levels of government add up', {d: sum(dict(Y_[x]['B9'])[d] for x in ('federal', 'states', 'towns', 'social')) for d, _ in Y_['all']['B9']}, dict(Y_['all']['B9']), 'Eurostat, published total', 2, 0.01, '€bn', n=31)
+            series('Germany', 'Public debt, % of GDP', {d: v / four[d] * 100 for d, v in F['debt']['all'] if d in four}, sr['DEBTPCT'], PUB, 2, 0.15, n=60)
+            if F.get('bis'):
+                series('Germany', 'Public debt, % of GDP, a second source', sr['DEBTPCT'], dict(F['bis']['G']), 'Bank for International Settlements', 2, 0.6, n=60)
+        yield purse
+
+        def federal():
+            N = F['budget']
+            p, b, A = N['plan'], N['brake'], 'Federal Court of Audit, the figure it prints itself'
+            series('Germany', 'Federal budget: revenue less spending', yr({y: v - p['spending']['act'][y] for y, v in p['revenue']['act'].items()}), yr(N['balance']), A, 1, 0.15, '€bn', n=10, note='rounded to €0.1 billion in the reports')
+            series('Germany', 'Debt brake: limit from its parts', yr({y: v - b['cycle'][y] - b['finance'][y] for y, v in b['limit'].items()}), yr(b['allowed']), A, 1, 0.25, '€bn', n=15, note='rounded to €0.1 billion in the reports')
+            series('Germany', 'Debt brake: structural borrowing from its parts', yr({y: v + b['cycle'][y] + b['finance'][y] for y, v in b['counted'].items()}), yr(b['structural']), A, 1, 0.25, '€bn', n=15, note='rounded to €0.1 billion in the reports')
+        yield federal
     B = J('de_states.json')
     if not B:
         return

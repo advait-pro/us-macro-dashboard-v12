@@ -95,6 +95,13 @@ export const COVERSET = {
     eastwest: { title: ['East and west, ', 'a generation on'], scene: 'terraces', seed: 141, sub: 'Income, output, work and population in east and west since 2000.' },
     finances: { title: ['Sixteen budgets, ', 'one country'], scene: 'ledger', seed: 142, sub: 'What the states collect, spend, borrow and owe.' },
   },
+  'de-fiscal': {
+    budget: { title: ['What Germany ', 'collects and spends'], scene: 'profits', seed: 143, sub: 'Surplus or deficit, revenue, spending and investment at every level of government.' },
+    mix: { title: ['Where the money ', 'comes from and goes'], scene: 'ledger', seed: 144, sub: 'Taxes and spending by category over ten years, and three decades of priorities.' },
+    plan: { title: ['The budget, ', 'and what happened'], scene: 'blueprint', seed: 145, sub: 'Each federal budget against the audited result.' },
+    debt: { title: ['What Germany owes, ', 'and to whom'], scene: 'reservoir', seed: 146, sub: 'Debt by level of government, by holder and against neighbours.' },
+    brake: { title: ['The debt brake ', 'and what sits outside it'], scene: 'pipeline', seed: 147, sub: 'The borrowing limit, the defence exemption and two large funds.' },
+  },
   'de-economy': {
     growth: { title: ['How fast Germany ', 'grows'], scene: 'skyline', seed: 92, sub: 'Real GDP, and the spending, investment and industries behind it.' },
     industries: { title: ['What Germany ', 'makes and does'], scene: 'industries', seed: 93, sub: 'Every industry\'s share of the economy, how it has grown and how the mix has shifted.' },
@@ -212,5 +219,5 @@ export const COVERSET = {
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
   'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-liquidity': 'UK · Liquidity',
-  'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States',
+  'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States', 'de-fiscal': 'Germany · Public finances and debt',
   'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-energyflows': 'India · Energy flows', 'in-oilgas': 'India · Oil and gas', 'in-liquidity': 'India · Liquidity' };

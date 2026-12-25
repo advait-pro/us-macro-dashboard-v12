@@ -228,8 +228,61 @@ def f_tables():
         return {k: v for k, v in ex.map(go, T) if v}
 
 
+def f_public():
+    """The public purse in more detail: each level of government, debt by holder and against neighbours, and spending as a share of GDP since 1995"""
+    lv = ['S13', 'S1311', 'S1312', 'S1313', 'S1314']  # all, federal, states, towns, social insurance
+    T = {
+        'levels': ('gov_10a_main', dict(unit='MIO_EUR', sector=lv, na_item=['B9', 'TR', 'TE', 'D41PAY', 'P51G']), 'DE', '1995'),
+        'share': ('gov_10a_main', dict(unit='PC_GDP', sector='S13', na_item=['B9', 'TR', 'TE', 'D41PAY', 'P51G']), 'DE', '1995'),
+        'levelsq': ('gov_10q_ggnfa', dict(unit='MIO_EUR', s_adj='NSA', sector=lv, na_item=['B9', 'TR', 'TE']), 'DE', '2002'),
+        'debtlevels': ('gov_10q_ggdebt', dict(unit='MIO_EUR', na_item='GD', sector=lv), 'DE', '2000'),
+        'gdp': ('namq_10_gdp', dict(unit='CP_MEUR', s_adj='NSA', na_item=['B1GQ', 'P3']), 'DE', '1995'),  # not adjusted for the season, as in the published shares
+        'neighbours': ('gov_10q_ggdebt', dict(unit='PC_GDP', na_item='GD', sector='S13'), ['DE', 'FR', 'IT', 'EA20'], '2000'),
+        'purpose': ('gov_10a_exp', dict(unit='PC_GDP', sector='S13', na_item='TE', cofog99=['GF02', 'GF04', 'GF07', 'GF09', 'GF10', 'GF1002']), 'DE', '1995'),
+    }
+
+    def go(k):
+        ds, f, geo, since = T[k]
+        try:
+            return k, {'/'.join(key): v for key, v in euro(ds, geo=geo, since=since, **f).items()}
+        except Exception as e:
+            FAILED.append(k)
+            print(f'FAILED public {k} ({ds}): {type(e).__name__}: {str(e)[:110]}')
+            return k, None
+    with cf.ThreadPoolExecutor(4) as ex:
+        out = {k: v for k, v in ex.map(go, T) if v}
+    try:  # credit to each part of the economy, % of GDP; the data service is down for hours at a time, and the bulk file is on another server
+        try:
+            t = C.http_get('https://stats.bis.org/api/v1/data/WS_TC/Q.DE.H+N+G.A.M+N.770.A/all?format=csv&startPeriod=1995', headers=PLAIN, timeout=60, tries=1).decode('utf-8-sig')
+            got = [(r['TC_BORROWERS'], r['VALUATION'], r['TIME_PERIOD'], float(r['OBS_VALUE'])) for r in csv.DictReader(io.StringIO(t)) if r['OBS_VALUE']]
+        except Exception:
+            got = [(c['TC_BORROWERS'], c['VALUATION'], q, v) for c, ser in C.bis_bulk('WS_TC', FREQ='Q', BORROWERS_CTY='DE', TC_BORROWERS=['H', 'N', 'G'], TC_LENDERS='A', VALUATION=('M', 'N'), UNIT_TYPE='770', TC_ADJUST='A')
+                   for q, v in ser.items() if q >= '1995' and v is not None]
+        bis = {}
+        for who, kind, q, v in got:
+            if (kind == 'N') == (who == 'G'):  # government debt at face value, the others at market value
+                bis.setdefault(who, {})[day(q)] = v
+        if set(bis) != {'H', 'N', 'G'}:
+            raise ValueError(f'BIS sectors {sorted(bis)}')
+        out['bis'] = bis
+    except Exception as e:
+        FAILED.append('bis')
+        print(f'FAILED public bis: {type(e).__name__}: {str(e)[:110]}')
+    due = {}
+    for k, sid in (('sec1', 'BQ0981'), ('loan1', 'BQ0982'), ('secl', 'BQ0983'), ('loanl', 'BQ0984')):  # Bundesbank: debt by time left to run
+        try:
+            rows = csv.DictReader(io.StringIO(C.http_get(f'{BUBA}BBGFS1/Q.{sid}?format=sdmx_csv&lang=en&startPeriod=2000-Q1', headers=PLAIN, timeout=60).decode('utf-8-sig')))
+            due[k] = {day(r['TIME_PERIOD']): float(r['OBS_VALUE']) for r in rows if r['OBS_VALUE']}
+        except Exception as e:
+            FAILED.append(sid)
+            print(f'FAILED public {sid}: {type(e).__name__}: {str(e)[:110]}')
+    if len(due) == 4:
+        out['due'] = due
+    return out
+
+
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')

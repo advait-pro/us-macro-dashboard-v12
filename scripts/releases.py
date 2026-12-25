@@ -102,8 +102,9 @@ R = [
     ('Construction and building permits', 'Germany', 'Economy: Housing', 'Eurostat', BER, '11:00', ('eu', r'^Production in construction|^Building permits'), 'germany'),
     ('House prices', 'Germany', 'Economy: Housing', 'Eurostat', BER, '11:00', ('eu', r'^House price index'), 'germany'),
     ('Business and consumer confidence', 'Germany', 'Economy: Business, Consumer', 'European Commission', BER, '11:00', ('eu', r'^Economic Sentiment Indicator'), 'germany'),
-    ('Government debt and deficit', 'Germany', 'Economy: Growth', 'Eurostat', BER, '11:00', ('eu', r'^Government (debt|deficit)'), 'germany'),
+    ('Government debt and deficit', 'Germany', 'Public finances and debt; Economy: Growth', 'Eurostat', BER, '11:00', ('eu', r'^Government (debt|deficit)'), 'germany'),
     ('State budgets, population, income and jobs by state', 'Germany', 'Demographics; States', 'Eurostat, the Bundesbank and the Federal Statistical Office', BER, None, ('free', 'quarterly or once a year, without a published hour; the site looks every evening'), 'germany'),
+    ('Federal budget results and the debt brake', 'Germany', 'Public finances and debt: Budgeted vs actual, Debt brake', 'Federal Court of Audit and the Bundestag', BER, None, ('free', 'once a year: the budget in November or December, the audited result in December; added by hand from the documents'), 'germany'),
     # India
     ('Consumer prices', 'India', 'Economy: Inflation, Monsoon and food', 'Ministry of Statistics', IND, '16:00', ('mospi', 'cpi'), 'india:newprices,national,oecd'),
     ('Industrial output', 'India', 'Economy: GDP by industry', 'Ministry of Statistics', IND, '16:00', ('mospi', 'iip'), 'india:industry'),

@@ -124,7 +124,49 @@ def states(at):
     return {'generated': at, 'read': raw['states']['at'], 'names': {**names, 'DE': 'Germany'}, **o}
 
 
+TAXES = {'Social insurance contributions': ['D61'], 'Income tax': ['D51A_C1'], 'Value added tax': ['D211'], 'Taxes on company profits': ['D51B_C2'], 'Energy, tobacco and alcohol duties': ['D214A', 'D2122C']}
+PURPOSE = {'Pensions and benefits': ['GF10'], 'Health': ['GF07'], 'Education': ['GF09'], 'Economy and transport': ['GF04'], 'Defence': ['GF02'], 'Police, courts and prisons': ['GF03'], 'Interest and debt costs': ['GF0107'], 'Housing and environment': ['GF05', 'GF06']}
+HOLDERS = {'abroad': 'S2', 'bundesbank': 'S121', 'banks': 'S122_S123', 'funds': 'S124-S129', 'others': 'S11_S14_S15'}
+
+
+def public(at):
+    """Public finances: billions of euros unless the name says otherwise"""
+    raw = {n: json.load(open(os.path.join(SRC, n + '.json'))) for n in ('public', 'tables')}
+    d, t = raw['public']['data'], raw['tables']['data']
+    bn = lambda o: [[k, round(v / 1000, 3)] for k, v in sorted(o.items())]  # noqa: E731
+    pts = lambda o: [[k, round(v, 3)] for k, v in sorted(o.items())]  # noqa: E731
+    level = {'S13': 'all', 'S1311': 'federal', 'S1312': 'states', 'S1313': 'towns', 'S1314': 'social'}
+    o = {k: {} for k in ('year', 'quarter', 'debt')}
+    for k, src in (('year', 'levels'), ('quarter', 'levelsq')):
+        for c, v in d[src].items():
+            s, item = c.split('/')
+            o[k].setdefault(level[s], {})[item] = bn(v)
+    o['debt'] = {level[s]: bn(v) for s, v in d['debtlevels'].items()}
+    o['share'] = {k: pts(v) for k, v in d['share'].items()}
+    o['gdp'] = bn(d['gdp']['B1GQ'])
+    o['purposepct'] = {k: pts(v) for k, v in d['purpose'].items()}
+    o['neighbours'] = {k: pts(v) for k, v in d['neighbours'].items()}
+    o['bis'] = {k: pts(v) for k, v in d['bis'].items()} if 'bis' in d else {}
+    if 'due' in d:
+        q = d['due']
+        o['duesoon'] = pts({k: (q['sec1'][k] + q['loan1'][k]) / sum(q[x][k] for x in q) * 100 for k in q['sec1'] if all(k in q[x] for x in q)})
+    g = t['govdebt']
+    o['holders'] = {n: pts({y: v / sum(g[f'{x}/S13/TOTAL'][y] for x in HOLDERS.values()) * 100 for y, v in g[f'{c}/S13/TOTAL'].items() if all(y in g[f'{x}/S13/TOTAL'] for x in HOLDERS.values())}) for n, c in HOLDERS.items()}
+
+    def mix(table, groups, total):
+        years = sorted(set.intersection(set(total), *(set(table[c]) for cs in groups.values() for c in cs)))[-10:]
+        rows = {n: [round(sum(table[c][y] for c in cs) / 1000, 2) for y in years] for n, cs in groups.items()}
+        tot = [round(total[y] / 1000, 2) for y in years]
+        rows['Everything else'] = [round(a - sum(v[i] for v in rows.values()), 2) for i, a in enumerate(tot)]
+        return {'years': [y[:4] for y in years], 'rows': rows, 'total': tot}
+    o['revenue'] = mix(t['taxes'], TAXES, d['levels']['S13/TR'])
+    o['spending'] = mix(t['function'], PURPOSE, t['function']['TOTAL'])
+    o['budget'] = json.load(open(os.path.join(SRC, 'budget.json')))
+    return {'generated': at, 'read': raw['public']['at'], **o}
+
+
 if __name__ == '__main__':
+    C.write_json('de_public.json', public(C.now_utc().isoformat(timespec='minutes')))
     C.write_json('de_states.json', states(C.now_utc().isoformat(timespec='minutes')))
     out = build(C.now_utc().isoformat(timespec='minutes'))
     C.write_json('de.json', out)
