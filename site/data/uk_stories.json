@@ -1517,6 +1517,159 @@
     }
    ],
    "sources": "Office for National Statistics. Arrivals, departures and net migration count people who move for a year or more; the latest four estimates are provisional. The chart of them begins in 2021, when the present method starts. Births, deaths and population are from the yearly population estimates, for years to June. Births less deaths is calculated here. The changes to the rules are from government announcements."
+  },
+  {
+   "kind": "case",
+   "id": "ftse-since-2000",
+   "tab": "uk-markets",
+   "kicker": "UK · Market overview",
+   "title": "British shares have been climbing for twenty-six years and are still below where they started",
+   "dek": "In January 2000 the FTSE 100 averaged {v:FTSE100@2000-01|num0}. In November 2026 it averaged {v:FTSE100@2026-11|num0}, which sounds like progress. Take off the rise in prices and it has lost {pch:FTSEREAL@2000-01..2026-11|pct0a}. Those who owned it did rather better than that, for a reason that never makes the news.",
+   "from": "2000-01",
+   "to": "2026-11",
+   "stats": [
+    {
+     "value": "{pch:FTSE100@2000-01..2026-11|spct0}",
+     "label": "FTSE 100, January 2000 to November 2026"
+    },
+    {
+     "value": "{pch:FTSEREAL@2000-01..2026-11|spct0}",
+     "label": "the same after inflation, without dividends (calculated)"
+    },
+    {
+     "value": "{pch:IDX250@2000-01..2026-11|spct0}",
+     "label": "FTSE 250, the next 250 companies"
+    },
+    {
+     "value": "{pch:FTSE100@2000-01..2003-03|spct0}",
+     "label": "FTSE 100, January 2000 to March 2003"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The last trading day of the century",
+     "body": [
+      "On 30 December 1999 the FTSE 100 closed at 6,930, a record. Telephone companies had just discovered the internet, and Vodafone was on its way to being the largest company in Europe. Everybody understood that the old ways of valuing a share no longer applied.",
+      "They did, of course. By March 2003 the index averaged {v:FTSE100@2003-03|num0}. It climbed back by 2007, in time for the banks to fail. It did not close above that record until 24 February 2015, by which time a baby born on the day was doing GCSEs."
+     ],
+     "chart": {
+      "title": "Two ways of looking at the same shares",
+      "from": "2000-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "FTSEREAL",
+        "name": "FTSE 100 in November 2026 money",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "FTSE100",
+        "name": "As quoted",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2003-03",
+        "label": "2003"
+       },
+       {
+        "at": "2015-02",
+        "label": "Record"
+       }
+      ],
+      "caption": "The blue line rises. The orange line, which is what the shares would buy, has never got back to where it was in 2000.",
+      "link": [
+       "#uk-markets",
+       "UK: market overview"
+      ]
+     }
+    },
+    {
+     "title": "A bad place to start",
+     "body": [
+      "The first reason is the date. Shares in 2000 were about as dear as they have ever been, and the price that you pay settles a good deal of what you get. Someone who bought in March 2003 has nearly tripled the money. But a high price can't be the whole story, because American shares were dearer still. They fell about as far, and today they stand at more than five times where they were in January 2000."
+     ]
+    },
+    {
+     "title": "The wrong hundred",
+     "body": [
+      "The second reason is what is in it. The FTSE 100 is made of banks, oil companies, miners, drug makers, tobacco and people who sell soap. They are sound businesses. Few of them have been the future since about 1910. The companies that carried the American index were founded in garages in California, and Britain's garages were let to people with cars in them.",
+      "The index is not the country, either. Its members earn most of their money abroad. The FTSE 250, where the middling companies live and rather more of the business is British, went up by {pch:IDX250@2000-01..2026-11|pct0} over the same years. That is after a referendum, a pandemic and a good many prime ministers. For more than twenty years it was ahead of the Americans."
+     ],
+     "chart": {
+      "title": "Same start, different finish",
+      "from": "2000-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "IDXSPX",
+        "name": "S&P 500, in dollars",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "IDX250",
+        "name": "FTSE 250",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "IDX100",
+        "name": "FTSE 100",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-09",
+        "label": "Lehman"
+       }
+      ],
+      "caption": "January 2000 is 100. The middling British companies were ahead of the Americans from 2001 until the start of 2023. The famous hundred kept up with the Americans until about 2012, and then stopped.",
+      "link": [
+       "#uk-markets",
+       "UK: market overview"
+      ]
+     }
+    },
+    {
+     "title": "The buyers went home",
+     "body": [
+      "The third reason is who was buying. In 1997 British pension funds and insurers owned 45.7% of the shares quoted in London. By 2022 they owned about 4%. Accountants and regulators had told them that shares were risky, so they bought government bonds instead. In the autumn of 2022 they found out about those.",
+      "More than half of the market now belongs to foreigners. They have no particular reason to prefer it."
+     ],
+     "quote": "A nation of shopkeepers sold its shares to the customers."
+    },
+    {
+     "title": "The part that nobody quotes",
+     "body": [
+      "All of this leaves something out. The FTSE 100 pays large dividends, usually between 3% and 4% a year, and the index takes no notice of them. A company that hands its profits to its owners has less left to grow with, so the share price goes up more slowly. The American companies kept the money and the British ones paid it out.",
+      "Put 3.5% a year back in for twenty-six years and the picture changes. The owner of 2000 has about doubled the money after inflation is taken off and dividends are put in. It is still a poor return for a quarter of a century of worry. But it isn't a loss, and the number on the evening news never says so."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It was mostly the dividends",
+     "body": "Three professors in London put together the returns on shares, bonds and cash in sixteen countries since 1900. Over a year or two share prices are what matters. Over a century most of what an investor earns comes from dividends, put back in.",
+     "cite": "Dimson, Marsh and Staunton (2002), *Triumph of the Optimists: 101 Years of Global Investment Returns*, Princeton University Press."
+    },
+    {
+     "title": "They did say so at the time",
+     "body": "When shares are dear compared with their dividends or profits, something has to give. The authors looked at more than a century of American figures and found that it is not usually the profits that catch up. It is the price that comes down. They published this two years before the top.",
+     "cite": "Campbell and Shiller (1998), *Valuation Ratios and the Long-Run Stock Market Outlook*, Journal of Portfolio Management."
+    },
+    {
+     "title": "A few winners do all the work",
+     "body": "Most American shares since 1926 have done worse over their lives than cash. The whole gain of the market came from the best 4% of companies. An index without any of those is in for a long wait.",
+     "cite": "Bessembinder (2018), *Do Stocks Outperform Treasury Bills?*, Journal of Financial Economics."
+    }
+   ],
+   "sources": "Share indices: FTSE Russell and S&P Dow Jones Indices, via Yahoo Finance. British indices are monthly averages and the American one is the close of each month. None includes dividends. After inflation means the consumer prices index of the Office for National Statistics, calculated here. Who owns British shares is from the same office's survey for 2022. The sum with dividends is a rough one, at 3.5% a year before tax and costs."
   }
  ]
 }

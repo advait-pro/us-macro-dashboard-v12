@@ -17,8 +17,8 @@ import { section, note, seg, control, select, failed } from './ui.js';
 
 // sections with a Stories sub-tab
 export const TAB_NAMES = { economy: 'Economy', demographics: 'Demographics', states: 'States', fiscal: 'Federal fiscal and debt', external: 'Balance of payments and trade', rates: 'Rates and credit', liquidity: 'Liquidity', energy: 'Energy', markets: 'Global markets', banking: 'Banking and financial services', oilgas: 'Oil and gas',
-  'uk-economy': 'Economy', 'uk-regions': 'Nations and regions', 'uk-demographics': 'Demographics', 'uk-fiscal': 'Public finances and debt', 'uk-external': 'Balance of payments and trade', 'uk-rates': 'Rates and credit', 'uk-banking': 'Banking', 'uk-liquidity': 'Liquidity', 'uk-oilgas': 'Oil and gas', 'in-economy': 'Economy', 'in-states': 'States', 'in-rates': 'Rates and credit', 'in-demographics': 'Demographics', 'in-fiscal': 'Public finances and debt', 'in-external': 'Balance of payments and trade', 'in-banking': 'Banking', 'in-liquidity': 'Liquidity', 'in-oilgas': 'Oil and gas' };
-export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas', 'uk-economy', 'uk-demographics', 'uk-regions', 'uk-fiscal', 'uk-external', 'uk-rates', 'uk-banking', 'uk-liquidity', 'uk-oilgas', 'in-economy', 'in-demographics', 'in-states', 'in-rates', 'in-fiscal', 'in-external', 'in-banking', 'in-liquidity', 'in-oilgas'];
+  'uk-economy': 'Economy', 'uk-regions': 'Nations and regions', 'uk-demographics': 'Demographics', 'uk-fiscal': 'Public finances and debt', 'uk-external': 'Balance of payments and trade', 'uk-rates': 'Rates and credit', 'uk-banking': 'Banking', 'uk-liquidity': 'Liquidity', 'uk-markets': 'Market overview', 'uk-oilgas': 'Oil and gas', 'in-economy': 'Economy', 'in-states': 'States', 'in-rates': 'Rates and credit', 'in-demographics': 'Demographics', 'in-fiscal': 'Public finances and debt', 'in-external': 'Balance of payments and trade', 'in-banking': 'Banking', 'in-liquidity': 'Liquidity', 'in-markets': 'Market overview', 'in-oilgas': 'Oil and gas' };
+export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas', 'uk-economy', 'uk-demographics', 'uk-regions', 'uk-fiscal', 'uk-external', 'uk-rates', 'uk-banking', 'uk-liquidity', 'uk-markets', 'uk-oilgas', 'in-economy', 'in-demographics', 'in-states', 'in-rates', 'in-fiscal', 'in-external', 'in-banking', 'in-liquidity', 'in-markets', 'in-oilgas'];
 // a country's stories have their own two files: the text, and the series it quotes. The rest are about the United States
 const FILES = { uk: ['uk_history.json', 'uk_stories.json'], in: ['in_history.json', 'in_stories.json'] };
 const filesFor = (view) => FILES[/^([a-z]{2})-/.exec(view)?.[1]] || ['history.json', 'stories.json'];
@@ -252,7 +252,7 @@ function caseChart(c, hist, onMissing) {
     legend(c.series.map((sr, i) => ({ name: `${sr.name}${sr.right && left.length ? ' (right axis)' : ''}`, color: colorOf(sr, i) }))),
     box,
     c.caption ? h('p', { class: 'case-fig-note' }, h('strong', {}, 'What to notice: '), ...inline(fill(c.caption, hist, onMissing))) : '',
-    h('p', { class: 'case-fig-src' }, `Source: ${[...new Set(c.series.map((sr) => hist.meta?.[sr.id]?.s).filter(Boolean))].join('; ')}.${rec.length ? ` Grey: recessions${c.from < '1990' ? ' since 1990' : ''}.` : ''}`, c.link ? [' ', h('a', { href: c.link[0] }, `${c.link[1]} →`)] : ''));
+    h('p', { class: 'case-fig-src' }, `Source: ${[...new Set(c.series.flatMap((sr) => (hist.meta?.[sr.id]?.s || '').split('; ')).filter(Boolean))].join('; ')}.${rec.length ? ` Grey: recessions${c.from < '1990' ? ' since 1990' : ''}.` : ''}`, c.link ? [' ', h('a', { href: c.link[0] }, `${c.link[1]} →`)] : ''));
   requestAnimationFrame(draw);
   return wrap;
 }
@@ -274,7 +274,7 @@ function lagChart(c, hist, onMissing) {
   const head = [h('figcaption', { class: 'case-fig-title' }, fill(c.title, hist, onMissing))];
   const foot = [
     c.caption ? h('p', { class: 'case-fig-note' }, h('strong', {}, 'What to notice: '), ...inline(fill(c.caption, hist, onMissing))) : '',
-    h('p', { class: 'case-fig-src' }, `Source: ${[...new Set(c.series.map((sr) => hist.meta?.[sr.id]?.s).filter(Boolean))].join('; ')}; calculated by this site.`, c.link ? [' ', h('a', { href: c.link[0] }, `${c.link[1]} →`)] : '')];
+    h('p', { class: 'case-fig-src' }, `Source: ${[...new Set(c.series.flatMap((sr) => (hist.meta?.[sr.id]?.s || '').split('; ')).filter(Boolean))].join('; ')}; calculated by this site.`, c.link ? [' ', h('a', { href: c.link[0] }, `${c.link[1]} →`)] : '')];
   const box = h('div', { class: 'chart case-chart' });
   if (c.kind === 'stress') { // what a fall in asset values would do to debt as a share of assets
     const lev = (hist.series[c.x] || []).map(([d, v]) => [T(d), v]), [t0, v0] = lev[lev.length - 1], top = lev.reduce((m, p) => (p[1] > m[1] ? p : m));

@@ -1506,6 +1506,170 @@
     }
    ],
    "sources": "Interest rates: OECD monthly averages. The repo rate and the average rate on deposits: Reserve Bank of India. Consumer prices: Ministry of Statistics and Programme Implementation. Deficit: Controller General of Accounts and budget papers. Rates after inflation are calculated here by taking away the inflation of the past year; savers care about the inflation to come, which nobody knew. The bank's words of October 2020 are from its own policy documents. The average cost of government borrowing in 2020-21 is from the Reserve Bank's annual report."
+  },
+  {
+   "kind": "case",
+   "id": "neighbours-bought",
+   "tab": "in-markets",
+   "kicker": "India · Market overview",
+   "title": "The foreigners sold and the neighbours bought",
+   "dek": "Between January and 23 March 2020 the Nifty 50 lost {pch:NIFTY50_D@2020-01-14..2020-03-23|pct0a} of its value. Indian share prices had always been set by what people in New York and Singapore felt about them. This time a large number of Indians opened an account instead. In 2025 foreigners sold more Indian shares than in any year before, and it made remarkably little difference.",
+   "from": "2017-01",
+   "to": "2026-11",
+   "stats": [
+    {
+     "value": "{v:NIFTY50_D@2020-01-14|num0} to {v:NIFTY50_D@2020-03-23|num0}",
+     "label": "Nifty 50, 14 January and 23 March 2020"
+    },
+    {
+     "value": "₹{v:AUM@2020-03-31|num0} to ₹{v:AUM@2026-03-31|num0} trillion",
+     "label": "managed by Indian mutual funds, March 2020 and March 2026"
+    },
+    {
+     "value": "₹{v:PUTFUNDS@2025-10|num1} trillion",
+     "label": "that households put into funds in 2025-26"
+    },
+    {
+     "value": "₹{v:PUTEQUITY@2025-10|num1a} trillion",
+     "label": "of shares held directly that they sold in the same year"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Ten weeks",
+     "body": [
+      "On 14 January 2020 the Nifty closed at {v:NIFTY50_D@2020-01-14|num0}. On 23 March, as the country was about to be told to stay at home, it closed at {v:NIFTY50_D@2020-03-23|num0}. The India VIX, which measures what people pay for insurance against the next month's moves, had gone from {v:VIX_D@2020-01-14|num0} to {max:VIX_D@2020-03-01..2020-03-31|num0}.",
+      "Then it turned round. The economy went on getting worse for months and shares went on getting dearer. By 9 November the Nifty was above its January level. Those who had waited for the situation to become clearer had missed it."
+     ],
+     "chart": {
+      "title": "The year of the crash",
+      "from": "2020-01",
+      "to": "2020-12",
+      "series": [
+       {
+        "id": "NIFTY50_D",
+        "name": "Nifty 50, day by day",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "VIX_D",
+        "name": "India VIX, the cost of insurance",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03-25",
+        "label": "Lockdown"
+       }
+      ],
+      "caption": "The cost of insurance went up sixfold as prices fell. By December shares were at a record, and the insurance still cost more than it had in January.",
+      "link": [
+       "#in-markets",
+       "India: market overview"
+      ]
+     }
+    },
+    {
+     "title": "Something to do at home",
+     "body": [
+      "With the cricket cancelled and bank deposits paying less than inflation, millions of people looked at their phones. Opening an account to trade shares had once needed a form, a photograph and a patient nature. It now took a few minutes. There were 41 million such accounts in March 2020 and about 244 million in October 2026. Many people have two or three and most are asleep, but it is a great many all the same.",
+      "The larger change was duller. People began to have a fixed sum taken from their bank account each month and put into a mutual fund. In March 2020 the funds managed ₹{v:AUM@2020-03-31|num0} trillion. Six years later it was ₹{v:AUM@2026-03-31|num0} trillion."
+     ],
+     "chart": {
+      "title": "Money managed by mutual funds",
+      "from": "2010-01",
+      "to": "2026-04",
+      "series": [
+       {
+        "id": "AUM",
+        "name": "₹ trillion, end of March",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Lockdown"
+       }
+      ],
+      "caption": "It took ten years to add the first 16 trillion and six to add the next 51. Some of it is companies' cash and some of it is the rise in shares.",
+      "link": [
+       "#in-banking?s=funds",
+       "India banking: mutual funds"
+      ]
+     }
+    },
+    {
+     "title": "Learning the hard way",
+     "body": [
+      "Not everybody went for the monthly sum. Some discovered options, which are cheap to buy and usually worth nothing by the end of the week. The regulator went through the accounts. In the three years to March 2024 93% of the individuals who had traded them lost money, ₹1.8 trillion between them. The following year they lost another ₹1.1 trillion. The gains had gone to large firms with fast computers.",
+      "It may have taught people something. In 2025-26 households sold ₹{v:PUTEQUITY@2025-10|num1a} trillion more of shares held directly than they bought, and put ₹{v:PUTFUNDS@2025-10|num1} trillion into funds."
+     ],
+     "chart": {
+      "title": "What households own",
+      "from": "2022-06",
+      "to": "2026-04",
+      "series": [
+       {
+        "id": "HHEQUITY",
+        "name": "Shares held directly, ₹ trillion",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "HHFUNDS",
+        "name": "Mutual funds",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [],
+      "caption": "The funds have more than doubled in under four years. The shares have gone up and down with the market.",
+      "link": [
+       "#in-banking?s=households",
+       "India banking: household wealth"
+      ]
+     }
+    },
+    {
+     "title": "The test",
+     "body": [
+      "The old rule was that when foreigners left, prices fell. In 2025 they left. They sold about ₹1.6 trillion more than they bought, the most on record, over dear prices, a weak rupee and American tariffs. By the middle of 2026 they owned about 15% of the companies on the National Stock Exchange, the least for seventeen years.",
+      "The Nifty averaged {v:NIFTY50@2024-12|num0} in December 2024 and {v:NIFTY50@2025-12|num0} in December 2025. The funds had bought what the foreigners sold, because the monthly money kept coming in and had to go somewhere."
+     ],
+     "quote": "Foreigners used to leave and take the price with them. Now they only take the money."
+    },
+    {
+     "title": "What hasn't been tested",
+     "body": [
+      "It would be nice to stop there. But the new owners have never been through a long bad market. The crash that brought them in was over in weeks. Since September 2024 the Nifty has gone from {v:NIFTY50@2024-09|num0} to {v:NIFTY50@2026-11|num0}, which after more than two years is less than nothing once inflation is counted. So far they have kept paying in.",
+      "A monthly payment is a habit, and habits are strong until they aren't. American savers kept theirs up through the 1990s and learned something about it in 2002."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Trading is bad for you",
+     "body": "The authors followed the accounts of more than 60,000 American households in the 1990s. Those who traded most earned least. It was not that they picked worse shares. They paid to swap one lot for another, and did it because they thought too well of themselves.",
+     "cite": "Barber and Odean (2000), *Trading Is Hazardous to Your Wealth: The Common Stock Investment Performance of Individual Investors*, Journal of Finance."
+    },
+    {
+     "title": "Luck feels like talent",
+     "body": "New shares in India are often handed out by lottery. The authors compared winners with losers, 1.5 million of them. Those who won shares that went up began to trade more in everything else. They had learned that they were good at it, from a draw.",
+     "cite": "Anagol, Balasubramaniam and Ramadorai (2021), *Learning from Noise: Evidence from India's IPO Lotteries*, Journal of Financial Economics."
+    },
+    {
+     "title": "The small do worse than the large",
+     "body": "From Indian records for 2002 to 2011 the authors ask why wealth in shares became more unequal. Most of the answer, 84% of it, is that some people earned better returns than others. Small investors held too few shares, so one bad one did more harm. A fund is the cure for that.",
+     "cite": "Campbell, Ramadorai and Ranish (2019), *Do the Rich Get Richer in the Stock Market? Evidence from India*, American Economic Review: Insights."
+    }
+   ],
+   "sources": "Share prices and the India VIX: National Stock Exchange of India, via Yahoo Finance, before dividends. Money managed by funds and what households own and buy: Reserve Bank of India; the household figures begin in June 2022. The number of accounts and the losses on options are from the Securities and Exchange Board of India, foreign ownership from the National Stock Exchange, and foreign sales in 2025 from depository figures, all as reported in the press."
   }
  ]
 }

@@ -93,6 +93,19 @@ def build(offline=False):
         meta[sid] = {'t': f'{name} less consumer price inflation (calculated)', 'u': '%', 's': 'OECD; Ministry of Statistics and Programme Implementation'}
     series['DEPRATE'] = S['DEPRATE']
     meta['DEPRATE'] = {'t': 'Average interest on bank term deposits, end of the period', 'u': '%', 's': 'Reserve Bank of India'}
+    # share prices, and the money that households put into funds and shares, in trillions of rupees
+    NSE, RBIH = 'National Stock Exchange of India, via Yahoo Finance', 'Reserve Bank of India'
+    for sid, title in (('NIFTY50', 'Nifty 50 share index'), ('VIX', 'India VIX, the price of insurance against big moves in shares')):
+        days = [[d, v] for d, v in S[sid] if v is not None]
+        series[sid], meta[sid] = monthly({dt.date.fromisoformat(d): v for d, v in days}), {'t': f'{title}, monthly average', 'u': 'index', 's': NSE}
+        series[f'{sid}_D'], meta[f'{sid}_D'] = [p for p in days if '2020-01-01' <= p[0] <= '2020-12-31'], {'t': f'{title}, day by day in 2020', 'u': 'index', 's': NSE}
+    series['AUM'], meta['AUM'] = [[d, round(v / 1000, 3)] for d, v in S['AUM']], {'t': 'Money managed by mutual funds, end of March', 'u': '₹ trillion', 's': RBIH}
+    wealth = C.read_json('in_wealth.json')
+    for k, name in (('funds', 'mutual funds'), ('equity', 'shares held directly')):
+        series[f'HH{k.upper()}'] = [[d, round(v / 1000, 3)] for d, v in sorted(wealth['stock'][k].items())]
+        meta[f'HH{k.upper()}'] = {'t': f"What households own in {name}", 'u': '₹ trillion', 's': RBIH}
+        series[f'PUT{k.upper()}'] = [[f'{y[:4]}-10-01', round(v / 1000, 3)] for y, v in sorted(wealth['year'][k].items())]
+        meta[f'PUT{k.upper()}'] = {'t': f"Net purchases by households of {name}, by financial year", 'u': '₹ trillion', 's': RBIH}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):

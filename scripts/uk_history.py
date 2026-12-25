@@ -135,6 +135,14 @@ def build(offline=False):
     for k, sid, title in (('births', 'BIRTHSUK', 'Births in the UK, year to June'), ('deaths', 'DEATHSUK', 'Deaths in the UK, year to June'), ('international_net', 'MIGNETY', 'Net migration, year to June'), ('population', 'POPUK', 'Population of the UK, middle of the year')):
         add(sid, [[f'{y}-06-01', round(v / 1000, 2)] for y, v in sorted(everyone[k].items()) if v is not None], title, 'thousand', ONS)
     add('NATURAL', [[f'{y}-06-01', round((v - everyone['deaths'][y]) / 1000, 2)] for y, v in sorted(everyone['births'].items()) if everyone['deaths'].get(y) is not None], 'Births less deaths in the UK, year to June (calculated)', 'thousand', ONS)
+    # share prices: monthly averages, London's in the money of the newest month, and three indices on one scale
+    shares = {sid: monthly({dt.date.fromisoformat(d): v for d, v in uk['series'][sid] if v is not None}) for sid in ('FTSE100', 'FTSE250')}
+    now = [d for d, _ in shares['FTSE100'] if d in cpi][-1]
+    add('FTSE100', shares['FTSE100'], 'FTSE 100, monthly average', 'index', 'FTSE Russell, via Yahoo Finance')
+    add('FTSEREAL', [[d, round(v * cpi[now] / cpi[d], 1)] for d, v in shares['FTSE100'] if d in cpi], 'FTSE 100 after inflation, without dividends (calculated, in the money of the newest month)', 'index', f'FTSE Russell, via Yahoo Finance; {ONS}')
+    america = [p for p in C.read_json('history.json')['series']['SPX'] if p[0] >= '2000-01']
+    for sid, pts, name, src in (('IDX100', shares['FTSE100'], 'FTSE 100', 'FTSE Russell, via Yahoo Finance'), ('IDX250', shares['FTSE250'], 'FTSE 250, the middling companies', 'FTSE Russell, via Yahoo Finance'), ('IDXSPX', america, 'S&P 500, in dollars', 'S&P Dow Jones Indices, via Yahoo Finance')):
+        add(sid, [[d, round(v / pts[0][1] * 100, 2)] for d, v in pts], f'{name}, January 2000 = 100 (calculated)', 'index', src)
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)
