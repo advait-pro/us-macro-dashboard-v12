@@ -86,6 +86,13 @@ def build(offline=False):
             meta[f'{sid}_{c}'] = {'t': f"Daily wage of a male {job} in a village, {states['names'][c]}", 'u': '₹ a day', 's': HB}
     rich, poor = dict(map(tuple, series['INC_KA'])), dict(map(tuple, series['INC_BR']))
     series['INCGAP'], meta['INCGAP'] = [[d, round(v / poor[d], 3)] for d, v in sorted(rich.items()) if d in poor], {'t': 'Output per person in Karnataka over that in Bihar (calculated)', 'u': 'times', 's': HB}
+    # what savers and lenders were paid once inflation is taken off
+    prices = dict(map(tuple, series['CPIY']))
+    for k, sid, name in (('RATE3M', 'REAL3M', 'Three-month rate'), ('Y10M', 'REAL10', '10-year government bond yield')):
+        series[sid] = [[d, round(v - prices[d], 3)] for d, v in series[k] if d in prices]
+        meta[sid] = {'t': f'{name} less consumer price inflation (calculated)', 'u': '%', 's': 'OECD; Ministry of Statistics and Programme Implementation'}
+    series['DEPRATE'] = S['DEPRATE']
+    meta['DEPRATE'] = {'t': 'Average interest on bank term deposits, end of the period', 'u': '%', 's': 'Reserve Bank of India'}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):

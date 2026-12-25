@@ -1364,6 +1364,148 @@
     }
    ],
    "sources": "Wages, population and output per person: Reserve Bank of India, Handbook of Statistics on Indian States. Years run from April to March and each is drawn at its middle. Wages are averages for men in villages and are not adjusted for the cost of living. Output per person is net state domestic product in 2011-12 prices. The number of people crossing state borders is from the Economic Survey of 2016-17, and the number in Kerala from a study sponsored by its State Planning Board, as reported in the press."
+  },
+  {
+   "kind": "case",
+   "id": "savers-paid-2020",
+   "tab": "in-rates",
+   "kicker": "India · Rates and credit",
+   "title": "For three years Indians who lent money had to pay for the privilege",
+   "dek": "From November 2019 to October 2022 the three-month interest rate in India was below inflation in every single month. In October 2020 it was {v:RATE3M@2020-10|pct1} while prices were rising by {v:CPIY@2020-10|pct1}. It was hard on savers. The government, which was borrowing more than it ever had, bore it well.",
+   "from": "2014-01",
+   "to": "2026-11",
+   "stats": [
+    {
+     "value": "{v:REAL3M@2020-10|spct1}",
+     "label": "three-month interest rate after inflation, October 2020 (calculated)"
+    },
+    {
+     "value": "36 months",
+     "label": "in a row in which it was below zero"
+    },
+    {
+     "value": "{v:DEFICIT@2020-10|pct1}",
+     "label": "central government deficit in 2020-21, share of GDP"
+    },
+    {
+     "value": "{v:Y10M@2020-07|pct1}",
+     "label": "what the government paid to borrow for ten years, July 2020"
+    }
+   ],
+   "sections": [
+    {
+     "title": "How it is supposed to work",
+     "body": [
+      "Lend somebody a hundred rupees for a year and you expect to get back enough to buy what a hundred would have bought, and a little more for your trouble. The little more is the real interest rate. For most of the five years before the pandemic India paid a generous one. In June 2017 the three-month rate was {v:RATE3M@2017-06|pct1} and inflation {v:CPIY@2017-06|pct1}.",
+      "In 2019 the price of onions went up, followed by that of everything else one eats, and inflation passed 7% in December. The Reserve Bank had been cutting rates because the economy was slowing. It was an awkward moment for a pandemic."
+     ]
+    },
+    {
+     "title": "The largest loan in Indian history",
+     "body": [
+      "When it came the Reserve Bank cut again, and by May 2020 its rate was {v:REPO@2020-05-22|pct0}. The central government's deficit doubled to {v:DEFICIT@2020-10|pct1} of GDP. Normally, when somebody wants to borrow twice as much while prices are rising, lenders ask for more. The government found that it could borrow more cheaply than before. The average rate on the bonds it sold in 2020-21 was 5.79%, the lowest for seventeen years.",
+      "There were several reasons. Banks were full of deposits, since nobody could go out and spend, and few firms wanted a loan. By law banks have to keep 18% of their deposits in government bonds and suchlike, and they keep more. And the Reserve Bank was in the market itself."
+     ],
+     "chart": {
+      "title": "What lenders got, and what prices did",
+      "from": "2014-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "RATE3M",
+        "name": "Three-month interest rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "CPIY",
+        "name": "Consumer prices, change over a year",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Lockdown"
+       }
+      ],
+      "caption": "Blue ought to be on top. From late 2019 to late 2022 it isn't.",
+      "link": [
+       "#in-rates?s=history",
+       "India: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "A public good",
+     "body": [
+      "In October 2020 the Reserve Bank described the orderly evolution of the yield curve as a public good, for which it and the market had a shared responsibility. The market understood this to mean that the ten-year rate ought to stay near 6%. In April 2021 the bank went further. It announced in advance how many bonds it would buy, beginning with ₹1 trillion in three months.",
+      "It did not call this keeping rates down for the government, and it had a respectable case. The economy had shrunk, and high rates would have made it worse. But the effect was the same. The ten-year rate stayed between {min:Y10M@2020-06..2021-12|pct1} and {max:Y10M@2020-06..2021-12|pct1} until the end of 2021, whatever prices did."
+     ]
+    },
+    {
+     "title": "Who paid",
+     "body": [
+      "In March 2021 fixed deposits in Indian banks paid {v:DEPRATE@2021-03-31|pct1} on average. Over the next twelve months prices rose by {v:CPIY@2022-03|pct1}. Anybody who left ₹100,000 in the bank for the year could buy less at the end of it than at the beginning, and might owe tax on the interest as well.",
+      "Deposits are where the careful keep their money, and the old. Nobody sent them a bill. Parliament did not vote on it. That is the beauty of the arrangement as a way of raising money, and also what is wrong with it."
+     ],
+     "quote": "A tax that nobody votes for and nobody notices is the finance minister's idea of heaven.",
+     "chart": {
+      "title": "The three-month rate after inflation",
+      "from": "2014-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "REAL3M",
+        "name": "Three-month rate less inflation",
+        "fmt": "pct1",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Lockdown"
+       },
+       {
+        "at": "2022-05",
+        "label": "First rise"
+       }
+      ],
+      "caption": "Below zero, the lender is paying the borrower. It stayed there for three years, went a long way back up, and has just slipped under again.",
+      "link": [
+       "#in-rates?s=history",
+       "India: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "The end of it",
+     "body": [
+      "In 2022 oil and wheat jumped after Russia invaded Ukraine, and in April inflation reached {v:CPIY@2022-04|pct1}. On 4 May, a month before its next meeting was due, the Reserve Bank raised its rate. By February 2023 it had gone from 4% to {v:REPO@2023-02-08|pct1}. In between it had missed its inflation target for so long that the law obliged it to write to the government and explain. The letter was not published.",
+      "Savers got their own back in the end. In October 2025 inflation was {v:CPIY@2025-10|pct1}, and the three-month rate was {v:REAL3M@2025-10|num1} points above it. By November 2026 prices were rising by {v:CPIY@2026-11|pct1} again and the three-month rate was {v:RATE3M@2026-11|pct1}. Lenders are paying for the privilege once more."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It has been done before",
+     "body": "After the Second World War the rich countries owed even more than they do now. The authors show that they got rid of much of it by keeping interest rates below inflation, about half the time between 1945 and 1980. In twelve countries that saved governments between 1% and 5% of GDP a year.",
+     "cite": "Reinhart and Sbrancia (2015), *The Liquidation of Government Debt*, Economic Policy."
+    },
+    {
+     "title": "In an emergency only",
+     "body": "When does it make sense for a government to force banks to hold its bonds? In this model never, if it can be trusted to pay its debts, because the banks then lend less to business. If it can't be, there is a case for it when the need to borrow is unusually large, as in a war. It should then be wound down.",
+     "cite": "Chari, Dovis and Kehoe (2020), *On the Optimality of Financial Repression*, Journal of Political Economy."
+    },
+    {
+     "title": "Why there is so much gold in the cupboard",
+     "body": "Indian families keep most of their wealth in land, buildings and gold, and not much in financial assets. They hold far more gold than Chinese families do. Differences in age, wealth and income don't account for it. Three years like these can't have helped.",
+     "cite": "Badarinza, Balasubramaniam and Ramadorai (2017), *The Indian Household Finance Landscape*, India Policy Forum."
+    }
+   ],
+   "sources": "Interest rates: OECD monthly averages. The repo rate and the average rate on deposits: Reserve Bank of India. Consumer prices: Ministry of Statistics and Programme Implementation. Deficit: Controller General of Accounts and budget papers. Rates after inflation are calculated here by taking away the inflation of the past year; savers care about the inflation to come, which nobody knew. The bank's words of October 2020 are from its own policy documents. The average cost of government borrowing in 2020-21 is from the Reserve Bank's annual report."
   }
  ]
 }

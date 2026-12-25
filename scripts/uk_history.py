@@ -128,6 +128,13 @@ def build(offline=False):
     add('HPRATIO', [[d, round(v / north[d], 3)] for d, v in homes['LON'] if d in north], 'Average price in London over the average price in the North East (calculated)', 'times', 'HM Land Registry')
     moves = C.read_json('uk_regions.json')['flows']['LON']['internal_net']
     add('LONLEFT', [[f'{y}-06-01', round(-v / 1000, 2)] for y, v in sorted(moves.items()) if v is not None], 'People who left London for the rest of the UK, less those who came, year to June', 'thousand', ONS)
+    # people: long-term moves over twelve months, and births and deaths in years to June, in thousands
+    for k, sid, title in (('in', 'MIGIN', 'People who came to live in the UK, year to that month'), ('out', 'MIGOUT', 'People who left the UK to live elsewhere, year to that month'), ('net', 'MIGNET', 'Net migration, year to that month')):
+        add(sid, [[d, round(v / 1000, 2)] for d, v in uk['migration'][k]], title, 'thousand', ONS)
+    everyone = C.read_json('uk_regions.json')['flows']['UK']
+    for k, sid, title in (('births', 'BIRTHSUK', 'Births in the UK, year to June'), ('deaths', 'DEATHSUK', 'Deaths in the UK, year to June'), ('international_net', 'MIGNETY', 'Net migration, year to June'), ('population', 'POPUK', 'Population of the UK, middle of the year')):
+        add(sid, [[f'{y}-06-01', round(v / 1000, 2)] for y, v in sorted(everyone[k].items()) if v is not None], title, 'thousand', ONS)
+    add('NATURAL', [[f'{y}-06-01', round((v - everyone['deaths'][y]) / 1000, 2)] for y, v in sorted(everyone['births'].items()) if everyone['deaths'].get(y) is not None], 'Births less deaths in the UK, year to June (calculated)', 'thousand', ONS)
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)
