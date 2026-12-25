@@ -22,6 +22,7 @@ FROM_UK = {  # name in uk.json: (title, units, source)
     'GASCPI': ('Price of gas for homes, 2015 = 100', 'index', ONS), 'UNRATE': ('Unemployment rate', '%', ONS),
     'OPH': ('Output per hour worked', 'index', ONS), 'GDPREAL': ('Real GDP, a quarter', '£ million', ONS), 'EMPRATE': ('Share of people aged 16 to 64 in work', '%', ONS),
     'PAYREG': ('Regular pay, change over a year', '%', ONS), 'BUSINV': ('Business investment, a quarter, after inflation', '£ million', ONS),
+    'RPIY': ('Retail prices (RPI), change over a year', '%', ONS), 'DEBTPCT': ('Public sector debt, share of GDP', '%', ONS),
     'GASWHOLE': ('Wholesale gas, system average price', 'p/kWh', 'National Gas via Office for National Statistics'),
 }
 BANK = {  # name in uk_banking.json: (title, units, divide by)
@@ -45,6 +46,15 @@ def years(pts):
         if v is not None:
             by.setdefault(d[:4], []).append(v)
     return [[f'{y}-01-01', round(sum(vs), 4)] for y, vs in sorted(by.items()) if len(vs) == 12]
+
+
+def full_years(pts):
+    """[[date, v]] by month -> sums of the financial years (April to March) with all twelve months, dated 1 October"""
+    by = {}
+    for d, v in pts:
+        if v is not None:
+            by.setdefault(int(d[:4]) - (int(d[5:7]) < 4), []).append(v)
+    return [[f'{y}-10-01', round(sum(v), 4)] for y, v in sorted(by.items()) if len(v) == 12]
 
 
 def old_path(oph):
@@ -75,6 +85,14 @@ def build(offline=False):
     add('OPHGAP', [[d, round((v / line[d] - 1) * 100, 2)] for d, v in series['OPH'] if d in line], 'Output per hour against its 2000 to 2007 path (calculated)', '%', ONS)
     price = dict(map(tuple, series['CPIY']))
     add('REALPAY', [[d, round(v - price[d], 2)] for d, v in series['PAYREG'] if d in price], 'Regular pay less consumer prices, change over a year (calculated)', '%', ONS)
+    interest = [[d, round(v / 1000, 4)] for d, v in uk['series']['DEBTINT'] if v is not None]
+    add('INTEREST', interest, 'Interest on government debt, a month', '£ billion', ONS)
+    add('INTERESTY', full_years(interest), 'Interest on government debt, by financial year', '£ billion', ONS)
+    take = dict(map(tuple, full_years([[d, v / 1000] for d, v in uk['series']['RECEIPTS'] if v is not None])))
+    add('INTSHARE', [[d, round(v / take[d] * 100, 2)] for d, v in series['INTERESTY'] if d in take], 'Interest, share of everything the government collects (calculated)', '%', ONS)
+    pub = C.read_json('uk_public.json')['spend']
+    for sid, row, title in (('SPDEF', 'Defence', 'Defence'), ('SPEDU', 'Education', 'Education')):
+        add(sid, [[f'{y[:4]}-10-01', v] for y, v in zip(pub['years'], pub['rows'][row]) if v is not None], f'{title}: public spending by financial year', '£ billion', 'HM Treasury')
     bank = C.read_json('uk_banking.json')['series']
     for sid, (title, unit, k) in BANK.items():
         add(sid, [[d, round(v / k, 4)] for d, v in bank[sid] if v is not None], title, unit, BOE)

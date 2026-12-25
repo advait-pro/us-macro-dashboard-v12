@@ -699,6 +699,174 @@
     }
    ],
    "sources": "Everything here is from the Office for National Statistics. The old path is calculated: output per hour is carried forward from its 2007 average at the yearly rate between the averages of 2000 and 2007. A different choice of years gives a different line and a different gap. Pay is regular pay without bonuses, less the change in consumer prices."
+  },
+  {
+   "kind": "case",
+   "id": "linked-debt-2022",
+   "tab": "uk-fiscal",
+   "kicker": "UK · Public finances and debt",
+   "title": "Britain promised to pay its lenders whatever inflation turned out to be",
+   "dek": "Governments with big debts are often accused of liking inflation, because it lets them pay people back in smaller money. Britain had arranged its affairs so that this couldn't work. A quarter of its debt goes up with prices. In June 2022 it found out what that meant: a bill of £{v:INTEREST@2022-06|num0} billion for a single month.",
+   "from": "2018-04",
+   "to": "2026-03",
+   "stats": [
+    {
+     "value": "£{v:INTEREST@2022-06|num1} billion",
+     "label": "interest on the government's debt in June 2022"
+    },
+    {
+     "value": "£{v:INTERESTY@2020-10|num0} to £{v:INTERESTY@2022-10|num0} billion",
+     "label": "interest for the whole year, 2020-21 and 2022-23"
+    },
+    {
+     "value": "{v:RPIY@2022-10|pct1}",
+     "label": "retail price inflation in October 2022, the measure that the bonds follow"
+    },
+    {
+     "value": "{v:INTSHARE@2022-10|pct0}",
+     "label": "of everything the government collected in 2022-23 went on interest, against {v:INTSHARE@2020-10|pct0} two years before"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A promise from 1981",
+     "body": [
+      "In the 1970s British prices rose so fast that people who had lent to the government lost a large part of their money. By 1981 the government wanted to convince them that it wouldn't happen again. So it began to sell bonds whose value goes up with the retail prices index. If prices rise by a tenth, so does the debt.",
+      "It was a clever offer. It told lenders that ministers no longer had anything to gain from inflation. Pension funds loved it, since what they owe goes up with prices too. For three decades inflation was low and the promise was easy to keep. By 2022 about a quarter of the national debt was of this kind, some £500 billion. In most rich countries it is well under a tenth."
+     ]
+    },
+    {
+     "title": "The bill for June",
+     "body": [
+      "In April 2022 household gas and electricity prices went up by about half in a day. Retail price inflation went from {v:RPIY@2022-03|pct1} in March to {v:RPIY@2022-04|pct1} in April. The bonds follow the index a couple of months behind, so in June the government had to add the whole of the jump to what it owes.",
+      "Interest came to £{v:INTEREST@2022-06|num1} billion in June 2022. A year earlier it had been £{v:INTEREST@2021-06|num1} billion, which had been a record at the time. The statistics office put most of the difference down to the jump in prices. In December 2022 it was £{v:INTEREST@2022-12|num1} billion."
+     ],
+     "chart": {
+      "title": "A month's interest",
+      "from": "2019-04",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "INTEREST",
+        "name": "Interest on government debt, £ billion a month",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-06",
+        "label": "June 2022"
+       }
+      ],
+      "caption": "It has bumps in most years, because prices always jump in April. The two of 2022 are something else, and only June 2025 has come near them.",
+      "link": [
+       "#uk-fiscal?s=debt",
+       "UK public finances: debt"
+      ]
+     }
+    },
+    {
+     "title": "The year",
+     "body": [
+      "In 2020-21, with interest rates near zero, the government had borrowed more than in any peacetime year and paid £{v:INTERESTY@2020-10|num0} billion in interest, less than the year before. It looked like free money, and a number of intelligent people said so.",
+      "Two years later it paid £{v:INTERESTY@2022-10|num0} billion. That was almost exactly what it spent on schools and universities, £{v:SPEDU@2022-10|num0} billion, and nearly twice what it spent on defence."
+     ],
+     "chart": {
+      "title": "Interest against defence and education",
+      "from": "2010-10",
+      "to": "2025-11",
+      "series": [
+       {
+        "id": "INTERESTY",
+        "name": "Interest on government debt, £ billion a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "SPEDU",
+        "name": "Education",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "SPDEF",
+        "name": "Defence",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-10",
+        "label": "2022-23"
+       }
+      ],
+      "caption": "Orange has always been the smaller cousin of blue. In 2022-23 they meet. It has come down since, though not to where it was.",
+      "link": [
+       "#uk-fiscal?s=mix",
+       "UK public finances: where it goes"
+      ]
+     }
+    },
+    {
+     "title": "Was it real money?",
+     "body": [
+      "Up to a point. When prices rise the government does not send anybody a cheque that month. It adds the amount to the debt and pays it when the bond falls due, which may be in 2050. Meanwhile inflation was pushing up tax receipts and the size of the economy, and it was quietly eating the other three quarters of the debt, the ordinary bonds.",
+      "Debt was {v:DEBTPCT@2022-03|pct1} of GDP in March 2022 and {v:DEBTPCT@2023-03|pct1} a year later. In the worst year for interest since the Second World War, the debt got smaller against the economy."
+     ],
+     "quote": "Inflation is a tax on people who lend to governments. The ones who had bought the right bond got a refund."
+    },
+    {
+     "title": "The bet",
+     "body": [
+      "Selling these bonds was a bet that inflation would stay low. For most of forty years it paid, because lenders accept a lower return if they are protected. In 2022 it was called in all at once. The government had begun to sell fewer of them a few years before, having worked out that a quarter was a lot of eggs.",
+      "When prices calmed down so did the bill. It was £{v:INTERESTY@2023-10|num0} billion in 2023-24. But the old loans at almost nothing keep falling due, and the new ones cost more. In 2025-26 interest was £{v:INTERESTY@2025-10|num0} billion again, this time with inflation mostly innocent."
+     ],
+     "chart": {
+      "title": "The index that the bonds follow",
+      "from": "2018-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "RPIY",
+        "name": "Retail prices, change over a year",
+        "fmt": "pct0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-04",
+        "label": "Energy bills jump"
+       }
+      ],
+      "caption": "From {v:RPIY@2021-06|pct1} to {max:RPIY@2022-01..2022-12|pct1} in little more than a year. Every point of it was added to a quarter of the debt.",
+      "link": [
+       "#uk-economy?s=inflation",
+       "UK economy: inflation"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "You can't easily inflate a debt away",
+     "body": "The authors ask how much a burst of inflation would cut America's debt. Their answer is not much. Most of the debt that private lenders hold comes due soon, and is then replaced at the new, higher rate. Linking debt to prices, as Britain does, shuts the door further.",
+     "cite": "Hilscher, Raviv and Reis (2022), *Inflating Away the Public Debt? An Empirical Assessment*, Review of Financial Studies."
+    },
+    {
+     "title": "The interest in the accounts is not the true cost",
+     "body": "The authors rebuild what American governments really paid on their debt since the Second World War, counting changes in the value of bonds. It differs a good deal from the interest that the government reports. They use it to split changes in the debt into inflation, growth and returns to lenders.",
+     "cite": "Hall and Sargent (2011), *Interest Rate Risk and Other Determinants of Post-WWII US Government Debt/GDP Dynamics*, American Economic Journal: Macroeconomics."
+    },
+    {
+     "title": "There was a good case for them",
+     "body": "A history of these bonds in Britain and America concludes that they are the nearest thing to a safe asset for somebody saving for the long run, and that governments should expect them to be a fairly cheap way to borrow. It was written in 2009, when that was true.",
+     "cite": "Campbell, Shiller and Viceira (2009), *Understanding Inflation-Indexed Bond Markets*, Brookings Papers on Economic Activity."
+    }
+   ],
+   "sources": "Interest, receipts, debt and prices: Office for National Statistics; spending on defence and education: HM Treasury. Interest is what the central government owes for the period, including the amount added to index-linked bonds. It has been revised since it was first published. The size of the index-linked debt in March 2022 is from the statistics office. A financial year runs from April to March."
   }
  ]
 }

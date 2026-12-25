@@ -683,6 +683,174 @@
     }
    ],
    "sources": "GDP, household spending, industrial output and prices: Ministry of Statistics and Programme Implementation; UPI: Reserve Bank of India; days of work: Ministry of Rural Development, added up from its figures for each state and leaving out Telangana, which has none before 2020. A financial year runs from April to March. The account of the lockdown and of the migrants is from press reports and published studies."
+  },
+  {
+   "kind": "case",
+   "id": "capex-after-covid",
+   "tab": "in-fiscal",
+   "kicker": "India · Public finances and debt",
+   "title": "India came out of the pandemic with a huge deficit and spent it on roads",
+   "dek": "In 2020-21 India's central government borrowed {v:DEFICIT@2020-10|pct1} of GDP. After a year like that finance ministers usually cut the things that take longest to complain, which are roads and railways. This one did the reverse. Four years later the deficit had nearly halved and spending on building things had more than doubled.",
+   "from": "2012-04",
+   "to": "2026-03",
+   "stats": [
+    {
+     "value": "₹{v:CAPEX@2019-10|num1} to ₹{v:CAPEX@2024-10|num1} trillion",
+     "label": "central government investment, 2019-20 and 2024-25"
+    },
+    {
+     "value": "{v:DEFICIT@2020-10|pct1} to {v:DEFICIT@2025-10|pct1}",
+     "label": "deficit as a share of GDP, 2020-21 and 2025-26"
+    },
+    {
+     "value": "{pch:RAIL@2019-10..2024-10|spct0}",
+     "label": "freight carried by the railways, 2019-20 to 2024-25"
+    },
+    {
+     "value": "{v:INTREV@2025-10|pct0}",
+     "label": "of what the government collects goes on interest"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The usual way out",
+     "body": [
+      "A government that has borrowed too much has three choices. It can raise taxes, cut spending or wait. Cutting is the popular one, and it is easiest to cut what has not been built yet. A pension that is not paid produces a riot. A bridge that is not started produces nothing at all.",
+      "In the eight years to March 2020 India's central government put between {min:CAPEXGDP@2012-10..2019-10|pct1} and {max:CAPEXGDP@2012-10..2019-10|pct1} of GDP a year into investment. Then came the lockdown. Receipts fell, spending rose by {pch:GOVEXP@2019-10..2020-10|pct0}, and the deficit went to {v:DEFICIT@2020-10|pct1} of GDP."
+     ]
+    },
+    {
+     "title": "The other way",
+     "body": [
+      "In 2021 the finance minister, Nirmala Sitharaman, said that the money would go into roads, railways and the like, and that the deficit would come down slowly, to less than 4.5% of GDP by 2025-26. Finance ministers say this kind of thing. It is rarer for the numbers to follow. In 2025-26 it was {v:DEFICIT@2025-10|pct1}.",
+      "Investment by the central government was ₹{v:CAPEX@2020-10|num1} trillion in 2020-21, ₹{v:CAPEX@2022-10|num1} trillion two years later and ₹{v:CAPEX@2024-10|num1} trillion two years after that. As a share of GDP it went from {v:CAPEXGDP@2019-10|pct1} to {v:CAPEXGDP@2024-10|pct1}. From 2020-21 the deficit fell every single year."
+     ],
+     "chart": {
+      "title": "Less borrowing, more building",
+      "from": "2012-04",
+      "to": "2026-03",
+      "series": [
+       {
+        "id": "DEFICIT",
+        "name": "Deficit, % of GDP",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "CAPEXGDP",
+        "name": "Investment spending, % of GDP",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-10",
+        "label": "Pandemic year"
+       }
+      ],
+      "caption": "Orange comes down like a normal repair job. The odd part is that blue goes up while it happens.",
+      "link": [
+       "#in-fiscal?s=budget",
+       "India public finances: budget"
+      ]
+     }
+    },
+    {
+     "title": "How it was paid for",
+     "body": [
+      "Something else had to give, and it was subsidies. In the pandemic the government handed out free grain and settled old bills for food and fertiliser. Subsidies reached ₹{v:SUBSIDY@2020-10|num1} trillion in 2020-21 and were down to ₹{v:SUBSIDY@2024-10|num1} trillion by 2024-25. Taxes did well too, as the economy recovered and prices rose.",
+      "Some of the building boom is bookkeeping. The highways authority and the railways used to borrow a good deal on their own account, where it was harder to see. They were told to stop, and the money now comes from the budget. So the true rise is smaller than the chart makes it look, although it is still large."
+     ],
+     "chart": {
+      "title": "Handouts down, concrete up",
+      "from": "2012-04",
+      "to": "2025-03",
+      "series": [
+       {
+        "id": "SUBSIDY",
+        "name": "Subsidies, ₹ trillion a year",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "CAPEX",
+        "name": "Investment spending",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-10",
+        "label": "Pandemic year"
+       }
+      ],
+      "caption": "Green leaps over blue for one year, then falls back under it and stays there. It is unusual to be able to see a government change its mind on a chart.",
+      "link": [
+       "#in-fiscal?s=mix",
+       "India public finances: where it goes"
+      ]
+     }
+    },
+    {
+     "title": "What came of it",
+     "body": [
+      "The trains filled up. For six years before the pandemic Indian railways had carried between {min:RAIL@2014-10..2019-10|num0} and {max:RAIL@2014-10..2019-10|num0} million tonnes of freight a year. In 2024-25 they carried {v:RAIL@2024-10|num0}. Tolls on the national highways went from ₹{v:TOLL@2020-10|num0} billion in the pandemic year to ₹{v:TOLL@2024-10|num0} billion, partly because electronic tags made them harder to dodge.",
+      "The hope was that private firms would see the new roads and build factories next to them. That is harder to see. Investment by everybody went from {v:GFCFSH@2019-07|pct1} of GDP in the summer of 2019 to {v:GFCFSH@2024-07|pct1} in the summer of 2024, but the central government's own spending accounts for a good part of the rise."
+     ],
+     "quote": "It is easier to build a road than to make somebody want to go down it.",
+     "chart": {
+      "title": "Freight on the railways",
+      "from": "2014-04",
+      "to": "2025-03",
+      "series": [
+       {
+        "id": "RAIL",
+        "name": "Freight, million tonnes a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-10",
+        "label": "Pandemic year"
+       }
+      ],
+      "caption": "Slow growth for six years, and then a third more in five. Coal is a large part of it.",
+      "link": [
+       "#in-economy?s=travel",
+       "India economy: transport and travel"
+      ]
+     }
+    },
+    {
+     "title": "The catch",
+     "body": [
+      "The debt from 2020 did not go away. In 2025-26 interest took {v:INTREV@2025-10|pct0} of everything the central government collected, against {v:INTREV@2017-10|pct0} in 2017-18. More than a third of the money is spent before anyone has decided what to spend it on.",
+      "In 2025-26 the building slowed down. Investment was ₹{v:CAPEX@2025-10|num1} trillion, hardly more than the year before, and smaller as a share of GDP. A road also needs repairing every few years, and nobody has ever cut a ribbon on a pothole."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A big road moves the factories",
+     "body": "Around 2000 India rebuilt nearly 6,000 kilometres of highway linking its four largest cities. The authors find that manufacturing grew faster close to it. It did not on a second route that was planned at the same time and then delayed, which suggests that the road was the reason.",
+     "cite": "Ghani, Goswami and Kerr (2016), *Highway to Success: The Impact of the Golden Quadrilateral Project for the Location and Performance of Indian Manufacturing*, Economic Journal."
+    },
+    {
+     "title": "A small road mostly helps people leave",
+     "body": "India also spent $40 billion on roads to villages. Four years after they were built, the main result was that people found work outside farming. Harvests, incomes and what families owned had hardly changed. A road is worth what is at the other end of it.",
+     "cite": "Asher and Novosad (2020), *Rural Roads and Local Economic Development*, American Economic Review."
+    },
+    {
+     "title": "The railways of the Raj did pay",
+     "body": "Records from colonial India show that when the railway reached a district, trade got cheaper, gaps between local prices shrank and real incomes rose. Lines that were approved and never built had no such effect.",
+     "cite": "Donaldson (2018), *Railroads of the Raj: Estimating the Impact of Transportation Infrastructure*, American Economic Review."
+    }
+   ],
+   "sources": "Spending, receipts, interest and the deficit: Controller General of Accounts, with years before 2017-18 and all subsidies from the Reserve Bank of India's Handbook; GDP and total investment: Ministry of Statistics and Programme Implementation; freight and tolls: the railway and road ministries, via data.gov.in. Investment spending is the central government's capital account, which includes loans to the states for the same purpose. Shares of GDP and of receipts are calculated. One trillion rupees is one lakh crore. A financial year runs from April to March."
   }
  ]
 }

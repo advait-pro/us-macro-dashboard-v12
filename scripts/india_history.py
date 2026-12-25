@@ -53,6 +53,33 @@ def build(offline=False):
     ys = sorted(y for y in days['UP'] if all(y in o for k, o in days.items() if k in ('UP', 'BR', 'RJ', 'TN', 'WB')))
     series['JOBDAYS'] = [[f'{y[:4]}-10-01', round(sum(o.get(y) or 0 for k, o in days.items() if k != 'TG') / 1000, 4)] for y in ys]
     meta['JOBDAYS'] = {'t': 'Days of work under the rural jobs scheme, without Telangana (added up)', 'u': 'billion a year', 's': 'Ministry of Rural Development'}
+    # the central government's money by financial year, in trillions of rupees. The monthly accounts, added up, where all twelve months are in; the Reserve Bank's Handbook before that
+    pub, old = C.read_json('in_public.json'), C.read_json('in_public.json')['hist']
+    MOF, year = 'Ministry of Finance (Controller General of Accounts); Reserve Bank of India', lambda d: int(d[:4]) - (int(d[5:7]) < 4)
+    first = None
+    for sid, k, h, title in (('CAPEX', 'FCAP', 'capex', 'Central government investment spending'), ('INTPAID', 'FINT', 'interest', 'Interest paid by the central government'), ('GOVREV', 'FREC', None, 'Central government receipts without borrowing'), ('GOVEXP', 'FEXP', 'spending', 'All central government spending')):
+        by = {}
+        for d, v in S[k]:
+            by.setdefault(year(d), []).append(v)
+        got = {y: sum(v) / 1000 for y, v in by.items() if len(v) == 12}
+        first = min(got)
+        out = {**({int(y[:4]): v / 1000 for y, v in old[h].items() if int(y[:4]) < first} if h else {}), **got}
+        series[sid], meta[sid] = [[f'{y}-10-01', round(v, 4)] for y, v in sorted(out.items())], {'t': f'{title}, by financial year', 'u': '₹ trillion', 's': MOF}
+    gdp = {int(d[:4]): v / 1000 for d, v in S['GDPYEAR']}
+    done = {int(d[:4]) for d, _ in series['CAPEX']}
+    pct = lambda sid: [[d, round(v / gdp[int(d[:4])] * 100, 3)] for d, v in series[sid] if int(d[:4]) in gdp]  # noqa: E731
+    for sid, base, title in (('CAPEXGDP', 'CAPEX', 'Central government investment spending, share of GDP (calculated)'), ('INTREV', None, 'Interest, share of central government receipts (calculated)')):
+        rev = dict(map(tuple, series['GOVREV']))
+        series[sid] = pct(base) if base else [[d, round(v / rev[d] * 100, 2)] for d, v in series['INTPAID'] if d in rev]
+        meta[sid] = {'t': title, 'u': '%', 's': MOF}
+    series['DEFICIT'] = [[f'{y[:4]}-10-01', v] for y, v in sorted(pub['pct']['deficit'].items()) if int(y[:4]) in done]
+    meta['DEFICIT'] = {'t': 'Central government deficit, share of GDP', 'u': '%', 's': MOF}
+    # subsidies are not in the monthly accounts; the Handbook's newest years are a budget and an estimate, so the last full year used is 2024-25 or later once final
+    series['SUBSIDY'] = [[f'{y[:4]}-10-01', round(v / 1000, 4)] for y, v in sorted(old['subsidies'].items()) if int(y[:4]) <= max(done) - 1]
+    meta['SUBSIDY'] = {'t': 'Central government subsidies, by financial year', 'u': '₹ trillion', 's': RBI}
+    series['GFCFSH'], meta['GFCFSH'] = [[d, v] for d, v in S['GFCFSH']], {'t': 'All investment, share of GDP', 'u': '%', 's': MOSPI}
+    for sid, t, u in (('RAIL', 'Freight carried by the railways, by financial year', 'million tonnes'), ('TOLL', 'Tolls collected on national highways, by financial year', '₹ billion')):
+        series[sid], meta[sid] = [[d, v] for d, v in gov[sid]], {'t': t, 'u': u, 's': 'Ministry of Railways' if sid == 'RAIL' else 'Ministry of Road Transport and Highways'}
     C.write_json('in_history.json', {'series': series, 'meta': meta, 'stats': stats})
     C.log('India', 'in_history.json', 'ok', f'{len(series)} series')
 

@@ -17,8 +17,8 @@ import { section, note, seg, control, select, failed } from './ui.js';
 
 // sections with a Stories sub-tab
 export const TAB_NAMES = { economy: 'Economy', demographics: 'Demographics', states: 'States', fiscal: 'Federal fiscal and debt', external: 'Balance of payments and trade', rates: 'Rates and credit', liquidity: 'Liquidity', energy: 'Energy', markets: 'Global markets', banking: 'Banking and financial services', oilgas: 'Oil and gas',
-  'uk-economy': 'Economy', 'uk-rates': 'Rates and credit', 'uk-banking': 'Banking', 'uk-oilgas': 'Oil and gas', 'in-economy': 'Economy', 'in-external': 'Balance of payments and trade', 'in-banking': 'Banking', 'in-liquidity': 'Liquidity' };
-export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas', 'uk-economy', 'uk-rates', 'uk-banking', 'uk-oilgas', 'in-economy', 'in-external', 'in-banking', 'in-liquidity'];
+  'uk-economy': 'Economy', 'uk-fiscal': 'Public finances and debt', 'uk-rates': 'Rates and credit', 'uk-banking': 'Banking', 'uk-oilgas': 'Oil and gas', 'in-economy': 'Economy', 'in-fiscal': 'Public finances and debt', 'in-external': 'Balance of payments and trade', 'in-banking': 'Banking', 'in-liquidity': 'Liquidity' };
+export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas', 'uk-economy', 'uk-fiscal', 'uk-rates', 'uk-banking', 'uk-oilgas', 'in-economy', 'in-fiscal', 'in-external', 'in-banking', 'in-liquidity'];
 // a country's stories have their own two files: the text, and the series it quotes. The rest are about the United States
 const FILES = { uk: ['uk_history.json', 'uk_stories.json'], in: ['in_history.json', 'in_stories.json'] };
 const filesFor = (view) => FILES[/^([a-z]{2})-/.exec(view)?.[1]] || ['history.json', 'stories.json'];
