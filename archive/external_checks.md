@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-25T03:48+00:00 UTC. 444 numbers compared: 210 with an independent source, 169 with the publisher's own figure, 65 recalculated. 0 outside tolerance, 1 not run.
+Run 2026-12-25T04:23+00:00 UTC. 454 numbers compared: 213 with an independent source, 170 with the publisher's own figure, 71 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,7 @@ None.
 
 ## Not run
 
-- germany, check MANUF: HTTPError: HTTP Error 500: Internal Server Error { "error": [{"status": 500,"id": SERVER,"label": "EJB Exception: "}]}
+None.
 
 ## No outside figure exists
 
@@ -379,6 +379,7 @@ None.
 | UK | Energy by user, sum of the fuels in the balance | 1465.297 | 1465.299 | TWh | 2022 | Energy Security and Net Zero, long table | 3 | ok |
 | UK | Energy used, months added up | 1914.88 | 1914.53 | TWh | 2024 | Energy Security and Net Zero, long table | 3 | ok |
 | UK | Electricity lost on the wires, share of output | 9.8178 | 9.6056 | % of output | 2025 | World Bank (EG.ELC.LOSS.ZS) | 1 | ok |
+| UK | Growth added by each industry, summed | 1.2921 | 1.3383 | pts | 2026-07-01 | ONS, growth of all industries together | 3 | ok |
 | UK | Oil output, months added up | 49.3606 | 49.3615 | Mt | 2020 | Energy Security and Net Zero, yearly history | 1 | ok |
 | UK | Crude and feedstock imports, months added up | 52.268 | 52.2829 | Mt | 2018 | Energy Security and Net Zero, yearly history | 1 | ok |
 | UK | Oil processed by refineries, months added up | 58.6972 | 58.6972 | Mt | 2018 | Energy Security and Net Zero, yearly history | 1 | ok |
@@ -409,6 +410,7 @@ None.
 | Germany | Household spending, year over year | 11.0487 | 11.0 | % | 2022-01-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Investment, year over year | -2.5508 | -2.6 | % | 2021-10-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Real GDP, quarter on quarter | 0.848 | 0.8 | % | 2017-07-01 | Eurostat, its own published growth rate | 2 | ok |
+| Germany | Factory output, year over year | -3.4588 | -3.8 | % | 2024-08-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Output of cars and parts, year over year | 5.0262 | 4.6 | % | 2025-12-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Producer prices, year over year | 17.3496 | 17.3 | % | 2023-01-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | House prices, year over year | 5.8 | 5.6985 | % | 2017-07-01 | worked out from Eurostat's index | 2 | ok |
@@ -427,6 +429,7 @@ None.
 | India | New financial saving less new debt, quarters added up | 13910.62 | 13910.63 | ₹bn | 2022 | Reserve Bank of India, its published year | 3 | ok |
 | India | New financial saving of households | 36018.39 | 35756.57 | ₹bn | 2023-24 | statistics ministry, national accounts | 1 | ok |
 | India | New debts of households | 19094.25 | 18790.0 | ₹bn | 2023-24 | statistics ministry, national accounts | 1 | ok |
+| India | Growth added by each sector, summed | 8.1151 | 8.0831 | pts | 2026-07-01 | Ministry of Statistics, growth of the whole economy | 3 | ok |
 | India | Energy supplied, sum of the fuels | 675.394 | 675.395 | Mtoe | 2015-16 | Ministry of Statistics, its published total | 3 | ok |
 | India | Energy used, sum of the fuels and users | 492.73 | 492.728 | Mtoe | 2018-19 | Ministry of Statistics, its published total | 3 | ok |
 | India | Crude oil imports | 232.4721 | 233.0 | Mt | 2022-23 | Reserve Bank of India, crude oil imports in tonnes | 1 | ok |
@@ -471,6 +474,13 @@ None.
 | India | Crude oil pumped at home without condensate, months added up | 26.5 | 26.0 | Mt | 2024 | Reserve Bank Handbook, financial years | 2 | ok |
 | India | Oil imports less exports equal net imports | 17.2543 | 17.2542 | Mt | 2026-03-01 | net row of the same file | 3 | ok |
 | India | Price paid for imported crude, half-year averages | 67.9193 | 66.2967 | $/barrel | 2025-07 | EIA Brent spot price, via FRED | 1 | ok |
+| India | Crude oil imports, all sellers | 244.29 | 227.75 | Mt | 2022 | Reserve Bank Handbook, financial years turned into calendar years | 1 | ok |
+| India | Natural gas imports | 28.701 | 27.9252 | Mtoe | 2021 | Petroleum ministry answer to parliament, cubic metres turned into oil equivalent | 1 | ok |
+| India | Liquefied gas imports, all sellers | 27.22 | 25.5432 | Mt | 2024 | Petroleum ministry answer to parliament, turned into tonnes and calendar years | 1 | ok |
+| India | Crude oil refined, plants add up | 22.8784 | 22.8781 | Mt | 2026-09-01 | total row of the same file | 3 | ok |
+| India | Fuel sold abroad, kinds add up | 5.0319 | 5.0317 | Mt | 2025-07-01 | total row of the same file | 3 | ok |
+| India | Fuel bought abroad, kinds add up | 1.8869 | 1.887 | Mt | 2026-07-01 | total row of the same file | 3 | ok |
+| India | Crude oil pumped, operators add up | 2.1 | 2.11 | Mt | 2026-02-01 | total row of the same file | 3 | ok |
 | India | Arrivals from abroad, foreigners and Indians abroad together | 17.43 | 17.423 | million | 2018 | UN Tourism, via the World Bank | 1 | ok |
 | India | Deaths on national highways, states add up | 50251.0 | 50251 | people | 2020 | total row of the same table | 3 | ok |
 | India | Road deaths per 100,000 people | 12.5 | 12.0224 | per 100,000 | 2023 | the same deaths over United Nations population | 3 | ok |

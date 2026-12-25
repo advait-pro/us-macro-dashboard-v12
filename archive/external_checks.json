@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-25T03:48+00:00",
+"generated": "2026-12-25T04:23+00:00",
 "counts": {
-"checked": 444,
-"independent": 210,
-"published": 169,
-"recalculated": 65,
+"checked": 454,
+"independent": 213,
+"published": 170,
+"recalculated": 71,
 "review": 0,
-"not_run": 1
+"not_run": 0
 },
 "checks": [
 {
@@ -4419,6 +4419,20 @@
 },
 {
 "area": "UK",
+"name": "Growth added by each industry, summed",
+"ours": 1.2921,
+"theirs": 1.3383,
+"gap": -0.0462,
+"tol": 0.2,
+"source": "ONS, growth of all industries together",
+"level": 3,
+"status": "ok",
+"asof": "2026-07-01",
+"unit": "pts",
+"note": "worst of 4 dates to 2026-07-01"
+},
+{
+"area": "UK",
 "name": "Oil output, months added up",
 "ours": 49.3606,
 "theirs": 49.3615,
@@ -4839,6 +4853,20 @@
 },
 {
 "area": "Germany",
+"name": "Factory output, year over year",
+"ours": -3.4588,
+"theirs": -3.8,
+"gap": 0.3412,
+"tol": 1.0,
+"source": "Eurostat, its own published growth rate",
+"level": 2,
+"status": "ok",
+"asof": "2024-08-01",
+"unit": "%",
+"note": "Eurostat works this out before adjusting for the season; worst of 36 dates to 2026-10-01"
+},
+{
+"area": "Germany",
 "name": "Output of cars and parts, year over year",
 "ours": 5.0262,
 "theirs": 4.6,
@@ -5088,6 +5116,20 @@
 "asof": "2023-24",
 "unit": "₹bn",
 "note": "worst of 3 dates to 2024-25"
+},
+{
+"area": "India",
+"name": "Growth added by each sector, summed",
+"ours": 8.1151,
+"theirs": 8.0831,
+"gap": 0.032,
+"tol": 0.2,
+"source": "Ministry of Statistics, growth of the whole economy",
+"level": 3,
+"status": "ok",
+"asof": "2026-07-01",
+"unit": "pts",
+"note": "worst of 4 dates to 2026-07-01"
 },
 {
 "area": "India",
@@ -5707,6 +5749,104 @@
 },
 {
 "area": "India",
+"name": "Crude oil imports, all sellers",
+"ours": 244.29,
+"theirs": 227.75,
+"gap": 16.54,
+"tol": 18.22,
+"source": "Reserve Bank Handbook, financial years turned into calendar years",
+"level": 1,
+"status": "ok",
+"asof": "2022",
+"unit": "Mt",
+"note": "worst of 6 dates to 2024"
+},
+{
+"area": "India",
+"name": "Natural gas imports",
+"ours": 28.701,
+"theirs": 27.9252,
+"gap": 0.7758,
+"tol": 1.6755,
+"source": "Petroleum ministry answer to parliament, cubic metres turned into oil equivalent",
+"level": 1,
+"status": "ok",
+"asof": "2021",
+"unit": "Mtoe",
+"note": "worst of 5 dates to 2024"
+},
+{
+"area": "India",
+"name": "Liquefied gas imports, all sellers",
+"ours": 27.22,
+"theirs": 25.5432,
+"gap": 1.6768,
+"tol": 2.0435,
+"source": "Petroleum ministry answer to parliament, turned into tonnes and calendar years",
+"level": 1,
+"status": "ok",
+"asof": "2024",
+"unit": "Mt",
+"note": "worst of 4 dates to 2024"
+},
+{
+"area": "India",
+"name": "Crude oil refined, plants add up",
+"ours": 22.8784,
+"theirs": 22.8781,
+"gap": 0.0003,
+"tol": 0.0229,
+"source": "total row of the same file",
+"level": 3,
+"status": "ok",
+"asof": "2026-09-01",
+"unit": "Mt",
+"note": "worst of 24 dates to 2026-11-01"
+},
+{
+"area": "India",
+"name": "Fuel sold abroad, kinds add up",
+"ours": 5.0319,
+"theirs": 5.0317,
+"gap": 0.0002,
+"tol": 0.0252,
+"source": "total row of the same file",
+"level": 3,
+"status": "ok",
+"asof": "2025-07-01",
+"unit": "Mt",
+"note": "worst of 24 dates to 2026-09-01"
+},
+{
+"area": "India",
+"name": "Fuel bought abroad, kinds add up",
+"ours": 1.8869,
+"theirs": 1.887,
+"gap": -0.0001,
+"tol": 0.0094,
+"source": "total row of the same file",
+"level": 3,
+"status": "ok",
+"asof": "2026-07-01",
+"unit": "Mt",
+"note": "worst of 24 dates to 2026-09-01"
+},
+{
+"area": "India",
+"name": "Crude oil pumped, operators add up",
+"ours": 2.1,
+"theirs": 2.11,
+"gap": -0.01,
+"tol": 0.0422,
+"source": "total row of the same file",
+"level": 3,
+"status": "ok",
+"asof": "2026-02-01",
+"unit": "Mt",
+"note": "worst of 24 dates to 2026-11-01"
+},
+{
+"area": "India",
 "name": "Arrivals from abroad, foreigners and Indians abroad together",
 "ours": 17.43,
 "theirs": 17.423,
@@ -6238,13 +6378,7 @@
 "note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
 }
 ],
-"not_run": [
-[
-"germany",
-"check MANUF",
-"HTTPError: HTTP Error 500: Internal Server Error { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}"
-]
-],
+"not_run": [],
 "uncovered": [
 [
 "India",
