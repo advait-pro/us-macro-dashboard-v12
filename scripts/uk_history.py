@@ -112,6 +112,11 @@ def build(offline=False):
     for sid, new in (('GBPUSD', 'GBP16_D'), ('STERLING', 'STER16_D')):  # the weeks around the referendum of June 2016
         title, unit, src = FROM_UK[sid]
         add(new, [[d, v] for d, v in uk['series'][sid] if '2016-05-01' <= d <= '2016-10-31' and v is not None], f'{title}, day by day in 2016', unit, src)
+    for sid, new, title in (('RESERVES', 'RESERVES', 'Money that banks keep at the Bank of England'), ('STREPO', 'STREPO', 'Lent to banks for a week (short-term repo)'), ('ILTR', 'ILTR', 'Lent to banks for six months (indexed long-term repo)'),
+                            ('APFGILTS', 'APF', 'Government bonds held by the Bank of England'), ('TFSME', 'TFSME', 'Pandemic loans to banks (TFSME)')):
+        add(new, [[d, round(v / 1000, 3)] for d, v in monthly({dt.date.fromisoformat(d): v for d, v in uk['series'][sid] if v is not None})], title, '£ billion', BOE)
+    six = dict(map(tuple, series['ILTR']))
+    add('BANKLOANS', [[d, round(v + six[d], 3)] for d, v in series['STREPO'] if d in six], 'Lent to banks in the regular weekly auctions, both kinds (added up)', '£ billion', BOE)
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)

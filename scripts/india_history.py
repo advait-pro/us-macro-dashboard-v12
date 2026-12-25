@@ -48,6 +48,29 @@ def build(offline=False):
     for c in ('BR', 'UP', 'KL', 'TN', 'WB'):  # the government's own yearly sample of births, by state
         series[f'TFR_{c}'] = [[f'{y}-07-01', v] for y, v in sorted(states['t']['fertility'][c].items()) if v is not None]
         meta[f'TFR_{c}'] = {'t': f"Children per woman, {states['names'][c]}", 'u': 'children', 's': 'Sample Registration System, via the Reserve Bank of India'}
+    # crude oil by seller and fuel by buyer, calendar years, from the site's own oil and gas file; a barrel is a tonne over 7.33
+    oil = C.read_json('in_oilgas.json')['who']
+    CEPII, EU = 'CEPII, BACI', set('AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE GBR'.split())
+    out = {k: [] for k in ('RUSOIL', 'RUSSHARE', 'IRQOIL', 'SAUOIL', 'USAOIL', 'RUSPRICE', 'RESTPRICE', 'RUSSAVED')}
+    for y, w in sorted(oil['crude'].items()):
+        d, by, tot = f'{y}-07-01', {c: (t, usd) for c, t, usd in w['by']}, w['total']
+        rt, ru = by.get('RUS', (0, 0))
+        out['RUSOIL'].append([d, rt]); out['RUSSHARE'].append([d, round(rt / tot * 100, 2)])
+        for c in ('IRQ', 'SAU', 'USA'):
+            out[f'{c}OIL'].append([d, by.get(c, (0, 0))[0]])
+        t, usd = sum(v[0] for c, v in by.items() if c != 'RUS'), sum(v[1] for c, v in by.items() if c != 'RUS')
+        rest = usd * 1000 / (t * 7.33)
+        out['RESTPRICE'].append([d, round(rest, 2)])
+        if rt > 20:  # a few cargoes do not make a price
+            mine = ru * 1000 / (rt * 7.33)
+            out['RUSPRICE'].append([d, round(mine, 2)]); out['RUSSAVED'].append([d, round((rest - mine) * rt * 7.33 / 1000, 2)])
+    NAMES = {'RUSOIL': ('Crude oil bought from Russia', 'million tonnes'), 'RUSSHARE': ('Russia, share of crude oil imports (calculated)', '%'), 'IRQOIL': ('Crude oil bought from Iraq', 'million tonnes'), 'SAUOIL': ('Crude oil bought from Saudi Arabia', 'million tonnes'),
+             'USAOIL': ('Crude oil bought from the United States', 'million tonnes'), 'RUSPRICE': ('Average price of a barrel from Russia (calculated)', '$'), 'RESTPRICE': ('Average price of a barrel from everyone else (calculated)', '$'), 'RUSSAVED': ('What the lower Russian price was worth in the year (calculated)', '$ billion')}
+    for sid, pts in out.items():
+        series[sid], meta[sid] = pts, {'t': NAMES[sid][0], 'u': NAMES[sid][1], 's': CEPII}
+    series['EUFUEL'] = [[f'{y}-07-01', round(sum(t for c, t, _ in w['by'] if c in EU), 3)] for y, w in sorted(oil['fuelout'].items())]
+    meta['EUFUEL'] = {'t': 'Fuel sold to the European Union and Britain', 'u': 'million tonnes', 's': CEPII}
+    series['CRUDEPX'], meta['CRUDEPX'] = [[d, round(v, 2)] for d, v in C.read_json('in_gov.json')['series']['CRUDEPX']], {'t': 'Average price paid for a barrel of imported crude (calculated)', 'u': '$', 's': 'Ministry of Petroleum and Natural Gas'}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):

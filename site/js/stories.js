@@ -17,8 +17,8 @@ import { section, note, seg, control, select, failed } from './ui.js';
 
 // sections with a Stories sub-tab
 export const TAB_NAMES = { economy: 'Economy', demographics: 'Demographics', states: 'States', fiscal: 'Federal fiscal and debt', external: 'Balance of payments and trade', rates: 'Rates and credit', liquidity: 'Liquidity', energy: 'Energy', markets: 'Global markets', banking: 'Banking and financial services', oilgas: 'Oil and gas',
-  'uk-economy': 'Economy', 'uk-fiscal': 'Public finances and debt', 'uk-external': 'Balance of payments and trade', 'uk-rates': 'Rates and credit', 'uk-banking': 'Banking', 'uk-oilgas': 'Oil and gas', 'in-economy': 'Economy', 'in-demographics': 'Demographics', 'in-fiscal': 'Public finances and debt', 'in-external': 'Balance of payments and trade', 'in-banking': 'Banking', 'in-liquidity': 'Liquidity' };
-export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas', 'uk-economy', 'uk-fiscal', 'uk-external', 'uk-rates', 'uk-banking', 'uk-oilgas', 'in-economy', 'in-demographics', 'in-fiscal', 'in-external', 'in-banking', 'in-liquidity'];
+  'uk-economy': 'Economy', 'uk-fiscal': 'Public finances and debt', 'uk-external': 'Balance of payments and trade', 'uk-rates': 'Rates and credit', 'uk-banking': 'Banking', 'uk-liquidity': 'Liquidity', 'uk-oilgas': 'Oil and gas', 'in-economy': 'Economy', 'in-demographics': 'Demographics', 'in-fiscal': 'Public finances and debt', 'in-external': 'Balance of payments and trade', 'in-banking': 'Banking', 'in-liquidity': 'Liquidity', 'in-oilgas': 'Oil and gas' };
+export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas', 'uk-economy', 'uk-fiscal', 'uk-external', 'uk-rates', 'uk-banking', 'uk-liquidity', 'uk-oilgas', 'in-economy', 'in-demographics', 'in-fiscal', 'in-external', 'in-banking', 'in-liquidity', 'in-oilgas'];
 // a country's stories have their own two files: the text, and the series it quotes. The rest are about the United States
 const FILES = { uk: ['uk_history.json', 'uk_stories.json'], in: ['in_history.json', 'in_stories.json'] };
 const filesFor = (view) => FILES[/^([a-z]{2})-/.exec(view)?.[1]] || ['history.json', 'stories.json'];
@@ -343,7 +343,7 @@ function lagChart(c, hist, onMissing) {
 
 // a stat's number big, any words after it (points, years, a day) smaller
 function statValue(v) {
-  const m = /^([−+\-]?[$]?[\d.,]+(?:[%×]|[kKMBT]\b)?)\s+(.+)$/.exec(v);
+  const m = /^([−+\-]?[$£₹]?[\d.,]+(?:[%×]|[kKMBT]\b)?)\s+(.+)$/.exec(v);
   return h('span', { class: 'case-stat-v' }, ...(m ? [m[1], h('span', { class: 'case-stat-u' }, m[2])] : [v]));
 }
 

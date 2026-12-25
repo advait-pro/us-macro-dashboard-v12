@@ -1021,6 +1021,186 @@
     }
    ],
    "sources": "Children per woman, population, ages and life expectancy for India: United Nations World Population Prospects, via the World Bank; the last few years are estimates, because India has not completed a census since 2011. Births in a year are calculated from the birth rate and the population. State figures are from the government's Sample Registration System, via the Reserve Bank of India's Handbook, so they do not match the national line exactly. The figures for the sterilisation campaign of 1976-77 are from published histories."
+  },
+  {
+   "kind": "case",
+   "id": "russian-oil-2022",
+   "tab": "in-oilgas",
+   "kicker": "India · Oil and gas",
+   "title": "India had never cared for Russian oil until nobody else would buy it",
+   "dek": "In 2021 Russia supplied {v:RUSSHARE@2021-07|pct0} of India's crude oil. Two years later it supplied {v:RUSSHARE@2023-07|pct0}, more than any other country. Nothing had changed about the oil. It had been abandoned by its previous owners, and the price reflected that.",
+   "from": "2013-01",
+   "to": "2024-12",
+   "stats": [
+    {
+     "value": "{v:RUSOIL@2021-07|num0} to {v:RUSOIL@2024-07|num0} million tonnes",
+     "label": "crude oil that India bought from Russia, 2021 and 2024"
+    },
+    {
+     "value": "${v:RUSPRICE@2023-07|num0} against ${v:RESTPRICE@2023-07|num0}",
+     "label": "average price of a barrel from Russia and from everyone else, 2023 (calculated)"
+    },
+    {
+     "value": "${v:RUSSAVED@2023-07|num0} billion",
+     "label": "what the difference was worth to India that year (calculated)"
+    },
+    {
+     "value": "{pch:EUFUEL@2021-07..2023-07|spct0}",
+     "label": "fuel that India sold to the EU and Britain, 2021 to 2023"
+    }
+   ],
+   "sections": [
+    {
+     "title": "An awkward customer",
+     "body": [
+      "India buys nearly nine-tenths of its crude oil from abroad. For decades it bought from the Gulf, which is a few days away by sea. Russian oil came from the Baltic, went the long way round and cost no less when it arrived. In 2021 India took {v:RUSOIL@2021-07|num0} million tonnes of it, out of more than two hundred.",
+      "In February 2022 Russia invaded Ukraine. The European countries that had been buying its oil for half a century began to stop. A tanker of oil that has lost its customer is worth a good deal less than one that hasn't. It still has to go somewhere."
+     ]
+    },
+    {
+     "title": "The new best friend",
+     "body": [
+      "It went to India and China. India bought {v:RUSOIL@2022-07|num0} million tonnes from Russia in 2022, {v:RUSOIL@2023-07|num0} in 2023 and {v:RUSOIL@2024-07|num0} in 2024. Iraq had been the largest seller for years and was left some way behind.",
+      "Everybody else lost a little. The United States lost most, going from {v:USAOIL@2021-07|num0} million tonnes to {v:USAOIL@2024-07|num0}. India was asked about its conscience in several capitals. In Washington in April 2022 its foreign minister, S. Jaishankar, said he suspected that what India bought in a month was less than what Europe bought in an afternoon. At the time it was a fair point."
+     ],
+     "chart": {
+      "title": "Who sells India its oil",
+      "from": "2013-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "RUSOIL",
+        "name": "Russia, million tonnes a year",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "IRQOIL",
+        "name": "Iraq",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "SAUOIL",
+        "name": "Saudi Arabia",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "USAOIL",
+        "name": "United States",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-01",
+        "label": "2022"
+       }
+      ],
+      "caption": "Three lines move slowly for ten years. The fourth goes from the floor to the ceiling in two.",
+      "link": [
+       "#in-oilgas?s=trade",
+       "India oil and gas: imports and exports"
+      ]
+     }
+    },
+    {
+     "title": "The discount",
+     "body": [
+      "Customs records give the weight and the value of each country's oil, so the average price can be worked out. In 2023 a barrel from Russia cost India ${v:RUSPRICE@2023-07|num0} and a barrel from anywhere else ${v:RESTPRICE@2023-07|num0}. On that year's purchases the gap comes to ${v:RUSSAVED@2023-07|num0} billion.",
+      "In December 2022 the G7 countries had added a twist. Their ships and insurers could carry Russian oil only if it was sold for $60 a barrel or less. The idea was to keep the oil flowing and the money down. Russia replied by collecting several hundred elderly tankers that were insured by nobody in particular. By 2024 the gap that India paid had shrunk to about ${v:RESTPRICE@2024-07|num0} against ${v:RUSPRICE@2024-07|num0}."
+     ],
+     "chart": {
+      "title": "The price of being unpopular",
+      "from": "2016-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "RESTPRICE",
+        "name": "From everyone else, $ a barrel",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "RUSPRICE",
+        "name": "From Russia",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-01",
+        "label": "2023"
+       }
+      ],
+      "caption": "Red begins in 2022, because before that India bought too little for a price to mean much. The gap is widest in 2023 and almost closed a year later.",
+      "link": [
+       "#in-oilgas?s=trade",
+       "India oil and gas: imports and exports"
+      ]
+     }
+    },
+    {
+     "title": "And back to Europe",
+     "body": [
+      "What happened next is the best part. India has more refineries than it needs. It turns crude into diesel and jet fuel and sells what it doesn't use. Europe had stopped buying Russian diesel as well, and was short.",
+      "So India's sales of fuel to the EU and Britain went from {v:EUFUEL@2021-07|num0} million tonnes in 2021 to {v:EUFUEL@2023-07|num0} in 2023. Once oil has been through a refinery nobody can say where it was born, and under the rules of the time it counted as Indian. Europe got its diesel, Russia sold its crude, and the refineries at Jamnagar were paid for introducing them."
+     ],
+     "quote": "The oil went a good deal further than before and ended up in much the same cars.",
+     "chart": {
+      "title": "Indian fuel for European cars",
+      "from": "2013-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "EUFUEL",
+        "name": "Fuel sold to the EU and Britain, million tonnes a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-01",
+        "label": "2022"
+       }
+      ],
+      "caption": "It more than doubles in two years. Before 2022 it had wandered between four and ten.",
+      "link": [
+       "#in-oilgas?s=trade",
+       "India oil and gas: imports and exports"
+      ]
+     }
+    },
+    {
+     "title": "Washington notices",
+     "body": [
+      "It could not go on without somebody noticing. In the summer of 2025 the European Union put a refinery part-owned by Russia's Rosneft, at Vadinar in Gujarat, under sanctions. In August the United States added 25% to its tariffs on Indian goods as a punishment for the oil. In October it blacklisted Russia's two largest oil companies. The extra tariff came off in February 2026, in return for a promise that India would stop buying. The yearly figures by country used here end in 2024, so they can't yet show whether it did.",
+      "The larger lesson was visible by then. A boycott by some of the customers doesn't take oil off the market. It changes the route and the price. Russia earned less on each barrel, India paid less, and a great many old ships had one last profitable voyage."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It was the embargo that hurt",
+     "body": "The authors work from Russia's own customs records, shipment by shipment. They find that the market for its crude broke into pieces, and that Europe's embargo did a good deal to push the price down. The discount cost Russia a large part of what it would have earned in 2022.",
+     "cite": "Babina, Hilgenstock, Itskhoki, Mironov and Ribakova (2023), *Assessing the Impact of International Sanctions on Russian Oil Exports*, CEPR Discussion Paper 17957."
+    },
+    {
+     "title": "A price cap is a strange tool for a strange job",
+     "body": "Economists normally dislike price caps. Three of them explain why this one was tried: the aim was to cut Russia's income without cutting the world's supply. They go through the objections and compare them with what happened in the first six months.",
+     "cite": "Johnson, Rachel and Wolfram (2023), *Design and Implementation of the Price Cap on Russian Oil Exports*, Journal of Comparative Economics."
+    },
+    {
+     "title": "The old tankers changed the sums",
+     "body": "The more ships Russia could find outside Western control, the less the cap mattered. The authors model the race between the two. Sanctions did cut Russia's profits, but tightening the cap does less than one would think, and going after the ships may do more.",
+     "cite": "Cardoso, Salant and Daubanes (2025), *The Dynamics of Evasion: The Price Cap on Russian Oil Exports and the Amassing of the Shadow Fleet*, MIT CEEPR Working Paper 2025-05."
+    }
+   ],
+   "sources": "Trade by country: CEPII's BACI database, built from the United Nations' customs records, by calendar year. Prices are calculated as value over weight at 7.33 barrels a tonne. They leave out shipping and insurance, and oil comes in better and worse grades, so the gap is a guide and not an exact discount. Sanctions, tariffs and the price cap are from official announcements and press reports."
   }
  ]
 }

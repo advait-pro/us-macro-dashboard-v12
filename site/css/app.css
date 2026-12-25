@@ -687,8 +687,8 @@ svg .band.chapter.active { opacity: .16; }
 .case-meta { font-size: var(--text-xs); letter-spacing: .02em; color: var(--color-muted); margin: 0; padding-bottom: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
 .case-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-md) var(--space-lg); margin: var(--space-lg) 0 var(--space-xl, 2.2rem); }
 .case-stat { display: flex; flex-direction: column; gap: 6px; padding-top: var(--space-sm); border-top: 2px solid var(--color-ink); }
-.case-stat-v { font-family: var(--font-display); font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
-.case-stat-u { font-size: 0.5em; font-weight: 600; letter-spacing: 0; margin-left: 0.25em; color: var(--color-ink-2, var(--color-ink)); }
+.case-stat-v { font-family: var(--font-display); font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+.case-stat-u { display: inline-block; white-space: nowrap; line-height: 1.5; font-size: 0.5em; font-weight: 600; letter-spacing: 0; margin-left: 0.25em; color: var(--color-ink-2, var(--color-ink)); }
 .case-stat-l { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.4; }
 .case-sec { margin-top: var(--space-2xl, 3rem); }
 .case-sec h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.65rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 var(--space-md); text-wrap: balance; }

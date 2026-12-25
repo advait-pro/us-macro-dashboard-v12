@@ -16,7 +16,7 @@ const { chromium, devices } = require('playwright');
 
 const SITE = path.resolve(__dirname, '../../site');
 const OUT = path.resolve(process.argv[2] || 'qa-out');
-const PORT = 8790 + Math.floor(Math.random() * 100);
+const PORT = 20000 + Math.floor(Math.random() * 10000); // several checks may run at once
 const BAD = /\b(NaN|undefined|Infinity|Invalid Date)\b|\[object \w+\]|(^|\s)null(\s|$)/;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain', '.gz': 'application/gzip' };
 

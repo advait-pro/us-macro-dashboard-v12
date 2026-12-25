@@ -1035,6 +1035,160 @@
     }
    ],
    "sources": "Exchange rates: Bank of England, rates at the end of the London afternoon; trade, prices, pay and investment: Office for National Statistics. Goods exports and imports are in the money of the day and jump about because of gold. Yearly shares of GDP are the average of four quarters. Business investment is after inflation. The course of the referendum night is from press reports."
+  },
+  {
+   "kind": "case",
+   "id": "bank-lends-it-back",
+   "tab": "uk-liquidity",
+   "kicker": "UK · Liquidity",
+   "title": "The Bank of England is taking its money back and lending it out again",
+   "dek": "Between 2009 and 2021 the Bank of England created nearly £900 billion and bought bonds with it, almost all of them the government's. Since 2022 it has been putting the money away. It turns out that the banks had got used to having it around. By November 2026 they were borrowing £{v:BANKLOANS@2026-11|num0} billion of it back.",
+   "from": "2006-05",
+   "to": "2026-11",
+   "stats": [
+    {
+     "value": "£{max:APF@2009-03..2022-12|num0} to £{v:APF@2026-11|num0} billion",
+     "label": "government bonds held by the Bank, early 2022 and November 2026"
+    },
+    {
+     "value": "£{max:RESERVES@2019-01..2022-12|num0} to £{v:RESERVES@2026-11|num0} billion",
+     "label": "money that commercial banks keep at the Bank, same dates"
+    },
+    {
+     "value": "£{v:STREPO@2023-11|num1} to £{v:STREPO@2026-11|num0} billion",
+     "label": "lent to banks for a week at a time, November 2023 and November 2026"
+    },
+    {
+     "value": "£{v:RESERVES@2007-07|num0} billion",
+     "label": "what the banks got by on in July 2007"
+    }
+   ],
+   "sections": [
+    {
+     "title": "What a bank keeps in the bank",
+     "body": [
+      "Banks have a bank. When you pay your landlord and he uses a different one from yours, the two settle up by moving money between their accounts at the Bank of England. These balances are called reserves. No customer ever sees them, and nothing works without them.",
+      "In July 2007 the whole British banking system managed on £{v:RESERVES@2007-07|num0} billion. It was like running a restaurant with one spare plate. It is very efficient, and you find out about the drawback all at once."
+     ]
+    },
+    {
+     "title": "Filling the tank",
+     "body": [
+      "In March 2009, with interest rates close to nothing and the economy still falling, the Bank began to buy government bonds. It paid by adding to the balances of the banks. That is all that creating money means these days. Somebody in Threadneedle Street types a number.",
+      "It bought more in 2011, 2016 and 2020. At the start of 2022 it held £{max:APF@2009-03..2022-12|num0} billion of bonds, and the banks held £{max:RESERVES@2019-01..2022-12|num0} billion of reserves, about forty times as much as in 2007."
+     ],
+     "chart": {
+      "title": "The Bank's bonds and the banks' money",
+      "from": "2006-05",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "APF",
+        "name": "Government bonds held by the Bank, £ billion",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "RESERVES",
+        "name": "Reserves held by commercial banks",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-03",
+        "label": "Buying starts"
+       },
+       {
+        "at": "2022-02",
+        "label": "Into reverse"
+       }
+      ],
+      "caption": "The lines go up together, because one pays for the other. On the way down orange keeps falling and blue stops.",
+      "link": [
+       "#uk-liquidity",
+       "UK: liquidity"
+      ]
+     }
+    },
+    {
+     "title": "Letting it out",
+     "body": [
+      "In 2022 inflation was heading for ten per cent and the Bank went into reverse. It stopped replacing bonds that fell due and, from the autumn, sold some too. When it sells a bond the money that comes in ceases to exist. The banks had also begun to repay the cheap loans that they had been given in the pandemic, which took out more.",
+      "By November 2023 reserves were down to £{v:RESERVES@2023-11|num0} billion. The question that nobody could answer was how low they could go. The Americans had tried this in 2019 and found out in one bad week in September, when the overnight rate more than doubled in a day."
+     ]
+    },
+    {
+     "title": "A standing offer",
+     "body": [
+      "The Bank of England decided not to guess. Every week it offers to lend banks as much as they want, at Bank Rate, against government bonds. There is a six-month version as well. Banks that are short can top up, and the total finds its own level. The Bank told them that using it was normal and nothing to be ashamed of, which matters more to a banker than one might think.",
+      "At first hardly anybody came. In November 2023 the weekly loan stood at £{v:STREPO@2023-11|num1} billion. A year later it was £{v:STREPO@2024-11|num0} billion, then £{v:STREPO@2025-11|num0} billion, and in November 2026 it was £{v:STREPO@2026-11|num0} billion. The six-month loans came to £{v:ILTR@2026-11|num0} billion on top."
+     ],
+     "quote": "Reserves have stopped falling. The Bank goes on selling bonds, and the banks go on borrowing back what they lose.",
+     "chart": {
+      "title": "Borrowing it back",
+      "from": "2022-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "STREPO",
+        "name": "Weekly loans to banks, £ billion",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "ILTR",
+        "name": "Six-month loans to banks",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "TFSME",
+        "name": "Pandemic loans, being repaid",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-11",
+        "label": "Bond sales begin"
+       }
+      ],
+      "caption": "Blue runs down as the old loans are repaid. Orange and green come up from nothing to take its place, and then some.",
+      "link": [
+       "#uk-liquidity",
+       "UK: liquidity"
+      ]
+     }
+    },
+    {
+     "title": "What it costs",
+     "body": [
+      "There is a bill, and it goes to the taxpayer. The Bank bought its bonds when they were dear and is selling them when they are cheap, and in the meantime it pays the banks more interest on reserves than the bonds bring in. While rates were low the scheme made £124 billion, all of which was sent to the Treasury and spent. Since late 2022 the money has gone the other way. The Institute for Fiscal Studies puts the payment for 2026-27 alone at £19 billion.",
+      "Whether the banks really need £{v:RESERVES@2026-11|num0} billion is another matter. In 2007 they thought they needed £{v:RESERVES@2007-07|num0} billion, and they were wrong. They may be wrong in the other direction now, but it is a cheaper mistake."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Easy to pour in, hard to pour out",
+     "body": "The authors look at American banks. When the central bank creates reserves, banks make promises on the strength of them, such as deposits that can leave at any time and credit lines. When the reserves are withdrawn the promises stay. The system then depends on money that is no longer there.",
+     "cite": "Acharya, Chauhan, Rajan and Steffen (2023), *Liquidity Dependence and the Waxing and Waning of Central Bank Balance Sheets*, NBER Working Paper 31050."
+    },
+    {
+     "title": "It did bring rates down",
+     "body": "Four economists at the Bank studied the first round of buying in 2009. They found that it lowered the interest rate on long government bonds by about one percentage point, mostly because investors who had sold their bonds went looking for something similar.",
+     "cite": "Joyce, Lasaosa, Stevens and Tong (2011), *The Financial Market Impact of Quantitative Easing in the United Kingdom*, International Journal of Central Banking."
+    },
+    {
+     "title": "Ask who is marking the homework",
+     "body": "Another team compared dozens of studies of bond buying. Papers written inside central banks found larger effects than papers by university economists. Authors at central banks who found large effects also had better careers afterwards. The study above was written inside a central bank.",
+     "cite": "Fabo, Jančoková, Kempf and Pástor (2021), *Fifty Shades of QE: Comparing Findings of Central Bankers and Academics*, Journal of Monetary Economics."
+    }
+   ],
+   "sources": "Reserves, loans to banks and bonds held: Bank of England, monthly averages of its weekly figures. Bonds are counted at the price the Bank paid. The two kinds of loan are added up here. The profits sent to the Treasury up to the third quarter of 2022 and the payment for 2026-27 are estimates published by the Institute for Fiscal Studies."
   }
  ]
 }
