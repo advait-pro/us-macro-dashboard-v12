@@ -675,6 +675,9 @@ def refresh(budget=240):
             bad.append(n)
             print(f'FAILED india {n}: {type(e).__name__}: {str(e)[:120]}')
     names = [n for _, n in sorted(due, reverse=True) if n != 'markets']
+    if os.environ.get('WATCH_PARTS'):  # a release has just come out: only the parts that hold it, whenever they were last read
+        list(map(go, [n for n in os.environ['WATCH_PARTS'].split(',') if n in EVERY]))
+        return done, bad + FAILED
     with cf.ThreadPoolExecutor(3) as ex:
         list(ex.map(go, ['markets'] + names))
     return done, bad + FAILED

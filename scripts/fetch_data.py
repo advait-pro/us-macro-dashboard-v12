@@ -1145,6 +1145,8 @@ SOURCES = [
     ('India banks, funds and vehicles', 'Reserve Bank of India: Bulletin tables on banks and commercial credit, Handbook tables on bank balance sheets, bad loans and mutual funds, the Report on Trend and Progress of Banking for non-bank lenders, and auction results for bills and bonds. Vehicle registrations are from VAHAN, the register of the Ministry of Road Transport and Highways, through the India Data Portal of the Indian School of Business. State outlines: MapSVG, CC BY 4.0', 'https://www.rbi.org.in'),
     ('India energy, travel and firms', 'Open Government Data platform of India (data.gov.in): fuel use, refining, crude output and oil trade from the Ministry of Petroleum; renewable power from the Central Electricity Authority; rail freight; tolls and road safety from the Ministry of Road Transport; airline passengers; tourism; foreign direct investment and startups from the Department for Promotion of Industry; small firms from the Ministry of MSME; and goods and services tax by state', 'https://www.data.gov.in'),
     ('Stock studies', 'Country risk premiums: Aswath Damodaran, NYU Stern School of Business, his yearly files since 2000. Long-run stock returns: Hendrik Bessembinder, Arizona State University, the data published with his papers', 'https://pages.stern.nyu.edu/~adamodar/'),
+    ('Germany statistics', 'Eurostat, which carries the Federal Statistical Office\'s figures: GDP, output by industry, prices, labour market, housing, trade, households, population and the states; Deutsche Bundesbank: loans, deposits, state debt and population; Federal Statistical Office tables through DBnomics', 'https://ec.europa.eu/eurostat'),
+    ('Neutral rate', 'Each central bank\'s own latest estimate of its neutral rate, with the New York Fed\'s models', 'https://www.newyorkfed.org/research/policy/rstar'),
     ('World rates', 'Global markets, Rates: 10-year government bond yields, daily from the US Treasury (via FRED), European Central Bank, Deutsche Bundesbank, Bank of England, Japan\'s Ministry of Finance, Bank of Canada and Reserve Bank of Australia, and monthly from the OECD (via FRED) for France, Italy, Spain, India, South Korea, Switzerland, Sweden, Mexico and South Africa; central bank policy rates, daily, from the Bank for International Settlements, with the euro area from the European Central Bank and the latest decisions added by hand until the BIS has them', 'https://data.bis.org/topics/CBPOL'),
     ('Heatmap', 'Global markets heatmaps: Yahoo Finance daily closes for 75 large US stocks, 30 world stock indexes, the 11 Select Sector SPDR funds (with their volumes), 21 commodity futures and 19 currencies; shares outstanding from each company\'s latest SEC filing (EDGAR); the ICE dollar index; currency turnover from the New York Fed\'s North American FX Committee survey', 'https://www.newyorkfed.org/fxc/volumesurvey'),
     ('History', 'Stories: monthly history since 1990 of the FRED series above, plus the effective fed funds rate, NBER recession dates, Moody\'s Baa spread and the 10-year minus 2-year spread (FRED); the S&P 500 monthly close (Yahoo Finance, unofficial); EIA monthly crude oil production, imports and exports and marketed gas production; each state\'s share of the sum of state GDPs (BEA via FRED, calculated); US share prices since 1957 (OECD via FRED); and real home prices since 1970 (BIS via FRED)', 'https://fred.stlouisfed.org'),
@@ -1166,7 +1168,7 @@ SOURCES = [
 ]
 
 
-def build_status():
+def build_status(whole=True):
     st = C.read_json('status.json', {}) or {}
     latest = {}
     for t, kind, name, status, note in C.LOG:
@@ -1183,7 +1185,8 @@ def build_status():
             rec['last'] = prev[k]['last']
     st['sources'] = {**prev, **latest}
     st['catalogue'] = [{'key': k, 'text': t, 'url': u} for k, t, u in SOURCES]
-    st['fullUpdate'] = C.now_utc().isoformat(timespec='minutes')
+    if whole or 'fullUpdate' not in st:  # a run of one or two sections is not a full update
+        st['fullUpdate'] = C.now_utc().isoformat(timespec='minutes')
     C.write_json('status.json', st)
 
 
@@ -1451,6 +1454,12 @@ def main():
             log('Inventories', 'inventories.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')
     if run('oil'):
         build_oil(a.offline)
+    if run('releases') and not a.offline:
+        try:
+            import releases
+            releases.build()
+        except Exception as e:
+            log('Timetable', 'releases.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')
     if run('checks') and not a.offline:
         try:
             # in its own process with a hard limit, so a site that never answers cannot stop the site from publishing
@@ -1458,7 +1467,7 @@ def main():
             log('Checks', 'external_checks', 'ok' if r.returncode == 0 else 'FAILED', (r.stdout.splitlines() or [''])[0][:200] if r.returncode == 0 else r.stderr[-200:])
         except Exception as e:
             log('Checks', 'external_checks', 'FAILED', f'{type(e).__name__}: {e}')
-    build_status()
+    build_status(whole=not only)
     C.write_log()
     failed = [f'{k} {n}' for _, k, n, s, _ in C.LOG if s == 'FAILED']
     print(f'Done. {len(C.LOG)} steps, {len(failed)} failed.' + (' Failed: ' + ', '.join(failed[:20]) if failed else ''))

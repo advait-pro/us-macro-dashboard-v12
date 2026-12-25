@@ -1,5 +1,5 @@
 // Map, ranking and history of any measure for the parts of a country: shared by the country pages.
-import { h, el, timeChart, legend } from '../charts.js';
+import { h, el, timeChart, legend, tap } from '../charts.js';
 import { last } from '../data.js';
 import { panel, panels, seg, control, select, table } from '../ui.js';
 import { controls, C } from './common.js';
@@ -42,6 +42,10 @@ function outlineMap(G, codes, cell, onPick) {
 export const explorerFor = ({ grid: GRID, short: SHORT, all, whole, first, unit, units, tile = SHORT, cls, least = 10, geo = null }) => function regionExplorer(root, R, metrics, params, setParam, { extra, keep = {} } = {}) {
   const CODES = Object.keys(GRID);
   const keys = Object.keys(metrics);
+  if (tap.on) { // every measure for every place
+    for (const M of Object.values(metrics)) tap.on('places', { chart: M.label, f: M.f, freq: M.freq || 'y', hist: M.hist, codes: [...(M.noUK ? [] : [[all, whole]]), ...CODES.map((c) => [c, R.names[c]])] });
+    return;
+  }
   let m = metrics[params.get('m')] ? params.get('m') : keys[0];
   let sel = keep.sel || (CODES.includes(params.get('rg')) ? params.get('rg') : first);
   let show = (keep.show || params.get('show')) === 'chg' ? 'chg' : 'lvl';

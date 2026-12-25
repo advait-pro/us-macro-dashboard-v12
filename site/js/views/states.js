@@ -7,7 +7,7 @@ import { table } from '../ui.js';
 
 export const SUBS = [['finances', 'State finances'], ['gdp', 'Share of US GDP']];
 
-const METRICS = {
+export const METRICS = {
   bal: { label: 'Budget balance, % of state GDP', short: 'Balance', diverging: true, f: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}`, about: 'General revenue minus general spending, divided by state GDP. Negative means the state spent more than it took in that fiscal year; states cover gaps from reserves or borrowing, so this is not a legal deficit.' },
   debt: { label: 'Debt, % of state GDP', short: 'Debt', f: (v) => v.toFixed(1), about: 'State government debt outstanding at the end of the fiscal year (not local governments), divided by state GDP.' },
   tax: { label: 'Own taxes, % of general revenue', short: 'Own taxes', f: (v) => v.toFixed(0), about: 'Taxes the state collects itself as a share of general revenue. The rest is mostly federal transfers, plus fees and charges.' },

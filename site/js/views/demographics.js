@@ -13,7 +13,7 @@ const signed = (d, unit = '') => (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Ma
 const usd = (v) => `$${(v / 1000).toFixed(1)}K`;
 
 // change: 'pts' (difference) or 'pct' (percent change)
-const METRICS = {
+export const METRICS = {
   pop: { label: 'Population', short: 'Population', words: ['larger', 'smaller', 'rise'], f: (v) => (v >= 1e6 ? `${(v / 1e6).toFixed(v >= 1e7 ? 1 : 2)}M` : `${Math.round(v / 1000)}K`), change: 'pct', src: 'Census Bureau population estimates', about: 'Resident population on July 1 of each year.' },
   share: { label: 'Share of the US population', short: 'Share of US', f: pc(2), change: 'pts', src: 'Census Bureau population estimates', about: 'The state\'s residents as a share of the 50 states and DC.' },
   growth: { label: 'Population growth, % a year', short: 'Growth', f: signed(2, '%'), diverging: [-0.5, 0, 0.5, 1.2], change: 'pts', cd: 2, words: ['faster', 'slower', 'speed-up'], src: 'Census Bureau population estimates', about: 'How fast the population grew in that one year (July 1 to July 1). The change view compares two years\' growth rates: a state that grew 1.0% in one year and 0.4% in the other grew 0.6 percentage points slower, though it still grew. To see how much a state grew over the whole period, pick Population and then Change. Growth for 2020 is measured within one Census series, so the re-basing on the 2020 census does not show up as a jump.' },

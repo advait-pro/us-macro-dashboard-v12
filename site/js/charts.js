@@ -182,7 +182,11 @@ function placeTip(container, tip, x, y) {
 // ---------------------------------------------------------------------------
 // Time chart: series of {name, color, points: [[t, v], ...], type: 'line'|'bar', dash, stack}
 // ---------------------------------------------------------------------------
+// the Overlay lab listens here to learn which series a page holds
+export const tap = { on: null };
+
 export function timeChart(container, cfg) {
+  tap.on?.('chart', cfg);
   const { series, yFmt = fmtDefault, tipFmt, freq, x0, x1, zero = false, yMin, yMax, markers = [], label, y2Fmt = yFmt, y2Zero = false, endLabels = false, notes = [], animate = false, endFmt, bands = [], onBand } = cfg;
   let firstDraw = true;
   container.replaceChildren();

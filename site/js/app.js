@@ -111,7 +111,7 @@ async function route() {
     if (sub === 'stories') {
       root.append(viewHead(view === 'markets' ? 'Stories' : TAB_NAMES[view] || view, 'Case studies: what happened, why, and what the data showed at the time. Every number in the text is calculated from the charts when the page loads; each chart links to its full version on the site.'));
       await renderStories(root, view, params, setParam);
-    } else await mod.render(root, params, { setParam, sub, isCurrent: () => token === renderToken });
+    } else await mod.render(root, params, { setParam, sub, isCurrent: () => token === renderToken, views: VIEWS });
   } catch (e) {
     console.error(e);
     root.append(h('p', { class: 'note' }, `This view could not be drawn: ${e.message}`));

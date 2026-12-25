@@ -1,6 +1,6 @@
 // A grid of time charts described by specs, all following one range control,
 // and a panel that puts any of the grid's series on one chart.
-import { timeChart, legend, h } from '../charts.js';
+import { timeChart, legend, h, tap } from '../charts.js';
 import { panel, panels, seg, control, note } from '../ui.js';
 
 const axisName = (x) => (x.right ? `${x.name} (right axis)` : x.name);
@@ -17,8 +17,9 @@ export function chartGrid(specs, x0, cols = 2) {
     if (s.views?.length > 1) p.body.before(h('div', { class: 'controls' }, control('Show', seg(s.views.map(([label], i) => [i, label]), 0, (i) => { it.s = { ...s, ...s.views[i][1] }; draw(from); }, `Show: ${s.title}`))));
     return it;
   });
+  if (tap.on) for (const s of specs) for (const [label, v] of s.views?.length ? s.views : [[null, {}]]) tap.on('chart', { ...s, ...v, title: label && s.views.length > 1 ? `${s.title}: ${label}` : s.title });
   let from = x0;
-  const draw = (start) => { from = start; items.forEach(({ s, p }) => timeChart(p.body, { series: s.series, yFmt: s.yFmt, y2Fmt: s.y2Fmt, tipFmt: s.tipFmt, freq: s.freq, x0: s.full ? undefined : s.minX && s.minX > (start ?? 0) && s.minX < Date.now() ? s.minX : start, x1: s.x1 ?? Date.now(), zero: s.zero, label: s.title, endLabels: s.endLabels, endFmt: s.endFmt, notes: s.notes, animate: s.animate })); };
+  const draw = (start) => { from = start; items.forEach(({ s, p }) => timeChart(p.body, { title: s.title, series: s.series, yFmt: s.yFmt, y2Fmt: s.y2Fmt, tipFmt: s.tipFmt, freq: s.freq, x0: s.full ? undefined : s.minX && s.minX > (start ?? 0) && s.minX < Date.now() ? s.minX : start, x1: s.x1 ?? Date.now(), zero: s.zero, label: s.title, endLabels: s.endLabels, endFmt: s.endFmt, notes: s.notes, animate: s.animate })); };
   draw(x0);
   return { node: panels(cols, ...items.map((i) => i.p.node)), draw };
 }
