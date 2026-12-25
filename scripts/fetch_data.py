@@ -1346,8 +1346,9 @@ def main():
         try:
             import de
             import de_site
-            bad = [] if a.offline else [n for n in ('eu', 'buba', 'states', 'tables') if not de.part(n, getattr(de, 'f_' + n))]
+            bad = [] if a.offline else [n for n in ('eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables') if not de.part(n, getattr(de, 'f_' + n))]
             C.write_json('de.json', de_site.build(C.now_utc().isoformat(timespec='minutes')))
+            C.write_json('de_states.json', de_site.states(C.now_utc().isoformat(timespec='minutes')))
             C.log('Germany', 'de.json', 'partial' if bad or de.FAILED else 'ok', f"not refreshed: {', '.join(dict.fromkeys(bad + de.FAILED))}"[:200] if bad or de.FAILED else '')
         except Exception as e:
             log('Germany', 'de.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')

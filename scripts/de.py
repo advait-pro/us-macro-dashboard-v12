@@ -10,6 +10,7 @@ import io
 import json
 import os
 import sys
+import time
 import urllib.parse
 
 import common as C
@@ -80,6 +81,7 @@ SERIES = {
     'POWERHOME': ('nrg_pc_204', dict(currency='EUR', tax='I_TAX', nrg_cons='KWH2500-4999', unit='KWH')), 'GASHOME': ('nrg_pc_202', dict(currency='EUR', tax='I_TAX', nrg_cons='GJ20-199', unit='KWH')), 'POWERIND': ('nrg_pc_205', dict(currency='EUR', tax='X_VAT', nrg_cons='MWH2000-19999', unit='KWH')),
     'LIFE': ('demo_mlexpec', dict(age='Y_LT1', sex='T', unit='YR')), 'FERTILITY': ('demo_find', dict(indic_de='TOTFERRT')),
 }
+STATEBOOKS = {'rev': 'BJ3140', 'exp': 'BJ3150', 'bal': 'BJ3160', 'debt': 'BJ9066', 'debtpct': 'BJ8066'}  # all sixteen states together
 BUNDESBANK = {
     'BUND2': 'BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A', 'BUND5': 'BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R05XX.R.A.A._Z._Z.A', 'BUND10': 'BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A',
     'BUND30': 'BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R30XX.R.A.A._Z._Z.A', 'BUND10Q': 'BBSSY/D.REN.EUR.A630.000000WT1010.A', 'EURUSD': 'BBEX3/D.USD.EUR.BB.AC.000', 'MORTGAGE': 'BBIM1/M.DE.B.A2C.A.R.A.2250.EUR.N',
@@ -137,6 +139,40 @@ def f_buba():
     return out
 
 
+def f_statebooks():
+    out = {}
+    for k, sid in STATEBOOKS.items():
+        rows = list(csv.DictReader(io.StringIO(C.http_get(f'{BUBA}BBGFS1/A.{sid}?format=sdmx_csv&lang=en&startPeriod=1991', headers=PLAIN, timeout=60).decode('utf-8-sig'))))
+        out[k] = {r['TIME_PERIOD']: float(r['OBS_VALUE']) for r in rows if r['OBS_VALUE']}
+        if not out[k]:
+            raise ValueError(f'{sid}: nothing read')
+    return out
+
+
+def f_statemoney():
+    """Tax, equalisation and debt of each state: the Federal Statistical Office's own tables, through DBnomics, which allows only a few requests a minute"""
+    land = dict(zip(('08', '09', '11', '12', '04', '02', '06', '13', '03', '05', '07', '10', '14', '15', '01', '16'), STATES))
+    out = {}
+    for table, keep in (('71211LV002', {'STEUERNVL10': 'statetax', 'STEUERNVK10': 'towntax', 'STEUERNVL71': 'equalise'}), ('71311LV001', {'SLD016': 'debt'}), ('71311LV009', {'SLD017': 'debthead'})):
+        for go in range(5):
+            time.sleep(4 if not go else 16)
+            try:
+                o = json.loads(C.http_get(f'https://api.db.nomics.world/v22/series/DESTATIS/{table}?observations=1&limit=1000', headers=PLAIN, timeout=60))
+            except Exception as e:
+                o = {'error': str(e)[:100]}
+            if 'series' in o:
+                break
+        else:
+            raise ValueError(f"{table}: {o.get('error')}")
+        for s in o['series']['docs']:
+            code = s['series_code'].split('.')
+            if code[1] in keep:
+                out[f'{keep[code[1]]}/{land[code[0]]}'] = {day(p): v for p, v in zip(s['period'], s['value']) if isinstance(v, (int, float))}
+    if len(out) != 80:
+        raise ValueError(f'{len(out)} series, expected 80')
+    return out
+
+
 def f_states():
     g = list(STATES) + ['DE']
     T = {
@@ -144,6 +180,13 @@ def f_states():
         'unemp': ('lfst_r_lfu3rt', dict(unit='PC', age='Y15-74', sex='T', isced11='TOTAL')), 'lowincome': ('ilc_li41', {}), 'life': ('demo_r_mlifexp', dict(sex='T', age='Y_LT1', unit='YR')), 'degree': ('edat_lfse_04', dict(sex='T', age='Y25-64', isced11='ED5-8', unit='PC')),
         'population': ('demo_r_gind3', dict(indic_de='JAN')), 'births': ('demo_r_gind3', dict(indic_de='LBIRTH')), 'deaths': ('demo_r_gind3', dict(indic_de='DEATH')), 'migration': ('demo_r_gind3', dict(indic_de='CNMIGRAT')), 'medage': ('demo_r_pjanind2', dict(indic_de='MEDAGEPOP', unit='YR')),
         'jobs': ('nama_10r_3empers', dict(wstatus='EMP', unit='THS')),
+        'growth': ('nama_10r_2gvagr', dict(na_item='B1GQ', unit='PCH_PRE')), 'realgdp': ('nama_10r_2gvagr', dict(na_item='B1GQ', unit='I20')), 'invest': ('nama_10r_2gfcf', dict(currency='MIO_EUR', nace_r2='TOTAL')),
+        'research': ('rd_e_gerdreg', dict(sectperf='TOTAL', unit='PC_GDP')), 'emprate': ('lfst_r_lfe2emprt', dict(sex='T', age='Y20-64', unit='PC')), 'fertility': ('demo_r_find2', dict(indic_de='TOTFERRT')),
+        'nights': ('tour_occ_nin2', dict(unit='P_THAB', nace_r2='I551-I553')), 'ages': ('demo_r_pjangroup', dict(sex='T', unit='NR')), 'lifef': ('demo_r_mlifexp', dict(sex='F', age='Y_LT1', unit='YR')), 'lifem': ('demo_r_mlifexp', dict(sex='M', age='Y_LT1', unit='YR')),
+        'birthrate': ('demo_r_gind3', dict(indic_de='GBIRTHRT')), 'migrate': ('demo_r_gind3', dict(indic_de='CNMIGRATRT')),
+        'growrt': ('demo_r_gind3', dict(indic_de='GROWRT')), 'old': ('demo_r_pjanind2', dict(indic_de='PC_Y65_MAX', unit='PC')), 'young': ('demo_r_pjanind2', dict(indic_de='PC_Y0_14', unit='PC')),
+        'active': ('lfst_r_lfp2act', dict(sex='T', age='Y15-74')), 'density': ('demo_r_d3dens', {}), 'leavers': ('edat_lfse_16', dict(sex='T')), 'neet': ('edat_lfse_22', dict(sex='T', age='Y18-24')), 'poverty': ('ilc_peps11n', {}),
+        'citizens': ('lfst_r_lfsd2pwn', dict(sex='T', age='Y15-74', wstatus='POP', unit='THS_PER', citizen=['FOR', 'TOTAL', 'EU27_2020_FOR'])),
     }
 
     def go(k):
@@ -186,7 +229,7 @@ def f_tables():
 
 
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'tables']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')

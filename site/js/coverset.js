@@ -83,6 +83,18 @@ export const COVERSET = {
     consumer: { title: ['How British households ', 'are doing'], scene: 'market', seed: 21, sub: 'Spending, income, saving, confidence and credit.' },
     business: { title: ['What companies ', 'build and plan'], scene: 'factory', seed: 22, sub: 'Investment, output, construction, and what finance chiefs say about prices and pay.' },
   },
+  'de-demographics': {
+    population: { title: ['Who lives ', 'where in Germany'], scene: 'crowd', seed: 135, sub: 'Population, growth, density and migration across the 16 states.' },
+    age: { title: ['Older, ', 'and living longer'], scene: 'family', seed: 136, sub: 'Median age, births, the age mix and life expectancy.' },
+    income: { title: ['What people ', 'earn and keep'], scene: 'commute', seed: 137, sub: 'Income, output per person, low income and work.' },
+    education: { title: ['Degrees, ', 'and early leavers'], scene: 'campus', seed: 138, sub: 'Who holds a degree, who leaves school early and who is in neither work nor study.' },
+    industries: { title: ['What people ', 'do for work'], scene: 'industries', seed: 139, sub: 'Jobs by industry in each state, against Germany as a whole.' },
+  },
+  'de-states': {
+    gdp: { title: ['Sixteen economies ', 'in one'], scene: 'patchwork', seed: 140, sub: 'Each state\'s share of German output, and how it has moved.' },
+    eastwest: { title: ['East and west, ', 'a generation on'], scene: 'terraces', seed: 141, sub: 'Income, output, work and population in east and west since 2000.' },
+    finances: { title: ['Sixteen budgets, ', 'one country'], scene: 'ledger', seed: 142, sub: 'What the states collect, spend, borrow and owe.' },
+  },
   'de-economy': {
     growth: { title: ['How fast Germany ', 'grows'], scene: 'skyline', seed: 92, sub: 'Real GDP, and the spending, investment and industries behind it.' },
     industries: { title: ['What Germany ', 'makes and does'], scene: 'industries', seed: 93, sub: 'Every industry\'s share of the economy, how it has grown and how the mix has shifted.' },
@@ -200,5 +212,5 @@ export const COVERSET = {
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
   'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-liquidity': 'UK · Liquidity',
-  'de-economy': 'Germany · Economy',
+  'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States',
   'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-energyflows': 'India · Energy flows', 'in-oilgas': 'India · Oil and gas', 'in-liquidity': 'India · Liquidity' };

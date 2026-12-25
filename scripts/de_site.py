@@ -52,7 +52,80 @@ def build(at):
     return {'generated': at, 'goods': goods, 'branches': branches, 'read': raw['eu']['at'], 'series': {k: r(v) for k, v in S.items()}, 'sectors': sectors, 'real': real, 'spend': spend}
 
 
+EAST = ['DE4', 'DE8', 'DED', 'DEE', 'DEG']  # Berlin, divided until 1990, is kept apart
+WEST = ['DE1', 'DE2', 'DE5', 'DE6', 'DE7', 'DE9', 'DEA', 'DEB', 'DEC', 'DEF']
+CENSUS = {'2010', '2022'}  # years in which a census count replaced the running estimate; the correction is not growth or migration
+PLAIN = ('gdp', 'gdphead', 'income', 'unemp', 'lowincome', 'poverty', 'degree', 'leavers', 'neet', 'emprate', 'active', 'population', 'births', 'deaths', 'migration', 'medage', 'density', 'life', 'lifef', 'lifem', 'growth', 'research', 'birthrate', 'migrate', 'old', 'young')
+
+
+def per(a, b, k):
+    return {c: {y: round(v / b[c][y] * k, 3) for y, v in a[c].items() if b[c].get(y)} for c in a}
+
+
+def states(at):
+    """{measure: {state: {year: value}}} for the state pages; population is on 1 January"""
+    raw = {n: json.load(open(os.path.join(SRC, n + '.json'))) for n in ('states', 'statebooks', 'statemoney')}
+    d, names = raw['states']['data'], raw['states']['data']['names']
+    codes = list(names) + ['DE']
+
+    def get(k, head=''):
+        h = head + '/' if head else ''
+        return {c: {y[:4]: v for y, v in d[k][h + c].items()} for c in codes if h + c in d[k]}
+    o = {k: get(k) for k in PLAIN}
+    o |= {'fertility': get('fertility', 'NR'), 'nights': get('nights', 'TOTAL')}
+    pop = o['population']
+    o['popgrowth'] = {c: {y: round(v / 10, 3) for y, v in p.items() if y not in CENSUS} for c, p in get('growrt').items()}  # published per 1,000
+    for k in ('migration', 'migrate'):
+        o[k] = {c: {y: v for y, v in m.items() if y not in CENSUS} for c, m in o[k].items()}
+    everyone = get('citizens', 'TOTAL')
+    o['foreign'], o['foreigneu'] = per(get('citizens', 'FOR'), everyone, 100), per(get('citizens', 'EU27_2020_FOR'), everyone, 100)
+    o['investshare'] = per(get('invest', 'S1'), o['gdp'], 100)
+    ages = {b: get('ages', b) for b in {k.split('/')[0] for k in d['ages']} - {'TOTAL', 'UNK', 'Y_GE75', 'Y_GE80'}}
+    bands = sorted(ages, key=lambda b: 0 if b == 'Y_LT5' else 85 if b == 'Y_GE85' else int(b[1:].split('-')[0]))
+    o['bands'] = {c: {y: [ages[b][c].get(y) for b in bands] for y in ages['Y_LT5'][c] if all(ages[b][c].get(y) is not None for b in bands) and y not in ('2011', '2012')} for c in codes}  # for these two years this table and Eurostat's published age shares disagree in the states
+    j = {k: get('jobs', k) for k in SECTORS + ['C', 'TOTAL']}
+    j['BDE'] = {c: {y: round(v - j['C'][c][y], 2) for y, v in j['B-E'][c].items() if y in j['C'][c]} for c in j['B-E']}
+    o['jobs'] = {c: {y: {k: j[k][c].get(y) for k in ['A', 'C', 'BDE'] + SECTORS[2:]} for y in j['TOTAL'][c] if all(y in j[k][c] for k in ['C', 'BDE'] + SECTORS)} for c in codes}
+    o['jobstotal'] = j['TOTAL']
+
+    # east and west: totals of the states' own figures, or averages weighted by the people they describe
+    def years(k, cs):
+        return sorted(set.intersection(*(set(o[k].get(c, {})) for c in cs)))
+
+    def mean(k, w, cs):
+        return {y: round(sum(o[k][c][y] * w[c][y] for c in cs) / sum(w[c][y] for c in cs), 3) for y in years(k, cs) if all(y in w[c] for c in cs)}
+
+    def group(cs):
+        head = {c: {y: v / o['gdphead'][c][y] for y, v in o['gdp'][c].items()} for c in cs}  # residents behind GDP per person, thousands
+        people = {y: sum(pop[c][y] for c in cs) for y in years('population', cs)}
+        aged = {y: [sum(o['bands'][c][y][i] for c in cs) for i in range(len(bands))] for y in years('bands', cs)}
+        return {'gdphead': {y: round(sum(o['gdp'][c][y] for c in cs) / sum(head[c][y] for c in cs)) for y in years('gdp', cs)}, 'gdp': {y: round(sum(o['gdp'][c][y] for c in cs), 1) for y in years('gdp', cs)},
+                'income': mean('income', pop, cs), 'unemp': mean('unemp', o['active'], cs), 'population': people, 'old': {y: round(sum(v[13:]) / sum(v) * 100, 3) for y, v in aged.items()},
+                'migrate': {y: round(sum(o['migration'][c][y] for c in cs) / (people[y] + people[str(int(y) + 1)]) * 2000, 3) for y in years('migration', cs)}}
+    o['sides'] = {'east': group(EAST), 'west': group(WEST), 'berlin': group(['DE3'])}
+    o['books'] = {k: {y: v if k == 'debtpct' else round(v / 1000, 3) for y, v in t.items()} for k, t in raw['statebooks']['data'].items()}
+    m = {}
+    for k, v in raw['statemoney']['data'].items():
+        m.setdefault(k.split('/')[0], {})[k.split('/')[1]] = v
+
+    def year(k, c):  # full years only
+        q = {}
+        for t, v in m[k][c].items():
+            q.setdefault(t[:4], []).append(v)
+        return {y: sum(v) / 1e6 for y, v in q.items() if len(v) == 4}  # billions of euros
+    eq, st, tw = ({c: year(k, c) for c in names} for k in ('equalise', 'statetax', 'towntax'))
+    o['equalise'] = {c: {y: round(v, 4) for y, v in t.items()} for c, t in eq.items()}
+    o['equalisehead'] = {c: {y: round(v * 1e9 / pop[c][y], 1) for y, v in t.items() if y in pop[c]} for c, t in eq.items()}
+    o['taxhead'] = {c: {y: round((v + tw[c][y]) * 1e9 / pop[c][y], 1) for y, v in t.items() if y in pop[c] and y in tw[c]} for c, t in st.items()}
+    o['statetax'] = {y: round(sum(t[y] for t in st.values()), 3) for y in st['DE1']}
+    o['debt'] = {c: [[t, v / 1000] for t, v in m['debt'][c].items()] for c in names}
+    o['debthead'] = {c: [[t, v] for t, v in m['debthead'][c].items()] for c in names}
+    o['debtgdp'] = {c: {t[:4]: round(v / o['gdp'][c][t[:4]] * 100, 2) for t, v in m['debt'][c].items() if t[5:7] == '10' and t[:4] in o['gdp'][c]} for c in names}
+    return {'generated': at, 'read': raw['states']['at'], 'names': {**names, 'DE': 'Germany'}, **o}
+
+
 if __name__ == '__main__':
+    C.write_json('de_states.json', states(C.now_utc().isoformat(timespec='minutes')))
     out = build(C.now_utc().isoformat(timespec='minutes'))
     C.write_json('de.json', out)
     for k, v in out['series'].items():

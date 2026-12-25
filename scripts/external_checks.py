@@ -57,6 +57,7 @@ UNCOVERED = [
     ('Banking', 'Typical (median) noninterest share by bank size, and any single bank\'s mix', 'calculated by this site from each bank\'s FDIC call report as published'),
     ('Banking', 'Big-ten and big-five fee shares', 'shares of banks chosen by this site; each bank\'s fee total is checked'),
     ('Germany', 'Shares of electricity by source, and totals over 12 months', 'sums and shares of Eurostat\'s monthly figures; the national figures use another definition of output'),
+    ('Germany', 'States: taxes and equalisation per resident, debt against GDP, and shares of jobs', 'published totals divided by Eurostat\'s population, output or jobs by this site; the totals themselves are checked'),
     ('Germany', 'House prices after inflation, hours per person, and output since 2019', 'one published index divided by another by this site'),
     ('Neutral rate', 'Each central bank\'s r*, except the Fed\'s', 'read by hand in the bank\'s own publication, which is the only source; the page links to each one. New Zealand and South Korea were read second hand, and the page says so'),
     ('Neutral rate', 'Restrictive or accommodative', 'this site\'s own comparison of the policy rate, inflation and r*, by the rule printed on the page'),
@@ -898,6 +899,59 @@ def germany():
 
 
 # ------------------------------------------------------------------ energy
+
+    B = J('de_states.json')
+    if not B:
+        return
+    ST = [c for c in B['names'] if c != 'DE']
+    day = lambda o: {f'{y}-01-01': v for y, v in o.items()}  # noqa: E731
+
+    def total(k):  # the sixteen states against the national figure
+        return {y: sum(B[k][c][y] for c in ST) for y in B[k]['DE'] if all(y in B[k][c] for c in ST)}
+    for k, nm, unit, scale, tol in (('gdp', 'GDP of the 16 states adds up to Germany', '€bn', 1000, 0.001), ('population', 'Population of the 16 states adds up to Germany', 'million', 1e6, 0.0001), ('births', 'Births in the 16 states add up to Germany', 'thousand', 1000, 0.001)):
+        yield lambda k=k, nm=nm, unit=unit, scale=scale, tol=tol: series('Germany', nm, day({y: v / scale for y, v in total(k).items()}), day({y: v / scale for y, v in B[k]['DE'].items()}), 'Eurostat, published total', 2, tol, unit, True, n=26)
+
+    def jobs():
+        for c in ('DE', 'DEA', 'DE2', 'DE5'):
+            series('Germany', f"Jobs by industry add up, {B['names'][c]}", day({y: sum(v.values()) for y, v in B['jobs'][c].items()}), day(B['jobstotal'][c]), 'Eurostat, published total', 2, 0.001, 'thousand', True, n=24)
+    yield jobs
+
+    def aged():
+        for c in ('DE', 'DEE', 'DE6'):
+            series('Germany', f"Aged 65 and over, {B['names'][c]}", day({y: sum(v[13:]) / sum(v) * 100 for y, v in B['bands'][c].items()}), day(B['old'][c]), 'Eurostat, its own published share', 2, 0.06, n=26)
+        series('Germany', 'Births per 1,000 people', day({y: v / (B['population']['DE'][y] + B['population']['DE'][str(int(y) + 1)]) * 2000 for y, v in B['births']['DE'].items() if str(int(y) + 1) in B['population']['DE'] and y not in ('2010', '2022')}), day(B['birthrate']['DE']), 'Eurostat, its own published rate', 2, 0.06, '', n=26)
+    yield aged
+
+    def sides():
+        S, src = B['sides'], 'Eurostat, national figure'
+        w = {y: [(S[g]['income'][y], S[g]['population'][y]) for g in S] for y in S['east']['income']}
+        series('Germany', 'East, west and Berlin average to national income per person', day({y: sum(a * b for a, b in v) / sum(b for _, b in v) for y, v in w.items()}), day(B['income']['DE']), src, 2, 0.01, '€', True, n=12)
+        ys = [y for y in S['east']['unemp'] if y in S['west']['unemp'] and y in S['berlin']['unemp']]
+        act = {g: {y: sum(B['active'][c][y] for c in cs) for y in ys} for g, cs in (('east', ['DE4', 'DE8', 'DED', 'DEE', 'DEG']), ('berlin', ['DE3']))}
+        act['west'] = {y: sum(B['active'][c][y] for c in ST) - act['east'][y] - act['berlin'][y] for y in act['east']}
+        series('Germany', 'East, west and Berlin average to national unemployment', day({y: sum(S[g]['unemp'][y] * act[g][y] for g in S) / sum(act[g][y] for g in S) for y in act['east']}), day(B['unemp']['DE']), src, 2, 0.15, n=26)
+        head = {y: sum(S[g]['gdp'][y] for g in S) / sum(S[g]['gdp'][y] / S[g]['gdphead'][y] for g in S) for y in S['east']['gdp']}
+        series('Germany', 'East, west and Berlin average to national GDP per person', day(head), day(B['gdphead']['DE']), src, 2, 0.005, '€', True, n=25)
+    yield sides
+
+    def books():
+        b = B['books']
+        series('Germany', 'State budgets: revenue less spending', day({y: b['rev'][y] - b['exp'][y] for y in b['bal']}), day(b['bal']), 'Bundesbank, its own published balance', 2, 0.01, '€bn', n=27)
+    yield books
+
+    def equalisation():  # what some states give up is what the others receive
+        q = B['equalise']
+        ys = [y for y in q['DE1'] if all(y in q[c] for c in ST)]
+        series('Germany', 'Equalisation: paid in equals paid out', day({y: sum(-q[c][y] for c in ST if q[c][y] < 0) for y in ys}), day({y: sum(q[c][y] for c in ST if q[c][y] > 0) for y in ys}), 'Federal Statistical Office, the other side of the same payments', 2, 0.03, '€bn', True, n=30)
+    yield equalisation
+
+    def debts():
+        for c in ('DE2', 'DE5', 'DEA'):
+            pop, last = B['population'][c], max(B['population'][c])
+            series('Germany', f"Debt per resident, {B['names'][c]}", dict(B['debthead'][c]), {t: v * 1e9 / pop[t[:4]] for t, v in B['debt'][c] if t[:4] <= last and not '2022' <= t < '2024-10'}, 'Total debt divided by Eurostat\'s population', 2, 0.02, '€', True, n=40, note='2022 to September 2024 left out: the office still divided by the population from before the 2022 census')
+    yield debts
+
+
 def energy():
     o = J('oilgas.json')
     e = J('energy.json')['years']
