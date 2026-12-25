@@ -86,7 +86,10 @@ def routes():
     for v, name in re.findall(r"'([a-z]{2}-[a-z]+)': (\w+)", re.search(r'const VIEWS = \{(.*?)\};', app, re.S).group(1)):
         src = code.get(name + '.js', '')
         m = re.search(r'export const SUBS = \[(.*?)\];', src, re.S) or next((m for m in (re.search(r'export const ' + name + r' = \{ SUBS: (?:\[(.*?)\]\],|(\w+),)', c, re.S) for c in code.values()) if m), None)
-        out[v] = set(re.findall(r"\['([a-z0-9-]+)',", m.group(1) or '')) if m else set()
+        text = (m.group(1) or '') if m else ''
+        if m and m.lastindex == 2 and m.group(2):  # the list is kept under a name of its own in the same file
+            text = next((x.group(1) for x in (re.search(r'const ' + m.group(2) + r' = \[(.*?)\];', c, re.S) for c in code.values()) if x), '')
+        out[v] = set(re.findall(r"\['([a-z0-9-]+)',", text))
         out[v].add('stories')
     return out
 

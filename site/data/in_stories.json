@@ -521,6 +521,168 @@
     }
    ],
    "sources": "Bad loans, profits and lending: Reserve Bank of India, at the end of March each year. Bad loans are what the Reserve Bank calls gross non-performing assets. The new capital for government-owned banks, ₹3.19 trillion in the five years to March 2019, is from the Finance Ministry; loans written off and recovered are from its answers to parliament, added up here. One trillion rupees is one lakh crore."
+  },
+  {
+   "kind": "case",
+   "id": "lockdown-2020",
+   "tab": "in-economy",
+   "kicker": "India · Economy",
+   "title": "India stopped the economy with four hours' notice",
+   "dek": "On the evening of 24 March 2020 the prime minister told nearly 1.4 billion people to stay at home from midnight. It was one of the strictest lockdowns in the world. In the three months that followed the economy was nearly a quarter smaller than a year before. The people who had the least to do with the figures walked home.",
+   "from": "2019-01",
+   "to": "2022-06",
+   "stats": [
+    {
+     "value": "{v:GDPY@2020-04|pct1}",
+     "label": "GDP in April to June 2020, against a year before"
+    },
+    {
+     "value": "{v:IIPY@2020-04|pct0}",
+     "label": "industrial output in April 2020, against a year before"
+    },
+    {
+     "value": "{v:JOBDAYS@2020-10|num1} billion",
+     "label": "days of work paid for by the rural jobs scheme in 2020-21, up from {v:JOBDAYS@2019-10|num1} billion"
+    },
+    {
+     "value": "{v:FOODY@2020-04|pct1}",
+     "label": "food price inflation in the month when almost everything was shut"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Midnight again",
+     "body": [
+      "India had had about five hundred known cases. The government had watched Italy, looked at the number of its own hospital beds and decided not to wait. Narendra Modi spoke at eight in the evening, which regular viewers knew to be a bad sign. Trains stopped. Shops, factories and building sites closed.",
+      "In April 2020 industrial output was {v:IIPY@2020-04|pct0a} lower than a year before. For April to June as a whole GDP was down {v:GDPY@2020-04|pct1a} and household spending {v:CONSY@2020-04|pct1a}. No other quarter in the records comes close."
+     ],
+     "chart": {
+      "title": "Off, and on again",
+      "from": "2018-04",
+      "to": "2022-12",
+      "series": [
+       {
+        "id": "GDPY",
+        "name": "Real GDP, change over a year",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "CONSY",
+        "name": "Household spending after inflation",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Lockdown"
+       }
+      ],
+      "caption": "The leap a year later is mostly arithmetic. If you fall by a quarter and climb back, the climb looks like a boom.",
+      "link": [
+       "#in-economy?s=growth",
+       "India economy: growth"
+      ]
+     }
+    },
+    {
+     "title": "The long walk",
+     "body": [
+      "Indian cities are built, cleaned and fed by people from somewhere else. Many are paid by the day and sleep where they work. When the work stopped, so did the wage and often the bed. There were no trains or buses. So they walked, in some cases hundreds of miles, carrying children. Some died on the road.",
+      "The statistics hardly noticed them. Nobody had known how many there were, because no form had asked."
+     ],
+     "quote": "It is hard to stay at home when home is six hundred miles away."
+    },
+    {
+     "title": "A spade and a wage",
+     "body": [
+      "When they got home there was one thing waiting. A law from 2005 promised a hundred days of paid work a year to every rural household that asks, mostly digging ponds and mending roads. Clever people had been calling it a waste of money for years.",
+      "In 2020-21 it paid for {v:JOBDAYS@2020-10|num1} billion days of work, {pch:JOBDAYS@2019-10..2020-10|pct0} more than the year before. No one had to design it, vote for it or find the applicants. It is a rare example of a government having the right thing in the cupboard."
+     ],
+     "chart": {
+      "title": "The scheme that took the strain",
+      "from": "2018-04",
+      "to": "2026-03",
+      "series": [
+       {
+        "id": "JOBDAYS",
+        "name": "Days of work paid for by the rural jobs scheme, billion a year",
+        "fmt": "num1",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-10",
+        "label": "Lockdown year"
+       }
+      ],
+      "caption": "It rises by almost half in one year. As work comes back it falls again, which is what a safety net is supposed to do.",
+      "link": [
+       "#in-demographics?s=rural",
+       "India: rural jobs scheme"
+      ]
+     }
+    },
+    {
+     "title": "Two things that didn't fall",
+     "body": [
+      "One was the price of food. With most of the economy shut you would expect everything to get cheaper. Food prices in April 2020 were {v:FOODY@2020-04|pct1} higher than a year before. The harvest was fine. Getting it past the roadblocks was the trouble.",
+      "The other was the telephone. Payments through UPI fell by about a third between February and April 2020 and then took off. By November they were {pch:UPIV@2020-02..2020-11|pct0} higher than in February. People who had resisted for years found that they did not much want to touch a banknote."
+     ],
+     "chart": {
+      "title": "Payments by phone",
+      "from": "2019-11",
+      "to": "2021-12",
+      "series": [
+       {
+        "id": "UPIV",
+        "name": "UPI payments, ₹ trillion a month",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Lockdown"
+       }
+      ],
+      "caption": "It dips for two months, and by June it is past its old record.",
+      "link": [
+       "#in-economy?s=payments",
+       "India economy: digital payments"
+      ]
+     }
+    },
+    {
+     "title": "Back, but later",
+     "body": [
+      "By the last quarter of 2020 GDP was a little above its level of a year before. In April to June 2022 it was {pch:GDPR@2019-04..2022-04|pct0} higher than in the same months of 2019. Before the virus India would have expected that much in little more than a year.",
+      "Whether it was worth it is not a question that a chart can answer. The lockdown bought time, and the worst wave came a year later anyway. What the numbers do show is who paid. The economy got its output back. A day's wage that wasn't earned in April 2020 was not earned in May either."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Stricter rules cost more, but not evenly",
+     "body": "In May 2020 India sorted its districts into red, orange and green. The authors looked at them from space. From May to July the strictest districts gave out 9% less light at night than the freest, which may mean about 6% less output. The gap was widest in May and shrank after that.",
+     "cite": "Beyer, Jain and Sinha (2023), *Lights Out? COVID-19 Containment Policies and Economic Activity*, Journal of Asian Economics."
+    },
+    {
+     "title": "The indirect damage may be the larger one",
+     "body": "Writing in mid-2020, the authors noted that death rates in poorer countries were lower than in rich ones, largely because people there are younger. They thought that the greatest harm could come from what the shutdowns did to poverty, health and schooling. India's terrible second wave came after they wrote.",
+     "cite": "Goldberg and Reed (2020), *The Effects of the Coronavirus Pandemic in Emerging Market and Developing Economies*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "A jobs guarantee helps those who never use it",
+     "body": "When the rural scheme was rolled out district by district, private employers in the slack season had to compete for workers. The authors find that public work replaced private work about one for one, and that wages rose. So some of the gain went to labourers who never held one of its spades.",
+     "cite": "Imbert and Papp (2015), *Labor Market Effects of Social Programs: Evidence from India's Employment Guarantee*, American Economic Journal: Applied Economics."
+    }
+   ],
+   "sources": "GDP, household spending, industrial output and prices: Ministry of Statistics and Programme Implementation; UPI: Reserve Bank of India; days of work: Ministry of Rural Development, added up from its figures for each state and leaving out Telangana, which has none before 2020. A financial year runs from April to March. The account of the lockdown and of the migrants is from press reports and published studies."
   }
  ]
 }

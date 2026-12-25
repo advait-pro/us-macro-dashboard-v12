@@ -20,6 +20,8 @@ FROM_UK = {  # name in uk.json: (title, units, source)
     'GBPUSD': ('Dollars to the pound', '$', BOE),
     'CPIY': ('Consumer prices, change over a year', '%', ONS), 'COREY': ('Core consumer prices, change over a year', '%', ONS),
     'GASCPI': ('Price of gas for homes, 2015 = 100', 'index', ONS), 'UNRATE': ('Unemployment rate', '%', ONS),
+    'OPH': ('Output per hour worked', 'index', ONS), 'GDPREAL': ('Real GDP, a quarter', '£ million', ONS), 'EMPRATE': ('Share of people aged 16 to 64 in work', '%', ONS),
+    'PAYREG': ('Regular pay, change over a year', '%', ONS), 'BUSINV': ('Business investment, a quarter, after inflation', '£ million', ONS),
     'GASWHOLE': ('Wholesale gas, system average price', 'p/kWh', 'National Gas via Office for National Statistics'),
 }
 BANK = {  # name in uk_banking.json: (title, units, divide by)
@@ -45,6 +47,14 @@ def years(pts):
     return [[f'{y}-01-01', round(sum(vs), 4)] for y, vs in sorted(by.items()) if len(vs) == 12]
 
 
+def old_path(oph):
+    """Where output per hour would be if it had kept growing as it did from 2000 to 2007: the yearly rate between those two years' averages, carried on from mid-2007"""
+    mean = lambda y: sum(v for d, v in oph if d[:4] == str(y)) / 4  # noqa: E731
+    a, b = mean(2000), mean(2007)
+    g, at = (b / a) ** (1 / 7), lambda d: int(d[:4]) + (int(d[5:7]) - 1) / 12 + 0.125
+    return g, [[d, round(b * g ** (at(d) - 2007.5), 3)] for d, _ in oph if d >= '2000']
+
+
 def build(offline=False):
     uk, og = C.read_json('uk.json'), C.read_json('uk_oilgas.json')
     series, meta = {}, {}
@@ -59,6 +69,12 @@ def build(offline=False):
     for sid in DAILY:
         title, unit, src = FROM_UK[sid]
         add(f'{sid}_D', [[d, v] for d, v in uk['series'][sid] if WINDOW[0] <= d <= WINDOW[1] and v is not None], f'{title}, day by day in late 2022', unit, src)
+    g, path = old_path(series['OPH'])
+    add('OPHPATH', path, 'Output per hour, had it kept its 2000 to 2007 pace (calculated)', 'index', ONS)
+    line = dict(map(tuple, path))
+    add('OPHGAP', [[d, round((v / line[d] - 1) * 100, 2)] for d, v in series['OPH'] if d in line], 'Output per hour against its 2000 to 2007 path (calculated)', '%', ONS)
+    price = dict(map(tuple, series['CPIY']))
+    add('REALPAY', [[d, round(v - price[d], 2)] for d, v in series['PAYREG'] if d in price], 'Regular pay less consumer prices, change over a year (calculated)', '%', ONS)
     bank = C.read_json('uk_banking.json')['series']
     for sid, (title, unit, k) in BANK.items():
         add(sid, [[d, round(v / k, 4)] for d, v in bank[sid] if v is not None], title, unit, BOE)
@@ -74,7 +90,7 @@ def build(offline=False):
     for who, (sid, name) in SENDERS.items():  # a month in which a country sent nothing is not in the file: it counts as nought
         got = og['lng'][who]
         add(f'{sid}_Y', years([[d, got.get(d, 0) / 1000] for d in months]), f'Liquefied gas from {name}, by year', 'TWh a year', DES)
-    C.write_json('uk_history.json', {'series': series, 'meta': meta, 'stats': {}})
+    C.write_json('uk_history.json', {'series': series, 'meta': meta, 'stats': {'MISSED': round((path[-1][1] / series['OPH'][-1][1] - 1) * 100, 2), 'OLDPACE': round((g - 1) * 100, 3), 'NEWPACE': round(((lambda y: sum(v for d, v in series['OPH'] if d[:4] == y) / 4)('2025') / (sum(v for d, v in series['OPH'] if d[:4] == '2007') / 4)) ** (1 / 18) * 100 - 100, 3)}})
     C.log('UK', 'uk_history.json', 'ok', f'{len(series)} series')
 
 

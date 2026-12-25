@@ -17,7 +17,9 @@ SERIES = {  # name in in.json: (title, units, source, divide by)
     'GX': ('Goods exports, a month', '$ billion', TRADE, 1), 'GM': ('Goods imports, a month', '$ billion', TRADE, 1), 'OILM': ('Oil imports, a month', '$ billion', TRADE, 1),
     'CALLM': ('Overnight rate between banks', '%', 'OECD', 1), 'RATE3M': ('Three-month rate', '%', 'OECD', 1), 'Y10M': ('10-year government bond yield', '%', 'OECD', 1),
     'REPO': ('Repo rate, on the days it changed', '%', RBI, 1), 'MSF': ('Emergency lending rate (MSF), on the days it changed', '%', RBI, 1),
+    'CONSY': ('Household spending after inflation, change over a year', '%', MOSPI, 1), 'FOODY': ('Food prices, change over a year', '%', MOSPI, 1), 'UPIN': ('UPI payments, a month', 'billion', RBI, 1),
     'CPIY': ('Consumer prices, change over a year', '%', MOSPI, 1), 'GDPY': ('Real GDP, change over a year', '%', MOSPI, 1),
+    'GDPR': ('Real GDP, a quarter', '₹ trillion', MOSPI, 1000),
     'IIPY': ('Industrial output, change over a year', '%', MOSPI, 1), 'IIPBIKEY': ('Output of two-wheelers, trains, ships and aircraft, change over a year', '%', MOSPI, 1),
     'CURRENCY': ('Cash in circulation, end of March', '₹ trillion', RBI, 1000), 'CASHGDP': ('Cash in circulation, share of GDP (calculated)', '%', f'{RBI}; {MOSPI}', 1),
     'BKDEPY': ('Bank deposits, end of March', '₹ trillion', RBI, 1000), 'BKLOANY': ('Bank loans, end of March', '₹ trillion', RBI, 1000),
@@ -46,6 +48,11 @@ def build(offline=False):
         got = [v for d, v in gov[k] if '2020' <= d[:4] <= '2024']
         if len(got) == 5:
             stats[sid] = round(sum(got) / 1000, 4)
+    # days of work paid for by the rural jobs scheme, by financial year. Telangana has no figures for the first two years, so it is left out of every year
+    days = C.read_json('in_work.json')['states']['days']
+    ys = sorted(y for y in days['UP'] if all(y in o for k, o in days.items() if k in ('UP', 'BR', 'RJ', 'TN', 'WB')))
+    series['JOBDAYS'] = [[f'{y[:4]}-10-01', round(sum(o.get(y) or 0 for k, o in days.items() if k != 'TG') / 1000, 4)] for y in ys]
+    meta['JOBDAYS'] = {'t': 'Days of work under the rural jobs scheme, without Telangana (added up)', 'u': 'billion a year', 's': 'Ministry of Rural Development'}
     C.write_json('in_history.json', {'series': series, 'meta': meta, 'stats': stats})
     C.log('India', 'in_history.json', 'ok', f'{len(series)} series')
 

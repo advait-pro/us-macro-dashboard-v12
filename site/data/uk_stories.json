@@ -554,6 +554,151 @@
     }
    ],
    "sources": "All rates and balances: Bank of England. Savings rates are averages over everything held by households in accounts of that kind; Bank Rate is a monthly average. The gap in pounds is calculated: the balance in easy-access accounts times the difference between Bank Rate and the rate paid. The review of the nine largest savings providers is the Financial Conduct Authority's, published on 31 July 2023."
+  },
+  {
+   "kind": "case",
+   "id": "productivity-stopped-2008",
+   "tab": "uk-economy",
+   "kicker": "UK · Economy",
+   "title": "In 2008 Britain nearly stopped getting better at work, and nobody is sure why",
+   "dek": "For as long as anyone had kept count, British workers had made a little more in an hour in almost every year than in the year before. It paid for everything: higher wages, shorter weeks, the health service. In 2008 it slowed to a crawl. The banks recovered. The jobs came back. The old speed didn't.",
+   "from": "2000-01",
+   "to": "2026-09",
+   "stats": [
+    {
+     "value": "{s:OLDPACE|pct1} a year",
+     "label": "growth in output per hour from 2000 to 2007"
+    },
+    {
+     "value": "{s:NEWPACE|pct1} a year",
+     "label": "the same from 2007 to 2025"
+    },
+    {
+     "value": "{v:OPHGAP@2026-07|pct0a}",
+     "label": "how far output per hour is below where the old pace would have taken it (calculated)"
+    },
+    {
+     "value": "{max:EMPRATE@2019-01..2020-03|pct1}",
+     "label": "of people of working age in work just before the pandemic, the most in these figures"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The engine",
+     "body": [
+      "There are two ways for a country to make more. It can work more hours, or it can make more in each hour. The first has a limit, which is called being tired. The second has none that anyone has found, and nearly all of the difference between now and 1900 comes from it.",
+      "From 2000 to 2007 output per hour in Britain grew by {s:OLDPACE|pct1} a year. It doesn't sound like much. At that speed it doubles in about forty years, so that each generation ends up twice as well off as its parents without working any harder."
+     ]
+    },
+    {
+     "title": "The crash",
+     "body": [
+      "Then the banks fell over. Between the start of 2008 and the spring of 2009 the economy shrank by {pch:GDPREAL@2008-01..2009-04|pct1a}. Output per hour fell too, which is normal. In a slump firms keep more people than they need, because they expect to need them again.",
+      "What is supposed to happen next is a rebound. After a year or two the work comes back, the spare people get busy and the old path is reached again. Everybody waited for it. In the eight years to the start of 2016 output per hour grew by {pch:OPH@2008-01..2016-01|pct0}, in total."
+     ],
+     "chart": {
+      "title": "The path not taken",
+      "from": "2000-01",
+      "to": "2026-09",
+      "series": [
+       {
+        "id": "OPHPATH",
+        "name": "If the 2000 to 2007 pace had lasted (calculated)",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "OPH",
+        "name": "Output per hour, index",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-04",
+        "label": "The crash"
+       }
+      ],
+      "caption": "Up to 2008 you can hardly tell the lines apart. The distance between them now is the most expensive thing that has happened to Britain this century. The bump in 2020 is the pandemic, when low-output work such as restaurants shut.",
+      "link": [
+       "#uk-economy?s=growth",
+       "UK economy: growth"
+      ]
+     }
+    },
+    {
+     "title": "Plenty of jobs",
+     "body": [
+      "The strange thing was the jobs. After a fall like that unemployment ought to have been dreadful. It rose from {v:UNRATE@2008-01|pct1} to {max:UNRATE@2009-01..2013-12|pct1} and then came down. By the start of 2020 {v:EMPRATE@2020-01|pct1} of people between 16 and 64 had a job.",
+      "They were paid for it in a way that took some noticing. From 2010 to 2014 prices rose faster than pay almost without a break. In the summer of 2011 pay was falling behind by {v:REALPAY@2011-07|pct1a} a year. Workers were cheap, so firms hired workers. They did not buy machines: business investment was {pch:BUSINV@2008-01..2010-01|pct0a} lower at the start of 2010 than two years before."
+     ],
+     "quote": "Give a firm the choice between a new machine and a person who costs less every year, and it will hire the person.",
+     "chart": {
+      "title": "Working more, for less",
+      "from": "2005-01",
+      "to": "2020-03",
+      "series": [
+       {
+        "id": "REALPAY",
+        "name": "Pay less prices, change over a year",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "EMPRATE",
+        "name": "Share of people aged 16 to 64 in work",
+        "fmt": "pct0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-04",
+        "label": "The crash"
+       }
+      ],
+      "caption": "Orange below zero means that pay buys less than it did a year ago. It stays there for most of six years. Blue falls by less than three points, and then climbs to a record.",
+      "link": [
+       "#uk-economy?s=labour",
+       "UK economy: labour"
+      ]
+     }
+    },
+    {
+     "title": "The suspects",
+     "body": [
+      "Everybody has a favourite culprit. The two industries that shone before 2008 were finance and North Sea oil. Some of the banks' brilliance turned out not to exist, and the oil was running out. Banks nursed weak firms along at low interest rates when they might have closed. Investment stalled again after the vote to leave the European Union in 2016.",
+      "Each of these explains a slice. Economists have weighed the slices, and they don't add up to the cake. Most rich countries slowed down at about the same time, which suggests that part of it is not British at all. Britain just did it with more commitment."
+     ]
+    },
+    {
+     "title": "What it costs",
+     "body": [
+      "By the summer of 2026 output per hour was {v:OPHGAP@2026-07|pct0a} below the old path. Turn that round, and if the path had held, each hour of work would now produce {s:MISSED|pct0} more. That is roughly the size of the argument that Britain has been having ever since about who should go without.",
+      "The rate has picked up a little of late: output per hour in the third quarter of 2026 was {v:OPH:yoy@2026-07|pct1} higher than a year before. People have announced the end of the puzzle before. It is worth checking again in ten years."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Nothing like it in 250 years",
+     "body": "The authors compare this slowdown with every earlier one since the 1760s. By their measure none was as bad ten years on. They work with older data and a different trend, and find a gap of nearly 20% in 2018, larger than the simple line on this page. They suspect three things at once: the banking crisis, the end of the computer boom and Brexit.",
+     "cite": "Crafts and Mills (2020), *Is the UK Productivity Slowdown Unprecedented?*, National Institute Economic Review."
+    },
+    {
+     "title": "It is not in the ingredients",
+     "body": "The authors count the hours, the skills and the machines, and find that these do not explain the gap. What is missing is the part that makes the same people and machines produce more. Finance and oil and gas account for about a third of it.",
+     "cite": "Goodridge, Haskel and Wallis (2018), *Accounting for the UK Productivity Puzzle: A Decomposition and Predictions*, Economica."
+    },
+    {
+     "title": "Cheap workers, fewer machines",
+     "body": "Others put more weight on pay. Real wages fell and borrowing to invest got dearer, so firms used more people and less equipment. That helps to explain why jobs held up so well while output per worker fell. The two studies disagree about how much this matters.",
+     "cite": "Pessoa and Van Reenen (2014), *The UK Productivity and Jobs Puzzle: Does the Answer Lie in Wage Flexibility?*, Economic Journal."
+    }
+   ],
+   "sources": "Everything here is from the Office for National Statistics. The old path is calculated: output per hour is carried forward from its 2007 average at the yearly rate between the averages of 2000 and 2007. A different choice of years gives a different line and a different gap. Pay is regular pay without bonuses, less the change in consumer prices."
   }
  ]
 }
