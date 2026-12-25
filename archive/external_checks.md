@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-25T21:33+00:00 UTC. 473 numbers compared: 213 with an independent source, 189 with the publisher's own figure, 71 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-25T22:04+00:00 UTC. 484 numbers compared: 216 with an independent source, 197 with the publisher's own figure, 71 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -36,6 +36,8 @@ None.
 - Banking: Big-ten and big-five fee shares. shares of banks chosen by this site; each bank's fee total is checked
 - Germany: Shares of electricity by source, and totals over 12 months. sums and shares of Eurostat's monthly figures; the national figures use another definition of output
 - Germany: States: taxes and equalisation per resident, debt against GDP, and shares of jobs. published totals divided by Eurostat's population, output or jobs by this site; the totals themselves are checked
+- Germany: Public finances: shares of revenue and spending by category, share of debt by holder, and debt due within a year. published amounts divided by their published total by this site; the totals themselves are checked
+- Germany: Federal budgets: planned, revised and actual amounts, and the special funds. read by hand from the Federal Court of Audit's reports, which are the source; their own sums are checked, and every document is linked on the page
 - Germany: House prices after inflation, hours per person, and output since 2019. one published index divided by another by this site
 - Neutral rate: Each central bank's r*, except the Fed's. read by hand in the bank's own publication, which is the only source; the page links to each one. New Zealand and South Korea were read second hand, and the page says so
 - Neutral rate: Restrictive or accommodative. this site's own comparison of the policy rate, inflation and r*, by the rule printed on the page
@@ -419,6 +421,17 @@ None.
 | Germany | The ten industries add up to the economy | 2015.92 | 2015.9 | €bn | 2003-01-01 | Eurostat, published total | 2 | ok |
 | Germany | New cars by engine add up to all new cars | 2633.595 | 2651.357 | thousand | 2022-01-01 | Eurostat, published total | 2 | ok |
 | Germany | 10-year Bund, monthly average | 2.9267 | 2.8067 | % | 2026-01-01 | OECD via FRED (IRLTLT01DEM156N) | 2 | ok |
+| Germany | Surplus or deficit, % of GDP | -1.8525 | -1.9 | % | 2022-01-01 | Eurostat, its own published share of GDP | 2 | ok |
+| Germany | Public revenue, % of GDP | 43.5507 | 43.6 | % | 2004-01-01 | Eurostat, its own published share of GDP | 2 | ok |
+| Germany | Public spending, % of GDP | 44.4486 | 44.4 | % | 2014-01-01 | Eurostat, its own published share of GDP | 2 | ok |
+| Germany | Public investment, % of GDP | 2.3466 | 2.3 | % | 2014-01-01 | Eurostat, its own published share of GDP | 2 | ok |
+| Germany | Public interest paid, % of GDP | 1.0467 | 1.0 | % | 2024-01-01 | Eurostat, its own published share of GDP | 2 | ok |
+| Germany | Deficits of the four levels of government add up | -187.145 | -187.144 | €bn | 1995-01-01 | Eurostat, published total | 2 | ok |
+| Germany | Public debt, % of GDP | 65.9487 | 65.9 | % | 2022-01-01 | Eurostat, its own published share of GDP | 2 | ok |
+| Germany | Public debt, % of GDP, a second source | 66.5 | 66.9 | % | 2017-01-01 | Bank for International Settlements | 2 | ok |
+| Germany | Federal budget: revenue less spending | -33.6 | -33.5 | €bn | 2024-01-01 | Federal Court of Audit, the figure it prints itself | 1 | ok |
+| Germany | Debt brake: limit from its parts | 30.8 | 30.7 | €bn | 2023-01-01 | Federal Court of Audit, the figure it prints itself | 1 | ok |
+| Germany | Debt brake: structural borrowing from its parts | 50.5 | 50.6 | €bn | 2023-01-01 | Federal Court of Audit, the figure it prints itself | 1 | ok |
 | Germany | GDP of the 16 states adds up to Germany | 2799.2803 | 2799.28 | €bn | 2012-01-01 | Eurostat, published total | 2 | ok |
 | Germany | Population of the 16 states adds up to Germany | 82.1635 | 82.1635 | million | 2000-01-01 | Eurostat, published total | 2 | ok |
 | Germany | Births in the 16 states add up to Germany | 672.624 | 672.724 | thousand | 2006-01-01 | Eurostat, published total | 2 | ok |
