@@ -184,7 +184,7 @@ async function staleness() {
         report.pages[key].text = info.text;
         for (const { label, value, when } of info.readings) {
           const rank = /^(highest|lowest|biggest (rise|fall)|united kingdom|india)\b/i.test(label); // a map page's tile names a rank or place, not what it measures
-          const L = (/^(uk|in)-/.test(r) ? `${rank ? r : r.slice(0, 2)}: ` : '') + label.replace(/\s*\(.*?\)\s*$/, '').toLowerCase(); // country pages share names, not values
+          const L = (/^(uk|in|de)-/.test(r) ? `${rank ? r : r.slice(0, 2)}: ` : '') + label.replace(/\s*\(.*?\)\s*$/, '').toLowerCase(); // country pages share names, not values
           ((readings[L] ||= {})[`${value} @ ${when || ''}`] ||= []).push(r);
         }
       }
