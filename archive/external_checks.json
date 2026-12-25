@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-24T23:29+00:00",
+"generated": "2026-12-25T03:48+00:00",
 "counts": {
-"checked": 445,
+"checked": 444,
 "independent": 210,
-"published": 170,
+"published": 169,
 "recalculated": 65,
 "review": 0,
-"not_run": 0
+"not_run": 1
 },
 "checks": [
 {
@@ -3379,7 +3379,7 @@
 "status": "ok",
 "asof": "2025-12-24",
 "unit": "$",
-"note": "futures against spot; 2026-12-24"
+"note": "futures against spot; 2026-12-25"
 },
 {
 "area": "Global markets",
@@ -3393,7 +3393,7 @@
 "status": "ok",
 "asof": "2025-12-24",
 "unit": "$",
-"note": "futures against spot; 2026-12-24"
+"note": "futures against spot; 2026-12-25"
 },
 {
 "area": "Global markets",
@@ -4839,20 +4839,6 @@
 },
 {
 "area": "Germany",
-"name": "Factory output, year over year",
-"ours": -3.4588,
-"theirs": -3.8,
-"gap": 0.3412,
-"tol": 1.0,
-"source": "Eurostat, its own published growth rate",
-"level": 2,
-"status": "ok",
-"asof": "2024-08-01",
-"unit": "%",
-"note": "Eurostat works this out before adjusting for the season; worst of 36 dates to 2026-10-01"
-},
-{
-"area": "Germany",
 "name": "Output of cars and parts, year over year",
 "ours": 5.0262,
 "theirs": 4.6,
@@ -6252,7 +6238,13 @@
 "note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
 }
 ],
-"not_run": [],
+"not_run": [
+[
+"germany",
+"check MANUF",
+"HTTPError: HTTP Error 500: Internal Server Error { \"error\": [{\"status\": 500,\"id\": SERVER,\"label\": \"EJB Exception: \"}]}"
+]
+],
 "uncovered": [
 [
 "India",

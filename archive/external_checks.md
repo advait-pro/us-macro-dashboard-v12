@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-24T23:29+00:00 UTC. 445 numbers compared: 210 with an independent source, 170 with the publisher's own figure, 65 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-25T03:48+00:00 UTC. 444 numbers compared: 210 with an independent source, 169 with the publisher's own figure, 65 recalculated. 0 outside tolerance, 1 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,7 @@ None.
 
 ## Not run
 
-None.
+- germany, check MANUF: HTTPError: HTTP Error 500: Internal Server Error { "error": [{"status": 500,"id": SERVER,"label": "EJB Exception: "}]}
 
 ## No outside figure exists
 
@@ -409,7 +409,6 @@ None.
 | Germany | Household spending, year over year | 11.0487 | 11.0 | % | 2022-01-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Investment, year over year | -2.5508 | -2.6 | % | 2021-10-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Real GDP, quarter on quarter | 0.848 | 0.8 | % | 2017-07-01 | Eurostat, its own published growth rate | 2 | ok |
-| Germany | Factory output, year over year | -3.4588 | -3.8 | % | 2024-08-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Output of cars and parts, year over year | 5.0262 | 4.6 | % | 2025-12-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Producer prices, year over year | 17.3496 | 17.3 | % | 2023-01-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | House prices, year over year | 5.8 | 5.6985 | % | 2017-07-01 | worked out from Eurostat's index | 2 | ok |
