@@ -1363,6 +1363,8 @@ def main():
             india_wealth.build(a.offline)
             import india_energy
             india_energy.build(a.offline)
+            import india_oilgas
+            india_oilgas.build(a.offline)
             import india_history
             india_history.build(a.offline)
             C.log('India', 'in.json', 'partial' if bad else 'ok', f"{len(o['series'])} series; refreshed {', '.join(done) or 'nothing'}" + (f"; failed: {', '.join(map(str, bad))[:120]}" if bad else ''))

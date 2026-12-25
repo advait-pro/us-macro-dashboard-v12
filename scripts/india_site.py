@@ -1114,8 +1114,12 @@ def farm():
         y.setdefault(r['year'], {})[r['month'][:3]] = num(r['value'])
     S['MONSOON'] = {f'{a}-07-01': sum(v[m] for m in ('Jun', 'Jul', 'Aug', 'Sep')) for a, v in sorted(y.items()) if all(v.get(m) is not None for m in ('Jun', 'Jul', 'Aug', 'Sep'))}
     S['RAINYEAR'] = {f'{a}-07-01': v['Tot'] for a, v in sorted(y.items()) if v.get('Tot')}
+    # the Reserve Bank's table 32 gives 1990-91 to 1997-98 the same four figures as 2000-01 to 2007-08: a copying slip, since imports then fall by two thirds in
+    # 1998-99. An older year whose whole row is the same as a later one is left out
+    t32 = {r[0]: tuple(r[1:5]) for r in tab('h32') if re.match(r'\d{4}-\d\d', r[0])}
+    copied = {f'{y[:4]}-10-01' for y, v in t32.items() if any(z > y and w == v for z, w in t32.items())}
     for k, c in (('CRUDEOUT', 1), ('CRUDEIN', 3)):
-        S[k] = yearly('h32', c)
+        S[k] = {d: v for d, v in yearly('h32', c).items() if d not in copied}
     S['STOCKRICE'], S['STOCKWHEAT'] = yearly('h25', 7), yearly('h25', 8)
     return {'head': [r for r in tab('h23') if r[0].lower().startswith('year') or 'Paddy' in ' '.join(r)][:3], 'rows': msp}
 

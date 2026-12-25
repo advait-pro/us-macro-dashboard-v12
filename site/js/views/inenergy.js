@@ -56,7 +56,7 @@ export async function render(root, params, { setParam, isCurrent }) {
   try { D = await load('in_energy.json'); } catch (e) { root.append(viewHead('Energy flows', about), failed('India energy flows', e)); return; }
   if (!isCurrent()) return;
   const eh = viewHead('Energy flows', about);
-  eh.querySelector('p')?.append(' For fuel use, refining and the oil bill month by month, see ', h('a', { href: '#in-economy?s=energy' }, 'Oil and energy'), '.');
+  eh.querySelector('p')?.append(' For fuel use, refining and the oil bill month by month, see ', h('a', { href: '#in-economy?s=energy' }, 'Oil and energy'), '; for refineries and who sells India its oil, see ', h('a', { href: '#in-oilgas' }, 'Oil and gas'), '.');
   root.append(eh);
   const years = Object.keys(D.years).sort(), newest = years[years.length - 1], first = years[0], Yr = Object.fromEntries(years.map((y) => [y, year(D.years[y])])), PR = D.printed;
   const by = (fn, from = first) => fyPts(Object.fromEntries(years.filter((y) => y >= from).map((y) => [y, fn(Yr[y], y)])));

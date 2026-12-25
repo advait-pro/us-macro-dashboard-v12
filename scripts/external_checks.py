@@ -12,6 +12,7 @@ FRED checks need FRED_API_KEY, so they are skipped locally.
 """
 import csv
 import datetime as dt
+import glob
 import html
 import io
 import json
@@ -1164,6 +1165,25 @@ def india():
             q = lambda s: {y: v / 6 for y, v in half(s).items()}  # noqa: E731
             series('India', 'Price paid for imported crude, half-year averages', q(G['CRUDEPX']), q({d: v for d, v in b.items() if d in G['CRUDEPX']}), 'EIA Brent spot price, via FRED', 1, 0.15, '$/barrel', True, n=8, note='India buys heavier and discounted grades, and pays for some cargoes weeks later')
         yield fuel
+
+        def oilgas_page():
+            D = J('in_oilgas.json')
+            W = D['who']
+            rbi = {d[:4]: v for d, v in D['series']['CRUDEINY']}
+            # April to March turned into January to December: three quarters of one year and a quarter of the one before
+            cal = {y: 0.75 * v + 0.25 * rbi[str(int(y) - 1)] for y, v in rbi.items() if str(int(y) - 1) in rbi}
+            series('India', 'Crude oil imports, all sellers', {y: v['total'] for y, v in W['crude'].items()}, cal, 'Reserve Bank Handbook, financial years turned into calendar years', 1, 0.08, 'Mt', True, n=6)
+            r = json.load(open(glob.glob(os.path.join(C.ROOT, 'archive', 'in', 'gov', 'af28aebd*.json'))[0]))['rows']
+            bcm = {x[0][:4]: x[3] / 1000 for x in r}
+            series('India', 'Natural gas imports', {d[:4]: v for d, v in D['series']['GASINY']}, {y: v * 0.9 for y, v in bcm.items()}, 'Petroleum ministry answer to parliament, cubic metres turned into oil equivalent', 1, 0.06, 'Mtoe', True, n=5)
+            series('India', 'Liquefied gas imports, all sellers', {y: v['total'] for y, v in W['lng'].items()}, {y: (0.75 * v + 0.25 * bcm[str(int(y) - 1)]) / 1.36 for y, v in bcm.items() if str(int(y) - 1) in bcm}, 'Petroleum ministry answer to parliament, turned into tonnes and calendar years', 1, 0.08, 'Mt', True, n=4)
+            P, G = D['plants'], {k: dict(map(tuple, v)) for k, v in GV['series'].items()}
+            series('India', 'Crude oil refined, plants add up', {d: sum(x['v'][i] or 0 for x in P['rows']) for i, d in enumerate(P['dates'])}, G['REFINED'], 'total row of the same file', 3, 0.001, 'Mt', True, n=24)
+            for w, k in (('out', 'FUELEXT'), ('in', 'FUELIMT')):
+                F = D['fuels']
+                series('India', f'Fuel {"sold abroad" if w == "out" else "bought abroad"}, kinds add up', {d: sum((o[i] or [0])[0] for o in F[w].values()) for i, d in enumerate(F['dates'])}, G[k], 'total row of the same file', 3, 0.005, 'Mt', True, n=24)
+            series('India', 'Crude oil pumped, operators add up', {d: sum(dict(map(tuple, D['series'][k])).get(d, 0) for k in ('ONGC', 'OILINDIA', 'SHARED', 'CONDENSATE')) for d, _ in D['series']['WELLS']}, dict(map(tuple, D['series']['WELLS'])), 'total row of the same file', 3, 0.02, 'Mt', True, n=24)
+        yield oilgas_page
 
         def travel():
             G = {k: dict(map(tuple, v)) for k, v in GV['series'].items()}
