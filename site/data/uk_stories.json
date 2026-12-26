@@ -2303,6 +2303,172 @@
     }
    ],
    "sources": "Oil produced, imported and exported: Digest of UK Energy Statistics, Department for Energy Security and Net Zero, by calendar year. The figures are for crude oil and the light liquids that come up with gas; refined fuel is not counted. Exports less imports is calculated here. Tax from the North Sea is from HM Revenue and Customs and, for the 1980s, published histories. The value of Norway's fund is its manager's figure for September 2026 as reported. The pound and factory jobs are from published histories."
+  },
+  {
+   "kind": "case",
+   "id": "london-pays",
+   "tab": "uk-regions",
+   "kicker": "UK · Nations and regions",
+   "title": "London complains about paying for everyone, and everyone complains about London",
+   "dek": "In 2024-25 London paid £{v:PAYS_LON@2024-10|num0} billion more in tax than was spent on it, which is about £5,400 for every Londoner. The South East paid in too. The other ten parts of the country took out. Both sides feel that they are being taken for a ride, and the odd thing is that both have figures to prove it.",
+   "from": "1999-04",
+   "to": "2025-03",
+   "stats": [
+    {
+     "value": "£{v:PAYS_LON@2024-10|num0} billion",
+     "label": "tax raised in London less money spent there, 2024-25"
+    },
+    {
+     "value": "£{v:PAYS_NW@2024-10|num0a} billion",
+     "label": "the other way about, for the North West"
+    },
+    {
+     "value": "£{v:SPENDHEAD_LON@2024-10|num1} thousand",
+     "label": "public spending per Londoner, 2024-25 (calculated)"
+    },
+    {
+     "value": "£{v:SPENDHEAD_EM@2024-10|num1} thousand",
+     "label": "per person in the East Midlands, the lowest"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A family account",
+     "body": [
+      "A country with one government doesn't usually ask which of its parts is paying. The tax goes in and the hospitals come out. But the Office for National Statistics does work it out, once a year, and the result is read with great attention by people who already know what they think.",
+      "In 2024-25 London raised £{v:TAXHEAD_LON@2024-10|num1} thousand a head and the North East £{v:TAXHEAD_NE@2024-10|num1} thousand. That is less a matter of effort than of where the banks, the head offices and the highly paid have chosen to be."
+     ],
+     "chart": {
+      "title": "What London puts in",
+      "from": "1999-04",
+      "to": "2025-03",
+      "series": [
+       {
+        "id": "PAYS_LON",
+        "name": "London, tax raised less money spent, £ billion",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "PAYS_SE",
+        "name": "South East",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "PAYS_NW",
+        "name": "North West",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-09",
+        "label": "Lehman"
+       },
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Above zero a region pays in, below it draws out. London's surplus vanished for a year after the banking crisis, and again in the pandemic, and is now larger than ever.",
+      "link": [
+       "#uk-regions?s=finances",
+       "UK nations and regions: public finances"
+      ]
+     }
+    },
+    {
+     "title": "London's side",
+     "body": [
+      "It was not always like this. In 1999-2000 London and the South East put in about £14 billion each. For a year after the crash neither put in anything at all. Since then London has left everybody behind, the South East included, and by 2024-25 its surplus was three times theirs.",
+      "Without it the government would have had to borrow a third more than it did. A mayor of London has only to mention this to be unpopular everywhere north of Watford."
+     ]
+    },
+    {
+     "title": "The other side",
+     "body": [
+      "Now look at what is spent. The East Midlands got £{v:SPENDHEAD_EM@2024-10|num1} thousand a head. London got £{v:SPENDHEAD_LON@2024-10|num1} thousand, about the same as Scotland and Northern Ireland and more than anywhere else in England. It is the richest place in the country and is also among the most generously looked after.",
+      "There are reasons. Things cost more there, London has more poor people than is generally supposed, and somebody has to pay for the Underground. But from Nottingham it doesn't look like a sacrifice. It looks like a rich relation who picks up the bill and has ordered the lobster."
+     ],
+     "chart": {
+      "title": "What is spent on each person",
+      "from": "2010-04",
+      "to": "2025-03",
+      "series": [
+       {
+        "id": "SPENDHEAD_SCO",
+        "name": "Scotland, £ thousand a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "SPENDHEAD_LON",
+        "name": "London",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "SPENDHEAD_NE",
+        "name": "North East",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "SPENDHEAD_EM",
+        "name": "East Midlands",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "The order hardly ever changes. The money isn't adjusted for inflation, which is most of why the lines rise.",
+      "link": [
+       "#uk-regions?s=finances",
+       "UK nations and regions: public finances"
+      ]
+     }
+    },
+    {
+     "title": "The formula",
+     "body": [
+      "Scotland, Wales and Northern Ireland have an arrangement of their own. In the late 1970s a Treasury minister called Joel Barnett needed a quick way of settling a quarrel in the cabinet. His formula gives the three nations a share by population of any increase in England. It was a stopgap. It is still there, and they started out with more, so they have more. Barnett said before he died that it had become an embarrassment.",
+      "England has no formula at all. What each region gets is the sum of a thousand separate decisions, none of which was about the region."
+     ],
+     "quote": "London thinks that it is a cash machine. The rest of the country thinks that it is the bank."
+    },
+    {
+     "title": "Would it help to stop?",
+     "body": [
+      "If London kept its money it would have a very comfortable time, and the North West would lose £{v:PAYS_NW@2024-10|num0a} billion a year. Nobody proposes that. The better question is why the gap has to be filled every year for ever. Most of what is sent north is pensions, benefits and health care. They keep people going. They don't change what the place can earn.",
+      "Most rich countries in Europe have a smaller gap to begin with. Germany has five or six cities that could pass for a capital. Britain has one, and an argument."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It really is unusual",
+     "body": "Is Britain more unequal between its regions than other rich countries, or does it only feel that way? The author tries 28 measures on 30 countries, because the answer can be made to depend on the measure. However one does it, Britain comes out as one of the most lopsided.",
+     "cite": "McCann (2020), *Perceptions of Regional Inequality and the Geography of Discontent: Insights from the UK*, Regional Studies."
+    },
+    {
+     "title": "What is missing isn't what people say",
+     "body": "Three authors went looking for what holds the other regions back. They found little sign that it is a lack of graduates or of people willing to move. They point to poor transport in the big cities outside London, too few people trained in science and engineering, and research money that goes where research already is.",
+     "cite": "Stansbury, Turner and Balls (2023), *Tackling the UK's Regional Economic Inequality: Binding Constraints and Avenues for Policy Intervention*, Contemporary Social Science."
+    },
+    {
+     "title": "Moving the civil servants",
+     "body": "Governments like to send offices to poorer places. This study of English districts finds that public jobs there neither create private ones nor push them out, in total. They change the mixture: more shops and builders, and fewer firms that sell to the rest of the world.",
+     "cite": "Faggio and Overman (2014), *The Effect of Public Sector Employment on Local Labour Markets*, Journal of Urban Economics."
+    }
+   ],
+   "sources": "Office for National Statistics, country and regional public sector finances, by financial year. Money per person is calculated here with its population estimates. Tax is counted where the person or firm that pays it is, and spending where the people are who benefit from it, which for things like defence means dividing by population. Oil and gas revenue is given to regions by where the fields lie. The comparison of borrowing with London's surplus is a sum and not a forecast."
   }
  ]
 }

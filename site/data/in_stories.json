@@ -2295,6 +2295,169 @@
     }
    ],
    "sources": "Growth, income per person, investment and farming's share: Ministry of Statistics, via the long tables of the Economic Survey, by financial year from April to March. Income is net national income in 2011-12 prices. Several official series have been joined together to go back to 1950, so small differences between distant years mean little. Averages over ten years are calculated here. The phrase is credited to the economist Raj Krishna, and accounts of when he first used it run from the mid-1970s to 1982."
+  },
+  {
+   "kind": "case",
+   "id": "south-pays-north",
+   "tab": "in-states",
+   "kicker": "India · States",
+   "title": "South India had fewer children, and then somebody counted heads",
+   "dek": "Tamil Nadu raises {v:OWN_TN@2024-10|pct0} of its state government's income itself. Bihar raises {v:OWN_BR@2024-10|pct0} and is sent the rest. That is how a country is supposed to work. The trouble is that the shares of the money, and of the seats in Parliament, depend on counting heads, and the south did what it was told and had fewer of them.",
+   "from": "2004-04",
+   "to": "2026-03",
+   "stats": [
+    {
+     "value": "{v:OWN_TN@2024-10|pct0} and {v:OWN_BR@2024-10|pct0}",
+     "label": "of its own income raised by the state government, Tamil Nadu and Bihar, 2024-25 (calculated)"
+    },
+    {
+     "value": "₹{v:PERHEAD_TN@2025-10|num0},000 and ₹{v:PERHEAD_BR@2025-10|num0},000",
+     "label": "income per person in the two states, 2025-26"
+    },
+    {
+     "value": "₹{v:SENT_TN@2024-10|num1} and ₹{v:SENT_BR@2024-10|num1} thousand",
+     "label": "sent by Delhi for each person, 2024-25 (calculated)"
+    },
+    {
+     "value": "{v:TFR_TN@2023-07|num1} and {v:TFR_BR@2023-07|num1}",
+     "label": "children per woman, 2023"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Two states",
+     "body": [
+      "In 2025-26 the average income in Tamil Nadu was ₹{v:PERHEAD_TN@2025-10|num0},000 and in Bihar ₹{v:PERHEAD_BR@2025-10|num0},000. One makes cars and telephones. The other grows rice and sends its young men to work in the first. The central government collects income tax and most of the goods tax everywhere, keeps the larger part, and hands 41% of the main pot back to the states.",
+      "Every five years a Finance Commission decides who gets what. It leans heavily towards the poor states, as it should. Out of every hundred rupees shared out up to 2026, Bihar got about ten and Tamil Nadu four."
+     ],
+     "chart": {
+      "title": "How much a state raises for itself",
+      "from": "2004-04",
+      "to": "2025-03",
+      "series": [
+       {
+        "id": "OWN_KA",
+        "name": "Karnataka, share of its income",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "OWN_TN",
+        "name": "Tamil Nadu",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "OWN_UP",
+        "name": "Uttar Pradesh",
+        "fmt": "pct0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "OWN_BR",
+        "name": "Bihar",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [],
+      "caption": "The southern states raise about three-quarters themselves and Bihar about a quarter. The order has hardly changed in twenty years.",
+      "link": [
+       "#in-states?s=finances",
+       "India states: public finances"
+      ]
+     }
+    },
+    {
+     "title": "It is less than it sounds",
+     "body": [
+      "Southern politicians like to say what they get back for each rupee of tax that they send, and the answer is usually well under one. It is a good line. It proves only that they are richer.",
+      "Look at it per person and there is a surprise. In 2024-25 Delhi sent ₹{v:SENT_BR@2024-10|num1} thousand for each person in Bihar and ₹{v:SENT_TN@2024-10|num1} thousand for each person in Tamil Nadu. The state that is five times poorer gets about a third more. In 2021-22 there was next to nothing in it."
+     ],
+     "chart": {
+      "title": "What Delhi sends for each person",
+      "from": "2011-04",
+      "to": "2025-03",
+      "series": [
+       {
+        "id": "SENT_BR",
+        "name": "Bihar, ₹ thousand a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "SENT_UP",
+        "name": "Uttar Pradesh",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "SENT_TN",
+        "name": "Tamil Nadu",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "SENT_KL",
+        "name": "Kerala",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "The lines lay close together until 2022, apart from Kerala's in the pandemic, when a special grant filled its deficit.",
+      "link": [
+       "#in-states?s=finances",
+       "India states: public finances"
+      ]
+     }
+    },
+    {
+     "title": "A promise about babies",
+     "body": [
+      "In 1976 the government wanted smaller families and saw a difficulty. Seats in Parliament go by population, so a state that succeeded would lose some. It therefore froze the seats at the numbers of the 1971 census. The freeze was meant to last until 2001 and was then put off until after 2026.",
+      "The south kept its side. A woman in Tamil Nadu now has {v:TFR_TN@2023-07|num1} children on average and in Kerala {v:TFR_KL@2023-07|num1}. In Bihar it is {v:TFR_BR@2023-07|num1}. For its good behaviour the south faced a smaller share of the money and, once the freeze ran out, of the seats. One estimate had Tamil Nadu going from 39 to 31."
+     ],
+     "quote": "They were told to have fewer children for the good of the nation. Then the nation counted the children."
+    },
+    {
+     "title": "A year of bargains",
+     "body": [
+      "In 2026 both questions came up at once. In February a new Finance Commission's shares were published. It added a small prize for contributing to the national economy, and Karnataka's share rose from 3.6% to 4.1% and Kerala's from 1.9% to 2.4%. Tamil Nadu's hardly moved. Bihar and Uttar Pradesh gave up a little.",
+      "In December Parliament voted to change the constitution so that every state gets half as many seats again, with the shares left as they were. By the middle of the month the necessary half of the state assemblies had agreed, though Kerala's was reported to have voted against. So a voter in Bihar will go on counting for rather less than one in Kerala for another generation, which is also hard to defend."
+     ]
+    },
+    {
+     "title": "What a union is for",
+     "body": [
+      "There is no answer that is fair to everyone. One person, one vote says that the north should have more seats. A promise is a promise says that it shouldn't. Rich helping poor says that the money should flow north. It has, for decades, and in 2025-26 income in Bihar was still less than a fifth of Tamil Nadu's.",
+      "That last number is the real complaint, on both sides. The south wouldn't mind so much paying for a ladder. It suspects that it is paying for a chair."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A referee helps",
+     "body": "The author compares money that Indian states get by the Finance Commission's rules with money that politicians hand out. The second kind went to states run by friends of the government. The first did not. An independent body with a formula does make a difference.",
+     "cite": "Khemani (2007), *Does Delegation of Fiscal Policy to an Independent Agency Make a Difference? Evidence from Intergovernmental Transfers in India*, Journal of Development Economics."
+    },
+    {
+     "title": "It pays to be on the right side, and undecided",
+     "body": "Another study looks at grants that are at the centre's discretion, in 14 states over two decades. A state governed by the same party as Delhi and also likely to change its mind at the next election got 16% more than one that was neither.",
+     "cite": "Arulampalam, Dasgupta, Dhillon and Dutta (2009), *Electoral Goals and Center-State Transfers: A Theoretical Model and Empirical Evidence from India*, Journal of Development Economics."
+    },
+    {
+     "title": "Moving would do more than sending money",
+     "body": "People in India move between states far less than they would if the border weren't there. Rations, college places and state jobs stop at it. If a Bihari could settle in Chennai as easily as in the next district, there would be less need to send anything to Bihar.",
+     "cite": "Kone, Liu, Mattoo, Özden and Sharma (2018), *Internal Borders and Migration in India*, Journal of Economic Geography."
+    }
+   ],
+   "sources": "State budgets, income and population: Reserve Bank of India, Handbook of Statistics on Indian States, by financial year. What a state raises itself is its own taxes and charges, over all its day-to-day income; the rest is its share of central taxes and grants. Both are calculated here from its spending and its revenue deficit, and the money per person with projected populations, since there has been no census since 2011. Children per woman: Sample Registration System. The Finance Commission's shares, the vote in Parliament and the estimate of seats are from official reports and the press, as of December 2026."
   }
  ]
 }

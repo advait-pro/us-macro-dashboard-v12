@@ -182,6 +182,14 @@ def build(offline=False):
         add(sid, [[d, round(v / 1000, 3)] for d, v in oil[k]], f'{title}, by year', 'million tonnes', DUKES)
     came = dict(map(tuple, series['OILBOUGHT']))
     add('OILNET', [[d, round(v - came[d], 3)] for d, v in series['OILSOLD'] if d in came], 'Crude oil exports less imports, by year (calculated)', 'million tonnes', DUKES)
+    # what each part of the UK pays in against what is spent there: the balance, and the two sides of it per person
+    parts = C.read_json('uk_regions.json')
+    for c in ('UK', 'LON', 'SE', 'NE', 'NW', 'EM', 'WAL', 'SCO', 'NI'):
+        money, heads = parts['finance'][c], parts['people'][c]['pops']
+        name = parts['names'][c]
+        add(f'PAYS_{c}', [[f'{int(y) - 1}-10-01', round(-v / 1000, 3)] for y, v in sorted(money['nfb'].items())], f'Tax raised less money spent, {name}', '£ billion', ONS)
+        for k, sid, what in (('receipts', 'TAXHEAD', 'Tax and other income raised'), ('spend', 'SPENDHEAD', 'Public spending')):
+            add(f'{sid}_{c}', [[f'{int(y) - 1}-10-01', round(v * 1000 / heads[y], 3)] for y, v in sorted(money[k].items()) if y in heads], f'{what} per person, {name} (calculated)', '£ thousand', ONS)
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)

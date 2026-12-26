@@ -152,6 +152,21 @@ def build(offline=False):
     meta['GROWTH10'] = {'t': 'Real GDP growth, average of the ten years to that one (calculated)', 'u': '%', 's': SURVEY}
     for k, sid, title, unit, by in (('INCOME', 'INCOMEP', 'Income per person, in 2011-12 prices', '₹ thousand', 1000), ('MIXfarm', 'FARMSHARE', 'Farming, share of the economy', '%', 1), ('INVEST', 'INVESTY', 'Investment, share of GDP', '%', 1)):
         series[sid], meta[sid] = [[f'{y[:4]}-10-01', round(v / by, 3)] for y, v in sorted(long[k].items()) if v is not None], {'t': title, 'u': unit, 's': SURVEY}
+    # what state governments raise for themselves, and what they get from the centre: receipts are day-to-day spending less the revenue deficit
+    T, STATEBOOK = states['t'], 'Reserve Bank of India, Handbook of Statistics on Indian States'
+    for c in ('BR', 'UP', 'TN', 'KA', 'KL', 'MH'):
+        name, own, sent = states['names'][c], {}, {}
+        for y, run in T['revexp'][c].items():
+            if run is None or any(T[k][c].get(y) is None for k in ('revdeficit', 'owntax', 'nontax')):
+                continue
+            got, mine = run - T['revdeficit'][c][y], T['owntax'][c][y] + T['nontax'][c][y]
+            own[y] = mine / got * 100
+            if T['pop'][c].get(y):
+                sent[y] = (got - mine) / T['pop'][c][y] / 100  # ₹ crore over millions of people, in thousands of rupees each
+        series[f'OWN_{c}'], meta[f'OWN_{c}'] = [[f'{y[:4]}-10-01', round(v, 2)] for y, v in sorted(own.items())], {'t': f'Share of its income that the state government raises itself, {name} (calculated)', 'u': '%', 's': STATEBOOK}
+        series[f'SENT_{c}'], meta[f'SENT_{c}'] = [[f'{y[:4]}-10-01', round(v, 3)] for y, v in sorted(sent.items())], {'t': f'Money from the central government per person, {name} (calculated)', 'u': '₹ thousand', 's': STATEBOOK}
+    for c in ('BR', 'TN'):
+        series[f'PERHEAD_{c}'], meta[f'PERHEAD_{c}'] = [[f'{y[:4]}-10-01', round(v / 1000, 3)] for y, v in sorted(T['percapita'][c].items()) if v is not None], {'t': f"Income per person, {states['names'][c]}, in the money of the time", 'u': '₹ thousand', 's': STATEBOOK}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):
