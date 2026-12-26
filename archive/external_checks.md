@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-26T03:46+00:00 UTC. 484 numbers compared: 216 with an independent source, 197 with the publisher's own figure, 71 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-26T22:28+00:00 UTC. 345 numbers compared: 174 with an independent source, 136 with the publisher's own figure, 35 recalculated. 0 outside tolerance, 41 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,47 @@ None.
 
 ## Not run
 
-None.
+- united_kingdom, front: TimeoutError: The read operation timed out
+- germany, check: RuntimeError: time limit reached
+- germany, check: RuntimeError: time limit reached
+- germany, exports: RuntimeError: time limit reached
+- germany, industries: RuntimeError: time limit reached
+- germany, cars: RuntimeError: time limit reached
+- germany, bund: RuntimeError: time limit reached
+- germany, purse: RuntimeError: time limit reached
+- germany, federal: RuntimeError: time limit reached
+- germany, check gdp: RuntimeError: time limit reached
+- germany, check population: RuntimeError: time limit reached
+- germany, check births: RuntimeError: time limit reached
+- germany, jobs: RuntimeError: time limit reached
+- germany, aged: RuntimeError: time limit reached
+- germany, sides: RuntimeError: time limit reached
+- germany, books: RuntimeError: time limit reached
+- germany, equalisation: RuntimeError: time limit reached
+- germany, debts: RuntimeError: time limit reached
+- india, bank_profit: RuntimeError: time limit reached
+- india, household_wealth: RuntimeError: time limit reached
+- india, sector_growth: RuntimeError: time limit reached
+- india, energy: RuntimeError: time limit reached
+- india, check: RuntimeError: time limit reached
+- india, check: RuntimeError: time limit reached
+- india, check: RuntimeError: time limit reached
+- india, abroad: RuntimeError: time limit reached
+- india, money: RuntimeError: time limit reached
+- india, parts: RuntimeError: time limit reached
+- india, homes: RuntimeError: time limit reached
+- india, lenders: RuntimeError: time limit reached
+- india, vehicles: RuntimeError: time limit reached
+- india, fuel: RuntimeError: time limit reached
+- india, oilgas_page: RuntimeError: time limit reached
+- india, travel: RuntimeError: time limit reached
+- india, power: RuntimeError: time limit reached
+- india, credit: RuntimeError: time limit reached
+- india, survey: RuntimeError: time limit reached
+- india, owed: RuntimeError: time limit reached
+- india, water: RuntimeError: time limit reached
+- india, scheme: RuntimeError: time limit reached
+- india, auctions: RuntimeError: time limit reached
 
 ## No outside figure exists
 
@@ -246,7 +286,7 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.4127 | 100.0 | % of Fed rate | BRL 2026-06-25 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.417 | 100.0 | % of Fed rate | BRL 2026-06-25 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7704.4375 | 7704.13 | points | 2026-09-24 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7357.3564 | 7357.49 | points | 2026-06-25 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6931.8377 | 6932.05 | points | 2025-12-24 | SP500 via FRED (index owner) | 2 | ok |
@@ -310,7 +350,7 @@ None.
 | Global markets | WTI crude: price a year ago | 58.349 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
 | Global markets | Brent crude: price a year ago | 62.2387 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 5910.082 | 5814.8569 | $/tonne | 2025-12-24 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 5886.0759 | 5814.8569 | $/tonne | 2025-12-24 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
@@ -407,148 +447,9 @@ None.
 | UK | Industry contributions to growth, summed, 2024 | 1.1126 | 1.1125 | pts | 2024 | Office for National Statistics, growth of the whole economy | 3 | ok |
 | UK | Industry contributions to growth, summed, 2025 | 1.136 | 1.1253 | pts | 2025 | Office for National Statistics, growth of the whole economy | 3 | ok |
 | UK | House prices, change on a year | 2.2434 | 2.1696 | pts | 2025-11-01 | recomputed from the UK House Price Index | 3 | ok |
-| Front page | GDP of Japan, $bn | 4207.63 | 4190.0082 | $bn | 2024 | World Bank | 1 | ok |
-| Front page | GDP of the United States, $bn | 30861.3 | 30769.7 | $bn | 2025 | World Bank | 1 | ok |
 | Germany | Real GDP, year over year | -3.2517 | -3.3 | % | 2020-07-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Household spending, year over year | 11.0487 | 11.0 | % | 2022-01-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Investment, year over year | -2.5508 | -2.6 | % | 2021-10-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Real GDP, quarter on quarter | 0.848 | 0.8 | % | 2017-07-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Factory output, year over year | -3.4588 | -3.8 | % | 2024-08-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Output of cars and parts, year over year | 5.0262 | 4.6 | % | 2025-12-01 | Eurostat, its own published growth rate | 2 | ok |
-| Germany | Producer prices, year over year | 17.3496 | 17.3 | % | 2023-01-01 | Eurostat, its own published growth rate | 2 | ok |
-| Germany | House prices, year over year | 5.8 | 5.6985 | % | 2017-07-01 | worked out from Eurostat's index | 2 | ok |
-| Germany | Exports, share of GDP | 42.0498 | 42.0 | % | 2017-07-01 | Eurostat, its own published share | 2 | ok |
-| Germany | The ten industries add up to the economy | 2015.92 | 2015.9 | €bn | 2003-01-01 | Eurostat, published total | 2 | ok |
-| Germany | New cars by engine add up to all new cars | 2633.595 | 2651.357 | thousand | 2022-01-01 | Eurostat, published total | 2 | ok |
-| Germany | 10-year Bund, monthly average | 2.9267 | 2.8067 | % | 2026-01-01 | OECD via FRED (IRLTLT01DEM156N) | 2 | ok |
-| Germany | Surplus or deficit, % of GDP | -1.8525 | -1.9 | % | 2022-01-01 | Eurostat, its own published share of GDP | 2 | ok |
-| Germany | Public revenue, % of GDP | 43.5507 | 43.6 | % | 2004-01-01 | Eurostat, its own published share of GDP | 2 | ok |
-| Germany | Public spending, % of GDP | 44.4486 | 44.4 | % | 2014-01-01 | Eurostat, its own published share of GDP | 2 | ok |
-| Germany | Public investment, % of GDP | 2.3466 | 2.3 | % | 2014-01-01 | Eurostat, its own published share of GDP | 2 | ok |
-| Germany | Public interest paid, % of GDP | 1.0467 | 1.0 | % | 2024-01-01 | Eurostat, its own published share of GDP | 2 | ok |
-| Germany | Deficits of the four levels of government add up | -187.145 | -187.144 | €bn | 1995-01-01 | Eurostat, published total | 2 | ok |
-| Germany | Public debt, % of GDP | 65.9487 | 65.9 | % | 2022-01-01 | Eurostat, its own published share of GDP | 2 | ok |
-| Germany | Public debt, % of GDP, a second source | 66.5 | 66.9 | % | 2017-01-01 | Bank for International Settlements | 2 | ok |
-| Germany | Federal budget: revenue less spending | -33.6 | -33.5 | €bn | 2024-01-01 | Federal Court of Audit, the figure it prints itself | 1 | ok |
-| Germany | Debt brake: limit from its parts | 30.8 | 30.7 | €bn | 2023-01-01 | Federal Court of Audit, the figure it prints itself | 1 | ok |
-| Germany | Debt brake: structural borrowing from its parts | 50.5 | 50.6 | €bn | 2023-01-01 | Federal Court of Audit, the figure it prints itself | 1 | ok |
-| Germany | GDP of the 16 states adds up to Germany | 2799.2803 | 2799.28 | €bn | 2012-01-01 | Eurostat, published total | 2 | ok |
-| Germany | Population of the 16 states adds up to Germany | 82.1635 | 82.1635 | million | 2000-01-01 | Eurostat, published total | 2 | ok |
-| Germany | Births in the 16 states add up to Germany | 672.624 | 672.724 | thousand | 2006-01-01 | Eurostat, published total | 2 | ok |
-| Germany | Jobs by industry add up, Germany | 39976 | 39976 | thousand | 2000-01-01 | Eurostat, published total | 2 | ok |
-| Germany | Jobs by industry add up, North Rhine-Westphalia | 8672.31 | 8672.28 | thousand | 2007-01-01 | Eurostat, published total | 2 | ok |
-| Germany | Jobs by industry add up, Bavaria | 6398.79 | 6398.77 | thousand | 2004-01-01 | Eurostat, published total | 2 | ok |
-| Germany | Jobs by industry add up, Bremen | 394.54 | 394.52 | thousand | 2000-01-01 | Eurostat, published total | 2 | ok |
-| Germany | Aged 65 and over, Germany | 16.2496 | 16.2 | % | 2000-01-01 | Eurostat, its own published share | 2 | ok |
-| Germany | Aged 65 and over, Saxony-Anhalt | 28.0498 | 28.0 | % | 2024-01-01 | Eurostat, its own published share | 2 | ok |
-| Germany | Aged 65 and over, Hamburg | 18.1526 | 18.2 | % | 2022-01-01 | Eurostat, its own published share | 2 | ok |
-| Germany | Births per 1,000 people | 8.5513 | 8.6 |  | 2004-01-01 | Eurostat, its own published rate | 2 | ok |
-| Germany | East, west and Berlin average to national income per person | 20833.7244 | 20900 | € | 2014-01-01 | Eurostat, national figure | 2 | ok |
-| Germany | East, west and Berlin average to national unemployment | 3.1682 | 3.1 | % | 2019-01-01 | Eurostat, national figure | 2 | ok |
-| Germany | East, west and Berlin average to national GDP per person | 28133.6099 | 28200 | € | 2004-01-01 | Eurostat, national figure | 2 | ok |
-| Germany | State budgets: revenue less spending | 19.867 | 19.868 | €bn | 2018-01-01 | Bundesbank, its own published balance | 2 | ok |
-| Germany | Equalisation: paid in equals paid out | 8.3224 | 8.3227 | €bn | 2008-01-01 | Federal Statistical Office, the other side of the same payments | 2 | ok |
-| Germany | Debt per resident, Bavaria | 2612.0 | 2591.8919 | € | 2016-04-01 | Total debt divided by Eurostat's population | 2 | ok |
-| Germany | Debt per resident, Bremen | 32984.0 | 32596.2153 | € | 2016-01-01 | Total debt divided by Eurostat's population | 2 | ok |
-| Germany | Debt per resident, North Rhine-Westphalia | 13285.0 | 13148.9065 | € | 2016-10-01 | Total debt divided by Eurostat's population | 2 | ok |
-| India | Net profit of banks, by year | -324.38 | -324.38 | ₹bn | 2018-03-31 | Reserve Bank of India, its summary table | 1 | ok |
-| India | Net profit, sum of the types of bank | 109.1 | 109.11 | ₹bn | 2020-03-31 | Reserve Bank of India, its total for all banks | 1 | ok |
-| India | Bank income less interest, costs and provisions | 4011.79 | 4011.8 | ₹bn | 2025-03-31 | recomputed from the income and spending lines | 3 | ok |
-| India | Net interest margin of banks | 3.27 | 3.3 | pts | 2024-03-31 | Reserve Bank of India, published margin | 2 | ok |
-| India | Return on assets of banks | 0.063 | 0.15 | pts | 2020-03-31 | Reserve Bank of India, published ratio | 2 | ok |
-| India | Capital of banks, % of risk-weighted assets | 13.8 | 13.8 | pts | 2018-03-31 | Reserve Bank of India, its summary table | 1 | ok |
-| India | Household money and investments, sum of the kinds | 441313.53 | 441313.51 | ₹bn | 2024-06-01 | Reserve Bank of India, its published total | 2 | ok |
-| India | Household debts, sum of the lenders | 124189.35 | 124189.35 | ₹bn | 2024-06-01 | Reserve Bank of India, its published total | 2 | ok |
-| India | New financial saving less new debt, quarters added up | 13910.62 | 13910.63 | ₹bn | 2022 | Reserve Bank of India, its published year | 3 | ok |
-| India | New financial saving of households | 36018.39 | 35756.57 | ₹bn | 2023-24 | statistics ministry, national accounts | 1 | ok |
-| India | New debts of households | 19094.25 | 18790.0 | ₹bn | 2023-24 | statistics ministry, national accounts | 1 | ok |
-| India | Growth added by each sector, summed | 8.1151 | 8.0831 | pts | 2026-07-01 | Ministry of Statistics, growth of the whole economy | 3 | ok |
-| India | Energy supplied, sum of the fuels | 675.394 | 675.395 | Mtoe | 2015-16 | Ministry of Statistics, its published total | 3 | ok |
-| India | Energy used, sum of the fuels and users | 492.73 | 492.728 | Mtoe | 2018-19 | Ministry of Statistics, its published total | 3 | ok |
-| India | Crude oil imports | 232.4721 | 233.0 | Mt | 2022-23 | Reserve Bank of India, crude oil imports in tonnes | 1 | ok |
-| India | Hydropower | 149.0385 | 148.634 | TWh | 2024-25 | Central Electricity Authority, large hydro | 1 | ok |
-| India | Real GDP growth, by financial year | 9.6474 | 9.7 | pts | 2021 | IMF World Economic Outlook, same financial years | 1 | ok |
-| India | Consumer price inflation, yearly average | 2.07 | 2 | pts | 2025 | IMF World Economic Outlook, same financial years | 1 | ok |
-| India | Rupees per dollar, monthly average | 90.748 | 90.9025 | ₹ | 2026-01-01 | Federal Reserve H.10, via FRED | 1 | ok |
-| India | Current account, % of GDP | -1.255 | -1.3 | pts | 2021 | IMF World Economic Outlook, same financial years | 1 | ok |
-| India | Balance of payments: all parts add up to zero | -0.001 | 0 | $bn | 2024-01-01 | accounting identity | 3 | ok |
-| India | Goods exports, calendar year | 453.262 | 453.415 | $bn | 2022 | World Bank (from the WTO) | 1 | ok |
-| India | Goods exports, months added up to financial years | 441.682 | 441.7301 | $bn | 2025 | Reserve Bank Handbook, yearly table | 2 | ok |
-| India | Goods imports, calendar year | 671.151 | 673.929 | $bn | 2023 | World Bank (from the WTO) | 1 | ok |
-| India | Goods imports, months added up to financial years | 721.132 | 721.2002 | $bn | 2024 | Reserve Bank Handbook, yearly table | 2 | ok |
-| India | Debt of centre and states, % of GDP | 81.13 | 84.8 | pts | 2024 | IMF World Economic Outlook, same financial years | 1 | ok |
-| India | Central deficit, monthly accounts against the budget papers | 15191.69 | 15584.92 | ₹bn | 2025-26 | Union Budget, actual figures | 2 | ok |
-| India | Central deficit, % of GDP | 5.6913 | 5.49 | pts | 2023 | Union Budget, published ratio | 2 | ok |
-| India | Central deficit, months added up | 16536.54 | 16536.7 | ₹bn | 2023 | Controller General of Accounts, running total | 3 | ok |
-| India | Sector shares, summed | 100.001 | 100 | % | 2022-23 | must be 100 | 3 | ok |
-| India | Sector shares, summed | 100.002 | 100 | % | 2023-24 | must be 100 | 3 | ok |
-| India | Sector shares, summed | 100.0 | 100 | % | 2024-25 | must be 100 | 3 | ok |
-| India | Sector shares, summed | 99.998 | 100 | % | 2025-26 | must be 100 | 3 | ok |
-| India | Sector shares, summed | 100.0 | 100 | % | 2014-15 | must be 100 | 3 | ok |
-| India | Sector shares, summed | 100.0 | 100 | % | 2020-21 | must be 100 | 3 | ok |
-| India | Population of the states, summed | 1.3957 | 1.4381 | billion | 2023-24 | United Nations, via the World Bank | 1 | ok |
-| India | GDP of the states, summed | 272.9447 | 261.7701 | ₹ trillion | 2022-23 | Ministry of Statistics, national GDP | 2 | ok |
-| India | House prices, year over year | 4.2 | 4.5215 | pts | 2026-01-01 | Bank for International Settlements, via FRED | 2 | ok |
-| India | Bad loans, % of all bank loans, year to March | 5.8 | 4.8119 | pts | 2022 | International Monetary Fund, via the World Bank | 1 | ok |
-| India | Bank loans at the end of March, monthly against yearly table | 136752.4 | 136752.4 | ₹bn | 2023 | Reserve Bank Handbook, yearly table | 2 | ok |
-| India | Non-bank lenders: loans by borrower add up to total loans | 40527.32 | 40430.69 | ₹bn | 2024-03-31 | Reserve Bank, total row of the same report | 3 | ok |
-| India | Mutual funds: flows by fund house add up to the total | 872.95 | 872.97 | ₹bn | 2019-20 | Reserve Bank Handbook, total row | 3 | ok |
-| India | Credit by source adds up to the total | 323135.41 | 323135.42 | ₹bn | 2026-07-31 | Reserve Bank Bulletin, total row | 3 | ok |
-| India | Vehicles registered, all vehicles | 30.8171 | 29.6711 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
-| India | Vehicles registered, two-wheelers | 22.1452 | 21.4204 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
-| India | Vehicles registered, three-wheelers | 1.4181 | 1.3634 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
-| India | Vehicles registered, cars | 4.8754 | 4.7051 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
-| India | Vehicles registered, goods vehicles and buses | 1.1612 | 1.0609 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
-| India | Vehicles registered, tractors | 0.9857 | 1.0501 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
-| India | Vehicles registered, by type, add up | 2062.004 | 2062.004 | thousand | 2025-07-01 | total of the same file | 3 | ok |
-| India | Vehicles registered, by fuel, add up | 2314.503 | 2314.503 | thousand | 2025-05-01 | total of the same file | 3 | ok |
-| India | Vehicles registered, states add up to India | 2953.17 | 2953.17 | thousand | 2024-10-01 | total of the same file | 3 | ok |
-| India | Crude oil imported, months added up | 246.6008 | 246.0 | Mt | 2025 | Reserve Bank Handbook, financial years | 2 | ok |
-| India | Crude oil pumped at home without condensate, months added up | 26.5 | 26.0 | Mt | 2024 | Reserve Bank Handbook, financial years | 2 | ok |
-| India | Oil imports less exports equal net imports | 17.2543 | 17.2542 | Mt | 2026-03-01 | net row of the same file | 3 | ok |
-| India | Price paid for imported crude, half-year averages | 67.9193 | 66.2967 | $/barrel | 2025-07 | EIA Brent spot price, via FRED | 1 | ok |
-| India | Crude oil imports, all sellers | 244.29 | 227.75 | Mt | 2022 | Reserve Bank Handbook, financial years turned into calendar years | 1 | ok |
-| India | Natural gas imports | 28.701 | 27.9252 | Mtoe | 2021 | Petroleum ministry answer to parliament, cubic metres turned into oil equivalent | 1 | ok |
-| India | Liquefied gas imports, all sellers | 27.22 | 25.5432 | Mt | 2024 | Petroleum ministry answer to parliament, turned into tonnes and calendar years | 1 | ok |
-| India | Crude oil refined, plants add up | 22.8784 | 22.8781 | Mt | 2026-09-01 | total row of the same file | 3 | ok |
-| India | Fuel sold abroad, kinds add up | 5.0319 | 5.0317 | Mt | 2025-07-01 | total row of the same file | 3 | ok |
-| India | Fuel bought abroad, kinds add up | 1.8869 | 1.887 | Mt | 2026-07-01 | total row of the same file | 3 | ok |
-| India | Crude oil pumped, operators add up | 2.1 | 2.11 | Mt | 2026-02-01 | total row of the same file | 3 | ok |
-| India | Arrivals from abroad, foreigners and Indians abroad together | 17.43 | 17.423 | million | 2018 | UN Tourism, via the World Bank | 1 | ok |
-| India | Deaths on national highways, states add up | 50251.0 | 50251 | people | 2020 | total row of the same table | 3 | ok |
-| India | Road deaths per 100,000 people | 12.5 | 12.0224 | per 100,000 | 2023 | the same deaths over United Nations population | 3 | ok |
-| India | What foreign visitors spend | 22.428 | 22.427 | $bn | 2016 | UN Tourism travel receipts, via the World Bank | 1 | ok |
-| India | Electricity made, sources add up | 1617.7232 | 1617.7232 | TWh | 2022-10-01 | total of the same table | 3 | ok |
-| India | Share of electricity from nuclear | 3.1071 | 2.7254 | pts | 2024 | International Energy Agency, via the World Bank | 1 | ok |
-| India | Share of electricity from hydropower | 10.7107 | 9.5458 | pts | 2022 | International Energy Agency, via the World Bank | 1 | ok |
-| India | Mudra loans, sizes add up | 3117.55 | 3117.54 | ₹bn | 2020-10-01 | total of the same table | 3 | ok |
-| India | Real growth since 1960, before the new base | -0.0552 | -0.0553 | pts | 1966 | the same accounts, via the World Bank | 1 | ok |
-| India | Fixed investment, share of GDP since 1960 | 15.5371 | 15.5362 | pts | 1970 | the same accounts, via the World Bank | 1 | ok |
-| India | Exports, share of GDP since 1960 | 6.3831 | 6.3832 | pts | 1977 | the same accounts, via the World Bank | 1 | ok |
-| India | Imports, share of GDP since 1960 | 6.647 | 6.6469 | pts | 1975 | the same accounts, via the World Bank | 1 | ok |
-| India | Reserves at the end of March, Economic Survey | 141.514 | 141.51 | $bn | 2004 | Reserve Bank weekly and monthly tables | 2 | ok |
-| India | Power stations by type add up | 66.0 | 66.1 | GW | 1990 | total column of the same table | 3 | ok |
-| India | Shares sold by listed companies, types add up | 681.06 | 681.05 | ₹bn | 2012 | total column of the same table | 3 | ok |
-| India | Saving by households, companies and government adds up | 11.8 | 11.9 | pts | 1968 | total column of the same table | 3 | ok |
-| India | Electricity made by power companies, Economic Survey | 1617.9 | 1617.7232 | TWh | 2022 | Central Electricity Authority | 2 | ok |
-| India | People who can read and write | 52.2 | 48.22 | pts | 1991 | UNESCO, via the World Bank, age 15 and over | 1 | ok |
-| India | External debt, types add up | 529.292 | 529.29 | $bn | 2018 | total of the same table | 3 | ok |
-| India | External debt by currency adds up | 100.1 | 100 | % | 2022 | total of the same table | 3 | ok |
-| India | External debt, % of GDP, March 2024 | 19.051 | 18.7 | pts | 2024-03 | Economic Survey 2023-24 | 2 | ok |
-| India | External debt, % of GDP, average of March 2016 to 2025 | 20.5976 | 20.2 | pts | 2025-03 | Economic Survey 2025-26 | 2 | ok |
-| India | External debt | 446.178 | 427.3416 | $bn | 2014 | World Bank debt statistics, the December before | 1 | ok |
-| India | All governments: day-to-day, investment and lending add up to spending | 30.0 | 30.1 | pts | 2021-22 | total row of the same table | 3 | ok |
-| India | Deficit of all governments together, % of GDP | 5.8 | 5.8 | pts | 2018-19 | Reserve Bank Handbook | 2 | ok |
-| India | Bank deposits, states add up to India | 114298.52 | 114344.51 | ₹bn | 2018 | total row of the same table | 3 | ok |
-| India | Bank loans, states add up to India | 122544.72 | 122587.48 | ₹bn | 2022 | total row of the same table | 3 | ok |
-| India | Bank loans over deposits, by state | 0.0753 | 0 | pts | 2017 | Reserve Bank Handbook on Indian States | 2 | ok |
-| India | Reservoirs, share of capacity filled, 2016-10 | 71.67 | 74 | pts | 2016-10-01 | Central Water Commission bulletin, 29 September 2016 | 2 | ok |
-| India | Reservoirs, share of capacity filled, 2020-10 | 88.51 | 86 | pts | 2020-10-01 | Central Water Commission bulletin, 24 September 2020 | 2 | ok |
-| India | Reservoirs, share of capacity filled, 2024-06 | 23.46 | 22 | pts | 2024-06-01 | Central Water Commission bulletin, 13 June 2024 | 2 | ok |
-| India | Rural jobs scheme: days of work, districts add up | 3602.438 | 3633 | million | 2021 | Ministry of Rural Development, in the Economic Survey | 2 | ok |
-| India | Rural jobs scheme: days of work per home | 51.504 | 52.1 | days | 2023 | Ministry of Rural Development, in the Economic Survey | 2 | ok |
-| India | Rural jobs scheme: share of work done by women | 59.528 | 58.9 | pts | 2023 | Ministry of Rural Development, in the Economic Survey | 2 | ok |
-| India | Rural jobs scheme: people who worked | 112.025 | 111.733 | million | 2020 | reply to the Rajya Sabha | 2 | ok |
-| India | Rural jobs scheme: homes with 100 days | 7.178 | 7.197 | million | 2020 | reply to the Rajya Sabha | 2 | ok |
-| India | 91-day bill yield at auction, monthly average | 5.7455 | 5.69 | pts | 2026-10-01 | OECD three-month rate | 2 | ok |
-| India | About ten-year bond yield at auction, monthly average | 6.4881 | 6.633 | pts | 2025-12-01 | OECD ten-year yield | 1 | ok |
