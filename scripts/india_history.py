@@ -115,6 +115,13 @@ def build(offline=False):
     meta['WEEKS'] = {'t': 'Foreign money in hand, weeks of goods imports at the pace of the past year (calculated)', 'u': 'weeks', 's': 'Reserve Bank of India; Ministry of Commerce'}
     growth = C.read_json('in_survey.json')['y']['GROWTH']
     series['GROWTHY'], meta['GROWTHY'] = [[f'{y[:4]}-10-01', round(v, 2)] for y, v in sorted(growth.items())], {'t': 'Real GDP, change over the financial year', 'u': '%', 's': 'Economic Survey 2025-26'}
+    # crude oil: what India pumps, what it buys, and the share that it buys
+    oil = C.read_json('in_oilgas.json')['series']
+    home, abroad = dict(map(tuple, oil['CRUDEOUTY'])), dict(map(tuple, oil['CRUDEINY']))
+    for sid, by, title in (('PUMPED', home, 'Crude oil produced in India'), ('BOUGHT', abroad, 'Crude oil imported')):
+        series[sid], meta[sid] = [[d, v] for d, v in sorted(by.items())], {'t': f'{title}, by financial year', 'u': 'million tonnes', 's': 'Reserve Bank of India'}
+    series['OILSHARE'] = [[d, round(v / (v + home[d]) * 100, 2)] for d, v in sorted(abroad.items()) if d in home]
+    meta['OILSHARE'] = {'t': "Imports, share of India's crude oil (calculated)", 'u': '%', 's': 'Reserve Bank of India'}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):

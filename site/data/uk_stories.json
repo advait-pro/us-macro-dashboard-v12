@@ -1849,6 +1849,169 @@
     }
    ],
    "sources": "Prices and pay: Office for National Statistics. Regular pay leaves out bonuses and is a three-month average. Pay after inflation is one rate less the other, and the 2% path is worked out here from July 2021. Bank Rate: Bank of England. Energy bills are Ofgem's price cap for a typical home paying by direct debit, and the government's guarantee."
+  },
+  {
+   "kind": "case",
+   "id": "deficit-forecasts",
+   "tab": "uk-fiscal",
+   "kicker": "UK · Public finances and debt",
+   "title": "The deficit is always about to go away",
+   "dek": "In June 2010 the British government was forecast to borrow £{v:FC2010@2015-10|num0} billion in 2015-16. It borrowed £{v:BORROWED@2015-10|num0} billion. In March 2015 it was going to have a surplus by 2018-19. It borrowed £{v:BORROWED@2018-10|num0} billion. The forecasts have been made twice a year since, by careful people, and they nearly always slope the same way.",
+   "from": "2008-04",
+   "to": "2032-03",
+   "stats": [
+    {
+     "value": "13 out of 13",
+     "label": "years in which borrowing beat the forecast made four years before, 2013-14 to 2025-26 (calculated)"
+    },
+    {
+     "value": "£{v:MISS4@2025-10|num0} billion",
+     "label": "by how much in 2025-26 (calculated)"
+    },
+    {
+     "value": "£{v:MISS1@2025-10|num0} billion",
+     "label": "the same for the forecast made one year before"
+    },
+    {
+     "value": "{v:DEBTPCT@2010-03-31|pct0} to {v:DEBTPCT@2026-03-31|pct0}",
+     "label": "government debt as a share of GDP, March 2010 and March 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A new broom",
+     "body": [
+      "After the banking crisis the government was borrowing £{v:BORROWED@2009-10|num0} billion a year, more than it ever had in peacetime. George Osborne became chancellor in May 2010 and said that it would be more or less over in five years. So that nobody need take his word for it, he handed the forecasts to a new body, the Office for Budget Responsibility, which was to be independent and tell the truth.",
+      "It was, and by its lights it did. The forecast for his first Budget had borrowing at £{v:FC2010@2015-10|num0} billion by 2015-16. Spending was duly cut. Borrowing came down as well, but a good deal more slowly than the line on the chart."
+     ]
+    },
+    {
+     "title": "Fishbones",
+     "body": [
+      "In March 2015 the line said that there would be a surplus of £{v:FC2015@2018-10|num0a} billion in 2018-19. Osborne liked this so much that he had it made into law. The law lasted until the summer of 2016, when the referendum gave him a reason to drop it, and gave the prime minister a reason to drop him.",
+      "In March 2022, with the pandemic paid for, borrowing was going to be £{v:FC2022@2024-10|num0} billion in 2024-25. It was £{v:BORROWED@2024-10|num0} billion. If you put all the forecasts on one picture you get the skeleton of a fish. The spine goes along and the bones all point down."
+     ],
+     "chart": {
+      "title": "What was promised and what was borrowed",
+      "from": "2008-04",
+      "to": "2031-12",
+      "series": [
+       {
+        "id": "BORROWED",
+        "name": "Borrowed, £ billion a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "FC2010",
+        "name": "Forecast of June 2010",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "FC2015",
+        "name": "March 2015",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "FC2022",
+        "name": "March 2022",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "FC2026",
+        "name": "October 2026",
+        "fmt": "num0",
+        "color": "var(--series-4)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Four forecasts out of thirty-five. Each begins where borrowing was at the time and sets off downhill.",
+      "link": [
+       "#uk-fiscal?s=plan",
+       "UK public finances: budgeted vs actual"
+      ]
+     }
+    },
+    {
+     "title": "It gets worse with distance",
+     "body": [
+      "Forecasting is hard, and forecasters should be wrong in both directions. A year ahead they lean towards hope, but not every time and not usually by much. In 2010-11 and 2021-22 the government borrowed a good deal less than had been expected.",
+      "Four years ahead it hasn't happened once. In every one of the thirteen years that can be checked, borrowing came out higher, though in 2016-17 by only £{v:MISS4@2016-10|num0} billion. A coin that did that would be taken away and looked at."
+     ],
+     "quote": "A forecast that is wrong at random is bad luck. One that is wrong in the same direction thirteen times is a point of view.",
+     "chart": {
+      "title": "How much more was borrowed than forecast",
+      "from": "2010-04",
+      "to": "2026-03",
+      "series": [
+       {
+        "id": "MISS4",
+        "name": "Against the forecast of four years before, £ billion",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "MISS1",
+        "name": "Against the forecast of one year before",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Above zero, the government borrowed more than it had been said that it would. The orange line never goes below. The blue one does now and then.",
+      "link": [
+       "#uk-fiscal?s=plan",
+       "UK public finances: budgeted vs actual"
+      ]
+     }
+    },
+    {
+     "title": "Whose fault is it?",
+     "body": [
+      "Some of it is misfortune. Nobody had a pandemic in their figures, or a war in Ukraine. Some of it is productivity, which stopped growing in 2008 and was forecast to start again every year from then on. If the economy is smaller than expected, so are the taxes.",
+      "And some of it is the rules of the game. The forecasters must take the government at its word. If a chancellor says that fuel duty will go up with inflation next year, that goes in, though it has not gone up since 2011. If a chancellor says that spending will be tight after the next election, that goes in too. The pain is always in the last two years, and the last two years never come.",
+      "A few billion of the gap is bookkeeping, because the statisticians have changed what counts, notably with student loans in 2019. It is a small part of the total."
+     ]
+    },
+    {
+     "title": "The next one",
+     "body": [
+      "In October 2026 the forecast had borrowing falling from £{v:FC2026@2026-10|num0} billion this year to £{v:FC2026@2030-10|num0} billion in 2030-31. It may do. Stranger things have happened, though not to this series.",
+      "The cost of being wrong adds up. In March 2010 the debt was {v:DEBTPCT@2010-03-31|pct0} of GDP and in March 2026 it was {v:DEBTPCT@2026-03-31|pct0}. No government decided on that. It is simply what you get if you plan to be good, starting shortly, for sixteen years."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Everybody does it",
+     "body": "The author collected official forecasts of growth and budgets from 33 countries. They were too hopeful on average, more so three years ahead than one, and most of all when times were good. Countries with strict budget rules were worse. The rule bound the forecast and not the budget.",
+     "cite": "Frankel (2011), *Over-optimism in Forecasts by Official Budget Agencies and Its Implications*, Oxford Review of Economic Policy."
+    },
+    {
+     "title": "Cutting in a slump is expensive",
+     "body": "Budget cuts slow an economy, and slow it more when it is already weak. The authors estimate that cuts worth 1% of GDP made in a slump leave the economy about 4% smaller after five years. They try it out on Britain after 2010, and find that it explains a good part of the disappointment. Others put the damage lower.",
+     "cite": "Jordà and Taylor (2016), *The Time for Austerity: Estimating the Average Treatment Effect of Fiscal Policy*, Economic Journal."
+    },
+    {
+     "title": "The bill came in another envelope",
+     "body": "This study follows the welfare cuts that began in 2010 district by district and person by person. Where they bit hardest, support for leaving the European Union grew most. The author thinks that the referendum could have gone the other way without them.",
+     "cite": "Fetzer (2019), *Did Austerity Cause Brexit?*, American Economic Review."
+    }
+   ],
+   "sources": "Borrowing and debt: Office for National Statistics, public sector net borrowing and debt. Forecasts: Office for Budget Responsibility, and the Treasury for March 2010, thirty-five in all. The misses are calculated here as borrowing now on record less borrowing as forecast, averaged where two forecasts were made in a year. Definitions have changed since the older forecasts, which accounts for some of the gap. Financial years run from April to March and are drawn at their middle."
   }
  ]
 }

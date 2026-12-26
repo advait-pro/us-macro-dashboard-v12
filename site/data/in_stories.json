@@ -1812,6 +1812,167 @@
     }
    ],
    "sources": "Reserves, trade and the balance of payments: Reserve Bank of India and the Ministry of Commerce. Weeks of imports divide the foreign money by goods imports over the past year, or since April 1990 where that is shorter; gold is left out. Other accounts give two weeks or three, depending on the day and on what is counted. Growth: Economic Survey, by financial year. The gold, the devaluation and the politics are from published histories and press reports."
+  },
+  {
+   "kind": "case",
+   "id": "oil-pledge-2015",
+   "tab": "in-oilgas",
+   "kicker": "India · Oil and gas",
+   "title": "India promised to import less of its oil, and then imported more",
+   "dek": "In March 2015 the prime minister, Narendra Modi, said that India would cut its dependence on foreign oil by ten percentage points by 2022. At the time {v:OILSHARE@2014-10|pct0} of its crude came from abroad. In 2022-23 it was {v:OILSHARE@2022-10|pct0} and in 2025-26 {v:OILSHARE@2025-10|pct0}. It is hard to give something up when you keep needing more of it.",
+   "from": "1998-04",
+   "to": "2026-09",
+   "stats": [
+    {
+     "value": "{v:OILSHARE@1998-10|pct0} to {v:OILSHARE@2025-10|pct0}",
+     "label": "share of India's crude oil that is imported, 1998-99 and 2025-26 (calculated)"
+    },
+    {
+     "value": "{v:PUMPED@2011-10|num0} to {v:PUMPED@2025-10|num0} million tonnes",
+     "label": "crude oil produced in India, 2011-12 and 2025-26"
+    },
+    {
+     "value": "{v:BOUGHT@1998-10|num0} to {v:BOUGHT@2025-10|num0} million tonnes",
+     "label": "crude oil imported, 1998-99 and 2025-26"
+    },
+    {
+     "value": "${v:CRUDEPX@2026-09|num0}",
+     "label": "average price of an imported barrel, September 2026 (calculated)"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The rig that found oil",
+     "body": [
+      "In February 1974 a drilling rig working off Bombay struck the largest oilfield that India has ever had. The timing was superb. The Arab embargo had just quadrupled the price. By the end of the 1980s Bombay High was giving nearly half a million barrels a day, and it was possible to imagine a country that looked after itself.",
+      "Nothing on that scale has turned up again. There have been finds since, in the desert of Rajasthan and in deep water off the east coast, and each was announced as the turn of the tide. In 1998-99 India pumped {v:PUMPED@1998-10|num0} million tonnes of crude. In its best years since, just after 2010, it managed {v:PUMPED@2011-10|num0}."
+     ]
+    },
+    {
+     "title": "The other line",
+     "body": [
+      "Meanwhile a billion people were buying motorcycles, and then cars, and lorries to bring them things. India also discovered that it was very good at refining, and now sells about a quarter of what it makes to other countries. Imports of crude went from {v:BOUGHT@1998-10|num0} million tonnes in 1998-99 to {v:BOUGHT@2014-10|num0} million in 2014-15."
+     ],
+     "chart": {
+      "title": "Pumped at home, bought abroad",
+      "from": "1998-04",
+      "to": "2026-03",
+      "series": [
+       {
+        "id": "BOUGHT",
+        "name": "Imported, million tonnes a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "PUMPED",
+        "name": "Produced in India",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2015-03",
+        "label": "The pledge"
+       }
+      ],
+      "caption": "One line goes up by six times. The other has been trying to for a quarter of a century.",
+      "link": [
+       "#in-oilgas?s=trade",
+       "India oil and gas: imports and exports"
+      ]
+     }
+    },
+    {
+     "title": "Ten points in seven years",
+     "body": [
+      "The pledge came at an energy conference in Delhi, and was tied to 2022, the seventy-fifth year of independence. The plan was sensible. Companies would get freer terms for drilling and better prices for what they found. More ethanol would go into the petrol. As late as 2019 the oil minister told parliament that it was very much on track.",
+      "The ethanol worked. The sugar growers saw to that, and by 2025 a fifth of a litre of petrol was made of something that had been a plant. The drilling didn't. Foreign oil companies looked at the geology and at India's record of taxing them years afterwards, and mostly stayed at home. Output from the old fields fell nearly every year."
+     ],
+     "chart": {
+      "title": "The share that comes from abroad",
+      "from": "1998-04",
+      "to": "2026-03",
+      "series": [
+       {
+        "id": "OILSHARE",
+        "name": "Imports, share of India's crude oil",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2015-03",
+        "label": "The pledge"
+       }
+      ],
+      "caption": "The aim was to be ten points lower by 2022. It has gone up in every year but one since, and that was the pandemic.",
+      "link": [
+       "#in-oilgas?s=output",
+       "India oil and gas: output at home"
+      ]
+     }
+    },
+    {
+     "title": "Why old wells don't answer",
+     "body": [
+      "An oilfield isn't a tap. It works by pressure, and as the oil comes out the pressure falls. A great deal of money and water has to go down merely to slow the decline, which India's state company has done rather well. What it can't do is make an old field young. For that you need a new one, and nobody has found one.",
+      "The government has now opened vast areas of sea that used to be closed for reasons of defence and is paying for surveys itself. It may work. Oil that is found this year will be on sale in about ten years' time."
+     ],
+     "quote": "Governments can set targets for the use of oil. They can't set targets for where it is."
+    },
+    {
+     "title": "What it costs",
+     "body": [
+      "For most of the time none of this matters. Oil can be bought, and India has refineries that will take almost any kind and a gift for shopping. In 2022 it found a great deal of it going cheap in Russia.",
+      "Then in 2026 came the war with Iran and the trouble in the Strait of Hormuz, through which much of its supply passes. The average imported barrel cost ${v:CRUDEPX@2026-02|num0} in February and ${v:CRUDEPX@2026-05|num0} in May. The bill for all imported oil went from {v:OILM@2026-03|usd0} billion a month to {v:OILM@2026-05|usd0} billion, for much the same amount. That is what the ten points were for."
+     ],
+     "chart": {
+      "title": "The price of an imported barrel",
+      "from": "2024-04",
+      "to": "2026-09",
+      "series": [
+       {
+        "id": "CRUDEPX",
+        "name": "Average price paid, $ a barrel",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2026-03",
+        "label": "Hormuz"
+       }
+      ],
+      "caption": "It nearly doubled between January and May 2026, and India had no say in the matter.",
+      "link": [
+       "#in-oilgas?s=trade",
+       "India oil and gas: imports and exports"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A well does not listen to the price",
+     "body": "The authors look at wells in Texas from 1990 to 2007. When the price of oil changed, the output of wells already drilled did not. It is set by the pressure underground and falls year by year. What the price does change is how many new wells are drilled, and those take time.",
+     "cite": "Anderson, Kellogg and Salant (2018), *Hotelling under Pressure*, Journal of Political Economy."
+    },
+    {
+     "title": "It depends on which side of the border you drill",
+     "body": "Two economists compared oil exploration on either side of national borders, where the rocks are the same and the governments aren't. There was more than twice as much drilling on the side with better institutions. The large international companies were the fussiest.",
+     "cite": "Cust and Harding (2020), *Institutions and the Location of Oil Exploration*, Journal of the European Economic Association."
+    },
+    {
+     "title": "Being an importer is less bad than it was",
+     "body": "An oil shock in the 1970s wrecked the rich economies. One in the 2000s hardly slowed them. The authors give four reasons, and all of them count: luck, less oil in what we make, more flexible wages and better central banks. India spends a larger part of its income on oil than they do, so the lesson travels only part of the way.",
+     "cite": "Blanchard and Galí (2010), *The Macroeconomic Effects of Oil Price Shocks: Why Are the 2000s So Different from the 1970s?*, in International Dimensions of Monetary Policy, University of Chicago Press."
+    }
+   ],
+   "sources": "Crude oil produced and imported: Reserve Bank of India, by financial year, in whole millions of tonnes. The share is imports over imports and output together. The government's own measure, which allows for fuel that is sold abroad, was 77% to 78% at the time of the pledge and is now close to 89%, so it has moved the same way. The price of a barrel is worked out from the value and weight of imports. Monthly import bill: Ministry of Commerce, crude and products together. Discoveries, the pledge and events are from official statements and press reports."
   }
  ]
 }

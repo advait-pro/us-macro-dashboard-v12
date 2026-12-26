@@ -149,6 +149,23 @@ def build(offline=False):
     base, start = '2021-07-01', dt.date(2021, 7, 1)
     add('CPILEVEL', [[d, round(v / cpi[base] * 100, 2)] for d, v in uk['series']['CPI'] if v is not None], 'Consumer prices, July 2021 = 100 (calculated)', 'index', ONS)
     add('CPIPATH', [[d, round(100 * 1.02 ** (((int(d[:4]) - start.year) * 12 + int(d[5:7]) - start.month) / 12), 2)] for d, _ in uk['series']['CPI'] if d >= base], 'Prices had they risen by 2% a year since July 2021 (calculated)', 'index', ONS)
+    # what the official forecasts said the government would borrow, against what it did borrow; a year is drawn at its middle
+    OBR = 'Office for Budget Responsibility; HM Treasury'
+    public = C.read_json('uk_public.json')
+    borrowed, said = public['actual']['psnb'], public['forecasts']['psnb']
+    line = lambda by: [[f'{y[:4]}-10-01', round(v, 2)] for y, v in sorted(by.items())]
+    add('BORROWED', line(borrowed), 'What the government borrowed, by financial year', '£ billion', ONS)
+    for when, sid in (('2010-06-01', 'FC2010'), ('2015-03-01', 'FC2015'), ('2022-03-01', 'FC2022'), ('2026-10-01', 'FC2026')):
+        made = int(when[:4]) - (int(when[5:7]) < 4)  # the years before that were already known
+        add(sid, line({y: v for y, v in said[when].items() if int(y[:4]) >= made}), f'Borrowing as forecast in {dt.date.fromisoformat(when):%B %Y}', '£ billion', OBR)
+    for ahead, sid in ((1, 'MISS1'), (4, 'MISS4')):  # actual less forecast, for the financial year that many years after the one the forecast was made in
+        miss = {}
+        for when, by in said.items():
+            y = int(when[:4]) - (int(when[5:7]) < 4) + ahead
+            fy = f'{y}-{(y + 1) % 100:02d}'
+            if fy in by and fy in borrowed:
+                miss.setdefault(fy, []).append(borrowed[fy] - by[fy])
+        add(sid, line({y: sum(v) / len(v) for y, v in miss.items()}), f"Borrowing above what was forecast {'a year' if ahead == 1 else 'four years'} before (calculated)", '£ billion', f'{ONS}; {OBR}')
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)
