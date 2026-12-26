@@ -23,6 +23,7 @@ FROM_UK = {  # name in uk.json: (title, units, source)
     'OPH': ('Output per hour worked', 'index', ONS), 'GDPREAL': ('Real GDP, a quarter', '£ million', ONS), 'EMPRATE': ('Share of people aged 16 to 64 in work', '%', ONS),
     'PAYREG': ('Regular pay, change over a year', '%', ONS), 'BUSINV': ('Business investment, a quarter, after inflation', '£ billion', ONS),
     'RPIY': ('Retail prices (RPI), change over a year', '%', ONS), 'DEBTPCT': ('Public sector debt, share of GDP', '%', ONS),
+    'M4Y': ('Money in the economy (M4), change over a year', '%', BOE),
     'STERLING': ('The pound against a basket of currencies', 'index', BOE), 'GDSPCT': ('Balance of trade in goods, share of GDP', '%', ONS), 'SVSPCT': ('Balance of trade in services, share of GDP', '%', ONS),
     'CAPCT': ('Current account balance, share of GDP', '%', ONS), 'GDSX': ('Goods exports, a quarter', '£ billion', ONS), 'GDSM': ('Goods imports, a quarter', '£ billion', ONS),
     'GASWHOLE': ('Wholesale gas, system average price', 'p/kWh', 'National Gas via Office for National Statistics'),
@@ -115,6 +116,7 @@ def build(offline=False):
     for sid, new, title in (('RESERVES', 'RESERVES', 'Money that banks keep at the Bank of England'), ('STREPO', 'STREPO', 'Lent to banks for a week (short-term repo)'), ('ILTR', 'ILTR', 'Lent to banks for six months (indexed long-term repo)'),
                             ('APFGILTS', 'APF', 'Government bonds held by the Bank of England'), ('TFSME', 'TFSME', 'Pandemic loans to banks (TFSME)')):
         add(new, [[d, round(v / 1000, 3)] for d, v in monthly({dt.date.fromisoformat(d): v for d, v in uk['series'][sid] if v is not None})], title, '£ billion', BOE)
+    add('RES07_D', [[d, round(v / 1000, 3)] for d, v in uk['series']['RESERVES'] if '2007-07-11' <= d <= '2008-12-31' and v is not None], 'Money that banks keep at the Bank of England, week by week in 2007 and 2008', '£ billion', BOE)
     six = dict(map(tuple, series['ILTR']))
     add('BANKLOANS', [[d, round(v + six[d], 3)] for d, v in series['STREPO'] if d in six], 'Lent to banks in the regular weekly auctions, both kinds (added up)', '£ billion', BOE)
     # average house prices by nation and region, in thousands of pounds, and London's in the money of the newest month

@@ -3013,6 +3013,175 @@
     }
    ],
    "sources": "Life expectancy at birth: Office for National Statistics, averages of three years, drawn at the middle one. This table covers Great Britain by region and ends in 2021 to 2023. The remarks about 2022 to 2024 are from its newer bulletin for the whole country. London's lead is calculated here."
+  },
+  {
+   "kind": "case",
+   "id": "northern-rock-2007",
+   "tab": "uk-liquidity",
+   "kicker": "UK · Liquidity",
+   "title": "The people queuing outside Northern Rock were the last to hear about it",
+   "dek": "On 14 September 2007 there were queues in British streets of people who wanted their money out of a bank. It hadn't happened since 1866. The papers called it a panic, and it was photographed all over the world. The real run had taken place a month before, by computer, and nobody had taken a picture of it.",
+   "from": "2004-01",
+   "to": "2012-12",
+   "stats": [
+    {
+     "value": "£{v:RES07_D@2007-09-12|num0} to £{v:RES07_D@2007-09-19|num0} billion",
+     "label": "what all the banks kept at the Bank of England, the Wednesdays before and after"
+    },
+    {
+     "value": "{v:APPROVALS@2007-08|num0}",
+     "label": "mortgages approved for buying a home in August 2007"
+    },
+    {
+     "value": "{min:APPROVALS@2008-01..2009-12|num0}",
+     "label": "the lowest month after it, {mind:APPROVALS@2008-01..2009-12}"
+    },
+    {
+     "value": "{max:M4Y@2004-01..2009-12|pct0} to {min:M4Y@2010-01..2013-12|pct0}",
+     "label": "growth of money in the economy, highest and lowest in the years around it"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A clever idea in Newcastle",
+     "body": [
+      "Northern Rock had been a building society. It took in savings from people in the north-east of England and lent them out again to other people in the north-east of England. Then it became a bank, and somebody noticed how slow this was.",
+      "It is much quicker to borrow from other banks and investors for a few months, lend it as mortgages for twenty-five years, bundle up the mortgages, sell them, and start again. By the summer of 2007 savers provided less than a quarter of the money. In the first half of that year Northern Rock made nearly a fifth of all new mortgage lending in Britain. One of its loans was for up to 125% of the value of the house. It was admired."
+     ]
+    },
+    {
+     "title": "9 August",
+     "body": [
+      "The loans were mostly sound, and there was hardly an American mortgage in the place. But on 9 August 2007 a French bank announced that it couldn't put a value on some funds that held American mortgages. Everybody who lent money for a few months looked at everybody who borrowed it, and stopped.",
+      "Nobody had anything against Northern Rock in particular. It just needed to borrow every few weeks and there was no one to borrow from. That was the run. The people who ran wore suits and sat down to do it.",
+      "In normal times there was not much slack to help. The whole banking system kept £{v:RES07_D@2007-09-12|num0} billion at the Bank of England. The governor, Mervyn King, wrote to parliament on 12 September that rescuing banks which had been careless would only encourage the others. He was quite right, and it lasted for about a day and a half."
+     ],
+     "chart": {
+      "title": "Money in the bank's bank",
+      "from": "2007-07-11",
+      "to": "2008-12-31",
+      "series": [
+       {
+        "id": "RES07_D",
+        "name": "Reserves at the Bank of England, £ billion",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2007-09-14",
+        "label": "Queues"
+       },
+       {
+        "at": "2008-02-22",
+        "label": "Nationalised"
+       },
+       {
+        "at": "2008-09-15",
+        "label": "Lehman"
+       }
+      ],
+      "caption": "After the queues it steps up by half in a week, and only part of that goes back. After Lehman it goes up again and stays there. Today it is more than ten times the top of this chart.",
+      "link": [
+       "#uk-liquidity",
+       "UK liquidity"
+      ]
+     }
+    },
+    {
+     "title": "The queue",
+     "body": [
+      "On the evening of the 13th the BBC reported that Northern Rock had asked the Bank of England for help. The Bank confirmed it the next morning, and added that the bank was solvent. It is a word that people look up.",
+      "The queues have been laughed at, but the people in them could do sums. Deposits were insured in full only up to £2,000. After that it was 90%, and above £35,000 nothing. The website had seized up and the branches were small. If there is a chance of losing a tenth of your savings and it costs a morning to avoid it, then you take a folding chair. About £4.6 billion went in a few days. On Monday the 17th the chancellor, Alistair Darling, promised that everybody would be paid in full, and they went home."
+     ],
+     "quote": "It is only silly to join a run on a bank if nobody else does."
+    },
+    {
+     "title": "What it stopped",
+     "body": [
+      "The bank that had been making nearly a fifth of the new loans had stopped, and the others were frightened. In August 2007 lenders approved {v:APPROVALS@2007-08|num0} mortgages for buying a home. A year later it was {v:APPROVALS@2008-08|num0}. Northern Rock was nationalised in February 2008, and in the autumn much larger banks followed it.",
+      "The supply of money went on growing for a while, partly because financial firms were doing a lot of business with one another. Then it stopped, and from late 2010 it shrank. In 2012 there was at one point {min:M4Y@2012-01..2012-12|pct0a} less of it than a year before, although the Bank of England had been creating it as fast as it decently could."
+     ],
+     "chart": {
+      "title": "Mortgages approved",
+      "from": "2004-01",
+      "to": "2012-12",
+      "series": [
+       {
+        "id": "APPROVALS",
+        "name": "For buying a home, a month",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2007-09",
+        "label": "Queues"
+       },
+       {
+        "at": "2008-09",
+        "label": "Lehman"
+       }
+      ],
+      "caption": "Most of the fall comes before Lehman Brothers failed. At the end of 2012 it was still at about half the old level.",
+      "link": [
+       "#uk-banking?s=lending",
+       "UK banking: lending"
+      ]
+     }
+    },
+    {
+     "title": "The end of it",
+     "body": [
+      "Everything changed afterwards. Deposits are insured in full to a much higher limit. Banks have to hold enough cash and government bonds to last for a month of trouble. The Bank of England lends to them every week and asks them please not to be embarrassed.",
+      "In 2012 the auditors thought that the rescue would cost the taxpayer about £2 billion. The branches and the savers were sold to Virgin Money for £747 million. The mortgages were kept, and in 2016 most of them went to an American fund for slightly more than was owed on them. People had gone on paying. It had been a bad bank with good loans, which is rarer than the other way round."
+     ],
+     "chart": {
+      "title": "Money in the economy",
+      "from": "2004-01",
+      "to": "2012-12",
+      "series": [
+       {
+        "id": "M4Y",
+        "name": "M4, change over a year",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2007-09",
+        "label": "Queues"
+       }
+      ],
+      "caption": "It was growing by more than 12% a year when the queues formed. Three years later it was shrinking. A part of the hump is financial firms dealing with one another.",
+      "link": [
+       "#uk-liquidity",
+       "UK liquidity"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "The queue came at the end",
+     "body": "The run by savers followed the crisis at Northern Rock and didn't cause it. The bank had been caught out by lenders in the money markets, who had all become careful in the same week. The author thinks that this was how the crises of the next two years worked as well.",
+     "cite": "Shin (2009), *Reflections on Northern Rock: The Bank Run that Heralded the Global Financial Crisis*, Journal of Economic Perspectives."
+    },
+    {
+     "title": "A run can be sensible",
+     "body": "A bank promises to pay everybody at once and has lent the money out. If each saver believes that the others will wait, he waits too. If not, he had better be first. Both are reasonable, and the bank may be perfectly good in either case. Insurance removes the second possibility.",
+     "cite": "Diamond and Dybvig (1983), *Bank Runs, Deposit Insurance, and Liquidity*, Journal of Political Economy."
+    },
+    {
+     "title": "Old customers stay",
+     "body": "When an Indian bank had a run, two economists were able to see who took their money out. People whose savings weren't fully insured ran the most. Those who had been with the bank for a long time, or had a loan from it, ran less. Those who left didn't come back.",
+     "cite": "Iyer and Puri (2012), *Understanding Bank Runs: The Importance of Depositor-Bank Relationships and Networks*, American Economic Review."
+    }
+   ],
+   "sources": "Reserves (weekly), mortgage approvals and M4: Bank of England. The rest is from reports of the National Audit Office, the House of Commons Library, academic studies of the rescue and the press of the time."
   }
  ]
 }

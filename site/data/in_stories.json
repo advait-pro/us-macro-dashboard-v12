@@ -2948,6 +2948,172 @@
     }
    ],
    "sources": "Consumer and food prices: Ministry of Statistics and Programme Implementation. From January 2026 they are on a new basis, with 2024 as the base year. The Reserve Bank's rate: Reserve Bank of India. The history of the target, the letter and the monsoon is from the Reserve Bank, the India Meteorological Department and press reports."
+  },
+  {
+   "kind": "case",
+   "id": "free-payments-upi",
+   "tab": "in-liquidity",
+   "kicker": "India · Liquidity",
+   "title": "India built the best payment system in the world and forgot to charge for it",
+   "dek": "You can buy a banana in India with a telephone. It takes a few seconds, and neither you nor the man with the bananas pays anything for it. In September 2026 this was done {v:UPIN@2026-09|num0} billion times, counting everything and not only bananas. In the same month the government announced a small charge for shops. Then it thought about it, and the charge is waiting for a better moment.",
+   "from": "2019-11",
+   "to": "2026-09",
+   "stats": [
+    {
+     "value": "{v:UPIN@2019-11|num1} to {v:UPIN@2026-09|num0} billion",
+     "label": "payments a month, November 2019 and September 2026"
+    },
+    {
+     "value": "₹{v:UPIAVG@2026-09|num0}",
+     "label": "the average payment in September 2026, down from ₹{v:UPIAVG@2019-11|num0} (calculated)"
+    },
+    {
+     "value": "{pch:DEBITV@2019-11..2026-09|pct0}",
+     "label": "change in what is paid with debit cards, over the same time"
+    },
+    {
+     "value": "₹{v:CURRENCY@2026-03-31|num1} trillion",
+     "label": "cash in circulation in March 2026, a record at the end of any March"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A printed square",
+     "body": [
+      "In most countries paying by card is a private business. Two American companies run the rails, and a shop pays them and the banks between a half and three per cent. The shop puts it on the price and nobody mentions it.",
+      "India did it differently. In 2016 a company owned by the banks, with the Reserve Bank behind it, opened a system called UPI. It moves money from one bank account to another at once, whichever banks they are and whatever app you use. The shop needs no machine. It needs a bank account and a piece of paper with a square on it, stuck to the onions."
+     ],
+     "chart": {
+      "title": "Payments by telephone",
+      "from": "2019-11",
+      "to": "2026-09",
+      "series": [
+       {
+        "id": "UPIN",
+        "name": "UPI payments a month, billion",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-01",
+        "label": "Made free"
+       },
+       {
+        "at": "2020-03",
+        "label": "Lockdown"
+       }
+      ],
+      "caption": "It has grown nearly twentyfold in seven years. The line has hardly paused, although it is growing a little more slowly now.",
+      "link": [
+       "#in-liquidity",
+       "India liquidity"
+      ]
+     }
+    },
+    {
+     "title": "Free",
+     "body": [
+      "At first shops paid a small fee. From January 2020 the law forbade it. The idea was to get everybody to join, and everybody did. Then came the pandemic, when people didn't want to touch money that had been in somebody else's pocket.",
+      "It is used for smaller and smaller things. The average payment was ₹{v:UPIAVG@2019-11|num0} in November 2019, and it is ₹{v:UPIAVG@2026-09|num0} now, in spite of seven years of rising prices. Debit cards were what the government had hoped that people would use. In a month they now pay ₹{v:DEBITV@2026-09|num2} trillion with them, against ₹{v:DEBITV@2019-11|num2} trillion then. Something free had killed something that was nearly free."
+     ],
+     "chart": {
+      "title": "The plastic",
+      "from": "2019-11",
+      "to": "2026-09",
+      "series": [
+       {
+        "id": "CARDSV",
+        "name": "Credit cards, ₹ trillion a month",
+        "fmt": "num1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DEBITV",
+        "name": "Debit cards",
+        "fmt": "num1",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-01",
+        "label": "UPI made free"
+       }
+      ],
+      "caption": "Credit cards went on growing, because a phone doesn't lend you the money. Debit cards had nothing left to offer. On this chart UPI would be about fourteen times as high as credit cards.",
+      "link": [
+       "#in-liquidity",
+       "India liquidity"
+      ]
+     }
+    },
+    {
+     "title": "Somebody pays",
+     "body": [
+      "It isn't free, of course. There are computers, and people to look after them, and fraud. A committee of parliament worked out that what the government gives the banks towards it covers about a ninth of the cost. The banks pay the rest and are not happy.",
+      "The apps don't charge either. Two of them handle three-quarters of the payments. One is Google's and the other, PhonePe, was built up with Walmart's money, so a public system that was meant to depend less on American companies is mostly entered through two doors that they paid for. In 2020 it was decided that no app should have more than 30%. They were given until the end of 2022, then 2024, then 2026. In November 2026 they had 45% and 31%."
+     ],
+     "quote": "Everybody agrees that the cost should be borne by somebody else, and so far it has been."
+    },
+    {
+     "title": "The charge",
+     "body": [
+      "In September 2026 it was announced that shops would pay 0.4% from 15 October. It was a very careful charge. It was only on payments of more than ₹2,000, which are fewer than one in twenty, and small shops were let off altogether. Customers would pay nothing.",
+      "Two days before it was due it was put off until after Diwali. Diwali came and went. On 22 December a minister told parliament that the plan was settled and there was no date. People who have had something for nothing for seven years think of it as theirs, and there are a great many of them, and they vote."
+     ]
+    },
+    {
+     "title": "And the cash?",
+     "body": [
+      "This is the odd part. When everybody pays by phone, a country ought to need less cash. India had ₹{v:CURRENCY@2020-03-31|num1} trillion of it in March 2020 and ₹{v:CURRENCY@2026-03-31|num1} trillion six years later. It has just about kept pace with the economy, at {v:CASHGDP@2026-03-31|pct1} of GDP against {v:CASHGDP@2020-03-31|pct1}.",
+      "People have stopped spending it and gone on keeping it. A banknote is no longer for buying bananas. It is for weddings, hospitals, land, and not having to explain. Those are the things that cash was always best at. The phone has only taken away the part of its work that was dull."
+     ],
+     "chart": {
+      "title": "Cash hasn't noticed",
+      "from": "2012-03",
+      "to": "2026-04",
+      "series": [
+       {
+        "id": "CASHGDP",
+        "name": "Cash in circulation, % of GDP, end of March",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-11",
+        "label": "Notes abolished"
+       }
+      ],
+      "caption": "The hole is from 2016, when most of the notes were withdrawn overnight. The hump is the pandemic. UPI ought to be on this chart somewhere, and it isn't.",
+      "link": [
+       "#in-liquidity",
+       "India liquidity"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Somebody has to be let in free",
+     "body": "A payment system has two kinds of customer, and neither will come without the other. What matters is how the price is split between them, and often one side ought to pay little so that the other finds it worth joining. India let in both sides free, which leaves nobody to send the bill to.",
+     "cite": "Rochet and Tirole (2003), *Platform Competition in Two-Sided Markets*, Journal of the European Economic Association."
+    },
+    {
+     "title": "The record is worth something",
+     "body": "Somebody who pays by phone leaves a trail, and a lender can read it. The authors find that UPI brought loans to people who had never had one. It was finance companies with apps that lent to them, mostly, and not banks. They found no sign that more of the loans went bad.",
+     "cite": "Alok, Ghosh, Kulkarni and Puri (2024), *Breaking Barriers to Financial Access: Cross-Platform Digital Payments and Credit Markets*, NBER Working Paper 33259."
+    },
+    {
+     "title": "A push can be enough",
+     "body": "In 2016 most of India's cash was withdrawn for some weeks. In places where it was scarcest shops took to phone payments, and kept them after the cash was back. Each shop that joins makes it more useful for the next one to do so.",
+     "cite": "Crouzet, Gupta and Mezzanotti (2023), *Shocks and Technology Adoption: Evidence from Electronic Payment Systems*, Journal of Political Economy."
+    }
+   ],
+   "sources": "Payments and cash: Reserve Bank of India. The average payment is calculated here. The figures by month begin in November 2019. The charge, its delay, the cost and the shares of the apps are from the National Payments Corporation of India, answers in parliament and press reports up to December 2026, and this story isn't over."
   }
  ]
 }

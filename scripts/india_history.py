@@ -180,6 +180,12 @@ def build(offline=False):
     months = [d for d, _ in series['CPIY'] if d >= '2014'] + [m for m in (series['GOLDRS'][-1][0],) if m > series['CPIY'][-1][0]]
     series['REPOMONTH'] = [[m, [v for d, v in series['REPO'] if d[:7] <= m[:7]][-1]] for m in months]
     meta['REPOMONTH'] = {'t': 'Repo rate at the end of the month', 'u': '%', 's': RBI}
+    # phone payments are in billions a month and trillions of rupees, so the average is in thousands of rupees until multiplied out
+    count = dict(map(tuple, series['UPIN']))
+    series['UPIAVG'] = [[d, round(v / count[d] * 1000, 1)] for d, v in series['UPIV'] if count.get(d)]
+    meta['UPIAVG'] = {'t': 'Average payment by UPI (calculated)', 'u': '₹', 's': RBI}
+    series['DEBITV'] = [[d, round(v / 1000, 4)] for d, v in S['DEBITV'] if v is not None]
+    meta['DEBITV'] = {'t': 'Paid with debit cards, a month', 'u': '₹ trillion', 's': RBI}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):
