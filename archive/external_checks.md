@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-26T00:00+00:00 UTC. 484 numbers compared: 216 with an independent source, 197 with the publisher's own figure, 71 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-26T03:46+00:00 UTC. 484 numbers compared: 216 with an independent source, 197 with the publisher's own figure, 71 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -246,7 +246,7 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.417 | 100.0 | % of Fed rate | BRL 2026-06-25 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.4127 | 100.0 | % of Fed rate | BRL 2026-06-25 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7704.4375 | 7704.13 | points | 2026-09-24 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7357.3564 | 7357.49 | points | 2026-06-25 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6931.8377 | 6932.05 | points | 2025-12-24 | SP500 via FRED (index owner) | 2 | ok |

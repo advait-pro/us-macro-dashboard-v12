@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-26T00:00+00:00",
+"generated": "2026-12-26T03:46+00:00",
 "counts": {
 "checked": 484,
 "independent": 216,
@@ -2516,9 +2516,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 100.417,
+"ours": 100.4127,
 "theirs": 100.0,
-"gap": 0.417,
+"gap": 0.4127,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -3379,7 +3379,7 @@
 "status": "ok",
 "asof": "2025-12-24",
 "unit": "$",
-"note": "futures against spot; 2026-12-25"
+"note": "futures against spot; 2026-12-26"
 },
 {
 "area": "Global markets",
@@ -3393,7 +3393,7 @@
 "status": "ok",
 "asof": "2025-12-24",
 "unit": "$",
-"note": "futures against spot; 2026-12-25"
+"note": "futures against spot; 2026-12-26"
 },
 {
 "area": "Global markets",
