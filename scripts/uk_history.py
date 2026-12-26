@@ -175,6 +175,13 @@ def build(offline=False):
         for d, v in bank[sid]:
             by.setdefault(d[:4], []).append(v)
         add(new, [[f'{y}-07-01', round(sum(v))] for y, v in sorted(by.items()) if len(v) == 4], f'Loans written off by banks in the year, {title} (added up)', '£ million', BOE)
+    # sixty years of oil: what the UK pumped, bought and sold, in millions of tonnes, and what it sold less what it bought
+    DUKES = 'Department for Energy Security and Net Zero, Digest of UK Energy Statistics'
+    oil = C.read_json('uk_oilgas.json')['series']
+    for k, sid, title in (('CRUDEY', 'OILPUMPED', 'Crude oil produced in the UK'), ('CRUDEINY', 'OILBOUGHT', 'Crude oil imported by the UK'), ('CRUDEOUTY', 'OILSOLD', 'Crude oil exported by the UK')):
+        add(sid, [[d, round(v / 1000, 3)] for d, v in oil[k]], f'{title}, by year', 'million tonnes', DUKES)
+    came = dict(map(tuple, series['OILBOUGHT']))
+    add('OILNET', [[d, round(v - came[d], 3)] for d, v in series['OILSOLD'] if d in came], 'Crude oil exports less imports, by year (calculated)', 'million tonnes', DUKES)
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)

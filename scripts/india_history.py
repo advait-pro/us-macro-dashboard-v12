@@ -144,6 +144,14 @@ def build(offline=False):
         series[sid], meta[sid] = [[d, round(v * now / level(d), 1)] for d, v in paid.items()], {'t': f'{title}, after inflation (calculated, in the prices of the newest year)', 'u': '₹', 's': PLFS}
         first = series[sid][0][1]
         series[f'{sid}X'], meta[f'{sid}X'] = [[d, round(v / first * 100, 2)] for d, v in series[sid]], {'t': f'{title}, after inflation, 2017-18 = 100 (calculated)', 'u': 'index', 's': PLFS}
+    # growth since 1950: the average of the ten years to each one, income per person, and farming's share
+    long, SURVEY = C.read_json('in_survey.json')['y'], 'Ministry of Statistics and Programme Implementation, via the Economic Survey 2025-26'
+    meta['GROWTHY']['s'] = SURVEY
+    years = sorted(growth.items())
+    series['GROWTH10'] = [[f'{years[n][0][:4]}-10-01', round(sum(v for _, v in years[n - 9:n + 1]) / 10, 3)] for n in range(9, len(years))]
+    meta['GROWTH10'] = {'t': 'Real GDP growth, average of the ten years to that one (calculated)', 'u': '%', 's': SURVEY}
+    for k, sid, title, unit, by in (('INCOME', 'INCOMEP', 'Income per person, in 2011-12 prices', '₹ thousand', 1000), ('MIXfarm', 'FARMSHARE', 'Farming, share of the economy', '%', 1), ('INVEST', 'INVESTY', 'Investment, share of GDP', '%', 1)):
+        series[sid], meta[sid] = [[f'{y[:4]}-10-01', round(v / by, 3)] for y, v in sorted(long[k].items()) if v is not None], {'t': title, 'u': unit, 's': SURVEY}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):

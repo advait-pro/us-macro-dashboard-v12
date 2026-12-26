@@ -2157,6 +2157,152 @@
     }
    ],
    "sources": "Rates, loans and write-offs: Bank of England. The new two-year rate is for borrowers with a 25% deposit. The interest bill is calculated here as home loans owed times the average rate, and leaves out repayments of the loan itself. Write-offs are for UK banks and building societies, in the money of the time. Unemployment: Office for National Statistics. Repossessions and arrears are figures of the lenders' trade bodies as published or reported in the press; those for 2026 are for owner-occupiers only."
+  },
+  {
+   "kind": "case",
+   "id": "north-sea-oil",
+   "tab": "uk-oilgas",
+   "kicker": "UK · Oil and gas",
+   "title": "Britain won the lottery in the North Sea and spent it on the housekeeping",
+   "dek": "In 1974 Britain imported {v:OILBOUGHT@1974-01|num0} million tonnes of crude oil and produced less than half a million. Eleven years later it was producing {v:OILPUMPED@1985-01|num0} million and selling most of it. By 2025 it was down to {v:OILPUMPED@2025-01|num0} million and buying more than it sold. The money had come and gone as well, and there is a neighbour across the water who makes this hard to forget.",
+   "from": "1970-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "{v:OILPUMPED@1999-01|num0} million tonnes",
+     "label": "crude oil produced in 1999, the most in any year"
+    },
+    {
+     "value": "{v:OILPUMPED@2025-01|num0} million tonnes",
+     "label": "produced in 2025"
+    },
+    {
+     "value": "{v:OILNET@1974-01|num0} to {v:OILNET@1984-01|num0} million tonnes",
+     "label": "exports less imports of crude, 1974 and 1984 (calculated)"
+    },
+    {
+     "value": "{v:OILNET@2025-01|num0} million tonnes",
+     "label": "the same in 2025"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A bad time to need oil",
+     "body": [
+      "In the winter of 1973 the price of oil quadrupled and Britain, which had almost none, went on to a three-day week. The International Monetary Fund had to be called in three years later. By then there was oil on its way ashore. It had been found in 1969 and 1970 under some of the worst weather in Europe, and nobody had ever pumped any from water like it.",
+      "It took ten years and a great many lives. Output went from nothing worth counting in 1974 to {v:OILPUMPED@1980-01|num0} million tonnes in 1980. That year the country was nearly self-sufficient. The next it was selling more crude than it bought, for the first time ever."
+     ],
+     "chart": {
+      "title": "Up, down, up and down",
+      "from": "1970-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "OILPUMPED",
+        "name": "Produced, million tonnes a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "OILBOUGHT",
+        "name": "Imported",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1988-07",
+        "label": "Piper Alpha"
+       },
+       {
+        "at": "1999-01",
+        "label": "Peak"
+       }
+      ],
+      "caption": "Two humps. The dip between them follows a fire on a platform that killed 167 men, and the rebuilding for safety that it led to.",
+      "link": [
+       "#uk-oilgas",
+       "UK oil and gas"
+      ]
+     }
+    },
+    {
+     "title": "What it did to the rest",
+     "body": [
+      "Oil makes a currency strong, and a strong currency makes everything else harder to sell. Between the middle of 1979 and the start of 1981 the pound went up by about 35% against other currencies, once inflation is allowed for. Interest rates went up too, for reasons of their own, and something like a fifth of the jobs in British factories went in a few years. Economists had a name for this, borrowed from what gas had done to the Dutch.",
+      "How much was the oil and how much was the policy has been argued over ever since. It is fair to say that they pulled the same way."
+     ]
+    },
+    {
+     "title": "Where the money went",
+     "body": [
+      "At the peak, in 1984-85, the Treasury collected about £12 billion from the North Sea, or some 3% of everything the country produced. There was talk of putting it aside. It went into the general pot instead, where it helped to pay for three million unemployed and for lower taxes, depending on whom you ask. In 2025-26 the North Sea brought in £4.3 billion, out of more than £1,200 billion.",
+      "Norway shares the same sea, has pumped a broadly similar amount of oil and gas, and has 5.6 million people. In 1990 it decided to save the government's share. The fund was worth about $2.3 trillion in the autumn of 2026, or some $400,000 for each Norwegian. Divided among 69 million Britons it would be a good deal less, but it would still be something."
+     ],
+     "quote": "Norway put the money in the bank. Britain put it in the budget, which is also a place, but not one you can go back to.",
+     "chart": {
+      "title": "Sold less bought",
+      "from": "1970-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "OILNET",
+        "name": "Crude oil exports less imports, million tonnes a year",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1981-01",
+        "label": "1981"
+       },
+       {
+        "at": "2005-01",
+        "label": "2005"
+       }
+      ],
+      "caption": "Above zero, Britain sold more crude than it bought. That lasted from 1981 to 2004, with a wobble in the early 1990s, and came back by a hair in 2020.",
+      "link": [
+       "#uk-oilgas",
+       "UK oil and gas"
+      ]
+     }
+    },
+    {
+     "title": "In fairness",
+     "body": [
+      "It isn't quite the scandal that it looks. A fund doesn't make a country richer by itself. If Britain had saved the oil money and spent as much as it did, it would have had to borrow the difference, and would now have a large fund and a large debt to set against it. Saving means having less at the time. In 1981, with factories closing, few people were asking for that.",
+      "What can be said is that it was hardly ever put as a choice. The money went in with all the rest, so few people noticed that they were spending it. A family that inherits a house and sells it to pay the grocer has usually had a conversation about it first."
+     ]
+    },
+    {
+     "title": "The last of it",
+     "body": [
+      "Output has fallen by {pch:OILPUMPED@1999-01..2025-01|pct0a} since 1999. The big fields are nearly empty and what is left is small and costly. Taxes on it were raised to 78% of profits after 2022. The argument now is over a few last fields. The companies say that stopping them only means buying the oil from somebody else, and they have a point. Others say that a few more fields won't bring prices down, because the oil is sold at the world price, and they have a point as well.",
+      "Both sides are talking about a rounding error in the world's oil. The time for a big decision about the North Sea was 1980."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "One boom can crowd out another",
+     "body": "Two economists worked out what happens when one export suddenly does very well. It pulls in workers and pushes up wages and the currency. The other exporters, who have done nothing wrong, shrink. They wrote it with British oil and Dutch gas in mind.",
+     "cite": "Corden and Neary (1982), *Booming Sector and De-Industrialisation in a Small Open Economy*, Economic Journal."
+    },
+    {
+     "title": "It need not",
+     "body": "Others followed American counties through fifty years of oil and gas booms. Wages went up, and manufacturing grew as well, because the drillers needed things made. Firms that sold to the wider world did shrink a little, but recovered. The disease seems to depend on the patient.",
+     "cite": "Allcott and Keniston (2018), *Dutch Disease or Agglomeration? The Local Economic Effects of Natural Resource Booms in Modern America*, Review of Economic Studies."
+    },
+    {
+     "title": "A fund isn't always the answer",
+     "body": "Should a country that finds oil do as Norway did? If it is poor, the authors say, mostly not. It should use more of the money soon and put it into roads, schools and firms at home, where it earns more than foreign shares do. What it shouldn't do is fritter it.",
+     "cite": "van der Ploeg and Venables (2011), *Harnessing Windfall Revenues: Optimal Policies for Resource-Rich Developing Economies*, Economic Journal."
+    }
+   ],
+   "sources": "Oil produced, imported and exported: Digest of UK Energy Statistics, Department for Energy Security and Net Zero, by calendar year. The figures are for crude oil and the light liquids that come up with gas; refined fuel is not counted. Exports less imports is calculated here. Tax from the North Sea is from HM Revenue and Customs and, for the 1980s, published histories. The value of Norway's fund is its manager's figure for September 2026 as reported. The pound and factory jobs are from published histories."
   }
  ]
 }

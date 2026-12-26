@@ -2149,6 +2149,152 @@
     }
    ],
    "sources": "Periodic Labour Force Survey, Ministry of Statistics. The yearly figures count anybody who worked for a fair part of the past year, and run from July to June until 2021-22 and by calendar year after that. The survey was redesigned in January 2025, so the last point is not strictly comparable with the ones before. The figures for towns are quarterly and count work in the past week. Pay after inflation is calculated here with the consumer price index and is before tax. The share of women who are self-employed is from the ministry's press note, and the share who help without pay from published summaries of the survey."
+  },
+  {
+   "kind": "case",
+   "id": "hindu-rate-of-growth",
+   "tab": "in-economy",
+   "kicker": "India · Economy",
+   "title": "For thirty years India grew at a speed that people blamed on religion",
+   "dek": "Between 1951 and 1980 the Indian economy grew by about 3.6% a year and the number of Indians by more than 2%. An economist called it the Hindu rate of growth. It was a joke, and a bitter one, and it suggested that nothing could be done. Then something was. The odd part is when.",
+   "from": "1950-04",
+   "to": "2026-03",
+   "stats": [
+    {
+     "value": "38 years",
+     "label": "for income per person to double from its level of 1950-51"
+    },
+    {
+     "value": "18 years",
+     "label": "for it to double again"
+    },
+    {
+     "value": "16 years",
+     "label": "and again, to ₹{v:INCOMEP@2022-10|num0},000 in 2022-23"
+    },
+    {
+     "value": "{v:FARMSHARE@1950-10|pct0} to {v:FARMSHARE@2025-10|pct0}",
+     "label": "farming's share of the economy, 1950-51 and 2025-26"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The commanding heights",
+     "body": [
+      "Independent India had a plan, and after that another plan. The state would build the steel mills and dams and decide what private firms could make, how much of it and where. Imports were kept out so that Indian industry could grow up. In the 1950s this was thought to be advanced, and clever people came from Cambridge and Moscow to admire it.",
+      "It wasn't a failure all at once. In the first ten years to 1960-61 growth averaged {v:GROWTH10@1960-10|pct1}, which was a great deal better than under the British. But it didn't pick up. In the ten years to 1974-75 it was {v:GROWTH10@1974-10|pct1}, and nearly all of that went on feeding more people."
+     ]
+    },
+    {
+     "title": "Waiting for rain",
+     "body": [
+      "Farming was {v:FARMSHARE@1950-10|pct0} of the economy in 1950-51 and still {v:FARMSHARE@1979-10|pct0} in 1979-80, and farming meant the monsoon. When it failed, so did everything else. The economy shrank in 1957-58, 1965-66, 1966-67, 1972-73 and 1979-80. In the droughts of the mid-1960s the country lived on American wheat, more or less from ship to mouth.",
+      "Income per person was ₹{v:INCOMEP@1964-10|num1} thousand in 1964-65 and ₹{v:INCOMEP@1974-10|num1} thousand ten years later. A whole decade had gone by and the average Indian was no better off."
+     ],
+     "chart": {
+      "title": "Good years and bad",
+      "from": "1951-04",
+      "to": "2026-03",
+      "series": [
+       {
+        "id": "GROWTHY",
+        "name": "Growth in the year",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "GROWTH10",
+        "name": "Average of the ten years to then",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1980-04",
+        "label": "1980"
+       },
+       {
+        "at": "1991-07",
+        "label": "Reform"
+       }
+      ],
+      "caption": "Blue drops below zero five times before 1980 and once since, in the pandemic. That may be the bigger change.",
+      "link": [
+       "#in-economy?s=since1950",
+       "India economy: since 1950"
+      ]
+     }
+    },
+    {
+     "title": "It changed too early",
+     "body": [
+      "Everyone knows what happened next. In 1991 the country ran out of dollars, swept away the licences and took off. It is a good story and the dates don't fit. The slow years ended around 1980. Growth averaged {v:GROWTH10@1989-10|pct1} in the ten years to 1989-90, before anything had been swept away, and {v:GROWTH10@2000-10|pct1} in the ten years to 2000-01, after it had.",
+      "What happened in 1980? Not very much, on paper. Indira Gandhi came back to power and stopped threatening businessmen. A few controls were loosened. The government was still running the steel mills. Some say that it was no more than borrowing, and that the bill arrived in 1991. Others think that it was enough for firms to believe that they would be let alone."
+     ],
+     "quote": "It turned out that the economy didn't need to be set free in order to grow. It only needed people to stop shouting at it."
+    },
+    {
+     "title": "What 1991 did",
+     "body": [
+      "That doesn't make the reforms unimportant. The boom of the 1980s ended in a pawnshop, and this one hasn't. The next speed-up came around 2003, when investment, which had been {v:INVESTY@2002-10|pct0} of GDP, went to {v:INVESTY@2007-10|pct0} in five years and the world was buying. In the ten years to 2018-19 growth averaged {v:GROWTH10@2018-10|pct1}.",
+      "Even so there was no miracle year. China and Korea had decades at 9% or 10%. India has had a slow acceleration that nobody noticed while it was going on."
+     ],
+     "chart": {
+      "title": "Income per person",
+      "from": "1950-04",
+      "to": "2026-03",
+      "series": [
+       {
+        "id": "INCOMEP",
+        "name": "₹ thousand a year, in 2011-12 prices",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1980-04",
+        "label": "1980"
+       },
+       {
+        "at": "1991-07",
+        "label": "Reform"
+       }
+      ],
+      "caption": "It took 38 years to double once, and 34 to double twice more. There is no corner in the line, only a bend.",
+      "link": [
+       "#in-economy?s=since1950",
+       "India economy: since 1950"
+      ]
+     }
+    },
+    {
+     "title": "The arithmetic of patience",
+     "body": [
+      "The difference between 1.5% and 5% a year doesn't sound like much. At the first, which is roughly what income per person managed up to 1980, your grandchildren are twice as rich as you. At the second it is you, before your children have left school.",
+      "In 2025-26 income per person was ₹{v:INCOMEP@2025-10|num0},000 at the prices of 2011-12, nearly ten times what it was in 1950-51. That is still little more than ₹10,000 a month. The old joke is made now mostly as a warning. A former governor of the Reserve Bank used it in 2023, and was much criticised, and the next three years came in above 7%."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Friendly to business, not to markets",
+     "body": "The authors date the change to about 1980 and go through the usual explanations one by one. Trade, the green revolution and public investment don't fit. What does is a change of attitude. The government stopped being hostile to the firms that already existed, without letting in any new ones.",
+     "cite": "Rodrik and Subramanian (2005), *From 'Hindu Growth' to Productivity Surge: The Mystery of the Indian Growth Transition*, IMF Staff Papers."
+    },
+    {
+     "title": "An odd way to get rich",
+     "body": "Two economists take growth apart in China and India from 1978 to 2004. China's came mostly out of factories. India's leaned much more on services. Both got about half of it from working better and half from having more to work with.",
+     "cite": "Bosworth and Collins (2008), *Accounting for Growth: Comparing China and India*, Journal of Economic Perspectives."
+    },
+    {
+     "title": "The wrong firms are too big",
+     "body": "In India good factories stay small and bad ones stay open. The authors work out what would happen if labour and machines were shared out as well as they are in America. Indian factories would make something like half as much again from the same people and equipment.",
+     "cite": "Hsieh and Klenow (2009), *Misallocation and Manufacturing TFP in China and India*, Quarterly Journal of Economics."
+    }
+   ],
+   "sources": "Growth, income per person, investment and farming's share: Ministry of Statistics, via the long tables of the Economic Survey, by financial year from April to March. Income is net national income in 2011-12 prices. Several official series have been joined together to go back to 1950, so small differences between distant years mean little. Averages over ten years are calculated here. The phrase is credited to the economist Raj Krishna, and accounts of when he first used it run from the mid-1970s to 1982."
   }
  ]
 }
