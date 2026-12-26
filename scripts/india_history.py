@@ -176,6 +176,10 @@ def build(offline=False):
         if held and v:
             days[dt.date.fromisoformat(d)] = v * held / 31.1035 * 10 / 1000
     series['GOLDRS'], meta['GOLDRS'] = monthly(days), {'t': 'Gold, ten grams, before duty and tax (calculated from the dollar price)', 'u': '₹ thousand', 's': 'CME COMEX and exchange rates, via Yahoo Finance'}
+    # the rate in force at the end of each month, for charts: the list of changes alone would be drawn as slopes between them
+    months = [d for d, _ in series['CPIY'] if d >= '2014'] + [m for m in (series['GOLDRS'][-1][0],) if m > series['CPIY'][-1][0]]
+    series['REPOMONTH'] = [[m, [v for d, v in series['REPO'] if d[:7] <= m[:7]][-1]] for m in months]
+    meta['REPOMONTH'] = {'t': 'Repo rate at the end of the month', 'u': '%', 's': RBI}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):

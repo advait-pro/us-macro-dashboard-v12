@@ -2764,6 +2764,190 @@
     }
    ],
    "sources": "Deficit, spending, interest and subsidies: Ministry of Finance (Controller General of Accounts) and Reserve Bank of India, for years from April to March. The deficit is measured against today's estimates of GDP, so it can differ a little from the figure announced at the time. Interest as a share of spending is calculated here. The dates in the law, the bonds and the debt target are from the government's own statements and reports on the act."
+  },
+  {
+   "kind": "case",
+   "id": "inflation-target-2016",
+   "tab": "in-rates",
+   "kicker": "India · Interest rates",
+   "title": "India gave its central bank an inflation target and the onions paid no attention",
+   "dek": "Since August 2016 the Reserve Bank of India has been under a legal duty to keep inflation at 4%, give or take two points. In October 2020 it was {v:CPIY@2020-10|pct1}. In October 2025 it was {v:CPIY@2025-10|pct2}. In November 2026 it was {v:CPIY@2026-11|pct1}. The target has just been renewed for five years, and quite rightly.",
+   "from": "2014-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "4%",
+     "label": "the target, with a band from 2% to 6%"
+    },
+    {
+     "value": "{max:CPIY@2016-08..2026-11|pct1}",
+     "label": "highest inflation since it was set, in {maxd:CPIY@2016-08..2026-11}"
+    },
+    {
+     "value": "{min:CPIY@2016-08..2026-11|pct2}",
+     "label": "lowest, in {mind:CPIY@2016-08..2026-11}"
+    },
+    {
+     "value": "{min:FOODY@2016-08..2026-11|pct0} to {max:FOODY@2016-08..2026-11|spct0}",
+     "label": "range of food prices, change over a year, in the same time"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A number to be judged by",
+     "body": [
+      "Until 2016 the Reserve Bank looked at a great many things and then did what the governor thought best. There was something to be said for this. But in 2013 prices were rising by about 10% a year, and Indians were buying gold, as they do when they don't trust the money.",
+      "So the law was changed. Six people would vote on the interest rate, three from the bank and three from outside. The government would set a target, and set it at 4%. If inflation was outside the band from 2% to 6% for three quarters running, the bank had failed, and would have to write the government a letter saying why."
+     ],
+     "chart": {
+      "title": "The target and the prices",
+      "from": "2014-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "CPIY",
+        "name": "Consumer prices, change over a year",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-08",
+        "label": "Target set"
+       },
+       {
+        "at": "2022-02",
+        "label": "War"
+       },
+       {
+        "at": "2026-03",
+        "label": "Renewed"
+       }
+      ],
+      "caption": "The band runs from 2% to 6%. The line is inside it about seven months in ten, and seldom sits still in the middle.",
+      "link": [
+       "#in-economy?s=inflation",
+       "India economy: inflation"
+      ]
+     }
+    },
+    {
+     "title": "The trouble with lunch",
+     "body": [
+      "In Britain or America food at home is about a tenth of what people spend. In India's index food and drink were 46%. A central bank can make a mortgage dearer. It can't make it rain.",
+      "So a good part of inflation in India is the weather, some months late. In December 2019 onions had been ruined by rain, and food cost {v:FOODY@2019-12|pct0} more than a year before. In October 2025, after two good harvests, it cost {v:FOODY@2025-10|pct0a} less. Neither had anything to do with the interest rate, which the committee was solemnly discussing."
+     ],
+     "quote": "Six people vote on the interest rate. The monsoon doesn't have a vote, but it has a veto.",
+     "chart": {
+      "title": "It is the food",
+      "from": "2014-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "FOODY",
+        "name": "Food",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "CPIY",
+        "name": "Everything together",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-08",
+        "label": "Target set"
+       }
+      ],
+      "caption": "Orange is a quieter copy of green. When green goes below zero, orange has a holiday.",
+      "link": [
+       "#in-economy?s=inflation",
+       "India economy: inflation"
+      ]
+     }
+    },
+    {
+     "title": "The letter",
+     "body": [
+      "In 2020 inflation averaged more than 6% for three quarters. This ought to have been a failure. But in the lockdown nobody had been able to go round and collect the prices, and the figures for April and May were partly guessed. The committee decided that they didn't count, and so the three quarters hadn't been three.",
+      "In 2022 there was no way out. Oil and wheat went up with the war in Ukraine, and inflation was above 6% from January to October. In November the committee held a special meeting and wrote the letter. The governor, Shaktikanta Das, declined to publish it, as it was addressed to somebody else. He thought that it would come out one day. The law had made the bank accountable, and hadn't said to whom."
+     ]
+    },
+    {
+     "title": "Too good",
+     "body": [
+      "Then it went wrong on the other side. By the second half of 2025 inflation was below 2%, and in October it was {v:CPIY@2025-10|pct2}, close to nothing. That was two quarters outside the band. One more, and the bank would have had to write to the government to apologise for things being cheap.",
+      "It had cut its rate from {v:REPO@2023-02-08|pct2} to {v:REPO@2025-12-31|pct2} during the year. In 2026 the monsoon was the weakest for more than ten years, 13% short. In November food was up by {v:FOODY@2026-11|pct0}, and on 4 December the rate went back up to {v:REPO@2026-12-31|pct0}."
+     ],
+     "chart": {
+      "title": "Chasing the rain",
+      "from": "2014-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "REPOMONTH",
+        "name": "Reserve Bank's lending rate",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "CPIY",
+        "name": "Consumer prices, change over a year",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Lockdown"
+       },
+       {
+        "at": "2022-05",
+        "label": "First rise"
+       },
+       {
+        "at": "2026-10",
+        "label": "Up again"
+       }
+      ],
+      "caption": "Blue goes after orange like a man following a dog, a good way behind and not always in the same field.",
+      "link": [
+       "#in-rates?s=history",
+       "India: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "Was it any use?",
+     "body": [
+      "It looks like a silly arrangement, and it has worked rather well. In the ten years before the target prices rose by about 8% a year, and since then by under 5%. People expect less inflation than they did. The bank has been able to say no to finance ministers, or at least to say that it would love to help but there is this law.",
+      "In March 2026 the government renewed the target until 2031, at the same 4%. There had been a proposal to leave out food. That would have made the bank's life much easier. The bank was against it, on the grounds that people eat. In the meantime the statisticians had found that Indians now spend a smaller part of their money on food, and cut its weight in the index from 46% to 37%. It is the only way so far in which anybody has managed to make food matter less."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It may be the law, and it may be luck",
+     "body": "Seven rich countries that took up inflation targets in the early 1990s were compared with thirteen that didn't. Inflation fell in both groups. The ones with targets had started from worse, and once that was allowed for, the target made no difference that could be seen.",
+     "cite": "Ball and Sheridan (2005), *Does Inflation Targeting Matter?*, in The Inflation-Targeting Debate, University of Chicago Press."
+    },
+    {
+     "title": "In India it seems to have helped",
+     "body": "Inflation in India has moved about less since the target, and people's expectations are better anchored. The authors also say that the bank is right not to ignore food. A rise in food prices gets into expectations, and then into everything else.",
+     "cite": "Eichengreen, Gupta and Choudhary (2020), *Inflation Targeting in India: An Interim Assessment*, World Bank Policy Research Working Paper 9422."
+    },
+    {
+     "title": "Poor people buy lunch first",
+     "body": "The textbook says that a central bank should leave out food and fuel and look at the rest. This assumes that people can borrow when lunch gets dear. Where many of them can't, the authors find that it is better to aim at the whole index, food included.",
+     "cite": "Anand, Prasad and Zhang (2015), *What Measure of Inflation Should a Developing Country Central Bank Target?*, Journal of Monetary Economics."
+    }
+   ],
+   "sources": "Consumer and food prices: Ministry of Statistics and Programme Implementation. From January 2026 they are on a new basis, with 2024 as the base year. The Reserve Bank's rate: Reserve Bank of India. The history of the target, the letter and the monsoon is from the Reserve Bank, the India Meteorological Department and press reports."
   }
  ]
 }

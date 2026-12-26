@@ -205,6 +205,12 @@ def build(offline=False):
     paid = dict(map(tuple, series['BOUGHTSERV']))
     add('SERVLEFT', [[d, round(v - paid[d], 3)] for d, v in series['SOLDSERV'] if d in paid], 'Services sold abroad less those bought, by year (calculated)', '£ billion', ONS)
     add('SERVSHARE', [[d, round(v / (v + goods[d]) * 100, 2)] for d, v in series['SOLDSERV'] if d in goods], 'Services, share of all exports (calculated)', '%', ONS)
+    # life expectancy is published as three-year averages ('2001 to 2003'), dated here at the middle of the middle year
+    lives = {c: C.read_json('uk_regions.json')['life'][c] for c in ('NE', 'LON', 'SE', 'SCO')}
+    for c, name in (('NE', 'the North East'), ('LON', 'London'), ('SE', 'the South East'), ('SCO', 'Scotland')):
+        for k, who in (('m', 'men'), ('f', 'women')):
+            add(f'LIFE{k.upper()}_{c}', [[f'{int(y[:4]) + 1}-07-01', v] for y, v in sorted(lives[c][k].items())], f'Life expectancy at birth, {who} in {name}, three-year average', 'years', ONS)
+    add('LIFEGAP', [[d, round(v - dict(map(tuple, series['LIFEM_NE']))[d], 2)] for d, v in series['LIFEM_LON']], 'Life expectancy at birth, men: London less the North East (calculated)', 'years', ONS)
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)

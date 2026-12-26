@@ -2809,6 +2809,210 @@
     }
    ],
    "sources": "Bank Rate, mortgage and savings rates: Bank of England, monthly averages. Inflation and unemployment: Office for National Statistics, as revised since. Unemployment is a three-month average. The votes, promises and remarks are from the Bank's minutes and press reports of the time."
+  },
+  {
+   "kind": "case",
+   "id": "life-stopped-growing",
+   "tab": "uk-demographics",
+   "kicker": "UK · Demographics",
+   "title": "People in Britain had been living longer every year, and then they weren't",
+   "dek": "For a hundred years it was one of those things that could be relied on. Each lot of babies would live longer than the last. Around 2011 it stopped. In the North East of England a boy born in 2021 to 2023 can expect {v:LIFEM_NE@2022-07|num1} years. One born eleven years earlier could expect {v:LIFEM_NE@2011-07|num1}. Nobody announced it, and for some time nobody noticed.",
+   "from": "2002-01",
+   "to": "2022-12",
+   "stats": [
+    {
+     "value": "{d:LIFEM_NE@2002-07..2011-07|num1} years",
+     "label": "added to men's life expectancy in the North East between 2001-03 and 2010-12"
+    },
+    {
+     "value": "{d:LIFEM_NE@2011-07..2018-07|num1} years",
+     "label": "added in the next seven years, before the pandemic"
+    },
+    {
+     "value": "{v:LIFEM_LON@2022-07|num1}",
+     "label": "years a boy born in London can expect, 2021 to 2023"
+    },
+    {
+     "value": "{v:LIFEGAP@2002-07|num1} to {v:LIFEGAP@2022-07|num1} years",
+     "label": "London's lead over the North East, men, 2001-03 and 2021-23 (calculated)"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Four months a year",
+     "body": [
+      "Life expectancy isn't a forecast. It is what would happen to a baby if every year of its life were like this one. That makes it a good measure of how a country is doing now, and a poor thing to plan a birthday around.",
+      "At the start of this century it was going up by about four months every year for men. In the North East it went from {v:LIFEM_NE@2002-07|num1} years in 2001 to 2003 to {v:LIFEM_NE@2011-07|num1} in 2010 to 2012, and in London from {v:LIFEM_LON@2002-07|num1} to {v:LIFEM_LON@2011-07|num1}. People were smoking less and were given pills for their hearts. It went on for so long that it was taken for a law of nature."
+     ],
+     "chart": {
+      "title": "Men's lives",
+      "from": "2002-01",
+      "to": "2022-12",
+      "series": [
+       {
+        "id": "LIFEM_SE",
+        "name": "South East, years",
+        "fmt": "num1",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "LIFEM_LON",
+        "name": "London",
+        "fmt": "num1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "LIFEM_NE",
+        "name": "North East",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "LIFEM_SCO",
+        "name": "Scotland",
+        "fmt": "num1",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-07",
+        "label": "The bend"
+       },
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Four places go up together and all bend at the same time. The dip at the end is the pandemic, and starts early because each point is an average of three years. The bend isn't the pandemic.",
+      "link": [
+       "#uk-demographics?s=population",
+       "UK demographics: population"
+      ]
+     }
+    },
+    {
+     "title": "The bend",
+     "body": [
+      "In the seven years after 2010 to 2012 the North East's men gained {d:LIFEM_NE@2011-07..2018-07|num1} years, which is about two weeks a year. Women there had been doing no better: {d:LIFEF_NE@2002-07..2011-07|num1} years gained up to 2010 to 2012, and {d:LIFEF_NE@2011-07..2018-07|num1} after it. Even in the South East, which is rich and has good hospitals, it slowed to a crawl.",
+      "The first idea was that we had reached the limit. This would have been a comfort, but people in Switzerland and Japan were already living longer and went on getting older. Then it was the flu, since the winter of 2014 to 2015 had been a bad one. But a bad winter ends."
+     ],
+     "chart": {
+      "title": "Women's lives",
+      "from": "2002-01",
+      "to": "2022-12",
+      "series": [
+       {
+        "id": "LIFEF_SE",
+        "name": "South East, years",
+        "fmt": "num1",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "LIFEF_LON",
+        "name": "London",
+        "fmt": "num1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "LIFEF_NE",
+        "name": "North East",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "LIFEF_SCO",
+        "name": "Scotland",
+        "fmt": "num1",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-07",
+        "label": "The bend"
+       },
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Women live longer than men and bend at the same place. London started below the South East and is now just above it.",
+      "link": [
+       "#uk-demographics?s=population",
+       "UK demographics: population"
+      ]
+     }
+    },
+    {
+     "title": "Whose fault",
+     "body": [
+      "It started just after the government began to cut spending in 2010, on councils and on care for the old, and many people think that this is the answer. There is a good deal of evidence that places which were cut harder did worse. It is not a proof. Places which were cut harder were also poorer and iller to begin with.",
+      "The other answer is hearts. Deaths from heart disease and strokes had been falling quickly for decades, and they began to fall slowly. This happened in most of Europe at about the same time, in countries that had cut spending and in some that hadn't. But it was worse in Britain than nearly anywhere. Most likely it was both, and the argument is about how much of each."
+     ],
+     "quote": "A hundred years of progress stopped, and the first people to do well out of it were the pension funds."
+    },
+    {
+     "title": "London",
+     "body": [
+      "In 2001 to 2003 a boy in London could expect to live {v:LIFEGAP@2002-07|num1} years longer than one in the North East. Twenty years later it is {v:LIFEGAP@2022-07|num1}. London has got richer. People who move there to work are mostly healthy, and people who are ill mostly don't move to London.",
+      "The pandemic hit London first and hard. In 2020 to 2022 its men were down to {v:LIFEM_LON@2021-07|num1}, from {v:LIFEM_LON@2018-07|num1} before. A year later they had got back more than half of it. The North East had lost less, and got back less."
+     ],
+     "chart": {
+      "title": "London's lead",
+      "from": "2002-01",
+      "to": "2022-12",
+      "series": [
+       {
+        "id": "LIFEGAP",
+        "name": "Men, years more than in the North East",
+        "fmt": "num1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-07",
+        "label": "The bend"
+       },
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "It grew while everybody was gaining, and went on growing when hardly anybody was. The pandemic took a piece out of it, and it was soon back.",
+      "link": [
+       "#uk-demographics?s=population",
+       "UK demographics: population"
+      ]
+     }
+    },
+    {
+     "title": "The cheap side of it",
+     "body": [
+      "There are people whose job is to be pleased about this. A pension costs less if it is paid for fewer years. Company pension schemes went through their sums again and found that they were richer. The state pension age had been going to rise to 68 in the late 2030s, according to a plan of 2017. In 2023 the government put off deciding, and one of the reasons it gave was that lives were no longer getting longer as they had been.",
+      "The newest figures for the whole country are for 2022 to 2024. Women have more or less got back to where they were before the pandemic, and men haven't quite. That is a recovery, back to a line that was already flat."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It was worse here",
+     "body": "The authors compared England and Wales with 22 other rich countries. Improvement slowed in many of them after 2011, but more in England and Wales than in most. Several countries where people live longer still went on improving, so it wasn't a natural limit.",
+     "cite": "Leon, Jdanov and Shkolnikov (2019), *Trends in Life Expectancy and Age-Specific Mortality in England and Wales, 1970–2016, in Comparison with a Set of 22 High-Income Countries*, Lancet Public Health."
+    },
+    {
+     "title": "It was mostly the heart",
+     "body": "Across Europe life expectancy had been rising by 0.23 years a year up to 2011, and rose by 0.15 a year from then to 2019. The main reason was that deaths from heart disease and strokes stopped falling so fast. Norway was the only country in the study that did better than before.",
+     "cite": "Steel and others (2025), *Changing Life Expectancy in European Countries 1990–2021*, Lancet Public Health."
+    },
+    {
+     "title": "Cuts seem to have played a part",
+     "body": "A review of the studies in rich countries found that austerity went with higher death rates and shorter lives fairly consistently. Most of the estimates pointed the same way, though not all, and the authors marked down their confidence for it.",
+     "cite": "Broadbent, Walsh, Katikireddi, Gallagher, Dundas and McCartney (2024), *Is Austerity Responsible for the Stalled Mortality Trends Across Many High-Income Countries? A Systematic Review*, International Journal of Social Determinants of Health and Health Services."
+    }
+   ],
+   "sources": "Life expectancy at birth: Office for National Statistics, averages of three years, drawn at the middle one. This table covers Great Britain by region and ends in 2021 to 2023. The remarks about 2022 to 2024 are from its newer bulletin for the whole country. London's lead is calculated here."
   }
  ]
 }
