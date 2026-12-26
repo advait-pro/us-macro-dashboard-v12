@@ -2469,6 +2469,166 @@
     }
    ],
    "sources": "Office for National Statistics, country and regional public sector finances, by financial year. Money per person is calculated here with its population estimates. Tax is counted where the person or firm that pays it is, and spending where the people are who benefit from it, which for things like defence means dividing by population. Oil and gas revenue is given to regions by where the fields lie. The comparison of borrowing with London's surplus is a sum and not a forecast."
+  },
+  {
+   "kind": "case",
+   "id": "selling-advice",
+   "tab": "uk-external",
+   "kicker": "UK · Balance of payments and trade",
+   "title": "Britain stopped making things for the world and started telling it what to do",
+   "dek": "In 2000 two-thirds of what Britain sold abroad could be dropped on your foot. In 2025 services were {v:SERVSHARE@2025-07|pct0} of its exports, and the largest part of them was advice. It is the second-largest seller of services in the world. This is a success, though hardly anybody in the country has noticed, and those who have are not sure whether to be proud.",
+   "from": "2000-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "{v:SERVSHARE@2000-07|pct0} to {v:SERVSHARE@2025-07|pct0}",
+     "label": "services as a share of exports, 2000 and 2025 (calculated)"
+    },
+    {
+     "value": "£{v:SOLDSERV@2025-07|num0} billion",
+     "label": "services sold abroad in 2025"
+    },
+    {
+     "value": "£{v:SOLDGOODS@2025-07|num0} billion",
+     "label": "goods sold abroad in 2025"
+    },
+    {
+     "value": "£{v:SOLDBIZ@2025-07|num0} billion",
+     "label": "business services sold abroad in 2025, against £{v:SOLDBIZ@2000-07|num0} billion in 2000"
+    }
+   ],
+   "sections": [
+    {
+     "title": "What is in the box",
+     "body": [
+      "An export used to be a thing in a crate. When a law firm in London sends its opinion to a client in Houston it is an export as well, and so is a night in a hotel in Edinburgh, if the guest is Japanese. So is a university place, a reinsurance policy, the design of an airport and the rights to a football match.",
+      "In 2000 Britain sold £{v:SOLDSERV@2000-07|num0} billion of this and £{v:SOLDGOODS@2000-07|num0} billion of goods. In 2023 services passed goods for the first time in these figures. By 2025 they were £{v:SOLDSERV@2025-07|num0} billion against £{v:SOLDGOODS@2025-07|num0} billion."
+     ],
+     "chart": {
+      "title": "Things and advice",
+      "from": "2000-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "SOLDSERV",
+        "name": "Services sold abroad, £ billion a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "SOLDGOODS",
+        "name": "Goods sold abroad",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-06",
+        "label": "Referendum"
+       },
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "The lines cross in 2023. They are in the money of the time, so part of the rise is inflation.",
+      "link": [
+       "#uk-external",
+       "UK: balance of payments"
+      ]
+     }
+    },
+    {
+     "title": "It isn't the bankers",
+     "body": [
+      "Everybody assumes that this is the City. For a moment it was. Between 2000 and 2007 sales of financial services nearly tripled, to £{v:SOLDFIN@2007-07|num0} billion, and passed every other kind. Then came the crash, and in the eight years to 2015 they grew by £{d:SOLDFIN@2007-07..2015-07|num0} billion.",
+      "What won was a category with the dullest name in economics. Business services covers consultants, lawyers, accountants, engineers, architects, advertising people and whatever head offices charge one another. It went from £{v:SOLDBIZ@2000-07|num0} billion in 2000 to £{v:SOLDBIZ@2025-07|num0} billion in 2025. A country that is said to have forgotten how to manage anything makes its living by telling others how."
+     ],
+     "chart": {
+      "title": "Four kinds of service",
+      "from": "2000-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "SOLDBIZ",
+        "name": "Business services, £ billion a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "SOLDFIN",
+        "name": "Finance",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "SOLDTRIPS",
+        "name": "Visitors' spending",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "SOLDTECH",
+        "name": "Telecoms and computing",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-09",
+        "label": "Lehman"
+       }
+      ],
+      "caption": "Finance noses ahead in 2007 and has fallen behind by 2010. In the pandemic it was the visitors who stopped coming. The consultants did it by video.",
+      "link": [
+       "#uk-external",
+       "UK: balance of payments"
+      ]
+     }
+    },
+    {
+     "title": "Why here",
+     "body": [
+      "Some of it is luck. The world does business in English, and a working day in London overlaps with one in Asia and one in America. A great many contracts between people who have never been to England are written under English law, because both sides expect to get a boring judge.",
+      "Some of it is failure. When factories closed, bright people went into offices, and a pound pushed up by the City did the factories no good. Goods exports in 2025 were {pch:SOLDGOODS@2000-07..2025-07|pct0} higher than in 2000, and most of that, or all of it, was inflation."
+     ],
+     "quote": "Other countries have an export surplus in cars. Britain has one in meetings."
+    },
+    {
+     "title": "Brexit, again",
+     "body": [
+      "Leaving the European Union was supposed to be bad for goods and worse for services, since a lawyer's licence stops at the border and a cheese at least only has to queue. And yet services went on growing. Ministers have pointed this out.",
+      "The answer depends on what you compare it with. Services were growing everywhere. Economists at the London School of Economics who looked trade by trade think that sales to the EU of the services that met new barriers are 16% lower than they would have been, and Britain's sales of services as a whole 4% to 5% lower. More than a quarter now go to the United States, which is one customer, and has lately been moody."
+     ]
+    },
+    {
+     "title": "The catch",
+     "body": [
+      "In 2025 the surplus in services was £{v:SERVLEFT@2025-07|num0} billion. It doesn't cover the gap in goods, which was larger, so the country still lives a little beyond its means. But without it the arithmetic would be impossible.",
+      "The other catch is where it happens. A car plant can be in Sunderland. Advice is mostly given in London and the towns around it, by people with degrees, to other people with degrees. Then there is the newest worry. A good deal of what Britain sells is documents, and there are now machines that write documents. They are not very good yet at the lunch."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Barriers without borders",
+     "body": "The authors went through the rules for each kind of service, country by country, to see which had become harder to sell after Britain left the EU's single market. Sales of those to the EU fell by 16% compared with others. They found no sign that Britain had made up for it elsewhere.",
+     "cite": "Arnold, Bhalotia and Dhingra (2025), *Deglobalisation in Disguise? Brexit Barriers and Trade in Services*, CEP Discussion Paper 2110."
+    },
+    {
+     "title": "A few firms do most of it",
+     "body": "Only a small part of British firms sell any service abroad, and those that do are larger and more productive than the rest. In this, two economists found, selling advice turns out to be much like selling machine tools.",
+     "cite": "Breinlich and Criscuolo (2011), *International Trade in Services: A Portrait of Importers and Exporters*, Journal of International Economics."
+    },
+    {
+     "title": "With goods it was the small ones who gave up",
+     "body": "The same border had a different effect on goods. British exports fell by about 6% in the short run. The large firms filled in the forms and carried on. The fall came from the small ones.",
+     "cite": "Freeman, Garofalo, Longoni, Manova, Mari, Prayer and Sampson (2024), *Deep Integration and Trade: UK Firms in the Wake of Brexit*, CEP Discussion Paper 2066."
+    }
+   ],
+   "sources": "Office for National Statistics, balance of payments, in the money of the time. Yearly figures add up four quarters and are calculated here. Goods exports jump about because of gold passing through London. Britain's place in the world and the American share are from the government's trade statistics."
   }
  ]
 }

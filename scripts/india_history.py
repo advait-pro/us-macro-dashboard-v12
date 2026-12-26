@@ -167,6 +167,15 @@ def build(offline=False):
         series[f'SENT_{c}'], meta[f'SENT_{c}'] = [[f'{y[:4]}-10-01', round(v, 3)] for y, v in sorted(sent.items())], {'t': f'Money from the central government per person, {name} (calculated)', 'u': '₹ thousand', 's': STATEBOOK}
     for c in ('BR', 'TN'):
         series[f'PERHEAD_{c}'], meta[f'PERHEAD_{c}'] = [[f'{y[:4]}-10-01', round(v / 1000, 3)] for y, v in sorted(T['percapita'][c].items()) if v is not None], {'t': f"Income per person, {states['names'][c]}, in the money of the time", 'u': '₹ thousand', 's': STATEBOOK}
+    # borrowing against jewellery, and the gold price turned into rupees for the ten grams that Indian jewellers quote (before import duty and tax)
+    for k, sid, title in (('LGOLD', 'GOLDLOAN', 'Bank loans against gold jewellery'), ('LCARD', 'CARDLOAN', 'Owed to banks on credit cards'), ('LPERS', 'PEOPLELOAN', 'All bank loans to people')):
+        series[sid], meta[sid] = [[d, round(v / 1000, 4)] for d, v in S[k] if v is not None], {'t': title, 'u': '₹ trillion', 's': 'Reserve Bank of India'}
+    ounce, rupee, held, days = C.read_json('markets.json')['series']['gold'], dict(map(tuple, S['USDINR'])), None, {}
+    for d, v in ounce:
+        held = rupee.get(d) or held
+        if held and v:
+            days[dt.date.fromisoformat(d)] = v * held / 31.1035 * 10 / 1000
+    series['GOLDRS'], meta['GOLDRS'] = monthly(days), {'t': 'Gold, ten grams, before duty and tax (calculated from the dollar price)', 'u': '₹ thousand', 's': 'CME COMEX and exchange rates, via Yahoo Finance'}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):

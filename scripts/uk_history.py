@@ -190,6 +190,21 @@ def build(offline=False):
         add(f'PAYS_{c}', [[f'{int(y) - 1}-10-01', round(-v / 1000, 3)] for y, v in sorted(money['nfb'].items())], f'Tax raised less money spent, {name}', '£ billion', ONS)
         for k, sid, what in (('receipts', 'TAXHEAD', 'Tax and other income raised'), ('spend', 'SPENDHEAD', 'Public spending')):
             add(f'{sid}_{c}', [[f'{int(y) - 1}-10-01', round(v * 1000 / heads[y], 3)] for y, v in sorted(money[k].items()) if y in heads], f'{what} per person, {name} (calculated)', '£ thousand', ONS)
+    # what the UK sells abroad, by calendar year: full years only
+    def full(pts, k=1000):
+        by = {}
+        for d, v in pts:
+            by.setdefault(d[:4], []).append(v)
+        return [[f'{y}-07-01', round(sum(v) / k, 3)] for y, v in sorted(by.items()) if len(v) == 4]
+    for k, sid, title in (('SVSX', 'SOLDSERV', 'Services sold abroad'), ('GDSX', 'SOLDGOODS', 'Goods sold abroad'), ('SVSM', 'BOUGHTSERV', 'Services bought from abroad')):
+        add(sid, full(uk['series'][k]), f'{title}, by year', '£ billion', ONS)
+    kinds = {s['name']: s['x'] for s in uk['services']}
+    for name, sid in (('Business services', 'SOLDBIZ'), ('Financial services', 'SOLDFIN'), ('Travel', 'SOLDTRIPS'), ('Telecoms, computing and information', 'SOLDTECH')):
+        add(sid, full(kinds[name]), f'{name} sold abroad, by year', '£ billion', ONS)
+    goods = dict(map(tuple, series['SOLDGOODS']))
+    paid = dict(map(tuple, series['BOUGHTSERV']))
+    add('SERVLEFT', [[d, round(v - paid[d], 3)] for d, v in series['SOLDSERV'] if d in paid], 'Services sold abroad less those bought, by year (calculated)', '£ billion', ONS)
+    add('SERVSHARE', [[d, round(v / (v + goods[d]) * 100, 2)] for d, v in series['SOLDSERV'] if d in goods], 'Services, share of all exports (calculated)', '%', ONS)
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)

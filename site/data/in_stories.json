@@ -2458,6 +2458,144 @@
     }
    ],
    "sources": "State budgets, income and population: Reserve Bank of India, Handbook of Statistics on Indian States, by financial year. What a state raises itself is its own taxes and charges, over all its day-to-day income; the rest is its share of central taxes and grants. Both are calculated here from its spending and its revenue deficit, and the money per person with projected populations, since there has been no census since 2011. Children per woman: Sample Registration System. The Finance Commission's shares, the vote in Parliament and the estimate of seats are from official reports and the press, as of December 2026."
+  },
+  {
+   "kind": "case",
+   "id": "gold-loans-2026",
+   "tab": "in-banking",
+   "kicker": "India · Banking",
+   "title": "Indians borrowed against the family gold, and then the price fell",
+   "dek": "Between January 2024 and September 2026 what Indian banks had lent against gold jewellery went from ₹{v:GOLDLOAN@2024-01|num1} trillion to ₹{v:GOLDLOAN@2026-09|num1} trillion, nearly twice what is owed on every credit card in the country. While gold was going up this was safe for everybody. Since February 2026 it has gone down by {pch:GOLDRS@2026-02..2026-12|pct0a}.",
+   "from": "2020-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "₹{v:GOLDLOAN@2024-01|num1} to ₹{v:GOLDLOAN@2026-09|num1} trillion",
+     "label": "bank loans against gold jewellery, January 2024 and September 2026"
+    },
+    {
+     "value": "₹{v:CARDLOAN@2026-09|num1} trillion",
+     "label": "owed to banks on credit cards, September 2026"
+    },
+    {
+     "value": "₹{v:GOLDRS@2026-02|num0},000",
+     "label": "ten grams of gold in February 2026, before duty and tax (calculated)"
+    },
+    {
+     "value": "₹{v:GOLDRS@2026-12|num0},000",
+     "label": "in December 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The bank in the cupboard",
+     "body": [
+      "Indian households are thought to own something like 25,000 to 30,000 tonnes of gold. Nobody has weighed it. It is at least three times what the American government keeps. A bride is given it, a widow lives on it, and in between it sits in a steel cupboard and earns nothing.",
+      "It can be borrowed against. You take a bangle to a branch, a man rubs it on a stone, and twenty minutes later you have the money. Nobody asks what you earn. For a farmer or a shopkeeper with no payslip it is the best loan there is. It used to be thought slightly shameful, and it was left to moneylenders and a few firms in Kerala."
+     ]
+    },
+    {
+     "title": "A very good pawnshop",
+     "body": [
+      "Two things happened. In 2023 the Reserve Bank grew worried about banks lending to people on nothing but a promise, and made such loans more expensive. And gold went up. Ten grams cost ₹{v:GOLDRS@2024-01|num0},000 in January 2024 and ₹{v:GOLDRS@2026-02|num0},000 in February 2026. The same bangle would fetch a loan more than twice as large.",
+      "So people went back and borrowed more on it. Banks' gold loans passed ₹2 trillion in March 2025, ₹3 trillion that August, ₹4 trillion in January 2026 and ₹5 trillion in May. They had overtaken credit cards on the way. The Reserve Bank had written stricter rules by then, for April 2026. They also let people with small loans borrow up to 85% of the value, where the limit had been 75%."
+     ],
+     "chart": {
+      "title": "Two ways to borrow",
+      "from": "2020-01",
+      "to": "2026-09",
+      "series": [
+       {
+        "id": "GOLDLOAN",
+        "name": "Against gold jewellery, ₹ trillion",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "CARDLOAN",
+        "name": "On credit cards",
+        "fmt": "num1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-11",
+        "label": "Rules on unsecured loans"
+       }
+      ],
+      "caption": "Blue was well ahead for five years. Then the price of gold took off, and orange went with it.",
+      "link": [
+       "#in-banking?s=borrowers",
+       "India banking: who borrows"
+      ]
+     }
+    },
+    {
+     "title": "The trouble with 85 per cent",
+     "body": [
+      "A loan against gold is safe as long as the gold is worth more than the loan. If you borrow 85 on a bangle worth 100, there are 15 in hand. In a year the interest has eaten most of that. Then it only takes a small fall.",
+      "It wasn't small. The price reached its peak at the end of January 2026 in dollars and in February on average in rupees. By December it was {pch:GOLDRS@2026-02..2026-12|pct0a} lower. Anybody who had borrowed the maximum in the spring, and paid nothing since, owed more than the thing was worth."
+     ],
+     "chart": {
+      "title": "Ten grams of gold",
+      "from": "2020-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "GOLDRS",
+        "name": "₹ thousand, before duty and tax",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2026-02",
+        "label": "Peak"
+       }
+      ],
+      "caption": "It rose to four times its price in six years, and then lost a quarter of that in ten months. In a shop it costs more, because of duty and tax.",
+      "link": [
+       "#in-banking?s=borrowers",
+       "India banking: who borrows"
+      ]
+     }
+    },
+    {
+     "title": "December",
+     "body": [
+      "In December 2026 lenders were posting notices of auctions. The Reserve Bank said that these should be a last resort, and several were called off. The governor said that there was no danger to the system. He is probably right. In March only about one rupee in 800 of the banks' gold loans had gone bad, though that was before most of the fall. About some of the finance companies the Reserve Bank was less polite. It called their lending exuberant.",
+      "The strain is among the smallest borrowers. A credit bureau found that on loans of up to ₹100,000 the share a little behind with payments went from 1.2% in June to 1.9% in September. It is still a low number. It was the direction that people noticed."
+     ],
+     "quote": "The bank doesn't mind if gold falls. It has the bangle. It is the bangle's owner who has to explain it at home."
+    },
+    {
+     "title": "What a pawnshop is for",
+     "body": [
+      "It would be a pity if this ended with gold loans being stopped. They are cheaper than a moneylender and quicker than a bank, and a woman who has nothing else in her own name usually has some gold. Most people do pay, because they want it back.",
+      "But a loan that grows because the price of the pledge has grown isn't a sign that anybody can afford more. America found this out with houses. The difference is that an American who couldn't pay could walk away and leave the house behind. Few Indian families feel that way about their grandmother's wedding necklace, so they will pay, and go without something else."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "People borrow what the thing is worth",
+     "body": "When American house prices rose between 2002 and 2006, homeowners borrowed 25 to 30 cents more for each extra dollar that the house was worth. They mostly spent it. Those loans were behind at least a third of the new defaults when prices fell.",
+     "cite": "Mian and Sufi (2011), *House Prices, Home Equity-Based Borrowing, and the US Household Leverage Crisis*, American Economic Review."
+    },
+    {
+     "title": "Up together, down together",
+     "body": "If people can only borrow against what they own, then prices and lending push each other along. A small shock lowers the price, which cuts the lending, which lowers the price again. The authors wrote it about land. It needs only that the lender wants security.",
+     "cite": "Kiyotaki and Moore (1997), *Credit Cycles*, Journal of Political Economy."
+    },
+    {
+     "title": "They come back for the ring",
+     "body": "Two researchers went through the records of about a hundred pawnshops in Texas. People were more likely to pay when they had pawned something with sentimental value, compared with something else worth the same money. A lender in India could have told them, but he wouldn't have had the figures.",
+     "cite": "Carter and Skiba (2012), *Pawnshops, Behavioral Economics, and Self-Regulation*, Review of Banking and Financial Law."
+    }
+   ],
+   "sources": "Bank loans: Reserve Bank of India, sectoral deployment of bank credit. This counts loans that banks report as made against gold jewellery. It leaves out finance companies and loans to farmers backed by gold, and with those the total is several times larger. The price of gold is calculated here from the dollar price in New York and the exchange rate. How much gold families own is an estimate of the World Gold Council. The arrears, the auctions and what officials said are from press reports of December 2026, and this story isn't over."
   }
  ]
 }
