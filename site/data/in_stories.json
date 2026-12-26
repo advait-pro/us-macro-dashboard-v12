@@ -2596,6 +2596,174 @@
     }
    ],
    "sources": "Bank loans: Reserve Bank of India, sectoral deployment of bank credit. This counts loans that banks report as made against gold jewellery. It leaves out finance companies and loans to farmers backed by gold, and with those the total is several times larger. The price of gold is calculated here from the dollar price in New York and the exchange rate. How much gold families own is an estimate of the World Gold Council. The arrears, the auctions and what officials said are from press reports of December 2026, and this story isn't over."
+  },
+  {
+   "kind": "case",
+   "id": "deficit-law-2003",
+   "tab": "in-fiscal",
+   "kicker": "India · Public finances and debt",
+   "title": "India passed a law against big deficits and obeyed it for one year",
+   "dek": "In 2003 the Indian parliament made it the law that the central government should get its deficit down to 3% of GDP. In 2007-08 it was {v:DEFICIT@2007-10|pct1}. It hasn't been under 3% since. The government has never repealed the target. It has only kept changing the date.",
+   "from": "1990-04",
+   "to": "2026-03",
+   "stats": [
+    {
+     "value": "{v:DEFICIT@2007-10|pct1}",
+     "label": "deficit as a share of GDP in 2007-08, the only year under 3%"
+    },
+    {
+     "value": "{v:DEFICIT@2008-10|pct1}",
+     "label": "the year after"
+    },
+    {
+     "value": "{min:DEFICIT@2008-10..2025-10|pct1}",
+     "label": "the lowest since, in 2018-19"
+    },
+    {
+     "value": "{v:DEFICIT@2025-10|pct1}",
+     "label": "in 2025-26"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A law to stop ourselves",
+     "body": [
+      "A government that wants a smaller deficit can just have one. But India's had been saying so since 1991, and in the ten years to 2002-03 the deficit was between {min:DEFICIT@1993-10..2002-10|pct1} and {max:DEFICIT@1993-10..2002-10|pct1} of GDP. Interest alone took {v:INTSPENT@2001-10|pct0} of all the money that was spent in 2001-02.",
+      "So it tried what people do with cigarettes, and made a public vow. The Fiscal Responsibility and Budget Management Act was passed in 2003. The deficit was to come down a little every year, to 3% by 2008. If it didn't, the finance minister would have to explain to parliament why not. That was the whole of the punishment."
+     ],
+     "chart": {
+      "title": "The deficit and the law",
+      "from": "1990-04",
+      "to": "2026-03",
+      "series": [
+       {
+        "id": "DEFICIT",
+        "name": "Central government deficit, % of GDP",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2003-10",
+        "label": "The law"
+       },
+       {
+        "at": "2008-10",
+        "label": "Crash"
+       },
+       {
+        "at": "2020-10",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "It goes under 3% once. Each time after that the line gets most of the way back, and something happens.",
+      "link": [
+       "#in-fiscal?s=budget",
+       "India public finances: budget"
+      ]
+     }
+    },
+    {
+     "title": "The good year",
+     "body": [
+      "It worked beautifully. The economy grew by about 8% a year, companies made money and paid tax on it, and the deficit went from {v:DEFICIT@2003-10|pct1} in 2003-04 to {v:DEFICIT@2007-10|pct1} in 2007-08. It is much easier to keep a promise to drink less when somebody has moved the pub.",
+      "There was also some help from the bookkeeping. Oil was expensive, and the government wouldn't let the oil companies charge for it. It paid them in bonds instead of money, and did the same for fertiliser. The bonds had to be repaid one day like any others. But they weren't in the deficit. In 2007-08 they came to about 1% of GDP, and with them the good year wasn't under 3% either."
+     ]
+    },
+    {
+     "title": "The bad one",
+     "body": [
+      "In 2008-09 there was a financial crisis abroad and an election coming at home. The government cancelled the debts of small farmers, gave its employees a large pay rise and cut taxes. Subsidies went from ₹{v:SUBSIDY@2007-10|num2} trillion to ₹{v:SUBSIDY@2008-10|num2} trillion in one year. The deficit more than doubled, to {v:DEFICIT@2008-10|pct1}.",
+      "The farmers and the pay rise had been arranged before Lehman Brothers failed. The targets were put off all the same, and the crisis got the blame."
+     ],
+     "chart": {
+      "title": "Subsidies",
+      "from": "2000-04",
+      "to": "2020-03",
+      "series": [
+       {
+        "id": "SUBSIDY",
+        "name": "Central government subsidies, ₹ trillion a year",
+        "fmt": "num1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-10",
+        "label": "2008-09"
+       }
+      ],
+      "caption": "Food, fertiliser and fuel. It takes four years after 2008 to double again, and then a fall in the price of oil does what the law couldn't.",
+      "link": [
+       "#in-fiscal?s=mix",
+       "India public finances: where it goes"
+      ]
+     }
+    },
+    {
+     "title": "The date moves",
+     "body": [
+      "Parliament amended the act. In 2015 the date for 3% was put back to March 2018, and in 2018 to March 2021. In 2018-19 the deficit was {v:DEFICIT@2018-10|pct1}, which was nearly there. In 2020-21, the year in which the target finally fell due, it was {v:DEFICIT@2020-10|pct1}.",
+      "Nobody can blame them for the pandemic. But part of that figure was a confession. For some years the government's grain company had been told to borrow the money for cheap food, where it didn't show. In 2021 the finance minister, Nirmala Sitharaman, stopped this and put it all in the budget. It made the number look worse, and it was the most honest thing that had happened to the law since it was passed."
+     ],
+     "quote": "It is a remarkable target. In more than twenty years nobody has said that it is wrong, and almost nobody has met it."
+    },
+    {
+     "title": "The new vow",
+     "body": [
+      "The next promise was to get below 4.5% by 2025-26. It was kept: {v:DEFICIT@2025-10|pct1}. It may have helped that it was a promise about something that was going to be possible.",
+      "The government has now stopped talking so much about the deficit. The new aim is a debt of about 50% of GDP by March 2031, give or take a point, and it was expected to be near 56% in 2026. That may be more sensible, as debt is what the interest is paid on. Interest took {v:INTSPENT@2025-10|pct0} of spending in 2025-26, against {v:INTSPENT@2001-10|pct0} before the law. The 3% is still in the act. It is just that people have become too polite to bring it up."
+     ],
+     "chart": {
+      "title": "What the past costs",
+      "from": "1990-04",
+      "to": "2026-03",
+      "series": [
+       {
+        "id": "INTSPENT",
+        "name": "Interest, share of central government spending",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2003-10",
+        "label": "The law"
+       },
+       {
+        "at": "2020-10",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "It falls after the law, when rates were low and growth was high. In the pandemic it falls because everything else went up.",
+      "link": [
+       "#in-fiscal?s=budget",
+       "India public finances: budget"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Having a rule isn't the same as having a good one",
+     "body": "Countries with rules about deficits have smaller deficits. But careful countries are also the ones that pass such rules. When two economists allowed for that, looking at 142 countries, the effect of simply having a rule vanished. Well-designed rules did seem to work.",
+     "cite": "Caselli and Reynaud (2020), *Do Fiscal Rules Cause Better Fiscal Balances? A New Instrumental Variable Strategy*, European Journal of Political Economy."
+    },
+    {
+     "title": "A rule can produce better budgets or better accountants",
+     "body": "Which one you get depends on how hard it is to cheat. If the public can see through the accounts, the government has to change what it does. If it can't, it is cheaper to change what is counted.",
+     "cite": "Milesi-Ferretti (2004), *Good, Bad or Ugly? On the Effects of Fiscal Rules with Creative Accounting*, Journal of Public Economics."
+    },
+    {
+     "title": "The states obeyed, and stopped building",
+     "body": "India's states passed laws of the same sort. Their budgets did improve afterwards. But a good part of it came from spending less on development. It is easiest to cut something that nobody has yet.",
+     "cite": "Pathak (2023), *Do Subnational Fiscal Rules Reduce Public Investment? The Case of Fiscal Responsibility Laws in India*, Public Finance Review."
+    }
+   ],
+   "sources": "Deficit, spending, interest and subsidies: Ministry of Finance (Controller General of Accounts) and Reserve Bank of India, for years from April to March. The deficit is measured against today's estimates of GDP, so it can differ a little from the figure announced at the time. Interest as a share of spending is calculated here. The dates in the law, the bonds and the debt target are from the government's own statements and reports on the act."
   }
  ]
 }

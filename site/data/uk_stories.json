@@ -2629,6 +2629,186 @@
     }
    ],
    "sources": "Office for National Statistics, balance of payments, in the money of the time. Yearly figures add up four quarters and are calculated here. Goods exports jump about because of gold passing through London. Britain's place in the world and the American share are from the government's trade statistics."
+  },
+  {
+   "kind": "case",
+   "id": "emergency-rate-2009",
+   "tab": "uk-rates",
+   "kicker": "UK · Interest rates",
+   "title": "The Bank of England cut rates for an emergency and forgot to put them back",
+   "dek": "In March 2009 the Bank of England lowered its interest rate to 0.5%, the lowest since it was founded in 1694. It was an emergency, and nobody thought it would last. The next time the rate was above 0.5% was in August 2018. By then there were people paying mortgages who had been at school when it started.",
+   "from": "2007-01",
+   "to": "2021-12",
+   "stats": [
+    {
+     "value": "{v:BANKRATE@2008-09|pct1} to {v:BANKRATE@2009-04|pct1}",
+     "label": "Bank Rate, September 2008 and April 2009"
+    },
+    {
+     "value": "{max:CPIY@2009-03..2018-07|pct1}",
+     "label": "highest inflation while it was no more than 0.5%, in {maxd:CPIY@2009-03..2018-07}"
+    },
+    {
+     "value": "{v:MORTALL@2008-09|pct1} to {v:MORTALL@2018-07|pct1}",
+     "label": "average rate on all mortgages, September 2008 and July 2018"
+    },
+    {
+     "value": "{v:SIGHTRATE@2008-09|pct1} to {v:SIGHTRATE@2018-07|pct1}",
+     "label": "interest on instant-access savings, the same months"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Six cuts in six months",
+     "body": [
+      "In more than three hundred years Bank Rate had never been below 2%. It was 2% through most of the 1930s and nearly the whole of the Second World War. This was felt to be the bottom.",
+      "Then Lehman Brothers went bankrupt. Between October 2008 and March 2009 the rate was cut six times, from 5% to 0.5%. On the day of the last cut the Bank also announced that it would create money and buy bonds with it. It said that this was unusual."
+     ],
+     "chart": {
+      "title": "The emergency",
+      "from": "2007-01",
+      "to": "2021-12",
+      "series": [
+       {
+        "id": "BANKRATE",
+        "name": "Bank Rate",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "MORTALL",
+        "name": "Average rate on all mortgages",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-03",
+        "label": "0.5%"
+       },
+       {
+        "at": "2016-08",
+        "label": "0.25%"
+       },
+       {
+        "at": "2020-03",
+        "label": "0.1%"
+       }
+      ],
+      "caption": "The long flat part is the emergency. After ten years of recovery the blue line has got to 0.75%, and then there is another emergency.",
+      "link": [
+       "#uk-rates?s=history",
+       "UK rates: Bank Rate"
+      ]
+     }
+    },
+    {
+     "title": "Always next year",
+     "body": [
+      "At first everybody expected it to be over soon. Investors bet on a rise in 2010, and then on one in 2011. In 2011 there was even a reason. Inflation reached {max:CPIY@2011-01..2011-12|pct1}, against a target of 2%, and three of the Bank's nine rate-setters voted for a rise. The other six thought that it would pass. It did pass.",
+      "By 2015 inflation was nothing at all, so there was no reason to do anything then either. This is the trouble with a rate that is meant to be temporary. There is always something wrong with this year."
+     ]
+    },
+    {
+     "title": "A promise with a number in it",
+     "body": [
+      "In August 2013 a new governor, Mark Carney, tried to be helpful. The Bank promised not to think about raising the rate until unemployment had come down to 7%. It was {v:UNRATE@2013-08|pct1}, and the Bank reckoned that this would take about three years.",
+      "It took five months. In January 2014 unemployment was {v:UNRATE@2014-01|pct1}. The Bank explained that 7% had never been a trigger, and that the thing to look at was now a number of other things. That June Carney hinted that rates might go up sooner than people thought, and then seemed to take it back. An MP, Pat McFadden, told him that he was behaving like an unreliable boyfriend, one day hot and one day cold. The next change, two years later, was a cut."
+     ],
+     "quote": "The Bank had promised to wait for three years. It was then embarrassed to be kept waiting for only five months.",
+     "chart": {
+      "title": "Seven per cent",
+      "from": "2012-01",
+      "to": "2016-12",
+      "series": [
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2013-08",
+        "label": "The promise"
+       },
+       {
+        "at": "2014-01",
+        "label": "Below 7%"
+       }
+      ],
+      "caption": "It had been stuck at about 8% for years. It started to fall almost as soon as the Bank had said that it wouldn't.",
+      "link": [
+       "#uk-economy?s=labour",
+       "UK economy: jobs"
+      ]
+     }
+    },
+    {
+     "title": "Who it was good for",
+     "body": [
+      "It was good for people with debts. Many of those whose mortgages followed Bank Rate had their interest cut by most of what they had been paying, which must have been like finding a second salary in a coat. Unemployment went no higher than {max:UNRATE@2009-03..2018-07|pct1}. In the recession of the early 1980s it had gone to nearly 12%.",
+      "It was bad for people with savings, and they wrote letters. In July 2018 an instant-access account paid {v:SIGHTRATE@2018-07|pct1} while prices were rising by {v:CPIY@2018-07|pct1}. On the other hand low rates pushed up the price of houses, and the people who wrote the letters mostly owned one."
+     ],
+     "chart": {
+      "title": "What the saver got",
+      "from": "2007-01",
+      "to": "2019-12",
+      "series": [
+       {
+        "id": "SIGHTRATE",
+        "name": "Interest on instant-access savings",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "CPIY",
+        "name": "Inflation",
+        "fmt": "pct0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-03",
+        "label": "0.5%"
+       }
+      ],
+      "caption": "Wherever red is above green, money in the bank was shrinking. It is above for most of the ten years. The saver only came out ahead around 2015, when prices stopped rising.",
+      "link": [
+       "#uk-banking?s=rates",
+       "UK banking: what banks charge and pay"
+      ]
+     }
+    },
+    {
+     "title": "The second emergency",
+     "body": [
+      "In August 2018 the rate went to 0.75%. In March 2020 it was cut twice in eight days, to 0.1%. This is the case for having put it up sooner. A central bank likes to have something to cut, and there wasn't much.",
+      "Then inflation came back, and between December 2021 and August 2023 the rate went from 0.1% to 5.25%. In December 2026 it is {v:BANKRATE@2026-12|pct2}. Anybody who took out a first mortgage in the 2010s thinks that this is terribly high. In 2000, when it was {v:BANKRATE@2000-07|pct2}, it would have been thought terribly low."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "It works on people with mortgages",
+     "body": "In Britain and America, when interest rates are cut the extra spending comes mainly from households with a mortgage. Tenants spend a little more. People who own their house outright don't change anything.",
+     "cite": "Cloyne, Ferreira and Surico (2020), *Monetary Policy when Households have Debt: New Evidence on the Transmission Mechanism*, Review of Economic Studies."
+    },
+    {
+     "title": "The rich got more pounds, though not a bigger share",
+     "body": "Bank of England economists worked out who had gained from the low rates and the bond-buying up to 2014. In pounds the gains went mostly to people who had a lot already. In percentages they were much alike, and inequality hardly changed. The Bank was in this case marking its own work.",
+     "cite": "Bunn, Pugh and Yeates (2018), *The Distributional Impact of Monetary Policy Easing in the UK between 2008 and 2014*, Bank of England Staff Working Paper 720."
+    },
+    {
+     "title": "Promises are weaker than the model says",
+     "body": "In the usual models of the economy a promise to keep rates low for years has an enormous effect. In life it has a modest one. The authors studied America's central bank and put it down partly to people not living, or not planning, for ever.",
+     "cite": "Del Negro, Giannoni and Patterson (2023), *The Forward Guidance Puzzle*, Journal of Political Economy Macroeconomics."
+    }
+   ],
+   "sources": "Bank Rate, mortgage and savings rates: Bank of England, monthly averages. Inflation and unemployment: Office for National Statistics, as revised since. Unemployment is a three-month average. The votes, promises and remarks are from the Bank's minutes and press reports of the time."
   }
  ]
 }

@@ -209,6 +209,9 @@ def build(offline=False):
         rev = dict(map(tuple, series['GOVREV']))
         series[sid] = pct(base) if base else [[d, round(v / rev[d] * 100, 2)] for d, v in series['INTPAID'] if d in rev]
         meta[sid] = {'t': title, 'u': '%', 's': MOF}
+    spent = dict(map(tuple, series['GOVEXP']))
+    series['INTSPENT'] = [[d, round(v / spent[d] * 100, 2)] for d, v in series['INTPAID'] if d in spent]
+    meta['INTSPENT'] = {'t': 'Interest, share of all central government spending (calculated)', 'u': '%', 's': f'{MOF}; Reserve Bank of India'}
     series['DEFICIT'] = [[f'{y[:4]}-10-01', v] for y, v in sorted(pub['pct']['deficit'].items()) if int(y[:4]) in done]
     meta['DEFICIT'] = {'t': 'Central government deficit, share of GDP', 'u': '%', 's': MOF}
     # subsidies are not in the monthly accounts; the Handbook's newest years are a budget and an estimate, so the last full year used is 2024-25 or later once final
