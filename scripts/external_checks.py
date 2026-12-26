@@ -60,6 +60,9 @@ UNCOVERED = [
     ('Germany', 'States: taxes and equalisation per resident, debt against GDP, and shares of jobs', 'published totals divided by Eurostat\'s population, output or jobs by this site; the totals themselves are checked'),
     ('Germany', 'Public finances: shares of revenue and spending by category, share of debt by holder, and debt due within a year', 'published amounts divided by their published total by this site; the totals themselves are checked'),
     ('Germany', 'Federal budgets: planned, revised and actual amounts, and the special funds', 'read by hand from the Federal Court of Audit\'s reports, which are the source; their own sums are checked, and every document is linked on the page'),
+    ('Germany', 'Trade: shares by country, product, supplier and engine, and sums over 12 months', 'published amounts added up or divided by their published total by this site; the totals themselves are checked'),
+    ('Germany', 'Gas imports by country', 'Eurostat is the only open source. Its months follow the border the gas crossed and include gas passing through, its years name the producer and leave part of it without a country, so the two cannot be compared'),
+    ('Germany', 'Energy imports: everything else, mostly gas', 'what is left of the energy bill after oil, fuels, coal and power, because the value of gas is confidential'),
     ('Germany', 'House prices after inflation, hours per person, and output since 2019', 'one published index divided by another by this site'),
     ('Neutral rate', 'Each central bank\'s r*, except the Fed\'s', 'read by hand in the bank\'s own publication, which is the only source; the page links to each one. New Zealand and South Korea were read second hand, and the page says so'),
     ('Neutral rate', 'Restrictive or accommodative', 'this site\'s own comparison of the policy rate, inflation and r*, by the rule printed on the page'),
@@ -926,6 +929,52 @@ def germany():
             series('Germany', 'Debt brake: limit from its parts', yr({y: v - b['cycle'][y] - b['finance'][y] for y, v in b['limit'].items()}), yr(b['allowed']), A, 1, 0.25, '€bn', n=15, note='rounded to €0.1 billion in the reports')
             series('Germany', 'Debt brake: structural borrowing from its parts', yr({y: v + b['cycle'][y] + b['finance'][y] for y, v in b['counted'].items()}), yr(b['structural']), A, 1, 0.25, '€bn', n=15, note='rounded to €0.1 billion in the reports')
         yield federal
+    X = J('de_trade.json')
+    if X:
+        import csv
+        import io
+        BP, PT = X['bop'], 'Eurostat, published total'
+        mn = lambda k: dict(BP[k])  # noqa: E731
+        ann = lambda years, a, s=1000: {f'{y}-01-01': v / s for y, v in zip(years, a) if v is not None}  # noqa: E731
+
+        def account():
+            p = {k: mn(k) for k in ('G', 'S', 'IN1', 'IN2', 'CA', 'KA', 'EO', 'FA')}
+            series('Germany', 'Current account from its four parts', {d: sum(p[k][d] for k in ('G', 'S', 'IN1', 'IN2')) for d in p['CA']}, p['CA'], PT, 1, 0.01, '€bn', n=60)
+            series('Germany', 'Current account, capital account and errors equal the financial account', {d: p['CA'][d] + p['KA'][d] + p['EO'][d] for d in p['FA']}, p['FA'], PT, 1, 0.01, '€bn', n=60)
+            r = C.http_get('https://data-api.ecb.europa.eu/service/data/BPS/Q.N.DE.W1.S1.S1.T.B.CA._Z._Z._Z.EUR._T._X.N.ALL?format=csvdata', timeout=40)
+            ecb = {f"{x['TIME_PERIOD'][:4]}-{int(x['TIME_PERIOD'][-1]) * 3 - 2:02d}-01": float(x['OBS_VALUE']) / 1000 for x in csv.DictReader(io.StringIO(r.decode())) if x['OBS_VALUE']}
+            series('Germany', 'Current account', p['CA'], ecb, 'European Central Bank', 1, 0.1, '€bn', n=60)
+            q = {}
+            for d, v in X['month']['CA']:
+                q.setdefault(f'{d[:4]}-{(int(d[5:7]) - 1) // 3 * 3 + 1:02d}-01', []).append(v)
+            series('Germany', 'Current account, three months added up', {d: sum(v) for d, v in q.items() if len(v) == 3}, p['CA'], 'Eurostat, by quarter', 1, 0.3, '€bn', n=60, note='the monthly figures are the Bundesbank\'s and can be revised first')
+        yield account
+
+        def goods():
+            pub = de.euro('ext_lt_intertrd', partner='WORLD', sitc06='TOTAL', indic_et=['MIO_EXP_VAL', 'MIO_IMP_VAL'])
+            for f, nm, k in ((0, 'exports', 'MIO_EXP_VAL'), (1, 'imports', 'MIO_IMP_VAL')):
+                tot = {d: v / 1000 for d, v in pub[(k,)].items()}
+                series('Germany', f'Goods {nm}, all countries added up', ann(X['cyears'], X['annual']['WORLD'][f]), {d: v for d, v in tot.items() if d >= '2007'}, 'Eurostat, from its own customs data', 1, 0.005, '€bn', True, n=19, note='the countries are the Federal Statistical Office\'s. From 2007: in 2005 and 2006 the two offices published totals up to 1.7% apart')
+                series('Germany', f'Goods {nm}, 97 product groups add up', {f'{y}-01-01': sum((v[f][i] or 0) for v in X['hs'].values()) / 1000 for i, y in enumerate(X['years'])}, tot, PT, 1, 0.002, '€bn', True, n=20)
+        yield goods
+
+        def engines():
+            c = X['cars']
+            for f, nm in ((0, 'sold abroad'), (1, 'bought from abroad')):
+                series('Germany', f'Cars {nm}, by engine, against all cars', {f'{y}-01-01': sum((v[f][i] or 0) for v in c['engine']['WORLD'].values()) / 1000 for i, y in enumerate(c['years'])}, ann(c['years'], c['total']['WORLD'][f]), 'Eurostat, all passenger cars', 1, 0.01, '€bn', True, n=7, note='a few cars have another kind of engine')
+            s = X['services']
+            for f, nm in ((0, 'sold'), (1, 'bought')):
+                series('Germany', f'Services {nm}, twelve types add up', {f'{y}-01-01': sum(v[f][i] for v in s['rows'].values()) for i, y in enumerate(s['years']) if all(v[f][i] is not None for v in s['rows'].values())}, {f'{y}-01-01': v for y, v in zip(s['years'], s['total'][f])}, PT, 1, 0.01, '€bn', True, n=10, note='years when every type was published')
+        yield engines
+
+        def supply():
+            for k, m, nm, u in (('oil', 'oilm', 'Crude oil', 'million tonnes'),):
+                a, b, by = X['supply'][k], X['supply'][m], {}
+                for i, d in enumerate(b['days']):
+                    if b['rows']['Norway'][i] is not None:
+                        by.setdefault(d[:4], []).append(b['rows']['Norway'][i])
+                series('Germany', f'{nm} from Norway, twelve months added up', {f'{y}-01-01': sum(v) for y, v in by.items() if len(v) == 12}, dict(zip(a['days'], a['rows']['Norway'])), 'Eurostat, its separate yearly survey', 1, 0.05, u, True, n=5, note='two separate Eurostat surveys')
+        yield supply
     B = J('de_states.json')
     if not B:
         return

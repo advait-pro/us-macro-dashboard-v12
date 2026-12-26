@@ -3,6 +3,7 @@ import json
 import os
 
 import common as C
+from de import EU27
 
 SRC = os.path.join(C.ROOT, 'archive', 'de')
 MILLIONS = ['GDP', 'GDPCASH', 'CONS', 'INVEST', 'EXPORTS', 'IMPORTS', 'EXPG', 'EXPS', 'GOVREV', 'GOVEXP', 'GOVINT', 'GOVBALQ', 'GOVREVQ', 'GOVEXPQ', 'DEBT']
@@ -165,7 +166,111 @@ def public(at):
     return {'generated': at, 'read': raw['public']['at'], **o}
 
 
+
+CHAPTER = {  # the 97 chapters of the customs tariff in plain words
+    1: 'Live animals', 2: 'Meat', 3: 'Fish and seafood', 4: 'Dairy, eggs and honey', 5: 'Other animal products', 6: 'Plants and flowers', 7: 'Vegetables', 8: 'Fruit and nuts', 9: 'Coffee, tea and spices', 10: 'Cereals',
+    11: 'Flour, malt and starch', 12: 'Oilseeds and hops', 13: 'Gums and resins', 14: 'Other plant products', 15: 'Fats and oils', 16: 'Meat and fish preparations', 17: 'Sugar and sweets', 18: 'Cocoa and chocolate', 19: 'Baked goods and pasta', 20: 'Preserved fruit and vegetables',
+    21: 'Sauces, soups and other foods', 22: 'Drinks', 23: 'Animal feed', 24: 'Tobacco', 25: 'Salt, stone and cement', 26: 'Ores and slag', 27: 'Oil, gas, coal and power', 28: 'Inorganic chemicals', 29: 'Organic chemicals', 30: 'Medicines',
+    31: 'Fertilisers', 32: 'Dyes, paints and inks', 33: 'Perfume and cosmetics', 34: 'Soap, wax and polish', 35: 'Glues and enzymes', 36: 'Explosives and matches', 37: 'Photographic goods', 38: 'Other chemicals', 39: 'Plastics', 40: 'Rubber and tyres',
+    41: 'Hides and leather', 42: 'Bags and leather goods', 43: 'Furs', 44: 'Wood', 45: 'Cork', 46: 'Basketwork', 47: 'Wood pulp', 48: 'Paper and board', 49: 'Books and print', 50: 'Silk', 51: 'Wool', 52: 'Cotton', 53: 'Other plant fibres', 54: 'Synthetic yarn', 55: 'Synthetic fibres',
+    56: 'Wadding, felt and rope', 57: 'Carpets', 58: 'Lace and special fabrics', 59: 'Coated textiles', 60: 'Knitted fabric', 61: 'Knitted clothing', 62: 'Other clothing', 63: 'Household textiles', 64: 'Shoes', 65: 'Hats', 66: 'Umbrellas', 67: 'Feathers and artificial flowers',
+    68: 'Stone and cement goods', 69: 'Ceramics', 70: 'Glass', 71: 'Gold, silver and jewellery', 72: 'Iron and steel', 73: 'Iron and steel goods', 74: 'Copper', 75: 'Nickel', 76: 'Aluminium', 78: 'Lead', 79: 'Zinc', 80: 'Tin', 81: 'Other metals', 82: 'Tools and cutlery', 83: 'Other metal goods',
+    84: 'Machines and computers', 85: 'Electrical goods and electronics', 86: 'Railway vehicles', 87: 'Cars, trucks and parts', 88: 'Aircraft', 89: 'Ships', 90: 'Medical and measuring instruments', 91: 'Clocks and watches', 92: 'Musical instruments', 93: 'Weapons and ammunition',
+    94: 'Furniture and lighting', 95: 'Toys and sports goods', 96: 'Other manufactured goods', 97: 'Art and antiques', 98: 'Industrial plant', 99: 'Not sorted by product'}
+RENAME = {'IE': 'Ireland', 'KR': 'South Korea', 'RU': 'Russia', 'VN': 'Vietnam', 'WORLD': 'All partners', 'EU': 'European Union', 'UK': 'United Kingdom', 'TW': 'Taiwan', 'CN_X_HK': 'China'}
+ISO = {'Netherlands': 'NL', 'United States': 'US', 'France': 'FR', 'Poland': 'PL', 'China': 'CN', 'Italy': 'IT', 'Austria': 'AT', 'Switzerland': 'CH', 'United Kingdom': 'GB', 'Belgium': 'BE', 'Czechia': 'CZ', 'Spain': 'ES', 'Hungary': 'HU', 'Turkey': 'TR', 'Sweden': 'SE', 'Denmark': 'DK', 'Romania': 'RO', 'Slovakia': 'SK', 'Japan': 'JP', 'Korea, Republic of': 'KR', 'Ireland': 'IE', 'Norway': 'NO'}
+NICE = {'Turkey': 'Türkiye', 'Korea, Republic of': 'South Korea', 'Viet-Nam': 'Vietnam', 'Russian Federation': 'Russia'}
+SERVICE = {'SJ': 'Business services', 'SD': 'Travel', 'SC': 'Transport', 'SI': 'Computer and telecom services', 'SG': 'Financial services', 'SH': 'Licences and patents', 'SF': 'Insurance and pensions', 'SA': 'Processing goods for others', 'SB': 'Repair and maintenance', 'SE': 'Construction', 'SK': 'Culture and recreation', 'SL': 'Government services'}
+ENGINE = {'petrol': ['870321', '870322', '870323', '870324'], 'diesel': ['870331', '870332', '870333'], 'hybrid': ['870340', '870350'], 'plugin': ['870360', '870370'], 'electric': ['870380']}
+RELY = {'2846': 'Rare earth compounds', '8507': 'Batteries', '8541': 'Solar cells and diodes', '8471': 'Computers', '8517': 'Phones and network equipment', '2941': 'Antibiotics', '2504': 'Graphite', '8504': 'Transformers and chargers', '8542': 'Computer chips', '8112': 'Gallium, germanium and other rare metals', '9403': 'Furniture', '8703': 'Cars'}
+
+
+def trade(at):
+    """Balance of payments, wealth abroad, and goods trade by country and product"""
+    raw = json.load(open(os.path.join(SRC, 'trade.json')))
+    d, pub = raw['data'], json.load(open(os.path.join(SRC, 'public.json')))['data']
+    bn = lambda o, n=2: [[k, round(v / 1000, n)] for k, v in sorted(o.items()) if v is not None]  # noqa: E731
+    pts = lambda o, n=1: [[k, round(v, n)] for k, v in sorted(o.items()) if v is not None]  # noqa: E731
+    name = lambda c: RENAME.get(c) or d['names'].get(c, c).split(' (')[0]  # noqa: E731
+    o = {'bop': {k: bn(v) for k, v in {**d['bal'], **{k.replace('FA__', ''): v for k, v in d['fin'].items()}, 'R': d['resflow']['FA__R__F']}.items()}, 'gdp': bn(pub['gdp']['B1GQ'])}
+    o['month'] = {k: bn(v) for k, v in d['month'].items()}
+    o['income'] = {k: bn(v, 1) for k, v in d['income'].items()}
+    o['reserves'] = {'level': bn(d['reserves']['FA__R__F'], 1), 'gold': bn(d['reserves']['FA__R__F11'], 1)}
+    o['wealth'] = {k.replace('FA__', ''): bn(v, 1) for k, v in d['wealth'].items() if k.endswith('N_LE') or k.startswith('FA/')}
+    s = d['services']
+    ys = sorted(set.intersection(*(set(s[f'{c}/{f}']) for c in ('S', 'SC', 'SD', 'SJ') for f in ('CRE', 'DEB'))))
+    o['services'] = {'years': [y[:4] for y in ys], 'rows': {n: [[None if s.get(f'{c}/{f}', {}).get(y) is None else round(s[f'{c}/{f}'][y] / 1000, 2) for y in ys] for f in ('CRE', 'DEB')] for c, n in SERVICE.items()}, 'total': [[round(s[f'S/{f}'][y] / 1000, 2) for y in ys] for f in ('CRE', 'DEB')]}
+    inv = d['invest']
+    iy = max(y for y in inv['DO__D__F/WRL_REST'] if y in inv['DI__D__F/WRL_REST'])
+    lands = sorted({k.split('/')[1] for k in inv if (len(k.split('/')[1]) == 2 or k.endswith('CN_X_HK')) and k.split('/')[1] not in ('EA', 'EU')}, key=lambda c: -max(inv.get(f'{i}__D__F/{c}', {}).get(iy) or 0 for i in ('DO', 'DI')))[:15]
+    o['invest'] = {'year': iy[:4], 'rows': [{'c': c, 'n': name(c), 'out': pts({y[:4]: (v or 0) / 1000 for y, v in inv.get(f'DO__D__F/{c}', {}).items()}), 'in': pts({y[:4]: (v or 0) / 1000 for y, v in inv.get(f'DI__D__F/{c}', {}).items()})} for c in lands],
+                   'total': {k: pts({y[:4]: v / 1000 for y, v in inv[f'{i}__D__F/WRL_REST'].items()}) for k, i in (('out', 'DO'), ('in', 'DI'))}}
+    o['terms'] = {k: pts(d['terms'][k]) for k in ('RT_IVU', 'IVOL_EXP', 'IVOL_IMP')}
+
+    # goods, in millions of euros; flow 1 is imports and 2 is exports
+    M = lambda v: None if v is None else round(v / 1e6)  # noqa: E731
+    tot, mon, org = d['cx_total'], d['cx_totalm'], d['origin']
+    to = max(set(mon['WORLD/TOTAL/1']) & set(mon['WORLD/TOTAL/2']))
+    years = sorted(y for y in tot['WORLD/TOTAL/2'] if y in tot['WORLD/TOTAL/1'])
+    months = sorted(m for m in mon['WORLD/TOTAL/2'] if m <= to)
+    o.update(to=to[:7], years=[y[:4] for y in years], months=[m[:7] for m in months], customs=[[M(mon[f'WORLD/TOTAL/{f}'].get(m)) for m in months] for f in '21'])
+    # by country: the Federal Statistical Office's figures, in thousands of euros, with imports under the country that made the goods
+    eu = {f: {m: sum(org[n][f].get(m, 0) for n in EU27 if f in org[n]) for m in org['TOTAL'][f]} for f in 'xm'}
+    land = {'WORLD': org['TOTAL'], 'EU': eu, **{ISO.get(n, n): v for n, v in org.items() if n != 'TOTAL' and 'not specified' not in n and 'Stores' not in n}}
+    cm_ = sorted(m for m in org['TOTAL']['x'] if m in org['TOTAL']['m'])
+    cy_ = sorted(y for y in {m[:4] for m in cm_} if sum(m[:4] == y for m in cm_) == 12)
+    K = lambda v: None if v is None else round(v / 1000)  # noqa: E731
+    year = lambda s, y: K(sum(v for m, v in s.items() if m[:4] == y)) if any(m[:4] == y for m in s) else None  # noqa: E731
+    big = sorted((c for c in land if c not in ('WORLD', 'EU')), key=lambda c: -sum(sum(land[c].get(f, {}).get(m, 0) for m in cm_[-12:]) for f in 'xm'))[:40]
+    keep = ['WORLD', 'EU', *big, *(c for c in ('Russian Federation', 'Ukraine') if c not in big)]
+    show = [m for m in cm_ if m >= '2015']
+    o.update(cto=cm_[-1][:7], cyears=cy_, cmonths=[m[:7] for m in show], names={c: {'WORLD': 'All partners', 'EU': 'European Union'}.get(c) or next((NICE.get(n, n) for n, i in ISO.items() if i == c), NICE.get(c, c)) for c in keep})
+    o['annual'] = {c: [[year(land[c].get(f, {}), y) for y in cy_] for f in 'xm'] for c in keep}
+    o['monthly'] = {c: [[K(land[c].get(f, {}).get(m, 0)) for m in show] for f in 'xm'] for c in keep}
+    o['chapters'] = {f'{k:02d}': v for k, v in CHAPTER.items()}
+    hs, hm, m24 = d['cx_hs'], d['cx_hsm'], months[-24:]
+    o['hs'] = {c: [[M(hs.get(f'WORLD/{c}/{f}', {}).get(y)) for y in years] for f in '21'] for c in o['chapters'] if f'WORLD/{c}/2' in hs}
+    # sums over twelve months, only where every month is there
+    twelve = lambda s, ms: M(sum(s[m] for m in ms)) if all(m in s for m in ms) else None  # noqa: E731
+    o['hs12'] = {c: [twelve(hm.get(f'WORLD/{c}/{f}', {}), ms) for ms in (m24[12:], m24[:12]) for f in '21'] for c in o['hs']}
+    car = d['cx_cars']
+    cy = sorted(y for y in car['WORLD/8703/2'] if y >= '2017')  # cars by engine are counted the present way since 2017
+    o['cars'] = {'years': [y[:4] for y in cy], 'engine': {p: {e: [[M(sum(car.get(f'{p}/{c}/{f}', {}).get(y) or 0 for c in cs)) for y in cy] for f in '21'] for e, cs in ENGINE.items()} for p in ('WORLD', 'CN', 'US')},
+                 'total': {p: [[M(car.get(f'{p}/8703/{f}', {}).get(y)) for y in cy] for f in '21'] for p in ('WORLD', 'CN', 'US')}}
+    cm = d['cx_carsm']
+    o['cars']['monthly'] = {f'{p}/{k}': [[M(cm.get(f'{p}/{c}/{f}', {}).get(m)) for m in months] for f in '21'] for p in ('WORLD', 'CN', 'US') for k, c in (('cars', '8703'), ('electric', '870380'), ('batteries', '8507'))}
+    by, ym = d['cx_carsby'], sorted(d['cx_carsby']['US/8703/2'])
+    top = sorted({k.split('/')[0] for k in by if len(k.split('/')[0]) == 2 and k[0] != 'Q'}, key=lambda c: -sum(by.get(f'{c}/8703/{f}', {}).get(ym[-1]) or 0 for f in '12'))[:20]
+    o['cars']['by'] = {'years': [y[:4] for y in ym], 'names': {c: name(c) for c in top}, 'rows': {c: [[M(by.get(f'{c}/{p}/{f}', {}).get(y) or 0) for y in ym] for p in ('8703', '870380') for f in '21'] for c in top}}
+    rel = d['cx_rely']
+    ry = sorted(rel['WORLD/8507/1'])
+    o['rely'] = {'years': [y[:4] for y in ry], 'rows': {n: {p: [M(rel.get(f'{p}/{c}/1', {}).get(y)) for y in ry] for p in ('WORLD', 'CN')} for c, n in RELY.items()}}
+    o['fuel'] = {k: [[M(d['cx_fuel'].get(f'WORLD/{c}/{f}', {}).get(m)) for m in months] for f in '21'] for k, c in (('all', '27'), ('coal', '2701'), ('crude', '2709'), ('products', '2710'), ('power', '2716'))}
+
+    def suppliers(t, n, k=1000):  # the largest suppliers over the period, and the rest
+        T = t['TOTAL']
+        real = {c: v for c, v in t.items() if len(c) == 2 and c not in ('EA', 'EU') and any(v.values())}
+        big = sorted(real, key=lambda c: -max((v or 0) / T[y] for y, v in real[c].items() if T.get(y)))[:n]
+        # a month whose published total is smaller than its own parts is an error in the source, and is left out
+        days = sorted(y for y, v in T.items() if v and sum(r.get(y) or 0 for r in real.values()) <= v * 1.02)
+        rows = {name(c): [round((real[c].get(y) or 0) / k, 3) for y in days] for c in big}
+        rows['All others and not stated'] = [round(T[y] / k - sum(r[i] for r in rows.values()), 3) for i, y in enumerate(days)]
+        return {'days': days, 'rows': rows, 'total': [round(T[y] / k, 3) for y in days]}
+    o['supply'] = {k: suppliers(d[k], n) for k, n in (('gas', 6), ('gasm', 7), ('oil', 7), ('oilm', 7), ('coal', 6))}
+    detail = {}
+    for k in d:
+        if k.startswith('cx_by'):
+            for key, v in d[k].items():
+                p, c, f = key.split('/')
+                detail.setdefault(p, {}).setdefault(c, [None, None])[0 if f == '2' else 1] = v
+    dy = sorted({y for v in detail.values() for p in v.values() for f in p if f for y in f})
+    small = {'generated': at, 'years': [y[:4] for y in dy], 'names': {p: name(p) for p in detail}, 'total': {p: [[M(tot.get(f'{p}/TOTAL/{f}', {}).get(y)) for y in dy] for f in '21'] for p in detail}, 'by': {p: {c: [[M((f or {}).get(y) or 0) for y in dy] for f in v] for c, v in sorted(t.items()) if max((x or 0) for f in v for x in (f or {0: 0}).values()) >= 2e7} for p, t in detail.items()}}
+    return {'generated': at, 'read': raw['at'], **o}, small
+
+
 if __name__ == '__main__':
+    for n, v in zip(('de_trade.json', 'de_trade_by.json'), trade(C.now_utc().isoformat(timespec='minutes'))):
+        C.write_json(n, v)
     C.write_json('de_public.json', public(C.now_utc().isoformat(timespec='minutes')))
     C.write_json('de_states.json', states(C.now_utc().isoformat(timespec='minutes')))
     out = build(C.now_utc().isoformat(timespec='minutes'))

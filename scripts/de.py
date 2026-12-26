@@ -33,11 +33,11 @@ def day(p):
     return (p + '-01-01')[:10] if len(p) == 4 else p + '-01'
 
 
-def euro(ds, geo='DE', since='2000', **f):
+def euro(ds, geo='DE', since='2000', base=None, **f):
     """{(codes of every dimension with more than one value): {date: value}} from one Eurostat table"""
-    q = [('format', 'JSON'), ('lang', 'EN'), ('sinceTimePeriod', since)] + [('geo', g) for g in ([geo] if isinstance(geo, str) else geo)]
+    q = [('format', 'JSON'), ('lang', 'EN'), ('sinceTimePeriod', since)] + [('geo', g) for g in ([geo] if isinstance(geo, str) else geo or [])]
     q += [(k, v) for k, vs in f.items() for v in (vs if isinstance(vs, (list, tuple)) else [vs])]
-    o = json.loads(C.http_get(EURO + ds + '?' + urllib.parse.urlencode(q), headers=PLAIN, timeout=90))
+    o = json.loads(C.http_get((base or EURO) + ds + '?' + urllib.parse.urlencode(q), headers=PLAIN, timeout=110))
     ids, size = o['id'], o['size']
     codes = [sorted(o['dimension'][i]['category']['index'], key=o['dimension'][i]['category']['index'].get) for i in ids]
     out = {}
@@ -281,8 +281,124 @@ def f_public():
     return out
 
 
+
+COMEXT = 'https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/'  # customs figures by country and product
+PARTNERS = 'NL US FR PL CN IT AT CH GB BE CZ ES HU TR SE DK RO SK JP KR RU NO IE IN MX UA FI PT TW VN BR ZA'.split()
+EU27 = ['France', 'Netherlands', 'Italy', 'Ireland', 'Denmark', 'Greece', 'Portugal', 'Spain', 'Sweden', 'Finland', 'Austria', 'Malta', 'Estonia', 'Latvia', 'Lithuania', 'Poland', 'Czechia', 'Slovakia', 'Hungary', 'Romania', 'Bulgaria', 'Slovenia', 'Croatia', 'Cyprus', 'Belgium', 'Luxembourg']  # the others, without Germany
+CHAPTERS = [f'{i:02d}' for i in range(1, 100) if i != 77]
+ENGINES = ['870321', '870322', '870323', '870324', '870331', '870332', '870333', '870340', '870350', '870360', '870370', '870380']
+RELY = ['8471', '8517', '8507', '8541', '8542', '2846', '2941', '8112', '2504', '8504', '9403', '8703']  # goods whose main supplier matters
+
+
+def customs(products, since, freq='A', partner=None, flow=('1', '2')):
+    """{(partner, product, flow): {date: euros}}, always with all three codes in the key"""
+    f = dict(freq=freq, reporter='DE', product=list(products), flow=list(flow), indicators='VALUE_IN_EUROS')
+    if partner:
+        f['partner'] = partner
+    r = euro('DS-045409', geo=None, since=since, base=COMEXT, **f)
+    one = [None if not partner else partner[0] if len(partner) == 1 else '', products[0] if len(products) == 1 else '', flow[0] if len(flow) == 1 else '']
+    out = {}
+    for key, v in r.items():
+        key = list(key)
+        out[tuple(x if x else key.pop(0) for x in one)] = v
+    return out
+
+
+def f_trade():
+    """Balance of payments, wealth abroad, and goods trade by country and product"""
+    old, path = {}, os.path.join(OUT, 'trade.json')
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            old = json.load(f)['data']
+    S1, bal = dict(currency='MIO_EUR', sector10='S1', sectpart='S1', partner='WRL_REST'), ['CA', 'G', 'S', 'IN1', 'IN2', 'KA', 'G2', 'D1', 'D4P__D__F', 'D4P__P__F', 'D4P__O__F']
+    fa = ['FA', 'FA__D__F', 'FA__P__F', 'FA__F__F7', 'FA__O__F', 'EO']
+    T = {
+        'bal': lambda: euro('bop_c6_q', since='1999', stk_flow='BAL', bop_item=bal, **S1), 'fin': lambda: euro('bop_c6_q', since='1999', stk_flow='NET', bop_item=fa, **S1),
+        'income': lambda: euro('bop_c6_q', since='1999', stk_flow=['CRE', 'DEB'], bop_item=['IN1', 'S'], **S1),
+        'wealth': lambda: euro('bop_iip6_q', since='1999', freq='Q', stk_flow=['A_LE', 'L_LE', 'N_LE'], bop_item=['FA', 'FA__D__F', 'FA__P__F', 'FA__F__F7', 'FA__O__F'], **S1),
+        # the reserves are filed under the central bank
+        'reserves': lambda: euro('bop_iip6_q', since='1999', freq='Q', stk_flow='A_LE', bop_item=['FA__R__F', 'FA__R__F11'], **{**S1, 'sector10': 'S121'}),
+        'resflow': lambda: {('FA__R__F',): next(iter(euro('bop_c6_q', since='1999', stk_flow='ASS', bop_item='FA__R__F', **{**S1, 'sector10': 'S121'}).values()))},
+        'services': lambda: euro('bop_its6_det', currency='MIO_EUR', partner='WRL_REST', since='2010', stk_flow=['CRE', 'DEB'], bop_item=['S', 'SA', 'SB', 'SC', 'SD', 'SE', 'SF', 'SG', 'SH', 'SI', 'SJ', 'SK', 'SL']),
+        'invest': lambda: euro('bop_fdi6_geo', currency='MIO_EUR', since='2013', indic_bp='STOCKS'),
+        'terms': lambda: euro('ext_lt_intertrd', partner='WORLD', sitc06='TOTAL', indic_et=['RT_IVU', 'IVOL_EXP', 'IVOL_IMP', 'MIO_EXP_VAL', 'MIO_IMP_VAL']),
+        'gas': lambda: euro('nrg_ti_gas', since='2010', siec='G3000', unit='MIO_M3'), 'gasm': lambda: euro('nrg_ti_gasm', since='2019-01', siec='G3000', unit='MIO_M3'),
+        'oil': lambda: euro('nrg_ti_oil', since='2010', siec='O4100_TOT', unit='THS_T'), 'oilm': lambda: euro('nrg_ti_oilm', since='2019-01', siec='O4100_TOT', unit='THS_T'),
+        'coal': lambda: euro('nrg_ti_sff', since='2010', siec='C0100', unit='THS_T'),
+    }
+    year = C.now_utc().year
+    try:
+        stamp = json.loads(C.http_get(COMEXT + 'DS-045409?freq=A&reporter=DE&partner=US&product=87&flow=2&indicators=VALUE_IN_EUROS&time=' + str(year - 2), headers=PLAIN, timeout=60))['updated']
+    except Exception as e:
+        stamp = None
+        FAILED.append('customs')
+        print(f'FAILED trade customs release date: {type(e).__name__}: {str(e)[:110]}')
+    CX = {
+        'cx_total': lambda: customs(['TOTAL'], '2002'), 'cx_totalm': lambda: customs(['TOTAL'], '2015-01', 'M', ['WORLD']),
+        'cx_hs': lambda: customs(CHAPTERS, '2002', partner=['WORLD']), 'cx_hsm': lambda: customs(CHAPTERS, f'{year - 3}-01', 'M', ['WORLD']),
+        'cx_cars': lambda: customs(['8703', '8708', '8507', *ENGINES], '2015', partner=['WORLD', 'CN', 'US']), 'cx_carsm': lambda: customs(['8703', '870380', '8507'], '2015-01', 'M', ['WORLD', 'CN', 'US']),
+        'cx_carsby': lambda: customs(['8703', '870380'], '2015'), 'cx_rely': lambda: customs(RELY, '2010', partner=['WORLD', 'CN', 'US', 'TW'], flow=('1',)),
+        'cx_fuel': lambda: customs(['27', '2701', '2709', '2710', '2716'], '2015-01', 'M', ['WORLD']),
+    }
+    for i in range(0, 20, 4):  # what is traded with each of the largest partners; these are the slowest, so four countries at a time
+        CX[f'cx_by{i // 4}'] = lambda p=PARTNERS[i:i + 4]: customs(CHAPTERS, '2015', partner=p)
+    # the customs database changes once a month: nothing is downloaded again until it does
+    if stamp and (stamp != old.get('stamp') or any(k not in old for k in CX)):
+        T.update(CX)
+    out, bad = {}, []
+
+    def go(k):
+        try:
+            return k, {'/'.join(key): v for key, v in T[k]().items()}
+        except Exception as e:
+            bad.append(k)
+            FAILED.append(k)
+            print(f'FAILED trade {k}: {type(e).__name__}: {str(e)[:110]}')
+            return k, None
+    with cf.ThreadPoolExecutor(5) as ex:
+        out = {k: v for k, v in ex.map(go, T) if v}
+    if stamp and not any(k.startswith('cx_') for k in bad):
+        out['stamp'] = stamp
+    try:
+        q = {'format': 'JSON', 'freq': 'A', 'reporter': 'DE', 'product': 'TOTAL', 'flow': '2', 'indicators': 'VALUE_IN_EUROS', 'time': str(year - 2)}
+        out['names'] = json.loads(C.http_get(COMEXT + 'DS-045409?' + urllib.parse.urlencode(q), headers=PLAIN, timeout=60))['dimension']['partner']['category']['label']
+    except Exception as e:
+        print(f'names kept from last time: {type(e).__name__}')
+    try:  # goods trade by country from the Federal Statistical Office, through DBnomics. Imports are under the country that made the goods;
+        # Eurostat's customs data put anything landed in a Dutch or Belgian port under the Netherlands or Belgium
+        q = {'limit': 1000, 'observations': 1, 'dimensions': '{"ind":["WERTA","WERTE"]}'}
+        r = json.loads(C.http_get('https://api.db.nomics.world/v22/series/DESTATIS/51000BM002?' + urllib.parse.urlencode(q), headers=PLAIN, timeout=90))
+        lab, by = dict(r['dataset']['dimensions_values_labels']['STLAH']), {}
+        for s in r['series']['docs']:
+            c, _, i = s['series_code'].split('.')
+            by.setdefault(lab[c].split(' (')[0], {})['x' if i == 'WERTA' else 'm'] = {day(p): v for p, v in zip(s['period'], s['value']) if isinstance(v, (int, float))}
+        if len(by) < 200 or r['series']['num_found'] > 1000:
+            raise ValueError(f'{len(by)} countries')
+        every = {f: {} for f in 'xm'}
+        for v in by.values():
+            for f in v:
+                for t, n in v[f].items():
+                    every[f][t] = every[f].get(t, 0) + n
+        big = sorted(by, key=lambda n: -sum(sum(list(by[n].get(f, {}).values())[-24:]) for f in 'xm'))[:60]
+        out['origin'] = {'TOTAL': every, **{n: by[n] for n in {*big, *EU27, 'Russian Federation', 'Ukraine'}}}
+    except Exception as e:
+        FAILED.append('origin')
+        print(f'FAILED trade by country of origin: {type(e).__name__}: {str(e)[:110]}')
+    m = {}
+    for k in ('CA', 'G', 'S', 'IN1', 'IN2'):  # the Bundesbank has these by month
+        try:
+            rows = csv.DictReader(io.StringIO(C.http_get(f'{BUBA}BBFBOPV/M.N.DE.W1.S1.S1.T.B.{k}._Z._Z._Z.EUR._T._X.N.ALL?format=sdmx_csv&lang=en&startPeriod=2000-01', headers=PLAIN, timeout=60).decode('utf-8-sig')))
+            m[k] = {day(r['TIME_PERIOD']): float(r['OBS_VALUE']) for r in rows if r['OBS_VALUE']}
+        except Exception as e:
+            FAILED.append('bopm' + k)
+            print(f'FAILED trade monthly {k}: {type(e).__name__}: {str(e)[:110]}')
+    if len(m) == 5:
+        out['month'] = m
+    return out
+
+
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')
