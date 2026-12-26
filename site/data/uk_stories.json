@@ -2012,6 +2012,151 @@
     }
    ],
    "sources": "Borrowing and debt: Office for National Statistics, public sector net borrowing and debt. Forecasts: Office for Budget Responsibility, and the Treasury for March 2010, thirty-five in all. The misses are calculated here as borrowing now on record less borrowing as forecast, averaged where two forecasts were made in a year. Definitions have changed since the older forecasts, which accounts for some of the gap. Financial years run from April to March and are drawn at their middle."
+  },
+  {
+   "kind": "case",
+   "id": "mortgage-time-bomb",
+   "tab": "uk-banking",
+   "kicker": "UK · Banking",
+   "title": "The mortgage time bomb that ticked and didn't go off",
+   "dek": "In 2021 a British homebuyer could borrow for two years at {v:MORT2@2021-10|pct1}. A year later the same loan cost {v:MORT2@2022-10|pct1}. The newspapers predicted ruin, and not without reason. Banks went on to lose £{v:LOSTHOME@2023-07|num0} million on home loans in 2023, out of £{v:MORTOWED@2023-10|num0} billion. They lost more than that on credit cards every month.",
+   "from": "2006-01",
+   "to": "2026-10",
+   "stats": [
+    {
+     "value": "{v:MORT2@2021-10|pct2} to {v:MORT2@2022-10|pct2}",
+     "label": "rate on a new two-year fixed mortgage, October 2021 and October 2022"
+    },
+    {
+     "value": "£{v:MORTBILL@2021-12|num0} to £{v:MORTBILL@2026-10|num0} billion",
+     "label": "a year's interest on all home loans, December 2021 and October 2026 (calculated)"
+    },
+    {
+     "value": "£{v:LOSTHOME@2025-07|num0} million",
+     "label": "home loans written off by banks in 2025"
+    },
+    {
+     "value": "£{v:LOSTHOME@2009-07|num0} million",
+     "label": "the same in 2009"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A very cheap loan",
+     "body": [
+      "Hardly any country borrows for a house the way that Britain does. An American fixes the rate for thirty years. A Briton fixes it for two or five and then finds out. For ten years after the banking crisis this was a pleasant surprise every time.",
+      "By the end of 2021 the average rate on all the country's mortgages was {v:RMORT@2021-12|pct1}. People owed £{v:MORTOWED@2021-12|num0} billion and paid about £{v:MORTBILL@2021-12|num0} billion a year in interest on it. In 2008 they had owed a good deal less and paid more than twice as much."
+     ]
+    },
+    {
+     "title": "The fuse",
+     "body": [
+      "In the autumn of 2022, between a rising Bank Rate and a budget that frightened everybody, the price of a new two-year loan reached {v:MORT2@2022-10|pct1}. The Office for National Statistics counted 1.4 million households whose fixed rates would run out in 2023, most of them on less than 2%. The phrase was mortgage time bomb, and it was used by nearly everyone.",
+      "It is a fair description of how it works. When rates rise in Britain nothing happens to most people at first. Then a letter comes. The average rate on all loans has crept up by less than a point a year, long after the rate on new ones jumped."
+     ],
+     "chart": {
+      "title": "New loans and old ones",
+      "from": "2006-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "MORT2",
+        "name": "New two-year fixed rate",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "RMORT",
+        "name": "Average on all home loans",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-09",
+        "label": "The budget"
+       }
+      ],
+      "caption": "Orange jumps in weeks. Blue took three years to catch up, and by then orange was off again.",
+      "link": [
+       "#uk-banking?s=rates",
+       "UK banking: what banks charge and pay"
+      ]
+     }
+    },
+    {
+     "title": "Nothing happens",
+     "body": [
+      "And then nothing went off. Banks wrote off £{v:LOSTHOME@2022-07|num0} million of home loans in 2022, £{v:LOSTHOME@2023-07|num0} million in 2023 and £{v:LOSTHOME@2024-07|num0} million in 2024. In 2009 it had been £{v:LOSTHOME@2009-07|num0} million, on a smaller pile. In 2009, 48,900 homes were repossessed, and in 1991 there were 75,500. In the third quarter of 2026 it was about 1,150 owner-occupied homes, and the number of loans in arrears had been falling for two and a half years.",
+      "People complained, spent less on other things and paid."
+     ],
+     "chart": {
+      "title": "What the banks gave up as lost",
+      "from": "2000-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "LOSTHOME",
+        "name": "Home loans, £ million a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "LOSTCARD",
+        "name": "Credit cards",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-09",
+        "label": "Lehman"
+       }
+      ],
+      "caption": "People owe about twenty times as much on their homes as on their cards. The losses are the other way about.",
+      "link": [
+       "#uk-banking",
+       "UK banking"
+      ]
+     }
+    },
+    {
+     "title": "Why not",
+     "body": [
+      "The main reason is jobs. People stop paying the mortgage when they lose their income, and unemployment stayed between {min:UNRATE@2022-06..2024-12|pct1} and {max:UNRATE@2022-06..2024-12|pct1} from the summer of 2022 to the end of 2024. In 2009 it had been close to 8%. It has crept up since, to {v:UNRATE@2026-06|pct1} in the middle of 2026, which bears watching.",
+      "The second is a dull rule from 2014. Before lending to anybody, banks had to check that the borrower could still pay at about three points above the lender's usual rate, which typically meant 6% or 7%. For years this seemed pointless, since nobody paid anything of the kind. Then new loans went to 6%. The Bank of England had withdrawn the rule in August 2022, a few weeks before it would have looked clever.",
+      "The third is patience. In the summer of 2023 the big lenders agreed with the government to let people stretch the loan or pay only the interest for six months. Banks remember 1991, when they took back the houses and then had to sell them."
+     ],
+     "quote": "A bank does not want your house. It wants you to go on wanting it."
+    },
+    {
+     "title": "Still ticking",
+     "body": [
+      "It would be wrong to say that it did no harm. The country's interest bill has more than doubled, to about £{v:MORTBILL@2026-10|num0} billion a year, and that money would have been spent on something else. Those who rent paid as well when their landlords' loans ran out, and nobody counts them in these figures.",
+      "It isn't over either. In October 2026 a new two-year loan was back up at {v:MORT2@2026-10|pct1}. In November the Bank of England expected 6.5 million homeowners to pay more by the end of 2029, as their present deals run out. The bomb turns out to be a slow leak. The house is still standing, and everyone in it is a bit colder."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "People stop paying when they can't",
+     "body": "The authors study Americans who defaulted, and ask whether it was because the house was worth less than the loan or because something had gone wrong in their lives. In 70% of cases it was only the second, and in another 24% it was both. Walking away by choice is rare.",
+     "cite": "Ganong and Noel (2023), *Why Do Borrowers Default on Mortgages?*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "The squeeze shows in the shops",
+     "body": "When interest rates move, it is households with a mortgage who change what they spend, in Britain and America alike. People who own outright hardly notice. Families with a mortgage own a house and very little cash, so there is nothing to draw on.",
+     "cite": "Cloyne, Ferreira and Surico (2020), *Monetary Policy when Households have Debt: New Evidence on the Transmission Mechanism*, Review of Economic Studies."
+    },
+    {
+     "title": "Safety has a price",
+     "body": "In 2014 the Bank of England also limited how many very large loans a lender could make. The authors find that house prices then rose more slowly in the places most affected, and that fewer poorer borrowers defaulted there after the referendum. But it was also the poorer borrowers who found it harder to get a loan.",
+     "cite": "Peydró, Rodriguez-Tous, Tripathy and Uluc (2024), *Macroprudential Policy, Mortgage Cycles and Distributional Effects: Evidence from the UK*, Review of Financial Studies."
+    }
+   ],
+   "sources": "Rates, loans and write-offs: Bank of England. The new two-year rate is for borrowers with a 25% deposit. The interest bill is calculated here as home loans owed times the average rate, and leaves out repayments of the loan itself. Write-offs are for UK banks and building societies, in the money of the time. Unemployment: Office for National Statistics. Repossessions and arrears are figures of the lenders' trade bodies as published or reported in the press; those for 2026 are for owner-occupiers only."
   }
  ]
 }

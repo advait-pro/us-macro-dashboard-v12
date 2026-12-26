@@ -122,6 +122,28 @@ def build(offline=False):
         series[sid], meta[sid] = [[d, v] for d, v in sorted(by.items())], {'t': f'{title}, by financial year', 'u': 'million tonnes', 's': 'Reserve Bank of India'}
     series['OILSHARE'] = [[d, round(v / (v + home[d]) * 100, 2)] for d, v in sorted(abroad.items()) if d in home]
     meta['OILSHARE'] = {'t': "Imports, share of India's crude oil (calculated)", 'u': '%', 's': 'Reserve Bank of India'}
+    # work: the government's yearly survey (a year to June until 2021-22, then the calendar year) and its quarterly one for towns
+    PLFS = 'Periodic Labour Force Survey, Ministry of Statistics and Programme Implementation'
+    jobs = states['work']
+    for c in ('IN', 'BR', 'HP', 'KL', 'DL', 'JH', 'OD'):
+        series[f'WOMEN_{c}'] = [[d, v] for d, v in sorted(jobs['fpart'][c].items()) if v is not None]
+        meta[f'WOMEN_{c}'] = {'t': f"Women aged 15 and over working or looking for work, {states['names'][c]}", 'u': '%', 's': PLFS}
+    series['MEN_IN'], meta['MEN_IN'] = [[d, v] for d, v in sorted(jobs['mpart']['IN'].items())], {'t': 'Men aged 15 and over working or looking for work, India', 'u': '%', 's': PLFS}
+    series['WOMENTOWN'], meta['WOMENTOWN'] = [[d, v] for d, v in S['PARTQF']], {'t': 'Women aged 15 and over working or looking for work, towns and cities, by the past week', 'u': '%', 's': PLFS}
+    series['SALARY'], meta['SALARY'] = [[d, v] for d, v in sorted(jobs['wage']['IN'].items())], {'t': 'Average earnings of people with a regular job', 'u': '₹ a month', 's': PLFS}
+    # the two kinds of pay in the prices of the newest survey year, each year set against the average price level of its own twelve months
+    def level(d):
+        y = int(d[:4])
+        months = [f'{y}-{m:02d}-01' for m in range(7, 13)] + [f'{y + 1}-{m:02d}-01' for m in range(1, 7)] if d.endswith('12-31') else [f'{y}-{m:02d}-01' for m in range(1, 13)]
+        got = [index[m] for m in months if m in index]
+        return sum(got) / len(got)
+    index = dict(map(tuple, S['CPI']))
+    for k, sid, title in (('wage', 'SALARYR', 'Average monthly earnings of people with a regular job'), ('daily', 'CASUALR', 'Average daily pay of casual labourers')):
+        paid = {d: v for d, v in sorted(jobs[k]['IN'].items()) if v is not None}
+        now = level(max(paid))
+        series[sid], meta[sid] = [[d, round(v * now / level(d), 1)] for d, v in paid.items()], {'t': f'{title}, after inflation (calculated, in the prices of the newest year)', 'u': '₹', 's': PLFS}
+        first = series[sid][0][1]
+        series[f'{sid}X'], meta[f'{sid}X'] = [[d, round(v / first * 100, 2)] for d, v in series[sid]], {'t': f'{title}, after inflation, 2017-18 = 100 (calculated)', 'u': 'index', 's': PLFS}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):

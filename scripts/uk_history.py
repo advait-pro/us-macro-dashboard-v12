@@ -166,6 +166,15 @@ def build(offline=False):
             if fy in by and fy in borrowed:
                 miss.setdefault(fy, []).append(borrowed[fy] - by[fy])
         add(sid, line({y: sum(v) / len(v) for y, v in miss.items()}), f"Borrowing above what was forecast {'a year' if ahead == 1 else 'four years'} before (calculated)", '£ billion', f'{ONS}; {OBR}')
+    # home loans: how much is owed, what the interest comes to in a year, and what the banks gave up as lost
+    owed, rate = dict(map(tuple, bank['LMORT'])), dict(map(tuple, bank['RMORT']))
+    add('MORTOWED', [[d, round(v / 1000, 2)] for d, v in sorted(owed.items())], 'Home loans owed', '£ billion', BOE)
+    add('MORTBILL', [[d, round(v * rate[d] / 100000, 2)] for d, v in sorted(owed.items()) if d in rate], 'Interest on all home loans at the average rate of the month (calculated)', '£ billion a year', BOE)
+    for sid, new, title in (('WMORT', 'LOSTHOME', 'home loans'), ('WCARD', 'LOSTCARD', 'credit cards'), ('WOTHER', 'LOSTOTHER', 'other loans to people')):
+        by = {}
+        for d, v in bank[sid]:
+            by.setdefault(d[:4], []).append(v)
+        add(new, [[f'{y}-07-01', round(sum(v))] for y, v in sorted(by.items()) if len(v) == 4], f'Loans written off by banks in the year, {title} (added up)', '£ million', BOE)
     for sid, title in GAS.items():
         pts = [[d, round(v / 1000, 4)] for d, v in og['series'][sid] if v is not None]
         add(sid, pts, title, 'TWh a month', DES)

@@ -1973,6 +1973,182 @@
     }
    ],
    "sources": "Crude oil produced and imported: Reserve Bank of India, by financial year, in whole millions of tonnes. The share is imports over imports and output together. The government's own measure, which allows for fuel that is sold abroad, was 77% to 78% at the time of the pledge and is now close to 89%, so it has moved the same way. The price of a barrel is worked out from the value and weight of imports. Monthly import bill: Ministry of Commerce, crude and products together. Discoveries, the pledge and events are from official statements and press reports."
+  },
+  {
+   "kind": "case",
+   "id": "women-at-work-india",
+   "tab": "in-demographics",
+   "kicker": "India · Demographics",
+   "title": "Millions of Indian women went to work. It is less clear who is paying them",
+   "dek": "In 2017-18 {v:WOMEN_IN@2017-12-31|pct0} of Indian women had work or wanted it, one of the lowest figures in the world. In 2025 it was {v:WOMEN_IN@2025-07|pct0}. If that is what it looks like, it is among the largest changes in how people live anywhere this century. The argument is about whether it is.",
+   "from": "2017-07",
+   "to": "2026-09",
+   "stats": [
+    {
+     "value": "{v:WOMEN_IN@2017-12-31|pct0} to {v:WOMEN_IN@2025-07|pct0}",
+     "label": "women with work or looking for it, 2017-18 and 2025"
+    },
+    {
+     "value": "{v:MEN_IN@2017-12-31|pct0} to {v:MEN_IN@2025-07|pct0}",
+     "label": "men, same years"
+    },
+    {
+     "value": "{v:WOMEN_BR@2017-12-31|pct0} to {v:WOMEN_BR@2025-07|pct0}",
+     "label": "women in Bihar"
+    },
+    {
+     "value": "{pch:SALARYR@2017-12-31..2025-07|spct0}",
+     "label": "average salary in a regular job after inflation, same years, men and women (calculated)"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The puzzle before",
+     "body": [
+      "For a long time the puzzle was the opposite one. India was growing fast, girls were staying at school, families were getting smaller, and women were giving up work. Everywhere else those things had gone with more women in jobs. By 2017-18 fewer than one woman in four counted as having a job or looking for one.",
+      "Scholars blamed many things. Machines had taken over the field work, and there were not many factories to go to instead. Husbands were earning a little more, and in much of the country a wife who stays at home is a sign that the family can afford it."
+     ]
+    },
+    {
+     "title": "The turn",
+     "body": [
+      "Then it went into reverse. The figure was {v:WOMEN_IN@2019-12-31|pct0} in 2019-20 and {v:WOMEN_IN@2023-07|pct0} in 2023, and it has stayed near there. For men hardly anything changed. Roughly speaking, one more Indian woman in every six had joined the labour force inside eight years.",
+      "It didn't happen in the offices of Bengaluru. In towns and cities the share went from {v:WOMENTOWN@2018-04|pct0} to {v:WOMENTOWN@2026-07|pct0}, on a slightly narrower measure. The rest of the rise was in the villages."
+     ],
+     "chart": {
+      "title": "Women at work, or looking",
+      "from": "2017-07",
+      "to": "2026-09",
+      "series": [
+       {
+        "id": "WOMEN_IN",
+        "name": "All India, share of women aged 15 and over",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "WOMENTOWN",
+        "name": "Towns and cities",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Lockdown"
+       }
+      ],
+      "caption": "The country moves a long way and the towns only a little. So it is mostly a story about villages.",
+      "link": [
+       "#in-demographics?s=income",
+       "India: income and work"
+      ]
+     }
+    },
+    {
+     "title": "What sort of work",
+     "body": [
+      "Ask what they are doing and the answer is mostly farming, mostly for their own family. In 2025, 64% of working women were classed as self-employed. That covers a woman with a tailoring business. It also covers a woman who feeds her husband's buffalo and is paid in milk. In 2017-18 about 9% of women were down as helping in a family business without pay. By 2023-24 it was nearly 20%.",
+      "There are two ways to read this. In the gloomy one, families lost money in the pandemic, the men came home from the cities, and the women were sent out to the fields. In the other one nothing happened in the fields at all. The women had been feeding the buffalo all along, and the survey got better at asking."
+     ],
+     "quote": "If a woman works all day and nobody writes it down, is she in the labour force?"
+    },
+    {
+     "title": "From one state to the next",
+     "body": [
+      "The state figures don't settle it, but they are remarkable. In Jharkhand the share went from {v:WOMEN_JH@2017-12-31|pct0} to {v:WOMEN_JH@2025-07|pct0} and in Odisha from {v:WOMEN_OD@2017-12-31|pct0} to {v:WOMEN_OD@2025-07|pct0}. In Bihar it was {v:WOMEN_BR@2017-12-31|pct0}, which can't have been true of a state full of small farms, and is now {v:WOMEN_BR@2025-07|pct0}.",
+      "Delhi is one of the richest cities in the country, with some of the best colleges and a metro. There it was {v:WOMEN_DL@2017-12-31|pct0} and is {v:WOMEN_DL@2025-07|pct0}. That is the figure that ought to worry people."
+     ],
+     "chart": {
+      "title": "Four states",
+      "from": "2017-07",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "WOMEN_HP",
+        "name": "Himachal Pradesh, share of women",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "WOMEN_JH",
+        "name": "Jharkhand",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "WOMEN_BR",
+        "name": "Bihar",
+        "fmt": "pct0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "WOMEN_DL",
+        "name": "Delhi",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [],
+      "caption": "Poor states rise steeply. The hills have always been different. The capital goes up and down and ends about where it began.",
+      "link": [
+       "#in-states",
+       "India: states"
+      ]
+     }
+    },
+    {
+     "title": "Follow the money",
+     "body": [
+      "If employers had been fighting over all these new workers, pay would show it. For labourers hired by the day it does, a little. Their pay has gone up by {pch:CASUALR@2017-12-31..2025-07|pct0} more than prices since 2017-18. For people with a salary, men and women together, the average buys {pch:SALARYR@2017-12-31..2025-07|pct0a} less than it did.",
+      "So the likeliest answer is a bit of everything. Some of it is better counting and some is hardship. Some of it is real, because millions of village women now have a bank account, a gas ring in place of a wood fire, and a tap nearer than the well, and all of those give back hours. Whether the hours turn into wages is the next question. So far most of them have turned into more farming."
+     ],
+     "chart": {
+      "title": "What the work pays, after inflation",
+      "from": "2017-07",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "CASUALRX",
+        "name": "A day's casual labour, 2017-18 = 100",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "SALARYRX",
+        "name": "A regular job",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [],
+      "caption": "A labourer's day buys a quarter more than it did. A month's salary buys slightly less.",
+      "link": [
+       "#in-demographics?s=income",
+       "India: income and work"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "School first, then home",
+     "body": "Why did married women in villages leave work in the years before? The authors find that schooling explains much of it, for the women and for their husbands. An educated mother is worth more at home, chiefly to the children, than the jobs on offer would have paid her.",
+     "cite": "Afridi, Dinkelman and Mahajan (2018), *Why Are Fewer Married Women Joining the Work Force in Rural India? A Decomposition Analysis over Two Decades*, Journal of Population Economics."
+    },
+    {
+     "title": "Or were they pushed?",
+     "body": "Others looked at the same women every few months. They went in and out of work many times, and not because of weddings or babies. That looks less like a decision to stay at home and more like a shortage of jobs. The two papers don't agree, and both may be right about somebody.",
+     "cite": "Deshpande and Singh (2021), *Dropping Out, Being Pushed Out or Can't Get In? Decoding Declining Labour Force Participation of Indian Women*, IZA Discussion Paper 14639."
+    },
+    {
+     "title": "Whose account it goes into",
+     "body": "In an experiment in Madhya Pradesh, some women had their wages from public works paid into an account of their own and not their husband's, and were shown how to use it. They went on to work more, for private employers too. Three years later they also thought differently about whether women should.",
+     "cite": "Field, Pande, Rigol, Schaner and Troyer Moore (2021), *On Her Own Account: How Strengthening Women's Financial Control Impacts Labor Supply and Gender Norms*, American Economic Review."
+    }
+   ],
+   "sources": "Periodic Labour Force Survey, Ministry of Statistics. The yearly figures count anybody who worked for a fair part of the past year, and run from July to June until 2021-22 and by calendar year after that. The survey was redesigned in January 2025, so the last point is not strictly comparable with the ones before. The figures for towns are quarterly and count work in the past week. Pay after inflation is calculated here with the consumer price index and is before tax. The share of women who are self-employed is from the ministry's press note, and the share who help without pay from published summaries of the survey."
   }
  ]
 }
