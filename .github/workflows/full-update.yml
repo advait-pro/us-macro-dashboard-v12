@@ -64,6 +64,7 @@ jobs:
             for i in 1 2 3 4; do git pull --rebase -X ours origin main && git push && exit 0; sleep $((i * 5)); done
             exit 1
           fi
+          python scripts/keep_newer.py origin/main   # the Release watch may have saved newer figures while this ran
           git add archive site/data
           if git diff --cached --quiet; then echo "No changes"; else git commit -m "Data update $(date -u +%Y-%m-%d)" && { ok=0; for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && { ok=1; break; }; sleep $((i * 5)); done; [ "$ok" = 1 ]; }; fi
       - name: Publish the site

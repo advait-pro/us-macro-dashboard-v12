@@ -18,6 +18,7 @@ import time
 from zoneinfo import ZoneInfo
 
 import common as C
+import keep_newer
 
 UTC = dt.timezone.utc
 NY, LON, BER, IND, PAR = (ZoneInfo(z) for z in ('America/New_York', 'Europe/London', 'Europe/Berlin', 'Asia/Kolkata', 'Europe/Paris'))
@@ -25,7 +26,7 @@ OUT = os.path.join(C.ROOT, 'site', 'data', 'releases.json')
 KEEP = os.path.join(C.ROOT, 'archive', 'release_calendars.json')  # the last good copy of each calendar
 LOG = os.path.join(C.ROOT, 'archive', 'release_log.csv')
 UA = {'User-Agent': 'us-macro-dashboard research bot admin@example.org'}
-TRIES = (1, 5, 12, 25, 45, 90)  # minutes after the release: many sources take a while to pass a figure on
+TRIES = (1, 5, 12, 25, 45, 90, 120, 180, 300)  # minutes after the release: FRED can take two hours to pass a figure on
 MON, TUE, WED, THU, FRI = range(5)
 
 # ---- the timetable ----
@@ -304,6 +305,23 @@ def work(d):
     return d.weekday() < 5
 
 
+def uk_holidays(y):
+    """Bank holidays in England: a fixed day that falls on a weekend moves to the next free working day"""
+    a, b, c = y % 19, y // 100, y % 100  # Easter Sunday, by the usual calendar rule
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    k = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    m = (a + 11 * h + 22 * k) // 451
+    easter = dt.date(y, (h + k - 7 * m + 114) // 31, (h + k - 7 * m + 114) % 31 + 1)
+    may, june, sept = dt.date(y, 5, 1), dt.date(y, 6, 1), dt.date(y, 9, 1)
+    out = {easter - dt.timedelta(2), easter + dt.timedelta(1), may + dt.timedelta(-may.weekday() % 7),
+           june - dt.timedelta(june.weekday() or 7), sept - dt.timedelta(sept.weekday() or 7), roll(dt.date(y, 1, 1))}
+    for d in (dt.date(y, 12, 25), dt.date(y, 12, 26)):
+        while not work(d) or d in out:
+            d += dt.timedelta(1)
+        out.add(d)
+    return out
+
+
 def roll(d):
     while not work(d):
         d += dt.timedelta(1)
@@ -365,6 +383,8 @@ def times(entry, cal, a, b):
     ds = by_rule(how, a.date() - dt.timedelta(1), b.date() + dt.timedelta(1))
     if tz is NY and k in ('work', 'week'):
         ds = [holiday(d, cal, how) for d in ds]
+    if tz is LON and k == 'work':
+        ds = [d for d in ds if d not in uk_holidays(d.year)]
     return sorted({t for t in (at(d, hhmm, tz) for d in ds if d and (d.month, d.day) not in ((1, 1), (12, 25))) if a <= t <= b}), 'rule'
 
 
@@ -426,38 +446,63 @@ def bare(x):  # a file's figures, without the note of when it was read
     return [bare(v) for v in x] if isinstance(x, list) else x
 
 
+def settled(x, month):
+    """A monthly file's figures without the month still running: its average moves with every live price"""
+    if isinstance(x, dict):
+        return {k: settled(v, month) for k, v in x.items()}
+    if isinstance(x, list) and x and isinstance(x[-1], list) and x[-1] and str(x[-1][0])[:7] == month:
+        return x[:-1]
+    return x
+
+
 def sh(*a, **k):
     return subprocess.run(a, cwd=C.ROOT, text=True, **k)
 
 
 def changed():
-    """The data files whose figures differ from the ones already published"""
+    """The data files whose figures differ from the ones already published: none if only a live price has moved"""
     names = sh('git', 'diff', '--name-only', '--', 'site/data', capture_output=True).stdout.split()
-    out = []
+    out, real, month = [], False, f'{C.now_utc():%Y-%m}'
     for n in names:
         if os.path.basename(n) in ('live.json', 'status.json', 'releases.json') or not n.endswith('.json'):
             continue
         old = sh('git', 'show', f'HEAD:{n}', capture_output=True).stdout
         with open(os.path.join(C.ROOT, n), encoding='utf-8') as f:
             try:
-                if bare(json.loads(old)) != bare(json.load(f)):
+                a, b = bare(json.loads(old)), bare(json.load(f))
+                if a != b:
                     out.append(os.path.relpath(n, 'site/data'))
+                    real = real or not n.endswith('history.json') or settled(a, month) != settled(b, month)
             except ValueError:
                 print('not valid, left out:', n)
                 sh('git', 'checkout', '-q', 'HEAD', '--', n)
-    return out
+    return out if real else []
+
+
+def news(files):
+    """The series with new figures, so that the log says what came in and not only what was being looked for"""
+    ids = set()
+    for n in files:
+        old = json.loads(sh('git', 'show', f'HEAD:site/data/{n}', capture_output=True).stdout or '{}')
+        with open(os.path.join(C.ROOT, 'site', 'data', n), encoding='utf-8') as f:
+            a, b = ((x.get('series') if isinstance(x, dict) else None) or {} for x in (old, json.load(f)))
+        if isinstance(a, dict) and isinstance(b, dict) and not n.endswith('history.json'):
+            ids |= {k for k in b if a.get(k) != b[k]}
+    return sorted(ids)
 
 
 def publish(files, hits):
-    now = C.now_utc()
+    now, ids = C.now_utc(), news(files)
     new = not os.path.exists(LOG)
     with open(LOG, 'a', encoding='utf-8') as f:  # how soon after each release the site had it
         if new:
-            f.write('saved,release,released,minutes_after,files\n')
+            f.write('saved,release,released,minutes_after,files,series\n')
         for n, t in sorted({(n, t) for n, t, _, _ in hits}):
-            f.write(f'{now:%Y-%m-%dT%H:%MZ},"{n}",{t:%Y-%m-%dT%H:%MZ},{round((now - t).total_seconds() / 60)},{" ".join(files)}\n')
+            f.write(f'{now:%Y-%m-%dT%H:%MZ},"{n}",{t:%Y-%m-%dT%H:%MZ},{round((now - t).total_seconds() / 60)},{" ".join(files)},{" ".join(ids[:40])}\n')
+    if sh('git', 'fetch', '-q', 'origin', 'main').returncode == 0:
+        keep_newer.bring_in('origin/main')
     sh('git', 'add', 'archive', 'site/data', check=True)
-    sh('git', 'commit', '-q', '-m', 'New data: ' + '; '.join(sorted({n for n, _, _, _ in hits}))[:180], check=True)
+    sh('git', 'commit', '-q', '-m', 'New data: ' + (', '.join(ids[:8]) + (f' and {len(ids) - 8} more' if len(ids) > 8 else '') + ', in the look for ' if ids else '') + '; '.join(sorted({n for n, _, _, _ in hits}))[:140], check=True)
     for i in range(4):
         if sh('git', 'pull', '-q', '--rebase', '-X', 'theirs', 'origin', 'main').returncode == 0 and sh('git', 'push', '-q', 'origin', 'HEAD:main').returncode == 0:
             break
