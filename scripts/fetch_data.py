@@ -1175,6 +1175,7 @@ SOURCES = [
     ('India money, trade and states', 'Reserve Bank of India: Bulletin, Handbook of Statistics on the Indian Economy, Handbook of Statistics on Indian States and policy statements, for interest rates, bank credit, money, payments, reserves, the balance of payments, goods trade by partner and product, crops, state finances and state accounts', 'https://www.rbi.org.in'),
     ('India government accounts', 'Controller General of Accounts, monthly accounts of the central government; Comptroller and Auditor General of India, monthly accounts of the states; Union Budget figures through the Reserve Bank', 'https://cga.nic.in'),
     ('India markets and comparisons', 'National Stock Exchange and BSE indexes and the rupee from Yahoo Finance (unofficial); 10-year yield, short rates, house prices and confidence from the OECD; population and life expectancy from the United Nations through the World Bank', 'https://finance.yahoo.com'),
+    ('India share options', 'Securities and Exchange Board of India: SEBI Bulletin, trends in the equity derivatives segment at the National Stock Exchange and BSE', 'https://www.sebi.gov.in'),
     ('India banks, funds and vehicles', 'Reserve Bank of India: Bulletin tables on banks and commercial credit, Handbook tables on bank balance sheets, bad loans and mutual funds, the Report on Trend and Progress of Banking for non-bank lenders, and auction results for bills and bonds. Vehicle registrations are from VAHAN, the register of the Ministry of Road Transport and Highways, through the India Data Portal of the Indian School of Business. State outlines: MapSVG, CC BY 4.0', 'https://www.rbi.org.in'),
     ('India energy, travel and firms', 'Open Government Data platform of India (data.gov.in): fuel use, refining, crude output and oil trade from the Ministry of Petroleum; renewable power from the Central Electricity Authority; rail freight; tolls and road safety from the Ministry of Road Transport; airline passengers; tourism; foreign direct investment and startups from the Department for Promotion of Industry; small firms from the Ministry of MSME; and goods and services tax by state', 'https://www.data.gov.in'),
     ('Stock studies', 'Country risk premiums: Aswath Damodaran, NYU Stern School of Business, his yearly files since 2000. Long-run stock returns: Hendrik Bessembinder, Arizona State University, the data published with his papers', 'https://pages.stern.nyu.edu/~adamodar/'),
@@ -1405,6 +1406,8 @@ def main():
             india_energy.build(a.offline)
             import india_oilgas
             india_oilgas.build(a.offline)
+            import india_options
+            india_options.build(a.offline)
             import india_history
             india_history.build(a.offline)
             C.log('India', 'in.json', 'partial' if bad else 'ok', f"{len(o['series'])} series; refreshed {', '.join(done) or 'nothing'}" + (f"; failed: {', '.join(map(str, bad))[:120]}" if bad else ''))

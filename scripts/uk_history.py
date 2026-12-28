@@ -145,6 +145,10 @@ def build(offline=False):
     america = [p for p in C.read_json('history.json')['series']['SPX'] if p[0] >= '2000-01']
     for sid, pts, name, src in (('IDX100', shares['FTSE100'], 'FTSE 100', 'FTSE Russell, via Yahoo Finance'), ('IDX250', shares['FTSE250'], 'FTSE 250, the middling companies', 'FTSE Russell, via Yahoo Finance'), ('IDXSPX', america, 'S&P 500, in dollars', 'S&P Dow Jones Indices, via Yahoo Finance')):
         add(sid, [[d, round(v / pts[0][1] * 100, 2)] for d, v in pts], f'{name}, January 2000 = 100 (calculated)', 'index', src)
+    since = '2021-09-01'  # the FTSE 250's last peak before interest rates rose
+    for sid, k, name in (('BIG21', 'FTSE100', 'FTSE 100'), ('MID21', 'FTSE250', 'FTSE 250')):
+        at = dict(map(tuple, shares[k]))[since]
+        add(sid, [[d, round(v / at * 100, 2)] for d, v in shares[k] if d >= '2019'], f'{name}, September 2021 = 100 (calculated)', 'index', 'FTSE Russell, via Yahoo Finance')
     # the parts of inflation, and where prices would be had they kept to the 2% target since July 2021
     for sid, new, title in (('FOODY', 'FOODP', 'Food and soft drink prices, change over a year'), ('ENERGYY', 'ENERGYP', 'Household energy prices, change over a year'), ('SERVY', 'SERVP', 'Prices of services, change over a year')):
         add(new, [[d, v] for d, v in uk['series'][sid] if v is not None], title, '%', ONS)

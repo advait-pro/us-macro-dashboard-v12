@@ -3,6 +3,8 @@ Writes site/data/in_history.json from in.json, in_banks.json, in_profit.json and
 
 Values by day become monthly averages, as in history.py. Money in rupees is in trillions (one trillion is one lakh crore); money in dollars is in
 billions. Rates that the Reserve Bank sets are listed on the days they changed."""
+import json
+import os
 import datetime as dt
 
 import common as C
@@ -186,6 +188,12 @@ def build(offline=False):
     meta['UPIAVG'] = {'t': 'Average payment by UPI (calculated)', 'u': '₹', 's': RBI}
     series['DEBITV'] = [[d, round(v / 1000, 4)] for d, v in S['DEBITV'] if v is not None]
     meta['DEBITV'] = {'t': 'Paid with debit cards, a month', 'u': '₹ trillion', 's': RBI}
+    # what buyers paid for share options, on both exchanges; read by india_options.py
+    path = os.path.join(C.ARCH, 'in', 'options.json')
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            series['OPTPAID'] = [[f'{m}-01', round(sum(v) / 1e5, 3)] for m, v in json.load(f)['months'].items()]
+        meta['OPTPAID'] = {'t': 'Premium turnover of share options, a month, both exchanges (added up)', 'u': '₹ trillion', 's': 'Securities and Exchange Board of India'}
     npa, roa = C.read_json('in_banks.json')['npa'], C.read_json('in_profit.json')['returns']['roa']
     for sid, o, title in (('NPA', npa['all'], 'Bad loans, share of all bank loans'), ('NPAPUB', npa['public'], 'Bad loans, share of loans, government-owned banks'), ('NPAPRIV', npa['private'], 'Bad loans, share of loans, private banks'),
                           ('ROA', roa['all'], 'Bank profit, share of assets'), ('ROAPUB', roa['public'], 'Bank profit, share of assets, government-owned banks'), ('ROAPRIV', roa['private'], 'Bank profit, share of assets, private banks')):

@@ -3182,6 +3182,158 @@
     }
    ],
    "sources": "Reserves (weekly), mortgage approvals and M4: Bank of England. The rest is from reports of the National Audit Office, the House of Commons Library, academic studies of the rescue and the press of the time."
+  },
+  {
+   "kind": "case",
+   "id": "ten-thousand-2026",
+   "tab": "uk-markets",
+   "kicker": "UK · Market overview",
+   "title": "The FTSE 100 reached ten thousand and Britain hardly looked up",
+   "dek": "On 5 January 2026 the FTSE 100 closed above 10,000 for the first time. Between September 2021 and November 2026 it rose by {pch:BIG21@2021-09..2026-11|pct0}. The FTSE 250, where the more British companies are, went up by {pch:MID21@2021-09..2026-11|pct0} in the same time, and a good many of its members were bought and taken away.",
+   "from": "2019-01",
+   "to": "2026-11",
+   "stats": [
+    {
+     "value": "{pch:BIG21@2021-09..2026-11|spct0}",
+     "label": "FTSE 100, September 2021 to November 2026, before inflation and dividends"
+    },
+    {
+     "value": "{pch:MID21@2021-09..2026-11|spct0}",
+     "label": "FTSE 250, the same"
+    },
+    {
+     "value": "{pch:CPILEVEL@2021-09..2026-11|spct0}",
+     "label": "consumer prices, the same"
+    },
+    {
+     "value": "{v:MID21@2023-10|num0}",
+     "label": "FTSE 250 in October 2023, with September 2021 as 100"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Two hundred and fifty also-rans",
+     "body": [
+      "The FTSE 100 is the hundred largest companies on the London stock exchange. The FTSE 250 is the next two hundred and fifty. The evening news gives the first one, and people suppose that it says something about Britain.",
+      "It says rather little. Its companies make about two-thirds of their sales abroad. They dig copper in Chile, sell pills to Americans and lend money in Hong Kong. The smaller ones build houses in Leicester and run pubs, and more than half of what they sell is sold at home."
+     ]
+    },
+    {
+     "title": "The parting",
+     "body": [
+      "Until 2021 the smaller companies had been the better investment for most of twenty years. Then inflation came, and interest rates went from 0.1% to 5.25%. That is hard on people with mortgages, and so on housebuilders, shops and restaurants. By October 2023 the FTSE 250 had lost {pch:MID21@2021-09..2023-10|pct0a}.",
+      "The large companies sat through it. Banks do better when rates are high. Miners and oil companies like inflation, since they are where it comes from. After Russia invaded Ukraine governments remembered that they needed shells, and arms makers had the best years since the last ones."
+     ],
+     "chart": {
+      "title": "Large and middling",
+      "from": "2019-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "BIG21",
+        "name": "FTSE 100, September 2021 = 100",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "MID21",
+        "name": "FTSE 250",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
+       },
+       {
+        "at": "2021-12",
+        "label": "Rates rise"
+       },
+       {
+        "at": "2026-01",
+        "label": "10,000"
+       }
+      ],
+      "caption": "The same country and the same stock exchange. They part company at the end of 2021 and have not met since.",
+      "link": [
+       "#uk-markets",
+       "UK market overview"
+      ]
+     }
+    },
+    {
+     "title": "Ten thousand",
+     "body": [
+      "It is only a number, and it means that some multiplication begun in 1984 with 1,000 has reached 10,000. But newspapers like it, and in 2026 it kept going. In November the index averaged {v:FTSE100@2026-11|num0}.",
+      "Part of the reason was dullness. For years London had been laughed at for having no technology companies. In 2026 investors began to worry that they owned too many of them, and looked for something that would still be there afterwards. London had soap, tobacco, gold and Shell. It had been unfashionable for so long that it had come round again, like a corduroy jacket."
+     ],
+     "quote": "The London market has been cheap for years. In the end somebody noticed, and bought it."
+    },
+    {
+     "title": "Taken away",
+     "body": [
+      "A cheap company is a bargain for anybody who wants to own all of it. Takeovers have removed about 166 companies from the London market since 2023. By one broker's count nearly two-thirds of the bidders came from abroad. Schroders, which has managed money in London since 1804, was bought by an American firm for £9.9 billion in 2026.",
+      "Few new ones arrive. There were about 2,400 companies on the exchange in 2015 and about 1,500 in the spring of 2026. The government has let newly listed companies off the tax on share dealing for three years, which is kind, although it is a tax on buying the shares and not on wanting to be there."
+     ]
+    },
+    {
+     "title": "Does it matter",
+     "body": [
+      "Rather less than the City says. A company that is bought still has its factory and its staff, and the shareholders were paid. People in Britain can buy shares in any country from a telephone, and mostly do. An index is not a national team.",
+      "But a company that wants to grow has to get money from somebody, and it is easier to get it from people who have heard of it. If the middling ones are sold as soon as they are any good, the head office goes, with the lawyers and accountants who lived off it. And after inflation the FTSE 250 is still worth a good deal less than in 2021. That is the index of what is going on in Britain. It isn't on the news."
+     ],
+     "chart": {
+      "title": "What it is worth",
+      "from": "2019-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "CPILEVEL",
+        "name": "Consumer prices, July 2021 = 100",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "MID21",
+        "name": "FTSE 250, September 2021 = 100",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-12",
+        "label": "Rates rise"
+       }
+      ],
+      "caption": "Orange has only just got back to where it was. Blue is what it would have had to do to stand still.",
+      "link": [
+       "#uk-markets",
+       "UK market overview"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A growing country isn't a rising market",
+     "body": "Over the whole twentieth century the countries whose economies grew fastest per person did not have the best shares. If anything it was the reverse. The growth goes to customers and workers, and to new companies that the old shareholders don't own.",
+     "cite": "Ritter (2005), *Economic Growth and Equity Returns*, Pacific-Basin Finance Journal."
+    },
+    {
+     "title": "America lost its companies first",
+     "body": "In 2012 the United States had 14% fewer listed companies than in 1975. More had left, mostly by being bought, and fewer had come. Others have answered that when a listed company buys one the business is still on the market, which closes much of the gap. In London the buyer is often somewhere else.",
+     "cite": "Doidge, Karolyi and Stulz (2017), *The U.S. Listing Gap*, Journal of Financial Economics."
+    },
+    {
+     "title": "People used to stay at home",
+     "body": "Around 1990 investors in America, Japan and Britain kept nearly all their shares in their own country. The authors found that nothing much prevented them from doing otherwise. They just thought that their own would do better. The British have since got over it.",
+     "cite": "French and Poterba (1991), *Investor Diversification and International Equity Markets*, American Economic Review."
+    }
+   ],
+   "sources": "FTSE 100 and FTSE 250: FTSE Russell, via Yahoo Finance, monthly averages without dividends, set to 100 in September 2021 here. Consumer prices: Office for National Statistics. Where companies make their sales is from FTSE Russell. The numbers of companies, takeovers and bidders are from press reports of 2026, and different people count them differently."
   }
  ]
 }

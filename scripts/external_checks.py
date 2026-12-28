@@ -1168,6 +1168,16 @@ def india():
             series('India', name, Y[k], N[line], 'statistics ministry, national accounts', 1, 0.02, '₹bn', n=3, rel=True)
     yield household_wealth
 
+    def options():
+        with open(os.path.join(C.ARCH, 'in', 'options.json'), encoding='utf-8') as f:
+            D = json.load(f)
+        by = {}
+        for m, v in D['months'].items():
+            y = int(m[:4]) - (m[5:] < '04')
+            by.setdefault(f'{y}-{(y + 1) % 100:02d}', []).append(sum(v) / 1e5)
+        series('India', 'Premium on share options, months added up', {y: sum(v) for y, v in by.items() if len(v) == 12}, {y: sum(v) / 1e5 for y, v in D['years'].items()}, 'SEBI Bulletin, its printed year', 2, 0.002, '₹trn', n=3, rel=True)
+    yield options
+
     def sector_growth():
         G, out, tot = u['gva'], {}, {}
         W, y1 = G['weight'], max(G['weight']['TOTAL'])

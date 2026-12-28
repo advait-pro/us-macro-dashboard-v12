@@ -3114,6 +3114,142 @@
     }
    ],
    "sources": "Payments and cash: Reserve Bank of India. The average payment is calculated here. The figures by month begin in November 2019. The charge, its delay, the cost and the shares of the apps are from the National Payments Corporation of India, answers in parliament and press reports up to December 2026, and this story isn't over."
+  },
+  {
+   "kind": "case",
+   "id": "options-losses",
+   "tab": "in-markets",
+   "kicker": "India · Market overview",
+   "title": "Nine out of ten lose, and there is a queue to get in",
+   "dek": "India has the busiest market in share options in the world. In the year to March 2026 nearly nine million people traded in them. The regulator went through their accounts and found that 87.7% had lost money, and this was the best result for years.",
+   "from": "2020-01",
+   "to": "2026-11",
+   "stats": [
+    {
+     "value": "87.7%",
+     "label": "of individual traders lost money in 2025-26"
+    },
+    {
+     "value": "₹3.85 trillion",
+     "label": "lost by individuals between them in the five years to March 2026"
+    },
+    {
+     "value": "₹{v:OPTPAID@2026-11|num1} trillion",
+     "label": "of options changed hands in November 2026, at the price paid (added up)"
+    },
+    {
+     "value": "{min:VIX@2020-01..2026-11|num0}",
+     "label": "the India VIX in {mind:VIX@2020-01..2026-11}, the lowest month since 2020: options were cheap"
+    }
+   ],
+   "sections": [
+    {
+     "title": "What is for sale",
+     "body": [
+      "An option is a bet with good manners. For a small sum you buy the right to gain if the Nifty goes above some level by a certain day. If it doesn't, you lose the small sum. Most of the time it doesn't.",
+      "It was invented to let people insure what they own. An option that lasts for three months can do that. But the Indian exchanges found that what people liked was one which ran out this week, and then one that ran out today. In 2024-25 about 70% of the trade in index options was in ones that expired the same day. Nobody insures a house until teatime."
+     ]
+    },
+    {
+     "title": "The customers",
+     "body": [
+      "They arrived with the pandemic and with telephones. There were 10.6 million of them in 2024-25. In the next year 43% were under thirty, and about three-quarters said that they earned less than ₹500,000 a year. Two-thirds lived outside the thirty largest cities.",
+      "In the three years to March 2024 93% of them lost. In 2024-25 individuals lost ₹1.1 trillion after costs, and the year after it was ₹0.9 trillion. The average was ₹117,000 a head, which for most of them is several months' pay. The young did worse than the old, and the poor worse than the rich."
+     ],
+     "chart": {
+      "title": "The price of a flutter",
+      "from": "2020-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "VIX",
+        "name": "India VIX",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Lockdown"
+       },
+       {
+        "at": "2024-05",
+        "label": "Election"
+       }
+      ],
+      "caption": "This measures how dear options are. When nothing much happens they are cheap, and cheap ones sell best. The spikes are the few times when it would have been useful to own some.",
+      "link": [
+       "#in-markets",
+       "India market overview"
+      ]
+     }
+    },
+    {
+     "title": "The house",
+     "body": [
+      "What somebody loses on an option somebody else has won. In 2025-26 dealing firms trading for themselves made about ₹440 billion before costs, and foreign funds ₹140 billion. Nearly all of it, 99%, was made by firms that use computers to trade. The individuals were using their thumbs.",
+      "In July 2025 the regulator accused an American firm, Jane Street, of pushing an index about on days when options ran out, and froze ₹48 billion. The firm says that it did nothing wrong and that this was ordinary trading. In December 2026 a tribunal told the regulator to hand over more of its evidence. It hasn't been decided."
+     ],
+     "quote": "It is the only casino in the world where the regulator publishes the odds every year, and business is good."
+    },
+    {
+     "title": "Making it dearer",
+     "body": [
+      "The regulator doesn't want to forbid it. In November 2024 it raised the size of the smallest contract to at least twice what it had been, and allowed each exchange only one index with options that run out every week. The government raised the tax on selling them, in October 2024 and again in April 2026.",
+      "It worked, a bit. The number of people fell by 18% in a year. New ones stopped arriving so fast. But those who stayed went on as before, and the average loss went up. And the trade itself recovered. In April 2025 options worth ₹{v:OPTPAID@2025-04|num1} trillion changed hands. In November 2026 it was ₹{v:OPTPAID@2026-11|num1} trillion."
+     ],
+     "chart": {
+      "title": "What was paid",
+      "from": "2025-04",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "OPTPAID",
+        "name": "Options bought and sold, ₹ trillion a month",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2026-04",
+        "label": "Tax raised"
+       }
+      ],
+      "caption": "This is the price of the options each time they change hands, on both exchanges. It is highest in March 2026, just before the tax went up. It drops in August, and by November it is nearly back.",
+      "link": [
+       "#in-markets",
+       "India market overview"
+      ]
+     }
+    },
+    {
+     "title": "Why they come back",
+     "body": [
+      "Everybody knows the figures. They have to click past them to open an account. But one in eight did make money, and each of them has a telephone and has told people about it. The other seven have not mentioned it.",
+      "It also doesn't feel like losing. It feels like nearly winning, on a Tuesday, by a few points. More than four in ten of those who traded in 2024-25 weren't there the next year. The market has managed so far because there was always a new lot, and this is the first year for a long time in which there wasn't."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A whole country's losses can be measured",
+     "body": "Taiwan gave economists every trade by every investor. As a group, individuals did worse by 3.8 percentage points a year because of their trading, which came to 2.2% of the national income. Almost all of it came from trades in which they were the ones in a hurry.",
+     "cite": "Barber, Lee, Liu and Odean (2009), *Just How Much Do Individual Investors Lose by Trading?*, Review of Financial Studies."
+    },
+    {
+     "title": "A few are really good at it",
+     "body": "Among people in Taiwan who bought and sold on the same day, a small number made money year after year, even after costs. The rest supplied it. So it is possible to win at this, and that is the trouble with telling people that they can't.",
+     "cite": "Barber, Lee, Liu and Odean (2014), *The Cross-Section of Speculator Skill: Evidence from Day Trading*, Journal of Financial Markets."
+    },
+    {
+     "title": "It is a lottery with charts",
+     "body": "In America the people who like cheap, jumpy shares are much the same people who buy lottery tickets, and they buy more of both when times are bad. The poorer ones put more of their money into it and lose more by it.",
+     "cite": "Kumar (2009), *Who Gambles in the Stock Market?*, Journal of Finance."
+    }
+   ],
+   "sources": "Who traded, who lost and who won: Securities and Exchange Board of India, study of August 2026 on the two years to March 2026, and its earlier study of the three years to March 2024. Individuals' losses are after costs and others' gains before them. What was paid for options: SEBI Bulletin, both exchanges added up here; the monthly tables begin in April 2025. India VIX: National Stock Exchange, via Yahoo Finance, monthly averages. The case against Jane Street is from court reports up to December 2026."
   }
  ]
 }
