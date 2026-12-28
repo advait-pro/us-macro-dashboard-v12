@@ -19979,3 +19979,9 @@ time,kind,name,status,note
 2026-12-26T23:59:01+00:00,Oil & gas,crude imports by origin,ok,"2 months read, 129 held"
 2026-12-26T23:59:08+00:00,Timetable,releases.json,ok,"90 releases; 56 from official calendars; no date yet: Existing home sales, Consumer sentiment"
 2026-12-27T00:02:54+00:00,Checks,external_checks,ok,"  [ok     ] Checks    external_checks        497 compared, 0 outside tolerance, 0 not run"
+2026-12-28T10:31:32+00:00,India,bank profit,ok,"15 reports, to 2025-03-31"
+2026-12-28T10:31:32+00:00,India,household wealth,ok,16 quarters to 2026-03-01
+2026-12-28T10:31:32+00:00,India,energy flows,ok,"13 years to 2024-25, asked 2026-12-24"
+2026-12-28T10:31:32+00:00,India,in_oilgas.json,ok,23 refineries to 2026-11; trade by country 2013-2024
+2026-12-28T10:31:32+00:00,India,in_history.json,ok,148 series
+2026-12-28T10:31:32+00:00,India,in.json,ok,265 series; refreshed industry
