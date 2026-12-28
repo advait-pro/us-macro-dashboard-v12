@@ -1372,6 +1372,26 @@ def india():
             series('India', 'People who can read and write', dict(zip(('1981', '1991', '2001', '2011'), SV['literacy']['All India'][3:])), wb('SE.ADT.LITR.ZS', 'IND'), 'UNESCO, via the World Bank, age 15 and over', 1, 5, 'pts', n=4, note='children who can read lift the census rate for age 7 and over')
         yield survey
 
+        def rupee():
+            D = J('in_fx.json')['cur']
+            ids = [k for k in D if k not in ('EUR', 'SAR', 'AED')]  # the ECB publishes no rate for the riyal and the dirham
+            r = get('https://data-api.ecb.europa.eu/service/data/EXR/D.' + '+'.join(['INR', *ids]) + '.EUR.SP00.A?lastNObservations=30&format=csvdata', timeout=40)
+            E = {}
+            for x in csv.DictReader(io.StringIO(r.decode())):
+                if x['OBS_VALUE']:
+                    E.setdefault(x['CURRENCY'], {})[x['TIME_PERIOD']] = float(x['OBS_VALUE'])
+            worst = {}
+            for k in ['EUR', *ids]:
+                ours = dict(map(tuple, D[k]['day']))
+                theirs = {d: v / (E[k][d] if k != 'EUR' else 1) * D[k]['unit'] for d, v in E['INR'].items() if k == 'EUR' or d in E.get(k, {})}
+                days = sorted(set(ours) & set(theirs))[-20:]
+                if days:
+                    worst[k] = max(abs(ours[d] / theirs[d] - 1) * 100 for d in days)
+            k = max(worst, key=worst.get)
+            add('India', f'Rupee against {len(worst)} currencies, largest gap ({k})', worst[k], 0, 'European Central Bank, 2.15 p.m. in Frankfurt', 1, 2, '%', 'last 20 days', note='the two are set some two to three hours apart')
+            series('India', 'Dollar in rupees, monthly average', dict(map(tuple, D['USD']['month'])), S['USDM'], 'Reserve Bank of India', 1, 0.01, '₹', n=300, rel=True)
+        yield rupee
+
         def owed():
             O, M, G, B = SV['owed'], SV['money'], SV['general'], SV['banked']
             series('India', 'External debt, types add up', {y: sum(O[k][y] for k in ('multi', 'bi', 'imf', 'credit', 'firms', 'nri', 'rupee', 'short')) for y in O['credit']}, O['all'], 'total of the same table', 3, 0.001, '$bn', True, n=15)

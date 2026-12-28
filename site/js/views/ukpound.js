@@ -8,19 +8,19 @@ import { treemap, heatKey } from '../treemap.js';
 import { pct } from './ukeconomy.js';
 
 const BOE = 'Bank of England', BIS = 'Bank for International Settlements', DAY = 864e5, P1 = pct(1);
-const T = (p) => p.map(([d, v]) => [Date.parse(d), v]);
-const sg = (v, d = Math.abs(v) >= 100 ? 0 : 1) => { const x = Math.abs(v).toFixed(d); return `${+x === 0 ? '' : v > 0 ? '+' : '−'}${x}%`; };
+export const T = (p) => p.map(([d, v]) => [Date.parse(d), v]);
+export const sg = (v, d = Math.abs(v) >= 100 ? 0 : 1) => { const x = Math.abs(v).toFixed(d); return `${+x === 0 ? '' : v > 0 ? '+' : '−'}${x}%`; };
 const MANY = { CNY: 'Chinese yuan', NOK: 'Norwegian kroner', DKK: 'Danish kroner', SEK: 'Swedish kronor', PLN: 'Polish zlotys', JPY: 'Japanese yen', KRW: 'South Korean won', ZAR: 'South African rand', THB: 'Thai baht', CZK: 'Czech koruny', TRY: 'Turkish lira', EUR: 'euros', HUF: 'Hungarian forints' };
 const many = (c) => MANY[c.id] || `${c.name}s`;
 // how much a pound buys, to four figures or so
 const buys = (v) => (v >= 1000 ? fmt.num(v, 0) : v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(2) : v.toFixed(3));
-const HZ = [['d1', '1 day'], ['w1', '1 week'], ['m1', '1 month'], ['m3', '3 months'], ['y1', '1 year'], ['y5', '5 years'], ['y10', '10 years']];
-const CAP = { d1: 1, w1: 2, m1: 4, m3: 6, y1: 12, y5: 25, y10: 40 };
-const WORD = { d1: 'one day', w1: 'one week', m1: 'one month', m3: 'three months', y1: 'one year', y5: 'five years', y10: 'ten years' };
-const back = (t, k) => { const d = new Date(t); if (k === 'm1') d.setUTCMonth(d.getUTCMonth() - 1); else if (k === 'm3') d.setUTCMonth(d.getUTCMonth() - 3); else d.setUTCFullYear(d.getUTCFullYear() - (k === 'y1' ? 1 : k === 'y5' ? 5 : 10)); return +d; };
+export const HZ = [['d1', '1 day'], ['w1', '1 week'], ['m1', '1 month'], ['m3', '3 months'], ['y1', '1 year'], ['y5', '5 years'], ['y10', '10 years']];
+export const CAP = { d1: 1, w1: 2, m1: 4, m3: 6, y1: 12, y5: 25, y10: 40 };
+export const WORD = { d1: 'one day', w1: 'one week', m1: 'one month', m3: 'three months', y1: 'one year', y5: 'five years', y10: 'ten years' };
+export const back = (t, k) => { const d = new Date(t); if (k === 'm1') d.setUTCMonth(d.getUTCMonth() - 1); else if (k === 'm3') d.setUTCMonth(d.getUTCMonth() - 3); else d.setUTCFullYear(d.getUTCFullYear() - (k === 'y1' ? 1 : k === 'y5' ? 5 : 10)); return +d; };
 
 // change in what a pound buys. Up to a year: day against day. Five and ten years: latest day against that month's average, as daily rates that old are not kept
-function change(c, k) {
+export function change(c, k) {
   const b = last(c.day);
   const a = k === 'd1' ? c.day[c.day.length - 2] : k === 'w1' ? at(c.day, b[0] - 7 * DAY) : k === 'y5' || k === 'y10' ? at(c.month, back(b[0], k)) : at(c.day, back(b[0], k));
   return a ? { v: (b[1] / a[1] - 1) * 100, from: a[0] } : null;
