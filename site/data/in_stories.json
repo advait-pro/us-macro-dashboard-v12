@@ -859,8 +859,8 @@
    "id": "fewer-babies-india",
    "tab": "in-demographics",
    "kicker": "India · Demographics",
-   "title": "India spent fifty years worrying about too many babies, and then there weren't",
-   "dek": "In the 1970s the Indian government was so frightened of its own population that it sterilised men by force. It was cruel, and it turned out to be unnecessary as well. By 2020 Indian women were having about two children each, which is not quite enough to replace their parents. They managed it by themselves.",
+   "title": "India's families got smaller without being told to",
+   "dek": "In 1990 an Indian woman had {v:TFR@1990-07|num1} children on average. In 2024 she had {v:TFR@2024-07|num1}, a little below what keeps a population level. In between, the government gave up its targets and the number went on falling. What brought the number down says a good deal about what governments can and can't decide for people.",
    "from": "1990-01",
    "to": "2025-12",
    "stats": [
@@ -883,17 +883,17 @@
    ],
    "sections": [
     {
-     "title": "The fear",
+     "title": "Eight million operations",
      "body": [
-      "When India became independent its women had about six children each. Medicine had stopped killing the children, and the population was going up by more than a third every fifteen years. Foreign experts wrote books that began with famine. The government agreed with them.",
-      "In 1975 Indira Gandhi suspended democracy, and the following year her government went after the birth rate. Officials were given quotas. Men were sterilised in return for a radio, a plot of land or not being arrested. About eight million people had the operation in one year, more than six million of them men. At the election of 1977 the voters ended the programme and her government together."
+      "At independence Indian women had about six children each. Fewer of those children were dying than before, so the population was growing fast, and many people in India and abroad expected famine. In the emergency of 1975-77, when elections and civil rights were suspended, the government set out to bring births down by quota.",
+      "More than eight million people were sterilised in 1976-77, most of them men. Many were pressed into it by officials who had a number to reach, and it fell hardest on the poor, who had the least power to refuse. A later inquiry recorded 1,774 deaths. The voters removed the government in 1977, and for years afterwards family planning of any kind was distrusted. Judged only by its own aim, the campaign had made the work harder."
      ]
     },
     {
-     "title": "The fall",
+     "title": "The targets went, and the fall went on",
      "body": [
-      "What did the work was slower and duller. Girls went to school. Children stopped dying, so parents no longer had to allow for losing some. Families moved to town, where a child is an expense and not a farmhand. Clinics offered an operation that women could choose, and very many did.",
-      "In 1990 the average was {v:TFR@1990-07|num1} children per woman. It was {v:TFR@2000-07|num1} in 2000, {v:TFR@2010-07|num1} in 2010 and {v:TFR@2020-07|num1} in 2020. The number that keeps a population level is about 2.1, and India went below it around then. Official targets had been dropped in the 1990s, and the line does not even flicker."
+      "In 1990 the average was {v:TFR@1990-07|num1} children per woman. It was {v:TFR@2000-07|num1} in 2000, {v:TFR@2010-07|num1} in 2010 and {v:TFR@2020-07|num1} in 2020. If orders were what moved it, there should be a bend in the 1990s, when national targets were dropped, and births should have picked up. They went on falling. Estimates like these are smoothed, so a small wobble could be hidden, but not a reversal.",
+      "The usual explanation is that several slow changes were working together. Girls stayed longer at school and married later. More children lived, so parents no longer had to allow for losing some. In a town a child costs school fees, where on a farm it had been an extra pair of hands. And clinics offered help that women could choose. None of these is a policy about the size of families. Each changes what a family would choose for itself."
      ],
      "chart": {
       "title": "Children per woman",
@@ -913,7 +913,7 @@
         "label": "Below 2.1"
        }
       ],
-      "caption": "There is no year in which something happened. That is usually how the big things happen.",
+      "caption": "The fall goes on after national targets were dropped in the 1990s. Estimates like these are smoothed, so look at the direction and not at single years.",
       "link": [
        "#in-demographics?s=age",
        "India: age and births"
@@ -921,10 +921,10 @@
      }
     },
     {
-     "title": "Two countries",
+     "title": "The same road at different dates",
      "body": [
-      "An average hides a lot in a country this size. Kerala, which taught its girls to read early, was already at {v:TFR_KL@2003-07|num1} in 2003. Tamil Nadu was at {v:TFR_TN@2003-07|num1}. In the same year Uttar Pradesh was at {v:TFR_UP@2003-07|num1} and Bihar at {v:TFR_BR@2003-07|num1}.",
-      "Twenty years later Bihar is at {v:TFR_BR@2023-07|num1} and Tamil Nadu at {v:TFR_TN@2023-07|num1}, lower than the European average. The poor north supplies the workers and the older south supplies the jobs. Seats in parliament are meant to be shared out by population, so the states that did what they were asked stand to lose influence to those that didn't. They have noticed."
+      "The states make a kind of experiment. Kerala, where girls had long been going to school, was already at {v:TFR_KL@2003-07|num1} in 2003, and Tamil Nadu at {v:TFR_TN@2003-07|num1}. Uttar Pradesh was at {v:TFR_UP@2003-07|num1} and Bihar at {v:TFR_BR@2003-07|num1}, and at the time some people put the difference down to culture.",
+      "Twenty years later Uttar Pradesh was at {v:TFR_UP@2023-07|num1} and Bihar at {v:TFR_BR@2023-07|num1}. States with different languages, religions and governments have been moving the same way, from different starting points. Differences that look like character are often differences in timing. The timing still matters, because money and seats in Parliament are shared out partly by population. That argument has a story of its own."
      ],
      "chart": {
       "title": "North and south",
@@ -957,7 +957,7 @@
        }
       ],
       "notes": [],
-      "caption": "The two upper lines come down much faster than the two lower ones, which had less far to go. The gap has narrowed a lot and is still more than one child.",
+      "caption": "The two upper lines fall by well over a child each. The two lower ones had less far to go. The gap has narrowed and is still more than one child.",
       "link": [
        "#in-demographics?s=age",
        "India: age and births"
@@ -965,12 +965,11 @@
      }
     },
     {
-     "title": "Still growing",
+     "title": "Why the total is still rising",
      "body": [
-      "The population is still going up. It was {v:POP@2025-07|num2} billion in 2025, more than China's. That sounds like a contradiction and it isn't. The large families of the 1990s have grown up and are having small families, and there are a great many of them.",
-      "But the number of births has been falling for more than twenty years. It was {max:BABIES@1990-07..2024-07|num1} million in {maxd:BABIES@1990-07..2024-07|yr} and {v:BABIES@2024-07|num1} million in 2024. The United Nations expects the total to reach about 1.7 billion around 2060 and then to shrink."
+      "The population was {v:POP@2025-07|num2} billion in 2025 and is still growing, although women now have too few children to replace their parents. Both are true because a population has a memory. The large generation born around 2000 is now having its own children. Each couple has fewer, but there are a great many couples.",
+      "The flow turned long before the total will. Births peaked at {max:BABIES@1990-07..2024-07|num1} million in {maxd:BABIES@1990-07..2024-07|yr} and were {v:BABIES@2024-07|num1} million in 2024. The United Nations expects the population to peak at about 1.7 billion around 2060. If so, the peak in people will come some sixty years after the peak in births."
      ],
-     "quote": "A population is like a supertanker. It keeps going for thirty years after you have switched off the engine.",
      "chart": {
       "title": "Fewer children, more grandparents",
       "from": "1990-01",
@@ -995,24 +994,26 @@
        "#in-demographics?s=population",
        "India: population"
       ]
-     }
+     },
+     "quote": "The peak in people will come some sixty years after the peak in births."
     },
     {
-     "title": "The clock",
+     "title": "Old before rich?",
      "body": [
-      "For about a generation a country in this position has a lot of workers with few children and few old people to support. East Asia used that time to get rich. It happens once.",
-      "India is in the middle of it now, with a problem that East Asia did not have. Most of its women do not work for pay. Life expectancy is up from {v:LIFE@1990-07|num0} to {v:LIFE@2024-07|num0}, so the bill for old age is on its way. It is a strange thing to say about a country of nearly one and a half billion, but it hasn't got long."
+      "For a generation or so, a country in this position has many workers with few children and few old people to support. That can speed up growth, as it did in much of East Asia. It isn't automatic. It depends on there being enough work for them, and fewer than half of Indian women are counted as working or looking for work.",
+      "Meanwhile life expectancy has gone from {v:LIFE@1990-07|num0} to {v:LIFE@2024-07|num0}. That is the best news in any of these figures, and it also means pensions and hospitals that have still to be paid for.",
+      "Now some leaders, in India and in other countries, have begun to ask for larger families. The record gives them a fair warning. Governments found that they could not order families to be small, and countries that have tried to pay for larger ones have mostly seen modest results. What moved the number was the choices that people had. That is likely to be true in the other direction as well."
      ]
     }
    ],
    "lessons": [
     {
-     "title": "Soap operas did what officials could not",
+     "title": "Seeing another life",
      "body": "Between 2001 and 2003 cable television reached villages at different times. The authors follow them. Where it arrived, women had fewer children, mostly by waiting longer between them, and were more likely to have a say at home. The women in the soaps lived in cities and had small families.",
      "cite": "Jensen and Oster (2009), *The Power of TV: Cable Television and Women's Status in India*, Quarterly Journal of Economics."
     },
     {
-     "title": "Small families made the missing girls worse",
+     "title": "Smaller families, and fewer girls",
      "body": "Many parents want at least one son. With five children that nearly always happens by itself, and with two it often doesn't. The author finds that smaller families account for about half of the rise in the ratio of boys to girls in India over thirty years.",
      "cite": "Jayachandran (2017), *Fertility Decline and Missing Women*, American Economic Journal: Applied Economics."
     },
@@ -1022,15 +1023,15 @@
      "cite": "Bloom, Canning, Fink and Finlay (2009), *Fertility, Female Labor Force Participation, and the Demographic Dividend*, Journal of Economic Growth."
     }
    ],
-   "sources": "Children per woman, population, ages and life expectancy for India: United Nations World Population Prospects, via the World Bank; the last few years are estimates, because India has not completed a census since 2011. Births in a year are calculated from the birth rate and the population. State figures are from the government's Sample Registration System, via the Reserve Bank of India's Handbook, so they do not match the national line exactly. The figures for the sterilisation campaign of 1976-77 are from published histories."
+   "sources": "Children per woman, population, ages and life expectancy for India: United Nations World Population Prospects, via the World Bank; the last few years are estimates, because India has not completed a census since 2011. Births in a year are calculated from the birth rate and the population. State figures are from the government's Sample Registration System, via the Reserve Bank of India's Handbook, so they do not match the national line exactly. The figures for the sterilisation campaign are those of the Shah Commission, as given to Parliament by the government in 2025."
   },
   {
    "kind": "case",
    "id": "russian-oil-2022",
    "tab": "in-oilgas",
    "kicker": "India · Oil and gas",
-   "title": "India had never cared for Russian oil until nobody else would buy it",
-   "dek": "In 2021 Russia supplied {v:RUSSHARE@2021-07|pct0} of India's crude oil. Two years later it supplied {v:RUSSHARE@2023-07|pct0}, more than any other country. Nothing had changed about the oil. It had been abandoned by its previous owners, and the price reflected that.",
+   "title": "The oil Europe stopped buying went to India, and some of it came back as diesel",
+   "dek": "In 2021 Russia supplied {v:RUSSHARE@2021-07|pct0} of India's crude oil. Two years later, with Russia at war in Ukraine and Europe turning its oil away, it supplied {v:RUSSHARE@2023-07|pct0}. Some called that a betrayal and others called it common sense. Following the barrels shows what sanctions on something the whole world uses can do, and what they can't.",
    "from": "2013-01",
    "to": "2024-12",
    "stats": [
@@ -1053,17 +1054,17 @@
    ],
    "sections": [
     {
-     "title": "An awkward customer",
+     "title": "A buyer goes missing",
      "body": [
-      "India buys nearly nine-tenths of its crude oil from abroad. For decades it bought from the Gulf, which is a few days away by sea. Russian oil came from the Baltic, went the long way round and cost no less when it arrived. In 2021 India took {v:RUSOIL@2021-07|num0} million tonnes of it, out of more than two hundred.",
-      "In February 2022 Russia invaded Ukraine. The European countries that had been buying its oil for half a century began to stop. A tanker of oil that has lost its customer is worth a good deal less than one that hasn't. It still has to go somewhere."
+      "India buys nearly nine-tenths of its crude oil from abroad, and for decades most of it came from the Gulf, a few days away by sea. Russian oil had to travel much further and was no cheaper, so in 2021 India took only {v:RUSOIL@2021-07|num0} million tonnes, out of more than two hundred.",
+      "In February 2022 Russia invaded Ukraine. European countries that had bought its oil for half a century began to stop, to avoid paying for the war. That left a question that no single country could answer. Russia was one of the world's two largest exporters. If its oil disappeared, everybody's price would rise. If it didn't, somebody else would have to buy it."
      ]
     },
     {
-     "title": "The new best friend",
+     "title": "Who should buy it?",
      "body": [
-      "It went to India and China. India bought {v:RUSOIL@2022-07|num0} million tonnes from Russia in 2022, {v:RUSOIL@2023-07|num0} in 2023 and {v:RUSOIL@2024-07|num0} in 2024. Iraq had been the largest seller for years and was left some way behind.",
-      "Everybody else lost a little. The United States lost most, going from {v:USAOIL@2021-07|num0} million tonnes to {v:USAOIL@2024-07|num0}. India was asked about its conscience in several capitals. In Washington in April 2022 its foreign minister, S. Jaishankar, said he suspected that what India bought in a month was less than what Europe bought in an afternoon. At the time it was a fair point."
+      "Mostly it was India and China. India bought {v:RUSOIL@2022-07|num0} million tonnes in 2022, {v:RUSOIL@2023-07|num0} in 2023 and {v:RUSOIL@2024-07|num0} in 2024. Its other suppliers lost a share each.",
+      "Ukraine and many of its allies objected that each cargo helped to pay for the invasion. India's government replied that its first duty was to more than a billion people, many of them poor, for whom dear fuel means dear food, and that Europe was still buying Russian energy itself. Washington's position was in between. In November 2022 the American treasury secretary, Janet Yellen, said that India could buy as much as it liked, even above the price cap that the West was about to impose, if it did so without Western ships and insurance. The aim was to cut Russia's income and keep its oil flowing. For that to work, somebody had to be the buyer."
      ],
      "chart": {
       "title": "Who sells India its oil",
@@ -1101,7 +1102,7 @@
         "label": "2022"
        }
       ],
-      "caption": "Three lines move slowly for ten years. The fourth goes from the floor to the ceiling in two.",
+      "caption": "Three lines move slowly for ten years. Russia goes from almost nothing to more than a third of India's oil in two.",
       "link": [
        "#in-oilgas?s=trade",
        "India oil and gas: imports and exports"
@@ -1109,10 +1110,10 @@
      }
     },
     {
-     "title": "The discount",
+     "title": "How big was the bargain?",
      "body": [
-      "Customs records give the weight and the value of each country's oil, so the average price can be worked out. In 2023 a barrel from Russia cost India ${v:RUSPRICE@2023-07|num0} and a barrel from anywhere else ${v:RESTPRICE@2023-07|num0}. On that year's purchases the gap comes to ${v:RUSSAVED@2023-07|num0} billion.",
-      "In December 2022 the G7 countries had added a twist. Their ships and insurers could carry Russian oil only if it was sold for $60 a barrel or less. The idea was to keep the oil flowing and the money down. Russia replied by collecting several hundred elderly tankers that were insured by nobody in particular. By 2024 the gap that India paid had shrunk to about ${v:RESTPRICE@2024-07|num0} against ${v:RUSPRICE@2024-07|num0}."
+      "Customs records give the weight and value of each country's oil, so the average price can be worked out. In 2023 a barrel from Russia cost India ${v:RUSPRICE@2023-07|num0} and one from anywhere else ${v:RESTPRICE@2023-07|num0}. On that year's purchases the gap comes to about ${v:RUSSAVED@2023-07|num0} billion. That is a lot of money, and about 4% of what India spent on crude.",
+      "It didn't last. The G7 countries had capped the price at $60 a barrel for anyone using their ships and insurers, and Russia gathered a fleet of old tankers outside their reach. As that fleet grew, Russia needed Western ships less and could bargain harder. By 2024 the gap was ${v:RESTPRICE@2024-07|num0} against ${v:RUSPRICE@2024-07|num0}. A discount is the price of having few buyers and few ships, and it shrinks as soon as there are more of either."
      ],
      "chart": {
       "title": "The price of being unpopular",
@@ -1143,15 +1144,15 @@
        "#in-oilgas?s=trade",
        "India oil and gas: imports and exports"
       ]
-     }
+     },
+     "quote": "A discount is the price of having few buyers and few ships, and it shrinks as soon as there are more of either."
     },
     {
      "title": "And back to Europe",
      "body": [
-      "What happened next is the best part. India has more refineries than it needs. It turns crude into diesel and jet fuel and sells what it doesn't use. Europe had stopped buying Russian diesel as well, and was short.",
-      "So India's sales of fuel to the EU and Britain went from {v:EUFUEL@2021-07|num0} million tonnes in 2021 to {v:EUFUEL@2023-07|num0} in 2023. Once oil has been through a refinery nobody can say where it was born, and under the rules of the time it counted as Indian. Europe got its diesel, Russia sold its crude, and the refineries at Jamnagar were paid for introducing them."
+      "India has more refineries than it needs for itself. It turns crude into diesel and jet fuel and sells what it doesn't use. Europe had also stopped buying Russian diesel, and was short.",
+      "So India's sales of fuel to the EU and Britain went from {v:EUFUEL@2021-07|num0} million tonnes in 2021 to {v:EUFUEL@2023-07|num0} in 2023. A refinery mixes crude from many places, so nobody can say which barrel became which litre, and under the rules of the time the fuel counted as Indian. Europe had not found a way round needing the oil. It had found a longer route to it, with an extra refinery and thousands of extra miles that somebody had to pay for."
      ],
-     "quote": "The oil went a good deal further than before and ended up in much the same cars.",
      "chart": {
       "title": "Indian fuel for European cars",
       "from": "2013-01",
@@ -1178,10 +1179,11 @@
      }
     },
     {
-     "title": "Washington notices",
+     "title": "What a boycott can do",
      "body": [
-      "It could not go on without somebody noticing. In the summer of 2025 the European Union put a refinery part-owned by Russia's Rosneft, at Vadinar in Gujarat, under sanctions. In August the United States added 25% to its tariffs on Indian goods as a punishment for the oil. In October it blacklisted Russia's two largest oil companies. The extra tariff came off in February 2026, in return for a promise that India would stop buying. The yearly figures by country used here end in 2024, so they can't yet show whether it did.",
-      "The larger lesson was visible by then. A boycott by some of the customers doesn't take oil off the market. It changes the route and the price. Russia earned less on each barrel, India paid less, and a great many old ships had one last profitable voyage."
+      "In 2025 the pressure moved to the buyers. The European Union put sanctions on a refinery in Gujarat that is part-owned by Russia's Rosneft. The United States added 25% to its tariffs on Indian goods, and later blacklisted Russia's two largest oil companies. The extra tariff came off in February 2026 in return for a promise that India would stop. Trade records by country end in 2024 here, but press reports of ship tracking say that Russia was still India's largest supplier late in 2026.",
+      "A boycott by some of the customers changes the route and the price of a product that everybody uses. It doesn't take it off the market. That isn't nothing. Researchers find that Russia lost a good deal of income in 2022, though less as time went on. Whether that was worth its cost, and who should have borne it, are questions about what countries owe one another, and they looked different from Kyiv, Brussels and Delhi.",
+      "For the next set of sanctions there is one thing to ask first. Is the aim to stop the goods, or to make them cheaper for whoever still buys? In 2022 it was the second, and it worked as the second usually does."
      ]
     }
    ],
@@ -1202,7 +1204,7 @@
      "cite": "Cardoso, Salant and Daubanes (2025), *The Dynamics of Evasion: The Price Cap on Russian Oil Exports and the Amassing of the Shadow Fleet*, MIT CEEPR Working Paper 2025-05."
     }
    ],
-   "sources": "Trade by country: CEPII's BACI database, built from the United Nations' customs records, by calendar year. Prices are calculated as value over weight at 7.33 barrels a tonne. They leave out shipping and insurance, and oil comes in better and worse grades, so the gap is a guide and not an exact discount. Sanctions, tariffs and the price cap are from official announcements and press reports."
+   "sources": "Trade by country: CEPII's BACI database, built from the United Nations' customs records, by calendar year. Prices are calculated as value over weight at 7.33 barrels a tonne. They leave out shipping and insurance, and oil comes in better and worse grades, so the gap is a guide and not an exact discount. Sanctions, tariffs and the price cap are from official announcements and press reports. The share of the oil bill is calculated here from the same records. The remarks by Janet Yellen are from an interview with Reuters in November 2022, and the position late in 2026 is from press reports of figures from Kpler, a firm that tracks ships."
   },
   {
    "kind": "case",
@@ -1678,8 +1680,8 @@
    "id": "gold-to-london-1991",
    "tab": "in-external",
    "kicker": "India · Balance of payments and trade",
-   "title": "In 1991 India put its gold on an aeroplane and sent it to the pawnshop",
-   "dek": "In June 1991 the Reserve Bank of India held {v:FXCUR@1991-06|usd1} billion of foreign money. It was enough to pay for {v:WEEKS@1991-06|num1} weeks of imports. India had never missed a payment to anybody and did not mean to start. So it sent 47 tonnes of gold to London and borrowed against it.",
+   "title": "In 1991 India was less than three weeks from running out of money, and sent its gold to London",
+   "dek": "In June 1991 the Reserve Bank of India held {v:FXCUR@1991-06|usd1} billion of foreign money, enough for {v:WEEKS@1991-06|num1} weeks of imports. India had never missed a payment to another country and didn't mean to start. The economy had been growing for ten years. How does a growing country come within three weeks of running out?",
    "from": "1990-03",
    "to": "1996-12",
    "stats": [
@@ -1702,17 +1704,18 @@
    ],
    "sections": [
     {
-     "title": "Living beyond its means",
+     "title": "Two kinds of trouble",
      "body": [
-      "India spent the 1980s growing faster than it was used to and borrowing to do it. The government ran large deficits. When cheap loans from other governments no longer covered the bill, it turned to commercial banks and to Indians abroad, who were offered good interest on dollar deposits. Both kinds of lender can change their minds.",
-      "In August 1990 Iraq invaded Kuwait. The price of oil doubled. Well over 100,000 Indians who worked in Kuwait and Iraq came home, and stopped sending money back because they were in the room. In the first quarter of 1991 the country paid the rest of the world {v:BOPCAN@1991-01|usd1a} billion more than it earned from it."
-     ]
+      "A country can owe too much, or it can owe too soon. The first builds up over years and can be argued about. The second arrives on a date. India in the 1980s had some of the first. The government spent more than it raised, and the country bought more from abroad than it sold.",
+      "What made it dangerous was a change in who was lending. When cheap long loans from other governments no longer covered the gap, India turned to commercial banks and to deposits from Indians living abroad, who were offered good interest to keep dollars at home. That money was easier to get. It was also money that could leave."
+     ],
+     "quote": "A country can owe too much, or it can owe too soon."
     },
     {
-     "title": "Counting the days",
+     "title": "Nine months",
      "body": [
-      "At the same time India had three prime ministers in nineteen months. Foreign banks stopped renewing their loans and the depositors began to leave. The Reserve Bank's foreign money went from {v:FXCUR@1990-08|usd1} billion in August 1990 to {v:FXCUR@1990-12|usd1} billion at the end of the year. A loan from the International Monetary Fund in January bought a few months.",
-      "The usual remedy was applied, which was to stop buying things. Importers had to put up cash in advance, and then a good deal more cash. Goods imports fell from {v:GM@1990-11|usd1} billion in November to {v:GM@1991-07|usd1} billion in July. Factories that needed foreign parts did without, and so did without customers."
+      "In August 1990 Iraq invaded Kuwait, and the price of oil doubled within weeks. Well over 100,000 Indians who had been working there had to flee, most of them leaving their savings and wages behind, and the money they used to send home stopped. In the first quarter of 1991 the country paid the rest of the world {v:BOPCAN@1991-01|usd1a} billion more than it earned.",
+      "India also had three prime ministers in nineteen months, and in May 1991 Rajiv Gandhi was assassinated while campaigning. Foreign banks stopped renewing their short loans and depositors began to withdraw. The Reserve Bank's foreign money fell from {v:FXCUR@1990-08|usd1} billion in August 1990 to {v:FXCUR@1990-12|usd1} billion by December. To save dollars the government made imports harder, and they went from {v:GM@1990-11|usd1} billion in November to {v:GM@1991-07|usd1} billion in July. Factories that needed foreign parts slowed or stopped."
      ],
      "chart": {
       "title": "What was in the drawer",
@@ -1752,16 +1755,15 @@
     {
      "title": "The gold",
      "body": [
-      "That left the gold. In May 1991 the government sold 20 tonnes, most of it taken from smugglers, to a Swiss bank, with the right to buy it back. It wasn't enough. In July the Reserve Bank flew 47 tonnes of its own to London, and the Bank of England and the Bank of Japan lent $405 million against it.",
-      "It was meant to be a secret and a newspaper had it within days. In most countries this would have been a technical matter. In India gold is what a family sells last, after the land and the cattle, and everybody knew what it meant."
-     ],
-     "quote": "A country can run out of money for years. It runs out of other people's money on a particular afternoon."
+      "In May 1991 the government sold 20 tonnes of gold, most of it confiscated from smugglers, to a Swiss bank with the right to buy it back. In July the Reserve Bank flew another 47 tonnes to London, and the Bank of England and the Bank of Japan lent $405 million against it.",
+      "Put that beside the size of the country. The loan would have paid for about a week of imports. It mattered because of what it said to the other lenders, which was that India would part with its gold before it missed a payment. At home the news was painful. In many Indian families gold is the last thing to be sold, and people understood exactly what it meant."
+     ]
     },
     {
      "title": "Five weeks",
      "body": [
-      "A new government took office on 21 June. The finance minister was an economist called Manmohan Singh, who had not been expecting the call. On 1 July the rupee was devalued by 9% and on 3 July by another 11%. The Reserve Bank's code name for it was Hop, Skip and Jump. The prime minister asked for the second step to be stopped. He was told that they had already jumped.",
-      "On 24 July most of the system under which a business needed a licence to make anything, or to make more of it, was abolished. The budget came on the same day. It cut the highest import duty from over 300% to 150%, which gives an idea of where things had been."
+      "A new government took office on 21 June, with P. V. Narasimha Rao as prime minister and the economist Manmohan Singh at the finance ministry. In the first three days of July the rupee was devalued twice, by about 9% and 11%. On 24 July most of the system under which a business needed a licence to make anything was abolished, and the budget of the same day cut the highest import duty from over 300% to 150%.",
+      "Little of this was new. Reports recommending much of it had been written through the 1980s, and some officials had worked on it for years. What the crisis changed was the cost of waiting. A shortage of money did in five weeks what a decade of argument had not. That is a reason to have the plans ready, and not a reason to wish for the shortage."
      ],
      "chart": {
       "title": "Weeks of imports in hand",
@@ -1789,10 +1791,11 @@
      }
     },
     {
-     "title": "What it bought",
+     "title": "What it bought, and what it cost",
      "body": [
-      "The year was a poor one. The economy grew by {v:GROWTHY@1991-10|pct1} in 1991-92. The next year it grew by {v:GROWTHY@1992-10|pct1}, and by 1995-96 {v:GROWTHY@1995-10|pct1}. By December 1994 the Reserve Bank had {v:FXCUR@1994-12|usd0} billion of foreign money. The loan against the gold had been paid off before the end of 1991.",
-      "The habit stayed. In May 2026 India's reserves were {v:FXRES@2026-05|usd0} billion, gold included, and the Reserve Bank has been bringing its gold home from abroad, 60 tonnes of it in the six months to September. Nobody has said that they expect to need it. Nobody said so in 1990 either."
+      "The first year was hard. The economy grew by {v:GROWTHY@1991-10|pct1} in 1991-92, with prices rising fast. Growth was {v:GROWTHY@1992-10|pct1} in the next year and {v:GROWTHY@1995-10|pct1} by 1995-96. By December 1994 the Reserve Bank had {v:FXCUR@1994-12|usd0} billion of foreign money, and the loan against the gold had been repaid before the end of 1991. The gains weren't even. Poverty fell across the country but more slowly in the rural districts whose industries had lost their protection.",
+      "What stayed was a habit of caution. In May 2026 India's reserves were {v:FXRES@2026-05|usd0} billion, gold included, and the Reserve Bank has been bringing its gold home, 60 tonnes of it in the six months to September. Keeping that much has a price, because the money earns little and could be used elsewhere.",
+      "How much is enough? The usual rule counts weeks of imports, and it is the wrong lesson to take from 1991. Imports can be cut, and were. What nearly ended it was short loans that nobody would renew. A better question for any country that looks safe is how much of what it owes could be asked for by the end of the month."
      ]
     }
    ],
@@ -1808,7 +1811,7 @@
      "cite": "Topalova and Khandelwal (2011), *Trade Liberalization and Firm Productivity: The Case of India*, Review of Economics and Statistics."
     },
     {
-     "title": "But not everybody was at the party",
+     "title": "The gains were uneven",
      "body": "Poverty fell all over India in the 1990s. It fell more slowly in rural districts whose main trades had lost their protection. The author found that people did not move to where things were going better, least of all in states where the labour laws were stiff.",
      "cite": "Topalova (2010), *Factor Immobility and Regional Impacts of Trade Liberalization: Evidence on Poverty from India*, American Economic Journal: Applied Economics."
     }
@@ -1981,8 +1984,8 @@
    "id": "women-at-work-india",
    "tab": "in-demographics",
    "kicker": "India · Demographics",
-   "title": "Millions of Indian women went to work. It is less clear who is paying them",
-   "dek": "In 2017-18 {v:WOMEN_IN@2017-12-31|pct0} of Indian women had work or wanted it, one of the lowest figures in the world. In 2025 it was {v:WOMEN_IN@2025-07|pct0}. If that is what it looks like, it is among the largest changes in how people live anywhere this century. The argument is about whether it is.",
+   "title": "Millions more Indian women are counted as working. Three explanations, and how to tell them apart",
+   "dek": "In 2017-18 {v:WOMEN_IN@2017-12-31|pct0} of Indian women had work or wanted it, one of the lowest figures in the world. In 2025 it was {v:WOMEN_IN@2025-07|pct0}. Either life changed for tens of millions of people, or hardship did, or the counting did. Each of those would leave a different mark in the figures, so it is possible to look.",
    "from": "2017-07",
    "to": "2026-09",
    "stats": [
@@ -2007,15 +2010,15 @@
     {
      "title": "The puzzle before",
      "body": [
-      "For a long time the puzzle was the opposite one. India was growing fast, girls were staying at school, families were getting smaller, and women were giving up work. Everywhere else those things had gone with more women in jobs. By 2017-18 fewer than one woman in four counted as having a job or looking for one.",
-      "Scholars blamed many things. Machines had taken over the field work, and there were not many factories to go to instead. Husbands were earning a little more, and in much of the country a wife who stays at home is a sign that the family can afford it."
+      "For a long time the puzzle was the opposite one. India was growing fast, girls were staying at school and families were getting smaller, and still fewer women had paid work. In most countries those things had gone with more. By 2017-18 fewer than one woman in four counted as having a job or looking for one.",
+      "There were several explanations. Machines had taken over work in the fields and few factories had opened nearby. Jobs that were safe, close to home and open to women were scarce. Many families preferred that wives stay at home if they could afford it. Whether the women preferred it is something the surveys seldom asked."
      ]
     },
     {
      "title": "The turn",
      "body": [
-      "Then it went into reverse. The figure was {v:WOMEN_IN@2019-12-31|pct0} in 2019-20 and {v:WOMEN_IN@2023-07|pct0} in 2023, and it has stayed near there. For men hardly anything changed. Roughly speaking, one more Indian woman in every six had joined the labour force inside eight years.",
-      "It didn't happen in the offices of Bengaluru. In towns and cities the share went from {v:WOMENTOWN@2018-04|pct0} to {v:WOMENTOWN@2026-07|pct0}, on a slightly narrower measure. The rest of the rise was in the villages."
+      "Then the line went up. It was {v:WOMEN_IN@2019-12-31|pct0} in 2019-20 and {v:WOMEN_IN@2023-07|pct0} in 2023, and it has stayed near there. For men it hardly moved. Roughly one more Indian woman in every six had joined the labour force inside eight years.",
+      "It was mostly in the villages. In towns and cities the share went from {v:WOMENTOWN@2018-04|pct0} to {v:WOMENTOWN@2026-07|pct0}, on a slightly narrower measure. So whatever happened, it was not mainly offices and factories opening their doors."
      ],
      "chart": {
       "title": "Women at work, or looking",
@@ -2049,18 +2052,17 @@
      }
     },
     {
-     "title": "What sort of work",
+     "title": "Three explanations",
      "body": [
-      "Ask what they are doing and the answer is mostly farming, mostly for their own family. In 2025, 64% of working women were classed as self-employed. That covers a woman with a tailoring business. It also covers a woman who feeds her husband's buffalo and is paid in milk. In 2017-18 about 9% of women were down as helping in a family business without pay. By 2023-24 it was nearly 20%.",
-      "There are two ways to read this. In the gloomy one, families lost money in the pandemic, the men came home from the cities, and the women were sent out to the fields. In the other one nothing happened in the fields at all. The women had been feeding the buffalo all along, and the survey got better at asking."
-     ],
-     "quote": "If a woman works all day and nobody writes it down, is she in the labour force?"
+      "The first is that it is real progress. Millions of village women now have a bank account, cooking gas in place of a wood fire and a tap nearer than the well, and those give back hours. The second is hardship. Families lost income in the pandemic, and women took what work there was. The third is that nothing much changed except the question. Women had been tending the animals and the fields all along, and the survey got better at writing it down.",
+      "The kind of work fits all three, which is why the argument goes on. In 2025, 64% of working women were classed as self-employed. That covers a woman with a tailoring business and also one who helps on the family's land and is paid nothing. In 2017-18 about 9% of women were counted as unpaid helpers. By 2023-24 it was nearly 20%."
+     ]
     },
     {
-     "title": "From one state to the next",
+     "title": "Test one: look at the jumps",
      "body": [
-      "The state figures don't settle it, but they are remarkable. In Jharkhand the share went from {v:WOMEN_JH@2017-12-31|pct0} to {v:WOMEN_JH@2025-07|pct0} and in Odisha from {v:WOMEN_OD@2017-12-31|pct0} to {v:WOMEN_OD@2025-07|pct0}. In Bihar it was {v:WOMEN_BR@2017-12-31|pct0}, which can't have been true of a state full of small farms, and is now {v:WOMEN_BR@2025-07|pct0}.",
-      "Delhi is one of the richest cities in the country, with some of the best colleges and a metro. There it was {v:WOMEN_DL@2017-12-31|pct0} and is {v:WOMEN_DL@2025-07|pct0}. That is the figure that ought to worry people."
+      "Better counting should show as a sudden step, and in some places more than others. Bihar looks like that. Only {v:WOMEN_BR@2017-12-31|pct0} of women there were counted in 2017-18, which is hard to believe of a state full of small farms. It was {v:WOMEN_BR@2022-07|pct0} in 2022 and {v:WOMEN_BR@2023-07|pct0} in 2023. Lives don't change that fast. Instructions to interviewers can.",
+      "Jharkhand and Odisha look different. They went from {v:WOMEN_JH@2017-12-31|pct0} to {v:WOMEN_JH@2025-07|pct0} and from {v:WOMEN_OD@2017-12-31|pct0} to {v:WOMEN_OD@2025-07|pct0}, over several years. And Delhi, with some of the best colleges in the country and a metro, was at {v:WOMEN_DL@2017-12-31|pct0} and is at {v:WOMEN_DL@2025-07|pct0}. If the problem were only village customs, it would not be found there."
      ],
      "chart": {
       "title": "Four states",
@@ -2093,7 +2095,7 @@
        }
       ],
       "notes": [],
-      "caption": "Poor states rise steeply. The hills have always been different. The capital goes up and down and ends about where it began.",
+      "caption": "Jharkhand climbs over several years. Bihar takes a step in 2023. Himachal Pradesh has long been higher. Delhi goes up and down and ends about where it began.",
       "link": [
        "#in-states",
        "India: states"
@@ -2101,10 +2103,11 @@
      }
     },
     {
-     "title": "Follow the money",
+     "title": "Test two: look at the pay",
      "body": [
-      "If employers had been fighting over all these new workers, pay would show it. For labourers hired by the day it does, a little. Their pay has gone up by {pch:CASUALR@2017-12-31..2025-07|pct0} more than prices since 2017-18. For people with a salary, men and women together, the average buys {pch:SALARYR@2017-12-31..2025-07|pct0a} less than it did.",
-      "So the likeliest answer is a bit of everything. Some of it is better counting and some is hardship. Some of it is real, because millions of village women now have a bank account, a gas ring in place of a wood fire, and a tap nearer than the well, and all of those give back hours. Whether the hours turn into wages is the next question. So far most of them have turned into more farming."
+      "If hardship were the whole story, women should have gone home again as incomes recovered. They haven't. If employers had been competing for all these new workers, pay should have risen. For labourers hired by the day it has, by {pch:CASUALR@2017-12-31..2025-07|pct0} more than prices since 2017-18. For people with a salary, men and women together, the average buys {pch:SALARYR@2017-12-31..2025-07|pct0a} less than it did.",
+      "So no single explanation passes both tests. The likeliest answer is some of each: a part that was always there and is now counted, a part pushed by need, and a part that is new. Economists who have studied it still disagree about the shares.",
+      "There is something odd in calling the first part a mere matter of counting. A woman who worked all day in 2017 and was written down as not working was doing the same work as she does now. The figure that was wrong was the old one. The figure to watch next is a different one: how many of these women are paid, and into whose account."
      ],
      "chart": {
       "title": "What the work pays, after inflation",
@@ -2130,13 +2133,14 @@
        "#in-demographics?s=income",
        "India: income and work"
       ]
-     }
+     },
+     "quote": "A woman who worked all day in 2017 and was written down as not working was doing the same work as she does now."
     }
    ],
    "lessons": [
     {
      "title": "School first, then home",
-     "body": "Why did married women in villages leave work in the years before? The authors find that schooling explains much of it, for the women and for their husbands. An educated mother is worth more at home, chiefly to the children, than the jobs on offer would have paid her.",
+     "body": "Why did married women in villages leave work in the years before? The authors find that schooling explains much of it, for the women and for their husbands. They suggest that time at home, chiefly with the children, had come to be worth more to the family than the pay in the jobs on offer.",
      "cite": "Afridi, Dinkelman and Mahajan (2018), *Why Are Fewer Married Women Joining the Work Force in Rural India? A Decomposition Analysis over Two Decades*, Journal of Population Economics."
     },
     {
@@ -2150,15 +2154,15 @@
      "cite": "Field, Pande, Rigol, Schaner and Troyer Moore (2021), *On Her Own Account: How Strengthening Women's Financial Control Impacts Labor Supply and Gender Norms*, American Economic Review."
     }
    ],
-   "sources": "Periodic Labour Force Survey, Ministry of Statistics. The yearly figures count anybody who worked for a fair part of the past year, and run from July to June until 2021-22 and by calendar year after that. The survey was redesigned in January 2025, so the last point is not strictly comparable with the ones before. The figures for towns are quarterly and count work in the past week. Pay after inflation is calculated here with the consumer price index and is before tax. The share of women who are self-employed is from the ministry's press note, and the share who help without pay from published summaries of the survey."
+   "sources": "Periodic Labour Force Survey, Ministry of Statistics. The yearly figures count anybody who worked for a fair part of the past year, and run from July to June until 2021-22 and by calendar year after that. The survey was redesigned in January 2025, so the last point is not strictly comparable with the ones before. The figures for towns are quarterly and count work in the past week. Pay after inflation is calculated here with the consumer price index and is before tax. The share of women who are self-employed is from the ministry's press note, and the share who help without pay from published summaries of the survey. The three explanations are discussed in work from Ashoka University's Centre for Economic Data and Analysis, the Institute of Economic Growth and others; the last finds little sign of hardship as the cause, and Ghatak, Jha and Singh (2026) find a good deal."
   },
   {
    "kind": "case",
    "id": "hindu-rate-of-growth",
    "tab": "in-economy",
    "kicker": "India · Economy",
-   "title": "For thirty years India grew at a speed that people blamed on religion",
-   "dek": "Between 1951 and 1980 the Indian economy grew by about 3.6% a year and the number of Indians by more than 2%. An economist called it the Hindu rate of growth. It was a joke, and a bitter one, and it suggested that nothing could be done. Then something was. The odd part is when.",
+   "title": "India's great turning point came ten years before the date everybody remembers",
+   "dek": "Between 1951 and 1980 India's economy grew by about 3.6% a year, a pace that an economist named the \"Hindu rate of growth\". The phrase stuck, although the pace had nothing to do with anybody's faith. The usual story is that the reforms of 1991 ended it. The figures say that it had ended already, and that half of the change was something not happening.",
    "from": "1950-04",
    "to": "2026-03",
    "stats": [
@@ -2181,17 +2185,17 @@
    ],
    "sections": [
     {
-     "title": "The commanding heights",
+     "title": "What the plan was for",
      "body": [
-      "Independent India had a plan, and after that another plan. The state would build the steel mills and dams and decide what private firms could make, how much of it and where. Imports were kept out so that Indian industry could grow up. In the 1950s this was thought to be advanced, and clever people came from Cambridge and Moscow to admire it.",
-      "It wasn't a failure all at once. In the first ten years to 1960-61 growth averaged {v:GROWTH10@1960-10|pct1}, which was a great deal better than under the British. But it didn't pick up. In the ten years to 1974-75 it was {v:GROWTH10@1974-10|pct1}, and nearly all of that went on feeding more people."
+      "Independent India inherited an economy that had hardly grown per person for half a century. The first governments chose to have the state build steel mills and dams, to license what private firms could make, and to keep imports out while Indian industry found its feet. Much of the world's expert opinion agreed with them at the time.",
+      "Measured against what came before, it was a success. Growth averaged {v:GROWTH10@1960-10|pct1} in the ten years to 1960-61. The trouble was that it didn't pick up. In the ten years to 1974-75 it was {v:GROWTH10@1974-10|pct1}, and the population was growing by more than 2%. Income per person was ₹{v:INCOMEP@1964-10|num1} thousand in 1964-65 and ₹{v:INCOMEP@1974-10|num1} thousand ten years later."
      ]
     },
     {
-     "title": "Waiting for rain",
+     "title": "Take out the bad years",
      "body": [
-      "Farming was {v:FARMSHARE@1950-10|pct0} of the economy in 1950-51 and still {v:FARMSHARE@1979-10|pct0} in 1979-80, and farming meant the monsoon. When it failed, so did everything else. The economy shrank in 1957-58, 1965-66, 1966-67, 1972-73 and 1979-80. In the droughts of the mid-1960s the country lived on American wheat, more or less from ship to mouth.",
-      "Income per person was ₹{v:INCOMEP@1964-10|num1} thousand in 1964-65 and ₹{v:INCOMEP@1974-10|num1} thousand ten years later. A whole decade had gone by and the average Indian was no better off."
+      "An average can hide what made it. The economy shrank in five of the 29 years to 1979-80. Farming was {v:FARMSHARE@1950-10|pct0} of it in 1950-51 and still {v:FARMSHARE@1979-10|pct0} at the end, so a failed monsoon could take the whole country down with it. War and the oil price did some of the rest.",
+      "Leave out those five years and the other 24 averaged 4.7%. Between 1980-81 and 1990-91 there were no years of decline, and growth averaged 5.7%. So of the two points by which India speeded up, about half came from growing faster in ordinary years. The other half came from no longer falling. In 1987 the rains failed as badly as they had in most of the earlier crises, and the economy grew by {v:GROWTHY@1987-10|pct1}."
      ],
      "chart": {
       "title": "Good years and bad",
@@ -2221,7 +2225,7 @@
         "label": "Reform"
        }
       ],
-      "caption": "Blue drops below zero five times before 1980 and once since, in the pandemic. That may be the bigger change.",
+      "caption": "Blue drops below zero five times before 1980 and once since, in the pandemic. That accounts for about half of the change in the average.",
       "link": [
        "#in-economy?s=since1950",
        "India economy: since 1950"
@@ -2229,18 +2233,17 @@
      }
     },
     {
-     "title": "It changed too early",
+     "title": "The date that doesn't fit",
      "body": [
-      "Everyone knows what happened next. In 1991 the country ran out of dollars, swept away the licences and took off. It is a good story and the dates don't fit. The slow years ended around 1980. Growth averaged {v:GROWTH10@1989-10|pct1} in the ten years to 1989-90, before anything had been swept away, and {v:GROWTH10@2000-10|pct1} in the ten years to 2000-01, after it had.",
-      "What happened in 1980? Not very much, on paper. Indira Gandhi came back to power and stopped threatening businessmen. A few controls were loosened. The government was still running the steel mills. Some say that it was no more than borrowing, and that the bill arrived in 1991. Others think that it was enough for firms to believe that they would be let alone."
-     ],
-     "quote": "It turned out that the economy didn't need to be set free in order to grow. It only needed people to stop shouting at it."
+      "In 1991 India ran short of foreign money, scrapped most of its industrial licences and cut its import duties. It is often said that growth began there. But it averaged {v:GROWTH10@1989-10|pct1} in the ten years to 1989-90, before any of that, and {v:GROWTH10@2000-10|pct1} in the ten years to 2000-01, after it.",
+      "There are three main accounts of what happened around 1980. One is that the government became friendlier to the firms that already existed, and they invested. A second is that it borrowed and spent, and that the bill came in 1991. A third is that new seeds and wells had at last made farming safer. They don't exclude one another, and the figures can't fully separate them."
+     ]
     },
     {
-     "title": "What 1991 did",
+     "title": "Then what was 1991 for?",
      "body": [
-      "That doesn't make the reforms unimportant. The boom of the 1980s ended in a pawnshop, and this one hasn't. The next speed-up came around 2003, when investment, which had been {v:INVESTY@2002-10|pct0} of GDP, went to {v:INVESTY@2007-10|pct0} in five years and the world was buying. In the ten years to 2018-19 growth averaged {v:GROWTH10@2018-10|pct1}.",
-      "Even so there was no miracle year. China and Korea had decades at 9% or 10%. India has had a slow acceleration that nobody noticed while it was going on."
+      "If the speed was the same before and after, it's tempting to conclude that the reforms did little. The answer lies in how the growth was paid for. The 1980s ended with the country borrowing against its gold. The growth after 1991 has had bad years and even a pandemic, but never again a crisis in which India could not pay for its imports.",
+      "The other effect took longer. Investment went from {v:INVESTY@2002-10|pct0} of GDP in 2002-03 to {v:INVESTY@2007-10|pct0} five years later, much of it by firms that could not have existed under the old rules, or could not have bought their machines. Growth averaged {v:GROWTH10@2018-10|pct1} in the ten years to 2018-19. A reform can be judged by the speed that follows it, or by how long the speed can be kept up. The second takes decades to see."
      ],
      "chart": {
       "title": "Income per person",
@@ -2274,9 +2277,10 @@
     {
      "title": "The arithmetic of patience",
      "body": [
-      "The difference between 1.5% and 5% a year doesn't sound like much. At the first, which is roughly what income per person managed up to 1980, your grandchildren are twice as rich as you. At the second it is you, before your children have left school.",
-      "In 2025-26 income per person was ₹{v:INCOMEP@2025-10|num0},000 at the prices of 2011-12, nearly ten times what it was in 1950-51. That is still little more than ₹10,000 a month. The old joke is made now mostly as a warning. A former governor of the Reserve Bank used it in 2023, and was much criticised, and the next three years came in above 7%."
-     ]
+      "The difference between 1.5% a year and 5% sounds small. At the first, which is roughly what income per person managed up to 1980, it takes about 47 years to double. At the second it takes 14. In 2025-26 income per person was ₹{v:INCOMEP@2025-10|num0},000 at the prices of 2011-12, nearly ten times what it was in 1950-51, and most of that gain came in the last 25 years.",
+      "It is still only about ₹10,000 a month, so the question of speed is not a contest between governments. Every government since 1980 has had a hand in the bend, and each can find a year that seems to prove its case. The figures suggest a duller lesson. A country gets rich less by its best years than by how few bad ones it has."
+     ],
+     "quote": "A country gets rich less by its best years than by how few bad ones it has."
     }
    ],
    "lessons": [
@@ -2296,7 +2300,7 @@
      "cite": "Hsieh and Klenow (2009), *Misallocation and Manufacturing TFP in China and India*, Quarterly Journal of Economics."
     }
    ],
-   "sources": "Growth, income per person, investment and farming's share: Ministry of Statistics, via the long tables of the Economic Survey, by financial year from April to March. Income is net national income in 2011-12 prices. Several official series have been joined together to go back to 1950, so small differences between distant years mean little. Averages over ten years are calculated here. The phrase is credited to the economist Raj Krishna, and accounts of when he first used it run from the mid-1970s to 1982."
+   "sources": "Growth, income per person, investment and farming's share: Ministry of Statistics, via the long tables of the Economic Survey, by financial year from April to March. Income is net national income in 2011-12 prices. Several official series have been joined together to go back to 1950, so small differences between distant years mean little. Averages over ten years are calculated here. The phrase is credited to the economist Raj Krishna, and accounts of when he first used it run from the mid-1970s to 1982. The averages with and without the years of decline are calculated here from the yearly growth figures: 3.6% for the 29 years from 1951-52 to 1979-80, 4.7% for the 24 of them in which the economy grew, and 5.7% for 1980-81 to 1990-91."
   },
   {
    "kind": "case",

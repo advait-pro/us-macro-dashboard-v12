@@ -873,8 +873,8 @@
    "id": "pound-brexit-2016",
    "tab": "uk-external",
    "kicker": "UK · Balance of payments and trade",
-   "title": "The pound had its worst day on record, and exports hardly noticed",
-   "dek": "Britain voted to leave the European Union on Thursday 23 June 2016. By the next evening a pound bought eight per cent fewer dollars. There is a respectable theory that this ought to have been good news for factories in the Midlands. It was tested, and the results are in.",
+   "title": "The pound's worst day on record put an old idea to the test",
+   "dek": "Britain voted to leave the European Union on Thursday 23 June 2016. By the next evening a pound bought eight per cent fewer dollars. In theory a cheaper currency helps a country sell more and buy less. Economists seldom get to watch one fall so far, so fast, for a reason that had nothing to do with trade that week. This story is about that experiment, and it can't say whether the vote was right.",
    "from": "2014-01",
    "to": "2019-12",
    "stats": [
@@ -899,8 +899,8 @@
     {
      "title": "Friday",
      "body": [
-      "The betting markets had been confident. So had the currency market, where the pound went up on the day of the vote itself. Then Sunderland declared, a little after midnight, and dealers in Asia began to sell. It ended the Friday at ${v:GBP16_D@2016-06-24|num2}, down from ${v:GBP16_D@2016-06-23|num2}. In the records of the modern pound, no other day comes near it.",
-      "It fell again on the Monday. By the middle of October, when the prime minister had made it clear that she meant to leave the single market as well, the pound had lost {pch:STER16_D@2016-06-23..2016-10-17|pct0a} against a basket of other currencies. Nothing had yet changed in how anybody traded. A currency is a price for the future."
+      "On the day of the vote the pound went up, because the markets expected Britain to stay. As the results came in overnight, dealers changed their minds. The pound ended Friday at ${v:GBP16_D@2016-06-24|num2}, down from ${v:GBP16_D@2016-06-23|num2}, the largest fall in a day in the records of the modern pound.",
+      "By the middle of October it had lost {pch:STER16_D@2016-06-23..2016-10-17|pct0a} against a basket of other currencies. Nothing had yet changed in the rules of trade. Britain would remain a member for more than three years. A currency is a price for the future, and what had changed was what people expected the future to pay."
      ],
      "chart": {
       "title": "A bad summer",
@@ -928,19 +928,18 @@
      }
     },
     {
-     "title": "The theory",
+     "title": "What should have happened",
      "body": [
-      "When a currency falls, a country's goods get cheaper for foreigners and foreign goods get dearer at home. So it sells more, buys less, and the gap in its trade closes. This is on page one of the textbook. Britain bought far more goods than it sold, so it had a gap to close.",
-      "There was some support for it. Goods exports were worth £{v:GDSX@2016-01|num1} billion in the first quarter of 2016 and £{v:GDSX@2018-01|num1} billion two years later. Newspapers wrote about an export boom."
+      "When a currency falls, a country's goods become cheaper for foreigners and foreign goods dearer at home. So it should sell more, buy less, and narrow the gap in its trade. Britain bought far more goods than it sold, and there was plenty of room.",
+      "At first it seemed to be working. Goods exports were worth £{v:GDSX@2016-01|num1} billion in the first quarter of 2016 and £{v:GDSX@2018-01|num1} billion two years later. There was talk of an export boom, and some of it was real, because the world economy was also having a good year."
      ]
     },
     {
-     "title": "The result",
+     "title": "Counting in a shorter ruler",
      "body": [
-      "Look closer and most of the boom was the pound itself. A car sold in Germany for the same number of euros is worth more pounds than it used to be. That is pleasant for the car company. It is not the same as selling another car.",
-      "Imports rose as well, from £{v:GDSM@2016-01|num1} billion to £{v:GDSM@2018-01|num1} billion, because they now cost more and people went on buying them. The gap in goods was {v:GOODSY@2015-01|pct1a} of GDP in 2015 and {v:GOODSY@2018-01|pct1a} in 2018. The pound had fallen by a tenth or more, and the trade balance had moved by a rounding error."
+      "But a good part of that rise was the pound itself. A car sold in Germany for the same number of euros brings in more pounds than it used to. The company earns more, and no more cars have been sold. If you measure a table with a ruler that has shrunk, the table gets longer.",
+      "Imports went from £{v:GDSM@2016-01|num1} billion to £{v:GDSM@2018-01|num1} billion for the same reason. The gap between the two is the better measure, and set against the size of the economy it was {v:GOODSY@2015-01|pct1a} in 2015 and {v:GOODSY@2018-01|pct1a} in 2018. The pound had fallen by a tenth or more, and the balance in goods had hardly moved."
      ],
-     "quote": "Many exporters had a choice between cutting their prices abroad and enjoying their profits at home. They chose sensibly.",
      "chart": {
       "title": "Trade in goods and services",
       "from": "2008-01",
@@ -965,18 +964,19 @@
         "label": "The vote"
        }
       ],
-      "caption": "If you covered up the dates you could not say when the vote was. Britain pays for a good part of its cars and televisions by selling advice.",
+      "caption": "Cover the dates and it would be hard to say when the vote was. Britain pays for a good part of what it imports by selling services.",
       "link": [
        "#uk-external?s=bop",
        "UK: balance of payments"
       ]
-     }
+     },
+     "quote": "If you measure a table with a ruler that has shrunk, the table gets longer."
     },
     {
-     "title": "Who paid",
+     "title": "Where the fall ended up",
      "body": [
-      "Shoppers did. Inflation was {v:CPIY@2016-06|pct1} in the month of the vote and {max:CPIY@2016-06..2018-06|pct1} by {maxd:CPIY@2016-06..2018-06}. Pay did not keep up. In the summer of 2017 it was buying {v:REALPAY@2017-07|pct1a} less than a year before.",
-      "The other reply came from boardrooms. Firms put off decisions, which is what one does when nobody can say what the rules will be. In the four years before the vote business investment had grown by {pch:BUSINV@2012-01..2016-01|pct0}. In nearly four years after it, it grew by {pch:BUSINV@2016-01..2019-10|pct0}. A cheap pound is no use for a factory that you have not built."
+      "If trade didn't adjust, something else had to. Prices did. Inflation was {v:CPIY@2016-06|pct1} in the month of the vote and {max:CPIY@2016-06..2018-06|pct1} by {maxd:CPIY@2016-06..2018-06}, and pay didn't keep up. In the summer of 2017 it was buying {v:REALPAY@2017-07|pct1a} less than a year before. Part of that was dearer oil, which rose for everyone. Exporters who kept their prices abroad had higher profits at home.",
+      "Those profits might have paid for new factories. In the four years before the vote business investment had grown by {pch:BUSINV@2012-01..2016-01|pct0}. In nearly four years after it, it grew by {pch:BUSINV@2016-01..2019-10|pct0}. Building one takes years, and firms couldn't yet know what the rules would be when it opened. A cheap currency invites investment and uncertainty postpones it, and here they came from the same event."
      ],
      "chart": {
       "title": "Prices up, pay left behind",
@@ -1010,10 +1010,11 @@
      }
     },
     {
-     "title": "Why it didn't work",
+     "title": "What the experiment showed",
      "body": [
-      "Britain's factories are not separate from the world. A car made in Sunderland is full of parts from abroad, so when the pound falls the parts get dearer too. Much of what Britain sells is not sold on price in the first place. Nobody picks a law firm because sterling is down.",
-      "The pound never went back. Its index had been {v:STERLING@2015-11|num0} in November 2015 and averaged {v:STERLING@2019-07|num0} in July 2019. Economists still argue about what leaving the European Union has cost in all. This part is less in dispute. A cheap currency was tried, and it made people poorer more reliably than it made things."
+      "There are two older reasons as well. Goods made in Britain contain many parts made elsewhere, so when the pound falls the parts get dearer too. And much of what Britain sells, such as insurance, law and engineering, is chosen for quality more than price.",
+      "Some would say that the test was not a fair one, because the uncertainty got in the way and the pound recovered some ground later. That is a reasonable objection, and nobody can rerun it without the vote. But the same was seen after the pound fell by about a quarter in 2008, when there had been no vote, although that time there was a world recession.",
+      "None of this settles whether leaving was the right choice. People voted about laws, borders and who should decide, as well as about money, and a trade figure can't weigh those. What it does show is narrower and useful wherever a government hopes that a weaker currency will do its work for it. It changes prices at once. It changes what a country makes only if somebody builds something."
      ]
     }
    ],
