@@ -6161,8 +6161,8 @@
    "id": "tariff-rush",
    "tab": "external",
    "kicker": "Balance of payments and trade",
-   "title": "The biggest trade deficit in history was caused by the plan to shrink it",
-   "dek": "In early 2025 American companies knew that tariffs were coming and did the sensible thing. They bought early. In a single quarter the goods deficit went from {v:IEABCG@2024-10|bm0a} to {v:IEABCG@2025-01|bm0a}, in dollars the largest on record. The economy was reported to have shrunk. A quarter later the deficit had fallen by two-fifths and growth was {v:A191RL1Q225SBEA@2025-04|pct1}. Almost none of it meant what it seemed to.",
+   "title": "America's biggest trade deficit was mostly a matter of dates",
+   "dek": "In the first quarter of 2025 the US goods deficit jumped from {v:IEABCG@2024-10|bm0a} to {v:IEABCG@2025-01|bm0a}, in dollars the largest on record. A quarter later it was {v:IEABCG@2025-04|bm0a}. Americans had not changed what they wanted to buy. They had changed when they bought it. Eighteen months later a second trough appeared that looks just like the first, and means close to the opposite.",
    "from": "2018-01",
    "to": "2026-12",
    "stats": [
@@ -6185,10 +6185,10 @@
    ],
    "sections": [
     {
-     "title": "Beat the clock",
+     "title": "A tax with a start date",
      "body": [
-      "A tariff is a tax paid when goods enter the country. If you know it starts in April, you bring in as much as you can in March. Importers filled warehouses. Traders flew in gold bars, in case gold was taxed too.",
-      "Tariffs on China, Canada and Mexico were announced within weeks of the new president taking office, and a much wider set on 2 April. The rush was over almost as soon as that second set was out. The goods deficit was {v:IEABCG@2025-01|bm0a} in the first quarter and {v:IEABCG@2025-04|bm0a} in the second."
+      "A tariff is a tax paid when goods enter the country. Announce one for April and you have also announced a sale that ends in March. Tariffs on China, Canada and Mexico came within weeks of the new administration taking office, and a much wider set was announced on 2 April. Importers did the sensible thing and filled their warehouses first. Traders flew in gold bars, in case gold was taxed too.",
+      "So the deficit went to {v:IEABCG@2025-01|bm0a} in the first quarter and back to {v:IEABCG@2025-04|bm0a} in the second. The two quarters belong together. The first borrowed purchases from the second. Add up all four quarters of 2025 and the goods deficit came out slightly larger than in 2024, which is a much duller result than either headline."
      ],
      "chart": {
       "title": "America's goods balance",
@@ -6218,14 +6218,14 @@
        "#external",
        "Balance of payments and trade"
       ]
-     }
+     },
+     "quote": "Announce a tax for April and you have also announced a sale that ends in March."
     },
     {
-     "title": "The recession that wasn't",
+     "title": "The shrinking economy that hadn't shrunk",
      "body": [
-      "At the end of April 2025 the government's first estimate said the economy had shrunk in the first quarter. The reason given was the surge in imports. The headlines were grim. After later revisions the same quarter shows growth of {v:A191RL1Q225SBEA@2025-01|pct1} at an annual rate, and the next one {v:A191RL1Q225SBEA@2025-04|pct1}.",
-      "How can buying things from abroad shrink the American economy? It can't. GDP counts what is made here. Statisticians add up everything that is bought and then take away imports, so that foreign goods aren't counted by mistake. If you import a car and park it on a dealer's lot, it is added once under stocks and taken away once under imports. The effect should be nil.",
-      "In practice the two halves are measured by different surveys at different speeds. In a normal quarter the errors are small. When imports leap, one side shows up before the other, and the total goes wrong for a while."
+      "At the end of April 2025 the first official estimate said the economy had contracted, and the surge in imports was given as the main reason. After revisions the same quarter shows growth of {v:A191RL1Q225SBEA@2025-01|pct1} at an annual rate, and the next one {v:A191RL1Q225SBEA@2025-04|pct1}.",
+      "Buying something from abroad doesn't shrink what is made at home. GDP adds up everything that is bought and then takes imports away, so that foreign goods aren't counted by mistake. A car shipped in and parked on a dealer's lot is added once under stocks and taken away once under imports, and the two should cancel. But they are measured by different surveys, at different speeds. When imports leap, the subtraction can turn up before the addition does. Part of the scare was a filing delay."
      ],
      "chart": {
       "title": "Growth and the goods balance",
@@ -6266,14 +6266,13 @@
        "#economy",
        "Economy: growth, jobs and prices"
       ]
-     },
-     "quote": "Imports are subtracted from GDP for the same reason you subtract the weight of the plate."
+     }
     },
     {
-     "title": "The dollar didn't read the script",
+     "title": "Who paid, and what the dollar did",
      "body": [
-      "Many economists expected tariffs to push the dollar up. If Americans buy less from abroad they need less foreign money, so the dollar should gain, and that would cancel part of the tariff. The broad dollar index did climb to {v:DTWEXBGS@2025-01|num1} in January 2025. Then it fell to {v:DTWEXBGS@2025-07|num1} by July, a drop of {pch:DTWEXBGS@2025-01..2025-07|pct0a}.",
-      "One common explanation is that investors abroad grew uneasy about American policy and protected themselves against a weaker dollar. Whatever the cause, the usual cushion wasn't there."
+      "There were two ways for people abroad to carry the cost. Foreign sellers could cut their prices, or the dollar could rise and make their goods cheaper. Many economists expected the second. The broad dollar index did climb to {v:DTWEXBGS@2025-01|num1} in January 2025, and then fell to {v:DTWEXBGS@2025-07|num1} by July, a drop of {pch:DTWEXBGS@2025-01..2025-07|pct0a}. One common explanation is that investors abroad were protecting themselves against a weaker dollar.",
+      "Sellers didn't cut much either. Economists at the New York Fed and Columbia University, using import records to November 2025, put nearly 90% of the cost on American companies and shoppers. How it was split between those two is less settled, because companies can absorb a tax in their profits for a while. Supporters of the tariffs answer that price is the wrong test, and that the aims were also to bring factories home, raise revenue and win better terms. Those are fair aims to argue about. They have to be judged on factories, revenue and terms, and the trade balance can't settle them."
      ],
      "chart": {
       "title": "The dollar against other currencies",
@@ -6301,17 +6300,17 @@
      }
     },
     {
-     "title": "Did the deficit shrink in the end?",
+     "title": "The second trough",
      "body": [
-      "A little, for about a year. In the first quarter of 2026 the goods deficit was {v:IEABCG@2026-01|bm0a}, against {v:IEABCG@2024-01|bm0a} in the same quarter of 2024. The rules kept moving. In February 2026 the Supreme Court struck down the tariffs that had been imposed under emergency powers, and a temporary replacement ran out in July.",
-      "Then the gap widened again, to {v:IEABCG@2026-07|bm0a} in the third quarter. This time the goods pouring in were mainly computers and chips for artificial intelligence. Business spending on equipment grew at an annual rate of {v:Y033RL1Q225SBEA@2026-07|pct0} in the quarter, and the whole economy at {v:A191RL1Q225SBEA@2026-07|pct1}."
+      "By the first quarter of 2026 the goods deficit was {v:IEABCG@2026-01|bm0a}, a little smaller than in the same quarter two years before. In February the Supreme Court struck down the tariffs imposed under emergency powers, and a temporary replacement ran out in July. Then the gap opened again, to {v:IEABCG@2026-07|bm0a} in the third quarter.",
+      "It is tempting to blame the ruling, and some goods surely did wait for it. But the main things in the boxes were computers and chips for artificial intelligence. Business spending on equipment grew at an annual rate of {v:Y033RL1Q225SBEA@2026-07|pct0} in the quarter, and the whole economy at {v:A191RL1Q225SBEA@2026-07|pct1}."
      ]
     },
     {
-     "title": "Two troughs, two stories",
+     "title": "What a deficit is made of",
      "body": [
-      "So here are the two largest goods deficits America has ever recorded, in dollars. The first came from firms hurrying to avoid a tax. The second came from firms building something. In one the economy seemed to stall and in the other it sped up.",
-      "Anyone who tells you what a trade deficit means without asking what was in the boxes is guessing."
+      "Behind both troughs sits a piece of bookkeeping that is always true. A country that invests more than it saves has to borrow the difference from abroad, and the borrowed amount arrives as more imports than exports. A tariff changes the price of what comes in. Unless it also changes how much Americans save or how much they build, the gap finds another way through, by other goods, other countries or a different exchange rate.",
+      "That gives a question to ask of the next alarming number. Did people buy more, or only sooner? If it was sooner, wait a quarter. If it was more, ask whether they were consuming or building, because borrowing to build can pay for itself and borrowing to consume can't. In 2025 the answer was sooner. In 2026 it was building, on a bet about artificial intelligence that nobody can yet mark right or wrong. The chart draws all three the same way."
      ]
     }
    ],
@@ -6322,7 +6321,7 @@
      "cite": "Khan and Khederlarian (2021), *How Does Trade Respond to Anticipated Tariff Changes? Evidence from NAFTA*, Journal of International Economics."
     },
     {
-     "title": "In 2018 and 2019 Americans paid the tariffs",
+     "title": "Last time, too, the bill stayed at home",
      "body": "Tracking prices at the border, researchers found that nearly the whole cost of the earlier tariffs, mostly on Chinese goods, fell on American importers and not on foreign sellers. Shop prices rose by much less, which suggests that retailers took part of the hit in lower profit.",
      "cite": "Cavallo, Gopinath, Neiman and Tang (2021), *Tariff Pass-Through at the Border and at the Store: Evidence from US Trade Policy*, American Economic Review: Insights."
     },
@@ -6332,7 +6331,7 @@
      "cite": "Furceri, Hannan, Ostry and Rose (2022), *The Macroeconomy After Tariffs*, World Bank Economic Review."
     }
    ],
-   "sources": "BEA (goods balance on a balance of payments basis, quarterly since 1999 in this data; real GDP growth; investment in equipment; first estimate of GDP for the first quarter of 2025, published 30 April 2025), Federal Reserve (broad dollar index, monthly average), Supreme Court (February 2026 ruling), press reports of BEA's December 2026 release (computers and chips). Deficits are in current dollars, not adjusted for inflation or the size of the economy. Figures are revised, so growth rates differ from those first published."
+   "sources": "BEA (goods balance on a balance of payments basis, quarterly since 1999 in this data; real GDP growth; investment in equipment; first estimate of GDP for the first quarter of 2025, published 30 April 2025), Federal Reserve (broad dollar index, monthly average), Supreme Court (February 2026 ruling), press reports of BEA's December 2026 release (computers and chips). Deficits are in current dollars, not adjusted for inflation or the size of the economy. Figures are revised, so growth rates differ from those first published. The estimate of who paid: Amiti, Flanagan, Heise and Weinstein, Who Is Paying for the 2025 U.S. Tariffs?, Federal Reserve Bank of New York, Liberty Street Economics, 12 February 2026."
   },
   {
    "kind": "case",

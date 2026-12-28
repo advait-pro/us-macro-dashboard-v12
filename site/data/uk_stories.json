@@ -1373,8 +1373,8 @@
    "id": "tens-of-thousands",
    "tab": "uk-demographics",
    "kicker": "UK · Demographics",
-   "title": "Britain got net migration down to the tens of thousands. It took sixteen years and went by way of 944,000",
-   "dek": "In 2010 the Conservatives promised to bring net migration down from the hundreds of thousands to the tens of thousands. In the year to March 2023 it was {v:MIGNET@2023-03|num0},000. In the year to June 2026 it was {v:MIGNET@2026-06|num0},000, so the promise has been kept. The people who made it have mostly left politics.",
+   "title": "Arrivals halved, and net migration fell by nine-tenths",
+   "dek": "In 2010 David Cameron's Conservatives promised to bring net migration to Britain down to the tens of thousands. In the year to March 2023 it was {v:MIGNET@2023-03|num0},000. In the year to June 2026 it was {v:MIGNET@2026-06|num0},000. Behind that fall are changes of policy by two governments, a quirk of subtraction, and a question that the target was never able to answer.",
    "from": "2012-01",
    "to": "2026-06",
    "stats": [
@@ -1397,17 +1397,17 @@
    ],
    "sections": [
     {
-     "title": "A number to be judged by",
+     "title": "A number chosen for its simplicity",
      "body": [
-      "Net migration is the number of people who come to live in a country less the number who leave it. A government can influence the first and has almost no say in the second. In 2010 David Cameron chose it as the figure to be judged by.",
-      "It was a hard one to hit. While Britain was in the European Union anybody from the other member states could come, and in the year to June 2016 the net figure was {v:MIGNETY@2016-06|num0},000. That month the country voted to leave. One of the promises was that it would get control of its borders, and by 2021 it had."
+      "Net migration is the number of people who come to live in a country less the number who leave it. As a target it has one great virtue, which is that everybody can understand it. It also has a flaw. A government has some control over who arrives and very little over who goes, and this is the difference between the two.",
+      "While Britain was in the European Union, people from the other member states could come freely, and in the year to June 2016 net migration was {v:MIGNETY@2016-06|num0},000. That month the country voted to leave. Control of the borders was one of the main reasons that people gave, and from 2021 the government had it."
      ]
     },
     {
-     "title": "Taking back control",
+     "title": "Several good reasons at once",
      "body": [
-      "What it did with the control was unexpected. The new system closed the door to most Europeans who wanted ordinary jobs and opened it to anybody in the world with a good enough job offer or a university place. Graduates could stay and work for two years. In February 2022 care homes, which could not find staff at the wages they paid, were allowed to recruit abroad as well. Refugees came from Ukraine that spring, and people from Hong Kong came on a visa of their own.",
-      "Each of these had a good reason, and nobody seems to have added them up. In the year to March 2023 {v:MIGIN@2023-03|num0},000 people arrived and {v:MIGOUT@2023-03|num0},000 left."
+      "The new system made it harder for most Europeans to come for lower-paid work, and easier for people from anywhere with a skilled job offer or a university place. Graduates could stay and work for two years. In February 2022 care homes, which could not fill their vacancies at the wages they could offer, were allowed to recruit abroad. That spring people came to escape the war in Ukraine, and others were coming from Hong Kong on a visa of their own.",
+      "Each decision had its own case and its own supporters. They all arrived in the same statistic. In the year to March 2023, {v:MIGIN@2023-03|num0},000 people came and {v:MIGOUT@2023-03|num0},000 left."
      ],
      "chart": {
       "title": "Coming, going and the difference",
@@ -1439,7 +1439,7 @@
         "label": "Rules tightened"
        }
       ],
-      "caption": "Blue falls by half after 2023 while green rises for two years more. The orange line is the gap between them, so it falls much faster than either.",
+      "caption": "Blue falls by half after its peak in 2023, while green rises for two years more. Orange is the gap between them, so it falls much faster than either.",
       "link": [
        "#uk-demographics",
        "UK: demographics"
@@ -1447,18 +1447,19 @@
      }
     },
     {
-     "title": "Why it fell so fast",
+     "title": "The arithmetic of a difference",
      "body": [
-      "The rules were tightened in 2024. Most foreign students could no longer bring their families from January, nor could care workers from March, and in April the salary needed for a skilled worker's visa went up from £26,200 to £38,700. A new government tightened them again, and in July 2025 it stopped care homes recruiting abroad altogether. Arrivals fell to {v:MIGIN@2026-06|num0},000 in the year to June 2026.",
-      "The rest is arithmetic. Most students go home. A record number who arrive in 2022 are a record number who leave in 2024 and 2025. Departures rose from {v:MIGOUT@2022-06|num0},000 to {v:MIGOUT@2025-03|num0},000 without any minister doing anything. The same would have happened, if more slowly, had the rules been left alone. It works in the other direction too. When fewer come, fewer will leave a few years later, and some of the fall will undo itself."
+      "The rules were tightened in 2024. Most foreign students could no longer bring their families from January, nor could care workers from March, and in April the salary needed for a skilled worker's visa went up from £26,200 to £38,700. The next government tightened them again and closed the care route to new recruits from abroad in July 2025.",
+      "From the year to March 2023 to the year to June 2026, arrivals fell by {d:MIGIN@2023-03..2026-06|num0a},000 and departures rose by {d:MIGOUT@2023-03..2026-06|num0a},000. So about five-sixths of the change came from fewer people arriving. But look at the proportions. Arrivals halved, and net migration fell by {pch:MIGNET@2023-03..2026-06|pct0a}. When you subtract one large number from another, a moderate change in either makes a dramatic change in what is left.",
+      "The same thing can work in reverse. Many of those who left had come to study in 2022 and 2023 and went home when they finished. With fewer arriving now, fewer will leave in a few years' time, and net migration could rise again without a single rule being changed."
      ],
-     "quote": "Net migration is a bath with the taps and the plug worked by different people."
+     "quote": "Subtract one large number from another, and a moderate change in either makes a dramatic change in what is left."
     },
     {
-     "title": "The other line",
+     "title": "The other half of the population",
      "body": [
-      "While everybody watched the airports something happened in the maternity wards. In the year to June 2012 there were {v:BIRTHSUK@2012-06|num0},000 births in the UK and {v:DEATHSUK@2012-06|num0},000 deaths. In the year to June 2025 there were {v:BIRTHSUK@2025-06|num0},000 and {v:DEATHSUK@2025-06|num0},000. The population used to grow by a quarter of a million a year without anybody coming at all. Now that is about {v:NATURAL@2025-06|num0},000, and in the year to June 2023 it was below zero.",
-      "So the whole of the growth comes from abroad. Between the middle of 2024 and the middle of 2025 the population grew by {d:POPUK@2024-06..2025-06|num0},000, and net migration was {v:MIGNETY@2025-06|num0},000 of it."
+      "While attention was on arrivals, something slower was happening. In the year to June 2012 there were {v:BIRTHSUK@2012-06|num0},000 births in the UK and {v:DEATHSUK@2012-06|num0},000 deaths. In the year to June 2025 there were {v:BIRTHSUK@2025-06|num0},000 and {v:DEATHSUK@2025-06|num0},000. Births used to outnumber deaths by a quarter of a million a year. Now the two are nearly level.",
+      "So almost all of the growth now comes from migration. Between the middle of 2024 and the middle of 2025 the population grew by {d:POPUK@2024-06..2025-06|num0},000, and net migration was {v:MIGNETY@2025-06|num0},000 of it. A debate about migration has become, without anyone quite deciding it, a debate about whether the population should grow."
      ],
      "chart": {
       "title": "Births and deaths",
@@ -1492,16 +1493,17 @@
      }
     },
     {
-     "title": "Be careful what you wish for",
+     "title": "What the number leaves out",
      "body": [
-      "At {v:MIGNET@2026-06|num0},000 a year, and with births and deaths level, the population will almost stop growing. Some people will be pleased. There will be less pressure on housing. There will also be fewer people of working age than the government's plans had counted on, and they are the ones who pay for the pensions.",
-      "One caution. These are estimates, and the latest are always revised. The statisticians themselves say that the true figure for the year to June 2026 probably lies between 31,000 and 128,000. The promise may turn out not to have been kept after all."
+      "The total can't say who came. For the public finances that matters more than how many. The government's own advisers, the Migration Advisory Committee, followed the people who came on skilled worker visas in 2022-23. As a group they are expected to pay in about £47 billion more than they cost over their lifetimes. Nearly all of that comes from skilled workers outside health and care. The care workers are expected to cost a little more than they pay, which is also true of the average British resident, and the sum leaves out the value of the care they give.",
+      "Nor is money the only measure. People also care about housing, public services, the pace of change where they live, and what a country owes to those in danger. Those who want lower migration and those who want more are often weighing the same things differently, and no single figure can do the weighing for them.",
+      "One caution about the figure itself. The latest estimates are always revised, and the statisticians say that the true number for the year to June 2026 probably lies between 31,000 and 128,000. The target may have been met. What the country wants the number to do, now that it is there, is a harder question than how to reach it."
      ]
     }
    ],
    "lessons": [
     {
-     "title": "The newcomers compete with each other",
+     "title": "Pay pressure falls mostly on earlier arrivals",
      "body": "Three economists looked at men's pay in Britain from the 1970s to the 2000s. They found that immigration held down the pay of immigrants who were already here. It had little visible effect on people born in Britain, because the two do not do quite the same work.",
      "cite": "Manacorda, Manning and Wadsworth (2012), *The Impact of Immigration on the Structure of Wages: Theory and Evidence from Britain*, Journal of the European Economic Association."
     },
@@ -1511,12 +1513,12 @@
      "cite": "Dustmann and Frattini (2014), *The Fiscal Effects of Immigration to the UK*, Economic Journal."
     },
     {
-     "title": "Nobody knows the number anyway",
+     "title": "Most people overestimate the numbers",
      "body": "In surveys in six countries, Britain among them, people thought that there were far more immigrants than there were, and that they were poorer and leaned more on the state than was the case. Telling them the true share did not change their views on what the state should do for the poor.",
      "cite": "Alesina, Miano and Stantcheva (2023), *Immigration and Redistribution*, Review of Economic Studies."
     }
    ],
-   "sources": "Office for National Statistics. Arrivals, departures and net migration count people who move for a year or more; the latest four estimates are provisional. The chart of them begins in 2021, when the present method starts. Births, deaths and population are from the yearly population estimates, for years to June. Births less deaths is calculated here. The changes to the rules are from government announcements."
+   "sources": "Office for National Statistics. Arrivals, departures and net migration count people who move for a year or more; the latest four estimates are provisional. The chart of them begins in 2021, when the present method starts. Births, deaths and population are from the yearly population estimates, for years to June. Births less deaths is calculated here. The changes to the rules are from government announcements. The changes named here are between the year to March 2023, the highest, and the year to June 2026. Lifetime estimates: Migration Advisory Committee, The Fiscal Impact of Immigration, December 2025, for main applicants and dependants on the Skilled Worker route who arrived in 2022-23; the committee calls such estimates highly uncertain."
   },
   {
    "kind": "case",

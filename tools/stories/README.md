@@ -56,6 +56,37 @@ point (an inversion squashed onto a wide right axis doesn't). Use distinct colou
 6. Spread stories evenly across the 11 tabs: `economy, demographics, states, fiscal, external, rates,
    liquidity, energy, markets, banking, oilgas`. Target is 200 in all (about 18 per tab).
 
+## Insight: what lifts a story above a summary
+
+Work the argument out before writing a sentence of it.
+
+1. **Name the idea.** Each story teaches two things: what happened, and a way of thinking the reader can use on the
+   next headline. Write that second thing down in one sentence first ("a target set on a difference swings more than
+   either of its parts"). Every section should move towards it.
+2. **Show the mechanism.** Say how A led to B, one step at a time. If a step is a guess, call it one.
+3. **Ask what the usual reading gets wrong**, then check it in the data. Split a change into its parts, compare whole
+   years with single quarters, compare with similar cases. The surprise should come from a sum the reader can follow.
+4. **Give the best opposing case**, in words its supporters would accept, and say what evidence would settle it.
+5. **Say what isn't known.** Estimates, revisions and disputes belong in the story.
+6. **Let each section raise the question that the next one answers.** Open on the tension, never on background. End on
+   the wider idea or an open question, never on a summary or a joke.
+7. Explain a hard idea by using it. One good comparison for each big idea, and only if the mechanics match.
+
+## Sensitive subjects
+
+Migration, religion, caste, region, birth rates, war, elections, inequality, disasters, job losses, and any living
+politician or party.
+
+- **Wit is for ideas, institutions' numbers and markets.** Never for people who lost something, a group, a region, a faith
+  or a voter's choice. If the line would sting someone it describes, cut it.
+- State what a policy was meant to do before what it did. Do not guess at motives or mock them.
+- Where values differ, set out each side fairly and leave the reader to weigh them. The data can say what happened; it
+  can't say what a country should want.
+- Name governments and parties only where the facts need it, and hold all of them to the same standard.
+- Say who carried the cost, plainly and with respect.
+- Use the words people use for themselves. Avoid loaded terms, and explain a historical one if it has to appear.
+- Titles state the finding. They do not take a side.
+
 ## Case study fields
 
 ```json

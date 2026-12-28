@@ -5,8 +5,8 @@
    "id": "demonetisation-2016",
    "tab": "in-liquidity",
    "kicker": "India · Liquidity",
-   "title": "India abolished most of its cash, and then printed it again",
-   "dek": "At eight in the evening on 8 November 2016 the prime minister went on television to say that most of the money in the country would stop being money at midnight. The idea was to catch people with sacks of undeclared cash. Nearly all of the cash came back to the banks. The sacks, presumably, were reused.",
+   "title": "India withdrew 86% of its cash in four hours. Nearly all of it came back",
+   "dek": "At eight in the evening on 8 November 2016 the prime minister announced that the two largest banknotes would stop being legal tender at midnight. The aims were ones that few would argue with: less hidden income, fewer forged notes, a wider tax net. The plan rested on one idea about where hidden wealth is kept. That idea could be tested, and within two years it had been.",
    "from": "2010-03",
    "to": "2026-09",
    "stats": [
@@ -29,16 +29,16 @@
    ],
    "sections": [
     {
-     "title": "Four hours' notice",
+     "title": "The idea",
      "body": [
-      "India had two large notes, for ₹500 and ₹1,000. The larger one was worth about fifteen dollars. Together they were 86% of all the cash in circulation. Narendra Modi announced that after midnight they could be paid into a bank but not spent.",
-      "There were three reasons. People who hid income from the tax office were thought to keep it in big notes. Some of the notes were forged. And a country that paid by card and phone would be easier to tax. If the hidden money could not be explained to a bank clerk, its owners would have to burn it."
+      "The ₹500 and ₹1,000 notes made up 86% of all the cash in circulation. Narendra Modi announced that after midnight they could be paid into a bank but not spent. People with honest savings would lose some time. People with income they had hidden from the tax office would have to explain it to a bank or give it up.",
+      "Notice what has to be true for this to work. The hidden wealth has to be in banknotes, and its owners must have no other way to turn them into something else. If both hold, a large part of the money never comes back, and the size of that part measures the success."
      ]
     },
     {
-     "title": "The queue",
+     "title": "The wait",
      "body": [
-      "The weak point was the replacement. It had been kept secret, so too little of it had been printed. The new ₹2,000 note was a different size and did not fit the cash machines, which had to be adjusted one at a time. For weeks a person could take ₹2,500 a day from a machine that had been adjusted, if it had anything in it.",
+      "The secrecy that the plan needed was also its weak point, because the new notes could not be printed in advance on anything like the scale required. The new ₹2,000 note was a different size and did not fit the cash machines, which had to be adjusted one at a time. For weeks a person could take ₹2,500 a day from an adjusted machine, if it had not run out.",
       "At the end of March 2016 there was ₹{v:CURRENCY@2016-03-31|num1} trillion of cash in circulation. A year later, after months of printing, there was ₹{v:CURRENCY@2017-03-31|num1} trillion. In all the years since 1990 it is the only time that the figure has gone down."
      ],
      "chart": {
@@ -59,7 +59,7 @@
         "label": "After the ban"
        }
       ],
-      "caption": "One dip, then two years to get back on the old path. The line today shows no sign that anything happened.",
+      "caption": "One dip, then about two years to get back on the old path.",
       "link": [
        "#in-economy?s=payments",
        "India economy: digital payments"
@@ -67,10 +67,10 @@
      }
     },
     {
-     "title": "What people stopped buying",
+     "title": "Who carried the cost",
      "body": [
-      "Most Indians were paid in cash and paid in cash. A motorbike was often bought with a bundle of it. In December 2016 the output of two-wheelers and other vehicles that are not cars was {min:IIPBIKEY@2016-11..2017-03|pct0a} lower than a year before. It was still falling in February.",
-      "The economy as a whole slowed from {v:GDPY@2016-07|pct1} in the summer of 2016 to {v:GDPY@2017-01|pct1} in the first quarter of 2017 and {v:GDPY@2017-07|pct1} by the third. Not all of that was the ban, because a new national sales tax arrived in July 2017. The figures also probably missed part of the damage. Small businesses that deal in cash are the ones that statisticians find hardest to count."
+      "Most Indians were paid in cash and spent it as cash, and those with the least had the fewest other ways to pay. Day labourers, small traders and farmers selling a crop felt it first. So did anyone who sold to them. In December 2016 the output of two-wheelers and other vehicles that are not cars was {min:IIPBIKEY@2016-11..2017-03|pct0a} lower than a year before.",
+      "The economy as a whole slowed from {v:GDPY@2016-07|pct1} in the summer of 2016 to {v:GDPY@2017-01|pct1} in the first quarter of 2017. The careful way to measure the damage is to compare districts that got new notes quickly with districts that waited longer, and the study that did so found a loss of at least 2% of output in the last quarter of 2016, fading over the months that followed. Even that may miss some of it. Small businesses that deal in cash are the hardest for statisticians to see."
      ],
      "chart": {
       "title": "Motorbikes are a cash business",
@@ -104,18 +104,20 @@
      }
     },
     {
-     "title": "The cash comes back",
+     "title": "The test",
      "body": [
-      "The plan needed some of the money not to return. In August 2018 the Reserve Bank finished counting. Of ₹15.41 trillion in old notes, ₹15.31 trillion had been handed in, which is 99.3%. Either there had been very little hidden cash, or its owners knew somebody with a bank account.",
-      "The banks were stuffed. Deposits grew {pch:BKDEPY@2016-03-31..2017-03-31|pct0} in the year to March 2017 and loans grew {pch:BKLOANY@2016-03-31..2017-03-31|pct0}."
+      "In August 2018 the Reserve Bank finished counting. Of ₹15.41 trillion in old notes, ₹15.31 trillion had been handed in, which is 99.3%.",
+      "There are two ways to read that. Either little hidden wealth was being held in notes, or its owners found ways to pay them in. For the plan it comes to the same thing. Hiding income is something people do every year, and what they hide seldom stays in notes for long. It goes into land, gold, a business or somebody else's name. Taking away the notes empties the pocket on one night and leaves the habit alone.",
+      "The government has a reply, and it deserves a hearing. Money that passes through a bank leaves a trail, and the tax office followed it. The official Economic Survey credited the note ban and the new national sales tax together with about 1.8 million additional taxpayers. It also found that many of them reported incomes close to the point where tax begins, so the early gain in revenue was modest."
      ],
-     "quote": "A tax dodge kept in banknotes turned out to be easy to turn into a deposit. It mostly took patience and a cousin."
+     "quote": "Taking away the notes empties the pocket on one night and leaves the habit alone."
     },
     {
-     "title": "The phone",
+     "title": "What stayed changed",
      "body": [
-      "One thing did change. Shopkeepers who had never taken anything but notes put a printed square by the till, and customers paid by phone. The national payment system, UPI, had opened a few months before the ban. Nobody could have planned the timing better, and there is not much evidence that anybody had. In September 2026 it handled ₹{v:UPIV@2026-09|num1} trillion, against ₹{v:UPIV@2019-11|num1} trillion in November 2019, when the figures here begin.",
-      "But phones did not replace notes. India had ₹{v:CURRENCY@2026-03-31|num1} trillion of cash in March 2026, more than twice as much as on the evening of the speech. As a share of the economy it was {v:CASHGDP@2026-03-31|pct1}. Ten years earlier it had been {v:CASHGDP@2016-03-31|pct1}."
+      "The lasting effect was one that had not been the main aim. Shopkeepers who had only ever taken notes began to accept payment by phone, and kept doing so when the notes returned. The national payment system, UPI, had opened a few months before. In September 2026 it handled ₹{v:UPIV@2026-09|num1} trillion, against ₹{v:UPIV@2019-11|num1} trillion in November 2019, when the figures here begin. The public network and cheap mobile data did most of that work, and it's likely that much of it would have come anyway, only later.",
+      "Yet phones didn't replace notes. Cash was {v:CASHGDP@2016-03-31|pct1} of the economy in March 2016 and {v:CASHGDP@2026-03-31|pct1} in March 2026. People now pay by phone and keep notes at home as well, because a payment and a reserve are different needs.",
+      "Every sudden reform contains a guess about how people will respond. This one guessed that the notes were the problem. The count at the end showed that they were mostly a means, and that a country can change how it pays in a few weeks while what it hides, and why, takes a good deal longer."
      ],
      "chart": {
       "title": "Back where it started",
@@ -154,7 +156,7 @@
      "cite": "Chodorow-Reich, Gopinath, Mishra and Narayanan (2020), *Cash and the Economy: Evidence from India's Demonetization*, Quarterly Journal of Economics."
     },
     {
-     "title": "It mostly missed its targets",
+     "title": "The targets were harder to hit than the notes",
      "body": "The author looks back after three years at hidden income, forged notes, the tax base and the move out of cash. The evidence of success is thin on each. The costs in jobs and output were real, though the loss of output seems to have been brief.",
      "cite": "Lahiri (2020), *The Great Indian Demonetization*, Journal of Economic Perspectives."
     },
@@ -164,7 +166,7 @@
      "cite": "Crouzet, Gupta and Mezzanotti (2023), *Shocks and Technology Adoption: Evidence from Electronic Payment Systems*, Journal of Political Economy."
     }
    ],
-   "sources": "Cash, deposits, loans and payments: Reserve Bank of India; GDP and industrial output: Ministry of Statistics and Programme Implementation; cash as a share of GDP is calculated from the two, using GDP of the year that ends on the same day. The count of returned notes is from the Reserve Bank's annual report for 2017-18, and the withdrawal limit from its circulars of November 2016. The share of notes withdrawn is from the first two studies above. One trillion rupees is one lakh crore. The output series for two-wheelers also covers trains, ships and aircraft. Its growth in the spring of 2021 is left out, because it was measured against the lockdown a year before, when factories were shut."
+   "sources": "Cash, deposits, loans and payments: Reserve Bank of India; GDP and industrial output: Ministry of Statistics and Programme Implementation; cash as a share of GDP is calculated from the two, using GDP of the year that ends on the same day. The count of returned notes is from the Reserve Bank's annual report for 2017-18, and the withdrawal limit from its circulars of November 2016. The share of notes withdrawn is from the first two studies above. One trillion rupees is one lakh crore. The output series for two-wheelers also covers trains, ships and aircraft. Its growth in the spring of 2021 is left out, because it was measured against the lockdown a year before, when factories were shut. The count of new taxpayers is from the Ministry of Finance's Economic Survey 2017-18."
   },
   {
    "kind": "case",
@@ -2301,8 +2303,8 @@
    "id": "south-pays-north",
    "tab": "in-states",
    "kicker": "India · States",
-   "title": "South India had fewer children, and then somebody counted heads",
-   "dek": "Tamil Nadu raises {v:OWN_TN@2024-10|pct0} of its state government's income itself. Bihar raises {v:OWN_BR@2024-10|pct0} and is sent the rest. That is how a country is supposed to work. The trouble is that the shares of the money, and of the seats in Parliament, depend on counting heads, and the south did what it was told and had fewer of them.",
+   "title": "What does a country owe the states that did as they were asked?",
+   "dek": "In the 1970s India asked its states to slow the growth of their populations. The southern states got there first. But a state's share of national taxes, and of seats in Parliament, depends partly on how many people it has. Two fair principles have been pulling against each other ever since, and in 2026 both had to be settled in the same year.",
    "from": "2004-04",
    "to": "2026-03",
    "stats": [
@@ -2325,10 +2327,10 @@
    ],
    "sections": [
     {
-     "title": "Two states",
+     "title": "Two states, one budget",
      "body": [
-      "In 2025-26 the average income in Tamil Nadu was ₹{v:PERHEAD_TN@2025-10|num0},000 and in Bihar ₹{v:PERHEAD_BR@2025-10|num0},000. One makes cars and telephones. The other grows rice and sends its young men to work in the first. The central government collects income tax and most of the goods tax everywhere, keeps the larger part, and hands 41% of the main pot back to the states.",
-      "Every five years a Finance Commission decides who gets what. It leans heavily towards the poor states, as it should. Out of every hundred rupees shared out up to 2026, Bihar got about ten and Tamil Nadu four."
+      "In 2025-26 average income was ₹{v:PERHEAD_TN@2025-10|num0},000 in Tamil Nadu and ₹{v:PERHEAD_BR@2025-10|num0},000 in Bihar. Tamil Nadu's government raises {v:OWN_TN@2024-10|pct0} of its income itself. Bihar's raises {v:OWN_BR@2024-10|pct0} and is sent the rest. That gap says little about effort. A tax on sales and incomes brings in more where sales and incomes are larger.",
+      "The central government collects income tax and much of the tax on goods everywhere, keeps the larger part, and hands 41% of the main pot back to the states. Every five years an independent Finance Commission decides who gets what. The heaviest weight goes to how far a state's income falls below the richest ones, because children in a poor state need schools as much as children in a rich one."
      ],
      "chart": {
       "title": "How much a state raises for itself",
@@ -2361,7 +2363,7 @@
        }
       ],
       "notes": [],
-      "caption": "The southern states raise about three-quarters themselves and Bihar about a quarter. The order has hardly changed in twenty years.",
+      "caption": "Tamil Nadu and Karnataka raise around three-quarters themselves and Bihar about a quarter. The order has hardly changed in twenty years, because it follows income.",
       "link": [
        "#in-states?s=finances",
        "India states: public finances"
@@ -2369,10 +2371,10 @@
      }
     },
     {
-     "title": "It is less than it sounds",
+     "title": "The complaint, per person",
      "body": [
-      "Southern politicians like to say what they get back for each rupee of tax that they send, and the answer is usually well under one. It is a good line. It proves only that they are richer.",
-      "Look at it per person and there is a surprise. In 2024-25 Delhi sent ₹{v:SENT_BR@2024-10|num1} thousand for each person in Bihar and ₹{v:SENT_TN@2024-10|num1} thousand for each person in Tamil Nadu. The state that is five times poorer gets about a third more. In 2021-22 there was next to nothing in it."
+      "Southern politicians often quote what their state gets back for each rupee of tax collected there, and it is usually well under one. That figure is accurate, and it would be true in any country that shares money between richer and poorer regions. It mostly tells you which regions are richer.",
+      "The money per person shows more. In 2024-25 Delhi sent ₹{v:SENT_BR@2024-10|num1} thousand for each person in Bihar and ₹{v:SENT_TN@2024-10|num1} thousand for each person in Tamil Nadu. A state with about a fifth of the income gets about a third more. As recently as 2021-22 there was next to nothing in it. Seen from Chennai the transfer looks large. Seen from Patna, against the size of the need, it looks small. Both are right."
      ],
      "chart": {
       "title": "What Delhi sends for each person",
@@ -2418,26 +2420,27 @@
      }
     },
     {
-     "title": "A promise about babies",
+     "title": "The promise",
      "body": [
-      "In 1976 the government wanted smaller families and saw a difficulty. Seats in Parliament go by population, so a state that succeeded would lose some. It therefore froze the seats at the numbers of the 1971 census. The freeze was meant to last until 2001 and was then put off until after 2026.",
-      "The south kept its side. A woman in Tamil Nadu now has {v:TFR_TN@2023-07|num1} children on average and in Kerala {v:TFR_KL@2023-07|num1}. In Bihar it is {v:TFR_BR@2023-07|num1}. For its good behaviour the south faced a smaller share of the money and, once the freeze ran out, of the seats. One estimate had Tamil Nadu going from 39 to 31."
+      "Seats in Parliament are shared out by population, so in 1976 a state that slowed its growth stood to lose some. To remove that penalty the government froze the seats at the numbers of the 1971 census. The freeze was meant to last until 2001 and was then extended until after 2026.",
+      "Women in Tamil Nadu now have {v:TFR_TN@2023-07|num1} children on average, and in Kerala {v:TFR_KL@2023-07|num1}. In Bihar it is {v:TFR_BR@2023-07|num1}, down from {v:TFR_BR@2003-07|num1} twenty years before. Girls' schooling, healthier children and family clinics brought the numbers down in both places. The south simply had them earlier. Between 2011 and 2025 the population is estimated to have grown by {pch:POP_BR@2011-10..2025-10|pct0} in Bihar and {pch:POP_TN@2011-10..2025-10|pct0} in Tamil Nadu. One estimate had Tamil Nadu falling from 39 seats to 31 if the freeze simply ended."
+     ]
+    },
+    {
+     "title": "Two settlements in one year",
+     "body": [
+      "In February 2026 a new Finance Commission's shares were published. It kept a tenth of the weight for states that had slowed the growth of their populations, and for the first time gave another tenth to a state's contribution to the national economy. Karnataka's share rose from 3.6% to 4.1% and Kerala's from 1.9% to 2.4%. Tamil Nadu's hardly moved. Bihar and Uttar Pradesh gave up a little.",
+      "In December Parliament voted to give every state half as many seats again, with the shares left as they were, and enough state assemblies were reported to have agreed. That keeps the promise of 1976. It also has a cost, which falls on people who had no part in making the promise. Bihar has 40 seats and Kerala 20, but Bihar has nearly four times the people, so a member from Bihar speaks for almost twice as many."
+     ]
+    },
+    {
+     "title": "Two kinds of fairness",
+     "body": [
+      "One person, one vote is a sound principle. So is keeping your word to those who acted on it. No formula can satisfy both in full, and each side of this argument is defending one of them. That is why it is so hard to settle, and why it helps to say which one you are talking about.",
+      "The figures add something that neither side mentions much. After decades of transfers, income per person in Tamil Nadu was still more than five times Bihar's in 2025-26, and in 2011-12 it had been a little over four times. Shared taxes pay for schools and clinics, and those matter for their own sake, but by themselves they have not closed the distance. And the two halves will need each other more. The south is ageing and will be short of workers. Bihar has them, and many already go south to find work.",
+      "The birth rates are converging too, so in a generation the argument about counting heads will have faded. The question under it will still be there: whether what matters is how the money is divided, or how easily a person born in one state can make a life in another."
      ],
-     "quote": "They were told to have fewer children for the good of the nation. Then the nation counted the children."
-    },
-    {
-     "title": "A year of bargains",
-     "body": [
-      "In 2026 both questions came up at once. In February a new Finance Commission's shares were published. It added a small prize for contributing to the national economy, and Karnataka's share rose from 3.6% to 4.1% and Kerala's from 1.9% to 2.4%. Tamil Nadu's hardly moved. Bihar and Uttar Pradesh gave up a little.",
-      "In December Parliament voted to change the constitution so that every state gets half as many seats again, with the shares left as they were. By the middle of the month the necessary half of the state assemblies had agreed, though Kerala's was reported to have voted against. So a voter in Bihar will go on counting for rather less than one in Kerala for another generation, which is also hard to defend."
-     ]
-    },
-    {
-     "title": "What a union is for",
-     "body": [
-      "There is no answer that is fair to everyone. One person, one vote says that the north should have more seats. A promise is a promise says that it shouldn't. Rich helping poor says that the money should flow north. It has, for decades, and in 2025-26 income in Bihar was still less than a fifth of Tamil Nadu's.",
-      "That last number is the real complaint, on both sides. The south wouldn't mind so much paying for a ladder. It suspects that it is paying for a chair."
-     ]
+     "quote": "One person, one vote is a sound principle. So is keeping your word to those who acted on it."
     }
    ],
    "lessons": [
@@ -2453,11 +2456,11 @@
     },
     {
      "title": "Moving would do more than sending money",
-     "body": "People in India move between states far less than they would if the border weren't there. Rations, college places and state jobs stop at it. If a Bihari could settle in Chennai as easily as in the next district, there would be less need to send anything to Bihar.",
+     "body": "People in India move between states far less than they would if the border weren't there. Access to subsidised food, college places and state jobs often stops at it. The authors see these limits as part of the reason. Making it easier to move could narrow the gaps in income in a way that transfers alone have not.",
      "cite": "Kone, Liu, Mattoo, Özden and Sharma (2018), *Internal Borders and Migration in India*, Journal of Economic Geography."
     }
    ],
-   "sources": "State budgets, income and population: Reserve Bank of India, Handbook of Statistics on Indian States, by financial year. What a state raises itself is its own taxes and charges, over all its day-to-day income; the rest is its share of central taxes and grants. Both are calculated here from its spending and its revenue deficit, and the money per person with projected populations, since there has been no census since 2011. Children per woman: Sample Registration System. The Finance Commission's shares, the vote in Parliament and the estimate of seats are from official reports and the press, as of December 2026."
+   "sources": "State budgets, income and population: Reserve Bank of India, Handbook of Statistics on Indian States, by financial year. What a state raises itself is its own taxes and charges, over all its day-to-day income; the rest is its share of central taxes and grants. Both are calculated here from its spending and its revenue deficit, and the money per person with projected populations, since there has been no census since 2011. Children per woman: Sample Registration System. The Finance Commission's shares, the vote in Parliament and the estimate of seats are from official reports and the press, as of December 2026. Weights in the 2026-31 formula: report of the Sixteenth Finance Commission. The number of people for each member of Parliament uses the present seats and the projected populations."
   },
   {
    "kind": "case",
