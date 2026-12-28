@@ -68,7 +68,7 @@ def close_before(r, t):
     if not r or not t:
         return None
     m = r.get('meta') or {}
-    day = lambda x: dt.datetime.fromtimestamp(x + m.get('gmtoffset', 0), dt.timezone.utc).date()  # noqa: E731
+    day = C.bar_day(m)
     cl = ((r.get('indicators') or {}).get('quote') or [{}])[0].get('close') or []
     got = {day(x): c for x, c in zip(r.get('timestamp') or [], cl) if c is not None}
     for d, c in C.seen_closes(m.get('symbol')).items():

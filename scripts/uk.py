@@ -245,6 +245,13 @@ def ons_series(path, cdid, ds, freq):
     return out
 
 
+def london_days(closes, pound):
+    """Yahoo's long history of the FTSE indices also holds one bar a quarter, dated on its first or last day whether or not London was open, with
+    a price from another day. The Bank of England publishes the pound on every working day, so a date it has no rate for is not a trading day."""
+    last = max(pound, default=dt.date.min)
+    return {d: c for d, c in closes.items() if d.weekday() < 5 and (d > last or d in pound)}
+
+
 def boe_csv(codes, start='01/Jan/2000'):
     u = (f'{BOE}/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom={start}&Dateto=now&SeriesCodes={",".join(codes)}'
          '&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N')
@@ -304,7 +311,7 @@ def all_series(offline):
         for k, sym in (('FTSE100', '^FTSE'), ('FTSE250', '^FTMC')):
             try:
                 r = C.get_json(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?interval=1d&period1=946684800&period2={int(time.time())}')['chart']['result'][0]
-                got[k] = {dt.date.fromisoformat(d): c for d, c, _ in C.daily_bars(r)}
+                got[k] = london_days({dt.date.fromisoformat(d): c for d, c, _ in C.daily_bars(r)}, got.get('GBPUSD') or {})
             except Exception as e:
                 FAILED.append(k)
                 C.log('UK', f'Yahoo {k}', 'FAILED', f'{type(e).__name__}: {str(e)[:120]}')

@@ -35,6 +35,7 @@ import sys
 import time
 import urllib.parse
 import zipfile
+import zoneinfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
@@ -577,11 +578,13 @@ def update_futures(offline, backfill):
                 r0 = res[0]
                 ts = r0.get('timestamp') or []
                 closes = ((r0.get('indicators') or {}).get('quote') or [{}])[0].get('close') or []
-                gmt = (r0.get('meta') or {}).get('gmtoffset', -18000)
+                day = C.bar_day(r0.get('meta') or {})
                 for t_, c in zip(ts, closes):
                     if c is None:
                         continue
-                    d = dt.datetime.fromtimestamp(t_ + gmt, dt.timezone.utc).date().isoformat()
+                    if day(t_).weekday() > 4:  # Sunday evening's first trades: Monday's bar will hold the close
+                        continue
+                    d = day(t_).isoformat()
                     lab = contract_label(y, m)
                     rows[(d, mkt, lab)] = {'date': d, 'market': mkt, 'contract': lab, 'ticker': ticker,
                                            'close': round(float(c), 4), 'source': 'yahoo'}
@@ -602,6 +605,25 @@ def migrate_futures_labels(rows):
             y = 2000 + int(lab[-2:])
             lab = contract_label(y, MON.index(lab[:3]) + 1)
             r = dict(r, contract=lab)
+        out[(d, mkt, lab)] = r
+    return out
+
+
+def migrate_futures_dates(rows):
+    """Until December 2026 Yahoo's daily bars were dated with the winter clock all year, which put every summer close on the day before
+    (Monday's on Sunday, none on Friday). Moves them to their own day. A summer without a Sunday row is right already."""
+    zone = zoneinfo.ZoneInfo('America/New_York')
+    nxt = lambda d: dt.date.fromisoformat(d) + dt.timedelta(days=1)  # noqa: E731
+    summer = lambda d: bool(dt.datetime.combine(nxt(d), dt.time(0), zone).dst())  # noqa: E731
+    wrong = {d[:4] for (d, _, _), r in rows.items() if r['source'] == 'yahoo' and dt.date.fromisoformat(d).weekday() == 6 and summer(d)}
+    out = {}
+    for (d, mkt, lab), r in rows.items():
+        if r['source'] == 'yahoo':
+            if d[:4] in wrong and summer(d):
+                d = nxt(d).isoformat()
+                r = dict(r, date=d)
+            if dt.date.fromisoformat(d).weekday() > 4:
+                continue
         out[(d, mkt, lab)] = r
     return out
 
@@ -1410,7 +1432,7 @@ def main():
             C.write_json('sep.json', {'generated': C.now_utc().isoformat(timespec='minutes'),
                                       'meetings': [dict(date=k, **v) for k, v in sorted(meets.items())]})
     if run('futures'):
-        rows = migrate_futures_labels(read_futures())
+        rows = migrate_futures_dates(migrate_futures_labels(read_futures()))
         write_futures(rows)
         rows = update_futures(a.offline, a.backfill_curves)
         rows = update_eia_front(rows, a.offline)

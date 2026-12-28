@@ -10,6 +10,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+import zoneinfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCH = os.path.join(ROOT, 'archive')
@@ -196,10 +197,20 @@ def clean(v, nd=4):
     return round(f, nd)
 
 
+def bar_day(m):
+    """How to date the bars of a Yahoo chart: the calendar day on the exchange's own clock at that moment.
+    Yahoo's gmtoffset is only today's offset. A currency or future whose day starts at midnight falls on the day before for half the year if it is used."""
+    try:
+        zone = zoneinfo.ZoneInfo(m['exchangeTimezoneName'])
+        return lambda t: dt.datetime.fromtimestamp(t, zone).date()
+    except (KeyError, ValueError, zoneinfo.ZoneInfoNotFoundError):
+        return lambda t: dt.datetime.fromtimestamp(t + m.get('gmtoffset', 0), dt.timezone.utc).date()
+
+
 def daily_bars(r):
     """A Yahoo daily chart as [date, close, volume] rows, finished sessions only.
     - While a stock market is open its last bar is a running price, not a close, so it is left out. Futures and
-      currencies trade round the clock: all their bars count.
+      currencies trade round the clock: all their bars count, except one dated on a weekend, which is the start of Monday's.
     - Overnight Yahoo blanks the close of the session just finished; its last price is that close, so it fills the gap."""
     m = r.get('meta') or {}
     q = r['indicators']['quote'][0]
@@ -208,10 +219,11 @@ def daily_bars(r):
     stock = m.get('instrumentType') in ('INDEX', 'EQUITY', 'ETF')
     now = (m.get('currentTradingPeriod') or {}).get('regular') or {}
     is_open = stock and now.get('start') and now['start'] <= time.time() < now['end']
-    day = lambda t: dt.datetime.fromtimestamp(t + m.get('gmtoffset', 0), dt.timezone.utc).date().isoformat()  # noqa: E731
+    on = bar_day(m)
+    day = lambda t: on(t).isoformat()  # noqa: E731
     out, seen = [], _closes().setdefault(m.get('symbol') or '', {}) if stock else {}
     for i, (t, c, v) in enumerate(zip(ts, close, vol)):
-        if is_open and t >= now['start']:
+        if (is_open and t >= now['start']) or (not stock and m.get('instrumentType') != 'CRYPTOCURRENCY' and on(t).weekday() > 4):
             continue
         if c is None and stock and i == len(ts) - 1 and m.get('regularMarketPrice') and day(m.get('regularMarketTime') or 0) == day(t):
             c = m['regularMarketPrice']
@@ -256,7 +268,8 @@ def save_closes():
 def blank_day(r, after, before):
     """A date between two closes when the market traded but Yahoo has no close for it, or None."""
     m = r['meta']
-    day = lambda t: dt.datetime.fromtimestamp(t + m.get('gmtoffset', 0), dt.timezone.utc).date().isoformat()  # noqa: E731
+    on = bar_day(m)
+    day = lambda t: on(t).isoformat()  # noqa: E731
     blank = [day(t) for t, c in zip(r['timestamp'], r['indicators']['quote'][0]['close']) if c is None and after < day(t) < before]
     if not blank or m.get('instrumentType') not in ('INDEX', 'EQUITY', 'ETF'):
         return None
