@@ -21,3 +21,5 @@ saved,release,released,minutes_after,files,series
 2026-12-28T21:15Z,"Debt to the penny",2026-12-28T20:30Z,45,fiscal.json,
 2026-12-28T21:20Z,"Bank loans and deposits",2026-12-28T21:15Z,6,history.json macro.json,DFII10 DGS1 DGS10 DGS1MO DGS2 DGS20 DGS3 DGS30 DGS3MO DGS5 DGS6MO DGS7 DTWEXBGS
 2026-12-28T21:20Z,"Treasury yields",2026-12-28T21:15Z,6,history.json macro.json,DFII10 DGS1 DGS10 DGS1MO DGS2 DGS20 DGS3 DGS30 DGS3MO DGS5 DGS6MO DGS7 DTWEXBGS
+2026-12-28T21:29Z,"Bank loans and deposits",2026-12-28T21:15Z,14,banking.json history.json,
+2026-12-28T21:29Z,"Treasury yields",2026-12-28T21:15Z,14,banking.json history.json,
