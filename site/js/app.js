@@ -1,5 +1,5 @@
 import { h } from './charts.js';
-import { load } from './data.js';
+import { load, forget } from './data.js';
 import { viewHead } from './ui.js';
 import { GOATCOUNTER_CODE, LIVE_POLL_MINUTES, AUTHOR, SUBSTACK } from './config.js';
 import * as overview from './views/welcome.js';
@@ -180,9 +180,12 @@ function ago(iso) {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
+let lastFull = null;
 async function status() {
   const box = document.getElementById('status');
-  const [live, st] = await Promise.all([load('live.json', { fresh: true }).catch(() => null), load('status.json').catch(() => null)]);
+  const [live, st] = await Promise.all([load('live.json', { fresh: true }).catch(() => null), load('status.json', { again: true }).catch(() => null)]);
+  if (st && lastFull && st.fullUpdate !== lastFull) forget(); // new data since this page was opened
+  lastFull = st?.fullUpdate || lastFull;
   box.replaceChildren(
     h('span', {}, h('b', {}, 'Quotes '), h('span', { class: 'measured' }, live ? ago(live.generated) : 'unavailable')),
     h('span', {}, h('b', {}, 'Full update '), h('span', { class: 'measured' }, st ? ago(st.fullUpdate) : 'unavailable')));
@@ -293,8 +296,13 @@ window.addEventListener('hashchange', route);
 route();
 
 // Fresh quotes while the page is open: re-read live.json and redraw views that show it.
-setInterval(async () => {
+let polled = Date.now();
+async function poll() {
   if (document.hidden) return;
+  polled = Date.now();
   const live = await status();
   if (live) window.dispatchEvent(new CustomEvent('live', { detail: live }));
-}, LIVE_POLL_MINUTES * 60000);
+}
+setInterval(poll, LIVE_POLL_MINUTES * 60000);
+// a tab left in the background catches up as soon as it is looked at again
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - polled > LIVE_POLL_MINUTES * 60000) poll(); });

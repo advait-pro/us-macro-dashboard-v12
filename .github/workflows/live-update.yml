@@ -1,5 +1,6 @@
 # Fresh quotes and futures curves every 15 minutes in US trading hours (13:07-21:52 UTC, Monday-Friday). 
-# It publishes only site/data/live.json on top of the live site and does not commit, so the history stays clean.
+# It publishes only site/data/live.json (quotes) and markets.json (price charts and heat maps) on top of the live site and
+# does not commit, so the history stays clean.
 # GitHub has not been firing the schedule, so one run keeps going: it refreshes every 15 minutes for up to 4 hours 20
 # minutes in trading hours, and the site's 4-hourly check starts the next one (workflow_dispatch). A new run replaces
 # the one before it. Outside trading hours a run refreshes once and stops.
@@ -39,9 +40,15 @@ jobs:
           while :; do
             t0=$(date +%s)
             # a run lasts hours: pick up code pushed since it started
+            # (the files rewritten here are put aside first: a full update commits them too, and that stops the pull)
+            keep=$(mktemp -d); cp site/data/live.json site/data/markets.json "$keep"; git checkout -q -- .
             git pull -q --ff-only origin main || echo "::warning::could not refresh the code"
+            if [ "$t0" -gt "${first:=$t0}" ]; then cp "$keep"/*.json site/data/; fi
             # one failed refresh (a site that does not answer) must not end the run
-            if timeout 300 python3 scripts/fetch_live.py --quiet && timeout 240 bash scripts/publish_live.sh; then good=$((good + 1)); else echo "::warning::refresh failed at $(date -u +%H:%M) UTC"; fi
+            timeout 400 python3 scripts/fetch_data.py --only markets --quick --quiet & mk=$!
+            timeout 300 python3 scripts/fetch_live.py --quiet && files=(live.json) || files=()
+            wait "$mk" && files+=(markets.json) || echo "::warning::charts not refreshed"
+            if [ ${#files[@]} -gt 0 ] && timeout 240 bash scripts/publish_live.sh "${files[@]}"; then good=$((good + 1)); else echo "::warning::refresh failed at $(date -u +%H:%M) UTC"; fi
             day=$(date -u +%u); now=$(date -u +%H%M | sed 's/^0*//'); now=${now:-0}
             if [ "$day" -gt 5 ] || [ "$now" -lt 1250 ] || [ "$now" -ge 2150 ] || [ "$(date +%s)" -ge "$stop" ]; then break; fi
             sleep $(( 900 - ($(date +%s) - t0) > 0 ? 900 - ($(date +%s) - t0) : 1 ))

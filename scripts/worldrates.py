@@ -175,6 +175,24 @@ def yields(offline):
     return out
 
 
+def _direct(a):
+    """the policy rate from the central bank itself, where it gives a daily file: it runs to yesterday, the BIS file does not"""
+    since = (C.now_utc() - dt.timedelta(days=60)).date()
+    if a == 'US':
+        return {dt.date.fromisoformat(d): v - 0.125 for d, v in C.read_json('macro.json')['series']['DFEDTARU'][-60:] if v is not None}
+    if a == 'GB':
+        import uk
+        return {d if isinstance(d, dt.date) else dt.date.fromisoformat(d): v for d, v in uk.boe_csv(['IUDBEDR'], since.strftime('%d/%b/%Y'))['IUDBEDR'].items()}
+    if a == 'CA':
+        return _dated(_get(f'https://www.bankofcanada.ca/valet/observations/V39079/csv?start_date={since}'), '%Y-%m-%d', 1)
+    if a == 'AU':
+        t = _get('https://www.rba.gov.au/statistics/tables/csv/f1-data.csv')
+        ids = next(r for r in csv.reader(io.StringIO(t)) if r and r[0] == 'Series ID')
+        return {d: v for d, v in _dated(t, '%d-%b-%Y', ids.index('FIRMMCRTD')).items() if d >= since}
+    if a == 'BR':
+        return {dt.datetime.strptime(x['data'], '%d/%m/%Y').date(): float(x['valor']) for x in json.loads(_get(f'https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial={since:%d/%m/%Y}&dataFinal={C.now_utc():%d/%m/%Y}'))}
+
+
 def steps(ser):
     """[[date, rate]...] at the first reading and every change"""
     out = []
@@ -208,6 +226,13 @@ def policy(offline):
             C.log('World rates', 'ECB deposit rate', 'ok')
         except Exception as e:
             C.log('World rates', 'ECB deposit rate', 'FAILED', f'{type(e).__name__}: {e}')
+        for a in ('US', 'GB', 'CA', 'AU', 'BR'):
+            try:
+                got = {d: v for d, v in _direct(a).items() if v is not None and d <= C.now_utc().date()}
+                C.merge_series(f'POLICY_{a}', got)
+                C.log('World rates', f'policy rate {a}, from its central bank', 'ok', f'latest {max(got)}')
+            except Exception as e:
+                C.log('World rates', f'policy rate {a}, from its central bank', 'FAILED', f'{type(e).__name__}: {e}')
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'policy_updates.json'), encoding='utf-8') as f:
         extra = json.load(f)
     today = C.now_utc().date()

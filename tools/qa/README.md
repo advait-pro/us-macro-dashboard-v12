@@ -13,6 +13,15 @@ so it can be read through for logic errors.
 
 Needs Node 18+ and Playwright with Chromium (`npm i playwright && npx playwright install chromium`).
 
+## Freshness sweep
+
+`node tools/qa/freshness.js <out.json> [route regex] [site folder]`, then `python3 tools/qa/freshness.py <out.json> [site folder]`.
+Opens every page (two to three minutes; run it in halves with the regex) and lists the last date drawn on every line of every time chart. The second step
+prints the lines that stop earlier than their own rhythm allows (a daily line more than 5 days old, a weekly one more
+than 13, a monthly one more than 125, a quarterly one more than 280) and quotes that have stopped moving. Sources known to publish later
+than that are listed in `SLOW` with the reason. Before adding one, check that the publisher really has nothing newer.
+Run it on a fresh clone of the published site.
+
 ## External checks
 
 `scripts/external_checks.py` runs at the end of every full update and compares the numbers the site calculates

@@ -907,6 +907,9 @@ def build(offline=False, only=None):
     ids += ['SVC_' + i.upper() for _, x, m in SERVICES for i in (x, m)]
     ids += [k for g in BOE_SERIES.values() for k in g] + ['FTSE100', 'FTSE250'] + [k for k in got]
     S = {k: C.merge_series('UK_' + k, got[k]) if k in got else C.read_series('UK_' + k) for k in dict.fromkeys(ids)}
+    for k in ('FTSE100', 'FTSE250'):  # the archive still holds the odd bars of earlier downloads, and merging brings them back
+        S[k] = london_days(S[k], S['GBPUSD'])
+        C.write_series('UK_' + k, S[k])
 
     site = {k: s for k, s in S.items() if s and not k.startswith(('TAX_', 'SITC_', 'SVC_'))}
     recent = lambda s: {d: v for d, v in s.items() if d.year >= 2000}  # noqa: E731

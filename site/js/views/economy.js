@@ -1,3 +1,4 @@
+import { toNow } from '../livecurve.js';
 import { load, S, yoy, yoyQ, change, fmt, last } from '../data.js';
 import { industrySection } from './gdpind.js';
 import { viewHead, section, failed, panels, readingCell } from '../ui.js';
@@ -103,7 +104,7 @@ function pages(m) {
         ['Prices and financing', '', [
           { title: 'Home prices, year over year', src: 'S&P Cotality Case-Shiller', freq: 'm', yFmt: pct(1), zero: true, series: [{ name: 'Case-Shiller national', color: C.s1, points: yoy(S(m, 'CSUSHPINSA')) }] },
           { title: 'Median new home price', src: 'Census', freq: 'q', yFmt: (v) => `$${(v / 1000).toFixed(0)}K`, series: [{ name: 'Median price', color: C.s1, points: S(m, 'MSPNHSUS') }] },
-          { title: 'Mortgage rate and the 10-year Treasury', src: 'Freddie Mac, Treasury', freq: 'd', span: true, yFmt: pct(1), legend: true, series: [{ name: '30-year mortgage', color: C.s1, points: S(m, 'MORTGAGE30US') }, { name: '10-year Treasury', color: C.s3, points: S(m, 'DGS10') }] },
+          { title: 'Mortgage rate and the 10-year Treasury', src: 'Freddie Mac, Treasury; the last point of the 10-year is a live quote until the day\'s close is published', freq: 'd', span: true, yFmt: pct(1), legend: true, series: [{ name: '30-year mortgage', color: C.s1, points: S(m, 'MORTGAGE30US') }, { name: '10-year Treasury', color: C.s3, points: S(m, 'DGS10') }] },
         ]],
       ],
     },
@@ -171,7 +172,7 @@ function pages(m) {
 
 export async function render(root, params, { setParam, sub }) {
   let m;
-  try { m = await load('macro.json'); } catch (e) { root.append(viewHead('Economy'), failed('Economic data', e)); return; }
+  try { m = toNow(await load('macro.json'), sub === 'housing' ? await load('live.json', { fresh: true }).catch(() => null) : null); } catch (e) { root.append(viewHead('Economy'), failed('Economic data', e)); return; }
   if (sub === 'fed') {
     root.append(viewHead('Economy', 'Four times a year, each Federal Reserve policymaker writes down where they expect growth, unemployment, inflation and the policy rate to be at the end of each year. Each dot is one person; the median is the headline.'));
     await sepSection(root, params, setParam);

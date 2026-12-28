@@ -51,6 +51,7 @@ const r100 = { yFmt: (v) => v.toFixed(0), tipFmt: (v) => v.toFixed(1) };
 
 const sgn = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`;
 const pct = (v) => `${sgn(v, Math.abs(v) < 10 ? 2 : 1)}%`;
+const upto = (g) => (g.open ? `so far on ${day(g.asof)} (${g.open === g.items.length ? 'the market is' : 'some markets are'} still open)` : `to the close of ${day(g.asof)}`);
 const day = (s) => (s ? new Date(`${s}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '');
 const bn = (v) => (v >= 1000 ? `$${(v / 1000).toFixed(2)} tn` : `$${v.toFixed(0)} bn`);
 
@@ -83,13 +84,19 @@ export async function render(root, params, ctx) {
   try {
     mk = await load('markets.json');
   } catch (e) { root.append(failed('Market data', e)); return; }
-  const heat = mk.heat || {};
+  let heat = mk.heat || {};
 
   const liveBox = h('div', { class: 'panels readings' });
   root.append(liveBox);
   const keys = LIVE[sub];
   load('live.json', { fresh: true }).then((l) => liveBox.replaceChildren(...liveCells(l, keys))).catch(() => liveBox.remove());
-  const onLive = (e) => { if (ctx.isCurrent()) liveBox.replaceChildren(...liveCells(e.detail, keys)); else window.removeEventListener('live', onLive); };
+  let redraw = () => drawMap(); // the heatmap, and the charts below it once they are there
+  const onLive = async (e) => {
+    if (!ctx.isCurrent()) { window.removeEventListener('live', onLive); return; }
+    liveBox.replaceChildren(...liveCells(e.detail, keys));
+    const n = await load('markets.json', { again: true }).catch(() => null);
+    if (n && n.generated !== mk.generated && ctx.isCurrent()) { mk = n; heat = mk.heat || {}; redraw(); }
+  };
   window.addEventListener('live', onLive);
 
   let hz = HZ.some(([k]) => k === params.get('h')) ? params.get('h') : 'd1';
@@ -105,11 +112,11 @@ export async function render(root, params, ctx) {
       if (!S?.items?.length) { mapBox.replaceChildren(failed('Sector heatmap', new Error('no data'))); return; }
       const items = S.items.map((d) => ({
         id: d.t, label: SHORT[d.name] || d.name, sub: d.t, v: d.tv || 1, c: d[hz] ?? null,
-        tip: [['Move', d[hz] == null ? 'n/a' : pct(d[hz])], ['Since', since(d)], ['Sector', d.name], ['Fund', `${d.t}, last close $${fmt.num(d.px, 2)} (${day(d.asof)})`],
+        tip: [['Move', d[hz] == null ? 'n/a' : pct(d[hz])], ['Since', since(d)], ['Sector', d.name], ['Fund', `${d.t}, ${d.open ? 'now' : 'last close'} $${fmt.num(d.px, 2)} (${day(d.asof)})`],
           ['Value traded a day', d.tv ? `$${fmt.num(d.tv / 1000, 2)} bn (20-session average)` : 'n/a']],
       }));
       mapBox.replaceChildren(
-        ...section('US sectors: the 11 S&P 500 sectors', `Size: average daily value traded in each sector fund. Colour: price change of the fund over ${hzName()}, to the close of ${day(S.asof)}.`),
+        ...section('US sectors: the 11 S&P 500 sectors', `Size: average daily value traded in each sector fund. Colour: price change of the fund over ${hzName()}, ${upto(S)}.`),
         treemap({ items, cap, fmt: pct, aspect: 0.5, label: `Heatmap of US stock market sectors, coloured by ${hzName()} price change` }),
         heatKey(cap, (v) => `${sgn(v, Number.isInteger(v) ? 0 : 1)}%`, 'Fall', 'Rise'),
         movers(items, hzName(), pct, (d) => `${d.label} (${d.sub})`, ['Best sectors', 'Worst sectors']),
@@ -133,10 +140,10 @@ export async function render(root, params, ctx) {
       if (!W?.items?.length) { mapBox.replaceChildren(failed('World index heatmap', new Error('no data'))); return; }
       const items = W.items.map((d) => ({
         id: d.symbol, label: d.t, sub: d.country, group: d.region, v: 1, c: d[hz] ?? null,
-        tip: [['Move', d[hz] == null ? 'n/a' : pct(d[hz])], ['Since', since(d)], ['Index', d.name], ['Last close', `${fmt.num(d.px, 2)} (${day(d.asof)})`], ['Market', d.country]],
+        tip: [['Move', d[hz] == null ? 'n/a' : pct(d[hz])], ['Since', since(d)], ['Index', d.name], [d.open ? 'Now' : 'Last close', `${fmt.num(d.px, 2)} (${day(d.asof)})`], ['Market', d.country]],
       }));
       mapBox.replaceChildren(
-        ...section(`World stock indexes: ${W.items.length} markets`, `Colour: index change over ${hzName()} in local currency, to each market's latest close. Tiles are the same size; grouped by region.`),
+        ...section(`World stock indexes: ${W.items.length} markets`, `Colour: index change over ${hzName()} in local currency, to each market's latest close${W.open ? ', or its price so far if it is still open' : ''}. Tiles are the same size; grouped by region.`),
         treemap({ items, groups: true, sort: false, cap, fmt: pct, aspect: 0.6, label: `Heatmap of world stock indexes, coloured by ${hzName()} change` }),
         heatKey(cap, (v) => `${sgn(v, Number.isInteger(v) ? 0 : 1)}%`, 'Fall', 'Rise'),
         movers(items, hzName(), pct, (d) => `${d.label} (${d.sub})`),
@@ -146,11 +153,11 @@ export async function render(root, params, ctx) {
       if (!E?.items?.length) { mapBox.replaceChildren(failed('Equity heatmap', new Error('no data'))); return; }
       const items = E.items.map((d) => ({
         id: d.t, label: d.t, sub: d.name, group: d.sector, v: d.cap, c: d[hz] ?? null,
-        tip: [['Move', d[hz] == null ? 'n/a' : pct(d[hz])], ['Since', since(d)], ['Last close', `$${fmt.num(d.px, 2)} (${day(d.asof)})`],
+        tip: [['Move', d[hz] == null ? 'n/a' : pct(d[hz])], ['Since', since(d)], [d.open ? 'Now' : 'Last close', `$${fmt.num(d.px, 2)} (${day(d.asof)})`],
           ['Market cap', bn(d.cap)], ['Shares', `${fmt.num(d.shares / 1e6, 0)} m`], ['Sector', `${d.sector} (site grouping)`]],
       }));
       mapBox.replaceChildren(
-        ...section(`US equities: ${E.items.length} of the largest companies`, `Size: market capitalisation. Colour: price change over ${hzName()}, to the close of ${day(E.asof)}.`),
+        ...section(`US equities: ${E.items.length} of the largest companies`, `Size: market capitalisation. Colour: price change over ${hzName()}, ${upto(E)}.`),
         treemap({ items, groups: true, cap, fmt: pct, aspect: 0.62, label: `Heatmap of US stocks by market cap, coloured by ${hzName()} price change` }),
         heatKey(cap, (v) => `${sgn(v, Number.isInteger(v) ? 0 : 1)}%`, 'Fall', 'Rise'),
         movers(items, hzName(), pct, (d) => `${d.sub} (${d.label})`),
@@ -187,22 +194,24 @@ export async function render(root, params, ctx) {
 
   // history charts under Equities (indexes) and Forex (gold and the dollar)
   if (sub === 'world') return;
-  const src = (k) => `${mk.meta?.[k]?.src || 'Yahoo Finance'}, daily close`;
+  const src = (k) => `${mk.meta?.[k]?.src || 'Yahoo Finance'}, daily close${mk.meta?.[k]?.open ? '; the last point is the price so far today' : ''}`;
   const blocks = [];
   const draw = (x0) => blocks.forEach(([box, specs, cols]) => box.replaceChildren(chartGrid(specs(x0), x0, cols).node));
-  const rc = rangeControl(params, setParam, draw, '5Y');
+  let from; // start of the range on screen
+  const rc = rangeControl(params, setParam, (x0) => draw(from = x0), '5Y');
+  redraw = () => { drawMap(); draw(from); };
   const block = (specs, cols = 2) => { const box = h('div', {}); blocks.push([box, specs, cols]); return box; };
   if (sub === 'commodities') {
     const MET = [['gold', 'Gold', C.accent], ['silver', 'Silver', C.cool], ['copper', 'Copper', C.bad], ['aluminium', 'Aluminium', C.s1], ['ironore', 'Iron ore', C.ok]];
-    const NRG = [['crude', 'WTI crude', C.s1], ['wheat', 'Wheat', C.accent], ['corn', 'Corn', C.ok]];
+    const NRG = [['crude', 'WTI crude', C.s1], ['brent', 'Brent crude', C.s3], ['natgas', 'Natural gas', C.bad], ['wheat', 'Wheat', C.accent], ['corn', 'Corn', C.ok]];
     const one = ([k, n, c], money) => ({ title: mk.meta?.[k]?.name || n, src: src(k), freq: 'd', yFmt: money, tipFmt: money, series: [{ name: `${n}, ${mk.meta?.[k]?.unit || ''}`, color: c, points: pts(mk, k) }] });
     const usd = (d) => (v) => `$${fmt.num(v, d)}`, cents = (v) => `${fmt.num(v, 0)}¢`;
     root.append(...section('Prices over time', 'Rebased lines set each price to 100 on the first day of the range, so they show percentage moves on one scale (calculated). Below, each price on its own.'), controls(rc.node),
       block((x0) => [
         { title: 'Metals, rebased to 100', src: 'Calculated from daily closes', freq: 'd', tall: true, ...r100, series: MET.map(([k, n, c]) => ({ name: n, color: c, points: rebased(pts(mk, k), x0) })) },
-        { title: 'Oil and grains, rebased to 100', src: 'Calculated from daily closes', freq: 'd', tall: true, ...r100, series: NRG.map(([k, n, c]) => ({ name: n, color: c, points: rebased(pts(mk, k).filter(([, v]) => v > 0), x0) })) },
+        { title: 'Oil, gas and grains, rebased to 100', src: 'Calculated from daily closes', freq: 'd', tall: true, ...r100, series: NRG.filter(([k]) => mk.series[k]).map(([k, n, c]) => ({ name: n, color: c, points: rebased(pts(mk, k).filter(([, v]) => v > 0), x0) })) },
       ]),
-      block(() => [one(MET[0], usd(0)), one(MET[1], usd(2)), one(MET[2], usd(2)), one(MET[3], usd(0)), one(MET[4], usd(0)), one(NRG[0], usd(0)), one(NRG[1], cents), one(NRG[2], cents)]));
+      block(() => [one(MET[0], usd(0)), one(MET[1], usd(2)), one(MET[2], usd(2)), one(MET[3], usd(0)), one(MET[4], usd(0)), one(NRG[0], usd(0)), ...(mk.series.brent ? [one(NRG[1], usd(0)), one(NRG[2], usd(2))] : []), one(NRG[3], cents), one(NRG[4], cents)]));
     root.append(note('All series are front-month futures from Yahoo Finance (unofficial), which roll to the next contract near expiry. WTI settled below zero on 20 April 2020; the rebased oil line leaves that day out because a negative price cannot be rebased. For oil and gas futures curves, see Energy.'));
   } else if (sub === 'equities') {
     root.append(...section('Stock indexes', 'The S&P 500, Nasdaq-100, Nikkei 225 and KOSPI, set to 100 on the first day of the range so the lines show percentage moves in local currency.'), controls(rc.node),
@@ -223,5 +232,5 @@ export async function render(root, params, ctx) {
       ]));
     root.append(note('Gold is the front-month COMEX futures contract (Yahoo Finance GC=F), which rolls to the next active month near expiry. The ICE dollar index weighs the dollar against six currencies, mostly the euro; the Fed\'s broad index on the Liquidity page covers 26.'));
   }
-  draw(rc.x0);
+  draw(from = rc.x0);
 }

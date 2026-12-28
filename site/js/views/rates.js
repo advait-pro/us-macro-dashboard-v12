@@ -5,7 +5,7 @@ import { rangeControl, controls, C } from './common.js';
 import { chartGrid, combinePanel } from './grid.js';
 import { explorer } from './explorer.js';
 import { liveCells } from './overview.js';
-import { TENORS, liveCurve } from '../livecurve.js';
+import { TENORS, liveCurve, toNow } from '../livecurve.js';
 
 
 export const SUBS = [['yields', 'Live yields and the curve'], ['history', 'Policy, spreads and credit']];
@@ -33,7 +33,7 @@ export async function render(root, params, ctx) {
   try { now = liveCurve(m, await load('live.json', { fresh: true })); } catch (e) { /* the official curve still draws */ }
   if (!ctx.isCurrent()) return;
   if (now) dates.push(now.date);
-  const liveNote = () => `Live, ${now.time} Chicago time. ${now.quoted.join(', ')} are market quotes (Yahoo Finance; the 2-year is a futures contract); the other maturities are estimated from the last official close plus the move at the nearest quoted ones. The Treasury's official figures replace these after the close.`;
+  const liveNote = () => `Live, ${now.time} Chicago time. ${now.quoted.join(', ')} are market quotes (Yahoo Finance; the 2-year is estimated from 2-year note futures); the other maturities are estimated from the last official close plus the move at the nearest quoted ones. The Treasury's official figures replace these after the close.`;
   const curveOn = (d) => (now && d === now.date ? { values: now.values, partial: liveNote() } : { values: Object.fromEntries(TENORS.map(([id, lab]) => [lab, byTenor[id].get(d) ?? null])) });
   let ex = null;
   const onCurve = (e) => { if (!ctx.isCurrent()) { window.removeEventListener('live', onCurve); return; } const c = liveCurve(m, e.detail); if (now && c && c.date === now.date) { now = c; ex?.redraw(); } };
@@ -48,6 +48,7 @@ export async function render(root, params, ctx) {
   const grids = [];
   const rc = rangeControl(params, setParam, (x0) => grids.forEach((g) => g.draw(x0)));
   if (sub !== 'history') return;
+  if (now) m = toNow(m, await load('live.json'));
   root.append(controls(rc.node));
   const d10 = S(m, 'DGS10'), d2 = S(m, 'DGS2'), d3m = S(m, 'DGS3MO');
   const bp = (v) => `${v.toFixed(0)} bp`;
@@ -73,7 +74,7 @@ export async function render(root, params, ctx) {
       { name: 'AAA', color: C.ref, points: S(m, 'BAMLC0A1CAAA', 100) }] },
   ], rc.x0);
   grids.push(g);
-  root.append(...section('History', 'Daily closes.', g.node));
+  root.append(...section('History', now ? 'Daily closes. The Treasury lines end with today\'s live quote (the 2-year is an estimate) until the official close is published in the evening.' : 'Daily closes.', g.node));
   root.append(note(`Credit spreads start in ${spreadStart ? fmt.month(spreadStart) : 'late 2023'}: ICE Data Indices, which owns the BofA bond indexes, lets FRED publish only the latest three years, so earlier history cannot be republished here. The chart always starts where the licensed data starts.`));
   const cp = combinePanel([
     { title: 'Fed funds target, upper', yFmt: (v) => `${v.toFixed(1)}%`, freq: 'd', series: [{ name: 'Fed funds target, upper', points: S(m, 'DFEDTARU') }] },

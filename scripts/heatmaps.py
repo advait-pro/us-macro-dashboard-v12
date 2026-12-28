@@ -217,6 +217,9 @@ CLASS_WEIGHTS = {
 }
 
 
+QUICK = False  # set by the 15-minute update: figures that change once a quarter at most are carried over, not read again
+
+
 def shares(cik):
     """Shares outstanding from the company's latest SEC filing (cover page). Falls back to the
     diluted weighted-average count of the latest quarter when no cover-page count can be read."""
@@ -286,7 +289,10 @@ def equities(prev):
         try:
             pts = closes(sym)
             try:
-                sh, sh_end, sh_basis = shares(cik)
+                if QUICK and t in pc:
+                    sh, sh_end, sh_basis = pc[t]['shares'], pc[t]['shares_asof'], pc[t]['shares_basis']
+                else:
+                    sh, sh_end, sh_basis = shares(cik)
             except Exception as e:
                 if t not in pc:
                     raise
@@ -300,7 +306,7 @@ def equities(prev):
             if t in pc:
                 items.append(pc[t])
             C.log('Heatmap', t, 'FAILED', f'{type(e).__name__}: {e}')
-        time.sleep(0.25)
+        time.sleep(0.08 if QUICK else 0.25)
     items.sort(key=lambda i: -i['cap'])
     return {'items': items, 'asof': max((i['asof'] for i in items), default=None),
             'size': 'Market capitalisation: latest close x shares outstanding from the latest SEC filing',
@@ -341,7 +347,7 @@ def fx(prev):
             if c in pc:
                 items.append(pc[c])
             C.log('Heatmap', c, 'FAILED', f'{type(e).__name__}: {e}')
-        time.sleep(0.25)
+        time.sleep(0.08 if QUICK else 0.25)
     return {'items': items, 'asof': max((i['asof'] for i in items), default=None), 'survey': survey,
             'size': 'Average daily turnover against the US dollar (spot, forwards, FX swaps and options), North America',
             'src': f'Prices: Yahoo Finance; where a past close is more than 1.5% from the Federal Reserve\'s noon rate that day, the Fed\'s rate is used. Turnover: {survey}, Federal Reserve Bank of New York.'}
@@ -349,6 +355,8 @@ def fx(prev):
 
 def fx_turnover(prev):
     """Average daily volume by currency pair vs USD from the latest NY Fed FX Committee survey."""
+    if QUICK and (prev or {}).get('items'):
+        return {i['c']: i.get('vol') for i in prev['items']}, prev['survey']
     try:
         import openpyxl
         page = C.http_get('https://www.newyorkfed.org/fxc/volumesurvey').decode('utf-8', 'replace')
@@ -408,7 +416,7 @@ def world(prev):
             if sym in pc:
                 items.append(pc[sym])
             C.log('Heatmap', lab, 'FAILED', f'{type(e).__name__}: {e}')
-        time.sleep(0.25)
+        time.sleep(0.08 if QUICK else 0.25)
     return {'items': items, 'asof': max((i['asof'] for i in items), default=None),
             'size': 'Equal tiles: there is no free, comparable daily source for each market\'s total value',
             'src': 'Index closes: Yahoo Finance (unofficial), local currency, price indexes without dividends.'}
@@ -420,7 +428,7 @@ def sectors(prev):
     for sym, name in SECTORS:
         try:
             pts = closes(sym, vol=True)
-            last20 = [p for p in pts[-20:] if p[2]]
+            last20 = [p for p in (pts[:-1] if sym in C.OPEN else pts)[-20:] if p[2]]  # whole sessions only
             tv = sum(p[1] * p[2] for p in last20) / len(last20) / 1e6 if last20 else None
             items.append({'t': sym, 'name': name, 'px': round(pts[-1][1], 2), 'asof': pts[-1][0],
                           'tv': round(tv, 1) if tv else None, **changes([p[:2] for p in pts])})
@@ -428,7 +436,7 @@ def sectors(prev):
             if sym in pc:
                 items.append(pc[sym])
             C.log('Heatmap', sym, 'FAILED', f'{type(e).__name__}: {e}')
-        time.sleep(0.25)
+        time.sleep(0.08 if QUICK else 0.25)
     return {'items': items, 'asof': max((i['asof'] for i in items), default=None),
             'size': 'Average daily value traded in each sector fund over the last 20 sessions (close x volume, calculated)',
             'src': 'Select Sector SPDR funds (each holds one S&P 500 sector), daily closes and volumes from Yahoo Finance (unofficial).'}
@@ -457,6 +465,26 @@ def by_contract(sym, px):
     raise ValueError(f'no single contract matches the front-month price {px}')
 
 
+ROLLS = {'CL=F': 'CL', 'BZ=F': 'BZ', 'NG=F': 'NG', 'HO=F': 'HO', 'RB=F': 'RB'}  # energy: a contract for every month
+
+
+def one_contract_day(sym, last):
+    """The 1-day move of an energy future on the day the front month changes. The front-month history then has today's price
+    of the new contract next to yesterday's of the old one, so the move is read off the new contract alone. None on other days."""
+    today, best = dt.date.today(), None
+    for k in range(4):
+        y, m = today.year + (today.month - 1 + k) // 12, (today.month - 1 + k) % 12 + 1
+        try:
+            pts = closes(f"{ROLLS[sym]}{'FGHJKMNQUVXZ'[m - 1]}{y % 100:02d}.NYM", '1mo')
+        except Exception:
+            continue
+        if len(pts) > 1 and pts[-1][0] == last[-1][0] and (best is None or abs(pts[-1][1] - last[-1][1]) < abs(best[-1][1] - last[-1][1])):
+            best = pts
+    if not best or abs(best[-1][1] / last[-1][1] - 1) > 0.005 or best[-2][0] != last[-2][0] or abs(best[-2][1] / last[-2][1] - 1) < 0.0005:
+        return None
+    return round((best[-1][1] / best[-2][1] - 1) * 100, 2)
+
+
 def commodities(prev):
     pc = {i['symbol']: i for i in (prev or {}).get('items', [])}
     items = []
@@ -470,16 +498,19 @@ def commodities(prev):
                 pts = pts[:-1]
             if len(pts) < 30:
                 raise ValueError(f'only {len(pts)} closes')
+            moves = changes(pts)
+            if sym in ROLLS and 'd1' in moves and (own := one_contract_day(sym, pts)) is not None:
+                moves['d1'] = own
             items.append({'symbol': sym, 't': lab, 'name': name, 'group': group, 'unit': unit, 'thin': sym in THIN,
-                          'px': round(pts[-1][1], 4), 'asof': pts[-1][0], **({'contract': contract} if contract else {}), **changes(pts)})
+                          'px': round(pts[-1][1], 4), 'asof': pts[-1][0], **({'contract': contract} if contract else {}), **moves})
         except Exception as e:
             if sym in pc:
                 items.append(pc[sym])
             C.log('Heatmap', lab, 'FAILED', f'{type(e).__name__}: {e}')
-        time.sleep(0.25)
+        time.sleep(0.08 if QUICK else 0.25)
     return {'items': items, 'asof': max((i['asof'] for i in items), default=None),
             'size': 'Equal tiles, grouped by type',
-            'src': 'Front-month futures, daily settlement or last price, from Yahoo Finance (unofficial). The front month rolls to the next contract near expiry, so moves across a roll mix two contracts. Cocoa is the exception: Yahoo keeps no front-month history for it, so its moves follow the one contract that is now nearest.'}
+            'src': 'Front-month futures, daily settlement or last price, from Yahoo Finance (unofficial). The front month rolls to the next contract near expiry, so 3, 6 and 12-month moves mix contracts; the 1-day move of an energy future compares one contract with itself. Cocoa is the exception: Yahoo keeps no front-month history for it, so its moves follow the one contract that is now nearest.'}
 
 
 def outlook_quotes(prev):
@@ -503,7 +534,16 @@ def outlook_quotes(prev):
 
 def build(prev):
     prev = prev or {}
-    return {'equities': equities(prev.get('equities')), 'forex': fx(prev.get('forex')),
+    out = {'equities': equities(prev.get('equities')), 'forex': fx(prev.get('forex')),
             'world': world(prev.get('world')), 'sectors': sectors(prev.get('sectors')),
             'commodities': commodities(prev.get('commodities')),
             'dollar': dollar(prev.get('dollar')), 'outlook': outlook_quotes(prev.get('outlook'))}
+    for g in out.values():  # which prices are running ones, from a market that was still open
+        items = g['items'] if isinstance(g, dict) else g
+        for i in items:
+            i.pop('open', None)
+            if (i.get('symbol') or i.get('t')) in C.OPEN:
+                i['open'] = True
+        if isinstance(g, dict):
+            g['open'] = sum('open' in i for i in items)
+    return out

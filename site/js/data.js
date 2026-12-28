@@ -1,16 +1,21 @@
 // Data loading and series arithmetic shared by the views.
 const cache = {};
 
-export function load(name, { fresh = false } = {}) {
-  if (!fresh && cache[name]) return cache[name];
+// fresh: never from any cache (quotes). again: ask the server whether the file has changed (charts on an open page).
+export function load(name, { fresh = false, again = false } = {}) {
+  if (!fresh && !again && cache[name]) return cache[name];
   const url = `data/${name}${fresh ? `?t=${Date.now()}` : ''}`;
   const p = fetch(url, { cache: fresh ? 'no-store' : 'no-cache' }).then((r) => {
     if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
     return r.json();
   });
-  cache[name] = p.catch((e) => { delete cache[name]; throw e; });
+  const had = cache[name];
+  cache[name] = p.catch((e) => { if (again && had) cache[name] = had; else delete cache[name]; throw e; });
   return cache[name];
 }
+
+// after a full update every file may have changed: the next page opened reads them again
+export function forget() { for (const k of Object.keys(cache)) delete cache[k]; }
 
 export const T = (iso) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +(iso.slice(8, 10) || 1));
 export const iso = (t) => new Date(t).toISOString().slice(0, 10);

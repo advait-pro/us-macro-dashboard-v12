@@ -4,6 +4,7 @@ import { load, T, fmt } from '../data.js';
 import { section, failed, note, seg, control, panel, panels, table, readingCell } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
 import { chartGrid } from './grid.js';
+import { carryOn } from '../livecurve.js';
 import { treemap, heatKey } from '../treemap.js';
 
 const HZ = [['d1', '1 day'], ['m3', '3 months'], ['m6', '6 months'], ['y1', '1 year']];
@@ -40,8 +41,9 @@ export function yieldMoves(y) {
 const inForce = (steps, d) => { let v = null; for (const [t, r] of steps) { if (t <= d) v = r; else break; } return v; };
 
 // a step line: a point every week and on both sides of each change, so the chart and its tooltip hold the rate in force
-function stepLine(p) {
-  const out = new Map(), DAY = 864e5, s = p.steps.map(([d, v]) => [T(d), v]), end = T(p.asof);
+// up to today: a rate stays in force until the next decision
+function stepLine(p, today) {
+  const out = new Map(), DAY = 864e5, s = p.steps.map(([d, v]) => [T(d), v]), end = Math.max(T(p.asof), T(today));
   s.forEach(([t, v], i) => {
     const stop = i + 1 < s.length ? s[i + 1][0] - DAY : end;
     for (let x = t; x < stop; x += 7 * DAY) out.set(x, v);
@@ -86,11 +88,12 @@ export async function worldRates(root, params, ctx) {
   ], Object.keys(Y).map((k) => ({ y: Y[k], m: M[k] })).sort((a, b) => b.m.last - a.m.last)))));
 
   // ---- histories
-  const pts = (k) => Y[k].points.map(([d, v]) => [T(d), v]);
+  const live = await load('live.json', { fresh: true }).catch(() => null);
+  const pts = (k) => { const p = Y[k].points.map(([d, v]) => [T(d), v]); return k === 'US' ? carryOn(p, live?.quotes?.ust10y) : p; };
   const yl = (title, ks, extra = {}) => ({ title, src: [...new Set(ks.map((k) => (Y[k].freq === 'm' ? 'OECD via FRED (monthly)' : Y[k].src.split(',')[0])))].join('; '), freq: 'd', yFmt: (v) => `${v.toFixed(0)}%`, tipFmt: pc2, zero: false,
     series: ks.filter((k) => Y[k]).map((k, i) => ({ name: Y[k].name, color: extra.span ? COL[k] : PAL[i], points: pts(k) })), ...extra });
   const pl = (title, ks, extra = {}) => ({ title, src: ks.includes('XM') ? 'BIS; ECB' : 'BIS', freq: 'd', yFmt: (v) => `${v.toFixed(0)}%`, tipFmt: rate, zero: true,
-    series: ks.filter((k) => P[k]).map((k, i) => ({ name: P[k].name, color: extra.span ? COL[k] : PAL[i], points: stepLine(P[k]) })), ...extra });
+    series: ks.filter((k) => P[k]).map((k, i) => ({ name: P[k].name, color: extra.span ? COL[k] : PAL[i], points: stepLine(P[k], W.generated) })), ...extra });
   const yBox = h('div', {}), pBox = h('div', {});
   const redraw = (x0) => {
     yBox.replaceChildren(chartGrid([
@@ -126,7 +129,7 @@ export async function worldRates(root, params, ctx) {
   root.append(pBox);
   redraw(rc.x0);
   if (used.length) root.append(note('Decisions newer than the BIS file, added by hand with their source: ', ...used.flatMap((p, i) => [i ? '; ' : '', h('a', { href: p.update.url, rel: 'noopener', target: '_blank' }, p.update.note), ` (${day(p.update.date)})`]), '.'));
-  root.append(note(`What each rate is: ${Object.values(P).map((p) => `${p.name}, ${p.rate}`).join('; ')}. Policy rates come from the Bank for International Settlements, which runs days to weeks behind; the euro area comes from the ECB. Japan's policy rate starts in September 2016, when the BIS series begins.`));
+  root.append(note(`What each rate is: ${Object.values(P).map((p) => `${p.name}, ${p.rate}`).join('; ')}. Policy rates come from the Bank for International Settlements, which runs days to weeks behind; the euro area comes from the ECB, and the US, UK, Canada, Australia and Brazil from their own central banks. Each line runs to today at the last rate known, because a rate stays in force until the next decision. Japan's policy rate starts in September 2016, when the BIS series begins.`));
   root.append(note(`Yields are not measured in exactly the same way everywhere: some are par yields, some are the yield of one benchmark bond, and the euro area figure is a spot rate from the ECB's curve of all its members' bonds. Monthly figures (${monthly.join(', ')}) are averages and lag by a month or two. China is missing from the yields because no free official download of its 10-year yield was found. "1 day" is the change from the previous reading.`),
     h('p', {}, h('a', { href: '#rates?s=yields' }, 'US yields at every maturity are under Rates and credit →')));
 }

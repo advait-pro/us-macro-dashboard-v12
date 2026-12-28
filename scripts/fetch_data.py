@@ -279,11 +279,17 @@ def fill_treasury_par(F, offline):
         except Exception as e:
             log('Treasury', 'par yield curve', 'FAILED', f'{type(e).__name__}: {e}')
             return F
+    y, real = today.year, []
+    try:  # the inflation-protected curve: FRED is two or three days behind on it
+        real = list(csv.DictReader(io.StringIO(http_get('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/'
+                                                        f'{y}/all?type=daily_treasury_real_yield_curve&field_tdr_date_value={y}&page&_format=csv', timeout=40).decode('utf-8-sig'))))
+    except Exception as e:
+        log('Treasury', 'real yield curve', 'FAILED', f'{type(e).__name__}: {e}')
     out, added = dict(F), 0
-    for sid, col in TREASURY_PAR.items():
+    for sid, col in [*TREASURY_PAR.items(), ('DFII10', '10 YR')]:
         ser = dict(F.get(sid) or {})
         last = max((d for d, v in ser.items() if v is not None), default=dt.date.min)
-        for r in rows:
+        for r in real if sid == 'DFII10' else rows:
             try:
                 d = dt.datetime.strptime(r['Date'], '%m/%d/%Y').date()
                 v = float(r[col])
@@ -1277,15 +1283,20 @@ MARKETS = {
     'ALI=F': ('aluminium', 'Aluminium, front-month COMEX futures', '$ per tonne', 'CME COMEX via Yahoo Finance'),
     'TIO=F': ('ironore', 'Iron ore 62% Fe, front-month COMEX futures', '$ per dry tonne', 'CME COMEX via Yahoo Finance'),
     'CL=F': ('crude', 'WTI crude, front-month NYMEX futures', '$ per barrel', 'CME NYMEX via Yahoo Finance'),
+    'BZ=F': ('brent', 'Brent crude, front-month futures', '$ per barrel', 'CME NYMEX via Yahoo Finance'),
+    'NG=F': ('natgas', 'Natural gas, front-month NYMEX futures', '$ per million Btu', 'CME NYMEX via Yahoo Finance'),
     'ZW=F': ('wheat', 'Wheat, front-month CBOT futures', 'cents per bushel', 'CME CBOT via Yahoo Finance'),
     'ZC=F': ('corn', 'Corn, front-month CBOT futures', 'cents per bushel', 'CME CBOT via Yahoo Finance'),
 }
 
 
-def build_markets(offline):
+def build_markets(offline, quick=False):
+    """Price histories and heat maps. A market that is open gets its price so far today as the last point, marked 'open'.
+    quick: the 15-minute update, which carries the share counts and currency turnover over instead of reading them again."""
     prev = C.read_json('markets.json') or {}
     if offline:
         return prev or None
+    C.RUNNING = True
     out = {'generated': C.now_utc().isoformat(timespec='minutes'), 'series': {}, 'meta': {}}
     for sym, (key, name, unit, src) in MARKETS.items():
         try:
@@ -1294,24 +1305,28 @@ def build_markets(offline):
             pts = [[d, clean(c, 3)] for d, c, _ in C.daily_bars(r)]
             # a download never takes the series back in time
             pts += [p for p in (prev.get('series') or {}).get(key, []) if pts and p[0] > pts[-1][0]][-5:]
+            if sym in ('ALI=F', 'TIO=F'):  # hardly traded: a price during the day can be one small trade, so settlements only
+                pts = [p for p in pts if p[0] < TODAY.isoformat()]
             if len(pts) < 200:
                 raise ValueError(f'only {len(pts)} closes')
             out['series'][key] = pts
-            out['meta'][key] = {'name': name, 'unit': unit, 'src': src, 'symbol': sym}
+            out['meta'][key] = {'name': name, 'unit': unit, 'src': src, 'symbol': sym, **({'open': True} if sym in C.OPEN else {})}
             log('Markets', key, 'ok', f'{len(pts)} closes, latest {pts[-1][0]}')
         except Exception as e:
             if key in (prev.get('series') or {}):
                 out['series'][key] = prev['series'][key]
                 out['meta'][key] = prev['meta'][key]
             log('Markets', key, 'FAILED', f'{type(e).__name__}: {e}')
-        time.sleep(0.4)
+        time.sleep(0.1 if quick else 0.4)
     try:
         import heatmaps
+        heatmaps.QUICK = quick
         out['heat'] = heatmaps.build(prev.get('heat'))
     except Exception as e:
         if prev.get('heat'):
             out['heat'] = prev['heat']
         log('Markets', 'heatmaps', 'FAILED', f'{type(e).__name__}: {e}')
+    C.RUNNING = False
     C.save_closes()
     return out if out['series'] else None
 
@@ -1321,6 +1336,7 @@ def main():
     ap.add_argument('--offline', action='store_true')
     ap.add_argument('--only', default='', help='comma-separated: fred,world,uk,germany,india,worldrates,rstar,lessons,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
     ap.add_argument('--backfill-curves', action='store_true')
+    ap.add_argument('--quick', action='store_true', help='with --only markets: the 15-minute update')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
     C.QUIET = a.quiet
@@ -1425,7 +1441,7 @@ def main():
         if sm:
             C.write_json('sector_mix.json', sm)
     if run('markets'):
-        mk = build_markets(a.offline)
+        mk = build_markets(a.offline, a.quick)
         if mk:
             C.write_json('markets.json', mk)
     if run('treasury'):

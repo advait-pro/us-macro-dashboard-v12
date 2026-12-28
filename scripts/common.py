@@ -207,11 +207,16 @@ def bar_day(m):
         return lambda t: dt.datetime.fromtimestamp(t + m.get('gmtoffset', 0), dt.timezone.utc).date()
 
 
+RUNNING = False  # keep the price so far today of a market that is open (markets.json)
+OPEN = set()  # the symbols that were open
+
+
 def daily_bars(r):
     """A Yahoo daily chart as [date, close, volume] rows, finished sessions only.
     - While a stock market is open its last bar is a running price, not a close, so it is left out. Futures and
       currencies trade round the clock: all their bars count, except one dated on a weekend, which is the start of Monday's.
-    - Overnight Yahoo blanks the close of the session just finished; its last price is that close, so it fills the gap."""
+    - Overnight Yahoo blanks the close of the session just finished; its last price is that close, so it fills the gap.
+    With RUNNING set, the price so far today is kept as the last row of an open market, and its symbol is noted in OPEN."""
     m = r.get('meta') or {}
     q = r['indicators']['quote'][0]
     ts, close = r.get('timestamp') or [], q.get('close') or []
@@ -219,11 +224,13 @@ def daily_bars(r):
     stock = m.get('instrumentType') in ('INDEX', 'EQUITY', 'ETF')
     now = (m.get('currentTradingPeriod') or {}).get('regular') or {}
     is_open = stock and now.get('start') and now['start'] <= time.time() < now['end']
+    if is_open and RUNNING:
+        OPEN.add(m.get('symbol'))
     on = bar_day(m)
     day = lambda t: on(t).isoformat()  # noqa: E731
     out, seen = [], _closes().setdefault(m.get('symbol') or '', {}) if stock else {}
     for i, (t, c, v) in enumerate(zip(ts, close, vol)):
-        if (is_open and t >= now['start']) or (not stock and m.get('instrumentType') != 'CRYPTOCURRENCY' and on(t).weekday() > 4):
+        if (is_open and t >= now['start'] and not RUNNING) or (not stock and m.get('instrumentType') != 'CRYPTOCURRENCY' and on(t).weekday() > 4):
             continue
         if c is None and stock and i == len(ts) - 1 and m.get('regularMarketPrice') and day(m.get('regularMarketTime') or 0) == day(t):
             c = m['regularMarketPrice']
@@ -236,7 +243,7 @@ def daily_bars(r):
         else:
             out.append([day(t), c, v])
     if stock:
-        seen.update({d: c for d, c, _ in out[-10:]})
+        seen.update({d: c for d, c, _ in out[-10:] if not (is_open and d >= day(now['start']))})  # a running price is not a close
         for d in sorted(seen)[:-10]:
             del seen[d]
     return out
@@ -270,7 +277,7 @@ def blank_day(r, after, before):
     m = r['meta']
     on = bar_day(m)
     day = lambda t: on(t).isoformat()  # noqa: E731
-    blank = [day(t) for t, c in zip(r['timestamp'], r['indicators']['quote'][0]['close']) if c is None and after < day(t) < before]
+    blank = [day(t) for t, c in zip(r['timestamp'], r['indicators']['quote'][0]['close']) if c is None and after < day(t) < before and on(t).weekday() < 5]
     if not blank or m.get('instrumentType') not in ('INDEX', 'EQUITY', 'ETF'):
         return None
     h = get_json(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(m["symbol"])}?range=5d&interval=1h', tries=2, timeout=20)['chart']['result'][0]

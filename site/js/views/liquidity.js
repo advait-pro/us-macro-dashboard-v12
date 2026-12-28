@@ -1,5 +1,6 @@
 import { h, timeChart, legend } from '../charts.js';
 import { load, S, T, at, yoy, last, percentile, fmt } from '../data.js';
+import { toNow } from '../livecurve.js';
 import { viewHead, section, failed, panel, panels, readingCell, note } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
 import { chartGrid, combinePanel } from './grid.js';
@@ -25,6 +26,7 @@ export async function render(root, params, { setParam }) {
   root.append(viewHead('Liquidity', 'How much central-bank money the financial system holds: the Fed\'s balance sheet, less cash parked at the Treasury and in the Fed\'s reverse repo facility.'));
   let m, f;
   try { [m, f] = await Promise.all([load('macro.json'), load('fiscal.json').catch(() => null)]); } catch (e) { root.append(failed('Liquidity data', e)); return; }
+  m = toNow(m, await load('live.json', { fresh: true }).catch(() => null));
   const { nl, walcl, tga, rrp } = netLiquidity(m, f);
   if (!nl.length) { root.append(failed('Net liquidity', new Error('missing components'))); return; }
 

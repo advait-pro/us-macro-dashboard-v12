@@ -21,7 +21,6 @@ QUOTES = {
     'NG=F': ('ng', 'Henry Hub gas, front month', '$/MMBtu'),
     'RB=F': ('rbob', 'RBOB gasoline, front month', '$/gal'),
     '^IRX': ('ust13w', '13-week Treasury bill yield', '%'),
-    '2YY=F': ('ust2y', '2-year Treasury yield, front-month futures', '%'),
     '^FVX': ('ust5y', '5-year Treasury yield', '%'),
     '^TNX': ('ust10y', '10-year Treasury yield', '%'),
     '^TYX': ('ust30y', '30-year Treasury yield', '%'),
@@ -81,6 +80,26 @@ def close_before(r, t):
     return None if any(d.weekday() < 5 for d in skipped) else got[before]
 
 
+def two_year(today):
+    """The 2-year Treasury yield now. Yahoo has no index of it, and the exchange's 2-year yield future goes days without a
+    trade, so this is an estimate: the Treasury's last official yield, moved by the change since in the 2-year note future
+    (its price falls about 1.85 points when the yield rises by one percentage point)."""
+    m = next((q for q in (3, 6, 9, 12) if q > today.month), 15)
+    y, m = (today.year + 1, 3) if m == 15 else (today.year, m)
+    sym = f'ZT{MONTH_CODES[m - 1]}{y % 100:02d}.CBT'
+    day5, now = spark([sym], '10d', '1d')[sym], spark([sym])[sym]
+    meta = now['meta']
+    t, on = meta['regularMarketTime'], C.bar_day(day5['meta'])
+    px = {on(x).isoformat(): c for x, c in zip(day5['timestamp'], day5['indicators']['quote'][0]['close']) if c is not None}
+    official = [(d, v) for d, v in C.read_json('macro.json')['series']['DGS2'] if v is not None and d < on(t).isoformat() and d in px]
+    d0, y0 = official[-1]
+    est = lambda p: round(y0 - (p - px[d0]) / 1.85, 3)  # noqa: E731
+    gmt = meta.get('gmtoffset', -21600)
+    path = [[tz_time(x, gmt)[11:], est(c)] for x, c in zip(now.get('timestamp') or [], now['indicators']['quote'][0].get('close') or []) if c is not None]
+    return {'name': '2-year Treasury yield, estimated from 2-year note futures', 'unit': '%', 'symbol': sym, 'price': est(meta['regularMarketPrice']),
+            'prev': y0, 'time': tz_time(t, gmt), 'tz': meta.get('exchangeTimezoneName'), 'path': path, 'estimate': True}
+
+
 def main():
     C.QUIET = '--quiet' in sys.argv
     live = {'generated': C.now_utc().isoformat(timespec='seconds'), 'quotes': {}, 'curves': {}}
@@ -136,6 +155,10 @@ def main():
             reg = (m.get('currentTradingPeriod') or {}).get('regular') or {}
             if reg.get('start') and reg.get('end') and not sym.endswith('.NYM') and not sym.endswith('=F'):
                 live['quotes'][key]['hours'] = [tz_time(reg['start'], gmt)[11:], tz_time(reg['end'], gmt)[11:]]
+        try:
+            live['quotes']['ust2y'] = two_year(today)
+        except Exception as e:
+            log('Live', '2-year yield', 'FAILED', f'{type(e).__name__}: {e}')
         # overnight Yahoo sometimes hands back an earlier day's price: keep the newer one already published
         for key, was in ((C.read_json('live.json') or {}).get('quotes') or {}).items():
             q = live['quotes'].get(key)

@@ -166,7 +166,7 @@ function stocks(mk, m) {
   const sec = mk.heat.sectors.items.filter((x) => x.y1 != null).sort((a, b) => b.y1 - a.y1), chg = (l[1] / y[1] - 1) * 100, off = (l[1] / peak[1] - 1) * 100;
   const e = m ? last(S(m, 'DFII10')) : null;
   return { kicker: 'Stocks', title: off < -20 ? 'Stocks are in a bear market' : off < -10 ? 'Stocks are in a correction' : off < -3 ? 'Stocks are off their high' : 'Stocks are near their high',
-    body: [`The S&P 500 closed at ${fmt.num(l[1])}, ${move(chg)} on a year and ${off < -0.05 ? `${pc(Math.abs(off))} below its high of ${fmt.date(peak[0])}` : 'at its high'}.`,
+    body: [`The S&P 500 ${mk.meta?.spx?.open ? 'is at' : 'closed at'} ${fmt.num(l[1])}, ${move(chg)} on a year and ${off < -0.05 ? `${pc(Math.abs(off))} below its high of ${fmt.date(peak[0])}` : 'at its high'}.`,
       `Over the past year ${lc(sec[0].name)} did best (${sg(sec[0].y1)}) and ${lc(sec[sec.length - 1].name)} worst (${sg(sec[sec.length - 1].y1)}).${e ? ` A 10-year inflation-protected Treasury, the safe alternative, pays ${pc(e[1], 2)} above inflation.` : ''}`],
     link: ['#markets?s=equities&m=sectors', 'Equities'], chartTitle: 'S&P 500',
     chart: { freq: 'd', x0: yearsAgo(5), yFmt: (v) => fmt.num(v), series: [{ name: 'S&P 500', color: A, points: p }] } };

@@ -1,7 +1,7 @@
 // Today's Treasury curve before the Treasury publishes the official one in the evening.
-// Live quotes exist for 3 months, 2 (a futures contract), 5, 10 and 30 years. The other maturities are the last official
+// Live quotes exist for 3 months, 2 (estimated from 2-year note futures), 5, 10 and 30 years. The other maturities are the last official
 // close plus the move since then at the nearest quoted maturities, in proportion to (log) maturity: an estimate.
-import { S, last, iso } from './data.js';
+import { S, T, last, iso } from './data.js';
 
 export const TENORS = [['DGS1MO', '1M', 1 / 12], ['DGS3MO', '3M', 0.25], ['DGS6MO', '6M', 0.5], ['DGS1', '1Y', 1], ['DGS2', '2Y', 2], ['DGS3', '3Y', 3],
   ['DGS5', '5Y', 5], ['DGS7', '7Y', 7], ['DGS10', '10Y', 10], ['DGS20', '20Y', 20], ['DGS30', '30Y', 30]];
@@ -30,4 +30,21 @@ export function liveCurve(m, live) {
     values[lab] = base[lab] == null ? null : base[lab] + d;
   }
   return { date: day, time: q.ust10y.time.slice(11), values, quoted: known.map((k) => k[2]) };
+}
+
+// A daily line carried on to now: the live quote is added as the last point until that day's official figure is in.
+export function carryOn(pts, q, scale = 1) {
+  const day = q?.time?.slice(0, 10), l = last(pts);
+  return q?.price != null && day && l && T(day) > l[0] ? [...pts, [T(day), q.price * scale]] : pts;
+}
+
+// The US data file with today's Treasury yields, S&P 500 and VIX on the end of their official daily closes, for the line charts
+const TAILS = { SP500: 'spx', VIXCLS: 'vix' };
+export function toNow(m, live) {
+  if (!live?.quotes) return m;
+  const series = { ...m.series }, c = liveCurve(m, live);
+  const add = (id, day, v) => { const p = series[id]; if (p?.length && v != null && day > p[p.length - 1][0]) series[id] = [...p, [day, v]]; };
+  if (c) for (const [id, lab] of TENORS) if (c.quoted.includes(lab)) add(id, c.date, c.values[lab]);
+  for (const [id, k] of Object.entries(TAILS)) { const q = live.quotes[k]; if (q?.time) add(id, q.time.slice(0, 10), q.price); }
+  return { ...m, series };
 }
