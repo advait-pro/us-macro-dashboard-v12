@@ -1450,6 +1450,27 @@ def united_kingdom():
     u, reg, pub, w = J('uk.json'), J('uk_regions.json'), J('uk_public.json'), J('world.json')
     S = {k: dict(map(tuple, v)) for k, v in u['series'].items()}
 
+
+    def pound():
+        D = J('uk_fx.json')['cur']
+        ids = [k for k in D if k not in ('EUR', 'SAR', 'TWD')]  # the ECB publishes no rate for these two and none of the euro against itself
+        r = get('https://data-api.ecb.europa.eu/service/data/EXR/D.' + '+'.join(['GBP', *ids]) + '.EUR.SP00.A?lastNObservations=30&format=csvdata', timeout=40)
+        E = {}
+        for x in csv.DictReader(io.StringIO(r.decode())):
+            if x['OBS_VALUE']:
+                E.setdefault(x['CURRENCY'], {})[x['TIME_PERIOD']] = float(x['OBS_VALUE'])
+        pub = {d: 1 / v for d, v in E['GBP'].items()}
+        series('UK', 'Pound against the euro', dict(map(tuple, D['EUR']['day'])), pub, 'European Central Bank, 2.15 p.m. in Frankfurt', 1, 0.012, '€', n=20, rel=True)
+        worst = {}
+        for k in ids:
+            ours, theirs = dict(map(tuple, D[k]['day'])), {d: v / E['GBP'][d] for d, v in E.get(k, {}).items() if d in E['GBP']}
+            days = sorted(set(ours) & set(theirs))[-20:]
+            if days:
+                worst[k] = max(abs(ours[d] / theirs[d] - 1) * 100 for d in days)
+        k = max(worst, key=worst.get)
+        add('UK', f'Pound against {len(worst)} currencies, largest gap ({k})', worst[k], 0, 'European Central Bank, 2.15 p.m. in Frankfurt', 1, 2, '%', 'last 20 days', note='the two are set some two to three hours apart, so a gap of a day\'s move is normal')
+    yield pound
+
     def yearly(k, n=4):
         out = {}
         for d, v in S[k].items():
