@@ -2950,9 +2950,9 @@
 {
 "area": "Global markets",
 "name": "Home Depot: market value against its reported public float",
-"ours": 331.7,
+"ours": 331.2,
 "theirs": 371.8,
-"gap": -40.1,
+"gap": -40.6,
 "tol": 743.6,
 "source": "The company's 10-K, 2025",
 "level": 1,
