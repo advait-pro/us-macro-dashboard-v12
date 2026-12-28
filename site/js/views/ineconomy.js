@@ -120,7 +120,7 @@ function pages(u, st, sv) {
           chart('Money residents send out under the personal allowance, a month', `${RBI}, Liberalised Remittance Scheme`, 'm', (v) => usb(v, 1), [line('Sent abroad', s('LRS'))]),
         ]],
       ],
-      note: `The Reserve Bank publishes services trade by month and the breakdown by type by quarter, both a few months late. ${FYNOTE}`,
+      note: `The Reserve Bank publishes services trade by month and the breakdown by type by quarter. Deposits of Indians abroad jumped between July and September 2026 because the Reserve Bank offered banks cheap protection against the rupee falling on new foreign-currency deposits of three to five years; it closed that offer on August 31. ${FYNOTE}`,
     },
     labour: {
       pick: [0, 3],

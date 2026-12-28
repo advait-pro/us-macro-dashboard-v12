@@ -432,8 +432,10 @@ def f_homes():
 
 
 BACK = {'liquidity': 'Liquidity Operations by RBI', 'credit': 'Deployment of (Gross )?(Non-food )?Bank Credit by Major', 'payments': 'Payment System Indicators', 'remit': 'Liberalised Remittance', 'cpi': r'Consumer Price Index \(Base: 2024=100\): Combined',
-        'banks': r'Business in India', 'commercial': r'Outstanding Credit to Commercial Sector'}
-NEW = {'cpi': '2026-03', 'banks': '2026-05', 'commercial': '2026-05'}  # tables that only exist from a certain issue
+        'banks': r'Business in India', 'commercial': r'Outstanding Credit to Commercial Sector',
+        'reserves': r'Foreign Exchange Reserves', 'reservemoney': r'Reserve Money.*Components', 'money': r'Money Stock Measures',
+        'dollars': r'Purchase of U\.?S\.? Dollar', 'nri': r'Non-Resident Deposits'}
+NEW = {'cpi': '2026-03', 'banks': '2026-05', 'commercial': '2026-05', **{k: '2025-07' for k in ('reserves', 'reservemoney', 'money', 'dollars', 'nri')}}  # tables that only exist from a certain issue
 
 
 def f_bulletins(years=None):
@@ -648,8 +650,74 @@ def f_cag():
         return {k: v for k, v in ex.map(go, CAG) if v}
 
 
+MONTH_NO = {m: i + 1 for i, m in enumerate('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split())}
+
+
+def num_of(x):
+    m = re.match(r'\s*(-?[\d,]+(?:\.\d+)?)', x)
+    return float(m[1].replace(',', '')) if m else None
+
+
+def f_releases(budget=150):
+    """From the Reserve Bank's press releases since July 2026: the net cash it lent to or took from banks each day, and services trade
+    each month. The Bulletin and the Handbook print the same figures months later."""
+    p, t0 = os.path.join(OUT, 'releases.json'), time.time()
+    old = json.load(open(p)) if os.path.exists(p) else {}
+    liq, serv, read = dict(old.get('liquidity') or {}), dict(old.get('services') or {}), set(old.get('read') or [])
+    u = RBI + 'BS_PressReleaseDisplay.aspx'
+    base = {m[1]: m[2] for m in re.finditer(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', text(u))}
+    months = [f'{y}-{m:02d}' for y in range(2026, NOW.year + 1) for m in range(1, 13) if '2026-07' <= f'{y}-{m:02d}' <= f'{NOW.year}-{NOW.month:02d}']
+    names = lambda t: [(i, clean(n)) for i, n in re.findall(r'prid=(\d+)[^>]*>\s*(.*?)</a>', t, re.S)]  # noqa: E731
+    todo = []
+    for k in reversed(months):
+        if k in read and k < months[-1]:
+            continue
+        y, m = k.split('-')
+        body = urllib.parse.urlencode({**base, 'hdnYear': y, 'hdnMonth': str(int(m)), 'UsrFontCntr$btn': ''}).encode()
+        L = names(urllib.request.urlopen(urllib.request.Request(u, data=body, headers=PLAIN), timeout=60).read().decode('utf-8', 'replace'))
+        want = [(i, n, k) for i, n in L if i not in read and re.search(r'^Money Market Operations as on|International Trade in Services', n)]
+        todo += want
+        if L and not want and k < months[-1]:
+            read.add(k)
+
+    def go(x):
+        i, n, _ = x
+        if time.time() - t0 > budget:
+            return x, None
+        try:
+            s = text(u + f'?prid={i}')
+            time.sleep(.5)
+            if 'Services' in n:
+                o, T = {}, [r for t in tables(s) for r in t]
+                fy = next((int(c[:4]) for r in T for c in reversed(r) if re.fullmatch(r'20\d\d-\d\d', c)), None)
+                for r in T:  # 'July – 2026 | exports | imports', or 'October P | exports a year ago, now | imports a year ago, now'
+                    q, w = re.match(r'([A-Z][a-z]+) ?[–-] ?(20\d\d)$', r[0]), re.match(r'([A-Z][a-z]+) (?:PR|P|R)$', r[0])
+                    if q and q[1][:3] in MONTH_NO and len(r) >= 3:
+                        o[f'{q[2]}-{MONTH_NO[q[1][:3]]:02d}-01'] = [num_of(r[1]), num_of(r[2])]
+                    elif w and fy and w[1][:3] in MONTH_NO and len(r) == 5:
+                        n = MONTH_NO[w[1][:3]]
+                        o[f'{fy + (n < 4)}-{n:02d}-01'] = [num_of(r[2]), num_of(r[4])]
+                return x, {'services': o}
+            c = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s))
+            v = re.search(r'Net liquidity injected from today.*?\]\*? *(-?[\d,.]+)', c)
+            d = dt.datetime.strptime(n.split(' as on ')[1].strip(), '%B %d, %Y').date().isoformat()
+            return x, {'liquidity': {d: float(v[1].replace(',', ''))}} if v else None
+        except Exception as e:
+            print(f'FAILED releases {i}: {type(e).__name__}: {str(e)[:80]}')
+            return x, None
+    with cf.ThreadPoolExecutor(3) as ex:
+        for (i, _, _), got in reversed(list(ex.map(go, todo))):  # oldest first, so that a revised figure replaces the first one
+            if got and any(got.values()):
+                read.add(i)
+                liq.update(got.get('liquidity') or {})
+                for d, v in (got.get('services') or {}).items():
+                    if None not in v:
+                        serv[d] = v
+    return {'liquidity': dict(sorted(liq.items())), 'services': dict(sorted(serv.items())), 'read': sorted(read)}
+
+
 # how many days each part may age before the full update asks for it again
-EVERY = {'markets': 0, 'policy': 1, 'rbi': 1, 'newprices': 1, 'industry': 1, 'jobs': 1, 'cga': 1, 'oecd': 1, 'homes': 1, 'nbfc': 3, 'vehicles': 3, 'auctions': 1, 'bulletins': 3, 'cag': 2, 'national': 2, 'external': 4, 'prices': 14, 'world': 14, 'states': 21, 'people': 30, 'work': 30}
+EVERY = {'markets': 0, 'policy': 1, 'rbi': 1, 'newprices': 1, 'industry': 1, 'jobs': 1, 'cga': 1, 'oecd': 1, 'homes': 1, 'nbfc': 3, 'vehicles': 3, 'auctions': 1, 'releases': 1, 'bulletins': 3, 'cag': 2, 'national': 2, 'external': 4, 'prices': 14, 'world': 14, 'states': 21, 'people': 30, 'work': 30}
 
 
 def refresh(budget=240):

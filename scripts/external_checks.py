@@ -1360,6 +1360,9 @@ def india():
                 series('India', f'{nm}, share of GDP since 1960', Y[k], wb(ind, 'IND'), WB, 1, 0.5, 'pts', n=60)
             res = {str(int(d[:4]) - 1): v for d, v in S['FXRES'].items() if d[5:7] == '03'}
             series('India', 'Reserves at the end of March, Economic Survey', Y['RESERVES'], res, 'Reserve Bank weekly and monthly tables', 2, 0.01, '$bn', True, n=30)
+            imf = {d: v / 1000 for d, v in fred('TRESEGINM052N', start='2015-01-01').items()}
+            series('India', 'Foreign exchange reserves without gold, end of month', {d: v - S['FXGOLD'][d] for d, v in S['FXRES'].items() if d in S['FXGOLD'] and d >= '2015'}, imf, 'International Monetary Fund, via FRED', 1, 0.03, '$bn', True, n=140,
+                   note='the last Friday of the month against its last day')
             series('India', 'Power stations by type add up', {y: sum(Y['CAP' + k][y] for k in ('hydro', 'thermal', 'renew', 'nuclear')) for y in Y['CAPutilities']}, Y['CAPutilities'], 'total column of the same table', 3, 0.03, 'GW', True, n=45)
             series('India', 'Shares sold by listed companies, types add up', {y: sum(Y['EQ' + k][y] for k in ('public', 'rights', 'qip', 'pref')) for y in Y['EQall']}, Y['EQall'], 'total column of the same table', 3, 0.01, '₹bn', True, n=14)
             series('India', 'Saving by households, companies and government adds up', {y: Y['SAVEH'][y] + Y['SAVEC'][y] + Y['SAVEG'][y] for y in Y['SAVE']}, Y['SAVE'], 'total column of the same table', 3, 0.21, 'pts', n=70)

@@ -5,6 +5,7 @@ python3 scripts/india_site.py      writes site/data/in.json, in_states.json, in_
 Money is in billions of rupees unless a name says otherwise (the sources print crore; 100 crore = 1 billion). Financial
 years run April to March; a yearly figure is dated October 1, the middle of its year, and a figure "at end-March" March 31."""
 import datetime as dt
+import calendar
 import json
 import os
 import re
@@ -380,6 +381,48 @@ def jobs():
     return {k: v for k, v in st.items()}, mix
 
 
+def printed(name, row, unit=None, first=None):
+    """{date: value} for one row of a Bulletin table, from every issue kept: the columns are dates or months under their years.
+    unit: the value is on the line after the row's own (dollars under rupees). first: the column of the first month, where others follow."""
+    out, B = {}, L('bulletins')
+    for k in sorted(x for x in B if x != 'asked' and name in B[x]):
+        t, ds = max(B[k][name]['tables'], key=len), None
+        for i, r in enumerate(t):
+            c = []
+            for x in r:
+                m = re.match(r'([A-Z][a-z]{2})[a-z]*\.?(?: (\d{1,2}))?(?: ?\(P\))?$', x)
+                if not m or m[1] not in SHORT:
+                    break
+                c.append(m)
+            if len(c) >= 2:
+                y, ys = None, []
+                for x in t[i - 1]:
+                    y = x if re.fullmatch(r'20\d\d', x) else None if re.fullmatch(r'20\d\d-\d\d', x) else y
+                    ys.append(y)
+                ys = [x for x in ys if x][:len(c)]
+                if len(ys) == len(c):
+                    ds = [f"{y}-{SHORT[m[1]]:02d}-{int(m[2] or 1):02d}" for y, m in zip(ys, c)]
+                break
+        for j, r in enumerate(t):
+            if ds and re.match(row, r[0]):
+                q = t[j + 1] if unit else r
+                for d, x in zip(ds, q[first:] if first else q[-len(ds):]):
+                    if num(x) is not None:
+                        out[d] = num(x)
+                break
+    return out
+
+
+def newer(sid, got, div, ends=True):
+    """Carry a monthly line on with the Bulletin's later months. ends: got holds weekly dates, and the last one of a month's final week stands for it"""
+    last, m = max(S[sid]), {}
+    for d in sorted(got):
+        y, mm, dd = (int(x) for x in d.split('-'))
+        if not ends or dd >= calendar.monthrange(y, mm)[1] - 6:
+            m[d[:7] + '-01'] = got[d] / div
+    S[sid].update({d: v for d, v in sorted(m.items()) if d > last})
+
+
 def monthly_money():
     T = L('external')
     fxv = {}
@@ -444,8 +487,14 @@ def monthly_money():
     for r in rows(T['rbidollar']):
         if num(r['value']) is not None and r['transaction'].startswith('Net') and 'US' in r['transaction'] and 'Cumul' not in r['transaction']:
             S.setdefault('RBIUSD', {})[f"{r['year']}-{MON[r['month']]:02d}-01"] = num(r['value']) / 1000
+    for d, (x, m) in (L('releases').get('services') or {}).items():  # the Reserve Bank's monthly release, newer than the Handbook
+        S['SX'][d], S['SM'][d] = x / 1000, m / 1000
     for k in ('GX', 'GM', 'OILX', 'OILM', 'SX', 'SM', 'NRI', 'RBIUSD'):
         S[k] = dict(sorted(S.get(k, {}).items()))
+    for k, row in (('FXRES', r'1\.? Total'), ('FXCUR', r'1\.1 Foreign'), ('FXGOLD', r'1\.2 Gold')):
+        newer(k, printed('reserves', row, unit=True), 1000)
+    newer('RBIUSD', printed('dollars', r'1\.? Net Purch', first=2), 1000, ends=False)
+    newer('NRI', printed('nri', r'1\.? NRI', first=2), 1000, ends=False)
 
 
 def heads(T):
@@ -786,6 +835,9 @@ def bulletin_history():
         if d < '2022-04-08' and near[-3] > 1500 and abs(liq[d]) < 0.2 * near[-3]:
             continue
         keep[d] = liq[d]
+    # the daily press releases run on from the Bulletin's last day
+    last = max(keep, default='')
+    keep.update({d: v / 100 for d, v in sorted((L('releases').get('liquidity') or {}).items()) if d > last})
     S['LIQ'] = keep
     S['LRS'] = dict(sorted(lrs.items()))
 
@@ -1138,6 +1190,9 @@ def misc():
             for k, c in cur.items():
                 if num(r[c]):
                     S.setdefault(k, {})[md(y, SHORT[r[0][:3]])] = num(r[c]) / 100
+    newer('RESM', printed('reservemoney', r'Reserve Money'), 100)
+    newer('CURM', printed('money', r'1\.? Currency with'), 100)
+    newer('M3M', printed('money', r'7\.? M3'), 100)
     g = {}
     for d, v in S['GDPC'].items():
         a = f"{int(d[:4]) - (d[5:7] < '04')}"
