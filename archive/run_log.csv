@@ -19473,3 +19473,7 @@ time,kind,name,status,note
 2026-12-28T20:34:35+00:00,Treasury,debt_to_penny,ok,"3258 rows, latest 2026-12-23"
 2026-12-28T20:34:36+00:00,Treasury,dts_cash,ok,"5671 rows, latest 2026-12-23"
 2026-12-28T20:34:37+00:00,Treasury,MTS table 9,ok,141 months
+2026-12-28T21:15:02+00:00,Treasury,mts_table_1,ok,"3180 rows, latest 2026-11-30"
+2026-12-28T21:15:05+00:00,Treasury,debt_to_penny,ok,"3258 rows, latest 2026-12-23"
+2026-12-28T21:15:06+00:00,Treasury,dts_cash,ok,"5675 rows, latest 2026-12-24"
+2026-12-28T21:15:06+00:00,Treasury,MTS table 9,ok,141 months
