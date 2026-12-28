@@ -1035,6 +1035,14 @@ def update_trade(offline):
     try:
         ly, lm = latest_trade_month()
         full_year = ly if lm == 12 else ly - 1
+        # The API needs up to 12 minutes for the tables below. They change once a month, so they are read again only for a new month,
+        # when a part was missing last time, or after a week (to pick up revisions).
+        if old and old.get('complete') and old['latest'] == f'{ly}-{lm:02d}':
+            age = (C.now_utc() - dt.datetime.fromisoformat(old['generated'])).total_seconds() / 86400
+            if age < 7:
+                log('Census', 'trade', 'ok', f'latest {old["latest"]}, read on {old["generated"][:10]}')
+                return old
+        missed = 0
         out = {'generated': C.now_utc().isoformat(timespec='minutes'), 'latest': f'{ly}-{lm:02d}', 'fullYear': full_year,
                'partners': {}, 'products': {}, 'history': {}}
 
@@ -1088,6 +1096,7 @@ def update_trade(offline):
                 was = ((old or {}).get('partnerProducts') or {}).get(k) if (old or {}).get('fullYear') == full_year else None
                 if was:  # the same year's figures from an earlier update
                     out['partnerProducts'][k] = was
+                missed += 1
                 log('Census', f'trade products {k}', 'FAILED', f'{type(e).__name__}: {e}' + ('; last figures kept' if was else ''))
             time.sleep(0.3)
         # Ten years of yearly totals for the top 20
@@ -1102,8 +1111,10 @@ def update_trade(offline):
                 was = ((old or {}).get('history') or {}).get(str(y))
                 if was:
                     out['history'][str(y)] = was
+                missed += 1
                 log('Census', f'trade {y}', 'FAILED', f'{type(e).__name__}: {e}' + ('; last figures kept' if was else ''))
             time.sleep(0.3)
+        out['complete'] = missed == 0
         with open(path, 'w') as f:
             json.dump(out, f)
         log('Census', 'trade', 'ok', f'latest {out["latest"]}, {len(keys)} partners')
