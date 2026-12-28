@@ -29,3 +29,4 @@ saved,release,released,minutes_after,files,series
 2026-12-28T21:43Z,"Bank loans and deposits",2026-12-28T21:15Z,28,banking.json history.json macro.json,WALCL WRESBAL WTREGEN
 2026-12-28T21:43Z,"The Fed's balance sheet and bank reserves",2026-12-28T21:30Z,13,banking.json history.json macro.json,WALCL WRESBAL WTREGEN
 2026-12-28T21:43Z,"Treasury yields",2026-12-28T21:15Z,28,banking.json history.json macro.json,WALCL WRESBAL WTREGEN
+2026-12-28T21:51Z,"The Fed's balance sheet and bank reserves",2026-12-28T21:30Z,22,history.json macro.json,SP500
