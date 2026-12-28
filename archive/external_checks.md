@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-27T00:02+00:00 UTC. 497 numbers compared: 229 with an independent source, 197 with the publisher's own figure, 71 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-28T11:35+00:00 UTC. 463 numbers compared: 214 with an independent source, 189 with the publisher's own figure, 60 recalculated. 0 outside tolerance, 7 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,13 @@ None.
 
 ## Not run
 
-None.
+- india, abroad: TimeoutError: The read operation timed out
+- india, parts: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- india, lenders: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- india, travel: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- india, power: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- india, survey: SiteSkipped: api.worldbank.org did not answer earlier in this run
+- india, owed: SiteSkipped: api.worldbank.org did not answer earlier in this run
 
 ## No outside figure exists
 
@@ -249,13 +255,13 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.417 | 100.0 | % of Fed rate | BRL 2026-06-25 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 100.715 | 100.0 | % of Fed rate | MXN 2026-09-28 | Federal Reserve H.10 noon rates | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7704.4375 | 7704.13 | points | 2026-09-24 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7357.3564 | 7357.49 | points | 2026-06-25 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6931.8377 | 6932.05 | points | 2025-12-24 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 3 months change | 66363.7806 | 66364.2 | points | 2026-09-25 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 6 months change | 69358.7843 | 69360.88 | points | 2026-06-26 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 12 months change | 50405.8233 | 50407.79 | points | 2025-12-25 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 3 months change | 65876.1209 | 65877.62 | points | 2026-09-28 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 6 months change | 69471.8623 | 69468.11 | points | 2026-06-29 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 12 months change | 50751.1598 | 50750.39 | points | 2025-12-26 | NIKKEI225 via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 3 months change | 26938.1283 | 26939.37 | points | 2026-09-24 | NASDAQCOM via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 6 months change | 25359.5952 | 25358.6 | points | 2026-06-25 | NASDAQCOM via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 12 months change | 23612.2152 | 23613.31 | points | 2025-12-24 | NASDAQCOM via FRED (index owner) | 2 | ok |
@@ -310,8 +316,8 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 123.1 | 126.9 | $bn | 2026-12-24 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 113.8 | 187.4 | $bn | 2026-12-24 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 74.4 | 145.3 | $bn | 2026-12-24 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.349 | 58.72 | $ | 2025-12-24 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 62.2387 | 63.7 | $ | 2025-12-24 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 56.7401 | 56.6 | $ | 2025-12-26 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 60.63829787234042 | None | $ | 2025-12-26 | EIA spot price | 1 | no data |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
 | Global markets | Cocoa: price a year ago | 5886.0759 | 5814.8569 | $/tonne | 2025-12-24 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
@@ -488,10 +494,6 @@ None.
 | India | Rupees per dollar, monthly average | 90.748 | 90.9025 | ₹ | 2026-01-01 | Federal Reserve H.10, via FRED | 1 | ok |
 | India | Current account, % of GDP | -1.255 | -1.3 | pts | 2021 | IMF World Economic Outlook, same financial years | 1 | ok |
 | India | Balance of payments: all parts add up to zero | -0.001 | 0 | $bn | 2024-01-01 | accounting identity | 3 | ok |
-| India | Goods exports, calendar year | 453.262 | 453.415 | $bn | 2022 | World Bank (from the WTO) | 1 | ok |
-| India | Goods exports, months added up to financial years | 441.682 | 441.7301 | $bn | 2025 | Reserve Bank Handbook, yearly table | 2 | ok |
-| India | Goods imports, calendar year | 671.151 | 673.929 | $bn | 2023 | World Bank (from the WTO) | 1 | ok |
-| India | Goods imports, months added up to financial years | 721.132 | 721.2002 | $bn | 2024 | Reserve Bank Handbook, yearly table | 2 | ok |
 | India | Debt of centre and states, % of GDP | 81.13 | 84.8 | pts | 2024 | IMF World Economic Outlook, same financial years | 1 | ok |
 | India | Central deficit, monthly accounts against the budget papers | 15191.69 | 15584.92 | ₹bn | 2025-26 | Union Budget, actual figures | 2 | ok |
 | India | Central deficit, % of GDP | 5.6913 | 5.49 | pts | 2023 | Union Budget, published ratio | 2 | ok |
@@ -502,14 +504,7 @@ None.
 | India | Sector shares, summed | 99.998 | 100 | % | 2025-26 | must be 100 | 3 | ok |
 | India | Sector shares, summed | 100.0 | 100 | % | 2014-15 | must be 100 | 3 | ok |
 | India | Sector shares, summed | 100.0 | 100 | % | 2020-21 | must be 100 | 3 | ok |
-| India | Population of the states, summed | 1.3957 | 1.4381 | billion | 2023-24 | United Nations, via the World Bank | 1 | ok |
-| India | GDP of the states, summed | 272.9447 | 261.7701 | ₹ trillion | 2022-23 | Ministry of Statistics, national GDP | 2 | ok |
 | India | House prices, year over year | 4.2 | 4.5215 | pts | 2026-01-01 | Bank for International Settlements, via FRED | 2 | ok |
-| India | Bad loans, % of all bank loans, year to March | 5.8 | 4.8119 | pts | 2022 | International Monetary Fund, via the World Bank | 1 | ok |
-| India | Bank loans at the end of March, monthly against yearly table | 136752.4 | 136752.4 | ₹bn | 2023 | Reserve Bank Handbook, yearly table | 2 | ok |
-| India | Non-bank lenders: loans by borrower add up to total loans | 40527.32 | 40430.69 | ₹bn | 2024-03-31 | Reserve Bank, total row of the same report | 3 | ok |
-| India | Mutual funds: flows by fund house add up to the total | 872.95 | 872.97 | ₹bn | 2019-20 | Reserve Bank Handbook, total row | 3 | ok |
-| India | Credit by source adds up to the total | 323135.41 | 323135.42 | ₹bn | 2026-07-31 | Reserve Bank Bulletin, total row | 3 | ok |
 | India | Vehicles registered, all vehicles | 30.8171 | 29.6711 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
 | India | Vehicles registered, two-wheelers | 22.1452 | 21.4204 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
 | India | Vehicles registered, three-wheelers | 1.4181 | 1.3634 | million | 2025-26 | Federation of Automobile Dealers Associations, 2025-26, as reported in the press | 1 | ok |
@@ -530,34 +525,12 @@ None.
 | India | Fuel sold abroad, kinds add up | 5.0319 | 5.0317 | Mt | 2025-07-01 | total row of the same file | 3 | ok |
 | India | Fuel bought abroad, kinds add up | 1.8869 | 1.887 | Mt | 2026-07-01 | total row of the same file | 3 | ok |
 | India | Crude oil pumped, operators add up | 2.1 | 2.11 | Mt | 2026-02-01 | total row of the same file | 3 | ok |
-| India | Arrivals from abroad, foreigners and Indians abroad together | 17.43 | 17.423 | million | 2018 | UN Tourism, via the World Bank | 1 | ok |
-| India | Deaths on national highways, states add up | 50251.0 | 50251 | people | 2020 | total row of the same table | 3 | ok |
-| India | Road deaths per 100,000 people | 12.5 | 12.0224 | per 100,000 | 2023 | the same deaths over United Nations population | 3 | ok |
-| India | What foreign visitors spend | 22.428 | 22.427 | $bn | 2016 | UN Tourism travel receipts, via the World Bank | 1 | ok |
 | India | Electricity made, sources add up | 1617.7232 | 1617.7232 | TWh | 2022-10-01 | total of the same table | 3 | ok |
-| India | Share of electricity from nuclear | 3.1071 | 2.7254 | pts | 2024 | International Energy Agency, via the World Bank | 1 | ok |
-| India | Share of electricity from hydropower | 10.7107 | 9.5458 | pts | 2022 | International Energy Agency, via the World Bank | 1 | ok |
 | India | Mudra loans, sizes add up | 3117.55 | 3117.54 | ₹bn | 2020-10-01 | total of the same table | 3 | ok |
-| India | Real growth since 1960, before the new base | -0.0552 | -0.0553 | pts | 1966 | the same accounts, via the World Bank | 1 | ok |
-| India | Fixed investment, share of GDP since 1960 | 15.5371 | 15.5362 | pts | 1970 | the same accounts, via the World Bank | 1 | ok |
-| India | Exports, share of GDP since 1960 | 6.3831 | 6.3832 | pts | 1977 | the same accounts, via the World Bank | 1 | ok |
-| India | Imports, share of GDP since 1960 | 6.647 | 6.6469 | pts | 1975 | the same accounts, via the World Bank | 1 | ok |
-| India | Reserves at the end of March, Economic Survey | 141.514 | 141.51 | $bn | 2004 | Reserve Bank weekly and monthly tables | 2 | ok |
-| India | Power stations by type add up | 66.0 | 66.1 | GW | 1990 | total column of the same table | 3 | ok |
-| India | Shares sold by listed companies, types add up | 681.06 | 681.05 | ₹bn | 2012 | total column of the same table | 3 | ok |
-| India | Saving by households, companies and government adds up | 11.8 | 11.9 | pts | 1968 | total column of the same table | 3 | ok |
-| India | Electricity made by power companies, Economic Survey | 1617.9 | 1617.7232 | TWh | 2022 | Central Electricity Authority | 2 | ok |
-| India | People who can read and write | 52.2 | 48.22 | pts | 1991 | UNESCO, via the World Bank, age 15 and over | 1 | ok |
 | India | External debt, types add up | 529.292 | 529.29 | $bn | 2018 | total of the same table | 3 | ok |
 | India | External debt by currency adds up | 100.1 | 100 | % | 2022 | total of the same table | 3 | ok |
 | India | External debt, % of GDP, March 2024 | 19.051 | 18.7 | pts | 2024-03 | Economic Survey 2023-24 | 2 | ok |
 | India | External debt, % of GDP, average of March 2016 to 2025 | 20.5976 | 20.2 | pts | 2025-03 | Economic Survey 2025-26 | 2 | ok |
-| India | External debt | 446.178 | 427.3416 | $bn | 2014 | World Bank debt statistics, the December before | 1 | ok |
-| India | All governments: day-to-day, investment and lending add up to spending | 30.0 | 30.1 | pts | 2021-22 | total row of the same table | 3 | ok |
-| India | Deficit of all governments together, % of GDP | 5.8 | 5.8 | pts | 2018-19 | Reserve Bank Handbook | 2 | ok |
-| India | Bank deposits, states add up to India | 114298.52 | 114344.51 | ₹bn | 2018 | total row of the same table | 3 | ok |
-| India | Bank loans, states add up to India | 122544.72 | 122587.48 | ₹bn | 2022 | total row of the same table | 3 | ok |
-| India | Bank loans over deposits, by state | 0.0753 | 0 | pts | 2017 | Reserve Bank Handbook on Indian States | 2 | ok |
 | India | Reservoirs, share of capacity filled, 2016-10 | 71.67 | 74 | pts | 2016-10-01 | Central Water Commission bulletin, 29 September 2016 | 2 | ok |
 | India | Reservoirs, share of capacity filled, 2020-10 | 88.51 | 86 | pts | 2020-10-01 | Central Water Commission bulletin, 24 September 2020 | 2 | ok |
 | India | Reservoirs, share of capacity filled, 2024-06 | 23.46 | 22 | pts | 2024-06-01 | Central Water Commission bulletin, 13 June 2024 | 2 | ok |
