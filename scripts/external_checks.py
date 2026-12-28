@@ -785,11 +785,13 @@ def world_rates():
     W = J('worldrates.json')
     if not W:
         return
-    monthly = {'US': 'United States', 'DE': 'Germany', 'GB': 'United Kingdom', 'JP': 'Japan', 'CA': 'Canada', 'AU': 'Australia'}
+    monthly = {'US': 'United States', 'DE': 'Germany', 'GB': 'United Kingdom', 'JP': 'Japan', 'CA': 'Canada', 'AU': 'Australia', 'ES': 'Spain', 'SE': 'Sweden'}
     for a, nm in monthly.items():
         def avg(a=a, nm=nm):
             by = {}
             for d, v in C.read_series(f'WORLD10Y_{a}').items():
+                if a == 'SE' and d.isoformat() < '2016-02':
+                    continue  # the OECD's file repeats February's figure for January 2016
                 by.setdefault(d.isoformat()[:7] + '-01', []).append(v)
             end = a == 'JP'  # the OECD's figure for Japan is the last of the month, not an average
             series('World rates', f'{nm}: 10-year yield, {"last" if end else "average"} of the month', {d: v[-1] if end else sum(v) / len(v) for d, v in list(by.items())[1:-1]}, fred(f'IRLTLT01{a}M156N', start='2015-12-01'),

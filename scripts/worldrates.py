@@ -2,7 +2,7 @@
 Builds site/data/worldrates.json.
 
 Yields come straight from each country's own publisher where it gives daily figures away (US Treasury via FRED,
-ECB, Bundesbank, Bank of England, Japan's Ministry of Finance, Bank of Canada, Reserve Bank of Australia) and are
+ECB, Bundesbank, Bank of England, Japan's Ministry of Finance, Bank of Canada, Reserve Bank of Australia, Sveriges Riksbank, Banco de España) and are
 OECD monthly figures via FRED elsewhere, India included. China's 10-year yield has no free official download.
 
 Policy rates: Bank for International Settlements (BIS), daily, except the euro area, where the ECB's deposit rate is
@@ -30,7 +30,7 @@ YIELDS = {
     'DE': ('Germany', 'd', 'Deutsche Bundesbank, current 10-year federal bond'),
     'FR': ('France', 'm', 'OECD via FRED, monthly'),
     'IT': ('Italy', 'm', 'OECD via FRED, monthly'),
-    'ES': ('Spain', 'm', 'OECD via FRED, monthly'),
+    'ES': ('Spain', 'd', 'Banco de España, 10-year government bond, secondary market'),
     'GB': ('United Kingdom', 'd', 'Bank of England, 10-year par yield'),
     'JP': ('Japan', 'd', 'Ministry of Finance, 10-year constant maturity'),
     'IN': ('India', 'm', 'OECD via FRED, monthly'),
@@ -38,9 +38,9 @@ YIELDS = {
     'AU': ('Australia', 'd', 'Reserve Bank of Australia, 10-year bond'),
     'KR': ('South Korea', 'm', 'OECD via FRED, monthly'),
     'CH': ('Switzerland', 'm', 'OECD via FRED, monthly'),
-    'SE': ('Sweden', 'm', 'OECD via FRED, monthly'),
+    'SE': ('Sweden', 'd', 'Sveriges Riksbank, 10-year government bond'),
     'MX': ('Mexico', 'm', 'OECD via FRED, monthly'),
-    'ZA': ('South Africa', 'm', 'OECD via FRED, monthly'),
+    'ZA': ('South Africa', 'm', 'OECD via FRED, monthly'),  # daily at the Reserve Bank, whose terms bar copying without written consent
 }
 REGION = {'US': 'Americas', 'CA': 'Americas', 'MX': 'Americas', 'JP': 'Asia, Pacific and Africa', 'IN': 'Asia, Pacific and Africa',
           'KR': 'Asia, Pacific and Africa', 'AU': 'Asia, Pacific and Africa', 'ZA': 'Asia, Pacific and Africa'}  # the rest: Europe
@@ -124,6 +124,24 @@ def _australia():
     return _dated(t, '%d-%b-%Y', ids.index('FCMYGBAG10D'))
 
 
+SPAIN = ('ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC')
+
+
+def _spain():
+    rows = list(csv.reader(io.StringIO(C.http_get('https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/ti_1_3.csv', timeout=90, headers=BOT).decode('latin-1'))))
+    col = next(i for i, x in enumerate(rows[3]) if 'no segregados. 10 A' in x)
+    out = {}
+    for r in rows:
+        p = r[0].split() if r else []
+        if len(p) == 3 and p[1] in SPAIN and p[2].isdigit() and len(r) > col and _num(r[col]) is not None:
+            out[dt.date(int(p[2]), SPAIN.index(p[1]) + 1, int(p[0]))] = _num(r[col])
+    return out
+
+
+def _riksbank(sid, start):
+    return {dt.date.fromisoformat(x['date']): _num(x['value']) for x in json.loads(_get(f'https://api.riksbank.se/swea/v1/Observations/{sid}/{start}/{C.now_utc().date()}'))}
+
+
 def _yield(a):
     import fetch_data
     if a == 'US':
@@ -140,6 +158,10 @@ def _yield(a):
         return _dated(_get(f'https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/csv?start_date={START}'), '%Y-%m-%d', 1)
     if a == 'AU':
         return _australia()
+    if a == 'ES':
+        return _spain()
+    if a == 'SE':
+        return _riksbank('SEGVB10YC', START)
     return fetch_data.fred_download(FRED_ID.get(a, f'IRLTLT01{a}M156N'), START)
 
 
@@ -164,7 +186,9 @@ def yields(offline):
                 new = {d: v for d, v in _yield(a).items() if d >= t0 and v is not None}
                 if len(new) < 100:
                     raise ValueError(f'only {len(new)} readings')
-                C.merge_series(sid, new)
+                kept = C.merge_series(sid, new)
+                if freq == 'd':  # Spain and Sweden were monthly averages dated the 1st until December 2026: not daily readings
+                    C.write_series(sid, {d: v for d, v in kept.items() if d in new or d.day != 1 or d < min(new)})
                 C.log('World rates', f'10-year yield {a}', 'ok', f'{len(new)} readings, latest {max(new)}')
             except Exception as e:
                 C.log('World rates', f'10-year yield {a}', 'FAILED', f'{type(e).__name__}: {e}')
@@ -189,6 +213,12 @@ def _direct(a):
         t = _get('https://www.rba.gov.au/statistics/tables/csv/f1-data.csv')
         ids = next(r for r in csv.reader(io.StringIO(t)) if r and r[0] == 'Series ID')
         return {d: v for d, v in _dated(t, '%d-%b-%Y', ids.index('FIRMMCRTD')).items() if d >= since}
+    if a == 'SE':
+        return _riksbank('SECBREPOEFF', since)
+    if a == 'CH':
+        return {dt.date.fromisoformat(r[0]): _num(r[2]) for r in csv.reader(io.StringIO(_get(f'https://data.snb.ch/api/cube/snbgwdzid/data/csv/en?fromDate={since}')), delimiter=';') if len(r) == 3 and r[1] == 'LZ'}
+    if a == 'NO':
+        return _rows(C.http_get(f'https://data.norges-bank.no/api/data/IR/B.KPRA.SD.R?format=csv&startPeriod={since}').decode('utf-8-sig'), 'TIME_PERIOD', 'OBS_VALUE', ';')
     if a == 'BR':
         return {dt.datetime.strptime(x['data'], '%d/%m/%Y').date(): float(x['valor']) for x in json.loads(_get(f'https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial={since:%d/%m/%Y}&dataFinal={C.now_utc():%d/%m/%Y}'))}
 
@@ -204,6 +234,7 @@ def steps(ser):
 
 def policy(offline):
     if not offline:
+        bis = {}
         try:
             areas, new, how = [a for a in POLICY if a != 'XM'], {}, ''
             try:
@@ -218,6 +249,7 @@ def policy(offline):
                        for c, ser in C.bis_bulk('WS_CBPOL', FREQ='D', REF_AREA=areas)}
             for a, ser in new.items():
                 C.merge_series(f'POLICY_{a}', ser)
+                bis[a] = max(ser)
             C.log('World rates', 'BIS policy rates', 'ok' if len(new) == len(POLICY) - 1 else 'review', f'{len(new)} central banks{how}')
         except Exception as e:
             C.log('World rates', 'BIS policy rates', 'FAILED', f'{type(e).__name__}: {e}')
@@ -226,10 +258,12 @@ def policy(offline):
             C.log('World rates', 'ECB deposit rate', 'ok')
         except Exception as e:
             C.log('World rates', 'ECB deposit rate', 'FAILED', f'{type(e).__name__}: {e}')
-        for a in ('US', 'GB', 'CA', 'AU', 'BR'):
+        for a in ('US', 'GB', 'CA', 'AU', 'BR', 'SE', 'NO', 'CH'):
             try:
                 got = {d: v for d, v in _direct(a).items() if v is not None and d <= C.now_utc().date()}
-                C.merge_series(f'POLICY_{a}', got)
+                # only the days the BIS has not reached: the two can date a change a day apart
+                end = bis.get(a) or max(C.read_series(f'POLICY_{a}'))
+                C.merge_series(f'POLICY_{a}', {d: v for d, v in got.items() if d > end})
                 C.log('World rates', f'policy rate {a}, from its central bank', 'ok', f'latest {max(got)}')
             except Exception as e:
                 C.log('World rates', f'policy rate {a}, from its central bank', 'FAILED', f'{type(e).__name__}: {e}')
