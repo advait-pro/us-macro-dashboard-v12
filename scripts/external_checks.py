@@ -30,7 +30,7 @@ SEC_UA = 'us-macro-dashboard research bot admin@example.org'
 OUT = []
 _cache = {}
 _down = set()  # sites that failed to answer: not asked again in this run
-BUDGET = 300  # seconds; checks not started by then are listed as not run
+BUDGET = 600  # seconds; checks not started by then are listed as not run
 
 # numbers with no outside equivalent, and why
 UNCOVERED = [

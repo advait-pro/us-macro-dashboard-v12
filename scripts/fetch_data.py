@@ -27,11 +27,13 @@ import argparse
 import csv
 import datetime as dt
 import functools
+import gzip
 import io
 import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.parse
 import zipfile
@@ -1331,6 +1333,71 @@ def build_markets(offline, quick=False):
     return out if out['series'] else None
 
 
+# A full update runs these side by side, each in its own process; within one, the parts run in the order of main().
+# (name, parts, what has to finish first because a part reads its files). Parts that ask the same site mostly share a line.
+LANES = [
+    ('rates', 'fred,worldrates,rstar', None),
+    ('uk', 'uk', 'rates'), ('india', 'india', 'rates'), ('banks', 'bank,sectors', 'rates'),
+    ('trade', 'trade', None), ('transport', 'transport', None), ('energy', 'energy,oil,inventories', None),
+    ('germany', 'germany,lessons,world', None), ('markets', 'markets,futures,treasury,sep,industry', None), ('people', 'states,demo', None),
+]
+LANES_LIMIT = 40 * 60  # seconds for all of them together; whatever is still running is stopped and its last files are kept
+
+
+def mend(since):
+    """A part that was stopped may have left a half-written file: put back the saved copy of any that cannot be read"""
+    for top in (C.ARCH, C.SITE_DATA):
+        for d, _, files in os.walk(top):
+            for n in files:
+                p = os.path.join(d, n)
+                if n.endswith(('.json', '.json.gz')) and os.path.getmtime(p) >= since:
+                    try:
+                        with (gzip.open(p, 'rt', encoding='utf-8') if n.endswith('.gz') else open(p, encoding='utf-8')) as f:
+                            json.load(f)
+                    except Exception:
+                        back = subprocess.run(['git', 'checkout', '-q', 'HEAD', '--', p], cwd=C.ROOT).returncode == 0
+                        log('Update', os.path.relpath(p, C.ROOT), 'FAILED', 'half written; ' + ('last copy put back' if back else 'no saved copy'))
+
+
+def side_by_side(backfill):
+    t0, live, done, waiting, broken = time.time(), {}, set(), list(LANES), False
+    with tempfile.TemporaryDirectory() as tmp:
+        while waiting or live:
+            for x in [x for x in waiting if x[2] is None or x[2] in done]:
+                waiting.remove(x)
+                cmd = [sys.executable, os.path.abspath(__file__), '--only', x[1], '--log-to', os.path.join(tmp, x[0] + '.jsonl')]
+                out = open(os.path.join(tmp, x[0] + '.txt'), 'w+', encoding='utf-8')
+                live[x[0]] = (subprocess.Popen(cmd + ['--quiet'] * C.QUIET + ['--backfill-curves'] * backfill, cwd=C.ROOT, stdout=out, stderr=subprocess.STDOUT), out, time.time())
+            time.sleep(1)
+            late = time.time() - t0 > LANES_LIMIT
+            for n, (p, out, began) in list(live.items()):
+                if p.poll() is None and not late:
+                    continue
+                stopped = p.poll() is None
+                if stopped:
+                    p.kill()
+                    p.wait()
+                del live[n]
+                done.add(n)
+                out.seek(0)
+                print(f'== {n}: {time.time() - began:.0f} s, finished {time.time() - t0:.0f} s after the start\n{out.read().rstrip()}', flush=True)
+                out.close()
+                path = os.path.join(tmp, n + '.jsonl')
+                if os.path.exists(path):
+                    with open(path, encoding='utf-8') as f:
+                        for line in f:
+                            try:
+                                C.LOG.append(json.loads(line))
+                            except ValueError:
+                                pass  # cut off while writing its last line
+                if stopped or p.returncode:
+                    log('Update', n, 'FAILED', 'stopped at the time limit; last files kept' if stopped else f'ended early, code {p.returncode}; last files kept')
+                    broken = True
+    if broken:  # only now: until the last part has ended, a file may simply be in the middle of being written
+        mend(t0)
+    C.LOG.sort(key=lambda r: r[0])
+
+
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
@@ -1338,9 +1405,15 @@ def main():
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quick', action='store_true', help='with --only markets: the 15-minute update')
     ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--one-by-one', action='store_true', help='a full update without running parts side by side')
+    ap.add_argument('--log-to', default='', help=argparse.SUPPRESS)  # set by side_by_side(): the caller keeps the log and the status
     a = ap.parse_args()
-    C.QUIET = a.quiet
+    C.QUIET, C.LOG_TO = a.quiet, a.log_to
     only = set(x.strip() for x in a.only.split(',') if x.strip())
+    whole = not only
+    if whole and not a.offline and not a.one_by_one:
+        side_by_side(a.backfill_curves)
+        only = {'releases', 'checks'}  # these read what the others wrote
     run = lambda k: not only or k in only  # noqa: E731
 
     if run('fred'):
@@ -1521,11 +1594,13 @@ def main():
     if run('checks') and not a.offline:
         try:
             # in its own process with a hard limit, so a site that never answers cannot stop the site from publishing
-            r = subprocess.run([sys.executable, os.path.join(C.ROOT, 'scripts', 'external_checks.py')], cwd=C.ROOT, capture_output=True, text=True, timeout=360)
+            r = subprocess.run([sys.executable, os.path.join(C.ROOT, 'scripts', 'external_checks.py')], cwd=C.ROOT, capture_output=True, text=True, timeout=660)
             log('Checks', 'external_checks', 'ok' if r.returncode == 0 else 'FAILED', (r.stdout.splitlines() or [''])[0][:200] if r.returncode == 0 else r.stderr[-200:])
         except Exception as e:
             log('Checks', 'external_checks', 'FAILED', f'{type(e).__name__}: {e}')
-    build_status(whole=not only)
+    if a.log_to:
+        return
+    build_status(whole=whole)
     C.write_log()
     failed = [f'{k} {n}' for _, k, n, s, _ in C.LOG if s == 'FAILED']
     print(f'Done. {len(C.LOG)} steps, {len(failed)} failed.' + (' Failed: ' + ', '.join(failed[:20]) if failed else ''))

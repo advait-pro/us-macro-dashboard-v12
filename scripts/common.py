@@ -1,10 +1,13 @@
 """Shared helpers for the dashboard updaters: downloads, the run log and the series archive."""
+import contextlib
 import csv
 import datetime as dt
+import fcntl
 import io
 import json
 import os
 import re
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -21,6 +24,7 @@ PLAIN_UA = 'us-macro-dashboard/12 (+https://github.com/advait-pro/us-macro-dashb
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 
 LOG = []
+LOG_TO = ''  # a file for the lines of the log, when this process is one part of a larger update
 QUIET = False
 
 
@@ -31,6 +35,9 @@ def now_utc():
 def log(kind, name, status, note=''):
     note = scrub(str(note))
     LOG.append([now_utc().isoformat(timespec='seconds'), kind, name, status, note])
+    if LOG_TO:
+        with open(LOG_TO, 'a', encoding='utf-8') as f:
+            f.write(json.dumps(LOG[-1]) + '\n')
     if not QUIET or status != 'ok':
         print(f'  [{status:7}] {kind:9} {name:22} {note}', flush=True)
 
@@ -57,12 +64,42 @@ def scrub(text):
     return re.sub(r'(api_key|key)=[A-Za-z0-9]+', r'\1=***', text)
 
 
+@contextlib.contextmanager
+def only_one(name):
+    """Holds a lock shared by every updater process on this machine; yields the lock's own small file"""
+    with open(os.path.join(tempfile.gettempdir(), f'macro-{name}.lock'), 'a+') as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        try:
+            yield f
+        finally:
+            f.flush()
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def fred_turn(gap=0.52):
+    """FRED allows 120 requests a minute for one key, and several updater processes share it: each request books the next free moment"""
+    with only_one('fred') as f:
+        f.seek(0)
+        now = time.time()
+        try:
+            at = float(f.read())
+        except ValueError:
+            at = 0
+        at = at if now < at < now + 60 else now
+        f.seek(0)
+        f.truncate()
+        f.write(repr(at + gap))
+    time.sleep(max(0, at - time.time()))
+
+
 def http_get(url, tries=3, timeout=30, headers=None):
     host = urllib.parse.urlsplit(url).netloc
     if HOST_FAILS.get(host, 0) >= HOST_GIVE_UP:
         raise SiteSkipped(f'{host} failed {HOST_GIVE_UP} times in a row this run')
     last = None
     for k in range(tries):
+        if host == 'api.stlouisfed.org':
+            fred_turn()
         try:
             # EIA's and the CFPB's firewalls refuse browser-like agents from cloud hosts
             ua = PLAIN_UA if host.endswith(('eia.gov', 'cfpb.gov', 'consumerfinance.gov')) else UA
@@ -151,12 +188,15 @@ def read_series(sid):
 
 
 def write_series(sid, ser):
-    with open(series_path(sid), 'w', newline='') as f:
+    p = series_path(sid)
+    tmp = f'{p}.{os.getpid()}.tmp'  # swapped in whole: another process may be reading it
+    with open(tmp, 'w', newline='') as f:
         w = csv.writer(f)
         w.writerow(['date', 'value'])
         for d in sorted(ser):
             v = ser[d]
             w.writerow([d.isoformat(), '' if v is None else repr(v)])
+    os.replace(tmp, p)
 
 
 def merge_series(sid, new):
@@ -267,9 +307,16 @@ def seen_closes(sym):
 
 def save_closes():
     p = os.path.join(ARCH, 'market_closes.json')
-    with open(p + '.tmp', 'w', encoding='utf-8') as f:
-        json.dump({k: dict(sorted(v.items())) for k, v in sorted(CLOSES.items()) if k and v}, f, indent=0)
-    os.replace(p + '.tmp', p)
+    with only_one('closes'):  # two processes keep closes here: add to what the other one saved
+        both = {}
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as f:
+                both = json.load(f)
+        for k, v in CLOSES.items():
+            both[k] = {**both.get(k, {}), **v}
+        with open(p + '.tmp', 'w', encoding='utf-8') as f:
+            json.dump({k: dict(sorted(v.items())) for k, v in sorted(both.items()) if k and v}, f, indent=0)
+        os.replace(p + '.tmp', p)
 
 
 def blank_day(r, after, before):

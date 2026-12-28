@@ -1,7 +1,7 @@
 {
- "asOf": "2026-12-22",
+ "asOf": "2026-12-28",
  "title": "Wall Street's 2027 outlooks",
- "note": "Compiled by hand from the banks' published 2027 outlooks and press coverage of them, November to December 2026. Most figures come from public summaries rather than the full client reports, which are not public. Year-end values unless marked as an average. A blank cell means no figure was found in public sources; it does not mean the bank has no view. Ranges are shown as published; the charts use their midpoints.",
+ "note": "Compiled by hand from the banks' published 2027 outlooks and press coverage of them, November to December 2026. Most figures come from public summaries rather than the full client reports, which are not public. Year-end values unless marked as an average. A blank cell means no figure was found in public sources; it does not mean the bank has no view. Ranges are shown as published, except where a bank gives only the number of Fed hikes: there we add them to today's target range, and the note on the dot says so. The charts use midpoints.",
  "metrics": {
   "gdp": {
    "label": "Real GDP growth, 2027",
@@ -167,7 +167,7 @@
   {
    "id": "ms",
    "name": "Morgan Stanley",
-   "date": "2026-11-18",
+   "date": "2026-12-10",
    "headline": "Constructive on stocks, with gold its top commodity pick and a firm dollar.",
    "f": {
     "gdp": {
@@ -175,8 +175,9 @@
      "note": "2.7% in 2028"
     },
     "ffr": {
-     "v": 4.375,
-     "note": "Midpoint reached by March, then on hold"
+     "lo": 4.75,
+     "hi": 5.0,
+     "note": "Raised on 10 December: a quarter point at each of the next three meetings, the third with less confidence. The range is our sum from today's 4.00 to 4.25%"
     },
     "ust10": {
      "v": 5.0
@@ -210,6 +211,10 @@
     [
      "Canadian Mining Report: Morgan Stanley cuts its gold forecast",
      "https://www.canadianminingreport.com/blog/morgan-stanley-sees-gold-as-a-buying-opportunity-despite-cutting-its-2027-price-forecast"
+    ],
+    [
+     "Reuters via Yahoo Finance: brokerages add to their Fed hike calls",
+     "https://finance.yahoo.com/economy/policy/articles/barclays-sees-fed-hiking-rates-051949783.html"
     ]
    ]
   },
@@ -220,7 +225,7 @@
    "headline": "A tricky path to higher stocks: Fed hikes peak in the first half, then an easing bias; cyclicals to lead.",
    "f": {
     "ffr": {
-     "note": "Hikes peak in the first half of 2027, easing bias in the second half"
+     "note": "Hikes in the first half, then cuts in June, September and November; no level given"
     },
     "spx": {
      "v": 8300,
@@ -238,6 +243,10 @@
     [
      "Yahoo Finance: Citi warns of a tricky road ahead for the S&P 500 in 2027",
      "https://finance.yahoo.com/markets/stocks/articles/citi-warns-tricky-road-ahead-133723195.html"
+    ],
+    [
+     "investingLive: HSBC now sees a Fed hike in March",
+     "https://investinglive.com/central-banks/icymi-hsbc-drops-its-no-hike-fed-call-now-sees-a-25bp-rise-in-march-2027/"
     ]
    ]
   },
@@ -270,7 +279,8 @@
      "note": "EPS +14%. Bull and bear are Michael Hartnett's scenarios"
     },
     "gold": {
-     "v": 5000
+     "v": 5000,
+     "note": "End of 2027; its 2027 average was cut to $4,438 from $4,813"
     },
     "brent": {
      "v": 80,
@@ -293,6 +303,10 @@
     [
      "TheStreet: Bank of America's verdict on the 2027 economy",
      "https://www.thestreet.com/economy/bank-of-america-2027-us-economy-forecast"
+    ],
+    [
+     "Yahoo Finance: Bank of America resets its gold forecast",
+     "https://finance.yahoo.com/markets/commodities/articles/bank-america-resets-gold-price-010300173.html"
     ]
    ]
   },
@@ -349,7 +363,7 @@
   {
    "id": "barc",
    "name": "Barclays",
-   "date": "2026-11-16",
+   "date": "2026-12-10",
    "headline": "Growth slows a little, inflation stays well above target as companies plan price rises, the Fed hikes a couple more times and holds.",
    "f": {
     "gdp": {
@@ -357,7 +371,9 @@
      "note": "2.4% in 2026"
     },
     "ffr": {
-     "note": "A couple more hikes around the new year, then on hold"
+     "lo": 4.5,
+     "hi": 4.75,
+     "note": "Raised on 10 December: hikes in January and March, then on hold until cuts in September and November 2028. The range is our sum from today's 4.00 to 4.25%"
     },
     "spx": {
      "v": 8700,
@@ -372,6 +388,10 @@
     [
      "Barclays Private Bank: Outlook 2027 (PDF)",
      "https://privatebank.barclays.com/content/dam/privatebank-barclays-com/en-gb/private-bank/documents/insights/2026/outlook-2027/Barclays_Private_Bank_Outlook_2027.pdf"
+    ],
+    [
+     "Reuters via Yahoo Finance: brokerages add to their Fed hike calls",
+     "https://finance.yahoo.com/economy/policy/articles/barclays-sees-fed-hiking-rates-051949783.html"
     ]
    ]
   },
@@ -385,7 +405,9 @@
      "v": 2.3
     },
     "ffr": {
-     "v": 4.5
+     "lo": 4.5,
+     "hi": 4.75,
+     "note": "Raised in December: hikes in January and March, then unchanged through the second half of 2027"
     },
     "ust10": {
      "v": 4.75
@@ -398,7 +420,7 @@
     },
     "gold": {
      "v": 5000,
-     "note": "$5,500 in the AI-bust scenario"
+     "note": "2027 average cut to $4,600 from $4,800; $5,500 in the AI-bust scenario"
     },
     "brent": {
      "v": 80
@@ -419,6 +441,14 @@
     [
      "UBS Chief Investment Office: Year Ahead 2027, forecast tables",
      "https://www.ubs.com/global/en/wealthmanagement/insights/marketnews/article/_jcr_content.503631324.file/PS9jb250ZW50L2RhbS9pbXBvcnRlZC9jaW9yZXNlYXJjaC9wZGYvNDAvMjUvMjcvNS80MDI1Mjc1L2VuLzQwMjUyNzUucGRm/4025275.pdf"
+    ],
+    [
+     "Yahoo Finance: UBS expects two further Fed hikes in early 2027",
+     "https://finance.yahoo.com/economy/policy/articles/ubs-expects-two-further-fed-153651008.html"
+    ],
+    [
+     "Yahoo Finance: UBS lowers its near-term gold forecasts",
+     "https://finance.yahoo.com/markets/commodities/articles/ubs-lowers-near-term-gold-155312765.html"
     ]
    ]
   },
@@ -433,7 +463,9 @@
      "note": "From a press comparison of bank forecasts; HSBC sees world growth at 2.7%"
     },
     "ffr": {
-     "note": "Reports differ: one says a last 25 bp hike in March 2027, then on hold through the year; no level confirmed"
+     "lo": 4.25,
+     "hi": 4.5,
+     "note": "Changed on 10 December from no hikes: one quarter point in March, then a pause. The range is our sum from today's 4.00 to 4.25%"
     },
     "spx": {
      "v": 8500,
@@ -463,6 +495,10 @@
     [
      "Gerrards Bullion: gold predictions for 2027",
      "https://gerrardsbullion.com/invest/gold-predictions-for-2027/"
+    ],
+    [
+     "investingLive: HSBC now sees a Fed hike in March",
+     "https://investinglive.com/central-banks/icymi-hsbc-drops-its-no-hike-fed-call-now-sees-a-25bp-rise-in-march-2027/"
     ]
    ]
   }
