@@ -296,6 +296,14 @@ def stocks(at):
     return {'generated': at, 'series': {k: [[d, v] for d, v in sorted(s.items())] for k, s in raw['data'].items()}}
 
 
+def energy(at):
+    """Yearly balances by fuel in terawatt hours, and the lines that go with them"""
+    raw = json.load(open(os.path.join(SRC, 'energy.json')))
+    d = raw['data']
+    lines = {**d['power'], **{k: v for k, v in d.items() if k not in ('years', 'power')}}
+    return {'generated': at, 'read': raw['at'], 'years': d['years'], 'series': {k: [[x, round(v, 3)] for x, v in sorted(s.items())] for k, s in lines.items()}}
+
+
 def money(at):
     """Balance sheets in millions of euros; end-of-month TARGET balances are dated to the last day of the month"""
     raw = json.load(open(os.path.join(SRC, 'money.json')))
@@ -322,6 +330,7 @@ def banks(at):
 
 
 if __name__ == '__main__':
+    C.write_json('de_energy.json', energy(C.now_utc().isoformat(timespec='minutes')))
     C.write_json('de_money.json', money(C.now_utc().isoformat(timespec='minutes')))
     for n, v in zip(('de_banks.json', 'de_wealth.json'), banks(C.now_utc().isoformat(timespec='minutes'))):
         C.write_json(n, v)

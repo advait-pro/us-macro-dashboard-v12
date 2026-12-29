@@ -248,6 +248,52 @@ def f_money():
     return out
 
 
+# Energy flows: Eurostat's energy balance, in terawatt hours. Each fuel here is a sum of Eurostat's products; '-' takes one away again
+FUELS = {'lig': ['C0220', 'C0330'], 'coal': ['C0000X0350-0370', 'C0350-0370', 'P1000', '-C0220', '-C0330'], 'oil': ['O4000XBIO'], 'gas': ['G3000'], 'nuc': ['N900H'], 'ren': ['RA100', 'RA300', 'RA420'],
+         'bio': ['RA000', 'W6100_6220', '-RA100', '-RA300', '-RA420'], 'elec': ['E7000'], 'heat': ['H8000'], 'all': ['TOTAL']}
+BALANCE = {'prod': ['PPRD', 'RCV_RCY'], 'imp': ['IMP'], 'exp': ['EXP'], 'bunk': ['INTMARB'], 'supply': ['GAE'], 'power': ['TI_EHG_E'], 'made': ['TO_EHG'], 'grid': ['TI_BNG_E'], 'own': ['NRG_E'], 'raw': ['FC_NE'], 'ind': ['FC_IND_E'],
+           'tra': ['FC_TRA_E', 'INTAVI'], 'res': ['FC_OTH_HH_E'], 'serv': ['FC_OTH_E', '-FC_OTH_HH_E'], 'final': ['FC_E', 'INTAVI']}
+POWER = {'PLIG': ['C0220', 'C0330'], 'PCOAL': ['C0000X0350-0370', 'C0350-0370', 'P1000', '-C0220', '-C0330'], 'PGAS': ['G3000'], 'PNUC': ['N900H'], 'PWIND': ['RA300'], 'PSUN': ['RA420'], 'PWATER': ['RA100'], 'PBIO': ['BIOE', 'W6100_6220'], 'POIL': ['O4000XBIO'], 'PALL': ['TOTAL'], 'PSTORE': ['RA130'], 'PCOALGAS': ['C0350-0370'], 'PREST': ['X9900']}  # PSTORE: given back by pumped storage
+ENERGY = {'DEPEND': ('nrg_ind_id', dict(siec='TOTAL')), 'GREEN': ('nrg_ind_ren', dict(unit='PC', nrg_bal='REN')), 'GREENEL': ('nrg_ind_ren', dict(unit='PC', nrg_bal='REN_ELC')), 'GREENHEAT': ('nrg_ind_ren', dict(unit='PC', nrg_bal='REN_HEAT_CL')), 'GREENTRA': ('nrg_ind_ren', dict(unit='PC', nrg_bal='REN_TRA')),
+          'INTENSITY': ('nrg_ind_ei', dict(nrg_bal='EI_GDP_CLV15')), 'MGAS': ('nrg_cb_gasm', dict(nrg_bal='IC_OBS', unit='TJ_GCV')), 'MPOWER': ('nrg_cb_em', dict(nrg_bal='AIM')),
+          'MOIL': ('nrg_cb_oilm', dict(nrg_bal='GID_OBS', siec='O4600', unit='THS_T')), 'MHARD': ('nrg_cb_sffm', dict(nrg_bal='GID_CAL', siec='C0100')), 'MLIG': ('nrg_cb_sffm', dict(nrg_bal='GID_CAL', siec='C0200'))}
+
+
+def f_energy():
+    def total(d, plan):  # {year: TWh}
+        out = {}
+        for c in plan:
+            for y, v in d.get(c.lstrip('-'), {}).items():
+                out[y[:4]] = out.get(y[:4], 0) + (-v if c[0] == '-' else v) / 1000
+        return out
+    codes = lambda plans: sorted({c.lstrip('-') for p in plans.values() for c in p})  # noqa: E731
+    raw = {}
+
+    def ask(bal):
+        r = euro('nrg_bal_c', since='1990', unit='GWH', nrg_bal=bal, siec=codes(FUELS))
+        return {(bal, k[0]): v for k, v in r.items()}
+    with cf.ThreadPoolExecutor(5) as ex:
+        for d in ex.map(ask, codes(BALANCE)):
+            raw.update(d)
+    years = {}
+    for f, products in FUELS.items():
+        for item, rows in BALANCE.items():
+            for b in rows:
+                for y, v in total({c: raw.get((b.lstrip('-'), c), {}) for c in codes(FUELS)}, products).items():
+                    cell = years.setdefault(y, {}).setdefault(f, {})
+                    cell[item] = round(cell.get(item, 0) + (-v if b[0] == '-' else v), 3)
+    out = {'years': {y: years[y] for y in sorted(years)}}
+    p = {k[0]: v for k, v in euro('nrg_bal_peh', since='1990', unit='GWH', nrg_bal='GEP', siec=codes(POWER)).items()}
+    out['power'] = {k: {y + '-01-01': round(v, 3) for y, v in sorted(total(p, plan).items())} for k, plan in POWER.items()}
+    for k, (ds, f) in ENERGY.items():
+        try:
+            out[k] = next(iter(euro(ds, since='1990', **f).values()))
+        except Exception as e:
+            FAILED.append(k)
+            print(f'FAILED energy {k}: {type(e).__name__}: {str(e)[:110]}')
+    return out
+
+
 STOCKS = {'DAX': '^GDAXI', 'DAXPRICE': '^GDAXIP', 'MDAX': '^MDAXI', 'SDAX': '^SDAXI', 'TECDAX': '^TECDAX'}
 
 
@@ -543,7 +589,7 @@ def f_trade():
 
 
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money', 'energy']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')

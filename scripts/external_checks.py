@@ -1014,6 +1014,42 @@ def german_money():
     yield supply
 
 
+def german_energy():
+    D = J('de_energy.json')
+    if not D:
+        return
+    Y, s = D['years'], {k: dict(v) for k, v in D['series'].items()}
+    yr = lambda fn: {y + '-01-01': fn(v) for y, v in Y.items()}  # noqa: E731
+    x = lambda v, f, i: v.get(f, {}).get(i, 0)  # noqa: E731
+    fuels = ('lig', 'coal', 'oil', 'gas', 'nuc', 'ren', 'bio', 'elec', 'heat')
+
+    def adds_up():
+        series('Germany', 'Energy used: the fuels added up', yr(lambda v: sum(x(v, f, 'supply') for f in fuels)), yr(lambda v: x(v, 'all', 'supply')), 'Eurostat, its own total', 1, 0.001, 'TWh', True, n=36)
+        series('Germany', 'Energy by user, added up over fuels and users', yr(lambda v: sum(x(v, f, u) for f in fuels for u in ('ind', 'tra', 'res', 'serv'))), yr(lambda v: x(v, 'all', 'final')), 'Eurostat, its own total', 1, 0.001, 'TWh', True, n=36)
+        series('Germany', 'Electricity made: the sources added up', {d: sum(s[k][d] for k in ('PLIG', 'PCOAL', 'PGAS', 'PNUC', 'PWIND', 'PSUN', 'PWATER', 'PBIO', 'POIL', 'PSTORE', 'PREST')) for d in s['PALL']}, s['PALL'], 'Eurostat, its own total', 1, 0.01, 'TWh', True, n=36)
+        series('Germany', 'Net imports of energy, share of energy used', s['DEPEND'], yr(lambda v: (x(v, 'all', 'imp') - x(v, 'all', 'exp')) / x(v, 'all', 'supply') * 100), 'worked out from the energy balance', 3, 0.2, n=30)
+        gas = {}
+        for d, v in s['MGAS'].items():
+            gas.setdefault(d[:4] + '-01-01', []).append(v / 3600 * 0.9025)
+        series('Germany', 'Natural gas used: twelve months added up, without the heat of the steam', {d: sum(v) for d, v in gas.items() if len(v) == 12}, yr(lambda v: x(v, 'gas', 'supply')), 'Eurostat, yearly energy balance', 1, 0.05, 'TWh', True, n=8)
+    yield adds_up
+
+    def others():
+        rows = [r for r in csv.DictReader(io.StringIO(get('https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv', timeout=120).decode('utf-8-sig'))) if r['country'] == 'Germany']
+        their = lambda c: {r['year'] + '-01-01': float(r[c]) for r in rows if r[c]}  # noqa: E731
+        for nm, ours, c, tol in (('Electricity from wind', s['PWIND'], 'wind_electricity', 0.05), ('Electricity from the sun', s['PSUN'], 'solar_electricity', 0.1), ('Electricity from coal, without steelworks\' gases', {d: v + s['PCOAL'][d] - s['PCOALGAS'][d] for d, v in s['PLIG'].items()}, 'coal_electricity', 0.12), ('Electricity from nuclear plants', s['PNUC'], 'nuclear_electricity', 0.08)):
+            t = {d: v for d, v in their(c).items() if v > 1}
+            series('Germany', nm, ours, t, 'Ember and the Energy Institute, via Our World in Data', 2, tol, 'TWh', True, n=8, note='theirs can leave out the power that plants use themselves')
+        for nm, k, c, tol in (('Natural gas used', ('gas',), 'gas_consumption', 0.06), ('Coal used', ('lig', 'coal'), 'coal_consumption', 0.08)):
+            series('Germany', f'{nm}, the year', yr(lambda v: sum(x(v, f, 'supply') for f in k)), their(c), 'Energy Institute, via Our World in Data', 2, tol, 'TWh', True, n=8)
+    yield others
+
+    def fossil():
+        ours = yr(lambda v: sum(x(v, f, 'supply') for f in ('lig', 'coal', 'oil', 'gas')) / x(v, 'all', 'supply') * 100)
+        series('Germany', 'Coal, oil and gas, share of energy used', ours, {(y if len(y) > 4 else y + '-01-01'): v for y, v in wb('EG.USE.COMM.FO.ZS', 'DEU').items()}, 'International Energy Agency, via the World Bank', 2, 3, 'pts', n=8, note='theirs leaves out fuel for flights abroad and ships')
+    yield fossil
+
+
 def germany():
     import de
     D = J('de.json')
@@ -1842,7 +1878,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):
