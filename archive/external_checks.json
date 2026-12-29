@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-29T04:03+00:00",
+"generated": "2026-12-29T05:03+00:00",
 "counts": {
-"checked": 504,
+"checked": 501,
 "independent": 235,
 "published": 198,
-"recalculated": 71,
+"recalculated": 68,
 "review": 0,
-"not_run": 0
+"not_run": 1
 },
 "checks": [
 {
@@ -1898,48 +1898,6 @@
 "note": "Ours is read between two weekly surveys.; worst of 6 dates to 202609"
 },
 {
-"area": "Commodities",
-"name": "World corn left over at the end of the season",
-"ours": 314965,
-"theirs": 314965.0,
-"gap": 0.0,
-"tol": 629.93,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
-"area": "Commodities",
-"name": "World wheat left over at the end of the season",
-"ours": 298612,
-"theirs": 298612.0,
-"gap": 0.0,
-"tol": 597.224,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
-"area": "Commodities",
-"name": "World soybeans left over at the end of the season",
-"ours": 95214,
-"theirs": 95214.0,
-"gap": 0.0,
-"tol": 190.428,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
 "area": "Global markets",
 "name": "Country risk: total premium less country premium is the mature market premium",
 "ours": 0,
@@ -2516,9 +2474,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.2612,
+"ours": 99.2589,
 "theirs": 100.0,
-"gap": -0.7388,
+"gap": -0.7411,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2572,9 +2530,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 3 months change",
-"ours": 65484.4206,
+"ours": 65482.6963,
 "theirs": 65481.27,
-"gap": 3.1506,
+"gap": 1.4263,
 "tol": 130.9625,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2586,9 +2544,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 6 months change",
-"ours": 70062.7966,
+"ours": 70065.1952,
 "theirs": 70062.32,
-"gap": 0.4766,
+"gap": 2.8752,
 "tol": 140.1246,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2600,9 +2558,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 12 months change",
-"ours": 50527.7986,
+"ours": 50524.9144,
 "theirs": 50526.92,
-"gap": 0.8786,
+"gap": -2.0056,
 "tol": 101.0538,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2623,7 +2581,7 @@
 "status": "ok",
 "asof": "2026-09-28",
 "unit": "points",
-"note": "FRED has data to 2026-12-24"
+"note": "FRED has data to 2026-12-28"
 },
 {
 "area": "Global markets",
@@ -2637,7 +2595,7 @@
 "status": "ok",
 "asof": "2026-06-29",
 "unit": "points",
-"note": "FRED has data to 2026-12-24"
+"note": "FRED has data to 2026-12-28"
 },
 {
 "area": "Global markets",
@@ -2651,7 +2609,7 @@
 "status": "ok",
 "asof": "2025-12-26",
 "unit": "points",
-"note": "FRED has data to 2026-12-24"
+"note": "FRED has data to 2026-12-28"
 },
 {
 "area": "Global markets",
@@ -3370,9 +3328,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 56.7395,
+"ours": 56.7393,
 "theirs": 56.6,
-"gap": 0.1395,
+"gap": 0.1393,
 "tol": 6.792,
 "source": "EIA spot price",
 "level": 1,
@@ -3384,7 +3342,7 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.63829787234043,
+"ours": 60.641558264659814,
 "theirs": null,
 "source": "EIA spot price",
 "level": 1,
@@ -7090,7 +7048,13 @@
 "note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
 }
 ],
-"not_run": [],
+"not_run": [
+[
+"inventories",
+"crops",
+"URLError: <urlopen error timed out>"
+]
+],
 "uncovered": [
 [
 "India",
