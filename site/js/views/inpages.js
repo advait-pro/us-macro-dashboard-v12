@@ -13,6 +13,8 @@ import { explorerFor, sg, yOf } from './regions.js';
 import { pct, pts } from './ukeconomy.js';
 import { MOSPI, RBI, inr, usb, rs, line, chart, fyPts, fyName, tileRow, mix, toShare } from './ineconomy.js';
 
+// month ends (dated the 1st of their month) put on the last day of the month, then the weeks after them
+export const withWeeks = (m, w) => { const end = m.map(([t, v]) => { const d = new Date(t); return [Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0), v]; }); return [...end, ...w.filter((x) => x[0] > end[end.length - 1][0])]; };
 const DAY = 864e5, P1 = pct(1), P2 = pct(2), Y = 365 * DAY;
 const india = () => load('in.json');
 export const withMap = async () => { const [R, map] = await Promise.all([load('in_states.json'), load('in_map.json').catch(() => null)]); return { ...R, map }; };
@@ -514,16 +516,16 @@ export const inliquidity = { async render(root, params, { setParam, isCurrent })
   const gspec = [
     chart('Cash banks park at the Reserve Bank', `${RBI}, daily operations, seven-day average (below zero, banks borrow)`, 'd', bn, [line('Cash parked', wk, C.accent)], { span: true, tall: true, zero: true }),
     chart('Reserve money and cash in circulation', RBI, 'm', bn, [line('Reserve money', s('RESM')), line('Cash in circulation', s('CURM'), C.accent)]),
-    chart('Broad money, year over year', RBI, 'y', P1, [line('Broad money (M3), end of March', yoyY(s('M3')))], { zero: true }),
+    chart('Broad money, year over year', RBI, 'm', P1, [line('Broad money, by month', yoy(s('M3M')), C.accent), line('Broad money, end of March', yoyY(s('M3')), C.ref)], { zero: true }),
     chart('Cash banks must keep at the Reserve Bank', `${RBI}, % of deposits`, 'd', P1, [line('Cash reserve ratio', step(s('CRR')))], { tipFmt: P2, zero: true }),
     chart('Overnight rate against the repo rate', `${RBI}, calculated`, 'm', (v) => `${v.toFixed(0)} bp`, [line('Overnight rate minus repo rate', combine(s('CALL'), [monthlyOf(s('REPO'))], (a, b) => (a - b) * 100, 5))], { zero: true }),
-    chart('Foreign exchange reserves', RBI, 'm', (v) => usb(v), [line('Reserves', s('FXRES'))]),
+    chart('Foreign exchange reserves', `${RBI}, end of month; by week since the last one`, 'd', (v) => usb(v), [line('Reserves', withWeeks(s('FXRES'), s('FXWEEK')))]),
     chart('Dollars the Reserve Bank bought or sold, a month', `${RBI} (negative is selling)`, 'm', (v) => usb(v, 1), [line('Net purchases', s('RBIUSD'), C.s1, { type: 'bar' })]),
     chart('Rupees per US dollar', 'Daily closes', 'd', (v) => `₹${v.toFixed(0)}`, [line('US dollar', s('USDINR'))], { tipFmt: (v) => `₹${v.toFixed(2)}` }),
   ];
   const g = chartGrid(gspec, rc.x0); grids.push(g);
   root.append(...section('Drivers', 'Buying dollars or government bonds adds rupees to the banking system; selling them drains it. So does a cut or a rise in the cash that banks must set aside.', g.node));
-  const cp = combinePanel([...gspec, chart('Nifty 50', '', 'd', (v) => fmt.num(v), [line('Nifty 50', s('NIFTY50'))]), chart('10-year bond', '', 'm', P1, [line('10-year bond', s('Y10M'))])], rc.x0, { pick: [0, 9] });
+  const cp = combinePanel([...gspec, chart('Nifty 50', '', 'd', (v) => fmt.num(v), [line('Nifty 50', s('NIFTY50'))]), chart('10-year bond', '', 'm', P1, [line('10-year bond', s('Y10M'))])], rc.x0, { pick: [0, 10] });
   if (cp) { grids.push(cp); root.append(...section('Put them together', 'Parked cash against what moves it, the rupee or markets.', cp.node)); }
   root.append(note(`Net cash parked is what the Reserve Bank took in through that day's operations minus what it lent, to ${fmt.date(last(sp)[0])}. It leaves out operations of several days that began earlier, so total spare cash was larger when those were in use, above all in 2021 and 2022. Weekends and holidays before April 2022 are left out. No official body publishes a financial conditions index for India. The dollar purchases table ends in ${fmt.month(last(s('RBIUSD'))[0])}.`));
 } };

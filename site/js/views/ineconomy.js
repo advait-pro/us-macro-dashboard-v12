@@ -241,7 +241,7 @@ function pages(u, st, sv) {
       tiles: [[s('HPIY'), 'House prices, year over year', P1, RBI], [s('LHOME'), 'Home loans outstanding', (v) => inr(v), RBI], [s('LENDNEW'), 'Average rate on new bank loans', pct(2), RBI]],
       groups: [
         ['Prices', 'The Reserve Bank\'s index covers homes registered in 18 large cities (ten before April 2022).', [
-          chart('House prices', `${RBI}, 2015 = 100`, 'q', idx, [line('House prices', s('HPI'), C.accent), line('After inflation', s('RHPI'))], { span: true, tipFmt: (v) => v.toFixed(1) }),
+          chart('House prices', `${RBI}, 2015 = 100; the latest quarters after inflation are calculated here`, 'q', idx, [line('House prices', s('HPI'), C.accent), line('After inflation', s('RHPI'))], { span: true, tipFmt: (v) => v.toFixed(1) }),
           chart('House prices, year over year', `${RBI}, calculated`, 'q', P1, [line('House prices', s('HPIY'), C.accent), line('After inflation', yoyQ(s('RHPI')))], { zero: true }),
           chart('Housing costs in consumer prices, year over year', MOSPI, 'm', P1, [line('Housing', s('RENTY'))], { zero: true }),
         ]],

@@ -716,8 +716,62 @@ def f_releases(budget=150):
     return {'liquidity': dict(sorted(liq.items())), 'services': dict(sorted(serv.items())), 'read': sorted(read)}
 
 
+def f_weekly():
+    """The Reserve Bank's Weekly Statistical Supplement, the short version it prints every Friday, since July 2026: reserves by week, and by
+    fortnight the money stock and what all scheduled commercial banks lend and hold in deposits"""
+    p = os.path.join(OUT, 'weekly.json')
+    old = json.load(open(p)) if os.path.exists(p) else {}
+    out, read = {k: dict(old.get(k) or {}) for k in ('fx', 'money', 'banks')}, set(old.get('read') or [])
+    d, days = dt.date(2026, 7, 3), []
+    while d <= NOW:
+        days.append(d)
+        d += dt.timedelta(days=7)
+    day = lambda x: dt.datetime.strptime(re.sub(r'^([A-Z][a-z]{2})[a-z]*\.?', r'\1', x), '%b %d, %Y').date().isoformat()  # noqa: E731
+
+    def go(d):
+        t = tables(text(RBI + f'BS_viewWssExtract.aspx?SelectedDate={d:%m/%d/%Y}'))
+        time.sleep(.5)
+        got = {}
+        for x in t:
+            head = x[0][0] if x and x[0] else ''
+            row = lambda p, x=x: next((r for r in x if re.match(p, r[0])), None)  # noqa: E731
+            if 'Foreign Exchange Reserves' in head:
+                on = re.search(r'As on ([A-Z][a-z]+\.? \d{1,2}, \d{4})', ' '.join(c for r in x[:3] for c in r))
+                v = [row(p) for p in (r'1\.? Total', r'1\.1 Foreign', r'1\.2 Gold')]
+                if on and all(v):
+                    got['fx'] = {day(on[1]): [num_of(r[2]) for r in v]}
+            elif 'Scheduled Commercial Banks - Business' in head:
+                on = re.search(r'Outstanding as on ([A-Z][a-z]+\.? \d{1,2}, \d{4})', ' '.join(c for r in x[:4] for c in r))
+                v = [row(p) for p in (r'2\.1 Aggregate', r'7\.? Bank Credit')]
+                if on and all(v):
+                    got['banks'] = {day(on[1]): [num_of(r[1]) for r in v]}
+            elif 'Money Stock' in head:
+                ds = next((r for r in x if len(r) > 1 and all(re.match(r'[A-Z][a-z]{2}\.? \d', c) for c in r[:2])), None)
+                y = next((re.match(r'20\d\d$', r[0]) for r in x[1:5] if re.match(r'20\d\d$', r[0])), None)
+                v = [row(p) for p in (r'M3', r'1\.1 Currency')]
+                if ds and y and all(v):
+                    on = day(f'{ds[1]}, {y[0]}')
+                    if on > d.isoformat():  # a fortnight in December, printed in January
+                        on = f'{int(on[:4]) - 1}{on[4:]}'
+                    got['money'] = {on: [num_of(r[2]) for r in v]}
+        return d, got
+    todo = [d for d in days if d.isoformat() not in read]
+    with cf.ThreadPoolExecutor(3) as ex:
+        for f in [ex.submit(go, d) for d in todo]:
+            try:
+                d, got = f.result()
+            except Exception as e:
+                print(f'FAILED weekly: {type(e).__name__}: {str(e)[:80]}')
+                continue
+            for k, v in got.items():
+                out[k].update(v)
+            if len(got) == 3 or (NOW - d).days > 21:
+                read.add(d.isoformat())
+    return {**{k: dict(sorted(v.items())) for k, v in out.items()}, 'read': sorted(read)}
+
+
 # how many days each part may age before the full update asks for it again
-EVERY = {'markets': 0, 'policy': 1, 'rbi': 1, 'newprices': 1, 'industry': 1, 'jobs': 1, 'cga': 1, 'oecd': 1, 'homes': 1, 'nbfc': 3, 'vehicles': 3, 'auctions': 1, 'releases': 1, 'bulletins': 3, 'cag': 2, 'national': 2, 'external': 4, 'prices': 14, 'world': 14, 'states': 21, 'people': 30, 'work': 30}
+EVERY = {'markets': 0, 'policy': 1, 'rbi': 1, 'newprices': 1, 'industry': 1, 'jobs': 1, 'cga': 1, 'oecd': 1, 'homes': 1, 'nbfc': 3, 'vehicles': 3, 'auctions': 1, 'releases': 1, 'weekly': 1, 'bulletins': 3, 'cag': 2, 'national': 2, 'external': 4, 'prices': 14, 'world': 14, 'states': 21, 'people': 30, 'work': 30}
 
 
 def refresh(budget=240):

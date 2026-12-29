@@ -6,6 +6,7 @@ import { controls, C } from './common.js';
 import { chartGrid } from './grid.js';
 import { treemap, heatKey } from '../treemap.js';
 import { pct } from './ukeconomy.js';
+import { withWeeks } from './inpages.js';
 import { HZ, CAP, WORD, back, change, T, sg } from './ukpound.js';
 
 const BOE = 'Bank of England', RBI = 'Reserve Bank of India', BIS = 'Bank for International Settlements', P1 = pct(1);
@@ -65,11 +66,11 @@ export async function renderRupee(root, params, { setParam, isCurrent }) {
     note(`Each partner's currency counts by how much India trades with it. Before inflation the rupee has lost ${P1((1 - pb[1] / plain[0][1]) * 100)} of its value since January 1994. ${Math.abs(rc) < 5 ? `That only made up for Indian prices rising faster than other people's: after allowing for this it is worth about what it was (${sg(rc)}).` : `Much of that made up for Indian prices rising faster than other people's: after allowing for this it has ${rc < 0 ? 'lost' : 'gained'} ${P1(Math.abs(rc))}.`} It was dearest in ${fmt.month(hi[0])} and cheapest in ${fmt.month(lo[0])}. A low line makes Indian goods cheap abroad and imported oil dear at home.`)));
 
   // the Reserve Bank's hand
-  const buy = s('RBIUSD'), res = s('FXRES'), yr = buy.slice(-12), sum = yr.reduce((a, x) => a + x[1], 0), usd = (v) => `${v < 0 ? '−' : ''}$${Math.abs(v).toFixed(0)}B`, x0 = Date.UTC(new Date().getUTCFullYear() - 10, 0, 1);
+  const buy = s('RBIUSD'), res = withWeeks(s('FXRES'), s('FXWEEK')), yr = buy.slice(-12), sum = yr.reduce((a, x) => a + x[1], 0), usd = (v) => `${v < 0 ? '−' : ''}$${Math.abs(v).toFixed(0)}B`, x0 = Date.UTC(new Date().getUTCFullYear() - 10, 0, 1);
   root.append(...section('The Reserve Bank\'s hand', 'It says it aims to calm sharp moves, not to hold a level. It buys dollars when they pour in and sells them when the rupee falls fast.', chartGrid([
     { title: 'Dollars the Reserve Bank bought or sold, a month', src: `${RBI} (negative is selling)`, freq: 'm', yFmt: usd, tipFmt: (v) => `${v < 0 ? '−' : ''}$${Math.abs(v).toFixed(1)}B`, zero: true, series: [{ name: 'Net purchases', color: C.s1, type: 'bar', points: buy.filter((p) => p[0] >= x0) }] },
-    { title: 'Foreign exchange reserves, with gold', src: `${RBI}, monthly`, freq: 'm', yFmt: usd, zero: true, series: [{ name: 'Reserves', color: C.accent, points: res.filter((p) => p[0] >= x0) }] }], undefined).node,
-    note(`In the 12 months to ${fmt.month(last(buy)[0])} the Reserve Bank ${sum >= 0 ? 'bought' : 'sold'} ${usd(Math.abs(sum))} more than it ${sum >= 0 ? 'sold' : 'bought'} in the market. Promises to buy or sell later are not counted here. It held ${usd(last(res)[1])} of reserves in ${fmt.month(last(res)[0])}; they also move with the price of gold and of the other currencies in them.`)));
+    { title: 'Foreign exchange reserves, with gold', src: `${RBI}, end of month; by week since the last one`, freq: 'd', yFmt: usd, zero: true, series: [{ name: 'Reserves', color: C.accent, points: res.filter((p) => p[0] >= x0) }] }], undefined).node,
+    note(`In the 12 months to ${fmt.month(last(buy)[0])} the Reserve Bank ${sum >= 0 ? 'bought' : 'sold'} ${usd(Math.abs(sum))} more than it ${sum >= 0 ? 'sold' : 'bought'} in the market. Promises to buy or sell later are not counted here. It held ${usd(last(res)[1])} of reserves on ${fmt.date(last(res)[0])}; they also move with the price of gold and of the other currencies in them.`)));
 
   // all of them in a table
   const cell = (k) => ({ label: HZ.find((x) => x[0] === k)[1], num: true, get: (c) => { const x = move(c, k); return x ? sg(x.v) : ''; }, tone: (c) => { const x = move(c, k); return x ? (x.v > 0 ? 'up' : x.v < 0 ? 'down' : '') : ''; } });

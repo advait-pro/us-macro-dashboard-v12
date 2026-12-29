@@ -1392,6 +1392,16 @@ def india():
             series('India', 'People who can read and write', dict(zip(('1981', '1991', '2001', '2011'), SV['literacy']['All India'][3:])), wb('SE.ADT.LITR.ZS', 'IND'), 'UNESCO, via the World Bank, age 15 and over', 1, 5, 'pts', n=4, note='children who can read lift the census rate for age 7 and over')
         yield survey
 
+        def weekly():
+            # the newest months come from the weekly supplement until the Bulletin has them: do the two agree where both exist?
+            p = os.path.join(C.ROOT, 'archive', 'in', 'weekly.json')
+            with open(p, encoding='utf-8') as f:
+                W = json.load(f)
+            ends = lambda k, i: {d[:7] + '-01': v[i] / 100 for d, v in W[k].items() if d[8:] >= '28'}  # noqa: E731
+            for sid, k, i, nm in (('M3M', 'money', 0, 'Broad money'), ('BKLOAN', 'banks', 1, 'Bank loans'), ('BKDEP', 'banks', 0, 'Bank deposits')):
+                series('India', f'{nm}, weekly supplement against the monthly tables', ends(k, i), S[sid], 'Reserve Bank of India, Bulletin', 2, 0.003, '₹bn', True, n=24)
+        yield weekly
+
         def rupee():
             D = J('in_fx.json')['cur']
             ids = [k for k in D if k not in ('EUR', 'SAR', 'AED')]  # the ECB publishes no rate for the riyal and the dirham

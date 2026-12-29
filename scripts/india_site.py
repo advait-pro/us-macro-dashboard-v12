@@ -491,8 +491,12 @@ def monthly_money():
         S['SX'][d], S['SM'][d] = x / 1000, m / 1000
     for k in ('GX', 'GM', 'OILX', 'OILM', 'SX', 'SM', 'NRI', 'RBIUSD'):
         S[k] = dict(sorted(S.get(k, {}).items()))
-    for k, row in (('FXRES', r'1\.? Total'), ('FXCUR', r'1\.1 Foreign'), ('FXGOLD', r'1\.2 Gold')):
-        newer(k, printed('reserves', row, unit=True), 1000)
+    week = L('weekly').get('fx') or {}  # the weekly supplement is two weeks behind, the Bulletin two months
+    for i, (k, row) in enumerate((('FXRES', r'1\.? Total'), ('FXCUR', r'1\.1 Foreign'), ('FXGOLD', r'1\.2 Gold'))):
+        got = {**{d: v[i] for d, v in week.items()}, **printed('reserves', row, unit=True)}
+        newer(k, got, 1000)
+        if k == 'FXRES':
+            S['FXWEEK'] = {d: v / 1000 for d, v in sorted(got.items())}
     newer('RBIUSD', printed('dollars', r'1\.? Net Purch', first=2), 1000, ends=False)
     newer('NRI', printed('nri', r'1\.? NRI', first=2), 1000, ends=False)
 
@@ -653,6 +657,11 @@ def rates():
     link = max((d for d in hp if d in S['HPI']), default=None)
     if link:
         S['HPI'] = {**S['HPI'], **{d: S['HPI'][link] * v['index'] / hp[link]['index'] for d, v in hp.items() if d > max(S['HPI'])}}
+    # after inflation, for the quarters the OECD has not worked out yet: the level moved by the index over consumer prices (calculated)
+    cpi = lambda d: [S['CPI'].get(f'{d[:5]}{int(d[5:7]) + i:02d}-01') for i in range(3)]  # noqa: E731
+    link = max(d for d in S['RHPI'] if d in S['HPI'])
+    if None not in cpi(link):
+        S['RHPI'] = {**S['RHPI'], **{d: S['RHPI'][link] * (v / S['HPI'][link]) / (sum(cpi(d)) / sum(cpi(link))) for d, v in S['HPI'].items() if d > link and None not in cpi(d)}}
     # growth on a year: as the Reserve Bank published it where this site has its release (earlier quarters get revised), else from the level
     q = sorted(S['HPI'])
     S['HPIY'] = {**{d: (S['HPI'][d] / S['HPI'][q[i - 4]] - 1) * 100 for i, d in enumerate(q) if i >= 4}, **{d: v['yoy'] for d, v in hp.items() if v.get('yoy') is not None}}
@@ -1191,8 +1200,9 @@ def misc():
                 if num(r[c]):
                     S.setdefault(k, {})[md(y, SHORT[r[0][:3]])] = num(r[c]) / 100
     newer('RESM', printed('reservemoney', r'Reserve Money'), 100)
-    newer('CURM', printed('money', r'1\.? Currency with'), 100)
-    newer('M3M', printed('money', r'7\.? M3'), 100)
+    fort = L('weekly').get('money') or {}
+    newer('CURM', {**{d: v[1] for d, v in fort.items()}, **printed('money', r'1\.? Currency with')}, 100)
+    newer('M3M', {**{d: v[0] for d, v in fort.items()}, **printed('money', r'7\.? M3')}, 100)
     g = {}
     for d, v in S['GDPC'].items():
         a = f"{int(d[:4]) - (d[5:7] < '04')}"
@@ -1280,6 +1290,10 @@ def build():
     P, G, X = trade()
     bk, more = IB.banks(R, L('bulletins'), num, fy)
     S.update(bk)
+    lent = L('weekly').get('banks') or {}
+    newer('BKDEP', {d: v[0] for d, v in lent.items()}, 100)
+    newer('BKLOAN', {d: v[1] for d, v in lent.items()}, 100)
+    S['BKCD'].update({d: v / S['BKDEP'][d] * 100 for d, v in S['BKLOAN'].items() if d in S['BKDEP'] and d > max(S['BKCD'])})
     veh = IB.vehicles(L('vehicles'), STATES)
     if veh:
         C.write_json('in_autos.json', {'generated': at, **veh, 'names': {'IN': 'India', **STATES}})
