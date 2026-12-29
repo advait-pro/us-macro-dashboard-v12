@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-29T05:03+00:00",
+"generated": "2026-12-29T07:15+00:00",
 "counts": {
-"checked": 501,
-"independent": 235,
+"checked": 505,
+"independent": 236,
 "published": 198,
-"recalculated": 68,
+"recalculated": 71,
 "review": 0,
-"not_run": 1
+"not_run": 0
 },
 "checks": [
 {
@@ -1898,6 +1898,48 @@
 "note": "Ours is read between two weekly surveys.; worst of 6 dates to 202609"
 },
 {
+"area": "Commodities",
+"name": "World corn left over at the end of the season",
+"ours": 314965,
+"theirs": 314965.0,
+"gap": 0.0,
+"tol": 629.93,
+"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
+"level": 3,
+"status": "ok",
+"asof": "2019",
+"unit": "k tonnes",
+"note": "worst of 8 dates to 2026"
+},
+{
+"area": "Commodities",
+"name": "World wheat left over at the end of the season",
+"ours": 298612,
+"theirs": 298612.0,
+"gap": 0.0,
+"tol": 597.224,
+"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
+"level": 3,
+"status": "ok",
+"asof": "2019",
+"unit": "k tonnes",
+"note": "worst of 8 dates to 2026"
+},
+{
+"area": "Commodities",
+"name": "World soybeans left over at the end of the season",
+"ours": 95214,
+"theirs": 95214.0,
+"gap": 0.0,
+"tol": 190.428,
+"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
+"level": 3,
+"status": "ok",
+"asof": "2019",
+"unit": "k tonnes",
+"note": "worst of 8 dates to 2026"
+},
+{
 "area": "Global markets",
 "name": "Country risk: total premium less country premium is the mature market premium",
 "ours": 0,
@@ -2474,9 +2516,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.2589,
+"ours": 99.2524,
 "theirs": 100.0,
-"gap": -0.7411,
+"gap": -0.7476,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2530,9 +2572,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 3 months change",
-"ours": 65482.6963,
+"ours": 65483.7357,
 "theirs": 65481.27,
-"gap": 1.4263,
+"gap": 2.4657,
 "tol": 130.9625,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2544,9 +2586,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 6 months change",
-"ours": 70065.1952,
+"ours": 70059.744,
 "theirs": 70062.32,
-"gap": 2.8752,
+"gap": -2.576,
 "tol": 140.1246,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2558,9 +2600,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 12 months change",
-"ours": 50524.9144,
+"ours": 50528.7841,
 "theirs": 50526.92,
-"gap": -2.0056,
+"gap": 1.8641,
 "tol": 101.0538,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -3328,26 +3370,28 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 56.7393,
-"theirs": 56.6,
-"gap": 0.1393,
-"tol": 6.792,
+"ours": 58.0794,
+"theirs": 57.89,
+"gap": 0.1894,
+"tol": 6.9468,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
-"asof": "2025-12-26",
+"asof": "2025-12-29",
 "unit": "$",
 "note": "futures against spot; 2026-12-29"
 },
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.641558264659814,
-"theirs": null,
+"ours": 61.939,
+"theirs": 63.1,
+"gap": -1.161,
+"tol": 7.572,
 "source": "EIA spot price",
 "level": 1,
-"status": "no data",
-"asof": "2025-12-26",
+"status": "ok",
+"asof": "2025-12-29",
 "unit": "$",
 "note": "futures against spot; 2026-12-29"
 },
@@ -3363,14 +3407,14 @@
 "status": "ok",
 "asof": "2025-12",
 "unit": "$",
-"note": "front-month futures in both; the page shows the price on 2025-12-26"
+"note": "front-month futures in both; the page shows the price on 2025-12-29"
 },
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 5903.816,
+"ours": 5903.8542,
 "theirs": 5814.8569,
-"gap": 88.9591,
+"gap": 88.9973,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
@@ -7048,13 +7092,7 @@
 "note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
 }
 ],
-"not_run": [
-[
-"inventories",
-"crops",
-"URLError: <urlopen error timed out>"
-]
-],
+"not_run": [],
 "uncovered": [
 [
 "India",
