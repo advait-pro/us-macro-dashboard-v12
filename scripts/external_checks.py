@@ -929,6 +929,55 @@ def german_rates():
         yield lambda k=k, nm=nm, c=c: series('Germany', f'{nm}: average of the daily yields', months(sr[k]), de.bundesbank(f'BBSIS/M.I.UMR.RD.EUR.{c}.R.A.A._Z._Z.A', '2015-01-01'), 'Bundesbank, its own monthly average', 2, 0.03, n=36)
 
 
+def german_banks():
+    import de
+    D, W = J('de_banks.json'), J('de_wealth.json')
+    if not D or not W:
+        return
+    s, w = {k: dict(v) for k, v in D['series'].items()}, {k: dict(v) for k, v in W['series'].items()}
+    ratio = lambda a, b, k=100: {d: a[d] / b[d] * k for d in a if b.get(d)}  # noqa: E731
+
+    def eu(ds, since='2010', **f):
+        r = de.euro(ds, since=since, **f)
+        if len(r) != 1:
+            raise ValueError(f'{ds}: {len(r)} series')
+        return next(iter(r.values()))
+    for k, nm, c in (('RHOMESNEW', 'New home loans', 'A2C.A.R.A.2250'), ('RSIGHT', 'Household money available at any time', 'L21.A.R.A.2250'), ('RSAVE', 'Savings accounts', 'L23.D.R.A.2250'), ('RFIRMSNEW', 'New company loans', 'A2A.A.R.A.2240'), ('RCARD', 'Card balances that charge interest', 'A2Z3.A.R.A.2250'), ('ROVER', 'Overdrafts', 'A2Z1.A.R.A.2250')):
+        yield lambda k=k, nm=nm, c=c: series('Germany', f'{nm}, rate', s[k], de.bundesbank(f'BBIM1/M.DE.B.{c}.EUR.N', '2015-01-01'), 'Bundesbank, its own copy', 2, 0.011, n=36)
+    for k, nm, c in (('STDHOMES', 'Banks making home loans harder to get', 'Z.H.H.B3.ST.S'), ('STDFIRMS', 'Banks making company loans harder to get', 'O.E.Z.B3.ST.S'), ('DEMHOMES', 'Banks seeing more demand for home loans', 'Z.H.H.B3.ZZ.D')):
+        yield lambda k=k, nm=nm, c=c: series('Germany', nm, s[k], de.bundesbank(f'BBBU2/Q.DE.ALL.{c}.FNET', '2015-01-01'), 'Bundesbank, its own copy', 2, 0.02, n=24)
+
+    def industries():
+        parts = ('MANUF', 'POWER', 'BUILD', 'TRADE', 'FARM', 'TRANS', 'FIN', 'HOUSING', 'HOLDING', 'PROPERTY', 'HOTEL', 'TECH', 'HEALTH', 'RENTAL', 'OTHER')
+        series('Germany', 'Business loans: the industries in the table added up', {d: sum(s['I' + k][d] for k in parts) for d in list(s['IALL'])[-40:]}, s['IALL'], 'Bundesbank, its own total', 1, 0.001, '€bn', True, n=40)
+        series('Germany', 'Home loans, growth over a year, all borrowers', s['G1HLOANS'], {d[:4] + f'-{int(d[5:7]) - 2:02d}-01': v for d, v in s['GHOMES'].items() if int(d[5:7]) % 3 == 0}, 'European Central Bank, households only', 2, 1.5, n=16, note='ours counts loans to companies too')
+    yield industries
+
+    def accounts():
+        for g, nm, c in (('', 'all banks', 'BGD'), ('_SAVINGS', 'savings banks', 'SK'), ('_COOP', 'cooperative banks', 'GN'), ('_BIG', 'big banks', 'GB')):
+            own = {d: -v for d, v in de.bundesbank(de.ACCOUNTS.format(c, 'S050.X.X.Z5.0000.Z0Z.PO')).items()}
+            series('Germany', f'Costs, share of operating income, {nm}', ratio(s['YCOSTS' + g], s['YOPINC' + g]), own, 'Bundesbank, its own ratio', 1, 0.06, n=20)
+        series('Germany', 'Losses on loans and securities, share of operating income', ratio(s['YBADDEBT'], s['YOPINC']), de.bundesbank(de.ACCOUNTS.format('BGD', 'S072.X.X.Z5.0000.Z0Z.PO')), 'Bundesbank, its own ratio', 1, 0.06, n=20)
+    yield accounts
+
+    def trouble():
+        series('Germany', 'Troubled loans, share of all loans', s['NPL'], de.bundesbank('BBBK12/Q.TQ7044', '2015-01-01'), 'Bundesbank, financial soundness indicators', 2, 0.6, n=12, note='the Bundesbank counts a wider set of banks')
+    yield trouble
+
+    def wealth():
+        ten = lambda k: {d: v for d, v in w[k].items()}  # noqa: E731
+        series('Germany', 'Share of net worth held by the richest tenth', ratio(ten('WNETT10'), ten('WNET')), w['WTOP10'], 'European Central Bank, its own share', 2, 0.15, n=40, note='both are survey-based estimates; the small gaps go both ways')
+        series('Germany', 'Share of net worth held by the poorer half', ratio(ten('WNETB50'), ten('WNET')), w['WLOW50'], 'European Central Bank, its own share', 2, 0.15, n=40, note='both are survey-based estimates; the small gaps go both ways')
+        kinds = ('HOMES', 'BIZ', 'OWN', 'DEP', 'BONDS', 'SHARES', 'FUNDS', 'LIFE', 'MORT', 'LOANS')
+        series('Germany', 'Household net worth: the kinds in the chart less loans', {d: sum(w['W' + k][d] for k in kinds) / 1e6 for d in w['WNET']}, {d: v / 1e6 for d, v in w['WNET'].items()}, 'European Central Bank, its own total', 2, 0.005, '€tn', True, n=40)
+        inc, debt = w['WINCOME'], {d: -w['WMORT'][d] - w['WLOANS'][d] for d in w['WMORT']}
+        q = sorted(inc)
+        year = {q[i]: sum(inc[x] for x in q[i - 3:i + 1]) for i in range(3, len(q))}
+        ours = {d[:4] + '-01-01': debt[d] / year[d] * 100 for d in debt if d[5:7] == '10' and d in year}
+        series('Germany', 'Household loans, share of a year\'s disposable income', ours, eu('nasa_10_ki', na_item='DIR_S14_S15'), 'Eurostat, its own yearly ratio', 1, 2, n=10, note='Eurostat adds a pension item to income and counts charities\' loans')
+    yield wealth
+
+
 def germany():
     import de
     D = J('de.json')
@@ -1757,7 +1806,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

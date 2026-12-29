@@ -4,7 +4,7 @@ import json
 import os
 
 import common as C
-from de import EU27, TENORS
+from de import EU27, INDUSTRY, TENORS
 
 SRC = os.path.join(C.ROOT, 'archive', 'de')
 MILLIONS = ['GDP', 'GDPCASH', 'CONS', 'INVEST', 'EXPORTS', 'IMPORTS', 'EXPG', 'EXPS', 'GOVREV', 'GOVEXP', 'GOVINT', 'GOVBALQ', 'GOVREVQ', 'GOVEXPQ', 'DEBT']
@@ -296,7 +296,25 @@ def stocks(at):
     return {'generated': at, 'series': {k: [[d, v] for d, v in sorted(s.items())] for k, s in raw['data'].items()}}
 
 
+def banks(at):
+    """Banking, and household wealth apart (its lines start with W)"""
+    raw = json.load(open(os.path.join(SRC, 'banks.json')))
+    d = raw['data']
+    for k in INDUSTRY:  # growth in loans over a year and over ten, chained from each quarter's true change: the amounts jump when borrowers are moved to another industry
+        lv, mv = d['I' + k], d.pop('M' + k)
+        qs = sorted(set(lv) & set(mv))
+        idx = {qs[0]: 1.0}
+        for a, b in zip(qs, qs[1:]):
+            idx[b] = idx[a] * (1 + mv[b] / lv[a])
+        for n, back in (('G1', 1), ('G10', 10)):
+            d[n + k] = {x: (idx[x] / idx[p] - 1) * 100 for x in qs if (p := f'{int(x[:4]) - back}{x[4:]}') in idx}
+    S = {k: [[x, round(v, 3)] for x, v in sorted(s.items())] for k, s in d.items()}
+    return [{'generated': at, 'read': raw['at'], 'series': {k: v for k, v in S.items() if (k[0] == 'W') == wealth}} for wealth in (False, True)]
+
+
 if __name__ == '__main__':
+    for n, v in zip(('de_banks.json', 'de_wealth.json'), banks(C.now_utc().isoformat(timespec='minutes'))):
+        C.write_json(n, v)
     C.write_json('de_stocks.json', stocks(C.now_utc().isoformat(timespec='minutes')))
     for n, v in zip(('de_curve.json', 'de_rates.json'), rates(C.now_utc().isoformat(timespec='minutes'))):
         C.write_json(n, v)

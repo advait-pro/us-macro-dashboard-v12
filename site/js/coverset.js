@@ -114,6 +114,14 @@ export const COVERSET = {
     yields: { title: ['The Bund curve, ', 'any day since 2016'], scene: 'curveroad', seed: 154, sub: 'What the German government pays to borrow, from six months to thirty years.' },
     history: { title: ['Frankfurt\'s rate and ', 'what borrowers pay'], scene: 'bondladder', seed: 155, sub: 'Policy and market rates, credit spreads, real yields, home loans and business loans.' },
   },
+  'de-banking': {
+    lending: { title: ['Who owes what ', 'in Germany'], scene: 'suburb', seed: 156, sub: 'Home loans, consumer credit, and which industries and banks are behind them.' },
+    deposits: { title: ['Where Germany ', 'keeps its money'], scene: 'vault', seed: 157, sub: 'Household and company deposits, by type.' },
+    rates: { title: ['What banks charge, ', 'and what they pay'], scene: 'bondladder', seed: 158, sub: 'Loan and savings rates against the European Central Bank\'s rate.' },
+    quality: { title: ['Loans that ', 'may not come back'], scene: 'ledger', seed: 159, sub: 'Troubled loans, bankruptcies and the cushion against losses.' },
+    profit: { title: ['What banks in Germany ', 'earn'], scene: 'banks', seed: 160, sub: 'Interest, fees, costs and profit, and savings banks against the big banks.' },
+    households: { title: ['What German households ', 'own and owe'], scene: 'skyline', seed: 161, sub: 'Homes, savings and debts, and how they are shared out.' },
+  },
   'de-economy': {
     growth: { title: ['How fast Germany ', 'grows'], scene: 'skyline', seed: 92, sub: 'Real GDP, and the spending, investment and industries behind it.' },
     industries: { title: ['What Germany ', 'makes and does'], scene: 'industries', seed: 93, sub: 'Every industry\'s share of the economy, how it has grown and how the mix has shifted.' },
@@ -231,5 +239,5 @@ export const COVERSET = {
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
   'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-liquidity': 'UK · Liquidity',
-  'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States', 'de-fiscal': 'Germany · Public finances and debt', 'de-external': 'Germany · Balance of payments and trade', 'de-rates': 'Germany · Rates and credit',
+  'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States', 'de-fiscal': 'Germany · Public finances and debt', 'de-external': 'Germany · Balance of payments and trade', 'de-rates': 'Germany · Rates and credit', 'de-banking': 'Germany · Banking',
   'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-energyflows': 'India · Energy flows', 'in-oilgas': 'India · Oil and gas', 'in-liquidity': 'India · Liquidity' };

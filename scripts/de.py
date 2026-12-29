@@ -155,6 +155,74 @@ def f_rates():
     return out
 
 
+# Banking: loans and deposits, what banks charge and pay, bad loans, capital, the yearly accounts, who borrows, and household wealth
+BANKS = {  # asked of the European Central Bank, several lines at a time; '*' marks where the codes on the left go
+    'BSI/M.DE.N.A.*.Z01.E': {'HOMES': 'A22.A.1.U6.2250', 'PEOPLE': 'A20.A.1.U6.2250', 'FIRMS': 'A20.A.1.U6.2240', 'HHDEP': 'L20.A.1.U2.2250', 'HHSIGHT': 'L21.A.1.U2.2250', 'HHTIME': 'L22.A.1.U2.2250', 'HHSAVE': 'L23.A.1.U2.2250',
+                             'CODEP': 'L20.A.1.U2.2240', 'COSIGHT': 'L21.A.1.U2.2240', 'COTIME': 'L22.A.1.U2.2240'},
+    'BSI/M.DE.N.A.*.Z01.A': {'GHOMES': 'A22T.A.I.U6.2250', 'GCONS': 'A21T.A.I.U6.2250', 'GFIRMS': 'A20T.A.I.U6.2240', 'GPEOPLE': 'A20T.A.I.U6.2250', 'GHHDEP': 'L20.A.I.U2.2250', 'GCODEP': 'L20.A.I.U2.2240'},
+    'MIR/M.DE.B.*': {'RHOMES': 'A22.A.R.A.2250.EUR.O', 'RHOMESNEW': 'A2C.A.R.A.2250.EUR.N', 'RCONS': 'A2B.A.R.A.2250.EUR.N', 'ROVER': 'A2Z1.A.R.A.2250.EUR.N', 'RCARD': 'A2Z3.A.R.A.2250.EUR.N', 'RFIRMS': 'A20.A.R.A.2240.EUR.O', 'RFIRMSNEW': 'A2A.A.R.A.2240.EUR.N',
+                     'RSIGHT': 'L21.A.R.A.2250.EUR.N', 'RTIME': 'L22.A.R.A.2250.EUR.O', 'RTIMENEW': 'L22.A.R.A.2250.EUR.N', 'RSAVE': 'L23.D.R.A.2250.EUR.N', 'RCSIGHT': 'L21.A.R.A.2240.EUR.N', 'RCTIME': 'L22.A.R.A.2240.EUR.N', 'VHOMES': 'A2C.A.B.A.2250.EUR.N', 'VHOMESPURE': 'A2C.A.B.A.2250.EUR.P'},
+    'CBD2/Q.DE.W0.67.*': {'NPL': '_Z._Z.A.F.I3632._Z._Z._Z._Z._Z._Z.PC', 'NPLFIRMS': 'S11._Z.A.F.I3632._Z._Z._Z._Z._Z._Z.PC', 'NPLPEOPLE': 'S1M._Z.A.F.I3632._Z._Z._Z._Z._Z._Z.PC', 'CET1': '_Z._Z.A.A.I4008._Z._Z._Z._Z._Z._Z.PC'},
+    'BLS/Q.DE.ALL.*': {f'{k}{s}': f'{i}.{b}.B3.{x}.FNET' for k, x in (('STD', 'ST.S'), ('DEM', 'ZZ.D')) for s, i, b in (('FIRMS', 'O', 'E.Z'), ('HOMES', 'Z', 'H.H'), ('CONS', 'Z', 'H.C'))},
+    'DWA/Q.DE.S14.*.S.N': {**{f'W{k}{g}': f'{e}.LE.{i}.{c}.EUR' for k, e, i in (('NET', 'N', 'NWA'), ('ASSETS', 'A', 'F_NNA'), ('HOMES', 'A', 'NUN'), ('BIZ', 'A', 'NUB'), ('OWN', 'A', 'F51M'), ('DEP', 'A', 'F2M'), ('BONDS', 'A', 'F3'), ('SHARES', 'A', 'F511'), ('FUNDS', 'A', 'F52'), ('LIFE', 'A', 'F62'), ('MORT', 'L', 'F4B'), ('LOANS', 'L', 'F4X'))
+                              for g, c in (('', '_Z'), ('T10', 'D10'), ('B50', 'B50'))}, 'WGINI': '_Z._Z.NWA._Z.GI', 'WTOP10': '_Z._Z.NWA.T10.PT', 'WTOP5': '_Z._Z.NWA.T5.PT', 'WLOW50': '_Z._Z.NWA.B50.PT', 'WMEDIAN': 'N.LE.NWA._Z.EUR_MD', 'WMEAN': 'N.LE.NWA._Z.EUR_MN'},
+}
+GROUPS = {'BIG': ('GB', 'PQ00', 'C'), 'REGIONAL': ('RB', 'PQ02', 'D'), 'LANDES': ('LB', 'PQ10', 'G'), 'SAVINGS': ('SK', 'PQ12', 'H'), 'COOP': ('GN', 'PQ16', 'L'), 'MORTGAGE': ('RK', 'PQ18', 'M')}  # accounts code, home loans, all loans
+ACCOUNTS = 'BBBP1/A.DE.N.{}.{}'
+INCOME = {'NII': 'K010.X.1.Z5.0000.Z01.D', 'FEES': 'K020.X.1.Z5.0000.Z01.D', 'TRADING': 'K070.X.1.Z5.0000.Z01.D', 'OPINC': 'K062.X.1.Z5.0000.Z01.E', 'COSTS': 'K050.X.1.Z5.0000.Z01.D', 'STAFF': 'A052.X.1.Z5.0000.Z01.D', 'BADDEBT': 'K072.X.1.Z5.0000.Z01.D',
+          'PRETAX': 'K100.X.1.Z5.0000.Z01.D', 'TAX': 'A130.X.1.Z5.0000.Z01.D', 'ASSETS': 'K120.X.X.Z5.0000.Z01.D', 'ROE': 'EK11.X.X.Z5.0000.Z0Z.P0', 'ROENET': 'EK15.X.X.Z5.0000.Z0Z.P0', 'NIM': 'P010.X.X.Z5.0000.Z0Z.KP', 'COUNT': 'K150.X.1.X0.9999.Z0Z.ST',
+          'INTIN': 'K011.X.1.Z5.0000.Z01.D', 'INTOUT': 'A010.X.1.Z5.0000.Z01.D'}
+INDUSTRY = {'MANUF': 'PQ3020', 'POWER': 'PQ3021', 'BUILD': 'PQ3022', 'TRADE': 'PQ3023', 'FARM': 'PQ3024', 'TRANS': 'PQ3025', 'FIN': 'PQ3026', 'SERV': 'PQ3027', 'HOUSING': 'PQ3185', 'HOLDING': 'PQ3189', 'PROPERTY': 'PQ8076', 'HOTEL': 'PQ8080', 'TECH': 'PQ8084', 'HEALTH': 'PQ8088', 'RENTAL': 'PQ8092', 'OTHER': 'PQ8096',
+            'ALL': 'PQ3001', 'SELF': 'PQA358', 'INSTAL': 'PQ3003', 'GIRO': 'PQ3005', 'HLOANS': 'PQ3151'}
+BANKBOOKS = {**{f'Y{k}': ACCOUNTS.format('BGD', c) for k, c in INCOME.items()}, **{f'Y{k}_{g}': ACCOUNTS.format(a, INCOME[k]) for g, (a, _, _) in GROUPS.items() for k in ('ROE', 'PRETAX', 'ASSETS', 'COUNT', 'COSTS', 'OPINC')},
+             **{f'I{k}': f'BBBK3/Q.{c}' for k, c in INDUSTRY.items()}, **{f'M{k}': f'BBBK3/Q.PB{c[2:]}' for k, c in INDUSTRY.items()},  # M: what borrowers took out less what they repaid, without borrowers being moved to another heading
+             **{f'H_{g}': f'BBBK3/Q.{h}41' for g, (_, h, _) in GROUPS.items()}, 'H_BAUSPAR': 'BBBK3/Q.PC3291'}
+
+BANKSTAT = {'WINCOME': ('nasq_10_nf_tr', dict(unit='CP_MEUR', s_adj='NSA', na_item='B6G', sector='S14_S15', direct='RECV')),  # households' disposable income
+            **{f'BUST{k}': ('sts_rb_q', dict(indic_bt='BKRT', s_adj='SCA', unit='I21', nace_r2=n)) for k, n in (('ALL', 'B-S_X_O_S94'), ('IND', 'B-E'), ('BUILD', 'F'), ('TRADE', 'G'), ('HOTEL', 'I'))}}
+
+
+def f_banks():
+    out = {}
+
+    def ask(flow):
+        want = BANKS[flow]
+        parts = [sorted(set(x)) for x in zip(*(c.split('.') for c in want.values()))]
+        try:
+            rows = csv.DictReader(io.StringIO(C.http_get(f"{ECB}{flow.replace('*', '.'.join('+'.join(p) for p in parts))}?format=csvdata&startPeriod=2000-01&detail=dataonly", headers=PLAIN, timeout=120).decode('utf-8-sig')))
+            by = {}
+            for r in rows:
+                if r['OBS_VALUE']:
+                    by.setdefault(r['KEY'], {})[day(r['TIME_PERIOD'])] = float(r['OBS_VALUE'])
+        except Exception as e:
+            by = {}
+            print(f'FAILED banks {flow}: {type(e).__name__}: {str(e)[:110]}')
+        got = {k: by.get(flow.replace('/', '.').replace('*', c)) for k, c in want.items()}
+        FAILED.extend(k for k, v in got.items() if not v)
+        return got
+
+    def book(k):
+        try:
+            return {k: bundesbank(BANKBOOKS[k])}
+        except Exception as e:
+            FAILED.append(k)
+            print(f'FAILED banks {k}: {type(e).__name__}: {str(e)[:110]}')
+            return {k: None}
+
+    def stat(k):
+        ds, f = BANKSTAT[k]
+        try:
+            return {k: next(iter(euro(ds, **f).values()))}
+        except Exception as e:
+            FAILED.append(k)
+            print(f'FAILED banks {k}: {type(e).__name__}: {str(e)[:110]}')
+            return {k: None}
+    with cf.ThreadPoolExecutor(5) as ex:
+        for got in [*ex.map(ask, BANKS), *ex.map(book, BANKBOOKS), *ex.map(stat, BANKSTAT)]:
+            out.update({k: v for k, v in got.items() if v})
+    return out
+
+
 STOCKS = {'DAX': '^GDAXI', 'DAXPRICE': '^GDAXIP', 'MDAX': '^MDAXI', 'SDAX': '^SDAXI', 'TECDAX': '^TECDAX'}
 
 
@@ -176,8 +244,10 @@ def bundesbank(key, start='2000-01-01'):
     rows = list(csv.reader(io.StringIO(C.http_get(f'{BUBA}{key}?format=csv&lang=en&startPeriod={start}', headers=PLAIN, timeout=90).decode('utf-8-sig'))))
     s = {}
     for r in rows:
+        if not r or not r[0][:4].isdigit():  # the lines that describe the series
+            continue
         try:
-            s[r[0] if len(r[0]) == 10 else dt.date.fromisoformat(r[0] + '-01').isoformat()] = float(r[1])
+            s[r[0] if len(r[0]) == 10 else day(r[0])] = float(r[1])
         except (ValueError, IndexError):
             continue
     if not s:
@@ -448,7 +518,7 @@ def f_trade():
 
 
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')
