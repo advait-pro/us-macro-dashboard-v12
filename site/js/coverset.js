@@ -110,6 +110,10 @@ export const COVERSET = {
     energy: { title: ['Who keeps ', 'the lights on'], scene: 'pipeline', seed: 152, sub: 'The bill for imported energy, and who supplies the gas, oil and coal.' },
     abroad: { title: ['Services sold, ', 'wealth held abroad'], scene: 'skyline', seed: 153, sub: 'Travel, licences and business services, and what Germans own in other countries.' },
   },
+  'de-rates': {
+    yields: { title: ['The Bund curve, ', 'any day since 2016'], scene: 'curveroad', seed: 154, sub: 'What the German government pays to borrow, from six months to thirty years.' },
+    history: { title: ['Frankfurt\'s rate and ', 'what borrowers pay'], scene: 'bondladder', seed: 155, sub: 'Policy and market rates, credit spreads, real yields, home loans and business loans.' },
+  },
   'de-economy': {
     growth: { title: ['How fast Germany ', 'grows'], scene: 'skyline', seed: 92, sub: 'Real GDP, and the spending, investment and industries behind it.' },
     industries: { title: ['What Germany ', 'makes and does'], scene: 'industries', seed: 93, sub: 'Every industry\'s share of the economy, how it has grown and how the mix has shifted.' },
@@ -227,5 +231,5 @@ export const COVERSET = {
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
   'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-liquidity': 'UK · Liquidity',
-  'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States', 'de-fiscal': 'Germany · Public finances and debt', 'de-external': 'Germany · Balance of payments and trade',
+  'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States', 'de-fiscal': 'Germany · Public finances and debt', 'de-external': 'Germany · Balance of payments and trade', 'de-rates': 'Germany · Rates and credit',
   'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-energyflows': 'India · Energy flows', 'in-oilgas': 'India · Oil and gas', 'in-liquidity': 'India · Liquidity' };

@@ -1,9 +1,10 @@
 """Germany: turns archive/de/*.json (scripts/de.py) into site/data/de.json. Money is in billions of euros."""
+import datetime as dt
 import json
 import os
 
 import common as C
-from de import EU27
+from de import EU27, TENORS
 
 SRC = os.path.join(C.ROOT, 'archive', 'de')
 MILLIONS = ['GDP', 'GDPCASH', 'CONS', 'INVEST', 'EXPORTS', 'IMPORTS', 'EXPG', 'EXPS', 'GOVREV', 'GOVEXP', 'GOVINT', 'GOVBALQ', 'GOVREVQ', 'GOVEXPQ', 'DEBT']
@@ -268,7 +269,31 @@ def trade(at):
     return {'generated': at, 'read': raw['at'], **o}, small
 
 
+LINKED = {'33': dt.date(2033, 4, 15), '46': dt.date(2046, 4, 15)}  # inflation-linked Federal bonds, by the day they are repaid
+
+
+def rates(at):
+    """Yields, spreads and loan rates; and the breakeven inflation rate, which is worked out here: the ordinary yield for the
+    same number of years (read off the Bundesbank's curve, straight lines between its points) less the inflation-linked bond's."""
+    raw = json.load(open(os.path.join(SRC, 'rates.json')))
+    d = raw['data']
+    N = [d[f'N{t:g}'] for t in TENORS]
+    days = sorted(set(N[TENORS.index(10)]) & set(N[TENORS.index(2)]))
+
+    def nominal(day, years):
+        for (a, sa), (b, sb) in zip(zip(TENORS, N), list(zip(TENORS, N))[1:]):
+            if a <= years <= b and day in sa and day in sb:
+                return sa[day] + (sb[day] - sa[day]) * (years - a) / (b - a)
+    S = {k: v for k, v in d.items() if not (k[0] == 'N' and k[1:].replace('.', '').isdigit())}
+    for k, end in LINKED.items():
+        S['BE' + k] = {x: round(n - r, 3) for x, r in S['REAL' + k].items() if (n := nominal(x, (end - dt.date.fromisoformat(x)).days / 365.25)) is not None}
+    curve = {'generated': at, 'tenors': TENORS, 'dates': days, 'nominal': [[s.get(x) for s in N] for x in days]}
+    return curve, {'generated': at, 'read': raw['at'], 'series': {k: [[x, round(v, 3)] for x, v in sorted(s.items())] for k, s in S.items()}}
+
+
 if __name__ == '__main__':
+    for n, v in zip(('de_curve.json', 'de_rates.json'), rates(C.now_utc().isoformat(timespec='minutes'))):
+        C.write_json(n, v)
     for n, v in zip(('de_trade.json', 'de_trade_by.json'), trade(C.now_utc().isoformat(timespec='minutes'))):
         C.write_json(n, v)
     C.write_json('de_public.json', public(C.now_utc().isoformat(timespec='minutes')))

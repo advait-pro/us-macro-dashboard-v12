@@ -86,6 +86,17 @@ BUNDESBANK = {
     'BUND2': 'BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A', 'BUND5': 'BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R05XX.R.A.A._Z._Z.A', 'BUND10': 'BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A',
     'BUND30': 'BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R30XX.R.A.A._Z._Z.A', 'BUND10Q': 'BBSSY/D.REN.EUR.A630.000000WT1010.A', 'EURUSD': 'BBEX3/D.USD.EUR.BB.AC.000', 'MORTGAGE': 'BBIM1/M.DE.B.A2C.A.R.A.2250.EUR.N',
 }
+# Rates and credit: the yield curve by years to maturity, what other borrowers pay, inflation-linked bonds and loan rates
+TENORS = [0.5, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30]
+OUTSTANDING, LOANS = 'BBSIS/D.I.UMR.RD.EUR.{}.R.A.A._Z._Z.A', 'BBIM1/M.DE.B.{}.EUR.N'
+RATES = {
+    'FEDERAL': OUTSTANDING.format('S1311.B.A604.A'), 'CORP': OUTSTANDING.format('X2000.B.A.A'), 'BANKBOND': OUTSTANDING.format('S122.B.A.A'), 'PFAND': OUTSTANDING.format('MFISX.B.X100.A'), 'LAENDER': OUTSTANDING.format('S1312.B.A.A'),
+    'REAL30': 'BBSSY/D.REN.EUR.A630.DE0001030559.A', 'REAL33': 'BBSSY/D.REN.EUR.A630.DE0001030583.A', 'REAL46': 'BBSSY/D.REN.EUR.A640.DE0001030575.A',
+    'MORTALL': LOANS.format('A2C.A.R.A.2250'), 'MORT1': LOANS.format('A2C.F.R.A.2250'), 'MORT5': LOANS.format('A2C.I.R.A.2250'), 'MORT10': LOANS.format('A2C.O.R.A.2250'), 'MORT15': LOANS.format('A2C.P.R.A.2250'), 'BIZLOAN': LOANS.format('A2A.A.R.A.2240'), 'BIZSMALL': LOANS.format('A2A.F.R.0.2240'),
+    **{f'N{t:g}': f"BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.{'R005X' if t == 0.5 else f'R{t:02d}XX'}.R.A.A._Z._Z.A" for t in TENORS},
+}
+ECB = 'https://data-api.ecb.europa.eu/service/data/'
+ECBRATES = {'DEPOSIT': 'FM/D.U2.EUR.4F.KR.DFR.LEV', 'ESTR': 'EST/B.EU000A2X2A25.WT', **{f'LONG{c}': f'IRS/M.{c}.L.L40.CI.0000.EUR.N.Z' for c in ('DE', 'FR', 'IT', 'ES')}}
 FAILED = []
 
 
@@ -123,20 +134,42 @@ def f_eu():
         return {k: v for k, v in ex.map(one, SERIES) if v}
 
 
-def f_buba():
+def f_rates():
     out = {}
-    for sid, key in BUNDESBANK.items():
-        rows = list(csv.reader(io.StringIO(C.http_get(f'{BUBA}{key}?format=csv&lang=en&startPeriod=2000-01-01', headers=PLAIN, timeout=90).decode('utf-8-sig'))))
-        s = {}
-        for r in rows:
-            try:
-                s[r[0] if len(r[0]) == 10 else dt.date.fromisoformat(r[0] + '-01').isoformat()] = float(r[1])
-            except (ValueError, IndexError):
-                continue
-        if not s:
-            raise ValueError(f'{sid}: nothing read')
-        out[sid] = s
+
+    def go(k):
+        try:
+            if k in RATES:
+                return k, bundesbank(RATES[k], '2016-01-01' if k[0] == 'N' else '2000-01-01')
+            rows = csv.DictReader(io.StringIO(C.http_get(f'{ECB}{ECBRATES[k]}?format=csvdata&startPeriod=2000-01-01&detail=dataonly', headers=PLAIN, timeout=90).decode('utf-8-sig')))
+            s = {(r['TIME_PERIOD'] + '-01')[:10]: float(r['OBS_VALUE']) for r in rows if r['OBS_VALUE']}
+            return k, {d: v for d, v in sorted(s.items()) if k != 'DEPOSIT' or dt.date.fromisoformat(d).weekday() < 5}  # given for weekends too
+        except Exception as e:
+            FAILED.append(k)
+            print(f'FAILED rates {k}: {type(e).__name__}: {str(e)[:110]}')
+            return k, None
+    with cf.ThreadPoolExecutor(5) as ex:
+        for k, v in ex.map(go, [*RATES, *ECBRATES]):
+            if v:
+                out[k] = v
     return out
+
+
+def bundesbank(key, start='2000-01-01'):
+    rows = list(csv.reader(io.StringIO(C.http_get(f'{BUBA}{key}?format=csv&lang=en&startPeriod={start}', headers=PLAIN, timeout=90).decode('utf-8-sig'))))
+    s = {}
+    for r in rows:
+        try:
+            s[r[0] if len(r[0]) == 10 else dt.date.fromisoformat(r[0] + '-01').isoformat()] = float(r[1])
+        except (ValueError, IndexError):
+            continue
+    if not s:
+        raise ValueError(f'{key}: nothing read')
+    return s
+
+
+def f_buba():
+    return {sid: bundesbank(key) for sid, key in BUNDESBANK.items()}
 
 
 def f_statebooks():
@@ -398,7 +431,7 @@ def f_trade():
 
 
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')

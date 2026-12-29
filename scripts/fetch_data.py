@@ -1477,11 +1477,13 @@ def main():
         try:
             import de
             import de_site
-            bad = [] if a.offline else [n for n in ('eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade') if not de.part(n, getattr(de, 'f_' + n))]
+            bad = [] if a.offline else [n for n in ('eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates') if not de.part(n, getattr(de, 'f_' + n))]
             C.write_json('de.json', de_site.build(C.now_utc().isoformat(timespec='minutes')))
             C.write_json('de_states.json', de_site.states(C.now_utc().isoformat(timespec='minutes')))
             C.write_json('de_public.json', de_site.public(C.now_utc().isoformat(timespec='minutes')))
             for n, v in zip(('de_trade.json', 'de_trade_by.json'), de_site.trade(C.now_utc().isoformat(timespec='minutes'))):
+                C.write_json(n, v)
+            for n, v in zip(('de_curve.json', 'de_rates.json'), de_site.rates(C.now_utc().isoformat(timespec='minutes'))):
                 C.write_json(n, v)
             C.log('Germany', 'de.json', 'partial' if bad or de.FAILED else 'ok', f"not refreshed: {', '.join(dict.fromkeys(bad + de.FAILED))}"[:200] if bad or de.FAILED else '')
         except Exception as e:

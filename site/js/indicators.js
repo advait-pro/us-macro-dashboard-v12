@@ -101,6 +101,7 @@ const MORE = {
     return [{ chart: 'Central government accounts, financial years', f: (v) => `₹${(v / 1000).toFixed(2)}T`, freq: 'y', codes: Object.entries(N).filter(([k]) => H[k]), hist: (c) => fy(H[c]) }];
   },
   'uk-rates.yields': curve('uk_curve.json', 'nominal', P(2)),
+  'de-rates.yields': curve('de_curve.json', 'nominal', P(2)),
   'in-rates.yields': curve('in_curve.json', 'yields', P(2)),
   'banking.ib': async () => {
     const b = (await load('bankmix.json')).groups, codes = Object.entries(b).map(([k, x]) => [k, x.name]), at = (g) => (c) => b[c].v.map((x) => [Date.UTC(x[0], 6, 1), g(x)]);

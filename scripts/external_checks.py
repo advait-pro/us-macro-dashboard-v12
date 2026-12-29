@@ -870,6 +870,58 @@ def neutral_rate():
     yield fed_real
 
 
+def german_rates():
+    import de
+    D = J('de_rates.json')
+    if not D:
+        return
+    sr, Y = {k: dict(v) for k, v in D['series'].items()}, {k: dict(v) for k, v in J('de.json')['series'].items() if k in ('BUND10Q', 'BUND10')}
+
+    def months(s):  # whole months only
+        by = {}
+        for d, v in s.items():
+            by.setdefault(d[:7] + '-01', []).append(v)
+        return {d: sum(v) / len(v) for d, v in list(sorted(by.items()))[1:-1]}
+
+    def ecb(key, since='2015-01-01'):
+        rows = csv.DictReader(io.StringIO(get(f'{de.ECB}{key}?format=csvdata&detail=dataonly&startPeriod={since}').decode('utf-8-sig')))
+        return {(r['TIME_PERIOD'] + '-01')[:10]: float(r['OBS_VALUE']) for r in rows if r['OBS_VALUE']}
+
+    def linked(k, isin, end, coupon):  # the yield that makes the bond's price add up, before inflation
+        px, out = de.bundesbank(f'BBSSY/D.KCP.EUR.{isin}.A', (dt.date.today() - dt.timedelta(400)).isoformat()), {}
+        for d, p in px.items():
+            t = (dt.date.fromisoformat(end) - dt.date.fromisoformat(d)).days / 365.25
+            lo, hi = -0.05, 0.15
+            for _ in range(50):
+                y = (lo + hi) / 2
+                worth = sum(coupon * (1 + y) ** -(t - j) for j in range(int(t) + 1)) + 100 * (1 + y) ** -t - coupon * (1 - t % 1)
+                lo, hi = (y, hi) if worth > p else (lo, y)
+            out[d] = y * 100
+        series('Germany', f'Real yield of the inflation-linked bond due in {end[:4]}', sr[k], out, 'worked out from the bond\'s price (Bundesbank)', 3, 0.02, n=200)
+    for a in (('REAL30', 'A630.DE0001030559', '2030-04-15', 0.5), ('REAL33', 'A630.DE0001030583', '2033-04-15', 0.1), ('REAL46', 'A640.DE0001030575', '2046-04-15', 0.1)):
+        yield lambda a=a: linked(*a)
+
+    def breakeven():
+        N = {t: de.bundesbank(f'BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R{t:02d}XX.R.A.A._Z._Z.A', (dt.date.today() - dt.timedelta(150)).isoformat()) for t in (6, 7, 8)}
+        got = {}
+        for d, r in sr['REAL33'].items():
+            t = (dt.date(2033, 4, 15) - dt.date.fromisoformat(d)).days / 365.25
+            a = int(t)
+            if a in N and a + 1 in N and d in N[a] and d in N[a + 1]:
+                got[d] = N[a][d] + (N[a + 1][d] - N[a][d]) * (t - a) - r
+        series('Germany', 'Breakeven inflation to 2033', sr['BE33'], got, 'worked out from the Bundesbank\'s yields for every whole year', 3, 0.05, n=60)
+    yield breakeven
+    yield lambda: series('Germany', 'ECB deposit rate', sr['DEPOSIT'], fred('ECBDFR'), 'FRED (ECBDFR)', 2, 0.005, n=250)
+    yield lambda: series('Germany', 'Overnight rate, €STR', sr['ESTR'], fred('ECBESTRVOLWGTTRMDMNRT'), 'FRED', 2, 0.005, n=250)
+    yield lambda: series('Germany', 'Yield of the newest 10-year Bund, monthly average', months(Y['BUND10Q']), ecb('IRS/M.DE.L.L40.CI.0000.EUR.N.Z'), 'European Central Bank, long-term interest rates', 1, 0.1, n=36)
+    for k, nm, c in (('LONGIT', 'Italy', 'IT'), ('LONGFR', 'France', 'FR'), ('LONGES', 'Spain', 'ES')):
+        yield lambda k=k, nm=nm, c=c: series('Germany', f'{nm}\'s 10-year yield, beside Germany\'s', sr[k], fred(f'IRLTLT01{c}M156N'), f'OECD via FRED (IRLTLT01{c}M156N)', 2, 0.15, n=36, note='the OECD may use a different benchmark bond')
+    for k, nm, c in (('MORT10', 'Home loan fixed for 5 to 10 years', 'A2C.O.R.A.2250'), ('MORT15', 'Home loan fixed for over 10 years', 'A2C.P.R.A.2250'), ('MORT1', 'Home loan at a floating rate', 'A2C.F.R.A.2250'), ('BIZLOAN', 'New business loans', 'A2A.A.R.A.2240'), ('BIZSMALL', 'Business loans up to €1 million', 'A2A.F.R.0.2240')):
+        yield lambda k=k, nm=nm, c=c: series('Germany', nm, sr[k], ecb(f'MIR/M.DE.B.{c}.EUR.N'), 'European Central Bank, its own copy', 2, 0.011, n=36)
+    for k, nm, c in (('CORP', 'Company bonds', 'X2000.B.A.A'), ('FEDERAL', 'Federal bonds', 'S1311.B.A604.A'), ('PFAND', 'Mortgage-backed bonds', 'MFISX.B.X100.A'), ('BANKBOND', 'Bank bonds', 'S122.B.A.A'), ('LAENDER', 'Bonds of the federal states', 'S1312.B.A.A')):
+        yield lambda k=k, nm=nm, c=c: series('Germany', f'{nm}: average of the daily yields', months(sr[k]), de.bundesbank(f'BBSIS/M.I.UMR.RD.EUR.{c}.R.A.A._Z._Z.A', '2015-01-01'), 'Bundesbank, its own monthly average', 2, 0.03, n=36)
+
+
 def germany():
     import de
     D = J('de.json')
@@ -1698,7 +1750,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):
