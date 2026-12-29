@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-29T09:12+00:00 UTC. 506 numbers compared: 237 with an independent source, 198 with the publisher's own figure, 71 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-29T13:39+00:00 UTC. 550 numbers compared: 245 with an independent source, 230 with the publisher's own figure, 75 recalculated. 0 outside tolerance, 1 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,7 @@ None.
 
 ## Not run
 
-None.
+- transport, calls: HTTPError: HTTP Error 500: Internal Server Error {"errors":{"message":"You do not have permissions to access this resource or perform this operation."},"meta":{}}
 
 ## No outside figure exists
 
@@ -198,7 +198,6 @@ None.
 | Household wealth | Net worth against disposable income | 729.4 | 729.4489 | % | 2023-10-01 | St. Louis Fed (HNONWPDPI) | 2 | ok |
 | Household wealth | Home mortgage debt against credit reports | 13029.4 | 12612.0 | $bn | 2023-10-01 | New York Fed panel of credit reports | 1 | ok |
 | Household wealth | Household debt by type adds up to the total | 18775.7 | 18775.7 | $bn | 2025-10-01 | New York Fed, published total | 2 | ok |
-| Transport | Ships a week at six chokepoints, five types added up | 191 | 191.0 | ships | Bab el-Mandeb Strait 2026-11-01 | IMF PortWatch, its own daily total | 2 | ok |
 | Transport | Containers handled at the world's ports | 860.6 | 853.6116 | m TEU | 2023 | World Bank (IS.SHP.GOOD.TU) | 2 | ok |
 | Commodities | US gas stocks at month end | 2956.9 | 2996.971 | bn cu ft | 202606 | EIA monthly statistics | 2 | ok |
 | Commodities | US spr stocks at month end | 393.4 | 394.524 | m barrels | 202604 | EIA monthly statistics | 2 | ok |
@@ -249,8 +248,8 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 99.257 | 100.0 | % of Fed rate | NOK 2026-09-29 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1021 | 0 | % | 2026-12-28 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 99.2587 | 100.0 | % of Fed rate | NOK 2026-09-29 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1025 | 0 | % | 2026-12-28 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7684.0704 | 7683.69 | points | 2026-09-28 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7440.5476 | 7440.43 | points | 2026-06-29 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6929.731 | 6929.94 | points | 2025-12-26 | SP500 via FRED (index owner) | 2 | ok |
@@ -311,10 +310,10 @@ None.
 | Global markets | Lowe's: market value against its reported public float | 123.3 | 126.9 | $bn | 2026-12-28 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 112.7 | 187.4 | $bn | 2026-12-28 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 74.5 | 145.3 | $bn | 2026-12-28 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.0784 | 57.89 | $ | 2025-12-29 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 61.94 | 63.1 | $ | 2025-12-29 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.0817 | 57.89 | $ | 2025-12-29 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 61.9414 | 63.1 | $ | 2025-12-29 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 5881.021 | 5814.8569 | $/tonne | 2025-12-26 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 6159.7043 | 5814.8569 | $/tonne | 2025-12-29 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
@@ -472,6 +471,48 @@ None.
 | Germany | Debt per resident, Bavaria | 2612.0 | 2591.8919 | € | 2016-04-01 | Total debt divided by Eurostat's population | 2 | ok |
 | Germany | Debt per resident, Bremen | 32984.0 | 32596.2153 | € | 2016-01-01 | Total debt divided by Eurostat's population | 2 | ok |
 | Germany | Debt per resident, North Rhine-Westphalia | 13285.0 | 13148.9065 | € | 2016-10-01 | Total debt divided by Eurostat's population | 2 | ok |
+| Germany | Real yield of the inflation-linked bond due in 2030 | 1.2 | 1.1974 | % | 2026-11-26 | worked out from the bond's price (Bundesbank) | 3 | ok |
+| Germany | Real yield of the inflation-linked bond due in 2033 | 1.179 | 1.1764 | % | 2026-12-23 | worked out from the bond's price (Bundesbank) | 3 | ok |
+| Germany | Real yield of the inflation-linked bond due in 2046 | 1.323 | 1.3217 | % | 2026-04-30 | worked out from the bond's price (Bundesbank) | 3 | ok |
+| Germany | Breakeven inflation to 2033 | 1.908 | 1.8978 | % | 2026-12-22 | worked out from the Bundesbank's yields for every whole year | 3 | ok |
+| Germany | German shares without dividends, monthly average, change on the month before | 4.9004 | 3.7726 | % | 2024-12-01 | OECD via FRED (SPASTT01DEM661N) | 2 | ok |
+| Germany | ECB deposit rate | 2.0 | 2.0 | % | 2026-01-14 | FRED (ECBDFR) | 2 | ok |
+| Germany | Overnight rate, €STR | 1.933 | 1.933 | % | 2026-01-07 | FRED | 2 | ok |
+| Germany | Yield of the newest 10-year Bund, monthly average | 2.8595 | 2.807 | % | 2026-01-01 | European Central Bank, long-term interest rates | 1 | ok |
+| Germany | Italy's 10-year yield, beside Germany's | 3.712 | 3.7115 | % | 2025-04-01 | OECD via FRED (IRLTLT01ITM156N) | 2 | ok |
+| Germany | France's 10-year yield, beside Germany's | 3.73 | 3.6749 | % | 2026-04-01 | OECD via FRED (IRLTLT01FRM156N) | 2 | ok |
+| Germany | Spain's 10-year yield, beside Germany's | 3.117 | 3.141 | % | 2023-12-01 | OECD via FRED (IRLTLT01ESM156N) | 2 | ok |
+| Germany | Home loan fixed for 5 to 10 years | 3.92 | 3.92 | % | 2023-11-01 | European Central Bank, its own copy | 2 | ok |
+| Germany | Home loan fixed for over 10 years | 3.92 | 3.92 | % | 2023-11-01 | European Central Bank, its own copy | 2 | ok |
+| Germany | Home loan at a floating rate | 5.62 | 5.62 | % | 2023-11-01 | European Central Bank, its own copy | 2 | ok |
+| Germany | New business loans | 5.19 | 5.2 | % | 2024-03-01 | European Central Bank, its own copy | 2 | ok |
+| Germany | Business loans up to €1 million | 5.64 | 5.63 | % | 2024-03-01 | European Central Bank, its own copy | 2 | ok |
+| Germany | Company bonds: average of the daily yields | 3.6358 | 3.63 | % | 2023-12-01 | Bundesbank, its own monthly average | 2 | ok |
+| Germany | Federal bonds: average of the daily yields | 2.605 | 2.6 | % | 2025-11-01 | Bundesbank, its own monthly average | 2 | ok |
+| Germany | Mortgage-backed bonds: average of the daily yields | 2.5844 | 2.59 | % | 2024-12-01 | Bundesbank, its own monthly average | 2 | ok |
+| Germany | Bank bonds: average of the daily yields | 3.2743 | 3.28 | % | 2026-07-01 | Bundesbank, its own monthly average | 2 | ok |
+| Germany | Bonds of the federal states: average of the daily yields | 2.9048 | 2.9 | % | 2025-07-01 | Bundesbank, its own monthly average | 2 | ok |
+| Germany | New home loans, rate | 3.93 | 3.94 | % | 2026-07-01 | Bundesbank, its own copy | 2 | ok |
+| Germany | Household money available at any time, rate | 0.57 | 0.56 | % | 2024-10-01 | Bundesbank, its own copy | 2 | ok |
+| Germany | Savings accounts, rate | 0.67 | 0.67 | % | 2023-11-01 | Bundesbank, its own copy | 2 | ok |
+| Germany | New company loans, rate | 5.2 | 5.19 | % | 2024-03-01 | Bundesbank, its own copy | 2 | ok |
+| Germany | Card balances that charge interest, rate | 18.18 | 18.18 | % | 2023-11-01 | Bundesbank, its own copy | 2 | ok |
+| Germany | Overdrafts, rate | 10.95 | 10.95 | % | 2023-11-01 | Bundesbank, its own copy | 2 | ok |
+| Germany | Banks making home loans harder to get | 3.704 | 3.7 | % | 2025-10-01 | Bundesbank, its own copy | 2 | ok |
+| Germany | Banks making company loans harder to get | -3.125 | -3.13 | % | 2021-07-01 | Bundesbank, its own copy | 2 | ok |
+| Germany | Banks seeing more demand for home loans | 44.444 | 44.44 | % | 2024-10-01 | Bundesbank, its own copy | 2 | ok |
+| Germany | Business loans: the industries in the table added up | 1483.581 | 1483.581 | €bn | 2018-10-01 | Bundesbank, its own total | 1 | ok |
+| Germany | Home loans, growth over a year, all borrowers | 1.568 | 1.076 | % | 2023-10-01 | European Central Bank, households only | 2 | ok |
+| Germany | Costs, share of operating income, all banks | 67.3485 | 67.3 | % | 2022-01-01 | Bundesbank, its own ratio | 1 | ok |
+| Germany | Costs, share of operating income, savings banks | 70.7473 | 70.7 | % | 2021-01-01 | Bundesbank, its own ratio | 1 | ok |
+| Germany | Costs, share of operating income, cooperative banks | 70.4549 | 70.5 | % | 2007-01-01 | Bundesbank, its own ratio | 1 | ok |
+| Germany | Costs, share of operating income, big banks | 90.2505 | 90.3 | % | 2020-01-01 | Bundesbank, its own ratio | 1 | ok |
+| Germany | Losses on loans and securities, share of operating income | -11.5477 | -11.5 | % | 2022-01-01 | Bundesbank, its own ratio | 1 | ok |
+| Germany | Troubled loans, share of all loans | 1.292 | 1.57 | % | 2024-01-01 | Bundesbank, financial soundness indicators | 2 | ok |
+| Germany | Share of net worth held by the richest tenth | 59.6782 | 59.78 | % | 2024-04-01 | European Central Bank, its own share | 2 | ok |
+| Germany | Share of net worth held by the poorer half | 2.152 | 2.13 | % | 2025-01-01 | European Central Bank, its own share | 2 | ok |
+| Germany | Household net worth: the kinds in the chart less loans | 11.1179 | 11.1618 | €tn | 2016-10-01 | European Central Bank, its own total | 2 | ok |
+| Germany | Household loans, share of a year's disposable income | 82.0206 | 80.61 | % | 2017-01-01 | Eurostat, its own yearly ratio | 1 | ok |
 | India | Net profit of banks, by year | -324.38 | -324.38 | ₹bn | 2018-03-31 | Reserve Bank of India, its summary table | 1 | ok |
 | India | Net profit, sum of the types of bank | 109.1 | 109.11 | ₹bn | 2020-03-31 | Reserve Bank of India, its total for all banks | 1 | ok |
 | India | Bank income less interest, costs and provisions | 4011.79 | 4011.8 | ₹bn | 2025-03-31 | recomputed from the income and spending lines | 3 | ok |
@@ -555,6 +596,9 @@ None.
 | India | Saving by households, companies and government adds up | 11.8 | 11.9 | pts | 1968 | total column of the same table | 3 | ok |
 | India | Electricity made by power companies, Economic Survey | 1617.9 | 1617.7232 | TWh | 2022 | Central Electricity Authority | 2 | ok |
 | India | People who can read and write | 52.2 | 48.22 | pts | 1991 | UNESCO, via the World Bank, age 15 and over | 1 | ok |
+| India | Broad money, weekly supplement against the monthly tables | 318876.95 | 318933.2 | ₹bn | 2026-06-01 | Reserve Bank of India, Bulletin | 2 | ok |
+| India | Bank loans, weekly supplement against the monthly tables | 219283.65 | 219298.7 | ₹bn | 2026-06-01 | Reserve Bank of India, Bulletin | 2 | ok |
+| India | Bank deposits, weekly supplement against the monthly tables | 265384.93 | 265447.1 | ₹bn | 2026-06-01 | Reserve Bank of India, Bulletin | 2 | ok |
 | India | Rupee against 14 currencies, largest gap (AUD) | 0.844 | 0 | % | last 20 days | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | India | Dollar in rupees, monthly average | 62.7925 | 63.21 | ₹ | 2013-08-01 | Reserve Bank of India | 1 | ok |
 | India | External debt, types add up | 529.292 | 529.29 | $bn | 2018 | total of the same table | 3 | ok |
