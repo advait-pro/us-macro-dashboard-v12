@@ -19026,3 +19026,30 @@ time,kind,name,status,note
 2026-12-29T23:05:53+00:00,Build,futures-brent,ok,509 dates
 2026-12-29T23:05:53+00:00,Build,futures-ng,ok,2844 dates
 2026-12-29T23:05:54+00:00,EIA,energy flows,ok,528 values
+2026-12-29T23:11:02+00:00,Markets,spx,ok,"2512 closes, latest 2026-12-29"
+2026-12-29T23:11:02+00:00,Markets,ndx,ok,"2512 closes, latest 2026-12-29"
+2026-12-29T23:11:03+00:00,Markets,n225,ok,"2442 closes, latest 2026-12-29"
+2026-12-29T23:11:04+00:00,Markets,kospi,ok,"2446 closes, latest 2026-12-29"
+2026-12-29T23:11:04+00:00,Markets,vix,ok,"2516 closes, latest 2026-12-29"
+2026-12-29T23:11:05+00:00,Markets,gold,ok,"2515 closes, latest 2026-12-29"
+2026-12-29T23:11:05+00:00,Markets,dxy,ok,"2515 closes, latest 2026-12-29"
+2026-12-29T23:11:06+00:00,Markets,usdinr,ok,"2600 closes, latest 2026-12-29"
+2026-12-29T23:11:06+00:00,Markets,silver,ok,"2514 closes, latest 2026-12-29"
+2026-12-29T23:11:07+00:00,Markets,copper,ok,"2515 closes, latest 2026-12-29"
+2026-12-29T23:11:08+00:00,Markets,aluminium,ok,"2509 closes, latest 2026-12-28"
+2026-12-29T23:11:08+00:00,Markets,ironore,ok,"2513 closes, latest 2026-12-28"
+2026-12-29T23:11:09+00:00,Markets,crude,ok,"2515 closes, latest 2026-12-29"
+2026-12-29T23:11:09+00:00,Markets,brent,ok,"2516 closes, latest 2026-12-29"
+2026-12-29T23:11:10+00:00,Markets,natgas,ok,"2516 closes, latest 2026-12-29"
+2026-12-29T23:11:10+00:00,Markets,wheat,ok,"2514 closes, latest 2026-12-29"
+2026-12-29T23:11:11+00:00,Markets,corn,ok,"2512 closes, latest 2026-12-29"
+2026-12-29T23:12:01+00:00,Heatmap,FX turnover,ok,"North American FX Committee turnover survey, April 2026"
+2026-12-29T23:12:53+00:00,Futures,wti,ok,32 contracts read
+2026-12-29T23:13:09+00:00,Futures,brent,ok,19 contracts read
+2026-12-29T23:13:24+00:00,Futures,ng,ok,35 contracts read
+2026-12-29T23:13:28+00:00,EIA,wti front contracts,ok,9348 daily points
+2026-12-29T23:13:31+00:00,EIA,ng front contracts,ok,9340 daily points
+2026-12-29T23:13:32+00:00,Build,futures-wti,ok,2846 dates
+2026-12-29T23:13:32+00:00,Build,futures-brent,ok,509 dates
+2026-12-29T23:13:32+00:00,Build,futures-ng,ok,2844 dates
+2026-12-29T23:13:32+00:00,EIA,energy flows,ok,528 values

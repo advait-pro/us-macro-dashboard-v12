@@ -63,3 +63,4 @@ saved,release,released,minutes_after,files,series
 2026-12-29T22:04Z,"Debt to the penny",2026-12-29T20:30Z,95,fiscal.json history.json macro.json,T10YIE T5YIFR
 2026-12-29T22:04Z,"Treasury yields",2026-12-29T21:15Z,50,fiscal.json history.json macro.json,T10YIE T5YIFR
 2026-12-29T23:05Z,"Futures curves for oil and gas",2026-12-29T23:00Z,6,futures-brent.json futures-ng.json futures-wti.json markets.json,brent copper corn crude dxy gold natgas ndx silver spx vix wheat
+2026-12-29T23:13Z,"Futures curves for oil and gas",2026-12-29T23:00Z,14,futures-brent.json futures-ng.json futures-wti.json markets.json,brent copper crude dxy gold natgas silver
