@@ -12142,6 +12142,205 @@
   },
   {
    "kind": "case",
+   "id": "hiked-and-it-eased",
+   "tab": "liquidity",
+   "kicker": "Liquidity",
+   "title": "The Fed kept raising rates and money got easier to find",
+   "dek": "Between March 2022 and July 2023 the Federal Reserve raised its rate eleven times. It wanted borrowing to become harder, and at first it did. Then, in the autumn of 2022, the main measure of how hard it is to raise money turned round and began to fall. The Fed still had more than two points to go. A rate rise and a tightening are different things, and this is what the difference looks like.",
+   "from": "2021-01",
+   "to": "2024-12",
+   "stats": [
+    {
+     "value": "{v:FEDFUNDS@2022-10|pct2}",
+     "label": "the Fed's rate in October 2022, when conditions were tightest"
+    },
+    {
+     "value": "{v:FEDFUNDS@2023-08|pct2}",
+     "label": "and in August 2023, after the last rise"
+    },
+    {
+     "value": "{v:NFCI@2022-10|num2}",
+     "label": "financial conditions in October 2022. Zero is average, and below zero is easy"
+    },
+    {
+     "value": "{v:NFCI@2023-08|num2}",
+     "label": "and in August 2023: easier, with rates higher"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The brake and the car",
+     "body": [
+      "The Fed sets one price, for money lent between banks overnight. Almost nobody else borrows at it. It matters because other prices usually follow: mortgages, company bonds, shares, the dollar, the terms a bank offers. Economists call the whole bundle *financial conditions*, and the Chicago Fed boils 105 measures of it down to one number every week.",
+      "In March 2022 the index stood at {v:NFCI@2022-03|num2}. Over the next seven months the Fed's rate went up by {d:FEDFUNDS@2022-03..2022-10|pp1a} and the index climbed to {v:NFCI@2022-10|num2}. That is the textbook at work. From then until August 2023 the rate went up by another {d:FEDFUNDS@2022-10..2023-08|pp2a}, and the index fell to {v:NFCI@2023-08|num2}. By March 2024 it was at {v:NFCI@2024-03|num2}, about where it had been when the whole thing started."
+     ],
+     "chart": {
+      "title": "Higher rates, easier money",
+      "from": "2021-06",
+      "to": "2024-08",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "The Fed's rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "NFCI",
+        "name": "Financial conditions index (higher is tighter)",
+        "fmt": "num2",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-03",
+        "label": "First rise"
+       },
+       {
+        "at": "2022-10",
+        "label": "Tightest month"
+       },
+       {
+        "at": "2023-07",
+        "label": "Last rise"
+       }
+      ],
+      "caption": "The two lines climb together until October 2022. After that blue keeps climbing and orange turns down. The bump in the spring of 2023 is the failure of Silicon Valley Bank.",
+      "link": [
+       "#liquidity",
+       "Liquidity: financial conditions today"
+      ]
+     }
+    },
+    {
+     "title": "Markets pay in advance",
+     "body": [
+      "The first reason is timing. A two-year loan is priced on what the Fed is expected to do for two years, not on what it did this morning. In March 2022 the Fed's rate averaged {v:FEDFUNDS@2022-03|pct2}, and the two-year Treasury yield was already {v:DGS2@2022-03|pct2}. By October 2022 it was {v:DGS2@2022-10|pct2}, more than a point above anything the Fed had actually done.",
+      "So most of the tightening arrived before the rises did. When they came they were old news, and what moved prices was the next change in the forecast. In November 2022 a report showed inflation slowing by more than expected, and in December the Fed went from rises of three quarters of a point to half a point. The two-year yield in August 2023 was {v:DGS2@2023-08|pct2}. The Fed had moved more than two points since October. The market had moved about half a point."
+     ],
+     "chart": {
+      "title": "The forecast got there first",
+      "from": "2021-06",
+      "to": "2024-08",
+      "series": [
+       {
+        "id": "DGS2",
+        "name": "Two-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "FEDFUNDS",
+        "name": "The Fed's rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-03",
+        "label": "First rise"
+       },
+       {
+        "at": "2022-10",
+        "label": "Conditions tightest"
+       }
+      ],
+      "caption": "Look at the gap between the lines. Orange leads by a wide margin for most of 2022. By 2023 the Fed has caught up, and there is nothing left to anticipate.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     },
+     "quote": "A rate rise that everyone expects has already happened."
+    },
+    {
+     "title": "One average, two worlds",
+     "body": [
+      "The second reason is that the index is an average, and an average can cover two very different worlds. A company with a middling credit rating borrows at the Treasury yield plus something for the risk. That something was {v:BAA10Y@2022-10|pp2a} in October 2022 and {v:BAA10Y@2024-03|pp2a} in March 2024. Lenders were charging less for the danger of not being paid back. Over the same months the S&P 500 went up by {pch:SPX@2022-10..2024-03|pct0}.",
+      "A family looking for a house saw none of this. The thirty-year mortgage was {v:MORTGAGE30US@2022-10|pct1} in October 2022 and {v:MORTGAGE30US@2023-10|pct1} a year later. For them conditions had tightened again. Most of what goes into the index is about markets where banks, dealers and large borrowers raise money, so it could say that things were easy while house buyers met the highest rates in more than twenty years."
+     ],
+     "chart": {
+      "title": "The lender's fear and the buyer's bill",
+      "from": "2021-06",
+      "to": "2024-08",
+      "series": [
+       {
+        "id": "BAA10Y",
+        "name": "Extra yield on medium-grade company bonds, points",
+        "fmt": "num2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "MORTGAGE30US",
+        "name": "Thirty-year mortgage rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-10",
+        "label": "Conditions tightest"
+       },
+       {
+        "at": "2023-10",
+        "label": "Mortgage peak"
+       }
+      ],
+      "caption": "Orange, the price of a company's risk, jumps with the bank failures of March 2023 and then falls. Blue, the price of a home loan, keeps rising until October.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "The Fed argues with the market",
+     "body": [
+      "The Fed noticed. The minutes of its December 2022 meeting warned that an *unwarranted easing in financial conditions* would make it harder to bring inflation down, above all if investors had misread how the Fed would react. It was asking markets to stop being so cheerful.",
+      "A year later the argument ran the other way. Long-term yields had jumped, and the Fed's statement of November 1, 2023 said for the first time in that cycle that tighter financial conditions were likely to weigh on the economy. If markets were doing the work, the Fed had less to do. Investors heard that, and bonds and shares went up. By December the index was {v:NFCI@2023-12|num2}, easier than in October. Saying that conditions are tight is one way of making them looser."
+     ]
+    },
+    {
+     "title": "Another ruler gives another answer",
+     "body": [
+      "There is a good case that the easing was an illusion. In June 2023 economists at the Federal Reserve Board published an index of their own. It doesn't ask whether conditions are tight compared with the past. It asks how much the changes of the last three years will slow growth in the next one. By that measure conditions were the tightest since the financial crisis, at a time when the Chicago index called them easy.",
+      "Both can be right. The first asks how hard it is to raise money today. The second counts the rises of 2022 as weather that is still on its way. What would settle it is growth, and the economy grew faster than most forecasters had expected in 2023. But strong growth has other possible causes, such as government spending and a recovering supply of workers and goods, and nobody has cleanly separated them."
+     ]
+    },
+    {
+     "title": "What to ask about the next rise",
+     "body": [
+      "Inflation did come down without a recession. That may be because conditions stayed easy enough for companies to keep hiring, or it may have happened in spite of it. The Chicago index never once rose above zero in the entire campaign: its highest month was {max:NFCI@2022-03..2023-07|num2}. In the crisis of 2008 its monthly high was {max:NFCI@2008-01..2008-12|num2}.",
+      "The next time the Fed moves its rate, two questions will tell more than the move. Was it already in the price? And whose price? A central bank can choose what it says and what it charges banks. What everyone else pays is a conversation, and the other side gets to answer."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Words move long rates more than deeds do",
+     "body": "Using market prices from the minutes around each announcement, the authors found that the size of a rate change explains only part of the reaction. What the Fed says about the path ahead is a separate force, and it matters more for longer-term yields.",
+     "cite": "Gürkaynak, Sack and Swanson (2005), *Do Actions Speak Louder Than Words? The Response of Asset Prices to Monetary Policy Actions and Statements*, International Journal of Central Banking."
+    },
+    {
+     "title": "The price of risk carries news about the economy",
+     "body": "The gap between company and Treasury yields has two parts: the chance of default, and how willing lenders are to bear it. Most of its power to predict the economy comes from the second. A falling gap can mean braver lenders and not only safer borrowers.",
+     "cite": "Gilchrist and Zakrajšek (2012), *Credit Spreads and Business Cycle Fluctuations*, American Economic Review."
+    },
+    {
+     "title": "Ask what an index is measuring",
+     "body": "Most indexes say whether conditions are tight compared with their own history. This one estimates how much past changes in rates, shares, house prices and the dollar will help or hold back growth over the next year. The two kinds can disagree, and did in 2023. The authors warn that it treats market moves as if they came from nowhere, when some are themselves a response to the economy.",
+     "cite": "Ajello, Cavallo, Favara, Peterman, Schindler and Sinha (2023), *A New Index to Measure U.S. Financial Conditions*, FEDS Notes, Federal Reserve Board."
+    }
+   ],
+   "sources": "Federal Reserve (effective funds rate, minutes of the December 2022 meeting, statement of November 1, 2023), Chicago Fed National Financial Conditions Index, US Treasury, Freddie Mac, Moody's via FRED, S&P Dow Jones. Monthly averages of daily or weekly figures, except the S&P 500, which is the monthly close. The conditions index is revised every week for its whole history, so its past values can change a little."
+  },
+  {
+   "kind": "case",
    "id": "back-to-the-bedroom",
    "tab": "demographics",
    "kicker": "Demographics",
