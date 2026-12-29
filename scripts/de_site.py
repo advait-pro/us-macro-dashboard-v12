@@ -296,6 +296,15 @@ def stocks(at):
     return {'generated': at, 'series': {k: [[d, v] for d, v in sorted(s.items())] for k, s in raw['data'].items()}}
 
 
+def money(at):
+    """Balance sheets in millions of euros; end-of-month TARGET balances are dated to the last day of the month"""
+    raw = json.load(open(os.path.join(SRC, 'money.json')))
+    d = raw['data']
+    end = lambda x: ((dt.date.fromisoformat(x) + dt.timedelta(31)).replace(day=1) - dt.timedelta(1)).isoformat()  # noqa: E731
+    d['TARGET'] = {end(x): v for x, v in d['TARGET'].items()}
+    return {'generated': at, 'read': raw['at'], 'series': {k: [[x, round(v, 4)] for x, v in sorted(s.items())] for k, s in d.items()}}
+
+
 def banks(at):
     """Banking, and household wealth apart (its lines start with W)"""
     raw = json.load(open(os.path.join(SRC, 'banks.json')))
@@ -313,6 +322,7 @@ def banks(at):
 
 
 if __name__ == '__main__':
+    C.write_json('de_money.json', money(C.now_utc().isoformat(timespec='minutes')))
     for n, v in zip(('de_banks.json', 'de_wealth.json'), banks(C.now_utc().isoformat(timespec='minutes'))):
         C.write_json(n, v)
     C.write_json('de_stocks.json', stocks(C.now_utc().isoformat(timespec='minutes')))

@@ -223,6 +223,31 @@ def f_banks():
     return out
 
 
+# Liquidity: the weekly balance sheets of the Bundesbank and, with an X, of all euro central banks together; and lines from the European Central Bank
+MONEY = {'RESERVES': 101, 'ACCOUNTS': 102, 'FACILITY': 103, 'LOANS': '011', 'BONDS': '036', 'NOTES': 100, 'NOTESOVER': 138, 'GOVCASH': 109, 'XRESERVES': 151, 'XLOANS': '061', 'XBONDS': '085'}
+ECBMONEY = {'TARGET': 'TGB/M.DE.N.A094T.U2.EUR.E', 'STRESS': 'CISS/D.DE.Z0Z.4F.EC.SS_CIN.IDX', 'EUROINDEX': 'EXR/D.E03.EUR.EN00.A', 'M1Y': 'BSI/M.U2.Y.V.M10.X.I.U2.2300.Z01.A', 'M3Y': 'BSI/M.U2.Y.V.M30.X.I.U2.2300.Z01.A'}
+
+
+def f_money():
+    out = {}
+
+    def go(k):
+        try:
+            if k in MONEY:
+                return k, bundesbank(f'BBBK11/D.TTA{MONEY[k]}')
+            rows = csv.DictReader(io.StringIO(C.http_get(f'{ECB}{ECBMONEY[k]}?format=csvdata&startPeriod=2000-01-01&detail=dataonly', headers=PLAIN, timeout=90).decode('utf-8-sig')))
+            return k, {(r['TIME_PERIOD'] + '-01')[:10]: float(r['OBS_VALUE']) for r in rows if r['OBS_VALUE']}
+        except Exception as e:
+            FAILED.append(k)
+            print(f'FAILED money {k}: {type(e).__name__}: {str(e)[:110]}')
+            return k, None
+    with cf.ThreadPoolExecutor(5) as ex:
+        for k, v in ex.map(go, [*MONEY, *ECBMONEY]):
+            if v:
+                out[k] = v
+    return out
+
+
 STOCKS = {'DAX': '^GDAXI', 'DAXPRICE': '^GDAXIP', 'MDAX': '^MDAXI', 'SDAX': '^SDAXI', 'TECDAX': '^TECDAX'}
 
 
@@ -518,7 +543,7 @@ def f_trade():
 
 
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')

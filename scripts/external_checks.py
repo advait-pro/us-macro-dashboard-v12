@@ -63,6 +63,8 @@ UNCOVERED = [
     ('Germany', 'Trade: shares by country, product, supplier and engine, and sums over 12 months', 'published amounts added up or divided by their published total by this site; the totals themselves are checked'),
     ('Germany', 'Gas imports by country', 'Eurostat is the only open source. Its months follow the border the gas crossed and include gas passing through, its years name the producer and leave part of it without a country, so the two cannot be compared'),
     ('Germany', 'Energy imports: everything else, mostly gas', 'what is left of the energy bill after oil, fuels, coal and power, because the value of gas is confidential'),
+    ('Germany', 'Stress in financial markets', 'the European Central Bank calculates the index and is the only publisher'),
+    ('Germany', 'Banknotes put into circulation, and Germany\'s share of banks\' money in the euro area', 'two lines of the same balance sheet added or divided by this site; the balance sheets are checked'),
     ('Germany', 'House prices after inflation, hours per person, and output since 2019', 'one published index divided by another by this site'),
     ('Neutral rate', 'Each central bank\'s r*, except the Fed\'s', 'read by hand in the bank\'s own publication, which is the only source; the page links to each one. New Zealand and South Korea were read second hand, and the page says so'),
     ('Neutral rate', 'Restrictive or accommodative', 'this site\'s own comparison of the policy rate, inflation and r*, by the rule printed on the page'),
@@ -978,6 +980,40 @@ def german_banks():
     yield wealth
 
 
+def german_money():
+    import de
+    D = J('de_money.json')
+    if not D:
+        return
+    s = {k: dict(v) for k, v in D['series'].items()}
+    bn = lambda m: {d: v / 1000 for d, v in m.items()}  # noqa: E731
+
+    def ecb(key, when, since='2015-01-01'):
+        rows = csv.DictReader(io.StringIO(get(f'{de.ECB}{key}?format=csvdata&detail=dataonly&startPeriod={since}').decode('utf-8-sig')))
+        return {when(r['TIME_PERIOD']): float(r['OBS_VALUE']) for r in rows if r['OBS_VALUE']}
+    end = lambda p: ((dt.date.fromisoformat(p + '-01') + dt.timedelta(31)).replace(day=1) - dt.timedelta(1)).isoformat()  # noqa: E731
+    friday = lambda p: dt.date.fromisocalendar(int(p[:4]), int(p[-2:]), 5).isoformat()  # noqa: E731
+    # the weekly and monthly balance sheets can be compared where a month ended on a balance sheet day
+    for k, nm, c in (('RESERVES', 'Banks\' money at the Bundesbank', 'L020000'), ('BONDS', 'Bonds the Bundesbank bought for monetary policy', 'A070100'), ('LOANS', 'Bundesbank loans to banks', 'A050000'), ('GOVCASH', 'Government cash at the Bundesbank', 'L050100')):
+        yield lambda k=k, nm=nm, c=c: series('Germany', nm, bn(s[k]), bn(ecb(f'ILM/M.DE.N.{c}.U2.EUR', end)), 'European Central Bank, monthly balance sheets', 1, 0.6, '€bn', n=12)
+    # the monthly balance sheets stop at the last weekly one, so only months whose last working day is a Friday say the same thing
+    whole = lambda m: {d: v for d, v in m.items() if dt.date.fromisoformat(d).weekday() >= 4}  # noqa: E731
+    yield lambda: series('Germany', 'Owed to the Bundesbank through TARGET', bn(whole(s['TARGET'])), bn(ecb('ILM/M.DE.N.A090400.U2.EUR', end)), 'European Central Bank, monthly balance sheets', 1, 0.1, '€bn', n=16)
+    for k, nm, c in (('XRESERVES', 'Banks\' money across the euro area', 'L020000'), ('XBONDS', 'Bonds euro central banks bought for monetary policy', 'A070100'), ('XLOANS', 'Euro central banks\' loans to banks', 'A050000')):
+        yield lambda k=k, nm=nm, c=c: series('Germany', nm, bn(s[k]), bn(ecb(f'ILM/W.U2.C.{c}.U2.EUR', friday)), 'European Central Bank, weekly balance sheets', 1, 0.1, '€bn', n=52)
+    yield lambda: series('Germany', 'Euro against the currencies of trading partners', s['EUROINDEX'], de.bundesbank('BBEE1/D.I10.AAA.XZE022.A.AABAN.M00', '2025-01-01'), 'Bundesbank, its own copy', 2, 0.001, 'index', n=200)
+
+    def supply():
+        for k, nm, c in (('M1Y', 'Cash and money in current accounts (M1)', 'M10'), ('M3Y', 'Broad money (M3)', 'M30')):
+            lv, fl = (ecb(f'BSI/M.U2.Y.V.{c}.X.{x}.U2.2300.Z01.E', lambda p: p + '-01') for x in (1, 4))
+            ds = sorted(set(lv) & set(fl))
+            idx = {ds[0]: 1.0}
+            for a, b in zip(ds, ds[1:]):
+                idx[b] = idx[a] * (1 + fl[b] / lv[a])
+            series('Germany', f'{nm}, growth over a year', s[k], {d: (v / idx[p] - 1) * 100 for d, v in idx.items() if (p := f'{int(d[:4]) - 1}{d[4:]}') in idx}, 'worked out from the European Central Bank\'s monthly amounts and flows', 3, 0.05, n=24)
+    yield supply
+
+
 def germany():
     import de
     D = J('de.json')
@@ -1806,7 +1842,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):
