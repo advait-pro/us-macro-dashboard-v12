@@ -721,6 +721,26 @@ def markets():
         series('Global markets', 'Exchange rates behind the 3, 6 and 12-month changes', ratio, {k: 100.0 for k in ratio}, 'Federal Reserve H.10 noon rates', 1, 1.6, '% of Fed rate', n=999, note='close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it')
     yield fx
 
+    def fx_day():
+        # the one-day moves, from the European Central Bank's rates of the last two days: a wrong previous close shows up as a gap of a day's move
+        X = {x['c']: x for x in H['forex']['items'] if x['symbol'].endswith('=X') and x['c'] != 'EUR'}
+        r = get('https://data-api.ecb.europa.eu/service/data/EXR/D.' + '+'.join(['USD', *X]) + '.EUR.SP00.A?lastNObservations=30&format=csvdata', timeout=40)
+        E = {}
+        for x in csv.DictReader(io.StringIO(r.decode())):
+            if x['OBS_VALUE']:
+                E.setdefault(x['CURRENCY'], {})[x['TIME_PERIOD']] = float(x['OBS_VALUE'])
+        gaps = {}
+        for c, x in X.items():
+            d, day = E.get(c, {}), x.get('d1_from')
+            if day in d and day in E['USD'] and x.get('d1') is not None:
+                usd = x['symbol'].endswith('USD=X')
+                ours = x['px'] / (1 + x['d1'] / 100) if usd else x['px'] * (1 + x['d1'] / 100)  # the previous close the move is measured from
+                theirs = E['USD'][day] / d[day] if usd else d[day] / E['USD'][day]
+                gaps[c] = abs(ours / theirs - 1) * 100
+        if gaps:
+            add('Global markets', f'Previous close behind the one-day currency moves, average gap of {len(gaps)}', sum(gaps.values()) / len(gaps), 0, 'European Central Bank, 2.15 p.m. in Frankfurt', 1, 0.4, '%', max(E['USD']), note='close against an afternoon rate, so a gap of part of a day\'s move is normal')
+    yield fx_day
+
     def indexes():
         W = {x['symbol']: x for x in H['world']['items']}
         for sym, sid, nm in (('^GSPC', 'SP500', 'S&P 500'), ('^N225', 'NIKKEI225', 'Nikkei 225'), ('^IXIC', 'NASDAQCOM', 'Nasdaq Composite')):

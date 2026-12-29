@@ -1305,7 +1305,8 @@ def build_markets(offline, quick=False):
         try:
             url = f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=10y&interval=1d'
             r = get_json(url, tries=3, timeout=30)['chart']['result'][0]
-            pts = [[d, clean(c, 3)] for d, c, _ in C.daily_bars(r)]
+            bars = C.daily_bars(r)
+            pts = [[d, clean(c, 3)] for d, c, _ in (C.fx_ends(sym, bars) if sym.endswith('=X') else bars)]
             # a download never takes the series back in time
             pts += [p for p in (prev.get('series') or {}).get(key, []) if pts and p[0] > pts[-1][0]][-5:]
             if sym in ('ALI=F', 'TIO=F'):  # hardly traded: a price during the day can be one small trade, so settlements only

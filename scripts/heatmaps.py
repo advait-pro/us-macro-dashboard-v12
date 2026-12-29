@@ -182,6 +182,8 @@ def closes(sym, rng='2y', vol=False):
     url = f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range={rng}&interval=1d'
     r = C.get_json(url, tries=3, timeout=30)['chart']['result'][0]
     pts = C.daily_bars(r)
+    if sym.endswith('=X'):
+        pts = C.fx_ends(sym, pts)
     if len(pts) > 1 and C.blank_day(r, pts[-2][0], pts[-1][0]):
         NO_D1.add((pts[-2][0], pts[-1][0], pts[-1][1]))
     return pts if vol else [p[:2] for p in pts]

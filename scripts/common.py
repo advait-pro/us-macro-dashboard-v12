@@ -289,6 +289,22 @@ def daily_bars(r):
     return out
 
 
+def fx_ends(sym, pts):
+    """The same [date, price, ...] rows of a currency pair with the last month's prices put right. Once a day is over Yahoo replaces its
+    close with that day's first quote, which makes the next day's move wrong by a whole day. The last hourly price of each day is the close."""
+    try:
+        r = get_json(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=1mo&interval=1h', tries=2, timeout=30)['chart']['result'][0]
+        on, last = bar_day(r['meta']), {}
+        for t, v in zip(r['timestamp'], r['indicators']['quote'][0]['close']):
+            if v is not None:
+                last[on(t).isoformat()] = v
+        first = min(last)  # may start in the middle of a day, which does no harm: only its last price is used
+    except Exception as e:
+        log('Markets', sym, 'review', f'closes not checked against hourly prices: {type(e).__name__}')
+        return pts
+    return [[p[0], last.get(p[0], p[1]) if p[0] >= first else p[1], *p[2:]] for p in pts]
+
+
 # The last ten closes seen for each stock and index. Yahoo sometimes leaves a day blank for good once the next one starts.
 CLOSES = {}
 
