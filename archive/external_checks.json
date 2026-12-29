@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-29T01:12+00:00",
+"generated": "2026-12-29T03:51+00:00",
 "counts": {
 "checked": 502,
 "independent": 233,
@@ -2516,9 +2516,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.2626,
+"ours": 99.2519,
 "theirs": 100.0,
-"gap": -0.7374,
+"gap": -0.7481,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2572,9 +2572,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 3 months change",
-"ours": 65484.4822,
+"ours": 65481.4899,
 "theirs": 65481.27,
-"gap": 3.2122,
+"gap": 0.2199,
 "tol": 130.9625,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2586,9 +2586,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 6 months change",
-"ours": 70063.9227,
+"ours": 70064.5882,
 "theirs": 70062.32,
-"gap": 1.6027,
+"gap": 2.2682,
 "tol": 140.1246,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2600,9 +2600,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 12 months change",
-"ours": 50525.3486,
+"ours": 50528.8086,
 "theirs": 50526.92,
-"gap": -1.5714,
+"gap": 1.8886,
 "tol": 101.0538,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -3370,9 +3370,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 56.7403,
+"ours": 56.7414,
 "theirs": 56.6,
-"gap": 0.1403,
+"gap": 0.1414,
 "tol": 6.792,
 "source": "EIA spot price",
 "level": 1,
@@ -3384,7 +3384,7 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.64071650017223,
+"ours": 60.63851558769357,
 "theirs": null,
 "source": "EIA spot price",
 "level": 1,
