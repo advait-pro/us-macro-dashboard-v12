@@ -1,8 +1,8 @@
 {
-"generated": "2026-12-29T07:15+00:00",
+"generated": "2026-12-29T09:12+00:00",
 "counts": {
-"checked": 505,
-"independent": 236,
+"checked": 506,
+"independent": 237,
 "published": 198,
 "recalculated": 71,
 "review": 0,
@@ -2516,9 +2516,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.2524,
+"ours": 99.257,
 "theirs": 100.0,
-"gap": -0.7476,
+"gap": -0.743,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2526,6 +2526,20 @@
 "asof": "NOK 2026-09-29",
 "unit": "% of Fed rate",
 "note": "close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it; worst of 51 dates to ZAR 2026-09-29"
+},
+{
+"area": "Global markets",
+"name": "Previous close behind the one-day currency moves, average gap of 17",
+"ours": 0.1021,
+"theirs": 0,
+"gap": 0.1021,
+"tol": 0.4,
+"source": "European Central Bank, 2.15 p.m. in Frankfurt",
+"level": 1,
+"status": "ok",
+"asof": "2026-12-28",
+"unit": "%",
+"note": "close against an afternoon rate, so a gap of part of a day's move is normal"
 },
 {
 "area": "Global markets",
@@ -3370,9 +3384,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.0794,
+"ours": 58.0784,
 "theirs": 57.89,
-"gap": 0.1894,
+"gap": 0.1884,
 "tol": 6.9468,
 "source": "EIA spot price",
 "level": 1,
@@ -3384,9 +3398,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 61.939,
+"ours": 61.94,
 "theirs": 63.1,
-"gap": -1.161,
+"gap": -1.16,
 "tol": 7.572,
 "source": "EIA spot price",
 "level": 1,
@@ -3412,9 +3426,9 @@
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 5903.8542,
+"ours": 5881.021,
 "theirs": 5814.8569,
-"gap": 88.9973,
+"gap": 66.1641,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
