@@ -47,6 +47,18 @@ function liveRow(root, ctx, live, keys) {
   window.addEventListener('live', on);
 }
 
+// A country's tiles: the live quote where it is newer than the official figure, else that figure. built: when the country's file was saved.
+// items: [quote's name, label, format, the figure's points, the tile to fall back on]
+export function countryTicker(root, ctx, live, built, items) {
+  const box = h('div', { class: 'panels readings ticker' });
+  const fresh = (l, k, p) => { const q = l?.quotes?.[k]; const d = q?.time && T(q.time.slice(0, 10)), b = last(p)[0]; return k && q?.price != null && d && (d > b || d === b && new Date(l.generated) > new Date(built)); };
+  const draw = (l) => box.replaceChildren(...items.map(([k, label, f, p, plain]) => (fresh(l, k, p) ? liveCells(l, [[k, label, f]])[0] : plain())));
+  draw(live);
+  root.append(box, h('p', { class: 'note' }, 'Prices with a small chart are live, about 15 minutes late, while the site\'s price updates run; the dashed line is the previous close.'));
+  const on = (e) => { if (ctx.isCurrent?.() ?? box.isConnected) draw(e.detail); else window.removeEventListener('live', on); };
+  window.addEventListener('live', on);
+}
+
 // cards for the pages in a section: [href, name, what it holds]
 export const pageCards = (items) => section('In this section', 'Every page, and what it holds.', h('nav', { class: 'ov-links', 'aria-label': 'Pages in this section' },
   items.map(([href, name, what]) => h('a', { href }, h('b', {}, name), h('span', {}, what)))));

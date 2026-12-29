@@ -37,6 +37,14 @@ QUOTES = {
     '000001.SS': ('shanghai', 'Shanghai Composite', 'index'),
     '^HSI': ('hsi', 'Hang Seng', 'index'),
     '^NSEI': ('nifty', 'Nifty 50', 'index'),
+    '^FTMC': ('ftse250', 'FTSE 250', 'index'),
+    'GBPUSD=X': ('gbpusd', 'US dollars per pound', '$'),
+    'GBPEUR=X': ('gbpeur', 'Euros per pound', '€'),
+    '^BSESN': ('sensex', 'Sensex', 'index'),
+    '^NSEBANK': ('niftybank', 'Nifty Bank', 'index'),
+    '^INDIAVIX': ('indiavix', 'India VIX', 'index'),
+    'INR=X': ('usdinr', 'Indian rupees per US dollar', '₹'),
+    'EURINR=X': ('eurinr', 'Indian rupees per euro', '₹'),
 }
 CURVES = {'wti': 'CL', 'brent': 'BZ', 'ng': 'NG'}
 MONTH_CODES = 'FGHJKMNQUVXZ'
@@ -126,7 +134,7 @@ def main():
                 log('Live', f'{mkt} front month', 'ok', f'{named[gen]} has stopped trading; quoting {nxt}')
                 named[gen], label[gen], first[mkt] = nxt, lab, ym
         # Yahoo's "previous close" of an index can be a day too old overnight: read it off the daily closes instead
-        daily = spark([s for s in QUOTES if s not in named and not s.endswith('=F')], '5d', '1d')
+        daily = spark([s for s in QUOTES if s not in named and not s.endswith(('=F', '=X'))], '5d', '1d')  # its daily closes of currencies are wrong (common.fx_ends)
         for sym, (key, name, unit) in QUOTES.items():
             r = data.get(named.get(sym)) if named.get(sym) in data else data.get(sym)
             if not r:

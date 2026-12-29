@@ -374,7 +374,8 @@ def f_markets():
     for k, y in MARKET.items():
         try:
             r = C.get_json(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(y)}?range=10y&interval=1d', tries=2, timeout=40)['chart']['result'][0]
-            out[k] = {d: round(c, 4) for d, c, _ in C.daily_bars(r)}  # finished sessions, with closes Yahoo blanks overnight filled in
+            bars = C.daily_bars(r)  # finished sessions, with closes Yahoo blanks overnight filled in
+            out[k] = {d: round(c, 4) for d, c, _ in (C.fx_ends(y, bars) if y.endswith('=X') else bars)}
         except Exception as e:
             FAILED.append(k)
             print(f'FAILED markets {k}: {str(e)[:100]}')

@@ -7,7 +7,8 @@ import { chartGrid, combinePanel } from './grid.js';
 import { explorer } from './explorer.js';
 import { barChart } from '../bars.js';
 import { renderScroll } from '../scrollstory.js';
-import { page, pageCards, write } from './groups.js';
+import { page, pageCards, write, countryTicker } from './groups.js';
+import { carryOn } from '../livecurve.js';
 import { explorerFor, sg, yOf } from './regions.js';
 import { pct, gbp, gbn, K, pts, tileRow, sector } from './ukeconomy.js';
 import { renderPound } from './ukpound.js';
@@ -434,11 +435,13 @@ function giltFan(cv) {
 
 export const uk_markets = { SUBS: [['charts', 'Charts'], ['pound', 'The pound']], async render(root, params, { setParam, sub, isCurrent } = {}) {
   if (sub === 'pound') { await renderPound(root, params, { setParam, isCurrent }); return; }
-  let u, cv; try { [u, cv] = await Promise.all([uk(), load('uk_curve.json').catch(() => null)]); } catch (e) { root.append(viewHead('Market overview'), failed('UK markets', e)); return; }
-  const s = (id, k = 1) => S(u, id, k), Y = 365 * DAY, f = s('FTSE100'), fl = last(f), g10 = last(s('SPOT10')), rc = rateChapters(u);
-  page(root, { title: 'Market overview', seed: 77, intro: 'UK stocks, gilts, the Bank of England, lending, money and the pound: what each market is saying, and why it matters.', scene: 'curveroad', kicker: 'UK · Market overview', head: ['What UK markets ', 'are saying'], sub: `The 10-year gilt yields ${P2(g10[1])} and the FTSE 100 closed at ${fmt.num(fl[1])}. Scroll for the story. Behind this text: every month of gilt yield curves for ten years, the latest in orange.`, fan: cv ? giltFan(cv) : null });
+  let u, cv, live; try { [u, cv, live] = await Promise.all([uk(), load('uk_curve.json').catch(() => null), load('live.json', { fresh: true }).catch(() => null)]); } catch (e) { root.append(viewHead('Market overview'), failed('UK markets', e)); return; }
+  const NOW = { FTSE100: 'ftse', FTSE250: 'ftse250' }, s = (id, k = 1) => (NOW[id] ? carryOn(S(u, id), live?.quotes?.[NOW[id]], 1, new Date(live?.generated) > new Date(u.generated)) : S(u, id, k)), Y = 365 * DAY, f = s('FTSE100'), fl = last(f), g10 = last(s('SPOT10')), rc = rateChapters(u);
+  page(root, { title: 'Market overview', seed: 77, intro: 'UK stocks, gilts, the Bank of England, lending, money and the pound: what each market is saying, and why it matters.', scene: 'curveroad', kicker: 'UK · Market overview', head: ['What UK markets ', 'are saying'], sub: `The 10-year gilt yields ${P2(g10[1])} and the FTSE 100 ${fl[0] > last(S(u, 'FTSE100'))[0] ? 'is at' : 'closed at'} ${fmt.num(fl[1])}. Scroll for the story. Behind this text: every month of gilt yield curves for ten years, the latest in orange.`, fan: cv ? giltFan(cv) : null });
   const cell = (id, n, ff, yld) => { const p = s(id), b = last(p), a = p[p.length - 2], d = yld ? (b[1] - a[1]) * 100 : (b[1] / a[1] - 1) * 100; return readingCell({ label: n, value: ff(b[1]), delta: d, deltaText: `${yld ? sg(d, 1, ' bp') : sg(d, 2)} on the day before`, when: fmt.date(b[0]) }); };
-  root.append(h('div', { class: 'panels readings ticker' }, cell('FTSE100', 'FTSE 100', (v) => fmt.num(v)), cell('FTSE250', 'FTSE 250', (v) => fmt.num(v)), cell('SPOT10', '10-year gilt', P2, true), cell('SPOT2', '2-year gilt', P2, true), cell('GBPUSD', 'Dollars per pound', (v) => v.toFixed(4)), cell('GBPEUR', 'Euros per pound', (v) => v.toFixed(4))), note('Gilt yields are the Bank of England\'s zero-coupon yields. The 10-year is close to the benchmark yield quoted in the news; the 2-year has run about 0.1 to 0.2 of a point below it since early 2025.'));
+  const n0 = (v) => fmt.num(v), n4 = (v) => v.toFixed(4), tk = (k, id, n, ff, yld) => [k, n, ff, S(u, id), () => cell(id, n, ff, yld)];
+  countryTicker(root, { isCurrent }, live, u.generated, [tk('ftse', 'FTSE100', 'FTSE 100', n0), tk('ftse250', 'FTSE250', 'FTSE 250', n0), tk(null, 'SPOT10', '10-year gilt', P2, true), tk(null, 'SPOT2', '2-year gilt', P2, true), tk('gbpusd', 'GBPUSD', 'Dollars per pound', n4), tk('gbpeur', 'GBPEUR', 'Euros per pound', n4)]);
+  root.append(note('Gilt yields are the Bank of England\'s zero-coupon yields. The 10-year is close to the benchmark yield quoted in the news; the 2-year has run about 0.1 to 0.2 of a point below it since early 2025.'));
   const reb = (p, t0) => { const b = at(p, t0) || p[0]; return p.filter((x) => x[0] >= b[0]).map(([t, v]) => [t, (v / b[1]) * 100]); };
   renderScroll(root, write([
     () => { const m = s('FTSE250'), t0 = fl[0] - 5 * Y, a = at(f, fl[0] - Y), b = last(m), b0 = at(m, b[0] - Y), da = (fl[1] / a[1] - 1) * 100, dm = (b[1] / b0[1] - 1) * 100; return { kicker: 'Stocks', title: da - dm > 3 ? 'Big global companies lead, home-grown ones lag' : dm - da > 3 ? 'Home-grown companies are leading' : 'Large and mid-sized companies are moving together', body: [`The FTSE 100 is ${upDown(da) === 'about the same' ? 'about where it was' : `${upDown(da)} ${P1(Math.abs(da))}`} on a year; the FTSE 250 is ${upDown(dm) === 'about the same' ? 'about where it was' : `${upDown(dm)} ${P1(Math.abs(dm))}`}.`, 'FTSE 100 companies earn most of their money abroad. The FTSE 250 says more about the UK itself.'], link: ['#markets?s=world', 'World indexes'], chartTitle: 'Five years ago = 100', chart: { freq: 'd', yFmt: (v) => v.toFixed(0), x0: t0, series: [line('FTSE 100', reb(f, t0), C.accent), line('FTSE 250', reb(m, t0))] } }; },

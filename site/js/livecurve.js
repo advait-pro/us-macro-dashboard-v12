@@ -33,9 +33,10 @@ export function liveCurve(m, live) {
 }
 
 // A daily line carried on to now: the live quote is added as the last point until that day's official figure is in.
-export function carryOn(pts, q, scale = 1) {
+// `newer`: the quote was taken after the file was saved, so it also replaces a price the file already holds for the same day
+export function carryOn(pts, q, scale = 1, newer = false) {
   const day = q?.time?.slice(0, 10), l = last(pts);
-  return q?.price != null && day && l && T(day) > l[0] ? [...pts, [T(day), q.price * scale]] : pts;
+  return q?.price != null && day && l && (T(day) > l[0] || newer && T(day) === l[0]) ? [...pts.slice(0, T(day) === l[0] ? -1 : undefined), [T(day), q.price * scale]] : pts;
 }
 
 // The US data file with today's Treasury yields, S&P 500 and VIX on the end of their official daily closes, for the line charts
