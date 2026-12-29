@@ -12759,6 +12759,211 @@
     }
    ],
    "sources": "US Treasury and Federal Reserve (yields, the Fed's rate and balance sheet, the term premium of the Kim-Wright model), Federal Reserve Bank of St. Louis (expected inflation from inflation-protected bonds), Freddie Mac (mortgage rates), Bureau of Economic Analysis (growth), S&P Dow Jones Indices. Borrowing plans from the Treasury's statements of July 31, August 2 and November 1, 2023, and the Fed's words from its statement of November 1. Yields are monthly averages, so the daily peak of October 19 is higher than any figure here."
+  },
+  {
+   "kind": "case",
+   "id": "recession-revised-away",
+   "tab": "economy",
+   "kicker": "Economy",
+   "title": "The recession of 2022 lasted two years, until somebody corrected the figures",
+   "dek": "In July 2022 the American economy was reported to have shrunk for a second quarter in a row, and by the rule that everybody knows, that is a recession. The country argued about the word for months. In September 2024 the statisticians went back over their sums and one of the two quarters turned out to have grown.",
+   "from": "2021-01",
+   "to": "2023-12",
+   "stats": [
+    {
+     "value": "{v:A191RL1Q225SBEA@2022-04|spct1}",
+     "label": "growth in the second quarter of 2022, annual rate, as the figures stand now"
+    },
+    {
+     "value": "{d:PAYEMS@2022-01..2022-06|mb1}",
+     "label": "jobs added from January to June 2022"
+    },
+    {
+     "value": "{pch:DSPIC96@2021-10..2022-06|spct1}",
+     "label": "income after tax and inflation, October 2021 to June 2022"
+    },
+    {
+     "value": "{v:UMCSENT@2022-06|num1}",
+     "label": "consumer sentiment in {mind:UMCSENT@2021-01..2023-12}, the lowest month of these three years"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Two minus signs",
+     "body": [
+      "On July 28, 2022 the Bureau of Economic Analysis published its first estimate for the spring. The economy had shrunk at an annual rate of 0.9%, after shrinking by 1.6% in the winter. Two falls in a row is the rule of thumb that newspapers use for a recession, and it had been met.",
+      "Open the same table today and it says something else. The winter quarter is still a fall, of {v:A191RL1Q225SBEA@2022-01|pct1a}. The spring is a rise of {v:A191RL1Q225SBEA@2022-04|pct1a}. The fall in the spring had been cut to 0.6% within weeks, and the yearly revision of September 2024 took it away altogether. Nothing had happened to the spring of 2022 in the meantime. What changed was what we know about it."
+     ],
+     "chart": {
+      "title": "Growth of the American economy, as now published",
+      "from": "2021-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "A191RL1Q225SBEA",
+        "name": "Real GDP, % change at an annual rate",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-04",
+        "label": "Was a fall, now a rise"
+       }
+      ],
+      "caption": "Each point is one quarter. Only one of them is below zero. In the summer of 2022 the point next to it was below zero as well.",
+      "link": [
+       "#economy?s=growth",
+       "Economy: growth"
+      ]
+     }
+    },
+    {
+     "title": "A strange sort of recession",
+     "body": [
+      "Even at the time something didn't fit. Recessions destroy jobs. In the first half of 2022 employers added {d:PAYEMS@2022-01..2022-06|mb1a}, and the unemployment rate fell from {v:UNRATE@2022-01|pct1} to {v:UNRATE@2022-06|pct1}.",
+      "GDP counts what is bought, and then takes away imports, because those were made somewhere else. In the winter of 2022 shops were bringing in goods as fast as ships could carry them, and the gap in goods trade reached {v:IEABCG@2022-01|bm0a} in three months. In principle the same goods should turn up as sales or as stock on the shelves, so that the sum comes out right. In practice the pieces are measured by different surveys at different speeds. When one of them is late, a boom in imports looks like a hole in the economy."
+     ],
+     "chart": {
+      "title": "Jobs and unemployment",
+      "from": "2021-01",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "PAYEMS",
+        "name": "Jobs, millions",
+        "fmt": "num1",
+        "color": "var(--color-ok)",
+        "scale": 0.001
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct1",
+        "color": "var(--color-bad)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-07",
+        "label": "The headline"
+       }
+      ],
+      "caption": "Cover the labels and try to find the recession. Green goes up through the whole of 2022, and red goes down and then stays there.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: jobs"
+      ]
+     }
+    },
+    {
+     "title": "But people weren't imagining it",
+     "body": [
+      "It would be wrong to say that all was well. Prices were rising by {max:CPIAUCSL:yoy@2022-01..2022-12|pct1} a year in {maxd:CPIAUCSL:yoy@2022-01..2022-12}. Gasoline cost {v:GASREGW@2022-06|usd2} a gallon. The government's pandemic payments had stopped. Added up, income after tax and inflation was {pch:DSPIC96@2021-10..2022-06|pct1a} lower in June 2022 than in October 2021.",
+      "Consumer sentiment fell to {v:UMCSENT@2022-06|num1}, lower than at any time in the financial crisis. Ask a family whether times were bad and the honest answer was yes. Ask an employer and it was no. The word recession was being used for two different things: a country that produces less, and a pay packet that buys less. In 2022 America had the second without the first."
+     ],
+     "quote": "Falling output and falling living standards usually come together. When they don't, people argue about a word.",
+     "chart": {
+      "title": "What people earned and how they felt",
+      "from": "2021-06",
+      "to": "2023-12",
+      "series": [
+       {
+        "id": "DSPIC96",
+        "name": "Income after tax and inflation, $ trillion a year",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       },
+       {
+        "id": "UMCSENT",
+        "name": "Consumer sentiment, index",
+        "fmt": "num1",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-06",
+        "label": "Sentiment hits bottom"
+       }
+      ],
+      "caption": "Both lines reach their low point in the same month, just before the headline about a recession. From there both climb, so the public began to feel better at about the time the word recession took over the news.",
+      "link": [
+       "#economy?s=consumer",
+       "Economy: consumer"
+      ]
+     }
+    },
+    {
+     "title": "The rule fails the other way too",
+     "body": [
+      "The dates that historians use come from a committee of economists at the National Bureau of Economic Research. It has never used the two-quarter rule. It looks at jobs, incomes, spending and production together, and it waits, often for many months. It never called a recession in 2022.",
+      "The case of 2001 shows why. That year is on the committee's list. In today's figures GDP changed by {v:A191RL1Q225SBEA@2001-01|spct1}, {v:A191RL1Q225SBEA@2001-04|spct1} and {v:A191RL1Q225SBEA@2001-07|spct1} in its first three quarters. There were never two falls in a row, yet {d:PAYEMS@2001-02..2001-12|mb1a} jobs disappeared between February and December. The rule of thumb would have missed a real recession, and in 2022 it announced one that wasn't there."
+     ],
+     "chart": {
+      "title": "A recession without two bad quarters in a row",
+      "from": "2000-01",
+      "to": "2002-12",
+      "series": [
+       {
+        "id": "A191RL1Q225SBEA",
+        "name": "Real GDP, % change at an annual rate",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "PAYEMS",
+        "name": "Jobs, millions",
+        "fmt": "num1",
+        "color": "var(--color-ok)",
+        "scale": 0.001,
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2001-04",
+        "label": "A rise in between"
+       }
+      ],
+      "caption": "The grey band is the recession as the committee dates it. Orange goes down, up and down again. Green tells you what was going on.",
+      "link": [
+       "#economy?s=growth",
+       "Economy: growth"
+      ]
+     }
+    },
+    {
+     "title": "Reading a first draft",
+     "body": [
+      "The first estimate of GDP comes out about a month after the quarter ends, when much of the data hasn't arrived and has to be guessed. Tax records, which are among the best evidence, come a year or more later. The bureau says so in every release. A tenth of a point is printed as if it were known, and later corrections are often much larger than that. For the spring of 2022 the figure went from a fall of 0.9% to a rise.",
+      "There is a fair argument on the other side. Decisions can't wait two years, and a rule that anybody can check is harder to bend than a committee. In 2022 many people suspected that the definition was being changed to suit the government. It hadn't been, but a rule that needs an explanation every time it goes wrong won't be trusted either.",
+      "The way out is to ask for more witnesses. A small minus sign in one table is weak evidence. A small minus sign, falling jobs and falling production together are strong evidence. In 2022 there was only the first, and in the end that one withdrew its statement."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Count the income as well as the spending",
+     "body": "A country's output can be added up from what is spent or from what is earned. The two should match and never quite do. A study of American data finds that the income side has followed the ups and downs of the economy better, and that the spending side tends to be revised towards it.",
+     "cite": "Nalewaik (2010), *The Income- and Expenditure-Side Estimates of U.S. Output Growth*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "What was known then is not what is known now",
+     "body": "Two economists collected the figures as they stood in each quarter since the 1960s, before later corrections. They used them to repeat well-known studies, and some of the results depended on which version of the data was used. Their archive is still kept up by the Philadelphia Fed.",
+     "cite": "Croushore and Stark (2003), *A Real-Time Data Set for Macroeconomists: Does the Data Vintage Matter?*, Review of Economics and Statistics."
+    },
+    {
+     "title": "Policy is made on first drafts",
+     "body": "A simple rule for setting interest rates gives quite different advice when it is fed the figures that officials had at the time and when it is fed the corrected ones. So a decision that looks foolish today may have been sensible on the numbers of the day.",
+     "cite": "Orphanides (2001), *Monetary Policy Rules Based on Real-Time Data*, American Economic Review."
+    }
+   ],
+   "sources": "Bureau of Economic Analysis (GDP, income after tax, trade; the estimates of July 28, August 25 and September 29, 2022 and the annual update of September 26, 2024), Bureau of Labor Statistics (jobs, unemployment, prices), University of Michigan (sentiment), EIA (gasoline), National Bureau of Economic Research (recession dates and how they are chosen). GDP figures in the text are today's unless it says otherwise, and they may be revised again."
   }
  ]
 }
