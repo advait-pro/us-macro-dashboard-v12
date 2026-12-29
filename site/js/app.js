@@ -23,6 +23,7 @@ import { dedemographics, destates } from './views/depages.js';
 import { defiscal } from './views/defiscal.js';
 import { detrade } from './views/detrade.js';
 import { derates } from './views/derates.js';
+import { demarkets } from './views/demarkets.js';
 import * as ukeconomy from './views/ukeconomy.js';
 import { uk_home, uk_markets, ukdemographics, ukregions, ukfiscal, ukexternal, ukrates, ukliquidity } from './views/ukpages.js';
 import * as ineconomy from './views/ineconomy.js';
@@ -47,7 +48,7 @@ const FLUID = new Set(['banking']); // trial of the smoother, more presented lay
 const PLACES = [['nav-us', 'US'], ['nav-uk', 'UK'], ['nav-de', 'Germany'], ['nav-in', 'India']]; // country menus
 const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, energyflows, sectormix, rates, liquidity, markets, worldtrade, external, banking, oilgas, overlay, guide, sources,
   'uk-home': uk_home, 'uk-economy': ukeconomy, 'uk-demographics': ukdemographics, 'uk-regions': ukregions, 'uk-fiscal': ukfiscal, 'uk-external': ukexternal, 'uk-markets': uk_markets, 'uk-rates': ukrates, 'uk-industries': ukindustries, 'uk-banking': ukbanking, 'uk-energyflows': ukenergy, 'uk-oilgas': ukoilgas, 'uk-liquidity': ukliquidity,
-  'de-economy': deeconomy, 'de-demographics': dedemographics, 'de-states': destates, 'de-fiscal': defiscal, 'de-external': detrade, 'de-rates': derates,
+  'de-economy': deeconomy, 'de-demographics': dedemographics, 'de-states': destates, 'de-fiscal': defiscal, 'de-external': detrade, 'de-markets': demarkets, 'de-rates': derates,
   'in-home': in_home, 'in-economy': ineconomy, 'in-demographics': indemographics, 'in-states': instates, 'in-fiscal': infiscal, 'in-external': inexternal, 'in-markets': in_markets, 'in-rates': inrates, 'in-industries': inindustries, 'in-banking': inbanking, 'in-energyflows': inenergy, 'in-oilgas': inoilgas, 'in-liquidity': inliquidity };
 const main = document.getElementById('main');
 

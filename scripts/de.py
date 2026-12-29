@@ -155,6 +155,23 @@ def f_rates():
     return out
 
 
+STOCKS = {'DAX': '^GDAXI', 'DAXPRICE': '^GDAXIP', 'MDAX': '^MDAXI', 'SDAX': '^SDAXI', 'TECDAX': '^TECDAX'}
+
+
+def f_stocks():
+    """Daily closes of the German share indexes (Yahoo Finance, unofficial). All but DAXPRICE count dividends as if they were reinvested."""
+    out = {}
+    for k, y in STOCKS.items():
+        try:
+            r = C.get_json(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(y)}?interval=1d&period1=946684800&period2={int(time.time())}', tries=2, timeout=40)['chart']['result'][0]
+            out[k] = {d: round(c, 2) for d, c, _ in C.daily_bars(r) if dt.date.fromisoformat(d).weekday() < 5}
+        except Exception as e:
+            FAILED.append(k)
+            print(f'FAILED stocks {k}: {str(e)[:100]}')
+    C.save_closes()
+    return out
+
+
 def bundesbank(key, start='2000-01-01'):
     rows = list(csv.reader(io.StringIO(C.http_get(f'{BUBA}{key}?format=csv&lang=en&startPeriod={start}', headers=PLAIN, timeout=90).decode('utf-8-sig'))))
     s = {}
@@ -431,7 +448,7 @@ def f_trade():
 
 
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')

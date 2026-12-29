@@ -291,7 +291,13 @@ def rates(at):
     return curve, {'generated': at, 'read': raw['at'], 'series': {k: [[x, round(v, 3)] for x, v in sorted(s.items())] for k, s in S.items()}}
 
 
+def stocks(at):
+    raw = json.load(open(os.path.join(SRC, 'stocks.json')))
+    return {'generated': at, 'series': {k: [[d, v] for d, v in sorted(s.items())] for k, s in raw['data'].items()}}
+
+
 if __name__ == '__main__':
+    C.write_json('de_stocks.json', stocks(C.now_utc().isoformat(timespec='minutes')))
     for n, v in zip(('de_curve.json', 'de_rates.json'), rates(C.now_utc().isoformat(timespec='minutes'))):
         C.write_json(n, v)
     for n, v in zip(('de_trade.json', 'de_trade_by.json'), trade(C.now_utc().isoformat(timespec='minutes'))):

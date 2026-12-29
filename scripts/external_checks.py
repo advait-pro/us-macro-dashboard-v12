@@ -911,6 +911,13 @@ def german_rates():
                 got[d] = N[a][d] + (N[a + 1][d] - N[a][d]) * (t - a) - r
         series('Germany', 'Breakeven inflation to 2033', sr['BE33'], got, 'worked out from the Bundesbank\'s yields for every whole year', 3, 0.05, n=60)
     yield breakeven
+
+    def dax():
+        def step(m):
+            ds = sorted(m)
+            return {b: (m[b] / m[a] - 1) * 100 for a, b in zip(ds, ds[1:])}
+        series('Germany', 'German shares without dividends, monthly average, change on the month before', step(months(dict(J('de_stocks.json')['series']['DAXPRICE']))), step(fred('SPASTT01DEM661N')), 'OECD via FRED (SPASTT01DEM661N)', 2, 1.5, n=24, note='the OECD follows a wider set of shares')
+    yield dax
     yield lambda: series('Germany', 'ECB deposit rate', sr['DEPOSIT'], fred('ECBDFR'), 'FRED (ECBDFR)', 2, 0.005, n=250)
     yield lambda: series('Germany', 'Overnight rate, €STR', sr['ESTR'], fred('ECBESTRVOLWGTTRMDMNRT'), 'FRED', 2, 0.005, n=250)
     yield lambda: series('Germany', 'Yield of the newest 10-year Bund, monthly average', months(Y['BUND10Q']), ecb('IRS/M.DE.L.L40.CI.0000.EUR.N.Z'), 'European Central Bank, long-term interest rates', 1, 0.1, n=36)

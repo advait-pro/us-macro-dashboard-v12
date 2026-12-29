@@ -427,7 +427,7 @@ export const uk_home = { async render(root) {
   root.append(...pageCards([[HREF('uk-economy'), 'Economy', 'Growth, industries, services, jobs, health, prices, energy, forecasts, homes, cars, consumers and business'], [HREF('uk-demographics'), 'Demographics', 'Population, age, income, education and jobs by nation and region'], [HREF('uk-regions'), 'Nations and regions', 'Taxes, spending and output in each'], [HREF('uk-fiscal'), 'Public finances and debt', 'Borrowing, the tax and spending mix, forecasts against outcomes, and debt'], [HREF('uk-external'), 'Balance of payments and trade', 'The current account and goods trade by partner and product']]));
 } };
 
-function giltFan(cv) {
+export function giltFan(cv) {
   const ix = cv.tenors.map((t, i) => [t, i]).filter(([t]) => t >= 1), by = new Map(); // the last full curve of each month
   cv.dates.forEach((d, i) => { const v = ix.map(([, k]) => cv.nominal[i][k]); if (v.every((x) => x != null)) by.set(d.slice(0, 7), v); });
   return [ix.map(([t]) => `${t}Y`), [...by.values()].slice(-121)];
