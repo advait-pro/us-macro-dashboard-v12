@@ -12317,6 +12317,448 @@
     }
    ],
    "sources": "Census Bureau (homes started, and young adults living with their parents, release of November 2011), Population Reference Bureau (numbers at home in 2007 and 2011), BLS (unemployment and employment), S&P Cotality Case-Shiller (house prices), Pew Research Center (2017), Freddie Mac (November 2024) and the Cato Institute (criticism of shortage estimates). Homes started are at a yearly rate, seasonally adjusted."
+  },
+  {
+   "kind": "case",
+   "id": "north-dakota-three-tests",
+   "tab": "states",
+   "kicker": "States",
+   "title": "North Dakota pumped the same oil at the same price, and still became less important",
+   "dek": "In a few years around 2010 a farm state of fewer than 700,000 people became America's second-largest oil producer, and its place in the national economy nearly doubled. Then it did something more useful. By accident it ran two clean experiments on what an oil boom is made of.",
+   "from": "1997-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "{pch:ND_GDP_SHARE@2005-01..2014-01|spct0}",
+     "label": "North Dakota's share of the American economy, 2005 to 2014"
+    },
+    {
+     "value": "{pch:ND_GDP_SHARE@2014-01..2016-01|spct0}",
+     "label": "the same share, 2014 to 2016, as the oil price collapsed"
+    },
+    {
+     "value": "{v:ND_GDP_SHARE@2022-01|pct2}",
+     "label": "its share in 2022, when oil was as dear as in 2014 (it was {v:ND_GDP_SHARE@2014-01|pct2} then)"
+    },
+    {
+     "value": "{pch:GDP@2014-01..2022-01|spct0}",
+     "label": "growth of the whole American economy in dollars, 2014 to 2022"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The smaller twin",
+     "body": [
+      "Split in two in 1889, the Dakotas stayed alike for a century: wheat, cattle, small towns and long winters. South Dakota had more people and the bigger economy. In 2005 it produced {v:SD_GDP_SHARE@2005-01|pct2} of everything made in America, and North Dakota {v:ND_GDP_SHARE@2005-01|pct2}.",
+      "The difference lay two miles down. The Bakken shale runs under the north-west of North Dakota and hardly reaches its neighbour. Geologists had known about the oil since the 1950s, and it would not flow. Once drillers learned to turn the drill sideways and crack the rock, it did."
+     ],
+     "chart": {
+      "title": "Two Dakotas, share of the American economy",
+      "from": "1997-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "ND_GDP_SHARE",
+        "name": "North Dakota, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "SD_GDP_SHARE",
+        "name": "South Dakota, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2014-01",
+        "label": "North Dakota peaks"
+       }
+      ],
+      "caption": "South Dakota is what a Dakota looks like without shale: a gentle line. Orange starts below it, shoots far above it, and in 2025 the two are side by side again.",
+      "link": [
+       "#states",
+       "States"
+      ]
+     }
+    },
+    {
+     "title": "Ten times the oil",
+     "body": [
+      "North Dakota pumped about 100,000 barrels a day in 2005 and more than a million in 2014. Only Texas produced more. Drilling a shale well takes crews, sand, water, pipe and trucks, so the money arrived even before the oil. Workers slept in camps and in cars.",
+      "The timing was perfect, because oil also became dear. A barrel cost {v:DCOILWTICO@2009-01|usd0} in January 2009 and {v:DCOILWTICO@2011-04|usd0} in April 2011. The state's share of the American economy went from {v:ND_GDP_SHARE@2009-01|pct2} to {v:ND_GDP_SHARE@2014-01|pct2} in five years. While both rose together, nobody could say how much was the barrels and how much was the price."
+     ],
+     "chart": {
+      "title": "North Dakota and the price of oil",
+      "from": "2005-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "ND_GDP_SHARE",
+        "name": "North Dakota, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DCOILWTICO",
+        "name": "US crude, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2014-06",
+        "label": "Oil starts to fall"
+       },
+       {
+        "at": "2022-06",
+        "label": "Oil back above $100"
+       }
+      ],
+      "caption": "Follow orange after each fall and rise of the blue line. It follows oil down after 2014. In 2022 oil comes all the way back, and orange doesn't.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: prices"
+      ]
+     }
+    },
+    {
+     "title": "The first test: same barrels, half the price",
+     "body": [
+      "From the summer of 2014 the price of oil fell from {v:DCOILWTICO@2014-06|usd0} to {v:DCOILWTICO@2016-02|usd0} in twenty months. North Dakota's output did not collapse. Wells already drilled are cheap to run, so the state pumped almost as much in 2016 as it had in 2014.",
+      "Its share of the national economy fell anyway, from {v:ND_GDP_SHARE@2014-01|pct2} to {v:ND_GDP_SHARE@2016-01|pct2}. Same rock, same wells, nearly the same barrels. What had gone was the price. It cut what each barrel was worth, and it removed the reason to drill the next well, which is what the crews, truckers and builders were paid for."
+     ],
+     "quote": "An oil state lives on barrels times price. It decides about the first and reads about the second."
+    },
+    {
+     "title": "The second test: same barrels, same price",
+     "body": [
+      "The next one is stranger. In 2022, after Russia invaded Ukraine, oil averaged about as much as in 2014. North Dakota was pumping about as much as in 2014 too. If the oil made the boom, the boom should have been back.",
+      "The state's share was {v:ND_GDP_SHARE@2022-01|pct2}, well below the {v:ND_GDP_SHARE@2014-01|pct2} of 2014. The reason isn't in North Dakota. The same barrels at the same price brought in about the same number of dollars, while the American economy, counted in dollars, had grown by {pch:GDP@2014-01..2022-01|pct0}. Part of that was real growth and part was inflation. A place that sells a fixed amount of something at a fixed price shrinks every year next to a country that grows, without anything going wrong."
+     ],
+     "chart": {
+      "title": "A state standing next to a growing country",
+      "from": "2005-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "ND_GDP_SHARE",
+        "name": "North Dakota, % of US GDP",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "GDP",
+        "name": "US economy, $ trillion a year",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 0.001,
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2014-01",
+        "label": "2014"
+       },
+       {
+        "at": "2022-01",
+        "label": "2022"
+       }
+      ],
+      "caption": "Compare the two marked years. North Dakota had about the same oil at about the same price in both. The blue line is what had changed.",
+      "link": [
+       "#economy?s=growth",
+       "Economy: growth"
+      ]
+     }
+    },
+    {
+     "title": "What was left behind",
+     "body": [
+      "It would be easy to call this a bust. It wasn't one. In 2025 North Dakota's share was {v:ND_GDP_SHARE@2025-01|pct2}, still {pch:ND_GDP_SHARE@2005-01..2025-01|pct0} above where it stood before the boom. South Dakota had reached the same {v:SD_GDP_SHARE@2025-01|pct2} with no shale at all. But it has more people to do it with, so North Dakota makes more for each person living there.",
+      "North Dakotans had also seen booms before. In 2010, early in this one, they voted by nearly two to one to lock up 30% of the state's oil taxes in a fund that nobody could touch until 2017. That is the best answer to the second test. Oil in the ground can only shrink next to a growing country. Money invested in that country grows along with it.",
+      "What can't be read off these charts is who gained. Many of the crews came from other states and went home again, and farmers who owned the land but not the rights to the oil got the trucks and not the cheques. A share of GDP counts what a place produces. It doesn't say who kept it."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Much of the money leaves the oilfield",
+     "body": "Following fracking across American counties, three economists find that each million dollars of new oil and gas brought about $66,000 in wages, $61,000 in royalties and 0.78 jobs to the county itself. For the wider region around it the effects were more than three times as large. A boom is felt well beyond the wells.",
+     "cite": "Feyrer, Mansur and Sacerdote (2017), *Geographic Dispersion of Economic Shocks: Evidence from the Fracking Revolution*, American Economic Review."
+    },
+    {
+     "title": "Oil doesn't have to kill the other jobs",
+     "body": "A common fear is that high oilfield wages drive out factories. In American oil and gas counties since the 1960s, booms raised wages and manufacturing as a whole grew, because many plants supply the oilfield or sell locally. Those that sell to the rest of the country did shrink during booms, but they were no less productive afterwards.",
+     "cite": "Allcott and Keniston (2018), *Dutch Disease or Agglomeration? The Local Economic Effects of Natural Resource Booms in Modern America*, Review of Economic Studies."
+    },
+    {
+     "title": "Easy money can cost a diploma",
+     "body": "Fracking raised the pay of men without much schooling. Two economists find that more teenage boys then dropped out of high school in the places where it happened. No output figure shows that cost, and it can last longer than the job.",
+     "cite": "Cascio and Narayan (2022), *Who Needs a Fracking Education? The Educational Response to Low-Skill-Biased Technological Change*, ILR Review."
+    }
+   ],
+   "sources": "Bureau of Economic Analysis (state and national GDP; shares calculated here), EIA (oil price; North Dakota's output by year), Census Bureau (population), North Dakota Legislative Council and state election results (the Legacy Fund, Measure 1 of 2010). State shares are yearly figures at the prices of each year. Oil prices are monthly averages of US crude; North Dakota's usually sells for somewhat less."
+  },
+  {
+   "kind": "case",
+   "id": "tantrum-2023",
+   "tab": "rates",
+   "kicker": "Rates",
+   "title": "The Fed stopped raising rates. The bond market carried on without it.",
+   "dek": "The last rise of the Federal Reserve's great campaign against inflation came in July 2023. Then the biggest jump in borrowing costs of that year began. By October 19 a ten-year loan to the American government cost almost 5% for the first time in sixteen years. The Fed had not moved. Inflation fears had hardly moved either. So what had?",
+   "from": "2022-01",
+   "to": "2024-12",
+   "stats": [
+    {
+     "value": "{d:DGS10@2023-07..2023-10|pp2}",
+     "label": "10-year Treasury yield, July to October 2023 (monthly averages)"
+    },
+    {
+     "value": "{d:T10YIE@2023-07..2023-10|pp2}",
+     "label": "expected inflation over ten years, the same months"
+    },
+    {
+     "value": "{d:THREEFYTP10@2023-07..2023-10|pp2}",
+     "label": "the extra pay for lending long, by a Fed model"
+    },
+    {
+     "value": "{max:MORTGAGE30US@2023-01..2023-12|pct2}",
+     "label": "30-year mortgage in {maxd:MORTGAGE30US@2023-01..2023-12}, the peak"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The hikes ended and the pain began",
+     "body": [
+      "From March 2022 to July 2023 the Fed raised its rate eleven times. For most of the last year of that climb the bond market shrugged. The 10-year Treasury yielded {v:DGS10@2022-10|pct2} in October 2022 and {v:DGS10@2023-07|pct2} in July 2023, although the Fed's own rate had gone from {v:FEDFUNDS@2022-10|pct2} to {v:FEDFUNDS@2023-07|pct2}.",
+      "Then the Fed stood still, and the 10-year took off: {v:DGS10@2023-08|pct2} in August, {v:DGS10@2023-09|pct2} in September, {v:DGS10@2023-10|pct2} in October. The 2-year, which follows what people expect the Fed to do next, rose only {d:DGS2@2023-07..2023-10|pp2a}. The long end was moving by itself."
+     ],
+     "chart": {
+      "title": "Fed funds, the 2-year and the 10-year Treasury yield",
+      "from": "2022-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct2",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "DGS2",
+        "name": "2-year Treasury",
+        "fmt": "pct2",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-07",
+        "label": "Last hike"
+       }
+      ],
+      "caption": "Look to the right of the last hike. Green is flat, red barely rises, and blue climbs towards both of them. A curve usually loses its inversion because short rates fall. This time long rates came up.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "The usual suspect had an alibi",
+     "body": [
+      "When long yields jump, the first guess is inflation: lenders want more because they expect their money to be worth less. That guess can be checked. Some Treasuries are protected against inflation and some are not, and the gap between them shows what the market expects.",
+      "The gap hardly moved, from {v:T10YIE@2023-07|pct2} to {v:T10YIE@2023-10|pct2}. Nearly all of the rise was in the *real* yield, what a lender earns after inflation. It went from {v:DFII10@2023-07|pct2} to {v:DFII10@2023-10|pct2}. Investors had not lost faith in the Fed. They wanted to be paid more for something else."
+     ],
+     "chart": {
+      "title": "The 10-year yield, taken apart",
+      "from": "2022-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "DFII10",
+        "name": "Real yield, 10-year",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "T10YIE",
+        "name": "Expected inflation, 10-year average",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-10",
+        "label": "Real yield peaks"
+       }
+      ],
+      "caption": "Add the two lines and you get the 10-year yield. Expected inflation is close to a flat line all through 2023. The real yield does the climbing.",
+      "link": [
+       "#rates?s=history",
+       "Rates: real yield and breakeven"
+      ]
+     }
+    },
+    {
+     "title": "What it costs to be patient",
+     "body": [
+      "There are two ways to lend for ten years. You can buy a ten-year bond, or you can lend for a few months at a time and keep renewing. The bond pays what people expect the short loans to pay on average, plus something for the risk of being locked in while the world changes. That something is the **term premium**. Nobody can see it. It has to be estimated.",
+      "For years it was close to nothing or below it. A Fed model puts it at {v:THREEFYTP10@2023-05|pp2} in May 2023, {v:THREEFYTP10@2023-07|pp2} in July and {v:THREEFYTP10@2023-10|pp2} in October. By that model it explains about half of the rise in the yield. Two Fed economists who averaged several models a year later put more weight on it still. They concluded that the premium was the main reason why yields rose."
+     ],
+     "quote": "A long interest rate is a forecast and a fee. Most of the arguing is about the forecast. In the autumn of 2023 the bigger news was the fee.",
+     "chart": {
+      "title": "The term premium on a 10-year Treasury",
+      "from": "2005-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "THREEFYTP10",
+        "name": "Term premium, percentage points (Fed model)",
+        "fmt": "pp2",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2013-09",
+        "label": "Taper tantrum"
+       },
+       {
+        "at": "2020-07",
+        "label": "Bond buying"
+       },
+       {
+        "at": "2023-10",
+        "label": "Autumn 2023"
+       }
+      ],
+      "caption": "Seen from far away the jump of 2023 is small. It mattered because it came so fast, and because it started from about zero after years in which the Fed had been the largest buyer in the market.",
+      "link": [
+       "#rates?s=history",
+       "Rates and credit"
+      ]
+     }
+    },
+    {
+     "title": "More to sell, one buyer fewer",
+     "body": [
+      "On July 31 the Treasury said it expected to borrow just over $1 trillion in three months, $274 billion more than it had thought in May. Two days later it said that its auctions of longer bonds would have to grow. In between, Fitch took away one of America's top credit ratings.",
+      "Meanwhile the largest holder of Treasuries was walking away. The Fed had been letting bonds run off since the summer of 2022, and its balance sheet shrank by {pch:WALCL@2023-07..2023-10|pct1a} in those three months alone. Federal debt grew from {v:GFDEBTN@2023-04|tm1} to {v:GFDEBTN@2023-10|tm1} in half a year. Somebody new had to hold the difference, and that somebody could ask for a better price. The economy was also growing at {v:A191RL1Q225SBEA@2023-07|pct1} a year that summer, which made it harder to believe that rates would soon fall."
+     ],
+     "chart": {
+      "title": "What the Treasury owed and what the Fed held",
+      "from": "2019-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "GFDEBTN",
+        "name": "Federal debt, $ trillion",
+        "fmt": "num1",
+        "color": "var(--color-bad)",
+        "scale": 1e-06
+       },
+       {
+        "id": "WALCL",
+        "name": "Fed balance sheet, $ trillion",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 1e-06,
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-06",
+        "label": "Fed starts to shrink"
+       }
+      ],
+      "caption": "From 2020 to early 2022 both lines rose together, so the Fed took in part of what the Treasury sold. After that they part company. The two axes are not the same size: debt is on the left, the Fed on the right.",
+      "link": [
+       "#fiscal?s=debt",
+       "Federal debt"
+      ]
+     }
+    },
+    {
+     "title": "It fell because it had risen",
+     "body": [
+      "Costly long loans do the work of a Fed hike. The average 30-year mortgage reached {v:MORTGAGE30US@2023-10|pct2} in October, and the S&P 500 ended that month {pch:SPX@2023-07..2023-10|pct1a} lower than in July. On November 1 the Fed left its rate alone and said that tighter *financial* conditions, not only credit, would weigh on the economy. If the bond market was doing the braking, the Fed didn't have to.",
+      "That same morning the Treasury said it would increase its long auctions more slowly. Soft figures on jobs and prices followed. By December the 10-year was back to {v:DGS10@2023-12|pct2}, and the hike that many had expected never came."
+     ],
+     "chart": {
+      "title": "A mortgage and the Fed",
+      "from": "2022-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "MORTGAGE30US",
+        "name": "30-year mortgage",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct2",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-10",
+        "label": "Mortgages peak"
+       },
+       {
+        "at": "2024-09",
+        "label": "First cut"
+       }
+      ],
+      "caption": "The mortgage rate rose and fell by a good deal while the Fed's rate was a straight line. Families feel the long rate, and the Fed only sets the short one.",
+      "link": [
+       "#economy?s=housing",
+       "Economy: housing"
+      ]
+     }
+    },
+    {
+     "title": "The hole in the story",
+     "body": [
+      "Blaming the supply of bonds is tidy, and it has a problem. The supply kept coming. Debt was {pch:GFDEBTN@2023-10..2024-07|pct0} larger by the summer of 2024 and the Fed was still shrinking, yet the 10-year yield fell to {v:DGS10@2024-09|pct2} that September. If more bonds always meant higher yields, that could not have happened.",
+      "People who stress supply have an answer. Markets react to surprises, and the surprise was in August. The amount matters too, only more slowly and mixed up with everything else. Those who stress expectations point to the way down, when the Fed's own economists give them more of the credit. Both sides rely on splitting one number into two parts that nobody can observe. What the episode does show is that the Fed's rate and the cost of money are not the same thing, and that the gap between them can move on its own."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "The extra pay for lending long moves a lot",
+     "body": "This is the model behind the third chart. It splits a long yield into expected short rates and a premium. Applied to 2004 and 2005, when long yields fell while the Fed was raising rates, it put much of the fall down to a shrinking premium. In 2023 the same machinery ran the other way.",
+     "cite": "Kim and Wright (2005), *An Arbitrage-Free Three-Factor Term Structure Model and the Recent Behavior of Long-Term Yields and Distant-Horizon Forward Rates*, Federal Reserve FEDS working paper 2005-33."
+    },
+    {
+     "title": "More long bonds usually mean dearer long money",
+     "body": "Over half a century of American data, yields on long bonds were higher when the government had more debt outstanding and more of it was long-term, for a given short rate. The link is an average over many years. It says little about any one quarter, which is why 2024 does not refute it.",
+     "cite": "Greenwood and Vayanos (2014), *Bond Supply and Excess Bond Returns*, Review of Financial Studies."
+    },
+    {
+     "title": "Up for one reason, down for another",
+     "body": "Looking back at the second half of 2023 with several models and surveys, two Fed economists find that the rise came mainly from the term premium. They name the shrinking of the Fed's holdings, larger Treasury sales and more uncertainty as the causes. On the way down, changing expectations probably mattered more.",
+     "cite": "Diercks and Asnani (2024), *The Treasury Tantrum of 2023*, FEDS Notes, Federal Reserve Board."
+    }
+   ],
+   "sources": "US Treasury and Federal Reserve (yields, the Fed's rate and balance sheet, the term premium of the Kim-Wright model), Federal Reserve Bank of St. Louis (expected inflation from inflation-protected bonds), Freddie Mac (mortgage rates), Bureau of Economic Analysis (growth), S&P Dow Jones Indices. Borrowing plans from the Treasury's statements of July 31, August 2 and November 1, 2023, and the Fed's words from its statement of November 1. Yields are monthly averages, so the daily peak of October 19 is higher than any figure here."
   }
  ]
 }
