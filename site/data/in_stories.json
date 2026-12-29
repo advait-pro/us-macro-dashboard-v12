@@ -529,8 +529,8 @@
    "id": "lockdown-2020",
    "tab": "in-economy",
    "kicker": "India · Economy",
-   "title": "India stopped the economy with four hours' notice",
-   "dek": "On the evening of 24 March 2020 the prime minister told nearly 1.4 billion people to stay at home from midnight. It was one of the strictest lockdowns in the world. In the three months that followed the economy was nearly a quarter smaller than a year before. The people who had the least to do with the figures walked home.",
+   "title": "India's economy came back. The missing months of wages did not",
+   "dek": "On the evening of 24 March 2020 nearly 1.4 billion people were told to stay at home from midnight. In the three months that followed the economy was nearly a quarter smaller than a year before. By the end of the year it was back at its old size, and a year later it appeared to be booming. All three statements are true, and together they hide most of what happened.",
    "from": "2019-01",
    "to": "2022-06",
    "stats": [
@@ -553,9 +553,9 @@
    ],
    "sections": [
     {
-     "title": "Midnight again",
+     "title": "Deciding in the dark",
      "body": [
-      "India had had about five hundred known cases. The government had watched Italy, looked at the number of its own hospital beds and decided not to wait. Narendra Modi spoke at eight in the evening, which regular viewers knew to be a bad sign. Trains stopped. Shops, factories and building sites closed.",
+      "India had about five hundred known cases. Northern Italy's hospitals had been overwhelmed that month, and India had far fewer beds for each person. Nobody knew how deadly the virus was or how long it would stay. The government chose to act early and everywhere at once, with four hours' notice.",
       "In April 2020 industrial output was {v:IIPY@2020-04|pct0a} lower than a year before. For April to June as a whole GDP was down {v:GDPY@2020-04|pct1a} and household spending {v:CONSY@2020-04|pct1a}. No other quarter in the records comes close."
      ],
      "chart": {
@@ -582,7 +582,7 @@
         "label": "Lockdown"
        }
       ],
-      "caption": "The leap a year later is mostly arithmetic. If you fall by a quarter and climb back, the climb looks like a boom.",
+      "caption": "The leap a year later is mostly arithmetic. After a fall of nearly a quarter, getting back to the start looks like a boom.",
       "link": [
        "#in-economy?s=growth",
        "India economy: growth"
@@ -590,18 +590,18 @@
      }
     },
     {
-     "title": "The long walk",
+     "title": "The people nobody had counted",
      "body": [
-      "Indian cities are built, cleaned and fed by people from somewhere else. Many are paid by the day and sleep where they work. When the work stopped, so did the wage and often the bed. There were no trains or buses. So they walked, in some cases hundreds of miles, carrying children. Some died on the road.",
-      "The statistics hardly noticed them. Nobody had known how many there were, because no form had asked."
+      "Indian cities are built, cleaned and fed by people from somewhere else. Many are paid by the day and live where they work, so when the work stopped they lost the wage and the bed together. At first there were no trains or buses. Very many set out to walk, some of them for hundreds of miles, with their children. Some died on the way.",
+      "From May special trains took about 6.3 million people home. In September the government told Parliament that it had kept no record of how many migrant workers had died, and later that 97 had died on the trains. The planning had missed these families partly because no survey showed how many there were or where. What a government can see decides whom it can protect."
      ],
-     "quote": "It is hard to stay at home when home is six hundred miles away."
+     "quote": "What a government can see decides whom it can protect."
     },
     {
-     "title": "A spade and a wage",
+     "title": "What was already there",
      "body": [
-      "When they got home there was one thing waiting. A law from 2005 promised a hundred days of paid work a year to every rural household that asks, mostly digging ponds and mending roads. Clever people had been calling it a waste of money for years.",
-      "In 2020-21 it paid for {v:JOBDAYS@2020-10|num1} billion days of work, {pch:JOBDAYS@2019-10..2020-10|pct0} more than the year before. No one had to design it, vote for it or find the applicants. It is a rare example of a government having the right thing in the cupboard."
+      "Back in the villages one thing was ready. A law of 2005 promised up to a hundred days of paid work a year to every rural household that asked. It had long been argued over. Its critics thought it costly and its projects poor, and its supporters thought it was insurance.",
+      "In 2020-21 it paid for {v:JOBDAYS@2020-10|num1} billion days of work, {pch:JOBDAYS@2019-10..2020-10|pct0} more than the year before. It could grow that fast because people chose it by turning up, and nobody had to find them first. The law was replaced in July 2026 by a new one that promises 125 days and asks the states for a larger share of the cost. Its supporters expect better works and its critics fear a fixed budget. The test of either law is a year like 2020."
      ],
      "chart": {
       "title": "The scheme that took the strain",
@@ -621,7 +621,7 @@
         "label": "Lockdown year"
        }
       ],
-      "caption": "It rises by almost half in one year. As work comes back it falls again, which is what a safety net is supposed to do.",
+      "caption": "Work rose by almost half in one year and fell back as other jobs returned, which is what insurance is meant to do.",
       "link": [
        "#in-demographics?s=rural",
        "India: rural jobs scheme"
@@ -629,10 +629,10 @@
      }
     },
     {
-     "title": "Two things that didn't fall",
+     "title": "What didn't fall",
      "body": [
-      "One was the price of food. With most of the economy shut you would expect everything to get cheaper. Food prices in April 2020 were {v:FOODY@2020-04|pct1} higher than a year before. The harvest was fine. Getting it past the roadblocks was the trouble.",
-      "The other was the telephone. Payments through UPI fell by about a third between February and April 2020 and then took off. By November they were {pch:UPIV@2020-02..2020-11|pct0} higher than in February. People who had resisted for years found that they did not much want to touch a banknote."
+      "With so much shut, prices might have been expected to drop. Food cost {v:FOODY@2020-04|pct1} more in April 2020 than a year before. The harvest had been good, but getting it to the shops was hard. For a family that spends half its money on food, that was a second loss on top of the first.",
+      "Something else changed for good. Payments by phone through UPI fell by about a third between February and April and then took off. By November they were {pch:UPIV@2020-02..2020-11|pct0} higher than in February. A habit that had been growing slowly was learned in a few months, because the reason to put it off had gone."
      ],
      "chart": {
       "title": "Payments by phone",
@@ -660,10 +660,11 @@
      }
     },
     {
-     "title": "Back, but later",
+     "title": "How a loss turns into a boom",
      "body": [
-      "By the last quarter of 2020 GDP was a little above its level of a year before. In April to June 2022 it was {pch:GDPR@2019-04..2022-04|pct0} higher than in the same months of 2019. Before the virus India would have expected that much in little more than a year.",
-      "Whether it was worth it is not a question that a chart can answer. The lockdown bought time, and the worst wave came a year later anyway. What the numbers do show is who paid. The economy got its output back. A day's wage that wasn't earned in April 2020 was not earned in May either."
+      "In April to June 2021 GDP grew by {v:GDPY@2021-04|pct1}, which looks like the fastest growth on record. It was measured from the worst quarter on record. Fall by a quarter and you must rise by a third to get back, so a large number after a fall says very little. The level says more. In April to June 2022 GDP was {pch:GDPR@2019-04..2022-04|pct0} above the same months of 2019. Before the virus India would have expected that in little more than a year.",
+      "Even the level leaves something out. The economy is measured as a flow, and a flow can return to its old speed. A day's wage not earned in April 2020 wasn't paid twice in May. It was made up from savings, from a loan or from meals, and none of those appears in GDP.",
+      "Was the lockdown worth it? It bought time, in a month when nobody could know what the time would be worth. The worst wave came a year later all the same. People who agree on every figure here still answer differently, because they give different weights to lives, to livelihoods and to what could have been known. One thing can be learned without settling it. The next emergency will be planned from the lists that exist on the day it begins."
      ]
     }
    ],
@@ -684,7 +685,7 @@
      "cite": "Imbert and Papp (2015), *Labor Market Effects of Social Programs: Evidence from India's Employment Guarantee*, American Economic Journal: Applied Economics."
     }
    ],
-   "sources": "GDP, household spending, industrial output and prices: Ministry of Statistics and Programme Implementation; UPI: Reserve Bank of India; days of work: Ministry of Rural Development, added up from its figures for each state and leaving out Telangana, which has none before 2020. A financial year runs from April to March. The account of the lockdown and of the migrants is from press reports and published studies."
+   "sources": "GDP, household spending, industrial output and prices: Ministry of Statistics and Programme Implementation; UPI: Reserve Bank of India; days of work: Ministry of Rural Development, added up from its figures for each state and leaving out Telangana, which has none before 2020. A financial year runs from April to March. The account of the lockdown and of the migrants is from press reports and published studies. The number of people carried by the special trains, and what Parliament was told in September 2020, are from press reports of the government's replies. The law of 2005 was replaced on 1 July 2026 by the VB-G RAM G Act."
   },
   {
    "kind": "case",
@@ -1211,8 +1212,8 @@
    "id": "kerala-wage",
    "tab": "in-states",
    "kicker": "India · States",
-   "title": "The same day's work pays more than twice as much in Kerala as in Bihar",
-   "dek": "In 2024-25 a man labouring on a building site in a Kerala village earned ₹{v:WAGE_KL@2024-10|num0} a day. In a village in Bihar he earned ₹{v:WAGE_BR@2024-10|num0}. It is one country with one currency and a railway. The puzzle is why everybody isn't on the train.",
+   "title": "Bihar's wages are catching up with Kerala's, and the gap in rupees has hardly moved",
+   "dek": "In 2024-25 a man labouring on a building site in a Kerala village earned ₹{v:WAGE_KL@2024-10|num0} a day. In a village in Bihar he earned ₹{v:WAGE_BR@2024-10|num0}. Ten years earlier the pay in Kerala had been three and a half times as much, and now it is less than two and a half. By one measure the two are converging quickly. By the one that matters to a man deciding whether to go, almost nothing has changed.",
    "from": "2011-04",
    "to": "2024-12",
    "stats": [
@@ -1235,10 +1236,10 @@
    ],
    "sections": [
     {
-     "title": "Two villages",
+     "title": "The same work",
      "body": [
-      "The Reserve Bank publishes what a labourer is paid for a day's work in the villages of each large state. The job hardly varies. It is carrying bricks. The pay does. In 2024-25 it was ₹{v:WAGE_KL@2024-10|num0} in Kerala, ₹{v:WAGE_TN@2024-10|num0} in Tamil Nadu, ₹{v:WAGE_BR@2024-10|num0} in Bihar and ₹{v:WAGE_MP@2024-10|num0} in Madhya Pradesh. Farm work shows the same pattern a little lower down.",
-      "Living in Kerala costs more, so the true gap is smaller than it looks. It is still large enough to be worth a long train ride."
+      "The Reserve Bank publishes what a labourer is paid for a day's work in the villages of each large state. The work is much the same everywhere and the pay is not. In 2024-25 it was ₹{v:WAGE_KL@2024-10|num0} in Kerala, ₹{v:WAGE_TN@2024-10|num0} in Tamil Nadu, ₹{v:WAGE_BR@2024-10|num0} in Bihar and ₹{v:WAGE_MP@2024-10|num0} in Madhya Pradesh.",
+      "Living in Kerala costs more, so the true gap is smaller than it looks. It is still large. If the same work can earn more than twice as much inside one country, with one currency and a railway, either something is stopping people or something is keeping them."
      ],
      "chart": {
       "title": "A day on a building site",
@@ -1271,7 +1272,7 @@
        }
       ],
       "notes": [],
-      "caption": "Kerala is in a class of its own. Bihar follows the national average at a respectful distance.",
+      "caption": "Every line rises. Bihar's has risen much faster in per cent, and the space between it and Kerala's is about as wide at the end as at the beginning.",
       "link": [
        "#in-states",
        "India: states"
@@ -1279,10 +1280,10 @@
      }
     },
     {
-     "title": "The gap that grew",
+     "title": "Two ways to measure a gap",
      "body": [
-      "Textbooks say that this shouldn't last. Workers go where the pay is, employers go where the workers are cheap, and the two ends meet somewhere in the middle. It happened between the American states and between the regions of Europe, though slowly.",
-      "In India it has gone the other way. In 2011-12 Karnataka produced ₹{v:INC_KA@2011-10|num0},000 a head and Bihar ₹{v:INC_BR@2011-10|num0},000. Thirteen years on, in the same prices, it was ₹{v:INC_KA@2024-10|num0},000 and ₹{v:INC_BR@2024-10|num0},000. Bihar had grown by {pch:INC_BR@2011-10..2024-10|pct0}, which many countries would be glad of. Karnataka, which has Bengaluru, had grown by {pch:INC_KA@2011-10..2024-10|pct0}."
+      "Between 2014-15 and 2024-25 the pay went up by {pch:WAGE_BR@2014-10..2024-10|pct0} in Bihar and {pch:WAGE_KL@2014-10..2024-10|pct0} in Kerala. That sounds like a gap closing. But ₹{v:WAGE_BR@2014-10|num0} is a small number to grow from. In rupees the difference was ₹561 a day in 2014-15 and ₹534 in 2024-25. A family can't spend a ratio. Prices have risen since, so the difference buys less than it did, but nobody has watched it disappear.",
+      "What people produce shows it more sharply. In 2011-12 output per person was ₹{v:INC_KA@2011-10|num0},000 in Karnataka and ₹{v:INC_BR@2011-10|num0},000 in Bihar. Thirteen years on, in the same prices, it was ₹{v:INC_KA@2024-10|num0},000 and ₹{v:INC_BR@2024-10|num0},000. Bihar had grown by {pch:INC_BR@2011-10..2024-10|pct0}, which is a real achievement. Karnataka had grown by {pch:INC_KA@2011-10..2024-10|pct0}."
      ],
      "chart": {
       "title": "Output per person, state by state",
@@ -1325,35 +1326,36 @@
        "#in-states",
        "India: states"
       ]
-     }
+     },
+     "quote": "A family can't spend a ratio."
     },
     {
-     "title": "The people who do go",
+     "title": "The people who go",
      "body": [
-      "Plenty of people move. The government's Economic Survey once counted railway tickets and put the number who cross a state border for work at close to nine million a year, which was more than anybody had supposed. Some researchers thought it was too many. A study backed by Kerala's planning board counted about 3.1 million workers from other states there, or a quarter of its workforce.",
-      "You can perhaps see them in the wages. Between 2014-15 and 2024-25 the building worker's pay went up by {pch:WAGE_BR@2014-10..2024-10|pct0} in Bihar and {pch:WAGE_KL@2014-10..2024-10|pct0} in Kerala. The second figure is less than prices rose. The gap was once well over three to one. The textbook is not entirely wrong. It is only in no hurry."
+      "Many do go. The government's Economic Survey once used railway tickets to estimate that close to nine million people a year cross a state border for work, though some researchers thought that too many. A study backed by Kerala's planning board counted about 3.1 million workers from other states, a quarter of the state's workforce.",
+      "They may be part of the reason that pay in Kerala has risen more slowly than prices, as building in the state also slowed. For Kerala's own labourers that is a loss, for its employers and house-buyers a gain, and for families in Bihar it is school fees and a better roof. A wage that evens out always does so in several households at once, and not all of them are pleased."
      ]
     },
     {
-     "title": "The people who don't",
+     "title": "What a village insures",
      "body": [
-      "Most men who could go don't, or go for a season and come home. Pay is only part of what a village provides. If the roof falls in or a child is ill, the money comes from relatives and people of the same caste, who will want the favour returned one day. It is an insurance company without an office. It is also hard to claim on from a thousand miles away.",
-      "The state doesn't travel well either. Subsidised grain, places at state colleges and state jobs have mostly been for people who belong to that state. The ration card was fixed in 2022, when the last state joined a scheme that lets it be used anywhere in the country. The rest still stops at the border."
-     ],
-     "quote": "A man in Bihar doesn't compare ₹{v:WAGE_BR@2024-10|num0} with ₹{v:WAGE_KL@2024-10|num0}. He compares a poor wage among people who know him with a better one among people who don't."
+      "Most men who could go don't, or go for a season and come home. Pay is only part of what a village provides. If the roof falls in or a child is ill, help comes from relatives and people of the same community, who will need help themselves one day. It works like insurance, and it is hard to keep up from a thousand miles away.",
+      "Public support doesn't travel easily either. Subsidised grain, places at state colleges and state jobs have mostly been for people who belong to that state. The ration card can now be used anywhere in the country, since the last state joined that scheme in 2022. Much of the rest still stops at the border. So staying isn't a failure to notice the higher wage. It is often a careful answer to a question that the wage tables don't ask."
+     ]
     },
     {
-     "title": "Whose problem it is",
+     "title": "Moving people or moving work",
      "body": [
-      "Kerala needs the workers, because its own young people have few children and many jobs in the Gulf. Bihar has {v:POP_BR@2024-10|num0} million people and not enough for them to do. On paper the two were made for each other. In practice one speaks Malayalam and the other speaks Hindi, and it takes about two days to get from one to the other.",
-      "The alternative is for the work to go to Bihar. That has been the plan for some time."
+      "Kerala has few children, an older population and many of its own young people working in the Gulf. Bihar has {v:POP_BR@2024-10|num0} million people and too little work for them. It can look as if the answer is simply for more people to take the train.",
+      "The other answer is for the work to come to Bihar, and here the ratio does matter. An employer looks at the wage and asks how much cheaper one place is than another. A worker looks at the difference and asks how much richer he would be. The first has been shrinking, and so has the case for moving a factory north to save on pay. Roads, power and schools will have to make the case instead.",
+      "Every debate about regions catching up runs into this. A poor place can grow faster than a rich one for years and still fall further behind in rupees. When somebody says that a gap is closing, ask which gap, and who is standing on each side of it."
      ]
     }
    ],
    "lessons": [
     {
      "title": "Insurance you can't take with you",
-     "body": "The authors ask why so few men leave Indian villages when city wages are so much higher. Their answer is the caste network that lends and gives in bad times. A family that sends a man away risks losing its place in it. Better insurance from elsewhere would let more people go.",
+     "body": "The authors ask why so few men leave Indian villages when city wages are so much higher. Their answer is the network of families of the same caste who lend and give in bad times. A family that sends a man away risks losing its place in it. Better insurance from elsewhere would let more people go.",
      "cite": "Munshi and Rosenzweig (2016), *Networks and Misallocation: Insurance, Migration, and the Rural-Urban Wage Gap*, American Economic Review."
     },
     {
@@ -1362,12 +1364,12 @@
      "cite": "Kone, Liu, Mattoo, Özden and Sharma (2018), *Internal Borders and Migration in India*, Journal of Economic Geography."
     },
     {
-     "title": "Thirty-five per cent less, and home for supper",
+     "title": "The cost of being away",
      "body": "Villagers who used to leave for the season were offered public work near home that paid 35% less than they could earn away. Many took it. The authors conclude that the main cost of going isn't the fare. It is the rough living and being away.",
      "cite": "Imbert and Papp (2020), *Costs and Benefits of Rural-Urban Migration: Evidence from India*, Journal of Development Economics."
     }
    ],
-   "sources": "Wages, population and output per person: Reserve Bank of India, Handbook of Statistics on Indian States. Years run from April to March and each is drawn at its middle. Wages are averages for men in villages and are not adjusted for the cost of living. Output per person is net state domestic product in 2011-12 prices. The number of people crossing state borders is from the Economic Survey of 2016-17, and the number in Kerala from a study sponsored by its State Planning Board, as reported in the press."
+   "sources": "Wages, population and output per person: Reserve Bank of India, Handbook of Statistics on Indian States. Years run from April to March and each is drawn at its middle. Wages are averages for men in villages and are not adjusted for the cost of living. Output per person is net state domestic product in 2011-12 prices. The number of people crossing state borders is from the Economic Survey of 2016-17, and the number in Kerala from a study sponsored by its State Planning Board, as reported in the press. The difference in rupees and the ratios are calculated here."
   },
   {
    "kind": "case",
@@ -2471,8 +2473,8 @@
    "id": "gold-loans-2026",
    "tab": "in-banking",
    "kicker": "India · Banking",
-   "title": "Indians borrowed against the family gold, and then the price fell",
-   "dek": "Between January 2024 and September 2026 what Indian banks had lent against gold jewellery went from ₹{v:GOLDLOAN@2024-01|num1} trillion to ₹{v:GOLDLOAN@2026-09|num1} trillion, nearly twice what is owed on every credit card in the country. While gold was going up this was safe for everybody. Since February 2026 it has gone down by {pch:GOLDRS@2026-02..2026-12|pct0a}.",
+   "title": "A gold loan is safe for the bank for exactly the reason it can be hard on the family",
+   "dek": "Between January 2024 and September 2026 what Indian banks had lent against gold jewellery went from ₹{v:GOLDLOAN@2024-01|num1} trillion to ₹{v:GOLDLOAN@2026-09|num1} trillion, nearly twice what is owed on every credit card in the country. Since February 2026 the price of gold has fallen by {pch:GOLDRS@2026-02..2026-12|pct0a}. Officials say that the banks are safe, and they are probably right. It is worth asking who holds the risk instead.",
    "from": "2020-01",
    "to": "2026-12",
    "stats": [
@@ -2495,17 +2497,17 @@
    ],
    "sections": [
     {
-     "title": "The bank in the cupboard",
+     "title": "The savings account that can be worn",
      "body": [
-      "Indian households are thought to own something like 25,000 to 30,000 tonnes of gold. Nobody has weighed it. It is at least three times what the American government keeps. A bride is given it, a widow lives on it, and in between it sits in a steel cupboard and earns nothing.",
-      "It can be borrowed against. You take a bangle to a branch, a man rubs it on a stone, and twenty minutes later you have the money. Nobody asks what you earn. For a farmer or a shopkeeper with no payslip it is the best loan there is. It used to be thought slightly shameful, and it was left to moneylenders and a few firms in Kerala."
+      "Indian households are thought to own something like 25,000 to 30,000 tonnes of gold, at least three times what the American government keeps. It is a store of savings, a gift at a wedding, and for many women the only property that is clearly their own.",
+      "It can also be borrowed against within the hour, without a payslip or a form about income. For a farmer before the harvest or a shopkeeper with no accounts, it may be the cheapest loan on offer. For a long time it came mostly from moneylenders and a few specialist companies. The arrival of the banks was, on the whole, good news for borrowers."
      ]
     },
     {
-     "title": "A very good pawnshop",
+     "title": "Two reasons to grow",
      "body": [
-      "Two things happened. In 2023 the Reserve Bank grew worried about banks lending to people on nothing but a promise, and made such loans more expensive. And gold went up. Ten grams cost ₹{v:GOLDRS@2024-01|num0},000 in January 2024 and ₹{v:GOLDRS@2026-02|num0},000 in February 2026. The same bangle would fetch a loan more than twice as large.",
-      "So people went back and borrowed more on it. Banks' gold loans passed ₹2 trillion in March 2025, ₹3 trillion that August, ₹4 trillion in January 2026 and ₹5 trillion in May. They had overtaken credit cards on the way. The Reserve Bank had written stricter rules by then, for April 2026. They also let people with small loans borrow up to 85% of the value, where the limit had been 75%."
+      "In 2023 the Reserve Bank became worried about loans made on nothing but a promise to repay, and made them more expensive for banks to give. Lenders looked for something with security. Then gold took off. Ten grams cost ₹{v:GOLDRS@2024-01|num0},000 in January 2024 and ₹{v:GOLDRS@2026-02|num0},000 in February 2026.",
+      "The same bangle would now support a loan more than twice as large, and gold loans overtook what was owed on credit cards in the summer of 2025. Look at what had changed and what hadn't. The borrowers' gold was worth more. Their incomes, which would have to repay the loan, had not doubled. A loan against a rising price grows for a reason that has nothing to do with whether it can be paid back."
      ],
      "chart": {
       "title": "Two ways to borrow",
@@ -2539,10 +2541,10 @@
      }
     },
     {
-     "title": "The trouble with 85 per cent",
+     "title": "The sum that turns",
      "body": [
-      "A loan against gold is safe as long as the gold is worth more than the loan. If you borrow 85 on a bangle worth 100, there are 15 in hand. In a year the interest has eaten most of that. Then it only takes a small fall.",
-      "It wasn't small. The price reached its peak at the end of January 2026 in dollars and in February on average in rupees. By December it was {pch:GOLDRS@2026-02..2026-12|pct0a} lower. Anybody who had borrowed the maximum in the spring, and paid nothing since, owed more than the thing was worth."
+      "New rules from April 2026 were stricter in many ways, and let small loans go up to 85% of the value of the gold, where the limit had been 75%. Suppose that a bangle is worth ₹100,000 and somebody borrows ₹85,000 on it at 10% a year, paying nothing until the end. After a year they owe ₹93,500. The cushion has shrunk from fifteen to six and a half before the price has moved at all.",
+      "The price did move. By December it was {pch:GOLDRS@2026-02..2026-12|pct0a} below its peak, so the bangle would fetch about ₹75,000. Those who borrowed earlier, when gold was cheaper, are still well covered. Those who borrowed the most, near the top, now owe more than the gold is worth. In a fall it is the newest loans that are in trouble, and in a boom most of the loans are new."
      ],
      "chart": {
       "title": "Ten grams of gold",
@@ -2570,19 +2572,19 @@
      }
     },
     {
-     "title": "December",
+     "title": "Safe for whom?",
      "body": [
-      "In December 2026 lenders were posting notices of auctions. The Reserve Bank said that these should be a last resort, and several were called off. The governor said that there was no danger to the system. He is probably right. In March only about one rupee in 800 of the banks' gold loans had gone bad, though that was before most of the fall. About some of the finance companies the Reserve Bank was less polite. It called their lending exuberant.",
-      "The strain is among the smallest borrowers. A credit bureau found that on loans of up to ₹100,000 the share a little behind with payments went from 1.2% in June to 1.9% in September. It is still a low number. It was the direction that people noticed."
-     ],
-     "quote": "The bank doesn't mind if gold falls. It has the bangle. It is the bangle's owner who has to explain it at home."
+      "The Reserve Bank's governor has said that there is no danger to the system. In March only about one rupee in 800 of the banks' gold loans had gone bad, although that was before most of the fall, and the Reserve Bank has been sharper about some of the finance companies. The bank holds the gold and can sell it. That is why it could lend without asking about income.",
+      "The family's position is the mirror image. If the loan isn't repaid, what goes is the thing they would have turned to in the next emergency. In December lenders were posting notices of auctions, and the Reserve Bank said that these should be a last resort. A credit bureau found that on loans of up to ₹100,000 the share a little behind with payments went from 1.2% in June to 1.9% in September. The number is small, and it is rising where people have least to spare."
+     ]
     },
     {
-     "title": "What a pawnshop is for",
+     "title": "What to count",
      "body": [
-      "It would be a pity if this ended with gold loans being stopped. They are cheaper than a moneylender and quicker than a bank, and a woman who has nothing else in her own name usually has some gold. Most people do pay, because they want it back.",
-      "But a loan that grows because the price of the pledge has grown isn't a sign that anybody can afford more. America found this out with houses. The difference is that an American who couldn't pay could walk away and leave the house behind. Few Indian families feel that way about their grandmother's wedding necklace, so they will pay, and go without something else."
-     ]
+      "None of this makes gold loans a mistake. They cost less than a moneylender, and most people repay because they want the piece back. If they became hard to get, many of those borrowers would pay more elsewhere.",
+      "But the usual measure of danger, the share of loans that go bad, was made to protect lenders. A family that sells its goats or takes a child out of school to save a wedding necklace appears in that figure as a good loan. American homeowners borrowed against rising house prices in much the same way before 2008, and there the losses came back to the banks. Here they may not, and that is a reason for looking harder. When a loan is almost certain to be repaid, the statistics stop telling us what it cost to repay it."
+     ],
+     "quote": "When a loan is almost certain to be repaid, the statistics stop telling us what it cost to repay it."
     }
    ],
    "lessons": [
@@ -2597,12 +2599,12 @@
      "cite": "Kiyotaki and Moore (1997), *Credit Cycles*, Journal of Political Economy."
     },
     {
-     "title": "They come back for the ring",
-     "body": "Two researchers went through the records of about a hundred pawnshops in Texas. People were more likely to pay when they had pawned something with sentimental value, compared with something else worth the same money. A lender in India could have told them, but he wouldn't have had the figures.",
+     "title": "People pay more to get back what matters",
+     "body": "Two researchers went through the records of about a hundred pawnshops in Texas. People were more likely to pay when they had pawned something with sentimental value, compared with something else worth the same money.",
      "cite": "Carter and Skiba (2012), *Pawnshops, Behavioral Economics, and Self-Regulation*, Review of Banking and Financial Law."
     }
    ],
-   "sources": "Bank loans: Reserve Bank of India, sectoral deployment of bank credit. This counts loans that banks report as made against gold jewellery. It leaves out finance companies and loans to farmers backed by gold, and with those the total is several times larger. The price of gold is calculated here from the dollar price in New York and the exchange rate. How much gold families own is an estimate of the World Gold Council. The arrears, the auctions and what officials said are from press reports of December 2026, and this story isn't over."
+   "sources": "Bank loans: Reserve Bank of India, sectoral deployment of bank credit. This counts loans that banks report as made against gold jewellery. It leaves out finance companies and loans to farmers backed by gold, and with those the total is several times larger. The price of gold is calculated here from the dollar price in New York and the exchange rate. How much gold families own is an estimate of the World Gold Council. The arrears, the auctions and what officials said are from press reports of December 2026, and this story isn't over. The bangle is an example, worked out here with a round interest rate of 10%."
   },
   {
    "kind": "case",
@@ -3127,8 +3129,8 @@
    "id": "options-losses",
    "tab": "in-markets",
    "kicker": "India · Market overview",
-   "title": "Nine out of ten lose, and there is a queue to get in",
-   "dek": "India has the busiest market in share options in the world. In the year to March 2026 nearly nine million people traded in them. The regulator went through their accounts and found that 87.7% had lost money, and this was the best result for years.",
+   "title": "Nearly nine in ten traders lost money on options, and the odds were no secret",
+   "dek": "India has the busiest market in share options in the world. In the year to March 2026 nearly nine million people traded in them. The regulator went through their accounts and found that 87.7% had lost money, and this was the best result for years. The figures are published, and traders are shown a warning. So why isn't knowing the odds enough?",
    "from": "2020-01",
    "to": "2026-11",
    "stats": [
@@ -3153,18 +3155,18 @@
     {
      "title": "What is for sale",
      "body": [
-      "An option is a bet with good manners. For a small sum you buy the right to gain if the Nifty goes above some level by a certain day. If it doesn't, you lose the small sum. Most of the time it doesn't.",
-      "It was invented to let people insure what they own. An option that lasts for three months can do that. But the Indian exchanges found that what people liked was one which ran out this week, and then one that ran out today. In 2024-25 about 70% of the trade in index options was in ones that expired the same day. Nobody insures a house until teatime."
+      "An option is the right to buy or sell something at a fixed price until a certain day. A fund that owns shares can use one as insurance against a fall. The insurance costs a small sum, and most of the time it isn't needed.",
+      "The same thing can be bought by somebody who has nothing to insure, as a small bet with a large prize. The shorter it lasts, the cheaper it is, and the more it depends on chance. In 2024-25 about 70% of the trade in index options was in ones that expired the same day. Insurance for an afternoon has some uses. It is hard to believe that so many people needed it."
      ]
     },
     {
-     "title": "The customers",
+     "title": "Who lost",
      "body": [
-      "They arrived with the pandemic and with telephones. There were 10.6 million of them in 2024-25. In the next year 43% were under thirty, and about three-quarters said that they earned less than ₹500,000 a year. Two-thirds lived outside the thirty largest cities.",
-      "In the three years to March 2024 93% of them lost. In 2024-25 individuals lost ₹1.1 trillion after costs, and the year after it was ₹0.9 trillion. The average was ₹117,000 a head, which for most of them is several months' pay. The young did worse than the old, and the poor worse than the rich."
+      "The customers came with the pandemic and with trading by phone. There were 10.6 million of them in 2024-25. In the next year 43% were under thirty, and about three-quarters said that they earned less than ₹500,000 a year. Two-thirds lived outside the thirty largest cities.",
+      "In the three years to March 2024, 93% of them lost. In 2025-26 individuals lost ₹0.9 trillion between them after costs. The average was ₹117,000, several months' pay for most of them, and the young and the poorer lost most often. Losing here is the ordinary result, and not a sign that somebody was foolish."
      ],
      "chart": {
-      "title": "The price of a flutter",
+      "title": "How dear options are",
       "from": "2020-01",
       "to": "2026-11",
       "series": [
@@ -3193,18 +3195,18 @@
      }
     },
     {
-     "title": "The house",
+     "title": "Where the money went",
      "body": [
-      "What somebody loses on an option somebody else has won. In 2025-26 dealing firms trading for themselves made about ₹440 billion before costs, and foreign funds ₹140 billion. Nearly all of it, 99%, was made by firms that use computers to trade. The individuals were using their thumbs.",
-      "In July 2025 the regulator accused an American firm, Jane Street, of pushing an index about on days when options ran out, and froze ₹48 billion. The firm says that it did nothing wrong and that this was ordinary trading. In December 2026 a tribunal told the regulator to hand over more of its evidence. It hasn't been decided."
-     ],
-     "quote": "It is the only casino in the world where the regulator publishes the odds every year, and business is good."
+      "In options, what one side gains the other loses, before costs. In 2025-26 dealing firms trading for themselves made about ₹440 billion and foreign funds ₹140 billion, before costs. Nearly all of it, 99%, was made by firms that use computers to trade. Add the two and they come to about two-thirds of what individuals lost. Much of the rest will have gone in brokers' fees, exchange charges and tax.",
+      "That changes the question. The average person here wasn't playing an even game badly. After costs it is a game with a minus sign, against opponents who are faster, and practice doesn't change the sign for the group. In July 2025 the regulator also accused an American firm, Jane Street, of moving an index on days when options ran out. The firm denies it, and the case hasn't been decided. Individuals were losing on ordinary days as well."
+     ]
     },
     {
      "title": "Making it dearer",
      "body": [
-      "The regulator doesn't want to forbid it. In November 2024 it raised the size of the smallest contract to at least twice what it had been, and allowed each exchange only one index with options that run out every week. The government raised the tax on selling them, in October 2024 and again in April 2026.",
-      "It worked, a bit. The number of people fell by 18% in a year. New ones stopped arriving so fast. But those who stayed went on as before, and the average loss went up. And the trade itself recovered. In April 2025 options worth ₹{v:OPTPAID@2025-04|num1} trillion changed hands. In November 2026 it was ₹{v:OPTPAID@2026-11|num1} trillion."
+      "The regulator has tried not to forbid it. In November 2024 it raised the size of the smallest contract to at least twice what it had been, and allowed each exchange only one index with weekly options. The government raised the tax on selling them, in October 2024 and again in April 2026. The number of people fell by 18% in a year.",
+      "Those who stayed lost more on average. A higher price keeps out the hesitant, and it also takes more from those who aren't put off. And the trade itself recovered. In April 2025 options worth ₹{v:OPTPAID@2025-04|num1} trillion changed hands. In November 2026 it was ₹{v:OPTPAID@2026-11|num1} trillion.",
+      "There are fair arguments on both sides. Adults are allowed to take risks with their own money, and a market with fewer traders is a worse place for those who really need insurance. Against that, few products lose money for nine customers in ten and are still sold as investing."
      ],
      "chart": {
       "title": "What was paid",
@@ -3232,11 +3234,13 @@
      }
     },
     {
-     "title": "Why they come back",
+     "title": "Why the warning doesn't work",
      "body": [
-      "Everybody knows the figures. They have to click past them to open an account. But one in eight did make money, and each of them has a telephone and has told people about it. The other seven have not mentioned it.",
-      "It also doesn't feel like losing. It feels like nearly winning, on a Tuesday, by a few points. More than four in ten of those who traded in 2024-25 weren't there the next year. The market has managed so far because there was always a new lot, and this is the first year for a long time in which there wasn't."
-     ]
+      "A figure of 88% describes a crowd. Each person who reads it is asking about one. About one in eight did make money, and they are the ones who talk about it. The losers mostly say nothing, so what a new trader hears from friends is a sample with the bad results taken out.",
+      "Losing also feels like almost winning. The index stopped a few points short, or moved an hour too late, and each time there is a lesson that would have worked. More than four in ten of those who traded in 2024-25 weren't there the next year. They had learned what the figure meant, at the full price.",
+      "The regulator has shown that publishing the odds is right, and also that it isn't enough. The odds can be printed on every screen. What can't be printed is the thing each person already believes, which is that they are the eighth."
+     ],
+     "quote": "What a new trader hears from friends is a sample with the bad results taken out."
     }
    ],
    "lessons": [
@@ -3251,12 +3255,12 @@
      "cite": "Barber, Lee, Liu and Odean (2014), *The Cross-Section of Speculator Skill: Evidence from Day Trading*, Journal of Financial Markets."
     },
     {
-     "title": "It is a lottery with charts",
-     "body": "In America the people who like cheap, jumpy shares are much the same people who buy lottery tickets, and they buy more of both when times are bad. The poorer ones put more of their money into it and lose more by it.",
+     "title": "Shares as lottery tickets",
+     "body": "In America the people who like cheap, jumpy shares are much the same people who buy lottery tickets, and they buy more of both when times are bad. Poorer investors put more of their money into them and lose more by it.",
      "cite": "Kumar (2009), *Who Gambles in the Stock Market?*, Journal of Finance."
     }
    ],
-   "sources": "Who traded, who lost and who won: Securities and Exchange Board of India, study of August 2026 on the two years to March 2026, and its earlier study of the three years to March 2024. Individuals' losses are after costs and others' gains before them. What was paid for options: SEBI Bulletin, both exchanges added up here; the monthly tables begin in April 2025. India VIX: National Stock Exchange, via Yahoo Finance, monthly averages. The case against Jane Street is from court reports up to December 2026."
+   "sources": "Who traded, who lost and who won: Securities and Exchange Board of India, study of August 2026 on the two years to March 2026, and its earlier study of the three years to March 2024. Individuals' losses are after costs and others' gains before them. What was paid for options: SEBI Bulletin, both exchanges added up here; the monthly tables begin in April 2025. India VIX: National Stock Exchange, via Yahoo Finance, monthly averages. The case against Jane Street is from court reports up to December 2026. The comparison of what firms gained with what individuals lost is a rough one made here, because the first is before costs and the second after."
   }
  ]
 }

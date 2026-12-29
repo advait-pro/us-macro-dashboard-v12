@@ -2312,8 +2312,8 @@
    "id": "london-pays",
    "tab": "uk-regions",
    "kicker": "UK · Nations and regions",
-   "title": "London complains about paying for everyone, and everyone complains about London",
-   "dek": "In 2024-25 London paid £{v:PAYS_LON@2024-10|num0} billion more in tax than was spent on it, which is about £5,400 for every Londoner. The South East paid in too. The other ten parts of the country took out. Both sides feel that they are being taken for a ride, and the odd thing is that both have figures to prove it.",
+   "title": "London pays in and most of Britain draws out. Part of that is an illusion",
+   "dek": "In 2024-25 London paid £{v:PAYS_LON@2024-10|num0} billion more in tax than was spent on it, about £5,400 for every Londoner. Nearly every other part of the country drew out. It is often read as a story about who works and who is carried. The same table, read carefully, tells a different one, about where the pay is and about a government that spends more than it raises.",
    "from": "1999-04",
    "to": "2025-03",
    "stats": [
@@ -2336,10 +2336,10 @@
    ],
    "sections": [
     {
-     "title": "A family account",
+     "title": "Where the tax is",
      "body": [
-      "A country with one government doesn't usually ask which of its parts is paying. The tax goes in and the hospitals come out. But the Office for National Statistics does work it out, once a year, and the result is read with great attention by people who already know what they think.",
-      "In 2024-25 London raised £{v:TAXHEAD_LON@2024-10|num1} thousand a head and the North East £{v:TAXHEAD_NE@2024-10|num1} thousand. That is less a matter of effort than of where the banks, the head offices and the highly paid have chosen to be."
+      "A country with one government doesn't usually ask which of its parts is paying. The Office for National Statistics works it out once a year. In 2024-25 London raised £{v:TAXHEAD_LON@2024-10|num1} thousand a head and the North East £{v:TAXHEAD_NE@2024-10|num1} thousand.",
+      "That is not a measure of effort. A nurse in Sunderland and a nurse in Croydon do the same work. Tax is counted where high salaries, large profits and dear houses are, and in Britain these are gathered in one corner more than in most rich countries. Some London firms also earn their money from customers all over the country."
      ],
      "chart": {
       "title": "What London puts in",
@@ -2375,7 +2375,7 @@
         "label": "Pandemic"
        }
       ],
-      "caption": "Above zero a region pays in, below it draws out. London's surplus vanished for a year after the banking crisis, and again in the pandemic, and is now larger than ever.",
+      "caption": "Above zero a region pays in, below it draws out. All the lines fall together after the banking crisis and in the pandemic, because the whole country was borrowing.",
       "link": [
        "#uk-regions?s=finances",
        "UK nations and regions: public finances"
@@ -2383,17 +2383,18 @@
      }
     },
     {
-     "title": "London's side",
+     "title": "Take out the deficit",
      "body": [
-      "It was not always like this. In 1999-2000 London and the South East put in about £14 billion each. For a year after the crash neither put in anything at all. Since then London has left everybody behind, the South East included, and by 2024-25 its surplus was three times theirs.",
-      "Without it the government would have had to borrow a third more than it did. A mayor of London has only to mention this to be unpopular everywhere north of Watford."
-     ]
+      "There is a second thing in the table that is easily missed. In 2024-25 the whole United Kingdom spent £{v:PAYS_UK@2024-10|num0a} billion more than it raised in tax. The government borrowed the rest. That borrowing has to be put somewhere, and it is shared among the regions.",
+      "Per person it comes to £{v:TAXHEAD_UK@2024-10|num1} thousand of tax against £{v:SPENDHEAD_UK@2024-10|num1} thousand of spending. So a region can draw out more than £2,000 a head and be exactly average. When it is said that only two of the twelve parts of the country pay their way, some of that is about the regions, and some is about a country that wasn't paying its way as a whole. In 1999-2000 the country as a whole raised £{v:PAYS_UK@1999-10|num0} billion more than it spent. London's surplus that year was £{v:PAYS_LON@1999-10|num0} billion and the South East's £{v:PAYS_SE@1999-10|num0} billion."
+     ],
+     "quote": "A region can draw out more than £2,000 a head and be exactly average."
     },
     {
-     "title": "The other side",
+     "title": "What is spent",
      "body": [
-      "Now look at what is spent. The East Midlands got £{v:SPENDHEAD_EM@2024-10|num1} thousand a head. London got £{v:SPENDHEAD_LON@2024-10|num1} thousand, about the same as Scotland and Northern Ireland and more than anywhere else in England. It is the richest place in the country and is also among the most generously looked after.",
-      "There are reasons. Things cost more there, London has more poor people than is generally supposed, and somebody has to pay for the Underground. But from Nottingham it doesn't look like a sacrifice. It looks like a rich relation who picks up the bill and has ordered the lobster."
+      "The other half is spending. In 2024-25 it was £{v:SPENDHEAD_EM@2024-10|num1} thousand a head in the East Midlands and £{v:SPENDHEAD_LON@2024-10|num1} thousand in London, the highest in England and about the same as in Scotland. So people in Nottingham can fairly ask why the richest place also gets more.",
+      "Londoners have an answer, and it's fair too. Wages and rents make every service dearer there, many Londoners are poor, and millions of people who live elsewhere use its trains and hospitals. Both can be right, because one is asking about the total and the other about the reasons. Between those two places, though, the gap in tax is more than three times as wide as the gap in spending. Most of the difference between London and the rest lies in what is earned."
      ],
      "chart": {
       "title": "What is spent on each person",
@@ -2439,18 +2440,18 @@
      }
     },
     {
-     "title": "The formula",
+     "title": "Who decides",
      "body": [
-      "Scotland, Wales and Northern Ireland have an arrangement of their own. In the late 1970s a Treasury minister called Joel Barnett needed a quick way of settling a quarrel in the cabinet. His formula gives the three nations a share by population of any increase in England. It was a stopgap. It is still there, and they started out with more, so they have more. Barnett said before he died that it had become an embarrassment.",
-      "England has no formula at all. What each region gets is the sum of a thousand separate decisions, none of which was about the region."
-     ],
-     "quote": "London thinks that it is a cash machine. The rest of the country thinks that it is the bank."
+      "Scotland, Wales and Northern Ireland have a formula. Devised in the late 1970s by a Treasury minister, Joel Barnett, it gives them a share by population of any increase in England. It was meant to be temporary. The three nations have higher spending a head partly because they started with it, and partly because they have needs, such as distance or poor health, that a formula by population ignores.",
+      "The English regions have no formula. What each gets is the sum of many separate decisions about hospitals, railways and pensions, few of which were about the region. That makes it hard to say that anybody chose the result, and just as hard to change it."
+     ]
     },
     {
-     "title": "Would it help to stop?",
+     "title": "The wrong quarrel",
      "body": [
-      "If London kept its money it would have a very comfortable time, and the North West would lose £{v:PAYS_NW@2024-10|num0a} billion a year. Nobody proposes that. The better question is why the gap has to be filled every year for ever. Most of what is sent north is pensions, benefits and health care. They keep people going. They don't change what the place can earn.",
-      "Most rich countries in Europe have a smaller gap to begin with. Germany has five or six cities that could pass for a capital. Britain has one, and an argument."
+      "Most of what goes from richer places to poorer ones is pensions, benefits and health care. It goes to people because of their age or need and not because of their address, as it would in any country with one state pension. Without it, life in many towns would be much harder. It also isn't designed to change what those towns can earn.",
+      "Researchers who have looked for what would change that point to poor transport in the big cities outside London, too few people trained in science and engineering, and research money that goes where research already is. Those are slow and expensive to put right, and some earlier attempts have disappointed.",
+      "London would gain as well. A country with several places that can pay in depends less on the fortunes of one, and in 2009-10, after the banking crisis, London's surplus vanished altogether. The question that both sides usually ask is who is paying for whom. The more useful one is why there are so few places that can."
      ]
     }
    ],
@@ -2461,17 +2462,17 @@
      "cite": "McCann (2020), *Perceptions of Regional Inequality and the Geography of Discontent: Insights from the UK*, Regional Studies."
     },
     {
-     "title": "What is missing isn't what people say",
+     "title": "What holds the other regions back",
      "body": "Three authors went looking for what holds the other regions back. They found little sign that it is a lack of graduates or of people willing to move. They point to poor transport in the big cities outside London, too few people trained in science and engineering, and research money that goes where research already is.",
      "cite": "Stansbury, Turner and Balls (2023), *Tackling the UK's Regional Economic Inequality: Binding Constraints and Avenues for Policy Intervention*, Contemporary Social Science."
     },
     {
-     "title": "Moving the civil servants",
+     "title": "What moving civil servants does",
      "body": "Governments like to send offices to poorer places. This study of English districts finds that public jobs there neither create private ones nor push them out, in total. They change the mixture: more shops and builders, and fewer firms that sell to the rest of the world.",
      "cite": "Faggio and Overman (2014), *The Effect of Public Sector Employment on Local Labour Markets*, Journal of Urban Economics."
     }
    ],
-   "sources": "Office for National Statistics, country and regional public sector finances, by financial year. Money per person is calculated here with its population estimates. Tax is counted where the person or firm that pays it is, and spending where the people are who benefit from it, which for things like defence means dividing by population. Oil and gas revenue is given to regions by where the fields lie. The comparison of borrowing with London's surplus is a sum and not a forecast."
+   "sources": "Office for National Statistics, country and regional public sector finances, by financial year. Money per person is calculated here with its population estimates. Tax is counted where the person or firm that pays it is, and spending where the people are who benefit from it, which for things like defence means dividing by population. Oil and gas revenue is given to regions by where the fields lie. The comparison of borrowing with London's surplus is a sum and not a forecast. The national figures per person are calculated here in the same way."
   },
   {
    "kind": "case",
@@ -2818,8 +2819,8 @@
    "id": "life-stopped-growing",
    "tab": "uk-demographics",
    "kicker": "UK · Demographics",
-   "title": "People in Britain had been living longer every year, and then they weren't",
-   "dek": "For a hundred years it was one of those things that could be relied on. Each lot of babies would live longer than the last. Around 2011 it stopped. In the North East of England a boy born in 2021 to 2023 can expect {v:LIFEM_NE@2022-07|num1} years. One born eleven years earlier could expect {v:LIFEM_NE@2011-07|num1}. Nobody announced it, and for some time nobody noticed.",
+   "title": "Lives in Britain had been getting longer every year. Around 2011 that nearly stopped",
+   "dek": "For most of a century each generation of babies could expect to live longer than the last. In the North East of England a boy born in 2021 to 2023 can expect {v:LIFEM_NE@2022-07|num1} years. One born eleven years earlier could expect {v:LIFEM_NE@2011-07|num1}. Nothing visibly happened to cause it. A slow improvement had ended, and an improvement that ends is one of the hardest losses to notice.",
    "from": "2002-01",
    "to": "2022-12",
    "stats": [
@@ -2842,10 +2843,10 @@
    ],
    "sections": [
     {
-     "title": "Four months a year",
+     "title": "What the number means",
      "body": [
-      "Life expectancy isn't a forecast. It is what would happen to a baby if every year of its life were like this one. That makes it a good measure of how a country is doing now, and a poor thing to plan a birthday around.",
-      "At the start of this century it was going up by about four months every year for men. In the North East it went from {v:LIFEM_NE@2002-07|num1} years in 2001 to 2003 to {v:LIFEM_NE@2011-07|num1} in 2010 to 2012, and in London from {v:LIFEM_LON@2002-07|num1} to {v:LIFEM_LON@2011-07|num1}. People were smoking less and were given pills for their hearts. It went on for so long that it was taken for a law of nature."
+      "Life expectancy isn't a forecast for any one child. It is the average age that people would reach if every year of their lives had the death rates of this one. That makes it a measure of how a country is doing now.",
+      "At the start of this century it was going up by about four months every year for men. In the North East it went from {v:LIFEM_NE@2002-07|num1} years in 2001 to 2003 to {v:LIFEM_NE@2011-07|num1} in 2010 to 2012, and in London from {v:LIFEM_LON@2002-07|num1} to {v:LIFEM_LON@2011-07|num1}. Fewer people smoked, and heart disease was being treated better. It had gone on so long that it was built into forecasts, pensions and people's plans."
      ],
      "chart": {
       "title": "Men's lives",
@@ -2897,8 +2898,8 @@
     {
      "title": "The bend",
      "body": [
-      "In the seven years after 2010 to 2012 the North East's men gained {d:LIFEM_NE@2011-07..2018-07|num1} years, which is about two weeks a year. Women there had been doing no better: {d:LIFEF_NE@2002-07..2011-07|num1} years gained up to 2010 to 2012, and {d:LIFEF_NE@2011-07..2018-07|num1} after it. Even in the South East, which is rich and has good hospitals, it slowed to a crawl.",
-      "The first idea was that we had reached the limit. This would have been a comfort, but people in Switzerland and Japan were already living longer and went on getting older. Then it was the flu, since the winter of 2014 to 2015 had been a bad one. But a bad winter ends."
+      "In the seven years after 2010 to 2012 men in the North East gained {d:LIFEM_NE@2011-07..2018-07|num1} years, which is about two weeks a year. At the old pace they would have gained more than two years. Women there had gained {d:LIFEF_NE@2002-07..2011-07|num1} years up to 2010 to 2012 and gained {d:LIFEF_NE@2011-07..2018-07|num1} after it. Even in the South East, among the richest regions, progress slowed to a crawl. All of this was before the pandemic.",
+      "Could it be a natural limit? People in Japan and Switzerland were already living longer and went on improving. Was it influenza? The winter of 2014 to 2015 was a bad one, but a bad winter ends and the bend didn't."
      ],
      "chart": {
       "title": "Women's lives",
@@ -2948,18 +2949,18 @@
      }
     },
     {
-     "title": "Whose fault",
+     "title": "Two explanations",
      "body": [
-      "It started just after the government began to cut spending in 2010, on councils and on care for the old, and many people think that this is the answer. There is a good deal of evidence that places which were cut harder did worse. It is not a proof. Places which were cut harder were also poorer and iller to begin with.",
-      "The other answer is hearts. Deaths from heart disease and strokes had been falling quickly for decades, and they began to fall slowly. This happened in most of Europe at about the same time, in countries that had cut spending and in some that hadn't. But it was worse in Britain than nearly anywhere. Most likely it was both, and the argument is about how much of each."
-     ],
-     "quote": "A hundred years of progress stopped, and the first people to do well out of it were the pension funds."
+      "One is that spending was cut. From 2010 the government reduced the money for councils and for the care of old people, as part of closing a very large deficit. Most studies find that places cut harder did worse. But those places were also poorer and in worse health to begin with, so the two are hard to separate, and the researchers who reviewed the evidence say so.",
+      "The other is the heart. Deaths from heart disease and strokes had been falling quickly for decades, and then fell slowly. That happened across much of Europe at the same time, in countries that had cut spending and in some that hadn't. It may be that the easiest gains had been made, and that obesity and diabetes were pushing the other way.",
+      "Each explanation has something it can't explain. Cuts in Britain can't account for a slowdown in countries without them. A slowdown shared by Europe can't account for Britain's being among the worst. The likeliest reading is that both were at work, and the argument is about how much."
+     ]
     },
     {
-     "title": "London",
+     "title": "Where you live",
      "body": [
-      "In 2001 to 2003 a boy in London could expect to live {v:LIFEGAP@2002-07|num1} years longer than one in the North East. Twenty years later it is {v:LIFEGAP@2022-07|num1}. London has got richer. People who move there to work are mostly healthy, and people who are ill mostly don't move to London.",
-      "The pandemic hit London first and hard. In 2020 to 2022 its men were down to {v:LIFEM_LON@2021-07|num1}, from {v:LIFEM_LON@2018-07|num1} before. A year later they had got back more than half of it. The North East had lost less, and got back less."
+      "In 2001 to 2003 a boy in London could expect to live {v:LIFEGAP@2002-07|num1} years longer than one in the North East. Twenty years later it was {v:LIFEGAP@2022-07|num1}. Some of that is London's growing wealth. Some is who moves, because people who go there to work are mostly healthy.",
+      "Regions hide wider gaps than they show. In England in 2022 to 2024 a boy born in the poorest areas could expect about ten years less than one born in the richest, and those areas are found in every region, London included. When the average stopped rising, that gap was no longer being hidden by everybody's doing better at once."
      ],
      "chart": {
       "title": "London's lead",
@@ -2983,7 +2984,7 @@
         "label": "Pandemic"
        }
       ],
-      "caption": "It grew while everybody was gaining, and went on growing when hardly anybody was. The pandemic took a piece out of it, and it was soon back.",
+      "caption": "It grew while everybody was gaining, and went on growing when hardly anybody was. The pandemic hit London's men first and hardest, and the lead was soon back.",
       "link": [
        "#uk-demographics?s=population",
        "UK demographics: population"
@@ -2991,16 +2992,18 @@
      }
     },
     {
-     "title": "The cheap side of it",
+     "title": "The loss that leaves no mark",
      "body": [
-      "There are people whose job is to be pleased about this. A pension costs less if it is paid for fewer years. Company pension schemes went through their sums again and found that they were richer. The state pension age had been going to rise to 68 in the late 2030s, according to a plan of 2017. In 2023 the government put off deciding, and one of the reasons it gave was that lives were no longer getting longer as they had been.",
-      "The newest figures for the whole country are for 2022 to 2024. Women have more or less got back to where they were before the pandemic, and men haven't quite. That is a recovery, back to a line that was already flat."
-     ]
+      "Pension funds and the Treasury had to do their sums again, since pensions paid for fewer years cost less. In 2023 the government put off a decision on raising the state pension age to 68, and one reason it gave was that lives were no longer getting longer as expected.",
+      "The newest figures for the whole country, for 2022 to 2024, show women back at their level of before the pandemic and men slightly below it. That is a recovery to a line that was already almost flat.",
+      "A disaster has a date, and people ask who was responsible. An improvement that fails to arrive has neither. No family can know that it lost the two years that the old trend had promised. They exist only as the distance between a line that was drawn and a line that might have been, and somebody has to go to the trouble of drawing the second one."
+     ],
+     "quote": "An improvement that ends is one of the hardest losses to notice."
     }
    ],
    "lessons": [
     {
-     "title": "It was worse here",
+     "title": "Britain slowed more than most",
      "body": "The authors compared England and Wales with 22 other rich countries. Improvement slowed in many of them after 2011, but more in England and Wales than in most. Several countries where people live longer still went on improving, so it wasn't a natural limit.",
      "cite": "Leon, Jdanov and Shkolnikov (2019), *Trends in Life Expectancy and Age-Specific Mortality in England and Wales, 1970–2016, in Comparison with a Set of 22 High-Income Countries*, Lancet Public Health."
     },
@@ -3015,7 +3018,7 @@
      "cite": "Broadbent, Walsh, Katikireddi, Gallagher, Dundas and McCartney (2024), *Is Austerity Responsible for the Stalled Mortality Trends Across Many High-Income Countries? A Systematic Review*, International Journal of Social Determinants of Health and Health Services."
     }
    ],
-   "sources": "Life expectancy at birth: Office for National Statistics, averages of three years, drawn at the middle one. This table covers Great Britain by region and ends in 2021 to 2023. The remarks about 2022 to 2024 are from its newer bulletin for the whole country. London's lead is calculated here."
+   "sources": "Life expectancy at birth: Office for National Statistics, averages of three years, drawn at the middle one. This table covers Great Britain by region and ends in 2021 to 2023. The remarks about 2022 to 2024 are from its newer bulletin for the whole country. London's lead is calculated here. The gap between the poorest and the richest areas of England is the Office for National Statistics' figure for men in 2022 to 2024. What the old pace would have given is calculated here from the nine years to 2010 to 2012."
   },
   {
    "kind": "case",

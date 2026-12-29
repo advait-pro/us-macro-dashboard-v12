@@ -536,7 +536,7 @@ def fetch(hits):
 def watch(minutes):
     start = C.now_utc()
     stop, last, cal, read = start + dt.timedelta(minutes=minutes), start - dt.timedelta(minutes=30), None, start
-    full = None
+    full, got = None, set()
     while C.now_utc() < stop:
         now = C.now_utc()
         if cal is None or now - read > dt.timedelta(hours=8):
@@ -546,7 +546,7 @@ def watch(minutes):
         if work(now.date()) and now.hour == 23 and now.minute >= 30 and full != now.date():
             full = now.date()
             print('starting the full update', sh('gh', 'workflow', 'run', 'full-update.yml', '--ref', 'main').returncode, flush=True)
-        hits = due(cal, last, now)
+        hits = [h for h in due(cal, last, now) if h[:2] not in got]
         last = now
         if hits:
             print(f'{now:%H:%M} UTC:', '; '.join(f'{n} (+{m} min)' for n, _, m, _ in hits), flush=True)
@@ -559,6 +559,8 @@ def watch(minutes):
                 print('  new figures in', ', '.join(files) or 'nothing yet', flush=True)
                 if files:
                     publish(files, hits)
+                    # futures trade almost round the clock: the first look after the close is the news, and later ones are only new prices
+                    got |= {h[:2] for h in hits if h[3].startswith('futures')}
             except Exception as e:  # one failed look must not end the watch: the next try is minutes away
                 print(f'  ::warning::{type(e).__name__}: {str(e)[:200]}', flush=True)
             clean()
