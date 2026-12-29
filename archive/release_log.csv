@@ -38,3 +38,5 @@ saved,release,released,minutes_after,files,series
 2026-12-28T23:14Z,"Futures curves for oil and gas",2026-12-28T23:00Z,14,futures-brent.json futures-ng.json futures-wti.json markets.json,brent copper crude dxy gold natgas silver
 2026-12-28T23:27Z,"Futures curves for oil and gas",2026-12-28T23:00Z,28,futures-brent.json futures-ng.json futures-wti.json markets.json,brent copper crude dxy gold natgas silver
 2026-12-28T23:47Z,"Futures curves for oil and gas",2026-12-28T23:00Z,47,futures-brent.json futures-ng.json futures-wti.json markets.json,brent copper crude gold natgas silver
+2026-12-29T00:19Z,"Bank loans and deposits",2026-12-28T21:15Z,184,banking.json,
+2026-12-29T00:19Z,"Treasury yields",2026-12-28T21:15Z,184,banking.json,
