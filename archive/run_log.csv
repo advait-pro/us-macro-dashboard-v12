@@ -18999,3 +18999,13 @@ time,kind,name,status,note
 2026-12-29T09:10:26+00:00,India,in.json,partial,"265 series; refreshed markets, releases, oecd, newprices, rbi, policy, homes, industry, auctions, cga, cag, jobs, national, bulletins, vehicles, nbfc, external; failed: KL"
 2026-12-29T09:10:33+00:00,Timetable,releases.json,ok,"90 releases; 56 from official calendars; no date yet: Existing home sales, Consumer sentiment, Factory survey: Dallas"
 2026-12-29T09:12:43+00:00,Checks,external_checks,ok,"  [ok     ] Checks    external_checks        506 compared, 0 outside tolerance, 0 not run"
+2026-12-29T12:32:43+00:00,UK,series,ok,164 downloaded
+2026-12-29T12:32:43+00:00,UK,curve,ok,
+2026-12-29T12:32:44+00:00,UK,files,ok,160 series
+2026-12-29T12:32:51+00:00,UK,banking,ok,64 of 64 series
+2026-12-29T12:33:05+00:00,UK,oilgas,ok,
+2026-12-29T12:33:05+00:00,UK,oil and gas,ok,45 series to 2026-10-01
+2026-12-29T12:33:06+00:00,UK,wealth,ok,
+2026-12-29T12:33:11+00:00,UK,energyflows,ok,
+2026-12-29T12:33:30+00:00,UK,uk_fx.json,ok,"25 currencies to 2026-12-24, 755 months of the real rate"
+2026-12-29T12:33:30+00:00,UK,uk_history.json,ok,171 series
