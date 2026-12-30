@@ -176,19 +176,115 @@ async function coming(root, ctx) {
 
 // ---------------------------------------------------------------- grid
 const VOLT = [['230', '230 kV', 0.7, 'var(--og-stor)'], ['345', '345 kV', 0.9, 'var(--og-gas)'], ['500', '500 kV', 1.3, 'var(--og-prod)'], ['765', '735 kV and over', 1.9, 'var(--og-crude)']];
+const klass = (kv) => VOLT[kv < 345 ? 0 : kv < 500 ? 1 : kv < 735 ? 2 : 3][0];
+const KINDS = { o: 'overhead', u: 'underground', d: 'overhead, direct current' };
+// every line can be pointed at, clicked, and picked out by voltage or owner
+function lineMap(root, { g, m, L }) {
+  // a line: kv, owner, ends a and b, miles, kind, parts (lists of points in map units), d (the drawn path)
+  const lines = L.lines.map(([kv, own, a, b, miles, kind, path]) => {
+    const parts = path.split(';').map((s) => { let x = 0, y = 0; return s.split(' ').map((p) => { const [dx, dy] = p.split(',').map(Number); x += dx; y += dy; return [x / 10, y / 10]; }); });
+    return { kv, k: klass(kv), own, a, b, miles, kind, parts, d: parts.map((p) => `M${p.map((c) => c.join(',')).join('L')}`).join('') };
+  });
+  const owner = (l) => L.owners[l.own] || null, S = sum(L.miles);
+  const name = (l) => (l.a && l.b ? (l.a === l.b ? `Line at ${l.a}` : `${l.a} to ${l.b}`) : l.a || l.b ? `Line at ${l.a || l.b}` : `${l.kv} kV line`);
+  const long = (l) => (l.miles < 1 ? 'under a mile' : `${n0(l.miles)} mile${Math.round(l.miles) === 1 ? '' : 's'}`);
+  root.append(panels(4, ...VOLT.map(([k, n]) => readingCell({ label: `Lines at ${n}`, value: `${n0(L.miles[k])} miles`, when: 'calculated from the map' }))));
+  const off = new Set(), big = m.plants.filter((r) => r[7] >= 1000);
+  let own = -1, on = null, api, drawn = {}, ownPath = {}, dots;
+  const count = h('span', { class: 'og-count' }), hint = () => h('p', { class: 'note' }, 'Point at a line to see what it is. Click or tap it for its owner, voltage, ends and length. Drag to move the map; scroll, pinch or use the buttons to zoom.');
+  const detail = h('div', { class: 'og-detail', 'aria-live': 'polite' }, hint()), mapBox = h('div', { class: 'og-mini' });
+  const byOwner = L.owners.map((n, i) => ({ n, i, miles: 0, top: 0, c: 0, by: {} }));
+  for (const l of lines) if (l.own >= 0) { const w = byOwner[l.own]; w.miles += l.miles; w.c++; w.top = Math.max(w.top, l.kv); w.by[l.k] = (w.by[l.k] || 0) + l.miles; }
+  const shown = (l) => !off.has(l.k) && (own < 0 || l.own === own);
+  const paint = () => {
+    for (const [k] of VOLT) {
+      drawn[k].style.display = off.has(k) ? 'none' : '';
+      drawn[k].style.opacity = own < 0 ? '' : '.16';
+      ownPath[k].setAttribute('d', own < 0 || off.has(k) ? '' : lines.filter((l) => l.own === own && l.k === k).map((l) => l.d).join(''));
+    }
+    const v = lines.filter(shown);
+    count.textContent = `${n0(v.length)} lines, ${n0(v.reduce((a, l) => a + l.miles, 0))} miles`;
+    if (on && !shown(on)) mark(null);
+  };
+  let sel, hot;
+  const mark = (l) => { on = l; sel.setAttribute('d', l ? l.d : ''); if (!l) detail.replaceChildren(hint()); };
+  const boxOf = (ls) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const l of ls) for (const p of l.parts) for (const [x, y] of p) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return { x: x0, y: y0, width: Math.max(x1 - x0, 60), height: Math.max(y1 - y0, 40) }; };
+  const pickOwner = (i, move = true) => { own = i; ownSel.value = String(i); paint(); if (move) api.zoomTo(i < 0 ? null : boxOf(lines.filter((l) => l.own === i))); };
+  const tell = (l) => {
+    mark(l);
+    const w = byOwner[l.own];
+    detail.replaceChildren(h('h3', {}, name(l)), kv([['Voltage', `${l.kv.toLocaleString('en-US')} kV`], ['Owner', owner(l) || 'not given'], ['One end', l.a || 'not named'], ['Other end', l.b || 'not named'], ['Length', long(l)], ['Type', KINDS[l.kind] || 'not given']]),
+      w ? h('div', {}, h('h4', {}, w.n), h('p', {}, `${n0(w.c)} line${w.c === 1 ? '' : 's'} and ${n0(w.miles)} miles on this map, up to ${n0(w.top)} kV.`), h('button', { type: 'button', class: 'btn', onclick: () => pickOwner(own === l.own ? -1 : l.own) }, own === l.own ? 'Show every owner' : 'Show only this owner')) : '');
+    if (window.innerWidth < 960) detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  const ownSel = select([['-1', 'All owners'], ...byOwner.filter((w) => w.c).sort((a, b) => a.n.localeCompare(b.n)).map((w) => [String(w.i), w.n])], '-1', (v) => pickOwner(+v), 'Owner');
+  const states = g.states.map((s) => s.st).filter((s) => STATE[s]).sort((a, b) => STATE[a].localeCompare(STATE[b]));
+  const plantBtn = h('button', { type: 'button', class: 'chip', 'aria-pressed': 'false', style: '--c:var(--color-ink)', onclick: () => { const v = plantBtn.getAttribute('aria-pressed') !== 'true'; plantBtn.setAttribute('aria-pressed', String(v)); dots.style.display = v ? '' : 'none'; } }, 'Plants of 1,000 MW and over');
+  const volts = VOLT.map(([k, n, , c]) => { const x = h('button', { type: 'button', class: 'chip', 'aria-pressed': 'true', style: `--c:${c}`, onclick: () => { if (off.has(k)) off.delete(k); else off.add(k); x.setAttribute('aria-pressed', String(!off.has(k))); paint(); } }, h('i', { class: 'sw', style: `background:${c}` }), n); return x; });
+  root.append(...section('The lines', 'Every line at 230 kV and over in the public map. Pick a voltage, an owner or a state, or choose a line.'),
+    controls(control('Owner', ownSel), control('State', select([['', 'All states'], ...states.map((s) => [s, STATE[s]])], '', (v) => api.zoomTo(v ? stateBox(g, api.svg, v) : null), 'State')), count),
+    h('div', { class: 'og-chips' }, volts, plantBtn), h('div', { class: 'og-wrap' }, h('div', { class: 'og-main' }, mapBox), detail));
+  // where the lines are, in squares of 8 map units, so the nearest one is found quickly
+  const C = 8, grid = new Map(), put = (k, v) => { const a = grid.get(k); if (a) a.push(v); else grid.set(k, [v]); };
+  lines.forEach((l, i) => l.parts.forEach((p, j) => { for (let s = 1; s < p.length; s++) { const [x0, y0] = p[s - 1], [x1, y1] = p[s];
+    for (let gx = Math.floor(Math.min(x0, x1) / C); gx <= Math.floor(Math.max(x0, x1) / C); gx++) for (let gy = Math.floor(Math.min(y0, y1) / C); gy <= Math.floor(Math.max(y0, y1) / C); gy++) put(`${gx},${gy}`, [i, j, s]); } }));
+  const nearest = (e, reach) => { // the closest visible line within `reach` screen pixels; the higher voltage wins a near tie
+    const M = api.svg.getScreenCTM(), x = (e.clientX - M.e) / M.a, y = (e.clientY - M.f) / M.d, r = Math.min(reach / M.a, C);
+    let best = null, bd = Infinity;
+    for (let gx = Math.floor((x - r) / C); gx <= Math.floor((x + r) / C); gx++) for (let gy = Math.floor((y - r) / C); gy <= Math.floor((y + r) / C); gy++) for (const [i, j, s] of grid.get(`${gx},${gy}`) || []) {
+      const l = lines[i];
+      if (!shown(l)) continue;
+      const [x0, y0] = l.parts[j][s - 1], [x1, y1] = l.parts[j][s], vx = x1 - x0, vy = y1 - y0, t = Math.max(0, Math.min(1, ((x - x0) * vx + (y - y0) * vy) / (vx * vx + vy * vy || 1)));
+      const d = Math.hypot(x - x0 - t * vx, y - y0 - t * vy);
+      if (d <= r && d < bd - (best && l.kv < best.kv ? 1 / M.a : 0)) { bd = d; best = l; }
+    }
+    return best;
+  };
+  api = miniMap(mapBox, g, (svg, { show, hide }) => {
+    svg.classList.add('pw-pick');
+    for (const [k, , w, c] of VOLT) drawn[k] = el('path', { d: lines.filter((l) => l.k === k).map((l) => l.d).join(''), class: 'pw-line', style: `stroke:${c};stroke-width:${w}` }, svg);
+    for (const [k, , w, c] of VOLT) ownPath[k] = el('path', { class: 'pw-line', style: `stroke:${c};stroke-width:${w + 0.9}` }, svg);
+    hot = el('path', { class: 'pw-line', style: 'stroke:var(--color-ink);stroke-width:2.4;opacity:.65' }, svg);
+    sel = el('path', { class: 'pw-line', style: 'stroke:var(--color-ink);stroke-width:3.4' }, svg);
+    dots = el('g', { class: 'pw-dots', style: 'display:none' }, svg);
+    big.forEach((r, i) => { const c = el('circle', { cx: r[4], cy: r[5], r: 1 + Math.sqrt(r[7]) * 0.07, style: `--c:${F[FK[r[6]]][1]}` }, dots); c.dataset.i = i; });
+    const plant = (e) => { const c = e.target.closest('.pw-dots circle'); return c && big[+c.dataset.i]; };
+    const clear = () => { hot.setAttribute('d', ''); hide(); svg.style.cursor = ''; };
+    svg.addEventListener('mousemove', (e) => {
+      if (e.buttons) return;
+      const r = plant(e), l = !r && nearest(e, 7);
+      if (r) { hot.setAttribute('d', ''); show(e, [r[0], `${F[FK[r[6]]][0]} plant, ${n0(r[7])} MW`, r[3]]); } else if (l) { hot.setAttribute('d', l.d); svg.style.cursor = 'pointer'; show(e, [name(l), `${l.kv.toLocaleString('en-US')} kV, ${long(l)}`, owner(l) || 'Owner not given']); } else clear();
+    });
+    svg.addEventListener('mouseleave', clear);
+    let from = null;
+    svg.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; });
+    svg.addEventListener('click', (e) => {
+      if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 5) return; // the map was being moved
+      const r = plant(e);
+      if (r) { mark(null); detail.replaceChildren(h('h3', {}, r[0]), kv([['Main source', F[FK[r[6]]][0]], ['Capacity', `${n1(r[7])} MW`], ['Operator', r[3]], ['Place', place(r)], ['First unit started', r[10]]])); return; }
+      const l = nearest(e, e.pointerType === 'touch' ? 16 : 8);
+      if (l) tell(l);
+    });
+  });
+  paint();
+  const none = lines.reduce((a, l) => a + (l.own < 0 ? l.miles : 0), 0);
+  root.append(note(`HIFLD transmission lines, last updated by its publisher in 2023. ${n0(S)} miles of line in all. The higher the voltage, the less power is lost on the way, so the highest-voltage lines carry power the furthest. Three grids run side by side, east, west and Texas, and only small links join them. Lines built since 2023 are missing, and lines marked as inactive or not yet built are left out. Owners and ends are as the publisher recorded them: ${((none / S) * 100).toFixed(0)}% of the miles have no owner named, some names are out of date after mergers, and a few look wrong (a small city utility, Azusa, is listed for lines across Southern California). Lengths are calculated from the map, and a long route is often recorded as several lines. The one line at 1,000 kV is the direct-current link from Oregon to Los Angeles, whose two wires run at 500 kV above and below zero.`));
+  const top = byOwner.filter((w) => w.n !== 'Azusa Light & Power').sort((a, b) => b.miles - a.miles).slice(0, 15), p = panel('The 15 owners with the most miles of line', 'HIFLD, 2023 · Calculated · Choose a name to see its lines on the map');
+  p.head.after(box(VOLT.map(([, n, , c]) => [n, c])));
+  p.body.className = 'pw-bars';
+  p.body.append(...top.map((w) => h('div', { class: 'pw-bar' }, h('button', { type: 'button', class: 'n pw-own', onclick: () => { pickOwner(w.i); mapBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, w.n),
+    h('span', { class: 't' }, ...VOLT.filter(([k]) => w.by[k]).map(([k, n, , c]) => h('i', { title: `${n}: ${n0(w.by[k])} miles`, style: `width:${(w.by[k] / top[0].miles) * 100}%;background:${c}` }))), h('b', {}, n0(w.miles)))));
+  root.append(panels(1, p.node));
+}
 async function grid(root, { o }) {
   const b = await base(root);
   if (!b) return;
   let A;
   try { A = await load('power-areas.json'); } catch (e) { root.append(failed('Counties', e)); return; }
-  const { g, m } = b, S = sum(m.miles);
-  root.append(panels(4, ...VOLT.map(([k, n]) => readingCell({ label: `Lines at ${n}`, value: `${n0(m.miles[k])} miles`, when: 'calculated from the map' }))));
-  const p = panel('High-voltage lines', 'HIFLD transmission lines, last updated by its publisher in 2023 · Lines at 230 kV and over');
-  p.head.after(box(VOLT.map(([, n, , c]) => [n, c])));
-  p.body.className = 'og-mini';
-  root.append(...section('The lines'), panels(1, p.node));
-  miniMap(p.body, g, (svg) => { for (const [k, , w, c] of VOLT) el('path', { d: m.lines[k], class: 'pw-line', style: `stroke:${c};stroke-width:${w}` }, svg); });
-  p.body.after(note(`${n0(S)} miles of line in all. The higher the voltage, the less power is lost on the way, so the thickest lines carry power the furthest. Three grids run side by side, east, west and Texas, and only small links join them. This public map has not been updated since 2023, so newer lines are missing. It gives no status for some lines; those are drawn too, and lines it marks as inactive or not yet built are left out.`));
+  const { g, m } = b;
+  let L;
+  try { L = await load('power-lines.json'); } catch (e) { root.append(failed('Power lines', e)); }
+  if (L) lineMap(root, { g, m, L });
   const q = panel('Who runs the grid, by county', `EIA-861, ${A.year} · The operator of the largest utility that serves each county`);
   q.head.after(box([...Object.values(RTO), ['Run by utilities and others', 'var(--color-rule-2)']]));
   q.body.className = 'og-mini';

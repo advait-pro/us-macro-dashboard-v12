@@ -1,5 +1,5 @@
 """US power and utilities. Builds site/data/power.json (totals, owners, rates, reliability, history),
-site/data/power-map.json (plants, planned units, high-voltage lines) and site/data/power-areas.json
+site/data/power-map.json (plants, planned units), site/data/power-lines.json (high-voltage lines) and site/data/power-areas.json
 (counties and the utilities that serve them).
 
 Every number is published by EIA, except the ones worked out here and labelled so on the page:
@@ -241,34 +241,67 @@ def mer(tbl):
 
 
 # ---------------------------------------------------------------- lines and counties
+KEEP = {'AEP', 'JEA', 'PPL', 'PECO', 'ITC', 'LLC', 'LP', 'NY', 'NH', 'NC', 'SC', 'LA', 'MO', 'MT', 'OH', 'OR', 'WA', 'WI', 'II', 'III', 'IV', 'USBR', 'TXU', 'LCRA', 'CPS', 'AIC', 'WAPA', 'PSEG', 'EPB', 'MEAG', 'G', 'T', 'BC', 'PUD', 'NV', 'UGI', 'UNS', 'REA'}
+NAMED = {'WAPA': 'Western Area Power Administration', 'Ladwp': 'Los Angeles Department of Water & Power', 'Sce&G': 'South Carolina Electric & Gas', 'Comed': 'Commonwealth Edison', 'AEP': 'American Electric Power',
+         'Dayton Power and Light': 'Dayton Power & Light', 'El Paso Electric Power': 'El Paso Electric', 'Otter Tail': 'Otter Tail Power', 'Tri-State G & T Association': 'Tri-State Generation & Transmission', 'Cleco Cor': 'Cleco Power',
+         'Kcp&L Greater Missouri Operations': 'KCP&L Greater Missouri Operations', 'Black Hills/Colorado Electricutil': 'Black Hills Colorado Electric', 'Pacificorp': 'PacifiCorp', 'Midamerican Energy': 'MidAmerican Energy', 'AIC': 'Ameren Illinois',
+         'Centerpoint Energy Houston Electric': 'CenterPoint Energy Houston Electric', 'Centerpoint Energy': 'CenterPoint Energy', 'Northwestern Energy': 'NorthWestern Energy', 'Ducan Valley Electric Cooperative': 'Duncan Valley Electric Cooperative',
+         'Dixie Escalante R E A': 'Dixie Escalante REA', 'Consolidated Edison Co-NY': 'Consolidated Edison', 'Consolidated Edison Co-Ny': 'Consolidated Edison', 'Entergy Gulf States - LA': 'Entergy Gulf States Louisiana', 'Nstar Electric': 'NSTAR Electric'}
+
+
+def tidy(s):
+    """A name in capitals as people write it: 'GEORGIA POWER CO' to 'Georgia Power'."""
+    s = re.sub(r'^WAPA-- ?', '', re.sub(r'\s+', ' ', str(s or '')).strip().upper()).replace('ELECTIRC', 'ELECTRIC')
+    s = re.sub(r'(?<=\w)&(?=\w\w)', ' & ', s)
+    s = re.sub(r'[ ,]+-? ?\([A-Z]{2}\)$', '', s)
+    s = re.sub(r'([ ,]+(LLC|L\.L\.C\.|INC|CO|CORP|COMPANY|CORPORATION|INCORPORATED|LTD|LP|L\.P\.)\.?)+$', '', s)
+    for x, y in (('ELEC', 'ELECTRIC'), ('PUB', 'PUBLIC'), ('SERV', 'SERVICE'), ('DIST', 'DISTRICT'), ('ASSN', 'ASSOCIATION'), ('LT', 'LIGHT'), ('COOP', 'COOPERATIVE'), ('COMM', 'COMMISSION')):
+        s = re.sub(rf'\b{x}\b\.?', y, s)
+    out = [w if re.sub(r'\W', '', w) in KEEP else w.lower() if w in ('OF', 'AND', 'THE') and i else re.sub(r"[A-Z]+('S)?", lambda m: m.group(0).capitalize(), w) for i, w in enumerate(s.split(' '))]
+    s = re.sub(r'(\d) ?Kv\b', r'\1 kV', ' '.join(out))
+    return NAMED.get(s, s)
+
+
+def end_name(s):
+    """A substation's name, or '' where the publisher made one up for a point it could not name."""
+    return '' if not s or re.match(r'(UNKNOWN|TAP|DEAD ?END|RISER|NOT AVAILABLE|NONE|NULL)\d*', str(s).strip().upper()) else tidy(s)
+
+
 def lines():
+    """Every line at 230 kV and over: {'miles': {class: miles}, 'owners': [...], 'lines': [[kV, owner, end, end, miles, kind, path]]}.
+    owner is a place in `owners` or -1; kind 'o' overhead, 'u' underground, 'd' direct current, '' not given; path is whole
+    numbers in tenths of a map unit, the first point and then each step, with ';' between separate stretches."""
     import oilgas_geo as G
-    out, miles = collections.defaultdict(list), collections.defaultdict(float)
-    n = 0
-    for lo, hi, k in ((230, 344, '230'), (345, 499, '345'), (500, 734, '500'), (735, 2000, '765')):
-        off = 0
-        while True:
-            q = urllib.parse.urlencode({'where': f"VOLTAGE>={lo} AND VOLTAGE<={hi} AND STATUS IN ('IN SERVICE','NOT AVAILABLE')", 'outFields': 'OBJECTID', 'outSR': 4326, 'geometryPrecision': 3,
-                                        'maxAllowableOffset': 0.01, 'resultOffset': off, 'resultRecordCount': 2000, 'orderByFields': 'OBJECTID', 'f': 'json'})
-            d = json.loads(http_get(f'{LINES}/query?{q}', timeout=90))
-            if 'error' in d:
-                raise RuntimeError(str(d['error'])[:120])
-            fs = d.get('features', [])
-            for f in fs:
-                for path in (f.get('geometry') or {}).get('paths', []):
-                    for (x0, y0), (x1, y1) in zip([c[:2] for c in path], [c[:2] for c in path[1:]]):
-                        miles[k] += 69.05 * math.hypot(y1 - y0, (x1 - x0) * math.cos(math.radians((y0 + y1) / 2)))
-                    pts = [p for p in (G.project(*c[:2]) for c in path) if p]
-                    pts = G._dp(pts, 0.35)
-                    if len(pts) > 1:
-                        out[k].append('M' + 'L'.join(f'{x:g},{y:g}' for x, y in pts))
-                        n += 1
-            off += len(fs)
-            if not d.get('exceededTransferLimit') or not fs:
-                break
-    if n < 5000:
-        raise RuntimeError(f'only {n} line sections')
-    return {k: ''.join(v) for k, v in out.items()}, {k: round(v) for k, v in miles.items()}
+    rows, miles, off = [], collections.defaultdict(float), 0
+    while True:
+        q = urllib.parse.urlencode({'where': "VOLTAGE>=230 AND STATUS IN ('IN SERVICE','NOT AVAILABLE')", 'outFields': 'OBJECTID,OWNER,VOLTAGE,TYPE,SUB_1,SUB_2', 'outSR': 4326, 'geometryPrecision': 4,
+                                    'maxAllowableOffset': 0.004, 'resultOffset': off, 'resultRecordCount': 2000, 'orderByFields': 'OBJECTID', 'f': 'json'})
+        d = json.loads(http_get(f'{LINES}/query?{q}', timeout=90))
+        if 'error' in d:
+            raise RuntimeError(str(d['error'])[:120])
+        fs = d.get('features', [])
+        for f in fs:
+            a, long, paths = f['attributes'], 0.0, []
+            for path in (f.get('geometry') or {}).get('paths', []):
+                for (x0, y0), (x1, y1) in zip([c[:2] for c in path], [c[:2] for c in path[1:]]):
+                    long += 69.05 * math.hypot(y1 - y0, (x1 - x0) * math.cos(math.radians((y0 + y1) / 2)))
+                pts = [(round(p[0] * 10), round(p[1] * 10)) for p in G._dp([p for p in (G.project(*c[:2]) for c in path) if p], 0.12)]
+                step = [pts[0]] + [(x1 - x0, y1 - y0) for (x0, y0), (x1, y1) in zip(pts, pts[1:]) if (x1, y1) != (x0, y0)] if pts else []
+                if len(step) > 1:
+                    paths.append(' '.join(f'{x},{y}' for x, y in step))
+            kv, ty = a['VOLTAGE'], a.get('TYPE') or ''
+            own = '' if (a.get('OWNER') or 'NOT AVAILABLE') == 'NOT AVAILABLE' else tidy(a['OWNER'])
+            if paths:   # a few lines lie outside the area the map draws
+                miles['230' if kv < 345 else '345' if kv < 500 else '500' if kv < 735 else '765'] += long
+                rows.append([kv, own, end_name(a.get('SUB_1')), end_name(a.get('SUB_2')), long, 'd' if 'DC' in ty else 'u' if 'UNDERGROUND' in ty else 'o' if 'OVERHEAD' in ty else '', ';'.join(paths)])
+        off += len(fs)
+        if not d.get('exceededTransferLimit') or not fs:
+            break
+    if len(rows) < 5000:
+        raise RuntimeError(f'only {len(rows)} lines')
+    owners = sorted({r[1] for r in rows if r[1]})
+    at = {o: i for i, o in enumerate(owners)}
+    return {'miles': {k: round(v) for k, v in miles.items()}, 'owners': owners, 'lines': [[round(r[0]), at.get(r[1], -1), r[2], r[3], round(r[4], 1), r[5], r[6]] for r in sorted(rows, key=lambda r: r[0])]}
 
 
 def counties(names):
@@ -441,16 +474,11 @@ def run(offline=False, fred=fred_csv):
     except Exception as e:
         log('Power', 'power and utilities', 'STALE', f'{type(e).__name__}: {e}')
         return
-    old = C.read_json('power-map.json') or {}
-    try:
-        if old.get('miles') and time.time() - old.get('lines_ts', 0) < 90 * 86400:
-            m.update({k: old[k] for k in ('lines', 'miles', 'lines_ts')})
-        else:
-            (m['lines'], m['miles']), m['lines_ts'] = lines(), int(time.time())
+    try:   # the public line map changes rarely: read again every 90 days
+        if time.time() - (C.read_json('power-lines.json') or {}).get('ts', 0) > 90 * 86400:
+            C.write_json('power-lines.json', {'ts': int(time.time()), **lines()})
     except Exception as e:
         log('Power', 'transmission lines', 'STALE', f'{type(e).__name__}: {e}')
-        if old.get('lines'):
-            m.update({k: old.get(k) for k in ('lines', 'miles', 'lines_ts')})
     o['built_ts'] = int(time.time())
     C.write_json('power.json', o)
     C.write_json('power-map.json', m)

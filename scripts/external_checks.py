@@ -47,6 +47,7 @@ UNCOVERED = [
     ('Liquidity', 'Net liquidity (Fed assets less Treasury cash and reverse repo)', 'a market convention; no agency publishes it. The three inputs are Fed and Treasury figures as published'),
     ('Power and utilities', 'Owners grouped under a parent, and the share of the largest', 'the groups are assigned by this site from company names in EIA\'s files; EIA publishes no ranking by parent'),
     ('Power and utilities', 'Home price by county', 'an average of the utilities that serve a county, weighted by their customers in the state; nobody publishes prices by county. Prices by state are checked'),
+    ('Power and utilities', 'Length of the high-voltage lines, by voltage and owner', 'measured on the public HIFLD map, whose own length field is in map units; no other open source lists lines one by one'),
     ('Power and utilities', 'Planned plants in the PJM area', 'added up from the only public list of planned plants; the auction figures in the case study are typed from PJM\'s own report'),
     ('Power and utilities', 'Miles of high-voltage line', 'measured on the public map, which has gaps; the industry\'s own count is not free'),
     ('Company values', 'Total by group, and price change weighted by size', 'added up by this site for its own groups; the share counts of the largest are checked'),

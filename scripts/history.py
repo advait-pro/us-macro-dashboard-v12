@@ -51,6 +51,14 @@ def local_extras(states):
     ]:
         if pts:
             out[sid] = ([[d, v] for d, v in pts if d >= START.isoformat() and v is not None], {'t': meta[0], 'u': meta[1], 's': meta[2]})
+    steo = (og.get('steo') or {}).get('series') or {}   # monthly output by region, history only, no forecasts
+    for sid, k, nm, u in (('EIA_GAS_AP', 'gas_AP', 'Natural gas output, Appalachia', 'billion cu ft/d'), ('EIA_GAS_PM', 'gas_PM', 'Natural gas output, Permian', 'billion cu ft/d'),
+                          ('EIA_GAS_HA', 'gas_HA', 'Natural gas output, Haynesville', 'billion cu ft/d'), ('EIA_OIL_PM', 'crude_PM', 'Crude oil output, Permian', 'million b/d')):
+        p = (steo.get(k) or {}).get('hist') or []
+        if p:
+            out[sid] = ([[d, round(v, 3)] for d, v in p if v is not None], {'t': nm, 'u': u, 's': 'EIA Short-Term Energy Outlook'})
+    if trade.get('lng_total'):
+        out['EIA_LNG_EXP'] = ([[d, v] for d, v in trade['lng_total'] if v is not None], {'t': 'US exports of liquefied natural gas', 'u': 'billion cu ft/d', 's': 'EIA'})
     pw = C.read_json('power.json') or {}
     sales = (pw.get('hist') or {}).get('T07.06') or {}
     for sid, k, nm in (('PWR_BIZ', 'ESCCPUS', 'commercial customers, which include most data centers'), ('PWR_HOME', 'ESRCPUS', 'homes'), ('PWR_IND', 'ESICPUS', 'industry')):
