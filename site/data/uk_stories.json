@@ -183,9 +183,9 @@
    "id": "gas-dock-2022",
    "tab": "uk-oilgas",
    "kicker": "UK · Oil and gas",
-   "title": "The year Britain became Europe's gas dock",
-   "dek": "Britain has bought more gas than it sells for almost twenty years. In 2022 it sold Europe more than it ever had. Most of it had never been British. What Britain had was three terminals where ships could unload, two pipes to the continent, and neighbours who had suddenly found that they needed both.",
-   "from": "2018-01",
+   "title": "Britain sent Europe record amounts of gas in 2022. The extra ships account for about half of it",
+   "dek": "When Russia cut its gas supplies to Europe in 2022, ships unloaded in Britain and pipes carried gas on to the continent. That is the usual account, and it is true as far as it goes. The figures show two other sources that get less attention: Britain's own fields, and gas that British homes, power stations and factories did not use.",
+   "from": "2009-01",
    "to": "2025-12",
    "stats": [
     {
@@ -197,27 +197,28 @@
      "label": "gas unloaded from ships in 2022, a record"
     },
     {
-     "value": "{v:LNGUS_Y@2022-01|num0} TWh",
-     "label": "of that came from the United States, against {v:LNGUS_Y@2021-01|num0} the year before"
+     "value": "52%",
+     "label": "share of the swing in trade with the continent matched by extra gas from ships (calculated)"
     },
     {
-     "value": "{v:GASWHOLE@2022-05|num1}p",
-     "label": "wholesale gas per kWh in May 2022, down from {v:GASWHOLE@2022-03|num1}p in March"
+     "value": "{v:GASWHOLE@2022-03|num1}p to {v:GASWHOLE@2022-05|num1}p",
+     "label": "wholesale gas per kWh in Britain, March and May 2022"
     }
    ],
    "sections": [
     {
-     "title": "The missing pipe",
+     "title": "Gas needs somewhere to land",
      "body": [
-      "In 2021 Russia sold the European Union about two-fifths of the gas it used. Most of it came by pipe. In 2022 Russia invaded Ukraine and, one country and one excuse at a time, turned the taps off.",
-      "Gas can also travel by ship. Somebody chills it to minus 160 degrees, it becomes a liquid, and a tanker takes it anywhere that has a terminal to warm it up again. Germany, the biggest customer for Russian gas, had not one terminal. Britain had three, the second largest set in Europe after Spain's. They had been built in the 2000s, when the North Sea started to run down, and as recently as 2018 they had stood mostly idle."
+      "In 2021 the European Union bought 155 billion cubic metres of gas from Russia, close to two-fifths of all it used. Most of it came by pipe. After Russia invaded Ukraine in February 2022 those deliveries were cut, country by country, through the spring and summer.",
+      "Gas can also travel by sea. It is chilled to about minus 160 degrees until it turns liquid, and a terminal at the other end warms it up again. Germany, the largest buyer of Russian gas, had no such terminal until December 2022. Britain had three, with more capacity than any country in Europe except Spain.",
+      "They had not been busy. In 2018 they handled {v:LNG_Y@2018-01|num0} terawatt-hours, about a quarter of what would pass through them in 2022 (calculated). On the figures of 2018 alone, a reasonable person could have called them a mistake."
      ]
     },
     {
-     "title": "In at Wales, out at Norfolk",
+     "title": "In by ship, out by pipe",
      "body": [
-      "Ships went where they could unload. In 2022 Britain took in {v:LNG_Y@2022-01|num0} terawatt-hours of gas by sea, {pch:LNG_Y@2021-01..2022-01|pct0} more than in 2021. Then it pumped the gas out at the other side of the country. The pipe from Bacton in Norfolk to Zeebrugge in Belgium carried {v:OUTBE_Y@2021-01|num0} terawatt-hours in 2021 and {v:OUTBE_Y@2022-01|num0} in 2022.",
-      "From April to October the Belgian pipe never carried less than {min:OUTBE@2022-04..2022-10|num0} terawatt-hours a month. The most it managed was {max:OUTBE@2022-04..2022-10|num0}. A line that flat usually means that the pipe is full."
+      "In 2022 ships brought {v:LNG_Y@2022-01|num0} terawatt-hours to Britain, {pch:LNG_Y@2021-01..2022-01|pct0} more than the year before. The pipe from Bacton in Norfolk to Zeebrugge in Belgium carried {v:OUTBE_Y@2022-01|num0}, against {v:OUTBE_Y@2021-01|num0} in 2021. A second pipe, to the Netherlands, carried {v:OUTNL_Y@2022-01|num0}. The government's own statisticians described Britain as a land bridge.",
+      "Now look at the shape of the blue line in the chart. From April to October the Belgian pipe never took less than {min:OUTBE@2022-04..2022-10|num0} terawatt-hours in a month or more than {max:OUTBE@2022-04..2022-10|num0}. Demand is rarely that steady. A line that flat suggests a pipe with no room left."
      ],
      "chart": {
       "title": "Unloaded in Britain, sent to Belgium",
@@ -228,13 +229,13 @@
         "id": "LNG",
         "name": "Liquefied gas unloaded in the UK, TWh a month",
         "fmt": "num0",
-        "color": "var(--color-cool)"
+        "color": "var(--color-accent)"
        },
        {
         "id": "OUTBE",
         "name": "Gas sent to Belgium, TWh a month",
         "fmt": "num0",
-        "color": "var(--color-accent)"
+        "color": "var(--color-cool)"
        }
       ],
       "notes": [
@@ -243,7 +244,7 @@
         "label": "Russia invades Ukraine"
        }
       ],
-      "caption": "Orange is close to nothing for most of 2020 and 2021. In the spring of 2022 it climbs to a flat top and stays there until the autumn.",
+      "caption": "The ships come in bursts. What leaves for Belgium climbs in the spring of 2022, then runs level until the autumn.",
       "link": [
        "#uk-oilgas?s=trade",
        "UK oil and gas: imports and exports"
@@ -251,14 +252,112 @@
      }
     },
     {
-     "title": "Whose gas was it?",
+     "title": "Where did the extra gas come from?",
      "body": [
-      "American, mostly. The United States sent Britain {v:LNGUS_Y@2021-01|num0} terawatt-hours in 2021 and {v:LNGUS_Y@2022-01|num0} in 2022, half of everything that came by ship. Russia had sent {v:LNGRU_Y@2021-01|num0}, and its last cargoes in early 2022 brought that down to {v:LNGRU_Y@2022-01|num0}. Since then the figure has been zero.",
-      "Britain's own gas fields had a better year too, with output up from {v:GAS_Y@2021-01|num0} to {v:GAS_Y@2022-01|num0} terawatt-hours after a poor 2021. That helped, but exports rose three times as much."
+      "It is tempting to match the two lines and stop there. But a country's trade has to add up, so the sum can be checked.",
+      "In 2021 Britain took slightly more gas from Belgium and the Netherlands than it sent them, by 17 terawatt-hours. In 2022 it sent them 208 more than it took. That is a swing of 225 (calculated). Extra gas from ships comes to 118 of it, about half.",
+      "The rest was closer to home. Output from Britain's own fields rose from {v:GAS_Y@2021-01|num0} to {v:GAS_Y@2022-01|num0} terawatt-hours, after a year of heavy maintenance: another 59. And Britain itself used about 68 less, a fall of 8%. Those three come to a little more than the swing, because Norway sent less by pipe and Ireland took slightly more.",
+      "Why did Britain use less? The official energy statistics point to warm weather, plenty of wind power and high prices. The figures here cannot say how much each of them did. It matters, because one of the three was luck, and high prices meant that some households heated their homes less than they needed."
+     ],
+     "quote": "Half of what Britain sent came off the extra ships. Much of the rest was gas that it did not burn.",
+     "chart": {
+      "title": "Three lines behind one export record",
+      "from": "2015-01",
+      "to": "2025-01",
+      "series": [
+       {
+        "id": "GAS_Y",
+        "name": "Gas from the UK's own fields, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "LNG_Y",
+        "name": "Gas unloaded from ships",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "GASOUT_Y",
+        "name": "Gas sent abroad",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-01",
+        "label": "2022"
+       }
+      ],
+      "caption": "All three rise together in 2022. Exports rise by more than either of the other two does alone.",
+      "link": [
+       "#uk-oilgas?s=trade",
+       "UK oil and gas: imports and exports"
+      ]
+     }
+    },
+    {
+     "title": "A price that fell in a shortage",
+     "body": [
+      "In May 2022, in the middle of a severe gas shortage in Europe, gas in Britain became cheap. The wholesale price averaged {v:GASWHOLE@2022-05|num1}p a kilowatt-hour, about a third of March's {v:GASWHOLE@2022-03|num1}p. On 10 May the trade press reported a record gap between British and Dutch prices.",
+      "The mechanism is simple. While a pipe has room, traders move gas to wherever it is dearer, and prices at the two ends stay close. Once the pipe is full they can't, and each side has its own price. Britain had ships arriving and little storage. Its largest site, Rough, had closed in 2017, when its owner judged repairs uneconomic and the government chose not to pay for them. So the extra gas had to be sold in Britain, for whatever it would fetch.",
+      "By August fewer ships were coming, and the price was {v:GASWHOLE@2022-08|num1}p."
      ],
      "chart": {
-      "title": "Gas by ship: one sender replaced another",
-      "from": "2017-01",
+      "title": "A full pipe and a falling price",
+      "from": "2021-06",
+      "to": "2023-06",
+      "series": [
+       {
+        "id": "GASWHOLE",
+        "name": "Wholesale gas, pence per kWh",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "OUTBE",
+        "name": "Gas sent to Belgium, TWh a month",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-05",
+        "label": "May"
+       },
+       {
+        "at": "2022-10",
+        "label": "October"
+       }
+      ],
+      "caption": "The price dips in May and again in October 2022. In both months the pipe to Belgium was carrying about as much as it ever did.",
+      "link": [
+       "#uk-economy?s=energy",
+       "UK economy: energy prices"
+      ]
+     }
+    },
+    {
+     "title": "What did Britain get out of it?",
+     "body": [
+      "Not lower bills. Suppliers buy months ahead, and the price of gas for homes rose {pch:GASCPI@2022-03..2022-12|pct0} between March and December 2022, even with the government paying part of the cost.",
+      "The exports were certainly worth more. Multiply each month's volume by that month's British price and they come to about £18 billion in 2022, against under £4 billion in 2021 (calculated). But about half of that gas had first been bought at similar prices, so this is a measure of traffic and not of gain.",
+      "The spring of 2022 is often used to argue for more storage. Supporters say that cheap gas could have been put aside for winter, and that a country which burns so much gas should not live from one cargo to the next. Rough did reopen, in part, that October. The other side answers that Britain has a wide choice of suppliers, that storage earns nothing in an ordinary year, and that somebody has to pay for it every year. Both descriptions are accurate. They differ on how often a year like 2022 comes along, and one example can't settle that."
+     ]
+    },
+    {
+     "title": "After the emergency",
+     "body": [
+      "Germany opened its first terminal in December 2022 and others followed. British exports fell to {v:GASOUT_Y@2023-01|num0} terawatt-hours in 2023 and {v:GASOUT_Y@2024-01|num0} in 2024. Gas from ships fell to {v:LNG_Y@2024-01|num0}, well under half of the record.",
+      "One change lasted. Russian cargoes stopped, and American ones took their place. In 2025 the United States supplied 77% of the gas that reached Britain by sea (calculated). Before 2020 most of it had come from Qatar. The risk that worries people about gas is dependence on one supplier, and the sea route has usually leaned on one. What it offers is the chance to change which.",
+      "For much of the ten years before, those terminals had looked too big. In 2022 the terminals had room to spare, and the pipes leading out of the country did not. Any system built for ordinary years will seem to have too much of something, and only a bad year shows which part was short. How much should a country pay, every year, for capacity it hopes never to need?"
+     ],
+     "chart": {
+      "title": "Gas by ship: who sent it",
+      "from": "2009-01",
       "to": "2025-01",
       "series": [
        {
@@ -286,65 +385,18 @@
         "label": "2022"
        }
       ],
-      "caption": "Red disappears after 2022. Blue more than triples in one year. Green, which used to be the largest, has almost gone as well.",
+      "caption": "Qatar supplied most of it at the peak of 2011. American gas passes it in 2022, and by 2025 Qatar's share is small. Russia's cargoes end in 2022.",
       "link": [
        "#uk-oilgas?s=trade",
        "UK oil and gas: imports and exports"
       ]
      }
-    },
-    {
-     "title": "The cheap spell",
-     "body": [
-      "Here is the odd thing. In the middle of the worst gas shortage Europe had known, gas in Britain got cheap. In May 2022 the wholesale price averaged {v:GASWHOLE@2022-05|num1}p per kilowatt-hour, about a third of March's {v:GASWHOLE@2022-03|num1}p. Traders said the price on the other side of the sea was higher by a record amount.",
-      "The ships kept coming, and the pipes out were full. Britain had nowhere to put the rest: its biggest storage site had been closed in 2017 because it cost too much to repair. Gas that cannot be moved or stored has to be sold where it is. By August the ships had thinned out, and the price was {v:GASWHOLE@2022-08|num1}p."
-     ],
-     "quote": "For a few weeks the most useful thing you could own in Europe was a hole in the ground with a valve on it.",
-     "chart": {
-      "title": "A full pipe and a falling price",
-      "from": "2021-06",
-      "to": "2023-06",
-      "series": [
-       {
-        "id": "GASWHOLE",
-        "name": "Wholesale gas, pence per kWh",
-        "fmt": "num1",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "OUTBE",
-        "name": "Gas sent to Belgium, TWh a month",
-        "fmt": "num0",
-        "color": "var(--color-cool)",
-        "right": true
-       }
-      ],
-      "notes": [
-       {
-        "at": "2022-05",
-        "label": "Cheap in May"
-       }
-      ],
-      "caption": "The price dips twice, in May and in October 2022. Both times the blue line is at its ceiling.",
-      "link": [
-       "#uk-economy?s=energy",
-       "UK economy: energy prices"
-      ]
-     }
-    },
-    {
-     "title": "What it did not do",
-     "body": [
-      "It did not make anybody's gas bill smaller. Suppliers buy months ahead, at prices set by the fear of winter, and the price of gas for homes rose {pch:GASCPI@2022-03..2022-12|pct0} between March and December even with the government paying part of it.",
-      "It did not last, either. Germany opened its first terminal in December 2022 and others followed. British exports were {v:GASOUT_Y@2023-01|num0} terawatt-hours in 2023 and {v:GASOUT_Y@2024-01|num0} in 2024. Gas by ship fell to {v:LNG_Y@2024-01|num0}, less than half of the record.",
-      "But for one year Europe's lights depended partly on some terminals in Wales and Kent that had been far too big for years. Spare capacity always looks like waste. That is how you can tell it is spare."
-     ]
     }
    ],
    "lessons": [
     {
      "title": "People find another way, given a few months",
-     "body": "Before the cut-off some warned of ruin for German industry. The authors look back at what happened. Germany replaced much of the Russian gas with imports from elsewhere, and used about a fifth less. Even a small ability to switch makes a shock far cheaper than no ability at all.",
+     "body": "Before the cut-off some warned that German industry would be ruined. The authors look back at what happened. Germany replaced much of the Russian gas with imports from elsewhere, and used about a fifth less. Even a small ability to switch makes a shock far cheaper than no ability at all.",
      "cite": "Moll, Schularick and Zachmann (2023), *The Power of Substitution: The Great German Gas Debate in Retrospect*, Brookings Papers on Economic Activity."
     },
     {
@@ -358,64 +410,63 @@
      "cite": "Neumann, Siliverstovs and von Hirschhausen (2006), *Convergence of European spot market prices for natural gas? A real-time analysis of market integration using the Kalman filter*, Applied Economics Letters."
     }
    ],
-   "sources": "Gas trade and output: Department for Energy Security and Net Zero, Energy Trends (yearly figures are the sum of the twelve months); wholesale price: National Gas through the Office for National Statistics; price of gas for homes: Office for National Statistics. The record for ship-borne gas and the ranking of terminals are from the department's Supply of Liquefied Natural Gas in the UK, 2022. The price gap with the continent and the closing of the Rough storage site are from press reports at the time. A terawatt-hour is a billion kilowatt-hours; a typical home uses about 11,500 kilowatt-hours of gas a year."
+   "sources": "Gas trade and output: Department for Energy Security and Net Zero, Energy Trends (a year is the sum of its twelve months); wholesale price: National Gas through the Office for National Statistics; price of gas for homes: Office for National Statistics. The swing is calculated here: gas sent to Belgium and the Netherlands less gas received from them, where gas received is all imports less ship cargoes and Norwegian pipe gas. Use in Britain is output plus imports less exports, so it includes small changes in storage. The value of exports is each month's volume times the month's average British price. The record, the ranking of terminals and the land bridge are from the department's articles on liquefied gas and on supply in Europe in 2022; the reasons for lower use are from its Digest of UK Energy Statistics. Russia's share of EU gas is from the International Energy Agency. The price gap of 10 May 2022 was reported by S&P Global. A terawatt-hour is a billion kilowatt-hours."
   },
   {
    "kind": "case",
    "id": "lazy-savings-2023",
    "tab": "uk-banking",
    "kicker": "UK · Banking",
-   "title": "Interest rates went up fourteen times and forgot to tell the savers",
-   "dek": "Between December 2021 and August 2023 the Bank of England raised its rate fourteen times in a row. Borrowers heard about it straight away. People with money in an ordinary savings account heard about it eventually, in small print. The difference was worth billions of pounds a year, and most of them left the money where it was.",
-   "from": "2005-01",
+   "title": "The gap between Bank Rate and savings accounts reached £28 billion a year. Most of it was not new",
+   "dek": "Between December 2021 and August 2023 the Bank of England raised its rate fourteen times in a row. Borrowers taking a new loan felt it quickly. People with money in an ordinary savings account waited much longer and got much less. How much of that was unusual? The answer depends on the year it is compared with.",
+   "from": "2000-01",
    "to": "2026-10",
    "stats": [
     {
-     "value": "{v:BANKRATE@2023-10|pct2}",
-     "label": "Bank Rate in October 2023, up from {v:BANKRATE@2021-10|pct2} two years before"
-    },
-    {
-     "value": "{v:RSIGHT@2023-10|pct2}",
-     "label": "what easy-access savings paid that month"
-    },
-    {
      "value": "£{v:SAVERSGAP@2023-10|num0} billion",
-     "label": "a year: the gap between the two, on all the money in those accounts (calculated)"
+     "label": "a year: Bank Rate less the rate paid, on all easy-access savings, October 2023 (calculated)"
     },
     {
-     "value": "{v:RSIGHT@2007-07|pct2}",
-     "label": "what the same accounts paid in July 2007, when Bank Rate was {v:BANKRATE@2007-07|pct2}"
+     "value": "£9 billion",
+     "label": "the part that is new, if July 2007 is the yardstick (calculated)"
+    },
+    {
+     "value": "£4 billion",
+     "label": "the part that is new, if 2000 to 2003 is the yardstick (calculated)"
+    },
+    {
+     "value": "£33 billion",
+     "label": "a year: what people with older mortgages were saving against new rates, October 2023 (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "Fast and slow",
+     "title": "Two speeds",
      "body": [
-      "In October 2021 Bank Rate was {v:BANKRATE@2021-10|pct2} and easy-access savings paid {v:RSIGHT@2021-10|pct2}. Nobody could complain. There was nothing to be had anywhere.",
-      "Then prices took off, and the Bank started to raise rates. By October 2022 Bank Rate had reached {v:BANKRATE@2022-10|pct2}. A new mortgage cost {v:RMORTNEW@2022-10|pct2}. Easy-access savings paid {v:RSIGHT@2022-10|pct2}.",
-      "A year later the scores were {v:BANKRATE@2023-10|pct2} for the Bank, {v:RMORTNEW@2023-10|pct2} for the mortgage and {v:RSIGHT@2023-10|pct2} for the saver. Banks are quick to notice that money costs more, and slow to notice that they are holding yours."
+      "In October 2021 Bank Rate was {v:BANKRATE@2021-10|pct2} and easy-access savings paid {v:RSIGHT@2021-10|pct2}. There was no gap to argue about. Two years later Bank Rate was {v:BANKRATE@2023-10|pct2}, a new mortgage cost {v:RMORTNEW@2023-10|pct2} and easy-access savings paid {v:RSIGHT@2023-10|pct2}.",
+      "Suppose that every pound in those accounts had earned Bank Rate. Savers would have had £{v:SAVERSGAP@2023-10|num0} billion a year more. That is the figure behind the complaint that banks were keeping the rise for themselves. It is a fair sum. It also assumes a world that has never existed, in which an account that can be emptied on any afternoon pays the full rate."
      ],
      "chart": {
-      "title": "Up like a rocket, up like a snail",
+      "title": "Quick for new borrowers, slow for savers",
       "from": "2021-01",
       "to": "2026-10",
       "series": [
        {
         "id": "BANKRATE",
         "name": "Bank Rate",
-        "fmt": "pct1",
+        "fmt": "pct2",
         "color": "var(--color-cool)"
        },
        {
         "id": "RMORTNEW",
         "name": "New mortgages",
-        "fmt": "pct1",
+        "fmt": "pct2",
         "color": "var(--color-accent)"
        },
        {
         "id": "RSIGHT",
         "name": "Easy-access savings",
-        "fmt": "pct1",
+        "fmt": "pct2",
         "color": "var(--color-ok)"
        }
       ],
@@ -429,7 +480,7 @@
         "label": "Last rise"
        }
       ],
-      "caption": "Orange keeps up with blue and sometimes gets ahead of it. Green sets off late and stops less than halfway.",
+      "caption": "New mortgages keep close to Bank Rate all the way up. Easy-access savings set off late and stop at about two-fifths of it.",
       "link": [
        "#uk-banking?s=rates",
        "UK banking: what banks charge and pay"
@@ -437,30 +488,36 @@
      }
     },
     {
-     "title": "It had not always been like this",
+     "title": "Compared with what?",
      "body": [
-      "In July 2007 Bank Rate was {v:BANKRATE@2007-07|pct2}, a little higher than in 2023. Easy-access accounts paid {v:RSIGHT@2007-07|pct2}. Banks needed the money then, and some were offering silly rates to get it. A few of those turned out to be Icelandic.",
-      "By 2021 they had more than they could use. People had saved through the lockdowns, and the Bank of England had pumped hundreds of billions into the system by buying bonds. A shop with a full warehouse doesn't pay its suppliers extra."
+      "The usual comparison is with 2007, the last time Bank Rate had been this high. In July of that year it was {v:BANKRATE@2007-07|pct2} and the same accounts paid {v:RSIGHT@2007-07|pct2}, or 58% of it. In October 2023 savers got 38%. Had they still got 58%, they would have been paid 3.06% and earned £9 billion a year more (calculated).",
+      "But 2007 was a good year to be a saver. Banks were competing hard for deposits, and some of that competition ended badly. Go back a little further. From 2000 to 2003, with Bank Rate between 3.5% and 6%, easy-access accounts paid on average 48% of it. Against that yardstick the shortfall of 2023 is about £4 billion a year (calculated).",
+      "So of £28 billion, somewhere between a sixth and a third was new. The rest is roughly what instant access has cost savers in this century whenever interest rates were at this sort of level. It was invisible for thirteen years because rates were close to zero."
      ],
+     "quote": "When savers were furthest behind the market, people with older mortgages were furthest ahead of it.",
      "chart": {
-      "title": "The same Bank Rate, a different deal",
-      "from": "2005-01",
+      "title": "Bank Rate and what savers got",
+      "from": "2000-01",
       "to": "2026-10",
       "series": [
        {
         "id": "BANKRATE",
         "name": "Bank Rate",
-        "fmt": "pct0",
+        "fmt": "pct2",
         "color": "var(--color-cool)"
        },
        {
         "id": "RSIGHT",
         "name": "Easy-access savings",
-        "fmt": "pct0",
+        "fmt": "pct2",
         "color": "var(--color-ok)"
        }
       ],
       "notes": [
+       {
+        "at": "2002-07",
+        "label": "2002"
+       },
        {
         "at": "2007-07",
         "label": "2007"
@@ -470,7 +527,7 @@
         "label": "2023"
        }
       ],
-      "caption": "Look at the two peaks of the blue line. They are nearly the same height. The green line under the second one is a good deal lower.",
+      "caption": "Compare the space between the lines at three dates. It is widest in 2023, but it was wide in 2000 and 2002 as well. The narrowest years are those when rates were near zero.",
       "link": [
        "#uk-banking?s=rates",
        "UK banking: what banks charge and pay"
@@ -478,12 +535,55 @@
      }
     },
     {
-     "title": "People who moved, and people who didn't",
+     "title": "The other side of the counter",
      "body": [
-      "It was not hard to do better. Lock the money up for a year or two and a bank would pay {v:RTIMENEW@2023-10|pct2}. Some people did. Money in fixed-term accounts went from £{v:DHTIME@2021-12|num0} billion at the end of 2021 to £{v:DHTIME@2023-12|num0} billion at the end of 2023.",
-      "But easy-access accounts still held £{v:DHSIGHT@2023-12|num0} billion, against £{v:DHSIGHT@2021-12|num0} billion before. Another £{v:DHFREE@2023-12|num0} billion sat in accounts that paid nothing at all."
+      "If savers were paid too little, was it all profit? Part of the answer lies in a group that seldom features in the argument. Most people with a mortgage had fixed their rate when rates were low. In October 2023 a new loan cost {v:RMORTNEW@2023-10|pct2}, while the average rate on all existing loans was {v:RMORT@2023-10|pct2}. That was less than Bank Rate.",
+      "On £{v:MORTOWED@2023-10|num0} billion of home loans, the difference between those two rates comes to £33 billion a year (calculated). So at the moment when savers were furthest behind the market, people with older mortgages were furthest ahead of it, by a similar amount.",
+      "The two sums don't cancel neatly. Banks insure themselves against changes in interest rates, so the cost of an old cheap loan may fall on somebody else, and the regulator found that the banks' margins had improved. But the picture of one winner and one loser is too simple. Until their fixed rates ran out, borrowers were being shielded too."
      ],
-     "quote": "The most profitable customer a bank can have is one who keeps meaning to do something about it.",
+     "chart": {
+      "title": "Old loans were cheaper than Bank Rate",
+      "from": "2019-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "BANKRATE",
+        "name": "Bank Rate",
+        "fmt": "pct2",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "RMORT",
+        "name": "Average rate on all mortgages",
+        "fmt": "pct2",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "RSIGHT",
+        "name": "Easy-access savings",
+        "fmt": "pct2",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-10",
+        "label": "October 2023"
+       }
+      ],
+      "caption": "From late 2022 until late 2025 the average mortgage in force cost less than Bank Rate. It has gone on rising as old deals end, and savings rates have not followed it.",
+      "link": [
+       "#uk-banking?s=rates",
+       "UK banking: what banks charge and pay"
+      ]
+     }
+    },
+    {
+     "title": "Who moved, and who didn't",
+     "body": [
+      "A better rate was available. In October 2023 a new fixed-term account paid {v:RTIMENEW@2023-10|pct2}. Money in such accounts grew from £{v:DHTIME@2021-12|num0} billion at the end of 2021 to £{v:DHTIME@2023-12|num0} billion two years later. Easy-access accounts still held £{v:DHSIGHT@2023-12|num0} billion, and another £{v:DHFREE@2023-12|num0} billion was in accounts that paid nothing.",
+      "It would be wrong to read that as carelessness. Money kept for a boiler or a lost job has to be within reach. But not all of it had to be locked away to earn more. The regulator found that some easy-access accounts paid far above the average. The gap between the best and the usual was the price of not looking."
+     ],
      "chart": {
       "title": "Where the money sat",
       "from": "2019-01",
@@ -514,7 +614,7 @@
         "label": "First rise"
        }
       ],
-      "caption": "Orange nearly doubles. Green dips and carries on. In October 2022 about £50 billion leaves the green line and joins the blue one in a single month, which looks like a change in how accounts are counted and not a decision by savers. Tax-free accounts (ISAs) are counted separately and are not shown.",
+      "caption": "Fixed-term savings nearly double. In October 2022 about £50 billion leaves the easy-access line and joins the no-interest one in a single month, which looks like a change in how accounts are counted. Tax-free accounts (ISAs) are not shown.",
       "link": [
        "#uk-banking?s=deposits",
        "UK banking: deposits"
@@ -522,17 +622,19 @@
      }
     },
     {
-     "title": "The regulator asks",
+     "title": "What the regulator asked",
      "body": [
-      "In July 2023 members of parliament and the Financial Conduct Authority asked the banks to explain themselves. The authority had looked at the nine biggest. Between January 2022 and May 2023 they had passed on 28% of the rise in Bank Rate to easy-access savers, and 51% to savers who fixed. Smaller banks paid more.",
-      "The banks were told to justify their rates or change them. The average crept from {v:RSIGHT@2023-07|pct2} in July 2023 to {max:RSIGHT@2023-08..2025-12|pct2} in {maxd:RSIGHT@2023-08..2025-12}, and stopped there."
+      "In July 2023 the Financial Conduct Authority reported on the nine largest savings providers. Between January 2022 and May 2023 they had passed on 28% of the rise in Bank Rate to easy-access savers, and 51% to those who gave notice or fixed. It told them to explain rates that looked low or to change them.",
+      "The banks had an argument. Some of the money that backs a savings account is lent for years at rates agreed earlier, and running branches, payments and fraud checks costs money that a headline rate leaves out. Their critics had one too. Rates on new loans had risen within weeks, and a bank that can reprice a loan quickly can reprice an account quickly.",
+      "The average easy-access rate went from {v:RSIGHT@2023-07|pct2} in July 2023 to a peak of {max:RSIGHT@2023-08..2025-12|pct2} in {maxd:RSIGHT@2023-08..2025-12}. Whether the review caused that or time did can't be told from these figures."
      ]
     },
     {
-     "title": "What it adds up to",
+     "title": "On the way down",
      "body": [
-      "Suppose every pound in an easy-access account had earned Bank Rate. In October 2023 that would have been worth £{v:SAVERSGAP@2023-10|num0} billion a year more than savers got. Nobody should expect all of it. A bank has to run the branches and the app, and instant access is worth something. But in July 2007 the gap between the two rates was {v:RATEGAP@2007-07|pp1a}. In October 2023 it was {v:RATEGAP@2023-10|pp1a}.",
-      "When Bank Rate came down, the gap narrowed by itself, because savings rates had not much further to fall. By October 2026 Bank Rate was {v:BANKRATE@2026-10|pct2} and easy-access savings paid {v:RSIGHT@2026-10|pct2}. Rates that were slow on the way up were also slow on the way down. Savers may take what comfort they can from that."
+      "Bank Rate has since fallen from {v:BANKRATE@2024-07|pct2} to {v:BANKRATE@2026-10|pct2} in October 2026, and easy-access savings from {v:RSIGHT@2024-07|pct2} to {v:RSIGHT@2026-10|pct2}. Savers got about 40% of the rise and have borne about a third of the fall (calculated). The rate they get moves less in both directions.",
+      "That explains why the gap has shrunk to £{v:SAVERSGAP@2026-10|num0} billion without any great change in how banks behave, and why it would open again if rates rose. A gap in pounds is mostly a report on the level of interest rates. The share of Bank Rate that savers get is the better test of how they are being treated, and in October 2026 it was 44%, a little below what it was at the start of the century.",
+      "Convenience has a price in most things, and it is usually printed somewhere. Here it appears only when it is compared with a rate that few people look up. Would more people move if the statement showed it in pounds?"
      ]
     }
    ],
@@ -548,12 +650,12 @@
      "cite": "Adams, Hunt, Palmer and Zaliauskas (2021), *Testing the Effectiveness of Consumer Financial Disclosure: Experimental Evidence from Savings Accounts*, Journal of Financial Economics."
     },
     {
-     "title": "Slow up, quick down is an old habit",
-     "body": "A study of American banks in the 1980s found that they were slow to change what they paid on deposits, and slower to raise it than to cut it. It was most marked where a few banks had most of the market.",
+     "title": "Slow to rise",
+     "body": "A study of American banks in the 1980s found that they were slow to change what they paid on deposits, and slower to raise it than to cut it. It was most marked where a few banks had most of the market. In Britain since 2021 the timing of the rise fits that. The size of the fall, so far, does not.",
      "cite": "Hannan and Berger (1991), *The Rigidity of Prices: Evidence from the Banking Industry*, American Economic Review."
     }
    ],
-   "sources": "All rates and balances: Bank of England. Savings rates are averages over everything held by households in accounts of that kind; Bank Rate is a monthly average. The gap in pounds is calculated: the balance in easy-access accounts times the difference between Bank Rate and the rate paid. The review of the nine largest savings providers is the Financial Conduct Authority's, published on 31 July 2023."
+   "sources": "All rates and balances: Bank of England. Savings rates are averages over all household money in accounts of that kind; Bank Rate is a monthly average. The gap in pounds is the balance in easy-access accounts times the difference between Bank Rate and the rate paid. The part that is new is calculated by giving savers of October 2023 the share of Bank Rate that they had in July 2007 (58%), or on average from January 2000 to December 2003 (48%), on the same balance. The mortgage sum is all home loans owed times the difference between the rate on new loans and the average on all loans; it is a comparison and not a measure of bank profit. The share of the rise runs from November 2021 to July 2024 and the share of the fall from then to October 2026. The review of the nine largest savings providers was published by the Financial Conduct Authority on 31 July 2023."
   },
   {
    "kind": "case",
@@ -706,8 +808,8 @@
    "id": "linked-debt-2022",
    "tab": "uk-fiscal",
    "kicker": "UK · Public finances and debt",
-   "title": "Britain promised to pay its lenders whatever inflation turned out to be",
-   "dek": "Governments with big debts are often accused of liking inflation, because it lets them pay people back in smaller money. Britain had arranged its affairs so that this couldn't work. A quarter of its debt goes up with prices. In June 2022 it found out what that meant: a bill of £{v:INTEREST@2022-06|num0} billion for a single month.",
+   "title": "Inflation added £57 billion to Britain's interest bill in a year, and the debt still shrank against the economy",
+   "dek": "About a quarter of the British government's bonds go up in value with prices. When inflation passed 10% in 2022, interest on the debt reached a record: £{v:INTEREST@2022-06|num0} billion in a single month. It looked as if inflation had been a disaster for the public finances. The other three-quarters of the bonds tell a different story.",
    "from": "2018-04",
    "to": "2026-03",
    "stats": [
@@ -720,27 +822,29 @@
      "label": "interest for the whole year, 2020-21 and 2022-23"
     },
     {
-     "value": "{v:RPIY@2022-10|pct1}",
-     "label": "retail price inflation in October 2022, the measure that the bonds follow"
+     "value": "92%",
+     "label": "share of that rise that came from linking bonds to prices (calculated)"
     },
     {
-     "value": "{v:INTSHARE@2022-10|pct0}",
-     "label": "of everything the government collected in 2022-23 went on interest, against {v:INTSHARE@2020-10|pct0} two years before"
+     "value": "{v:DEBTPCT@2022-03|pct1} to {v:DEBTPCT@2023-03|pct1}",
+     "label": "debt as a share of GDP, March 2022 and March 2023"
     }
    ],
    "sections": [
     {
      "title": "A promise from 1981",
      "body": [
-      "In the 1970s British prices rose so fast that people who had lent to the government lost a large part of their money. By 1981 the government wanted to convince them that it wouldn't happen again. So it began to sell bonds whose value goes up with the retail prices index. If prices rise by a tenth, so does the debt.",
-      "It was a clever offer. It told lenders that ministers no longer had anything to gain from inflation. Pension funds loved it, since what they owe goes up with prices too. For three decades inflation was low and the promise was easy to keep. By 2022 about a quarter of the national debt was of this kind, some £500 billion. In most rich countries it is well under a tenth."
+      "In the 1970s prices rose so fast that people who had lent to the British government lost a large part of what their money would buy. In March 1981 the government sold a new kind of bond to pension funds. Its value goes up with the retail prices index. If prices rise by a tenth, so does the debt.",
+      "The purpose was to show that the government meant to bring inflation down, since it would now pay for failing to. Pension funds liked it because many pensions rise with prices too. For three decades inflation was low, and the promise was cheap to keep.",
+      "By March 2022 there were £504 billion of these bonds, a quarter of all the government's bonds. It is a larger share than in any other G7 country."
      ]
     },
     {
      "title": "The bill for June",
      "body": [
-      "In April 2022 household gas and electricity prices went up by about half in a day. Retail price inflation went from {v:RPIY@2022-03|pct1} in March to {v:RPIY@2022-04|pct1} in April. The bonds follow the index a couple of months behind, so in June the government had to add the whole of the jump to what it owes.",
-      "Interest came to £{v:INTEREST@2022-06|num1} billion in June 2022. A year earlier it had been £{v:INTEREST@2021-06|num1} billion, which had been a record at the time. The statistics office put most of the difference down to the jump in prices. In December 2022 it was £{v:INTEREST@2022-12|num1} billion."
+      "In April 2022 household gas and electricity prices went up by about half. Retail price inflation went from {v:RPIY@2022-03|pct1} in March to {v:RPIY@2022-04|pct1} in April. The bonds follow the index with a short delay, so the April jump arrived in the interest figures for June.",
+      "Interest that month came to £{v:INTEREST@2022-06|num1} billion, against £{v:INTEREST@2021-06|num1} billion a year earlier. The statistics office publishes the part that comes from linking to prices. It was £16.7 billion.",
+      "None of that was paid out in June. It is added to what the bonds are worth, and handed over when each one falls due. Some won't fall due for decades. It is still a debt, which is why it counts at once."
      ],
      "chart": {
       "title": "A month's interest",
@@ -750,7 +854,7 @@
        {
         "id": "INTEREST",
         "name": "Interest on government debt, £ billion a month",
-        "fmt": "num0",
+        "fmt": "num1",
         "color": "var(--color-accent)"
        }
       ],
@@ -758,9 +862,13 @@
        {
         "at": "2022-06",
         "label": "June 2022"
+       },
+       {
+        "at": "2022-12",
+        "label": "December 2022"
        }
       ],
-      "caption": "It has bumps in most years, because prices always jump in April. The two of 2022 are something else, and only June 2025 has come near them.",
+      "caption": "There is a bump in June in most years, because many prices change in April. The two of 2022 are the highest on the chart, and June 2025 comes next.",
       "link": [
        "#uk-fiscal?s=debt",
        "UK public finances: debt"
@@ -768,10 +876,10 @@
      }
     },
     {
-     "title": "The year",
+     "title": "How much of it was inflation?",
      "body": [
-      "In 2020-21, with interest rates near zero, the government had borrowed more than in any peacetime year and paid £{v:INTERESTY@2020-10|num0} billion in interest, less than the year before. It looked like free money, and a number of intelligent people said so.",
-      "Two years later it paid £{v:INTERESTY@2022-10|num0} billion. That was almost exactly what it spent on schools and universities, £{v:SPEDU@2022-10|num0} billion, and nearly twice what it spent on defence."
+      "For the whole of 2022-23 interest was £{v:INTERESTY@2022-10|num0} billion. Two years before it had been £{v:INTERESTY@2020-10|num0} billion. That is a rise of £67 billion, and £61 billion of it, or 92%, came from the link to prices (calculated). The year's interest was about as much as the government spent on education, £{v:SPEDU@2022-10|num0} billion, and nearly twice what it spent on defence.",
+      "So the plain reading seems right. Inflation rose, a quarter of the debt was tied to it, and the taxpayer got the bill. But that quarter is only one side of the account."
      ],
      "chart": {
       "title": "Interest against defence and education",
@@ -803,7 +911,7 @@
         "label": "2022-23"
        }
       ],
-      "caption": "Orange has always been the smaller cousin of blue. In 2022-23 they meet. It has come down since, though not to where it was.",
+      "caption": "For ten years interest stays near £50 billion while the others drift up. In 2022-23 it meets education. It has come down since, but not to where it was.",
       "link": [
        "#uk-fiscal?s=mix",
        "UK public finances: where it goes"
@@ -811,49 +919,93 @@
      }
     },
     {
-     "title": "Was it real money?",
+     "title": "What happened to the other three-quarters?",
      "body": [
-      "Up to a point. When prices rise the government does not send anybody a cheque that month. It adds the amount to the debt and pays it when the bond falls due, which may be in 2050. Meanwhile inflation was pushing up tax receipts and the size of the economy, and it was quietly eating the other three quarters of the debt, the ordinary bonds.",
-      "Debt was {v:DEBTPCT@2022-03|pct1} of GDP in March 2022 and {v:DEBTPCT@2023-03|pct1} a year later. In the worst year for interest since the Second World War, the debt got smaller against the economy."
+      "The other bonds, £1,500 billion of them, pay back a fixed number of pounds whatever happens to prices. Over the year to March 2023 consumer prices rose by {v:CPIY@2023-03|pct1}. A loan of £100 made before it was still a loan of £100, and would now buy what about £91 had bought.",
+      "On £1,500 billion that is a loss of about £150 billion in what the lenders' money would buy (calculated). For each pound that inflation added to the linked bonds, it took roughly £2.60 off the value of the ordinary ones. Set the whole year's interest against the whole of the debt, £2,344 billion, and after inflation the debt cost the government less than nothing: about minus £130 billion.",
+      "The result shows in the ratio that governments watch. In 2022-23 Britain borrowed £{v:BORROWED@2022-10|num0} billion and paid record interest, and its debt went from {v:DEBTPCT@2022-03|pct1} of GDP to {v:DEBTPCT@2023-03|pct1}.",
+      "That was not free money. It came from whoever held ordinary government bonds: pension funds, insurers, banks, savers and investors abroad. The Bank of England held a large share as well, and there the loss came back to the public purse by another route."
      ],
-     "quote": "Inflation is a tax on people who lend to governments. The ones who had bought the right bond got a refund."
-    },
-    {
-     "title": "The bet",
-     "body": [
-      "Selling these bonds was a bet that inflation would stay low. For most of forty years it paid, because lenders accept a lower return if they are protected. In 2022 it was called in all at once. The government had begun to sell fewer of them a few years before, having worked out that a quarter was a lot of eggs.",
-      "When prices calmed down so did the bill. It was £{v:INTERESTY@2023-10|num0} billion in 2023-24. But the old loans at almost nothing keep falling due, and the new ones cost more. In 2025-26 interest was £{v:INTERESTY@2025-10|num0} billion again, this time with inflation mostly innocent."
-     ],
+     "quote": "The part of the debt tied to prices made the headlines. The part that wasn't tied to them paid for most of it.",
      "chart": {
-      "title": "The index that the bonds follow",
-      "from": "2018-01",
-      "to": "2026-10",
+      "title": "The debt against the economy",
+      "from": "2018-03",
+      "to": "2026-11",
       "series": [
        {
-        "id": "RPIY",
-        "name": "Retail prices, change over a year",
-        "fmt": "pct0",
-        "color": "var(--color-bad)"
+        "id": "DEBTPCT",
+        "name": "Public sector debt, % of GDP",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
        }
       ],
       "notes": [
        {
-        "at": "2022-04",
-        "label": "Energy bills jump"
+        "at": "2020-04",
+        "label": "Pandemic"
+       },
+       {
+        "at": "2022-06",
+        "label": "Record interest"
        }
       ],
-      "caption": "From {v:RPIY@2021-06|pct1} to {max:RPIY@2022-01..2022-12|pct1} in little more than a year. Every point of it was added to a quarter of the debt.",
+      "caption": "The pandemic lifts the line by more than ten points. Through the year of record interest it drifts down.",
       "link": [
-       "#uk-economy?s=inflation",
-       "UK economy: inflation"
+       "#uk-fiscal?s=debt",
+       "UK public finances: debt"
       ]
      }
+    },
+    {
+     "title": "What stayed",
+     "body": [
+      "By 2025-26 the link to prices was adding only £17 billion. Yet interest was £{v:INTERESTY@2025-10|num0} billion, not far below the record. Take the linked part out of each year and the rest goes from £45 billion in 2020-21 to £51 billion in 2022-23 and £80 billion in 2025-26 (calculated).",
+      "This is the slower half of the story, and it had no single dramatic month. Old loans made at very low rates keep falling due, and the government replaces them at today's. The ten-year rate averaged {v:SPOT10@2020-10|pct1} in October 2020 and {v:SPOT10@2025-10|pct1} five years later. Lenders who have lost money to inflation once ask for more the next time. The gain came in a year, and the cost arrives bond by bond."
+     ],
+     "chart": {
+      "title": "What it costs to borrow for ten years",
+      "from": "2016-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "SPOT10",
+        "name": "10-year government borrowing rate",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "CPIY",
+        "name": "Consumer prices, change over a year",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-10",
+        "label": "Inflation peaks"
+       }
+      ],
+      "caption": "Inflation goes up and comes most of the way back. The borrowing rate goes up and stays.",
+      "link": [
+       "#uk-rates?s=yields",
+       "UK rates: gilt yields"
+      ]
+     }
+    },
+    {
+     "title": "Was it a bad idea?",
+     "body": [
+      "The case against these bonds is that they make the budget worst when everything else is going wrong. A shock from abroad that raises prices hurts growth, tax and spending, and the linked debt adds to it. The government had already begun to sell fewer of them in the years before 2022, to limit that risk.",
+      "The case for them is that lenders accept a lower return when they are protected, and that for most of forty years Britain saved money by it. Supporters add that the promise is the point. A government that gains from inflation will always be suspected of wanting some.",
+      "Neither side can be settled by one year. What 2022 does show is how easily a cost can be seen when it is written in the accounts, and how easily missed when it is only a loss in what money buys. The first went to people who had insured themselves. The second fell on people who had not. Which of the two would a government rather be asked about?"
+     ]
     }
    ],
    "lessons": [
     {
      "title": "You can't easily inflate a debt away",
-     "body": "The authors ask how much a burst of inflation would cut America's debt. Their answer is not much. Most of the debt that private lenders hold comes due soon, and is then replaced at the new, higher rate. Linking debt to prices, as Britain does, shuts the door further.",
+     "body": "The authors ask how much a burst of inflation would cut America's debt. Their answer is not much. Most of the debt that private lenders hold comes due soon, and is then replaced at a new, higher rate. British debt runs for longer, so a surprise can take more off it, but the same replacement follows.",
      "cite": "Hilscher, Raviv and Reis (2022), *Inflating Away the Public Debt? An Empirical Assessment*, Review of Financial Studies."
     },
     {
@@ -867,7 +1019,7 @@
      "cite": "Campbell, Shiller and Viceira (2009), *Understanding Inflation-Indexed Bond Markets*, Brookings Papers on Economic Activity."
     }
    ],
-   "sources": "Interest, receipts, debt and prices: Office for National Statistics; spending on defence and education: HM Treasury. Interest is what the central government owes for the period, including the amount added to index-linked bonds. It has been revised since it was first published. The size of the index-linked debt in March 2022 is from the statistics office. A financial year runs from April to March."
+   "sources": "Interest, borrowing, debt and prices: Office for National Statistics; spending on defence and education: HM Treasury; the ten-year rate: Bank of England. Interest is what the central government owes for the period, including the amount added to index-linked bonds, which the statistics office publishes separately (series MW7L, net of redemption proceeds): minus £3.9 billion in 2020-21, £57.3 billion in 2022-23 and £17.0 billion in 2025-26. The rest of the interest is the total less that. The size of each kind of bond, and net debt of £2,344 billion, are the office's figures for the end of March 2022. The loss on ordinary bonds is their amount times consumer price inflation over the following year; the cost after inflation is the year's interest less net debt times the same rate. Both are rough and ignore changes in bond prices. The comparison with the G7 is from S&P Global. A financial year runs from April to March."
   },
   {
    "kind": "case",
@@ -1198,22 +1350,22 @@
    "id": "london-stands-still",
    "tab": "uk-regions",
    "kicker": "UK · Nations and regions",
-   "title": "London house prices went up for so long that people forgot they could stop",
-   "dek": "Between January 2011 and July 2016 the average London home gained {pch:HP_LON@2011-01..2016-07|pct0}. In the ten years after that it gained {pch:HP_LON@2016-07..2026-10|pct0}. Everywhere else carried on. The rest of the country has been catching up with London, though perhaps not in the way that ministers had in mind.",
+   "title": "London homes have lost a quarter of their real value since 2016, and cost more each month to buy",
+   "dek": "The average London home sold for £{v:HP_LON@2016-07|num0},000 in July 2016 and £{v:HP_LON@2026-10|num0},000 in October 2026. That looks like ten quiet years. After inflation it is a fall of more than a quarter, and it has not made buying any easier. Both things are true because a home has two prices: the one on the advertisement and the one that leaves the bank account every month.",
    "from": "2011-01",
    "to": "2026-10",
    "stats": [
     {
-     "value": "{pch:HP_LON@2011-01..2016-07|spct0}, then {pch:HP_LON@2016-07..2026-10|spct0}",
-     "label": "London house prices, January 2011 to July 2016 and July 2016 to October 2026"
-    },
-    {
-     "value": "{pch:HP_NE@2011-01..2016-07|spct0}, then {pch:HP_NE@2016-07..2026-10|spct0}",
-     "label": "the same for the North East of England"
+     "value": "{pch:HP_LON@2016-07..2026-10|spct0}",
+     "label": "London house prices, July 2016 to October 2026"
     },
     {
      "value": "{pch:HPREAL_LON@2016-07..2026-10|spct0}",
-     "label": "London prices since July 2016 after inflation (calculated)"
+     "label": "the same after inflation (calculated)"
+    },
+    {
+     "value": "+56%",
+     "label": "the monthly payment on that home, for a buyer with a 25% deposit (calculated)"
     },
     {
      "value": "{v:HPRATIO@2016-07|num1} to {v:HPRATIO@2026-10|num1}",
@@ -1222,10 +1374,59 @@
    ],
    "sections": [
     {
-     "title": "One flat, four houses",
+     "title": "A fall that didn't look like one",
      "body": [
-      "At the start of 2011 the average home in London cost £{v:HP_LON@2011-01|num0},000. By July 2016 it cost £{v:HP_LON@2016-07|num0},000. In a good year an owner could make more by sleeping in the house than by going out to work from it.",
-      "The North East had a different experience. Prices there rose from £{v:HP_NE@2011-01|num0},000 to £{v:HP_NE@2016-07|num0},000 in the same five and a half years, which was less than nothing once inflation had been taken off. In the summer of 2016 one average London home would have paid for {v:HPRATIO@2016-07|num1} in the North East."
+      "Between January 2011 and July 2016 the average London home gained {pch:HP_LON@2011-01..2016-07|pct0}. In the ten years after that it gained {pch:HP_LON@2016-07..2026-10|pct0}, while prices in general rose by 44% (calculated).",
+      "In the money of October 2026, the home of July 2016 was worth £{v:HPREAL_LON@2016-07|num0},000. It is now worth £{v:HPREAL_LON@2026-10|num0},000, which is {pch:HPREAL_LON@2016-07..2026-10|pct0a} less. Had that happened in two years it would have been called a crash. Spread over ten, it passed with little comment, because people compare a house price with the price they paid and seldom with the price of everything else."
+     ],
+     "chart": {
+      "title": "The same prices in today's money",
+      "from": "2011-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "HPREAL_LON",
+        "name": "London, £ thousand in October 2026 money",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "HPREAL_UK",
+        "name": "UK average",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-07",
+        "label": "July 2016"
+       },
+       {
+        "at": "2022-09",
+        "label": "Rates jump"
+       }
+      ],
+      "caption": "After inflation London drifts down from 2016 and falls faster from 2022. The UK average goes on rising until 2021, and by 2026 it too is below where it was in 2016.",
+      "link": [
+       "#uk-regions",
+       "UK: nations and regions"
+      ]
+     }
+    },
+    {
+     "title": "What had pushed it up",
+     "body": [
+      "Several things had pulled the same way. Loans were cheap. Jobs were growing in London faster than homes. Buyers from abroad looked for somewhere safe when there was trouble at home. And it is hard to build in London, for reasons that include the green belt, protected views and the wishes of people who already live there.",
+      "When a place can't easily add homes, extra demand goes into the price. It works in reverse too. If the demand eases, there's little else for the price to rest on."
+     ]
+    },
+    {
+     "title": "What stopped it?",
+     "body": [
+      "Two explanations are usually given. The first is policy. From 2014 the Bank of England limited how many very large mortgages, measured against income, a lender could make. In December 2014 stamp duty was cut for most buyers and raised on homes above £937,500, most of them in and around London. The aim was a fairer tax without sudden steps. In April 2016 a 3% surcharge came in for second homes, meant to help first-time buyers compete with landlords, and from 2017 landlords lost part of their tax relief.",
+      "The second is the referendum of June 2016, after which some buyers and firms waited to see what would follow.",
+      "Both fit the date when prices stopped rising. Neither fits the date when most of the value went. By July 2022, six years on, London was {pch:HPREAL_LON@2016-07..2022-07|pct0a} down after inflation. Nearly three-quarters of the whole loss came in the four years after that (calculated). Whatever ended the boom, something else did most of the damage."
      ],
      "chart": {
       "title": "London, and everybody else",
@@ -1255,9 +1456,13 @@
        {
         "at": "2016-06",
         "label": "Referendum"
+       },
+       {
+        "at": "2022-08",
+        "label": "London's peak"
        }
       ],
-      "caption": "London climbs steeply, then wanders about. The North East does nothing much for years and then gets going.",
+      "caption": "London climbs steeply, then moves sideways, then slips. The other two rise slowly for years and gain most after 2020.",
       "link": [
        "#uk-regions",
        "UK: nations and regions"
@@ -1265,66 +1470,56 @@
      }
     },
     {
-     "title": "Why it went up",
+     "title": "The price that buyers pay",
      "body": [
-      "There were several reasons and they all pushed the same way. Interest rates were close to nothing, so a large loan cost little to carry. The jobs were in London. Money from abroad arrived whenever something alarming happened abroad, which was often. And hardly anything could be built to meet all this, because the people who already had houses in London took a close interest in planning applications.",
-      "When a place can't add homes, extra demand goes into the price. That works splendidly on the way up. It also means that when the demand eases there is nothing underneath."
-     ]
-    },
-    {
-     "title": "Why it stopped",
-     "body": [
-      "Nobody rang a bell. In 2014 the Bank of England limited how many large mortgages, measured against the borrower's income, a lender could hand out. That mattered little in Sunderland. In December of that year the government cut stamp duty for most buyers and raised it for homes above £937,500, most of which are in London and around it. The tax on a £3 million house went from £210,000 to £273,750. In April 2016 it added 3% for anyone buying a second home, which made it £363,750. From 2017 landlords began to lose their tax relief on mortgage interest.",
-      "Then in June 2016 the country voted to leave the European Union. It is tempting to give that the credit, because the date fits so neatly. But the taxes had come first, and so had the arithmetic. Buyers had run out of income to borrow against."
+      "In 2022 inflation passed 10% and mortgage rates rose with it. Take a buyer who puts down a quarter and borrows the rest over 25 years on a two-year fixed rate. In July 2016 that rate was {v:MORT2@2016-07|pct2}, and the average London home cost about £1,570 a month. In October 2026 the rate was {v:MORT2@2026-10|pct2} and the monthly cost was about £2,440. That is 56% more, for a home whose price had risen by {pch:HP_LON@2016-07..2026-10|pct0} (calculated).",
+      "Average pay rose by about 52% over the same ten years. So for a new buyer, measured by the month, London is about as expensive as it was at the top of the boom. What has become cheaper is the deposit. What has become dearer is the money.",
+      "Then who gained from the fall? Somebody with savings and little need to borrow. A person starting out with a small deposit did not."
      ],
-     "quote": "Prices in London did not crash. They stood still while everything else got more expensive, which comes to much the same and is less embarrassing."
-    },
-    {
-     "title": "The slow crash",
-     "body": [
-      "London prices did reach a new high of £{v:HP_LON@2022-08|num0},000 in August 2022. Within weeks mortgage rates had jumped. The bigger the loan, the more that hurts, and the biggest loans are in London. In October 2026 the average was £{v:HP_LON@2026-10|num0},000, which was {pch:HP_LON@2025-10..2026-10|pct1a} less than a year before.",
-      "Adjusted for inflation it looks worse. In today's money the average London home was worth £{v:HPREAL_LON@2016-07|num0},000 in July 2016 and has lost {pch:HPREAL_LON@2016-07..2026-10|pct0a} of that. Had it happened in a single year there would have been an inquiry."
-     ],
+     "quote": "What has become cheaper is the deposit. What has become dearer is the money.",
      "chart": {
-      "title": "The same prices in today's money",
+      "title": "What a new loan cost",
       "from": "2011-01",
-      "to": "2026-10",
+      "to": "2026-11",
       "series": [
        {
-        "id": "HPREAL_LON",
-        "name": "London, £ thousand in October 2026 money",
-        "fmt": "num0",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "HPREAL_UK",
-        "name": "UK average",
-        "fmt": "num0",
+        "id": "MORT2",
+        "name": "New two-year fixed mortgage, 25% deposit",
+        "fmt": "pct1",
         "color": "var(--color-cool)"
        }
       ],
       "notes": [
        {
-        "at": "2016-06",
-        "label": "Referendum"
+        "at": "2016-07",
+        "label": "July 2016"
        },
        {
-        "at": "2022-09",
-        "label": "Rates jump"
+        "at": "2022-10",
+        "label": "October 2022"
        }
       ],
-      "caption": "After inflation London is most of the way back to where it was at the start of 2011. The UK as a whole is about a tenth up.",
+      "caption": "For ten years the line slides towards 1%. In 2022 it rises further in ten months than it had fallen in ten years, and it has not gone back.",
       "link": [
-       "#uk-regions",
-       "UK: nations and regions"
+       "#uk-rates?s=history",
+       "UK rates: policy, spreads and credit"
       ]
      }
     },
     {
-     "title": "Where everyone went",
+     "title": "Why London and not Durham?",
      "body": [
-      "More people leave London for the rest of the country every year than come the other way. In the year to June 2012 the difference was {v:LONLEFT@2012-06|num0},000. In 2016 it was {v:LONLEFT@2016-06|num0},000, in the pandemic year to June 2021 it was {v:LONLEFT@2021-06|num0},000, and it has stayed above 120,000 since. Many of them had sold something in London, and brought the money.",
-      "Meanwhile prices have risen by {pch:HP_NW@2016-07..2026-10|pct0} in the North West since July 2016 and by {pch:HP_NI@2016-07..2026-10|pct0} in Northern Ireland, which had been getting over a crash of its own. One London home now buys {v:HPRATIO@2026-10|num1} in the North East. That is still a great many. But a Londoner who bought in 2016 and an owner in Durham have had very different decades, and for once it was the one in Durham who came out ahead."
+      "Mortgage rates went up everywhere. Yet since July 2016 prices have risen by {pch:HP_NE@2016-07..2026-10|pct0} in the North East and {pch:HP_NW@2016-07..2026-10|pct0} in the North West. If borrowing costs explain London, they should explain those too.",
+      "Here is a test. Suppose that buyers in 2026 could spend the same share of their pay on the mortgage as buyers in 2016. Pay is up by half and the payment on each pound borrowed is up by half as well, so on a two-year rate they could afford almost exactly the price of 2016. For London that is £507,000, or £563,000 on a five-year rate. The actual figure, £{v:HP_LON@2026-10|num0},000, lies between the two (calculated).",
+      "Do the same for the North East and the answer is £118,000. The actual price is £{v:HP_NE@2026-10|num0},000. Buyers there are paying a much larger share of their income than they did, and they can, because the share was low to begin with. A likely reading is that London in 2016 was already at the limit of what lenders would lend and buyers could pay, and that most of the country was not. The sum fits that account but doesn't prove it, and it uses average pay for the whole country."
+     ]
+    },
+    {
+     "title": "Is this how homes become affordable?",
+     "body": [
+      "Every year more people leave London for the rest of the UK than arrive from it. The difference was {v:LONLEFT@2012-06|num0},000 in the year to June 2012, {v:LONLEFT@2016-06|num0},000 in 2016 and {v:LONLEFT@2025-06|num0},000 in 2025. Some of them sold in London and bought where prices were lower, which may be part of why prices there rose. The figures don't say how large a part.",
+      "Some people see the past ten years as a success. Homes came down a long way against wages without a crash, a wave of repossessions or a banking crisis. Others see a decade in which owners who bought in 2016 lost and tenants still couldn't buy. London remains {v:HPRATIO@2026-10|num1} times as dear as the North East.",
+      "The wider point is about the word affordable. A price can fall for ten years while the cost of paying it rises, because the price of a home and the price of a loan usually move against each other. If interest rates come down, the monthly cost will too. Will the price stay where it is when that happens?"
      ],
      "chart": {
       "title": "Net departures from London",
@@ -1335,16 +1530,20 @@
         "id": "LONLEFT",
         "name": "People leaving for the rest of the UK, less those arriving, thousand a year",
         "fmt": "num0",
-        "color": "var(--color-ok)"
+        "color": "var(--color-accent)"
        }
       ],
       "notes": [
        {
-        "at": "2020-03",
-        "label": "Lockdown"
+        "at": "2016-06",
+        "label": "2016"
+       },
+       {
+        "at": "2021-06",
+        "label": "Pandemic"
        }
       ],
-      "caption": "The figure doubled between 2012 and 2016 as London grew dearer. People moving in from abroad are not counted here.",
+      "caption": "The figure doubled between 2012 and 2016, as London grew dearer. It jumped in the pandemic and has stayed above the level of 2016 since. People arriving from abroad are not counted here.",
       "link": [
        "#uk-regions",
        "UK: nations and regions"
@@ -1369,7 +1568,7 @@
      "cite": "Miles and Monro (2021), *UK House Prices and Three Decades of Decline in the Risk-free Real Interest Rate*, Economic Policy."
     }
    ],
-   "sources": "Average prices: HM Land Registry's UK House Price Index. The latest months are often revised. Prices after inflation are calculated here with the consumer prices index. Moves within the UK: Office for National Statistics, years to June. Stamp duty on a £3 million home is worked out from the published rates."
+   "sources": "Average prices: HM Land Registry's UK House Price Index; the latest months are often revised. Mortgage rates: Bank of England. Pay, prices and moves within the UK (years to June): Office for National Statistics. Prices after inflation use the consumer prices index. Calculated here: the monthly payment, on a loan of 75% of the average price repaid over 25 years at the average two-year fixed rate; and the price a buyer could afford, which is the price of October 2016 times the rise in pay to October 2026, times the change in what each pound a month will borrow. Pay is regular pay, built up from its yearly changes. Taxes, fees and running costs are left out. The limit on large loans, the tax changes and their dates are from the Bank of England, HM Treasury and HM Revenue and Customs; £937,500 is where the stamp duty of the old and new systems is equal."
   },
   {
    "kind": "case",
@@ -1528,34 +1727,34 @@
    "id": "ftse-since-2000",
    "tab": "uk-markets",
    "kicker": "UK · Market overview",
-   "title": "British shares have been climbing for twenty-six years and are still below where they started",
-   "dek": "In January 2000 the FTSE 100 averaged {v:FTSE100@2000-01|num0}. In November 2026 it averaged {v:FTSE100@2026-11|num0}, which sounds like progress. Take off the rise in prices and it has lost {pch:FTSEREAL@2000-01..2026-11|pct0a}. Those who owned it did rather better than that, for a reason that never makes the news.",
+   "title": "After inflation the FTSE 100 is still below its level of 2000. The people who owned it are not",
+   "dek": "In January 2000 the FTSE 100 averaged {v:FTSE100@2000-01|num0}. In November 2026 it averaged {v:FTSE100@2026-11|num0}. Take off the rise in prices and it has lost {pch:FTSEREAL@2000-01..2026-11|pct0a}. It is one of the best-known facts about British shares, and it depends on two choices: the month the count starts, and leaving out what the companies paid their owners along the way.",
    "from": "2000-01",
    "to": "2026-11",
    "stats": [
     {
-     "value": "{pch:FTSE100@2000-01..2026-11|spct0}",
-     "label": "FTSE 100, January 2000 to November 2026"
+     "value": "{pch:FTSEREAL@2000-01..2026-11|spct0}",
+     "label": "FTSE 100 after inflation, January 2000 to November 2026, without dividends (calculated)"
     },
     {
-     "value": "{pch:FTSEREAL@2000-01..2026-11|spct0}",
-     "label": "the same after inflation, without dividends (calculated)"
+     "value": "About double",
+     "label": "the same money after inflation, with dividends put back in (calculated)"
+    },
+    {
+     "value": "282 of 322",
+     "label": "starting months since 2000 from which the index is up after inflation, without dividends (calculated)"
     },
     {
      "value": "{pch:IDX250@2000-01..2026-11|spct0}",
-     "label": "FTSE 250, the next 250 companies"
-    },
-    {
-     "value": "{pch:FTSE100@2000-01..2003-03|spct0}",
-     "label": "FTSE 100, January 2000 to March 2003"
+     "label": "FTSE 250, the next 250 companies, over the same years, before inflation"
     }
    ],
    "sections": [
     {
-     "title": "The last trading day of the century",
+     "title": "The last trading days of 1999",
      "body": [
-      "On 30 December 1999 the FTSE 100 closed at 6,930, a record. Telephone companies had just discovered the internet, and Vodafone was on its way to being the largest company in Europe. Everybody understood that the old ways of valuing a share no longer applied.",
-      "They did, of course. By March 2003 the index averaged {v:FTSE100@2003-03|num0}. It climbed back by 2007, in time for the banks to fail. It did not close above that record until 24 February 2015, by which time a baby born on the day was doing GCSEs."
+      "On 30 December 1999 the FTSE 100 closed at 6,930, a record. Shares in telephone and technology companies had risen very fast, and investors were paying prices that made sense only if profits grew faster than they ever had.",
+      "They didn't. By March 2003 the index averaged {v:FTSE100@2003-03|num0}. It recovered by 2007 and fell again when the banks failed. It did not close above the old record until 24 February 2015. After inflation it still hasn't got back."
      ],
      "chart": {
       "title": "Two ways of looking at the same shares",
@@ -1585,7 +1784,7 @@
         "label": "Record"
        }
       ],
-      "caption": "The blue line rises. The orange line, which is what the shares would buy, has never got back to where it was in 2000.",
+      "caption": "As quoted, the index passes its old peak in 2015 and keeps rising. After inflation it has never got back to where the chart begins.",
       "link": [
        "#uk-markets",
        "UK: market overview"
@@ -1593,16 +1792,19 @@
      }
     },
     {
-     "title": "A bad place to start",
+     "title": "How much of it is the date?",
      "body": [
-      "The first reason is the date. Shares in 2000 were about as dear as they have ever been, and the price that you pay settles a good deal of what you get. Someone who bought in March 2003 has nearly tripled the money. But a high price can't be the whole story, because American shares were dearer still. They fell about as far, and today they stand at more than five times where they were in January 2000."
+      "A comparison that starts at a peak will always look poor. So start it everywhere. There are 322 months from January 2000 to October 2026. From 282 of them, the index in November 2026 was higher after inflation, before counting a single dividend. Nearly all of the losing starts fall before 2008 (calculated).",
+      "Few people put in all their money in one month, either. Suppose someone had bought the same amount, in real terms, every month since January 2000. Without dividends they would be about 15% ahead of inflation. The buyer of March 2003 would be {pch:FTSEREAL@2003-03..2026-11|pct0} ahead.",
+      "So the famous figure is accurate, and it describes one of the worst months in the record. What it can't explain is America, where shares were dearer still in 2000."
      ]
     },
     {
-     "title": "The wrong hundred",
+     "title": "The gap with America opened later than it seems",
      "body": [
-      "The second reason is what is in it. The FTSE 100 is made of banks, oil companies, miners, drug makers, tobacco and people who sell soap. They are sound businesses. Few of them have been the future since about 1910. The companies that carried the American index were founded in garages in California, and Britain's garages were let to people with cars in them.",
-      "The index is not the country, either. Its members earn most of their money abroad. The FTSE 250, where the middling companies live and rather more of the business is British, went up by {pch:IDX250@2000-01..2026-11|pct0} over the same years. That is after a referendum, a pandemic and a good many prime ministers. For more than twenty years it was ahead of the Americans."
+      "Since January 2000 the S&P 500 has risen by {pch:IDXSPX@2000-01..2026-11|pct0} in dollars, and the FTSE 100 by {pch:IDX100@2000-01..2026-11|pct0}. It is easy to imagine a quarter-century of slow British decline. The years don't bear that out.",
+      "By December 2012 the S&P 500 was up by {pch:IDXSPX@2000-01..2012-12|pct0}. The FTSE 100 was down by {pch:IDX100@2000-01..2012-12|pct0a}. After thirteen years there was hardly anything between them. Nearly all of the gap has opened since, and a large part of America's rise came from a few very large technology companies.",
+      "The FTSE 100 has few companies of that kind. It is mostly banks, oil, mining, medicines, tobacco and household goods. That is a fact about which industries grew where, and it says little about how well any one British company was run."
      ],
      "chart": {
       "title": "Same start, different finish",
@@ -1632,9 +1834,13 @@
        {
         "at": "2008-09",
         "label": "Lehman"
+       },
+       {
+        "at": "2012-12",
+        "label": "End of 2012"
        }
       ],
-      "caption": "January 2000 is 100. The middling British companies were ahead of the Americans from 2001 until the start of 2023. The famous hundred kept up with the Americans until about 2012, and then stopped.",
+      "caption": "January 2000 is 100. At the end of 2012 the FTSE 100 and the S&P 500 are close together. The FTSE 250 is ahead of both for most of the time until 2023.",
       "link": [
        "#uk-markets",
        "UK: market overview"
@@ -1642,18 +1848,57 @@
      }
     },
     {
-     "title": "The buyers went home",
+     "title": "The index is not the country",
      "body": [
-      "The third reason is who was buying. In 1997 British pension funds and insurers owned 45.7% of the shares quoted in London. By 2022 they owned about 4%. Accountants and regulators had told them that shares were risky, so they bought government bonds instead. In the autumn of 2022 they found out about those.",
-      "More than half of the market now belongs to foreigners. They have no particular reason to prefer it."
+      "Companies in the FTSE 100 earn most of their money abroad. The FTSE 250, made of the next 250, does more of its business in Britain. It gained {pch:IDX250@2000-01..2026-11|pct0} and was ahead of the American index for most of twenty years.",
+      "Since the autumn of 2021 the order has turned round. From that September to November 2026 the FTSE 100 rose by {pch:BIG21@2021-09..2026-11|pct0} and the FTSE 250 by {pch:MID21@2021-09..2026-11|pct0}. Higher interest rates help banks and weigh on firms that borrow at home, which may explain some of it.",
+      "The owners have changed as well. In 1997 British pension funds and insurers held 45.7% of shares quoted in London. By 2022 they held 4.2%, and investors abroad held 57.7%. New accounting rules and regulation had encouraged pension schemes to hold bonds that match what they owe. That made pensions safer in one way. Some argue that it also left British companies with fewer natural buyers and a lower price. Others answer that a cheap share is cheap for investors everywhere, and that somebody would have bought. The evidence doesn't settle it."
      ],
-     "quote": "A nation of shopkeepers sold its shares to the customers."
+     "chart": {
+      "title": "Since interest rates began to rise",
+      "from": "2019-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "BIG21",
+        "name": "FTSE 100, September 2021 = 100",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "MID21",
+        "name": "FTSE 250",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-09",
+        "label": "September 2021"
+       }
+      ],
+      "caption": "Before September 2021 the two move together. After it the large companies climb and the middling ones take five years to get back.",
+      "link": [
+       "#uk-markets",
+       "UK: market overview"
+      ]
+     }
     },
     {
-     "title": "The part that nobody quotes",
+     "title": "What the index leaves out",
      "body": [
-      "All of this leaves something out. The FTSE 100 pays large dividends, usually between 3% and 4% a year, and the index takes no notice of them. A company that hands its profits to its owners has less left to grow with, so the share price goes up more slowly. The American companies kept the money and the British ones paid it out.",
-      "Put 3.5% a year back in for twenty-six years and the picture changes. The owner of 2000 has about doubled the money after inflation is taken off and dividends are put in. It is still a poor return for a quarter of a century of worry. But it isn't a loss, and the number on the evening news never says so."
+      "A share pays its owner in two ways. The price may rise, and the company may hand over cash. An index of prices counts only the first. A company that pays out much of its profit has less left to grow with, so its price tends to rise more slowly. British companies have long paid out more than American ones.",
+      "There is a neat way to see how much that is worth. Between the two record closes, in December 1999 and February 2015, the index went nowhere. So whatever an owner earned in those years was dividends. London Business School worked it out: 67% in all, or 3.4% a year.",
+      "Carry that rate on to November 2026 and take off inflation. The buyer of January 2000, the one with the famous loss, has roughly doubled their money, a return of about 2.6% a year above prices. The buyer who put in the same amount every month earned about 4.3% (calculated). These are sums before tax and costs, and they assume that every dividend was used to buy more shares."
+     ],
+     "quote": "An index of share prices leaves out what the companies paid their owners."
+    },
+    {
+     "title": "What is a price index for?",
+     "body": [
+      "None of this makes the FTSE 100 a good investment since 2000. An owner of American shares did much better. There is a serious case that low share prices make it harder for growing British firms to raise money at home, and that too much was paid out and too little invested. There is also a case that returning cash is what a mature company should do when it has no better use for it.",
+      "But the question of whether shares were worth owning can't be answered by the number on the news. That number was designed to show whether prices are higher than yesterday. Over a day, the two questions are the same. Over a quarter of a century they part company by a factor of more than two. Which other long comparisons rest on a figure built for the short run?"
      ]
     }
    ],
@@ -1674,15 +1919,15 @@
      "cite": "Bessembinder (2018), *Do Stocks Outperform Treasury Bills?*, Journal of Financial Economics."
     }
    ],
-   "sources": "Share indices: FTSE Russell and S&P Dow Jones Indices, via Yahoo Finance. British indices are monthly averages and the American one is the close of each month. None includes dividends. After inflation means the consumer prices index of the Office for National Statistics, calculated here. Who owns British shares is from the same office's survey for 2022. The sum with dividends is a rough one, at 3.5% a year before tax and costs."
+   "sources": "Share indices: FTSE Russell and S&P Dow Jones Indices, via Yahoo Finance. British indices are monthly averages and the American one is the close of each month. None includes dividends. After inflation means the consumer prices index of the Office for National Statistics. Calculated here: the number of starting months, from January 2000 to October 2026, whose index after inflation is below that of November 2026; the monthly buyer, who puts in the same amount after inflation each month; and the sums with dividends, which add 3.4% a year throughout. That rate is London Business School's figure for the end of 1999 to February 2015, and applying it to later years is an assumption. The record closes were reported at the time. Who owns British shares is from the Office for National Statistics' survey for 2022."
   },
   {
    "kind": "case",
    "id": "inflation-2022",
    "tab": "uk-economy",
    "kicker": "UK · Economy",
-   "title": "Inflation came down in the end. Prices didn't",
-   "dek": "In October 2022 British prices were {v:CPIY@2022-10|pct1} higher than a year before, the most for forty-one years. It took until the spring of 2024 for inflation to get back to about 2%. Ministers were pleased and voters were not, and both were looking at the same figures.",
+   "title": "Inflation came down in 2024. Prices stayed up, and pay took nearly three years to catch them",
+   "dek": "In October 2022 British prices were {v:CPIY@2022-10|pct1} higher than a year before, the fastest rise for about forty years. By the spring of 2024 inflation was back near its 2% target. Officials could say that it was over, and many households felt that it wasn't. They were not disagreeing about the figures. They were looking at two different ones.",
    "from": "2019-01",
    "to": "2026-11",
    "stats": [
@@ -1691,121 +1936,27 @@
      "label": "inflation in October 2022, the peak"
     },
     {
-     "value": "{v:ENERGYP@2022-10|pct0}",
-     "label": "rise in household energy prices over the same year"
-    },
-    {
-     "value": "{v:FOODP@2023-03|pct1}",
-     "label": "rise in food prices over the year to March 2023"
-    },
-    {
      "value": "{pch:CPILEVEL@2021-07..2026-11|spct0}",
      "label": "prices in November 2026 against July 2021"
+    },
+    {
+     "value": "One month's pay",
+     "label": "what the average worker had lost to prices before pay caught up (calculated)"
+    },
+    {
+     "value": "+38% and +30%",
+     "label": "food prices and average pay, October 2021 to October 2026 (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "The gas bill",
+     "title": "A speed and a distance",
      "body": [
-      "In the summer of 2021 the Bank of England had very little to worry about. Inflation was {v:CPIY@2021-07|pct1} and its target is 2%. Then the world reopened all at once and wanted ships, chips and gas, and Russia began to send Europe less of the last of these than it had been expected to.",
-      "British households are shielded from the gas market by a price cap, which is reset every so often. It is a shield that arrives late and then falls on your foot. In April 2022 the cap for a typical home went from £1,277 to £1,971 a year. In October it was due to go to £3,549. The government stepped in and held it at £2,500, and even so household energy cost {v:ENERGYP@2022-10|pct0} more than a year earlier."
+      "Inflation is a speed. It says how fast prices are rising now. The price level is a distance. It says how far they have come. When inflation falls from 11% to 2%, prices don't go back. They go on rising, more slowly, from where they had got to.",
+      "Had prices kept to the Bank of England's 2% target since July 2021, they would have been up by {d:CPIPATH@2021-07..2026-11|num0}% in November 2026. They were up by {pch:CPILEVEL@2021-07..2026-11|pct0}. That leaves them about 17% above the path (calculated). By October 2023, when inflation was still {v:CPIY@2023-10|pct1}, most of that gap was already there."
      ],
      "chart": {
-      "title": "One thing after another",
-      "from": "2019-01",
-      "to": "2026-11",
-      "series": [
-       {
-        "id": "ENERGYP",
-        "name": "Household energy, change over a year",
-        "fmt": "pct0",
-        "color": "var(--color-cool)",
-        "right": true
-       },
-       {
-        "id": "FOODP",
-        "name": "Food",
-        "fmt": "pct0",
-        "color": "var(--color-ok)"
-       },
-       {
-        "id": "SERVP",
-        "name": "Services",
-        "fmt": "pct0",
-        "color": "var(--color-accent)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2022-02",
-        "label": "Ukraine"
-       }
-      ],
-      "caption": "Energy goes first and food follows. Services are last to arrive and last to leave.",
-      "link": [
-       "#uk-economy?s=inflation",
-       "UK economy: prices"
-      ]
-     }
-    },
-    {
-     "title": "Into the shopping",
-     "body": [
-      "Gas doesn't stay in the boiler. It makes fertiliser, heats greenhouses and bakes bread. Food prices were rising by {v:FOODP@2022-01|pct1} a year at the start of 2022 and by {v:FOODP@2023-03|pct1} in March 2023, by which time wholesale gas had been falling for half a year. People who had put up with the gas bill were surprised by the price of cheese.",
-      "It fell hardest on those with least. The poorer a household is, the more of its money goes on heating and eating, and there is no cheaper brand of gas."
-     ]
-    },
-    {
-     "title": "Then the wages",
-     "body": [
-      "Economists had one real fear, which was the 1970s. Prices go up, so workers ask for more, so prices go up again. For a while it looked possible. Nurses, train drivers and barristers went on strike. Regular pay was rising by {v:PAYREG@2023-08|pct1} in the summer of 2023, and since a haircut or a hotel is mostly somebody's wages, the price of services was rising by {v:SERVP@2023-07|pct1}.",
-      "But pay was following prices and not leading them. For twenty months it lagged behind. In October 2022 the average worker's pay bought {v:REALPAY@2022-10|num1a}% less than it had a year before."
-     ],
-     "chart": {
-      "title": "Pay after inflation",
-      "from": "2019-01",
-      "to": "2026-10",
-      "series": [
-       {
-        "id": "REALPAY",
-        "name": "Regular pay less prices, change over a year",
-        "fmt": "pct1",
-        "color": "var(--color-accent)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2021-11",
-        "label": "Below zero"
-       },
-       {
-        "at": "2023-07",
-        "label": "Above"
-       }
-      ],
-      "caption": "Below the line, pay is falling behind. It spent twenty months there. In October 2026 it had just dipped under again.",
-      "link": [
-       "#uk-economy?s=labour",
-       "UK economy: jobs and pay"
-      ]
-     }
-    },
-    {
-     "title": "Who brought it down",
-     "body": [
-      "The Bank of England raised its rate from 0.1% to {v:BANKRATE@2023-09|pct2} between December 2021 and August 2023. By May 2024 inflation was back at {v:CPIY@2024-05|pct1}. How far the one caused the other is still argued over. Much of the fall was arithmetic. When a price that has doubled stays where it is, the rise over a year drops to nothing twelve months later. In October 2023 household energy went from up 5% to down {v:ENERGYP@2023-10|num0a}% on a year before in a single month.",
-      "The more stubborn part was services, and that is the part that interest rates are supposed to reach. In November 2026 those were still rising by {v:SERVP@2026-11|pct1}."
-     ],
-     "quote": "A fever that has gone leaves the patient well. Inflation that has gone leaves everything where it got to."
-    },
-    {
-     "title": "Up is up",
-     "body": [
-      "This is the point that politicians found hard to get across, or perhaps found it wiser not to. When inflation falls from {v:CPIY@2022-10|num0}% to 2%, prices are not falling. They are rising more slowly from a higher place. Had they kept to the target since July 2021 they would be up by {d:CPIPATH@2021-07..2026-11|num0}%. They are up by {pch:CPILEVEL@2021-07..2026-11|pct0}.",
-      "Pay has caught up by now, more or less. That is not how people see it. The rise in pay they earned. The rise in prices was done to them."
-     ],
-     "chart": {
-      "title": "Where prices went, and where they were supposed to go",
+      "title": "Where prices went, and where the target would have put them",
       "from": "2019-01",
       "to": "2026-11",
       "series": [
@@ -1826,14 +1977,124 @@
        {
         "at": "2021-07",
         "label": "July 2021"
+       },
+       {
+        "at": "2024-05",
+        "label": "Inflation back at 2%"
        }
       ],
-      "caption": "Most of the gap opened in two years. It has widened slowly since, and nobody has suggested closing it. The Bank's target lets bygones be bygones.",
+      "caption": "The gap opens in about two years. When inflation returns to 2% the lines stop separating so fast. They do not come back together.",
       "link": [
        "#uk-economy?s=inflation",
        "UK economy: prices"
       ]
      }
+    },
+    {
+     "title": "How it spread",
+     "body": [
+      "It began outside Britain. In 2021 the world economy reopened faster than factories and ships could keep up, and gas became scarce as Russia sent Europe less than expected. Then came the invasion of Ukraine.",
+      "Most British households are protected by a cap on energy prices that is reset every few months. It delays a rise and then passes it on all at once. In April 2022 the cap for a typical home went from £1,277 to £1,971 a year. It was due to reach £3,549 in October. The government held it at £2,500, and even so energy cost {v:ENERGYP@2022-10|pct0} more than a year before.",
+      "Gas also makes fertiliser, heats greenhouses and runs ovens. Food inflation went from {v:FOODP@2022-01|pct1} in January 2022 to {v:FOODP@2023-03|pct1} in March 2023. Last came services such as meals out and haircuts, where most of the cost is somebody's wages. They were rising by {v:SERVP@2023-07|pct1} in July 2023, and by {v:SERVP@2026-11|pct1} in November 2026."
+     ],
+     "chart": {
+      "title": "One thing after another",
+      "from": "2019-01",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "ENERGYP",
+        "name": "Household energy, change over a year",
+        "fmt": "pct0",
+        "color": "var(--color-accent)",
+        "right": true
+       },
+       {
+        "id": "FOODP",
+        "name": "Food",
+        "fmt": "pct0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "SERVP",
+        "name": "Services",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-02",
+        "label": "Ukraine"
+       }
+      ],
+      "caption": "Energy goes first and food follows. Services rise least and take longest to come down.",
+      "link": [
+       "#uk-economy?s=inflation",
+       "UK economy: prices"
+      ]
+     }
+    },
+    {
+     "title": "What brought it down?",
+     "body": [
+      "The Bank of England raised its rate from 0.1% to {v:BANKRATE@2023-09|pct2} between December 2021 and August 2023. How much of the fall in inflation it caused is still argued over.",
+      "Part of the fall needed no help. When a price jumps and then stays put, it drops out of the yearly rate twelve months later. In September 2023 household energy was up {v:ENERGYP@2023-09|num0}% on the year. In October it was down {v:ENERGYP@2023-10|num0a}%, and overall inflation fell by {d:CPIY@2023-09..2023-10|num1a} points in that one month.",
+      "Those who credit the Bank say that this misses the danger, which was that everybody would come to expect high inflation and act on it. Expectations stayed fairly calm, and higher rates may be a reason why. Those who doubt it point out that energy and food were set in world markets, and that higher rates added to the cost of mortgages and rents. Studies find both forces at work. They disagree on the shares."
+     ]
+    },
+    {
+     "title": "How far did pay fall behind?",
+     "body": [
+      "For twenty months, from November 2021 to June 2023, pay rose more slowly than prices. In October 2022 it bought {v:REALPAY@2022-10|num1a}% less than a year before. Then it began to gain. The yearly rate turned positive in July 2023.",
+      "But a positive rate, once again, is a speed. The distance took longer. Average pay did not buy what it had before the squeeze until about September 2024, nearly three years after it began (calculated).",
+      "And catching up doesn't pay back what was missed on the way. Add up the shortfall in every month and it comes to about one month's pay. The small gains since have made up about a fifth of that (calculated). A worker whose pay has fully recovered is still poorer by most of a month's wages than if prices had never run ahead. This is an average. Some people's pay kept up, and others' has not caught up yet."
+     ],
+     "quote": "Catching up does not pay back what was missed on the way.",
+     "chart": {
+      "title": "Pay after inflation",
+      "from": "2019-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "REALPAY",
+        "name": "Regular pay less prices, change over a year",
+        "fmt": "pp1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-11",
+        "label": "Below zero"
+       },
+       {
+        "at": "2023-07",
+        "label": "Above"
+       }
+      ],
+      "caption": "The area below the line is what was lost. Pay has to spend a long time above the line before the loss is made up, and by October 2026 it had slipped just below again.",
+      "link": [
+       "#uk-economy?s=labour",
+       "UK economy: jobs and pay"
+      ]
+     }
+    },
+    {
+     "title": "Whose prices?",
+     "body": [
+      "From October 2021 to October 2026 average pay rose by about 30% and prices by 28%. On that count the average worker is slightly ahead. Now take the parts. Services rose by 29%, food by 38% and household energy by 52% (calculated).",
+      "Nobody buys the average. The less a household has, the more of its money goes on food and heating, so for many poorer households prices have run well ahead of 30%. Pensions and most benefits are raised with prices, but some months later, and the wait was costly when prices were moving fast.",
+      "This may be a good part of why the official account and the everyday one sounded so different. It is not that people can't read a chart. Food and energy are what they pay for most often, and those are the prices that rose most."
+     ]
+    },
+    {
+     "title": "Should the target remember?",
+     "body": [
+      "The Bank's target is about speed only. It asks for 2% from wherever prices happen to be. It doesn't ask for past mistakes to be reversed. Some economists would prefer a target for the level, so that a period above the path is followed by one below it. People could then trust what a pound will be worth in ten years.",
+      "The usual answer is the cost. To get back to the old path within five years, prices would have to fall by about 1.1% a year, every year (calculated). To bring that about, a central bank would have to hold back spending and jobs for years to undo a rise that has already happened. Debts would grow heavier against wages. Most central banks have decided that it is not worth it.",
+      "That is a defensible choice, and it has a consequence that is seldom said aloud. A burst of inflation is permanent. Whoever lost by it is not going to be repaid by the end of it, only by a rise in what they earn. Would people have judged the return to 2% differently if they had been told that at the start?"
+     ]
     }
    ],
    "lessons": [
@@ -1844,7 +2105,7 @@
     },
     {
      "title": "People think that it robs them",
-     "body": "Ask Americans why they dislike inflation and most give the same answer: prices go up faster than wages. They seldom connect a rise in pay with a rise in prices. They think of the first as something that they earned and of the second as something that the government let happen.",
+     "body": "Ask Americans why they dislike inflation and most give the same answer: prices go up faster than wages. They seldom connect a rise in pay with a rise in prices. They tend to see the first as a reward for their own work and the second as something done to them.",
      "cite": "Stantcheva (2024), *Why Do We Dislike Inflation?*, Brookings Papers on Economic Activity."
     },
     {
@@ -1853,29 +2114,29 @@
      "cite": "Cavallo and Kryvtsov (2024), *Price Discounts and Cheapflation during the Post-Pandemic Inflation Surge*, Journal of Monetary Economics."
     }
    ],
-   "sources": "Prices and pay: Office for National Statistics. Regular pay leaves out bonuses and is a three-month average. Pay after inflation is one rate less the other, and the 2% path is worked out here from July 2021. Bank Rate: Bank of England. Energy bills are Ofgem's price cap for a typical home paying by direct debit, and the government's guarantee."
+   "sources": "Prices and pay: Office for National Statistics. Regular pay leaves out bonuses and is a three-month average; pay after inflation is one yearly rate less the other. Bank Rate: Bank of England. Calculated here: the 2% path, from July 2021; the level of pay after inflation, built up from its yearly changes and compared with the same month of the year to October 2021; the shortfall, which adds up the monthly gaps from November 2021 until they close; and the five-year changes in pay, food, energy and services, each built up from five yearly changes to October. If pay would otherwise have kept growing faster than prices, the loss is larger than shown. The rate of October 2022 is the highest in the official series, which begins in 1997; the office estimates that it was last higher in October 1981. Energy bills are Ofgem's cap for a typical home at the time, and the government's price guarantee."
   },
   {
    "kind": "case",
    "id": "deficit-forecasts",
    "tab": "uk-fiscal",
    "kicker": "UK · Public finances and debt",
-   "title": "The deficit is always about to go away",
-   "dek": "In June 2010 the British government was forecast to borrow £{v:FC2010@2015-10|num0} billion in 2015-16. It borrowed £{v:BORROWED@2015-10|num0} billion. In March 2015 it was going to have a surplus by 2018-19. It borrowed £{v:BORROWED@2018-10|num0} billion. The forecasts have been made twice a year since, by careful people, and they nearly always slope the same way.",
+   "title": "Since 2010 nearly every forecast has had the deficit shrinking. Taxes met the plan. Spending went past it",
+   "dek": "In June 2010 the British government was forecast to borrow £{v:FC2010@2015-10|num0} billion in 2015-16. It borrowed £{v:BORROWED@2015-10|num0} billion. In March 2022 it was forecast to borrow £{v:FC2022@2025-10|num0} billion in 2025-26. It borrowed £{v:BORROWED@2025-10|num0} billion. Governments of different parties were in office, the forecasters were independent, and the errors point the same way. The usual explanation is that the forecasters hoped for too much tax. The figures say otherwise.",
    "from": "2008-04",
    "to": "2032-03",
    "stats": [
     {
-     "value": "13 out of 13",
-     "label": "years in which borrowing beat the forecast made four years before, 2013-14 to 2025-26 (calculated)"
+     "value": "34 of 35",
+     "label": "forecasts since March 2010 in which borrowing falls over four years (calculated)"
     },
     {
-     "value": "£{v:MISS4@2025-10|num0} billion",
-     "label": "by how much in 2025-26 (calculated)"
+     "value": "13 of 13",
+     "label": "years in which borrowing beat the forecast made four years before (calculated)"
     },
     {
-     "value": "£{v:MISS1@2025-10|num0} billion",
-     "label": "the same for the forecast made one year before"
+     "value": "£62 and £116 billion",
+     "label": "how far receipts and spending came in above those forecasts, average of eleven years without the pandemic (calculated)"
     },
     {
      "value": "{v:DEBTPCT@2010-03-31|pct0} to {v:DEBTPCT@2026-03-31|pct0}",
@@ -1884,20 +2145,13 @@
    ],
    "sections": [
     {
-     "title": "A new broom",
+     "title": "Why there is an independent forecaster",
      "body": [
-      "After the banking crisis the government was borrowing £{v:BORROWED@2009-10|num0} billion a year, more than it ever had in peacetime. George Osborne became chancellor in May 2010 and said that it would be more or less over in five years. So that nobody need take his word for it, he handed the forecasts to a new body, the Office for Budget Responsibility, which was to be independent and tell the truth.",
-      "It was, and by its lights it did. The forecast for his first Budget had borrowing at £{v:FC2010@2015-10|num0} billion by 2015-16. Spending was duly cut. Borrowing came down as well, but a good deal more slowly than the line on the chart."
-     ]
-    },
-    {
-     "title": "Fishbones",
-     "body": [
-      "In March 2015 the line said that there would be a surplus of £{v:FC2015@2018-10|num0a} billion in 2018-19. Osborne liked this so much that he had it made into law. The law lasted until the summer of 2016, when the referendum gave him a reason to drop it, and gave the prime minister a reason to drop him.",
-      "In March 2022, with the pandemic paid for, borrowing was going to be £{v:FC2022@2024-10|num0} billion in 2024-25. It was £{v:BORROWED@2024-10|num0} billion. If you put all the forecasts on one picture you get the skeleton of a fish. The spine goes along and the bones all point down."
+      "In 2009-10, after the banking crisis, the government borrowed £{v:BORROWED@2009-10|num0} billion, a record in peacetime. The coalition that took office in May 2010 planned to close most of the gap in five years. It also gave the forecasts to a new body, the Office for Budget Responsibility. Until then chancellors had set the figures themselves, and people had come to doubt them. The purpose was to take away the temptation to be hopeful.",
+      "There have been thirty-five forecasts since March 2010. Compare each one's figure for the year it was made with its figure for four years later. In thirty-four, borrowing falls. The exception is March 2020 (calculated)."
      ],
      "chart": {
-      "title": "What was promised and what was borrowed",
+      "title": "What was forecast and what was borrowed",
       "from": "2008-04",
       "to": "2031-12",
       "series": [
@@ -1938,7 +2192,7 @@
         "label": "Pandemic"
        }
       ],
-      "caption": "Four forecasts out of thirty-five. Each begins where borrowing was at the time and sets off downhill.",
+      "caption": "Four forecasts out of thirty-five. Each begins close to what was being borrowed at the time and slopes down.",
       "link": [
        "#uk-fiscal?s=plan",
        "UK public finances: budgeted vs actual"
@@ -1946,12 +2200,11 @@
      }
     },
     {
-     "title": "It gets worse with distance",
+     "title": "Close up, and far away",
      "body": [
-      "Forecasting is hard, and forecasters should be wrong in both directions. A year ahead they lean towards hope, but not every time and not usually by much. In 2010-11 and 2021-22 the government borrowed a good deal less than had been expected.",
-      "Four years ahead it hasn't happened once. In every one of the thirteen years that can be checked, borrowing came out higher, though in 2016-17 by only £{v:MISS4@2016-10|num0} billion. A coin that did that would be taken away and looked at."
+      "If the errors were bad luck they would fall on both sides. One year ahead, some do. Borrowing was above the forecast in thirteen years out of sixteen and below it in three, and the miss was often small.",
+      "Four years ahead the pattern is plain. In all thirteen years that can be checked, the government borrowed more than had been forecast. The gap was only £{v:MISS4@2016-10|num0} billion in 2016-17 and £{v:MISS4@2025-10|num0} billion in 2025-26. Leave out the two years of the pandemic, which nobody could have planned for, and it averages £54 billion (calculated)."
      ],
-     "quote": "A forecast that is wrong at random is bad luck. One that is wrong in the same direction thirteen times is a point of view.",
      "chart": {
       "title": "How much more was borrowed than forecast",
       "from": "2010-04",
@@ -1976,7 +2229,7 @@
         "label": "Pandemic"
        }
       ],
-      "caption": "Above zero, the government borrowed more than it had been said that it would. The orange line never goes below. The blue one does now and then.",
+      "caption": "Above zero, more was borrowed than forecast. The four-year line never goes below. The one-year line does so three times.",
       "link": [
        "#uk-fiscal?s=plan",
        "UK public finances: budgeted vs actual"
@@ -1984,25 +2237,70 @@
      }
     },
     {
-     "title": "Whose fault is it?",
+     "title": "Which half was wrong?",
      "body": [
-      "Some of it is misfortune. Nobody had a pandemic in their figures, or a war in Ukraine. Some of it is productivity, which stopped growing in 2008 and was forecast to start again every year from then on. If the economy is smaller than expected, so are the taxes.",
-      "And some of it is the rules of the game. The forecasters must take the government at its word. If a chancellor says that fuel duty will go up with inflation next year, that goes in, though it has not gone up since 2011. If a chancellor says that spending will be tight after the next election, that goes in too. The pain is always in the last two years, and the last two years never come.",
-      "A few billion of the gap is bookkeeping, because the statisticians have changed what counts, notably with student loans in 2019. It is a small part of the total."
+      "Borrowing is spending less receipts, so a miss has two possible sources. The common view is that growth was overestimated and the taxes never arrived. Growth was indeed weaker than forecast for much of this time. But look at the money.",
+      "Take the same four-year comparison for each side, again without the pandemic years. Receipts came in above the forecast by £62 billion a year on average. Spending came in above it by £116 billion. Receipts beat the forecast in ten of the eleven years, and spending in all of them (calculated).",
+      "Inflation accounts for part of both. When prices rise faster than expected, tax receipts swell, and so do benefits, wages and the interest on linked bonds. Before 2020, though, when inflation was mostly low, the pattern was similar: receipts £23 billion over, spending £60 billion over. The taxes came. More was spent."
+     ],
+     "quote": "The taxes came. More was spent."
+    },
+    {
+     "title": "Why spending?",
+     "body": [
+      "Some of it was events. Energy bills were subsidised after the invasion of Ukraine, debt interest rose and more people claimed health-related benefits. Some was bookkeeping. In 2019 the statisticians began to count part of each student loan as spending, which added £12 billion to a year's borrowing.",
+      "And some is built into the exercise. The forecasters have to assume that the government will do what it says. Governments of different parties have announced tight budgets for later years, and raised them when those years came. By then there were waiting lists, repairs and pay claims that the plan had not shown. Fuel duty is the clearest example on the tax side. For years the stated policy has been that it will rise with prices, so the forecasts include that. Up to December 2026 the main rate had not gone up since 2011.",
+      "There are two honest ways to see this. One is that plans missed so regularly give voters a misleading picture, whoever is in office. The other is that a plan is not a promise, that circumstances changed, and that spending more on services or on energy bills was the right decision when the time came. The figures show that it happened. They cannot show which it was."
      ]
     },
     {
-     "title": "The next one",
+     "title": "Are the forecasts any use?",
      "body": [
-      "In October 2026 the forecast had borrowing falling from £{v:FC2026@2026-10|num0} billion this year to £{v:FC2026@2030-10|num0} billion in 2030-31. It may do. Stranger things have happened, though not to this series.",
-      "The cost of being wrong adds up. In March 2010 the debt was {v:DEBTPCT@2010-03-31|pct0} of GDP and in March 2026 it was {v:DEBTPCT@2026-03-31|pct0}. No government decided on that. It is simply what you get if you plan to be good, starting shortly, for sixteen years."
+      "Suppose we threw them away and used a ruler instead, assuming that borrowing in four years would be the same as in the last completed year. Outside the pandemic, that would have been wrong by £72 billion on average. The official forecasts were wrong by £56 billion (calculated).",
+      "So they contain real information. The deficit did fall for most of the 2010s, from £{v:BORROWED@2009-10|num0} billion to £{v:BORROWED@2018-10|num0} billion, more slowly than planned but a long way. The ruler's errors fall on both sides, while those of the forecasts fall on one. A reader who knows that can correct for it. The first year is a forecast. The last is better read as a description of current policy, if it were carried out in full."
      ]
+    },
+    {
+     "title": "Where the misses go",
+     "body": [
+      "In October 2026 borrowing was forecast to go from £{v:FC2026@2026-10|num0} billion this year to £{v:FC2026@2030-10|num0} billion in 2030-31. That may turn out right. The past is not a law, and a government could keep to the plan.",
+      "Misses don't cancel out, because each one is borrowed. Debt was {v:DEBTPCT@2010-03-31|pct0} of GDP in March 2010 and {v:DEBTPCT@2026-03-31|pct0} in March 2026. The pandemic and slow growth explain a good deal of that. The rest built up through yearly decisions, each with its own reasons, and none of them presented as a choice of how much debt to have.",
+      "Independence was meant to cure optimism, and it did take politics out of the arithmetic. It couldn't take the plans out of the plan. Would it help if each Budget had to show, next to its own last year, what the last five Budgets had said about theirs?"
+     ],
+     "chart": {
+      "title": "Debt against the economy",
+      "from": "2008-04",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "DEBTPCT",
+        "name": "Public sector debt, % of GDP",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2010-03",
+        "label": "March 2010"
+       },
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "It rises quickly until about 2015, is nearly level until 2020, and jumps in the pandemic. In between it has rarely fallen for long.",
+      "link": [
+       "#uk-fiscal?s=debt",
+       "UK public finances: debt"
+      ]
+     }
     }
    ],
    "lessons": [
     {
-     "title": "Everybody does it",
-     "body": "The author collected official forecasts of growth and budgets from 33 countries. They were too hopeful on average, more so three years ahead than one, and most of all when times were good. Countries with strict budget rules were worse. The rule bound the forecast and not the budget.",
+     "title": "Many countries do it",
+     "body": "The author collected official forecasts of growth and budgets from 33 countries. They were too hopeful on average, more so three years ahead than one, and more so in good times. Among countries with formal budget rules the bias was larger, which suggests that a rule can bend the forecast before it bends the budget.",
      "cite": "Frankel (2011), *Over-optimism in Forecasts by Official Budget Agencies and Its Implications*, Oxford Review of Economic Policy."
     },
     {
@@ -2011,12 +2309,12 @@
      "cite": "Jordà and Taylor (2016), *The Time for Austerity: Estimating the Average Treatment Effect of Fiscal Policy*, Economic Journal."
     },
     {
-     "title": "The bill came in another envelope",
-     "body": "This study follows the welfare cuts that began in 2010 district by district and person by person. Where they bit hardest, support for leaving the European Union grew most. The author thinks that the referendum could have gone the other way without them.",
-     "cite": "Fetzer (2019), *Did Austerity Cause Brexit?*, American Economic Review."
+     "title": "Independence helps less than hoped",
+     "body": "The authors compare governments' deficit forecasts for 15 European countries with those of the European Commission and the OECD between 1999 and 2007. The outside bodies made some of the same mistakes. A forecaster who relies on what a government says about its plans will share some of the government's errors.",
+     "cite": "Merola and Pérez (2013), *Fiscal Forecast Errors: Governments versus Independent Agencies?*, European Journal of Political Economy."
     }
    ],
-   "sources": "Borrowing and debt: Office for National Statistics, public sector net borrowing and debt. Forecasts: Office for Budget Responsibility, and the Treasury for March 2010, thirty-five in all. The misses are calculated here as borrowing now on record less borrowing as forecast, averaged where two forecasts were made in a year. Definitions have changed since the older forecasts, which accounts for some of the gap. Financial years run from April to March and are drawn at their middle."
+   "sources": "Borrowing, receipts, spending and debt: Office for National Statistics. Forecasts: Office for Budget Responsibility, and the Treasury for March 2010, thirty-five in all. The misses are calculated here as the figure now on record less the figure forecast, for the financial year four years (or one year) after the one in which the forecast was made, averaged where two or more forecasts were made in a year. One single forecast out of twenty-six, that of March 2013, was slightly too high on borrowing; the average for its year was not. The eleven years are 2013-14 to 2025-26 without 2020-21 and 2021-22. The ruler takes borrowing in the last full year before each forecast; both errors are averages without regard to sign over twenty-two forecasts. Definitions have changed since the older forecasts, which accounts for some of the gap on both sides. The student loan change is from the Office for National Statistics, September 2019; fuel duty rates are from HM Revenue and Customs. Financial years run from April to March and are drawn at their middle."
   },
   {
    "kind": "case",
