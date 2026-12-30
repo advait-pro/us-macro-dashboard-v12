@@ -1487,6 +1487,8 @@ def main():
             uk_wealth.build(a.offline)
             import uk_energy
             uk_energy.build(a.offline)
+            import uk_power
+            uk_power.build(a.offline)
             import uk_fx
             uk_fx.build(a.offline)
             import uk_history
