@@ -4,7 +4,7 @@ import json
 import os
 
 import common as C
-from de import EU27, INDUSTRY, FUELTRADE, OILGAS, TENORS
+from de import BILL, CAPACITY, EU27, INDUSTRY, FUELTRADE, OILGAS, PLANTS, POWERUSE, TENORS
 
 SRC = os.path.join(C.ROOT, 'archive', 'de')
 MILLIONS = ['GDP', 'GDPCASH', 'CONS', 'INVEST', 'EXPORTS', 'IMPORTS', 'EXPG', 'EXPS', 'GOVREV', 'GOVEXP', 'GOVINT', 'GOVBALQ', 'GOVREVQ', 'GOVEXPQ', 'DEBT']
@@ -336,6 +336,49 @@ def oilgas(at):
         if k == 'gasin':  # liquefied gas unloaded in German ports is filed without a country
             by[k]['rows'] = sorted(by[k]['rows'] + [['By ship, straight to German ports', round(sum(S['GLNG'].get(x, 0) for x in days), 3)]], key=lambda q: -q[1])
     return {'generated': at, 'read': raw['at'], 'partners': by, 'series': {k: [[x, round(v, 4)] for x, v in sorted(s.items())] for k, s in S.items()}}
+
+
+def power(at):
+    """Electricity in terawatt hours, capacity in gigawatts, prices in cents a kilowatt hour"""
+    raw = json.load(open(os.path.join(SRC, 'power.json')))
+    d = raw['data']
+    back = lambda names: {v: k for k, v in names.items()}  # noqa: E731
+    S = {}
+
+    def put(kind, names, head, k):
+        for code, name in back(names).items():
+            if code in d[kind]:
+                S[head + name] = {x: v / k for x, v in d[kind][code].items()}
+    put('made', PLANTS, 'M', 1000)
+    put('flow', {'IN': 'IMP', 'OUT': 'EXP'}, 'M', 1000)
+    put('cap', CAPACITY, 'C', 1000)
+    put('wind', {'LAND': 'RA310', 'SEA': 'RA320'}, 'C', 1000)
+    put('yearwind', {'LAND': 'RA310', 'SEA': 'RA320'}, 'Y', 1000)
+    put('roof', {'ROOF': 'RA420KW_LT30', 'BARN': 'RA420KW30-1000', 'FIELD': 'RA420MW_GT1'}, 'S', 1000)
+    put('use', POWERUSE, 'U', 1000)
+    put('bill', BILL, 'B', 0.01)
+    # until 2021 solar was filed by the rating of the panels, and from 2022 by that of the box that feeds the grid: the panels' rating is used throughout
+    dc = {x: v for x, v in S.pop('CSUNDC').items() if v}
+    S['CSUN'] = {x: dc.get(x, v) for x, v in S['CSUN'].items() if x in dc or x < min(dc)}
+    for k in ('CCOAL', 'CGAS', 'CBIO', 'COIL'):  # nothing was filed by fuel before 2018
+        S[k] = {x: v for x, v in S[k].items() if v}
+    # the monthly table counts only what is fed into the public grid, about nine tenths of the whole: the yearly balance has everything, by source
+    whole = {k: v for k, v in json.load(open(os.path.join(SRC, 'energy.json')))['data']['power'].items()}
+    S['YCOAL'] = {x: v + whole['PCOAL'][x] - whole['PCOALGAS'].get(x, 0) for x, v in whole['PLIG'].items()}  # without the gases of steelworks
+    for k, name in (('PGAS', 'GAS'), ('PNUC', 'NUC'), ('PWIND', 'WIND'), ('PSUN', 'SUN'), ('PWATER', 'WATER'), ('PBIO', 'BIO'), ('PALL', 'ALL'), ('PSTORE', 'STORE')):
+        S['Y' + name] = whole[k]
+    S['BLEVIES'] = {x: v - S['BVAT'][x] for x, v in S['BLEVIES'].items() if x in S['BVAT']}
+    prices = {}
+    for kind in ('home', 'firm'):
+        for key, v in d[kind].items():
+            tax, c = key.split('|')
+            prices.setdefault(kind, {}).setdefault('net' if tax == 'X_TAX' else 'full', {})[c.replace('EU27_2020', 'EU')] = [[x, round(p * 100, 2)] for x, p in sorted(v.items())]
+    # trade by neighbour: several have been left out by name since 2013 and are only in the total
+    trade = {}
+    for kind in ('in', 'out'):
+        t = d[kind]
+        trade[kind] = {y[:4]: {'TOTAL': round(v / 1000, 3), **{c: round(q[y] / 1000, 3) for c, q in t.items() if c not in ('TOTAL', 'NSP') and q.get(y)}} for y, v in t['TOTAL'].items() if v}
+    return {'generated': at, 'read': raw['at'], 'trade': trade, 'prices': prices, 'series': {k: [[x, round(v, 4)] for x, v in sorted(s.items())] for k, s in S.items()}}
 
 
 def money(at):

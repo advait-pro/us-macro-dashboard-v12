@@ -21,7 +21,7 @@ export const tileRow = (tiles) => panels(3, ...tiles.map(([p, lab, f, when]) => 
   const b = last(p || []);
   if (!b) return readingCell({ label: lab, value: 'n/a' });
   const prev = p[p.length - 2], gap = prev ? b[0] - prev[0] : 0;
-  const period = gap > 300 * 864e5 ? String(new Date(b[0]).getUTCFullYear()) : gap > 80 * 864e5 ? fmt.quarter(b[0]) : gap > 25 * 864e5 ? fmt.month(b[0]) : fmt.date(b[0]);
+  const period = gap > 300 * 864e5 ? String(new Date(b[0]).getUTCFullYear()) : gap > 170 * 864e5 ? `${new Date(b[0]).getUTCMonth() < 6 ? 'first' : 'second'} half of ${new Date(b[0]).getUTCFullYear()}` : gap > 80 * 864e5 ? fmt.quarter(b[0]) : gap > 25 * 864e5 ? fmt.month(b[0]) : fmt.date(b[0]);
   return readingCell({ label: lab, value: f(b[1]), when: `${when}, ${period}`, deltaText: prev ? `previous ${f(prev[1])}` : null });
 }));
 

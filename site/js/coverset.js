@@ -121,6 +121,13 @@ export const COVERSET = {
     gas: { title: ['Who burns ', 'the gas'], scene: 'pipeline', seed: 167, sub: 'Factories, homes and power stations since 1990.' },
     storage: { title: ['The gas put by ', 'for winter'], scene: 'tankfarm', seed: 168, sub: 'What lies in the underground stores, month by month.' },
   },
+  'de-power': {
+    made: { title: ['Wind in winter, ', 'sun in summer'], scene: 'windsolar', seed: 171, sub: 'Where Germany\'s electricity comes from, month by month.' },
+    capacity: { title: ['What Germany ', 'has built'], scene: 'power', seed: 172, sub: 'Turbines, panels and power stations, and how hard each kind works.' },
+    trade: { title: ['Power across ', 'nine borders'], scene: 'globe', seed: 173, sub: 'What Germany buys from its neighbours and sells to them.' },
+    use: { title: ['Who uses ', 'the power'], scene: 'skyline', seed: 174, sub: 'Homes, offices, factories and trains since 2000.' },
+    prices: { title: ['What is in ', 'the bill'], scene: 'ledger', seed: 175, sub: 'Prices for homes and factories, their parts, and other countries.' },
+  },
   'de-energyflows': { _: { title: ['Where Germany\'s energy ', 'comes from and goes'], scene: 'windsolar', seed: 163, sub: 'From gas pipes, oil tankers, lignite mines and wind farms to homes, roads and factories.' } },
   'de-liquidity': { _: { title: ['Money at the ', 'Bundesbank'], scene: 'reservoir', seed: 162, sub: 'What banks keep there, the bonds and payments behind it, and stress in markets.' } },
   'de-banking': {
@@ -248,5 +255,5 @@ export const COVERSET = {
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
   'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-liquidity': 'UK · Liquidity',
-  'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States', 'de-fiscal': 'Germany · Public finances and debt', 'de-external': 'Germany · Balance of payments and trade', 'de-rates': 'Germany · Rates and credit', 'de-liquidity': 'Germany · Liquidity', 'de-banking': 'Germany · Banking', 'de-energyflows': 'Germany · Energy flows', 'de-oilgas': 'Germany · Oil and gas',
+  'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States', 'de-fiscal': 'Germany · Public finances and debt', 'de-external': 'Germany · Balance of payments and trade', 'de-rates': 'Germany · Rates and credit', 'de-liquidity': 'Germany · Liquidity', 'de-banking': 'Germany · Banking', 'de-energyflows': 'Germany · Energy flows', 'de-oilgas': 'Germany · Oil and gas', 'de-power': 'Germany · Power and utilities',
   'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-energyflows': 'India · Energy flows', 'in-oilgas': 'India · Oil and gas', 'in-liquidity': 'India · Liquidity' };

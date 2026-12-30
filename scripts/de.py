@@ -629,8 +629,43 @@ def f_trade():
     return out
 
 
+# Power: made each month, capacity by year, trade with each neighbour, who uses it, and prices with their parts, here and in other countries
+PLANTS = {'COAL': 'C0000', 'GAS': 'G3000', 'NUC': 'N9000', 'LAND': 'RA310', 'SEA': 'RA320', 'SUN': 'RA420', 'WATER': 'RA100', 'BIO': 'CF_R', 'ALL': 'TOTAL'}
+CAPACITY = {'COAL': 'C0000', 'GAS': 'G3000', 'NUC': 'N9000', 'WATER': 'RA100', 'BIO': 'R5000_W6000', 'OIL': 'O4000', 'SUN': 'RA420', 'SUNDC': 'RA420DC'}
+POWERUSE = {'HOME': 'FC_OTH_HH_E', 'SHOP': 'FC_OTH_CP_E', 'INDUSTRY': 'FC_IND_E', 'MOVE': 'FC_TRA_E', 'RAIL': 'FC_TRA_RAIL_E', 'ROAD': 'FC_TRA_ROAD_E', 'FARM': 'FC_OTH_AF_E', 'FINAL': 'FC', 'CHEM': 'FC_IND_CPC_E', 'METAL': 'FC_IND_IS_E', 'OTHERMETAL': 'FC_IND_NFM_E', 'ENGINEER': 'FC_IND_MAC_E',
+            'CARS': 'FC_IND_TE_E', 'FOOD': 'FC_IND_FBT_E', 'PAPER': 'FC_IND_PPP_E', 'GLASS': 'FC_IND_NMM_E', 'LOST': 'LOSS'}
+BILL = {'ENERGY': 'NRG_SUP', 'WIRES': 'NETC', 'LEVIES': 'TAX_FEE_LEV_CHRG', 'VAT': 'VAT', 'GREEN': 'TAX_RNW'}
+ABROAD = ['DE', 'FR', 'NL', 'BE', 'AT', 'PL', 'CZ', 'DK', 'SE', 'IT', 'ES', 'EU27_2020']
+
+
+def f_power():
+    G, kwh = dict(unit='GWH'), dict(unit='KWH', currency='EUR')
+    ask = {
+        'made': lambda: euro('nrg_cb_pem', since='2017', siec=list(PLANTS.values()), **G),
+        'flow': lambda: euro('nrg_cb_em', since='2008', nrg_bal=['IMP', 'EXP'], **G),
+        'cap': lambda: euro('nrg_inf_epc', since='2010', unit='MW', plant_tec='CAP_NET_ELC', operator='TOTAL', siec=list(CAPACITY.values())),
+        'wind': lambda: euro('nrg_inf_epcrw', since='2010', unit='MW', plant_tec='CAP_NET_ELC', siec=['RA310', 'RA320']),
+        'yearwind': lambda: euro('nrg_ind_pehnf', since='2010', nrg_bal='GEP', plants='TOTAL', operator='TOTAL', siec=['RA310', 'RA320'], **G),
+        'roof': lambda: euro('nrg_inf_epcrw', since='2021', unit='MW', plant_tec='CAP_NET_ELC_DC', siec=['RA420KW_LT30', 'RA420KW30-1000', 'RA420MW_GT1']),
+        'use': lambda: euro('nrg_cb_e', since='2000', nrg_bal=list(POWERUSE.values()), **G),
+        'in': lambda: euro('nrg_ti_eh', since='2003', siec='E7000', **G), 'out': lambda: euro('nrg_te_eh', since='2003', siec='E7000', **G),
+        'home': lambda: euro('nrg_pc_204', geo=ABROAD, since='2008', nrg_cons='KWH2500-4999', tax=['I_TAX', 'X_TAX'], **kwh),
+        'firm': lambda: euro('nrg_pc_205', geo=ABROAD, since='2008', nrg_cons='MWH2000-19999', tax=['X_VAT', 'X_TAX'], **kwh),
+        'bill': lambda: euro('nrg_pc_204_c', since='2019', currency='EUR', nrg_cons='KWH2500-4999', nrg_prc=list(BILL.values())),
+    }
+    out = {}
+    with cf.ThreadPoolExecutor(5) as ex:
+        for k, job in {k: ex.submit(f) for k, f in ask.items()}.items():
+            try:
+                out[k] = {'|'.join(c): v for c, v in job.result().items() if any(v.values())}
+            except Exception as e:
+                FAILED.append(k)
+                print(f'FAILED power {k}: {type(e).__name__}: {str(e)[:110]}')
+    return out
+
+
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money', 'energy', 'oilgas']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money', 'energy', 'oilgas', 'power']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')

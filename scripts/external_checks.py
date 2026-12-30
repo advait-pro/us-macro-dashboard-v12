@@ -1094,6 +1094,41 @@ def german_oilgas():
     yield others
 
 
+def german_power():
+    import de
+    D = J('de_power.json')
+    if not D:
+        return
+    s, E = {k: dict(v) for k, v in D['series'].items()}, {k: dict(v) for k, v in (J('de_energy.json') or {'series': {}})['series'].items()}
+
+    def years(*ks):  # whole years only
+        by = {}
+        for k in ks:
+            for d, v in s[k].items():
+                by.setdefault(d[:4] + '-01-01', []).append(v)
+        return {d: sum(v) for d, v in by.items() if len(v) == 12 * len(ks)}
+
+    def yearly():
+        for nm, ks, k, tol in (('wind on land', ('MLAND',), 'YLAND', 0.09), ('wind at sea', ('MSEA',), 'YSEA', 0.09), ('the sun', ('MSUN',), 'YSUN', 0.09)):
+            series('Germany', f'Electricity from {nm}: twelve months added up', years(*ks), s[k], 'Eurostat, yearly tables', 1, tol, 'TWh', True, n=8, note='monthly figures leave out some small plants')
+        series('Germany', 'Electricity from wind: on land and at sea added up', {d: s['YLAND'][d] + s['YSEA'][d] for d in s['YLAND']}, s['YWIND'], 'Eurostat, yearly balance', 1, 0.01, 'TWh', True, n=12)
+        for nm, m, k in (('Power bought from abroad', 'MIN', 'in'), ('Power sold abroad', 'MOUT', 'out')):
+            series('Germany', f'{nm}: twelve months added up', years(m), {y + '-01-01': v['TOTAL'] for y, v in D['trade'][k].items()}, 'Eurostat, yearly trade by country', 1, 0.02, 'TWh', True, n=12)
+        series('Germany', 'Solar panels: the sizes added up', {d: s['SROOF'][d] + s['SBARN'][d] + s['SFIELD'][d] for d in s['SROOF']}, s['CSUN'], 'Eurostat, its own total', 1, 0.005, 'GW', True, n=6)
+        home = {d: v for d, v in D['prices']['home']['full']['DE']}
+        both = {y: (home[f'{y}-01-01'] + home[f'{y}-07-01']) / 2 for y in {d[:4] for d in home} if f'{y}-01-01' in home and f'{y}-07-01' in home}
+        series('Germany', 'Price of power for homes: the parts added up', {d: sum(s[k][d] for k in ('BENERGY', 'BWIRES', 'BLEVIES', 'BVAT')) for d in s['BVAT']}, {y + '-01-01': v for y, v in both.items()}, 'average of the two half-years, from another table', 2, 1.5, 'cents', n=7, note='the parts are weighted by how much was used')
+    yield yearly
+
+    def others():
+        rows = [r for r in csv.DictReader(io.StringIO(get('https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv', timeout=120).decode('utf-8-sig'))) if r['country'] == 'Germany']
+        their = lambda c: {r['year'] + '-01-01': float(r[c]) for r in rows if r[c]}  # noqa: E731
+        series('Germany', 'Electricity from wind: twelve months added up', years('MLAND', 'MSEA'), their('wind_electricity'), 'Ember and the Energy Institute, via Our World in Data', 2, 0.05, 'TWh', True, n=8)
+        bought, sold = years('MIN'), years('MOUT')
+        series('Germany', 'Power bought from abroad, less sold', {d: v - sold[d] for d, v in bought.items() if d in sold}, their('net_elec_imports'), 'Ember, via Our World in Data', 2, 6, 'TWh', n=10, note='theirs counts trade agreed in the market in some years and flows over the wires in others')
+    yield others
+
+
 def german_overview():
     """The figures the two German overview pages work out for themselves"""
     import de
@@ -2008,7 +2043,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_overview, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_overview, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

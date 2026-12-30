@@ -1492,7 +1492,7 @@ def main():
             import de
             import de_site
             import german_history
-            bad = [] if a.offline else [n for n in ('eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money', 'energy', 'oilgas') if not de.part(n, getattr(de, 'f_' + n))]
+            bad = [] if a.offline else [n for n in ('eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money', 'energy', 'oilgas', 'power') if not de.part(n, getattr(de, 'f_' + n))]
             C.write_json('de.json', de_site.build(C.now_utc().isoformat(timespec='minutes')))
             C.write_json('de_states.json', de_site.states(C.now_utc().isoformat(timespec='minutes')))
             C.write_json('de_public.json', de_site.public(C.now_utc().isoformat(timespec='minutes')))
@@ -1503,6 +1503,7 @@ def main():
             for n, v in zip(('de_banks.json', 'de_wealth.json'), de_site.banks(C.now_utc().isoformat(timespec='minutes'))):
                 C.write_json(n, v)
             C.write_json('de_oilgas.json', de_site.oilgas(C.now_utc().isoformat(timespec='minutes')))
+            C.write_json('de_power.json', de_site.power(C.now_utc().isoformat(timespec='minutes')))
             C.write_json('de_energy.json', de_site.energy(C.now_utc().isoformat(timespec='minutes')))
             C.write_json('de_money.json', de_site.money(C.now_utc().isoformat(timespec='minutes')))
             C.write_json('de_stocks.json', de_site.stocks(C.now_utc().isoformat(timespec='minutes')))
