@@ -4,7 +4,7 @@ import json
 import os
 
 import common as C
-from de import EU27, INDUSTRY, TENORS
+from de import EU27, INDUSTRY, FUELTRADE, OILGAS, TENORS
 
 SRC = os.path.join(C.ROOT, 'archive', 'de')
 MILLIONS = ['GDP', 'GDPCASH', 'CONS', 'INVEST', 'EXPORTS', 'IMPORTS', 'EXPG', 'EXPS', 'GOVREV', 'GOVEXP', 'GOVINT', 'GOVBALQ', 'GOVREVQ', 'GOVEXPQ', 'DEBT']
@@ -304,6 +304,40 @@ def energy(at):
     return {'generated': at, 'read': raw['at'], 'years': d['years'], 'series': {k: [[x, round(v, 3)] for x, v in sorted(s.items())] for k, s in lines.items()}}
 
 
+PLACE = {'NO': 'Norway', 'NL': 'Netherlands', 'BE': 'Belgium', 'RU': 'Russia', 'DK': 'Denmark', 'FR': 'France', 'AT': 'Austria', 'CH': 'Switzerland', 'CZ': 'Czechia', 'PL': 'Poland', 'LU': 'Luxembourg', 'US': 'United States', 'KZ': 'Kazakhstan', 'UK': 'United Kingdom', 'LY': 'Libya',
+         'GY': 'Guyana', 'NG': 'Nigeria', 'BR': 'Brazil', 'IQ': 'Iraq', 'AZ': 'Azerbaijan', 'CA': 'Canada', 'SA': 'Saudi Arabia', 'AE': 'United Arab Emirates', 'DZ': 'Algeria', 'EG': 'Egypt', 'AO': 'Angola', 'VE': 'Venezuela', 'SE': 'Sweden', 'FI': 'Finland', 'ES': 'Spain', 'IT': 'Italy',
+         'IN': 'India', 'HU': 'Hungary', 'SK': 'Slovakia', 'LT': 'Lithuania', 'IE': 'Ireland', 'KW': 'Kuwait', 'QA': 'Qatar', 'TR': 'Türkiye', 'CO': 'Colombia', 'MX': 'Mexico', 'SY': 'Syria', 'OM': 'Oman', 'SN': 'Senegal', 'GQ': 'Equatorial Guinea', 'CI': 'Ivory Coast', 'CM': 'Cameroon', 'GA': 'Gabon',
+         'CG': 'Congo', 'TN': 'Tunisia', 'AR': 'Argentina', 'KR': 'South Korea', 'CN': 'China', 'SG': 'Singapore', 'PT': 'Portugal', 'EL': 'Greece', 'RO': 'Romania', 'HR': 'Croatia', 'SI': 'Slovenia', 'LV': 'Latvia', 'EE': 'Estonia', 'BG': 'Bulgaria'}  # Eurostat's codes for the countries that oil and gas are traded with
+
+
+def oilgas(at):
+    """Gas in terawatt hours and oil in million tonnes, and who the trade of the last 12 months was with"""
+    raw = json.load(open(os.path.join(SRC, 'oilgas.json')))
+    d = raw['data']
+    S = {}
+    for k, s in d.items():
+        if k in FUELTRADE:
+            continue
+        gas = OILGAS[k][1].get('unit', '').startswith('TJ')
+        first = next((x for x in sorted(s) if s[x]), None)  # the tables open with zeros where nothing was collected yet
+        S[k] = {x: v / (3600 if gas else 1000) for x, v in s.items() if first and x >= first}
+    S['USERV'] = {x: v - S['URES'][x] for x, v in S.pop('UOTH').items() if x in S['URES']}
+    S['GPROD'] = {x: v for x, v in S['GPROD'].items() if x >= '2018'}  # earlier months came out as much as a fifth below the yearly figures
+    rest = [S.pop(k) for k in ('UOWN', 'UTRA', 'ULOST')]
+    S['UREST'] = {x: sum(r.get(x) or 0 for r in rest) for x in S['UIND']}  # the gas industry itself, transport and losses
+    S['USUM'] = {x: sum(S[k][x] for k in ('UIND', 'URES', 'USERV', 'UPOW', 'URAW', 'UREST')) for x in S['UIND'] if all(x in S[k] for k in ('URES', 'USERV', 'UPOW', 'URAW'))}
+    by = {}
+    for k in FUELTRADE:
+        t = d[k]
+        days = sorted(x for x, v in t['TOTAL'].items() if v)[-12:]
+        unit = 3600 if k.startswith('gas') else 1000
+        tot = {c: sum(v.get(x) or 0 for x in days) / unit for c, v in t.items()}
+        by[k] = {'to': days[-1], 'total': round(tot['TOTAL'], 3), 'rows': [[PLACE[c], round(v, 3)] for c, v in sorted(tot.items(), key=lambda q: -q[1]) if c in PLACE and v > 0]}
+        if k == 'gasin':  # liquefied gas unloaded in German ports is filed without a country
+            by[k]['rows'] = sorted(by[k]['rows'] + [['By ship, straight to German ports', round(sum(S['GLNG'].get(x, 0) for x in days), 3)]], key=lambda q: -q[1])
+    return {'generated': at, 'read': raw['at'], 'partners': by, 'series': {k: [[x, round(v, 4)] for x, v in sorted(s.items())] for k, s in S.items()}}
+
+
 def money(at):
     """Balance sheets in millions of euros; end-of-month TARGET balances are dated to the last day of the month"""
     raw = json.load(open(os.path.join(SRC, 'money.json')))
@@ -330,6 +364,7 @@ def banks(at):
 
 
 if __name__ == '__main__':
+    C.write_json('de_oilgas.json', oilgas(C.now_utc().isoformat(timespec='minutes')))
     C.write_json('de_energy.json', energy(C.now_utc().isoformat(timespec='minutes')))
     C.write_json('de_money.json', money(C.now_utc().isoformat(timespec='minutes')))
     for n, v in zip(('de_banks.json', 'de_wealth.json'), banks(C.now_utc().isoformat(timespec='minutes'))):

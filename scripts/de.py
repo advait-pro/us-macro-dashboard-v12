@@ -294,6 +294,47 @@ def f_energy():
     return out
 
 
+# Oil and gas: {our name: (table, codes)}. Gas in terajoules (with the heat of the steam, except the balance), oil in thousand tonnes
+def _og(ds, names, **f):
+    return {k: (ds, dict(f, **c)) for k, c in names.items()}
+
+
+def _oil(flow, **k):
+    return {n: dict(nrg_bal=flow, siec=c) for n, c in k.items()}
+
+
+OILGAS = {
+    **_og('nrg_cb_gasm', {'GPROD': dict(nrg_bal='IPRD'), 'GIMP': dict(nrg_bal='IMP'), 'GEXP': dict(nrg_bal='EXP'), 'GUSE': dict(nrg_bal='IC_OBS'), 'GPOWER': dict(nrg_bal='TI_EHG_MAP')}, unit='TJ_GCV'),
+    'GLNG': ('nrg_ti_gasm', dict(unit='TJ_GCV', siec='G3200', partner='TOTAL')), 'GSTOCK': ('nrg_stk_gasm', dict(unit='TJ_GCV', stk_flow='STKCL_NAT')),
+    **_og('nrg_cb_oilm', {**{n: dict(nrg_bal=b, siec='O4100_TOT') for n, b in (('OPROD', 'IPRD'), ('OIMP', 'IMP'), ('OINTAKE', 'RI_OBS'))}, **{n: dict(nrg_bal=b, siec='O4600') for n, b in (('FIMP', 'IMP'), ('FEXP', 'EXP'), ('FUSE', 'GID_OBS'))},
+                          **_oil('TO_RPI_RO', MPETROL='O4652', MDIESEL='O46711', MJET='O4661', MHEAT='O46712'), **_oil('GID_OBS', UPETROL='O4652', UDIESEL='O46711', UJET='O4661', UHEAT='O46712')}, unit='THS_T'),
+    **_og('nrg_stk_oilm', {'STOIL': dict(siec='O4100_TOT', stk_flow='STKCL_NAT'), 'STFUEL': dict(siec='O4600', stk_flow='STKCL_NAT'), 'SHOIL': dict(siec='O4100_TOT', stk_flow='STKCL_NAT_SHO'), 'SHFUEL': dict(siec='O4600', stk_flow='STKCL_NAT_SHO')}, unit='THS_T'),
+    **_og('nrg_cb_oil', {**{n: dict(nrg_bal=b, siec='O4100_TOT') for n, b in (('YOPROD', 'IPRD'), ('YOIMP', 'IMP'), ('YOINTAKE', 'RI_OBS'))}, **{n: dict(nrg_bal=b, siec='O4600') for n, b in (('YFIMP', 'IMP'), ('YFEXP', 'EXP'), ('YFUSE', 'GID_CAL'))}}, unit='THS_T'),
+    'YGPROD': ('nrg_cb_gas', dict(unit='TJ_GCV', siec='G3000', nrg_bal='IPRD')),
+    **_og('nrg_bal_c', {n: dict(nrg_bal=b) for n, b in (('UALL', 'GAE'), ('UIND', 'FC_IND_E'), ('URES', 'FC_OTH_HH_E'), ('UOTH', 'FC_OTH_E'), ('UPOW', 'TI_EHG_E'), ('URAW', 'FC_NE'), ('UOWN', 'NRG_E'), ('UTRA', 'FC_TRA_E'), ('ULOST', 'DL'))}, siec='G3000', unit='TJ'),
+}
+FUELTRADE = {'gasin': ('nrg_ti_gasm', dict(unit='TJ_GCV', siec='G3000')), 'gasout': ('nrg_te_gasm', dict(unit='TJ_GCV', siec='G3000')), 'oilin': ('nrg_ti_oilm', dict(unit='THS_T', siec='O4100_TOT')),
+            'fuelin': ('nrg_ti_oilm', dict(unit='THS_T', siec='O4600')), 'fuelout': ('nrg_te_oilm', dict(unit='THS_T', siec='O4600'))}
+
+
+def f_oilgas():
+    def go(k):
+        ds, f = OILGAS.get(k) or FUELTRADE[k]
+        try:
+            if k in FUELTRADE:  # the last three years are enough for a table of 12 months
+                return k, {c[0]: v for c, v in euro(ds, since=f'{dt.date.today().year - 2}-01', **f).items()}
+            r = euro(ds, since='1990' if k[0] in 'YU' and ds[-1] != 'm' else '2008-01', **f)
+            if len(r) != 1:
+                raise ValueError(f'{len(r)} series, expected one')
+            return k, next(iter(r.values()))
+        except Exception as e:
+            FAILED.append(k)
+            print(f'FAILED oil and gas {k}: {type(e).__name__}: {str(e)[:110]}')
+            return k, None
+    with cf.ThreadPoolExecutor(5) as ex:
+        return {k: v for k, v in ex.map(go, [*OILGAS, *FUELTRADE]) if v}
+
+
 STOCKS = {'DAX': '^GDAXI', 'DAXPRICE': '^GDAXIP', 'MDAX': '^MDAXI', 'SDAX': '^SDAXI', 'TECDAX': '^TECDAX'}
 
 
@@ -589,7 +630,7 @@ def f_trade():
 
 
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money', 'energy']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money', 'energy', 'oilgas']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')

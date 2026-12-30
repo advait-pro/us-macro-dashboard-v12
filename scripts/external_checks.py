@@ -1050,6 +1050,44 @@ def german_energy():
     yield fossil
 
 
+def german_oilgas():
+    import de
+    D = J('de_oilgas.json')
+    if not D:
+        return
+    s, P = {k: dict(v) for k, v in D['series'].items()}, D['partners']
+
+    def years(k, n=12):  # whole years only
+        by = {}
+        for d, v in s[k].items():
+            by.setdefault(d[:4] + '-01-01', []).append(v)
+        return {d: sum(v) for d, v in by.items() if len(v) == n}
+
+    def yearly():
+        for nm, m, y, tol in (('Gas output', 'GPROD', 'YGPROD', 0.1), ('Crude oil output', 'OPROD', 'YOPROD', 0.05), ('Crude oil imports', 'OIMP', 'YOIMP', 0.03), ('Crude oil processed', 'OINTAKE', 'YOINTAKE', 0.03), ('Oil products used', 'FUSE', 'YFUSE', 0.05)):
+            series('Germany', f'{nm}: twelve months added up', years(m), s[y], 'Eurostat, yearly tables', 1, tol, 'TWh' if m[0] == 'G' else 'Mt', True, n=8, note='the monthly gas figures are early ones, as the page says' if m == 'GPROD' else '')
+        b = {k[0]: v for k, v in de.euro('nrg_bal_c', since='2012', unit='TJ', siec='G3000', nrg_bal=['GAE', 'TO_BNG', 'STATDIFF', 'TI_E', 'TI_EHG_E', 'INTMARB']).items()}
+        at = lambda k, d: (b.get(k, {}).get(d) or 0) / 3600  # noqa: E731
+        series('Germany', 'Gas used: the users added up', s['USUM'], {d: at('GAE', d) + at('TO_BNG', d) - at('STATDIFF', d) - at('INTMARB', d) - (at('TI_E', d) - at('TI_EHG_E', d)) for d in b['GAE']}, 'Eurostat: gas supplied, biogas added, less the difference between its surveys', 1, 0.005, 'TWh', True, n=12)
+        for k, nm, m in (('gasin', 'Gas imports', 'GIMP'), ('gasout', 'Gas exports', 'GEXP'), ('oilin', 'Crude oil imports', 'OIMP'), ('fuelin', 'Fuel imports', 'FIMP'), ('fuelout', 'Fuel exports', 'FEXP')):
+            t = P[k]
+            add('Germany', f'{nm} by country, total of 12 months', t['total'], sum(sorted(((d, v) for d, v in s[m].items() if d <= t['to']))[i][1] for i in range(-12, 0)), 'Eurostat, monthly balance', 1, 0.02, 'TWh' if k[:3] == 'gas' else 'Mt', t['to'], True)
+        moved = {}
+        ds = sorted(s['GSTOCK'])
+        raw = next(iter(de.euro('nrg_cb_gasm', since='2023-01', unit='TJ_GCV', nrg_bal='STK_CHG_MG').values()))
+        for a, b in zip(ds, ds[1:]):
+            if b in raw:
+                moved[b] = s['GSTOCK'][b] - s['GSTOCK'][a]
+        series('Germany', 'Gas put into store, a month', moved, {d: v / 3600 for d, v in raw.items()}, 'Eurostat, stock change in the monthly balance', 2, 4, 'TWh', n=24)
+    yield yearly
+
+    def others():
+        rows = [r for r in csv.DictReader(io.StringIO(get('https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv', timeout=120).decode('utf-8-sig'))) if r['country'] == 'Germany']
+        gas = {r['year'] + '-01-01': float(r['gas_production']) for r in rows if r['gas_production']}
+        series('Germany', 'Gas output, a year', {d: v * 0.9025 for d, v in s['YGPROD'].items()}, gas, 'Energy Institute, via Our World in Data', 2, 0.05, 'TWh', True, n=7, note='without the heat of the steam; from 2018, because Eurostat\'s earlier years run 10% to 20% higher in places, as the page says')
+    yield others
+
+
 def germany():
     import de
     D = J('de.json')
@@ -1878,7 +1916,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):
