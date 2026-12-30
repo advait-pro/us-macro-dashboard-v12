@@ -6,81 +6,37 @@
    "id": "curve-called-crisis",
    "tab": "rates",
    "kicker": "Rates",
-   "title": "The curve that called the crisis",
-   "dek": "In February 2006 the bond market did something it rarely does: it paid less for lending money for ten years than for two. Almost nobody was worried. Twenty-two months later the US was in its deepest recession since the 1930s. This is how the warning, the housing bubble and the credit crunch fit together, told through the data.",
+   "title": "The bond market saw the 2008 downturn coming and thought it would be small",
+   "dek": "In February 2006 investors began to accept less for lending to the government for ten years than for two. That rarely happens, and a recession often follows. One did, 22 months later. The episode is usually told as a warning that everybody ignored. But prices contain a forecast that can be read, and the forecast was for a mild slowdown.",
    "from": "2003-01",
-   "to": "2011-12",
+   "to": "2026-12",
    "stats": [
     {
      "value": "{min:T10Y2Y@2005-06..2007-12|pp2}",
-     "label": "lowest 10-year minus 2-year spread, {mind:T10Y2Y@2005-06..2007-12}"
+     "label": "lowest gap between 10-year and 2-year yields, {mind:T10Y2Y@2005-06..2007-12}"
     },
     {
-     "value": "{pch:CSUSHPINSA@2006-07..2012-02}",
-     "label": "home prices, {maxd:CSUSHPINSA@2005-01..2007-12} peak to {mind:CSUSHPINSA@2009-01..2013-12} low"
+     "value": "4.74% and 3.69%",
+     "label": "average short rate over two years that the 2-year yield pointed to in November 2006, and what it turned out to be (calculated)"
     },
     {
-     "value": "{d:PAYEMS@2007-12..2010-02|mb1a}",
-     "label": "payroll jobs lost, {maxd:PAYEMS@2007-01..2008-12} to {mind:PAYEMS@2009-01..2011-12}"
+     "value": "{pch:SPX@2006-02..2007-10|spct0}",
+     "label": "S&P 500 from the first inversion to its peak, October 2007"
     },
     {
-     "value": "{max:BAA10Y@2008-01..2009-12|pp2a}",
-     "label": "peak corporate credit spread over Treasuries, {maxd:BAA10Y@2008-01..2009-12}"
+     "value": "{pch:HOUST@2006-01..2007-12|spct0}",
+     "label": "housing starts, January 2006 to December 2007, when the recession began"
     }
    ],
    "sections": [
     {
-     "title": "Money was cheap, and houses soaked it up",
+     "title": "What an upside-down curve says",
      "body": [
-      "After the dot-com bust and 9/11, the Fed cut hard. By mid-2003 the federal funds rate was {min:FEDFUNDS@2003-01..2004-06|pct2}, the lowest in more than four decades, and a 30-year mortgage cost {v:MORTGAGE30US@2003-06|pct2}.",
-      "Cheap credit found the asset that ordinary families buy with borrowed money: houses. National home prices were rising **{max:CSUSHPINSA:yoy@2004-01..2006-12|pct1} a year** at the peak in {maxd:CSUSHPINSA:yoy@2004-01..2006-12}. Housing starts reached {max:HOUST@2005-01..2006-12|mb2} a year (annual rate) in {maxd:HOUST@2005-01..2006-12}. The story everyone told was that national home prices had never fallen."
+      "A two-year Treasury yield is, roughly, the average of the short-term rates that investors expect over the next two years. A ten-year yield does the same for ten. Usually the longer one is higher, because people want something extra for tying up their money. When it falls below the shorter one, investors must expect rates to come down later. The Federal Reserve cuts when the economy is weak. So an inverted curve is, at one remove, a forecast of weakness.",
+      "From June 2004 the Fed raised its rate at seventeen meetings in a row, from {v:FEDFUNDS@2004-06|pct2} to {v:FEDFUNDS@2006-07|pct2}. The ten-year yield was {v:DGS10@2004-06|pct2} at the start and {v:DGS10@2006-06|pct2} two years later. Short rates climbed until they met it."
      ],
      "chart": {
-      "title": "Home-price growth vs the cost of a mortgage",
-      "from": "2000-01",
-      "to": "2011-12",
-      "series": [
-       {
-        "id": "CSUSHPINSA",
-        "t": "yoy",
-        "name": "Home prices, % change on a year earlier",
-        "fmt": "pct1",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "MORTGAGE30US",
-        "name": "30-year mortgage rate",
-        "fmt": "pct2",
-        "right": true,
-        "color": "var(--color-cool)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2003-06",
-        "label": "Fed at 1%"
-       },
-       {
-        "at": "2005-09",
-        "label": "Price growth peaks"
-       }
-      ],
-      "caption": "Price growth went from single digits to {max:CSUSHPINSA:yoy@2004-01..2006-12|pct1} while mortgage rates stayed near 6%. When prices turned, mortgage rates had risen only about a point, to {max:MORTGAGE30US@2006-01..2007-12|pct2}. A one-point move doesn't explain a {pch:CSUSHPINSA@2006-07..2012-02|pct0a} fall in prices; the loose lending that came before it does.",
-      "link": [
-       "#economy?s=housing",
-       "Economy: housing"
-      ]
-     }
-    },
-    {
-     "title": "The Fed pushed, the long end didn't move",
-     "body": [
-      "From June 2004 the Fed raised rates at seventeen meetings in a row, from {v:FEDFUNDS@2004-06|pct2} to {v:FEDFUNDS@2006-07|pct2}. Normally long-term yields rise with it. They didn't: the 10-year Treasury was {v:DGS10@2004-06|pct2} when the hikes began and only {v:DGS10@2006-06|pct2} two years later. Alan Greenspan called it a conundrum.",
-      "With short rates climbing and long rates stuck, the gap between them closed and then went negative. The 10-year minus 2-year spread first dipped below zero in February 2006 and stayed mostly negative until mid-2007, bottoming at {min:T10Y2Y@2005-06..2007-12|pp2} in {mind:T10Y2Y@2005-06..2007-12}."
-     ],
-     "quote": "An inverted curve is the bond market betting that the central bank will soon have to cut. It's rarely a bet against the Fed; it's a bet on what the Fed is about to break.",
-     "chart": {
-      "title": "Fed funds, the 2-year and the 10-year Treasury yield",
+      "title": "The Fed's rate, the 2-year and the 10-year",
       "from": "2003-01",
       "to": "2009-12",
       "series": [
@@ -117,7 +73,7 @@
         "label": "First cut"
        }
       ],
-      "caption": "Wherever the red 2-year line sits above the blue 10-year, the curve is inverted. That started in early 2006, about 22 months before the recession (grey band). Once the Fed began cutting, the 2-year fell far below the 10-year: the curve turned steeply positive again just as the damage arrived.",
+      "caption": "The 2-year yield sits on or just above the 10-year for most of 2006 and early 2007. The gap is small. By the time the recession starts (gray band) the 2-year has dropped far below.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
@@ -125,13 +81,22 @@
      }
     },
     {
-     "title": "Housing broke first",
+     "title": "How big a warning was it?",
      "body": [
-      "Construction turned well before prices did. Starts fell from {max:HOUST@2005-01..2006-12|mb2} in {maxd:HOUST@2005-01..2006-12} to {min:HOUST@2008-01..2011-12|mb2} in {mind:HOUST@2008-01..2011-12}, a {pch:HOUST@2006-01..2009-04|pct0a} collapse. Builders felt the lost demand first; homeowners felt it later.",
-      "Prices peaked in {maxd:CSUSHPINSA@2005-01..2007-12} and kept falling for more than five years, until {mind:CSUSHPINSA@2009-01..2013-12}. At the worst point they were down {min:CSUSHPINSA:yoy@2008-01..2010-12|pct1a} on a year earlier ({mind:CSUSHPINSA:yoy@2008-01..2010-12}). For millions of families who had bought with small deposits, the house was now worth less than the mortgage."
+      "At its deepest, in {mind:T10Y2Y@2005-06..2007-12}, the inversion was {min:T10Y2Y@2005-06..2007-12|pp2a}. That month the Fed's rate was {v:FEDFUNDS@2006-11|pct2} and the 2-year yield was {v:DGS2@2006-11|pct2}. Read as a forecast, it says that short rates would average about half a point less over the next two years than they were then.",
+      "They averaged 3.69% (calculated), and by December 2008 the rate was {v:FEDFUNDS@2008-12|pct2}. So the curve was right about the direction and badly wrong about the size. Investors expected the Fed to trim. They did not expect a banking crisis, and the price they were paying said so."
+     ],
+     "quote": "The curve was right about the direction and badly wrong about the size."
+    },
+    {
+     "title": "What was in plain sight",
+     "body": [
+      "Another set of figures was less polite. Housing starts peaked in January 2006 at {v:HOUST@2006-01|mb2} a year. By December 2006 they were down by {pch:HOUST@2006-01..2006-12|pct0a}, and by the month the recession began by {pch:HOUST@2006-01..2007-12|pct0a}. Home prices had stopped rising in the summer of 2006.",
+      "Anyone could see that builders were in trouble. The hard part was knowing who would bear the losses. Mortgages had been bundled and sold to banks and funds around the world, often with borrowed money. When prices fell, nobody could tell who was safe, and lenders stopped lending to almost everyone. The extra yield on middling corporate bonds rose from {v:BAA10Y@2007-06|pp2a} in June 2007 to {max:BAA10Y@2008-01..2009-12|pp2a} in {maxd:BAA10Y@2008-01..2009-12}.",
+      "The curve could not have shown this. It adds up what investors expect, and those who held the losses did not know it yet."
      ],
      "chart": {
-      "title": "Housing starts and home-price growth",
+      "title": "Building fell first",
       "from": "2003-01",
       "to": "2011-12",
       "series": [
@@ -139,15 +104,15 @@
         "id": "HOUST",
         "name": "Housing starts, thousands (annual rate)",
         "fmt": "num0",
-        "color": "var(--color-cool)"
+        "color": "var(--color-accent)"
        },
        {
         "id": "CSUSHPINSA",
-        "t": "yoy",
         "name": "Home prices, % change on a year earlier",
         "fmt": "pct1",
+        "color": "var(--color-cool)",
         "right": true,
-        "color": "var(--color-accent)"
+        "t": "yoy"
        }
       ],
       "notes": [
@@ -156,11 +121,11 @@
         "label": "Starts peak"
        },
        {
-        "at": "2006-07",
-        "label": "Prices peak"
+        "at": "2007-12",
+        "label": "Recession begins"
        }
       ],
-      "caption": "Starts were already down sharply before the recession began. Housing was the first domino, not a side effect.",
+      "caption": "More than half of the fall in building comes before the recession starts. Prices follow later and fall for longer.",
       "link": [
        "#economy?s=housing",
        "Economy: housing"
@@ -168,98 +133,14 @@
      }
     },
     {
-     "title": "Then credit seized",
+     "title": "Could you have used it?",
      "body": [
-      "Losses on mortgages sat inside securities held by banks, insurers and money funds around the world, and nobody knew exactly who held what. Lenders started charging everyone more. The spread between Baa corporate bonds and Treasuries went from {v:BAA10Y@2007-06|pp2a} in mid-2007 to {v:BAA10Y@2008-10|pp2a} the month after Lehman Brothers failed, and peaked at {max:BAA10Y@2008-01..2009-12|pp2a} in {maxd:BAA10Y@2008-01..2009-12}.",
-      "The Fed's answer went beyond rates. It cut the funds rate to {min:FEDFUNDS@2009-01..2010-12|pct2} and then started lending and buying assets directly. Its balance sheet grew from {v:WALCL@2008-08|tm2} in August 2008 to {v:WALCL@2008-12|tm2} by December, more than doubling in four months."
+      "Suppose an investor had sold all their shares when the monthly curve first inverted. In February 2006 that meant missing a rise of {pch:SPX@2006-02..2007-10|pct0} before being proved right. The S&P 500 did fall below its level of that month, but not until 2008.",
+      "Do the same in July 2022, when the curve inverted again. Two years later the index was {pch:SPX@2022-07..2024-07|pct0} higher, and by July 2026 it was {pch:SPX@2022-07..2026-07|pct0} higher. No recession had been declared by the end of 2026, more than four years on.",
+      "Those who trust the signal point out that it came before every recession between the 1960s and 2007, and that one or two false alarms in sixty years is a good record. Those who doubt it say that there have been too few recessions to be sure, and that central banks now own so many long-term bonds that the long yield no longer means what it did. The record can't yet decide between them. There are only three long inversions in the 36 years of this chart."
      ],
      "chart": {
-      "title": "Corporate credit spread and the Fed's balance sheet",
-      "from": "2006-01",
-      "to": "2011-12",
-      "series": [
-       {
-        "id": "BAA10Y",
-        "name": "Baa corporate yield minus 10-year Treasury, points",
-        "fmt": "pp2",
-        "color": "var(--color-bad)"
-       },
-       {
-        "id": "WALCL",
-        "name": "Fed total assets, $ trillion",
-        "fmt": "num2",
-        "scale": 1e-06,
-        "right": true,
-        "color": "var(--color-cool)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2008-09",
-        "label": "Lehman fails"
-       },
-       {
-        "at": "2009-03",
-        "label": "QE expands"
-       }
-      ],
-      "caption": "As private lenders pulled back, the Fed stepped in. The spread peaked within weeks of the balance sheet's jump and fell through 2009 as the Fed's support widened.",
-      "link": [
-       "#rates?s=history",
-       "Rates: policy, spreads and credit"
-      ]
-     }
-    },
-    {
-     "title": "The bill arrived in the job market",
-     "body": [
-      "Payrolls peaked in {maxd:PAYEMS@2007-01..2008-12} at {max:PAYEMS@2007-01..2008-12|mb1}. By {mind:PAYEMS@2009-01..2011-12} the economy had lost {d:PAYEMS@2007-12..2010-02|mb1a} jobs, with the worst single month, {mind:PAYEMS:chg@2008-01..2010-12}, alone erasing {min:PAYEMS:chg@2008-01..2010-12|k0a}. Unemployment went from {v:UNRATE@2007-05|pct1} in May 2007 to {max:UNRATE@2008-01..2011-12|pct1} in {maxd:UNRATE@2008-01..2011-12}.",
-      "Stocks had already priced much of it in. The S&P 500 fell from {max:SPX@2007-01..2007-12|num0} in {maxd:SPX@2007-01..2007-12} to {min:SPX@2008-06..2009-12|num0} in {mind:SPX@2008-06..2009-12}, a {pch:SPX@2007-10..2009-02|pct0a} fall, and turned up months before hiring did."
-     ],
-     "chart": {
-      "title": "Unemployment and the S&P 500",
-      "from": "2006-01",
-      "to": "2011-12",
-      "series": [
-       {
-        "id": "UNRATE",
-        "name": "Unemployment rate",
-        "fmt": "pct1",
-        "color": "var(--color-bad)"
-       },
-       {
-        "id": "SPX",
-        "name": "S&P 500, monthly close",
-        "fmt": "num0",
-        "right": true,
-        "color": "var(--color-cool)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2009-02",
-        "label": "Stocks bottom"
-       },
-       {
-        "at": "2009-10",
-        "label": "Unemployment peaks"
-       }
-      ],
-      "caption": "Stocks bottomed about eight months before unemployment peaked. Jobs are a lagging indicator: by the time they turn, the cycle has usually turned already.",
-      "link": [
-       "#economy?s=labour",
-       "Economy: labour"
-      ]
-     }
-    },
-    {
-     "title": "What the curve does and doesn't tell you",
-     "body": [
-      "The 2006 inversion is now a textbook example, but it is only a warning light. It said a downturn was likely; it said nothing about how deep, or that the trigger would be mortgage credit.",
-      "It also isn't infallible. The curve inverted again from July 2022, reaching {min:T10Y2Y@2022-01..2024-12|pp2} in {mind:T10Y2Y@2022-01..2024-12}, the deepest since the early 1980s, and stayed inverted for over two years. No recession has been declared in the data since. The lesson of 2006 is less that inversions always work than that you should ask *what* the higher rates are about to break. In 2006 the answer was sitting in plain sight in the housing data."
-     ],
-     "chart": {
-      "title": "The 10-year minus 2-year spread since 1990",
+      "title": "The gap since 1990",
       "from": "1990-01",
       "to": "2026-12",
       "series": [
@@ -267,28 +148,35 @@
         "id": "T10Y2Y",
         "name": "10-year minus 2-year, points",
         "fmt": "pp2",
-        "color": "var(--color-bad)"
+        "color": "var(--color-cool)"
        }
       ],
       "notes": [
        {
         "at": "2006-02",
-        "label": "2006 inversion"
+        "label": "2006"
        },
        {
         "at": "2022-07",
-        "label": "2022 inversion"
+        "label": "2022"
        }
       ],
-      "caption": "The 2001 and 2008 recessions (grey) both came after clear inversions. Before 2020 the monthly average only touched zero, and a pandemic, not the curve, caused that recession. The long 2022–24 inversion has so far not been followed by one.",
+      "caption": "Recessions (gray) followed the inversions of 2000 and 2006. The one that began in 2022 was more than six times as deep as that of 2006 and none has followed so far. Depth has not told us much about what comes next.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
       ]
      }
+    },
+    {
+     "title": "A forecast is an average",
+     "body": [
+      "It is tempting to say that the market knew. What it knew was that a slowdown was likely, and it priced the ordinary kind, because most slowdowns are ordinary. A price has to be one number. It can't say that things will probably be fine and might be terrible.",
+      "That is worth remembering whenever a market is said to be calm or worried. The number shows the middle of what people expect. The damage in 2008 came from the edge of it, and the people closest to that edge were not the ones setting the price of Treasuries."
+     ]
     }
    ],
-   "sources": "Federal Reserve (H.15 rates, H.4.1 balance sheet), S&P Cotality Case-Shiller national index, US Census Bureau (housing starts), Freddie Mac (mortgage rates), BLS (payrolls, unemployment), Moody's via FRED (Baa yield), S&P 500 via Yahoo Finance, NBER (recession dates). All figures are monthly averages or month-end values calculated from these series when the page loads; percentage changes are calculated.",
+   "sources": "Federal Reserve (H.15 yields and the federal funds rate), US Census Bureau (housing starts), S&P Cotality Case-Shiller national index (home prices), Moody's via the Federal Reserve Bank of St. Louis (Baa yield), S&P 500 at the end of each month via Yahoo Finance without dividends, and the National Bureau of Economic Research (recession dates). Yields are monthly averages, so a dip of a few days can be missed. Calculated here: the average federal funds rate over the 24 months after November 2006, set against that month's 2-year yield. The comparison is rough, because a yield also includes a reward for holding the bond. The record of the curve before 1990 is from the research below.",
    "lessons": [
     {
      "title": "An inverted curve is one of the most reliable recession signals we have",
@@ -480,37 +368,103 @@
    "id": "fed-balance-sheet",
    "tab": "liquidity",
    "kicker": "Liquidity",
-   "title": "Where the Fed's trillions actually went",
-   "dek": "\"The Fed printed money\" is the most repeated line in modern finance, and one of the least understood. The Fed's assets went from under a trillion dollars to almost nine, then shrank by more than a quarter. Follow the money and it mostly never left the banking system: it sat as reserves, and for a while as cash parked back at the Fed itself.",
+   "title": "Why the Fed's balance sheet can't go back to what it was",
+   "dek": "In July 2008 the Federal Reserve owned {v:WALCL@2008-07|tm2} of assets. In November 2026 it owned {v:WALCL@2026-11|tm2}. The difference is usually described as money printed in emergencies and never withdrawn. Nearly half of it is something else: banknotes that people chose to hold, and the government's own bank account. The rest is mostly a decision, and one that could in principle be reversed.",
    "from": "2007-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:WALCL@2008-07|tm2}",
-     "label": "Fed assets in July 2008, before the crisis"
+     "value": "{v:WALCL@2008-07|tm2} to {v:WALCL@2026-11|tm2}",
+     "label": "Fed assets, July 2008 and November 2026"
     },
     {
-     "value": "{max:WALCL@2020-02..2022-12|tm2}",
-     "label": "the peak, {maxd:WALCL@2020-02..2022-12}"
+     "value": "$3.4 trillion",
+     "label": "of today's total backs paper money and the Treasury's account (calculated)"
     },
     {
-     "value": "{max:RRPONTSYD@2021-01..2023-12|tb2}",
-     "label": "cash parked back at the Fed in the reverse repo at its high, {maxd:RRPONTSYD@2021-01..2023-12}"
+     "value": "87%",
+     "label": "share of the shrinking since May 2022 that came out of cash parked at the Fed by money funds (calculated)"
     },
     {
-     "value": "{pch:WALCL@2022-05..2026-11|pct0a}",
-     "label": "shrinkage since the 2022 peak, to November 2026"
+     "value": "{v:WRESBAL@2008-07|bm0} to {v:WRESBAL@2026-11|tm2}",
+     "label": "bank reserves, the same two dates as the first line"
     }
    ],
    "sections": [
     {
-     "title": "A small balance sheet, and why it mattered",
+     "title": "Two sides of a ledger",
      "body": [
-      "Before 2008 the Fed ran monetary policy with a tiny balance sheet: about {v:WALCL@2008-07|tm2} of assets, mostly Treasuries backing the paper currency in people's wallets. Banks kept only a few billion dollars of spare reserves at the Fed, and the Fed steered the overnight rate by adding or draining small amounts each day.",
-      "That system ended in the autumn of 2008. What replaced it is the reason a once-obscure weekly statement, the H.4.1, now moves markets."
+      "News reports count what the Fed owns. The more useful question is what it owes, because the two sides are always equal. Every asset it buys is paid for with one of a few kinds of IOU: a banknote, a deposit that a bank keeps at the Fed (called a reserve), the Treasury's checking account, or an overnight deposit from a money market fund.",
+      "So the size of the balance sheet is decided partly by the Fed and partly by everybody who holds its IOUs. That is why it can't simply be put back."
+     ]
+    },
+    {
+     "title": "The part nobody decided",
+     "body": [
+      "In July 2008 there was $0.83 trillion of paper money in circulation, and it accounted for nine-tenths of everything the Fed had. Banks held almost no reserves. In November 2026 there was $2.5 trillion of paper money. By the Fed's own estimate about half of it is outside the United States, where many people hold dollars as savings. The Fed doesn't choose the amount. It supplies what banks order for their customers.",
+      "The Treasury's account has grown too, from {v:WTREGEN@2008-07|bm0} to {v:WTREGEN@2026-11|bm0}, because the government spends more each day and since 2015 has aimed to keep about a week of payments in hand.",
+      "Add the two together and they come to $3.4 trillion (calculated). If there had never been a financial crisis or a pandemic, and the Fed had never bought a bond to help the economy, it might still need assets of something like that size today, nearly four times those of 2008. Perhaps a little less, since years of low interest rates made it cheaper to keep cash."
+     ]
+    },
+    {
+     "title": "The part that was chosen",
+     "body": [
+      "The rest is mostly reserves: {v:WRESBAL@2026-11|tm2}. They were created when the Fed bought bonds after 2008 and again in 2020, to push down long-term interest rates when short ones were already near zero. Assets peaked at {max:WALCL@2020-02..2022-12|tm2} in {maxd:WALCL@2020-02..2022-12}.",
+      "In 2022 it began to let bonds run off. By November 2025 assets had fallen by $2.4 trillion. Who gave up the money? Money market funds had been leaving {v:RRPONTSYD@2022-05|tb2} at the Fed overnight, cash that they had nowhere better to put. Nearly all of that went. Of the net fall between May 2022 and November 2026, it accounts for 87%. Bank reserves fell only from {v:WRESBAL@2022-05|tm2} to {v:WRESBAL@2026-11|tm2}. The shrinking was quiet because it mostly removed money that wasn't being used."
+     ],
+     "quote": "The shrinking was quiet because it mostly removed money that wasn't being used.",
+     "chart": {
+      "title": "Who gave up the money",
+      "from": "2020-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "RRPONTSYD",
+        "name": "Overnight deposits from money funds (reverse repo), $ trillion",
+        "fmt": "num2",
+        "color": "var(--color-bad)",
+        "scale": 0.001
+       },
+       {
+        "id": "WRESBAL",
+        "name": "Bank reserves",
+        "fmt": "num2",
+        "color": "var(--color-accent)",
+        "scale": 1e-06
+       },
+       {
+        "id": "WTREGEN",
+        "name": "The Treasury's account",
+        "fmt": "num2",
+        "color": "var(--color-ok)",
+        "scale": 1e-06
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-06",
+        "label": "Shrinking starts"
+       },
+       {
+        "at": "2025-12",
+        "label": "Shrinking ends"
+       }
+      ],
+      "caption": "The red line does nearly all the falling. Reserves dip in 2022 and then stay near $3 trillion.",
+      "link": [
+       "#liquidity",
+       "Liquidity: the Fed's balance sheet"
+      ]
+     }
+    },
+    {
+     "title": "Why not go further?",
+     "body": [
+      "It was tried once. From October 2017 the Fed let its holdings run down, and reserves fell to {min:WRESBAL@2017-10..2019-09|tm2} in {mind:WRESBAL@2017-10..2019-09}. In the middle of that month the rate on overnight loans jumped to around 10% for a short time. Banks had more reserves than in 2008 by a factor of more than a hundred, and it wasn't enough. New rules require them to hold cash against a sudden run, and they had come to rely on it.",
+      "The Fed had already decided, that January, to keep reserves ample for good. After September it started buying Treasury bills to make sure that they were. At the end of 2025 it stopped shrinking before the same thing could happen again, and it has gone back to buying bills."
      ],
      "chart": {
-      "title": "Fed total assets and bank reserves, $ trillion",
+      "title": "What the Fed owns and what banks hold there, $ trillion",
       "from": "2007-01",
       "to": "2026-12",
       "series": [
@@ -518,15 +472,15 @@
         "id": "WALCL",
         "name": "Fed total assets",
         "fmt": "num2",
-        "scale": 1e-06,
-        "color": "var(--color-cool)"
+        "color": "var(--color-cool)",
+        "scale": 1e-06
        },
        {
         "id": "WRESBAL",
         "name": "Bank reserves at the Fed",
         "fmt": "num2",
-        "scale": 1e-06,
-        "color": "var(--color-accent)"
+        "color": "var(--color-accent)",
+        "scale": 1e-06
        }
       ],
       "notes": [
@@ -535,12 +489,8 @@
         "label": "Lehman"
        },
        {
-        "at": "2014-10",
-        "label": "QE3 ends"
-       },
-       {
         "at": "2019-09",
-        "label": "Repo spike"
+        "label": "Repo jump"
        },
        {
         "at": "2020-03",
@@ -548,10 +498,10 @@
        },
        {
         "at": "2022-06",
-        "label": "QT"
+        "label": "Shrinking"
        }
       ],
-      "caption": "Most of the time the orange line moves with the blue one: when the Fed buys bonds, it pays by creating reserves in banks' accounts. The gap between the two lines is mostly currency, the Treasury's own account and, after 2021, the reverse repo.",
+      "caption": "Look at the space between the lines. It was {v:WALCL@2008-07|tm1} in 2008 and is nearly $4 trillion now. Most of that space is banknotes and the Treasury's account.",
       "link": [
        "#liquidity",
        "Liquidity: the Fed's balance sheet"
@@ -559,116 +509,19 @@
      }
     },
     {
-     "title": "2008–2014: three rounds of buying",
+     "title": "The argument that is left",
      "body": [
-      "After Lehman failed, emergency loans and purchases of mortgage bonds more than doubled the balance sheet, from {v:WALCL@2008-08|tm2} in August 2008 to {v:WALCL@2009-01|tm2} by January 2009. Bank reserves rose to {v:WRESBAL@2009-01|bm0}.",
-      "Two more rounds of buying, QE2 and QE3, took assets to {v:WALCL@2014-10|tm2} by the end of purchases in October 2014. Reserves peaked at {max:WRESBAL@2010-01..2015-12|tm2} in {maxd:WRESBAL@2010-01..2015-12}. Inflation stayed low throughout, which is the first clue that the money wasn't 'printed' in the sense most people mean: banks held it as reserves rather than lending it all out."
-     ],
-     "quote": "Quantitative easing swaps one kind of safe asset for another. The Fed takes a bond and hands back a reserve. Whether that turns into spending depends on what banks and investors do next."
-    },
-    {
-     "title": "2017–2019: the first shrink, and the night the plumbing broke",
-     "body": [
-      "From October 2017 the Fed let bonds mature without replacing them. Assets fell to {min:WALCL@2017-10..2019-09|tm2} and reserves to {min:WRESBAL@2017-10..2019-09|tm2}.",
-      "That turned out to be too little. In mid-September 2019, corporate tax payments and a large Treasury settlement drained cash on the same day, and overnight repo rates briefly jumped to around 10%. The Fed had found the floor: the banking system now needed far more reserves than before 2008. It resumed buying Treasury bills within weeks."
-     ],
-     "chart": {
-      "title": "Bank reserves during the first shrink, $ trillion",
-      "from": "2016-01",
-      "to": "2020-02",
-      "series": [
-       {
-        "id": "WRESBAL",
-        "name": "Bank reserves at the Fed",
-        "fmt": "num2",
-        "scale": 1e-06,
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "FEDFUNDS",
-        "name": "Fed funds rate",
-        "fmt": "pct2",
-        "right": true,
-        "color": "var(--color-ok)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2017-10",
-        "label": "Shrinking starts"
-       },
-       {
-        "at": "2019-09",
-        "label": "Repo spike"
-       }
-      ],
-      "caption": "Reserves drained steadily as the balance sheet shrank, and the low point ({min:WRESBAL@2017-10..2019-09|tm2}, {mind:WRESBAL@2017-10..2019-09}) came in the month of the repo spike. The Fed had already started cutting rates by then; the squeeze came from too few reserves, not from policy rates.",
-      "link": [
-       "#liquidity",
-       "Liquidity: the Fed's balance sheet"
-      ]
-     }
-    },
-    {
-     "title": "2020–2022: the pandemic doubling, and money with nowhere to go",
-     "body": [
-      "In 2020 and 2021 the Fed bought Treasuries and mortgage bonds at a record pace. Assets went from {v:WALCL@2020-02|tm2} in February 2020 to {max:WALCL@2020-02..2022-12|tm2} in {maxd:WALCL@2020-02..2022-12}.",
-      "This time the money did reach households, through government relief payments the Treasury financed by borrowing. Deposits swelled, and money market funds filled up with more cash than they had Treasury bills to buy. So they lent it back to the Fed overnight: the reverse repo went from almost nothing to {v:RRPONTSYD@2021-12|tb2} by December 2021."
-     ],
-     "chart": {
-      "title": "Reverse repo and bank reserves, $ trillion",
-      "from": "2020-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "RRPONTSYD",
-        "name": "Overnight reverse repo",
-        "fmt": "num2",
-        "scale": 0.001,
-        "color": "var(--color-bad)"
-       },
-       {
-        "id": "WRESBAL",
-        "name": "Bank reserves at the Fed",
-        "fmt": "num2",
-        "scale": 1e-06,
-        "color": "var(--color-accent)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2021-12",
-        "label": "RRP above $1.5tn"
-       },
-       {
-        "at": "2022-06",
-        "label": "QT starts"
-       },
-       {
-        "at": "2023-03",
-        "label": "SVB"
-       }
-      ],
-      "caption": "Look at which line falls after mid-2022. Almost all of the shrinking came out of the red reverse repo, while bank reserves held up. That is why quantitative tightening caused so little stress until the reverse repo was nearly empty.",
-      "link": [
-       "#liquidity",
-       "Liquidity: the Fed's balance sheet"
-      ]
-     }
-    },
-    {
-     "title": "2022–2025: shrinking without breaking anything",
-     "body": [
-      "Shrinking resumed in June 2022. The reverse repo fell from {max:RRPONTSYD@2022-01..2023-12|tb2} to ${v:RRPONTSYD@2026-10|num1} billion in October 2026, while bank reserves held near {v:WRESBAL@2026-10|tm1}.",
-      "The lesson of 2019 shaped how this round was run. The Fed watched reserves, not just the headline total, slowed the pace twice as the reverse repo emptied, and stopped shrinking at the end of 2025, with assets at {min:WALCL@2025-06..2026-06|tm2} in {mind:WALCL@2025-06..2026-06}. It then began buying Treasury bills again to keep reserves ample, and assets edged back up to {v:WALCL@2026-11|tm2} by November 2026, still {pch:WALCL@2022-05..2026-11|pct0a} below the 2022 peak. Unlike QE, those purchases are meant to keep the plumbing working, not to push down long-term rates."
+      "Critics, including some former Fed officials, would still like it smaller. A large balance sheet means that the Fed pays interest on trillions of dollars of reserves, that it holds a large share of the government's debt, and that it is tempting to ask it for more. They would go back to a system where banks borrow from each other, and learn to live with small jumps in the overnight rate.",
+      "The Fed's answer is that ample reserves make its rate easy to control and the banking system safer, and that 2019 showed how hard it is to know in advance where scarcity begins. Both sides accept that some of the growth is permanent. They differ on about $3 trillion of reserves, and on whether banks truly need them or have simply got used to them.",
+      "That can't be settled by looking at the total. A balance sheet of nearly $7 trillion sounds like an emergency that never ended. It may be nearer the truth to say that the world wants more dollars than it did in 2008, in the safest forms, and that only the Fed can issue those."
      ]
     }
    ],
-   "sources": "Federal Reserve H.4.1 (total assets, reserve balances), Federal Reserve Bank of New York (overnight reverse repo), Federal Reserve H.15 (fed funds). Weekly and daily series are shown as monthly averages calculated here, so single-day spikes such as September 2019 are smoothed out.",
+   "sources": "Federal Reserve H.4.1 (total assets, reserve balances, the Treasury's general account and currency in circulation), Federal Reserve Bank of New York (overnight reverse repo), as monthly averages. Currency in circulation, $0.83 trillion in July 2008 and $2.50 trillion in November 2026, is the Fed's series WCURCIR, which is not on the charts. Calculated here: currency plus the Treasury's account, which make up 44% of the growth since July 2008; and the fall in overnight deposits from money funds as a share of the fall in total assets, both from May 2022 to November 2026. Reserves, currency and other items also moved in that time, and partly offset each other. The jump in overnight rates in September 2019 is smoothed out in monthly figures.",
    "lessons": [
     {
      "title": "Bond buying lowers long-term interest rates",
-     "body": "When the Fed buys long-term bonds, investors are left holding fewer of them and accept lower yields. Studies of the first rounds of purchases estimate they cut the 10-year yield by several tenths of a percentage point to around a point in total.",
+     "body": "When the Fed buys long-term bonds, investors are left holding fewer of them and accept lower yields. The authors find that the first round of purchases brought meaningful and long-lasting reductions in longer-term interest rates.",
      "cite": "Gagnon, Raskin, Remache and Sack (2011), *The Financial Market Effects of the Federal Reserve's Large-Scale Asset Purchases*, International Journal of Central Banking."
     },
     {
@@ -688,37 +541,37 @@
    "id": "four-recessions",
    "tab": "economy",
    "kicker": "Economy",
-   "title": "Four recessions, four different stories",
-   "dek": "Every recession gets explained after the fact as if it were obvious. Lined up side by side, the four since 1990 look nothing alike: an oil shock, a stock bubble, a banking crisis and a virus. What they did to jobs, output and prices was different each time, and so was the way out.",
+   "title": "The deepest recession of the four was not the one that cost the most work",
+   "dek": "In April 2020 unemployment reached {v:UNRATE@2020-04|pct1}, far above anything since records began in 1948. By that measure the pandemic recession was the worst of the past four. Count instead all the work that was lost until jobs came back, and the answer changes. How long a slump lasts can matter more than how deep it goes.",
    "from": "1990-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{max:UNRATE@1990-07..1993-12|pct1}",
-     "label": "unemployment peak after 1990–91, {maxd:UNRATE@1990-07..1993-12}"
+     "value": "29 million",
+     "label": "years of work lost in the slump that began in 2007 (calculated)"
     },
     {
-     "value": "{max:UNRATE@2001-01..2004-12|pct1}",
-     "label": "after 2001, {maxd:UNRATE@2001-01..2004-12}"
+     "value": "17 million",
+     "label": "years of work lost in the slump that began in 2020 (calculated)"
     },
     {
-     "value": "{max:UNRATE@2008-01..2011-12|pct1}",
-     "label": "after 2008–09, {maxd:UNRATE@2008-01..2011-12}"
+     "value": "77 and 28 months",
+     "label": "time for jobs to get back to where they had been, after 2007 and after 2020"
     },
     {
-     "value": "{max:UNRATE@2020-02..2020-12|pct1}",
-     "label": "in the 2020 lockdown, {maxd:UNRATE@2020-02..2020-12}"
+     "value": "{max:UNRATE@2008-01..2011-12|pct1} and {max:UNRATE@2020-02..2020-12|pct1}",
+     "label": "highest unemployment in each"
     }
    ],
    "sections": [
     {
-     "title": "The pattern: unemployment keeps rising after the recession ends",
+     "title": "Measuring a slump by its bottom",
      "body": [
-      "Look at the grey bands below and where the unemployment line peaks. In three of the four recessions the peak came well after the official end. The NBER dates a recession by output, and output turns first; firms keep cutting staff until they are sure demand is back.",
-      "The exception is 2020, where unemployment peaked in the second month and fell fast. That alone tells you it was a different kind of event."
+      "A recession is usually ranked by its worst point. In 2020 jobs fell by 14% in two months. After 2007 they fell by 6% in 26 months. The recession of 2001 cost 2% and that of 1990 cost 1.4%. The order looks clear.",
+      "But nobody lives at the worst point. What people live through is the whole time without work, or with fewer hours and less choice. To measure that, take the number of jobs just before each slump, and add up the shortfall for every month until the old number is reached again."
      ],
      "chart": {
-      "title": "Unemployment rate since 1990",
+      "title": "Unemployment since 1990",
       "from": "1990-01",
       "to": "2026-12",
       "series": [
@@ -726,103 +579,104 @@
         "id": "UNRATE",
         "name": "Unemployment rate",
         "fmt": "pct1",
-        "color": "var(--color-bad)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "1992-06",
-        "label": "Peak 1992"
-       },
-       {
-        "at": "2003-06",
-        "label": "Peak 2003"
-       },
-       {
-        "at": "2009-10",
-        "label": "Peak 2009"
-       },
-       {
-        "at": "2020-04",
-        "label": "Peak 2020"
-       }
-      ],
-      "caption": "The peaks of 1992, 2003 and 2009 all come after the grey band ends. The 2020 peak sits inside it, and the recovery took about two years rather than seven.",
-      "link": [
-       "#economy?s=labour",
-       "Economy: labour"
-      ]
-     }
-    },
-    {
-     "title": "1990–91 and 2001: mild recessions, slow recoveries",
-     "body": [
-      "Iraq's invasion of Kuwait doubled oil prices in 1990 while the savings and loan crisis squeezed lending. The recession was mild but the recovery was slow: unemployment kept rising after it ended, to {max:UNRATE@1990-07..1993-12|pct1} in {maxd:UNRATE@1990-07..1993-12}. The phrase 'jobless recovery' was coined here.",
-      "In 2001 business investment in technology collapsed after the dot-com bubble burst, and the September 11 attacks added a shock. Consumers kept spending, so GDP barely fell, but unemployment climbed from {v:UNRATE@2000-12|pct1} to {max:UNRATE@2001-01..2004-12|pct1} in {maxd:UNRATE@2001-01..2004-12}. Inflation slowed to {min:CPIAUCSL:yoy@2001-06..2002-12|pct1}."
-     ]
-    },
-    {
-     "title": "2008–09: the one that broke the banks",
-     "body": [
-      "The housing bust became a banking crisis. Real GDP shrank at an annual rate of {min:A191RL1Q225SBEA@2008-01..2009-06|pct1a} in the worst quarter, and payrolls fell for almost two years. Unemployment peaked at {max:UNRATE@2008-01..2011-12|pct1} in {maxd:UNRATE@2008-01..2011-12} and didn't get back to its pre-crisis level until 2016–17.",
-      "Prices fell too: CPI inflation reached {min:CPIAUCSL:yoy@2008-06..2010-06|pct1} in {mind:CPIAUCSL:yoy@2008-06..2010-06}, mostly because oil collapsed. Recessions that start in the financial system are deeper and slower to heal, because the lenders who would finance the recovery are the ones that need fixing."
-     ],
-     "chart": {
-      "title": "Real GDP growth, quarterly at an annual rate",
-      "from": "2006-01",
-      "to": "2012-12",
-      "series": [
-       {
-        "id": "A191RL1Q225SBEA",
-        "name": "Real GDP growth (annualized)",
-        "fmt": "pct1",
         "color": "var(--color-cool)"
        }
       ],
       "notes": [
        {
-        "at": "2008-10",
-        "label": "Worst quarter"
+        "at": "1992-06",
+        "label": "1992"
+       },
+       {
+        "at": "2003-06",
+        "label": "2003"
+       },
+       {
+        "at": "2009-10",
+        "label": "2009"
+       },
+       {
+        "at": "2020-04",
+        "label": "2020"
        }
       ],
-      "caption": "Four quarters of contraction in a row, the worst at {min:A191RL1Q225SBEA@2008-01..2009-06|pct1}. The rebound that followed was modest: growth rarely topped 4% in the years after.",
+      "caption": "The peak of 2020 is the highest and the narrowest. The hump after 2008 is lower and takes about eight years to flatten out.",
       "link": [
-       "#economy?s=growth",
-       "Economy: growth"
+       "#economy?s=labour",
+       "Economy: labor"
       ]
      }
     },
     {
-     "title": "2020: a stop, not a slump",
+     "title": "The same four, by work lost",
      "body": [
-      "The shortest and sharpest recession on record lasted two months. Unemployment jumped from {v:UNRATE@2020-02|pct1} to {v:UNRATE@2020-04|pct1} in April. GDP fell at an annual rate of {min:A191RL1Q225SBEA@2020-01..2020-12|pct1a} in the second quarter, then rebounded at {max:A191RL1Q225SBEA@2020-01..2020-12|pct1} in the third as the economy reopened.",
-      "Nothing in the economy had to be repaired; it had to be switched back on. Relief payments kept household incomes whole, which is why the recovery looked like a light switch rather than a long climb."
-     ],
-     "quote": "The 2020 recession was caused by a decision to close, not by an imbalance building up. That is why the recovery was fast, and why the aftermath was inflation rather than unemployment."
-    },
-    {
-     "title": "The aftermath was inflation, not joblessness",
-     "body": [
-      "Stimulus, savings built up during lockdowns and snarled supply chains pushed CPI inflation to {max:CPIAUCSL:yoy@2021-01..2023-12|pct1} in {maxd:CPIAUCSL:yoy@2021-01..2023-12}, the highest since 1981. Unlike after past recessions, jobs came back fast: unemployment was down to {v:UNRATE@2022-07|pct1} by July 2022.",
-      "Where things stand: CPI inflation was {v:CPIAUCSL:yoy@2026-11|pct1} in November 2026 and unemployment {v:UNRATE@2026-11|pct1}, {d:UNRATE@2023-04..2026-11|pp1a} above the April 2023 low. Real GDP grew at {v:A191RL1Q225SBEA@2026-07|pct1} in the third quarter of 2026."
+      "By this count the slump after 2007 cost 29 million years of work: as if everyone employed in Texas and Florida had been idle for more than a year. The pandemic cost 17 million. The slump after 2001 cost 6 million and that after 1990 fewer than 3 million (calculated).",
+      "The surprise is in the milder ones as well. In 2001 output hardly fell, and had passed its old peak within a year. Jobs took four years. So a recession that economists call mild cost more than twice as much work as that of 1990, which was deeper in output.",
+      "The method has a limit. It asks only when the old number of jobs came back. The population was growing all the time, so the real shortfall was larger in every case, and most of all in the long ones."
      ],
      "chart": {
-      "title": "Inflation and unemployment since 2019",
+      "kind": "bars",
+      "title": "Years of work lost before jobs recovered, millions",
+      "from": "1990-06",
+      "to": "2022-06",
+      "cats": [
+       "1990",
+       "2001",
+       "2007",
+       "2020"
+      ],
+      "series": [
+       {
+        "name": "Millions of job-years (calculated)",
+        "color": "var(--color-cool)",
+        "fmt": "num1",
+        "values": [
+         2.7,
+         6.4,
+         29.3,
+         16.6
+        ]
+       }
+      ],
+      "src": "Bureau of Labor Statistics payrolls: the shortfall against the month before jobs began to fall, added up until it closed (calculated)",
+      "caption": "Each bar is depth and length together. The slump after 2007 was less than half as deep as that of 2020 and cost far more work.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: labor"
+      ]
+     }
+    },
+    {
+     "title": "Why the length differed",
+     "body": [
+      "Each had its own cause. In 1990 oil prices jumped after Iraq invaded Kuwait, and many savings banks were failing. In 2001 companies stopped buying computers and phone networks after the technology boom, and the attacks of September 11 followed. In 2008 a fall in house prices ruined the lenders that households and firms depended on. In 2020 much of the economy was closed on purpose, to slow a virus.",
+      "A business that shuts for a season still has its tools, its customers and, if it can pay them, its staff. A business whose bank has failed has lost something that takes years to rebuild. Studies covering more than a century find that slumps after a credit boom are deeper and slower to heal than others. That fits 2008. It doesn't explain why hiring was so slow after the much smaller slumps of 1990 and 2001, which economists still argue about."
+     ]
+    },
+    {
+     "title": "What was done, and what it cost",
+     "body": [
+      "The response was different too. In 2020 and 2021 Congress, under two presidents, sent far more money to households and firms than in 2009, and faster. Real disposable income went up by {pch:DSPIC96@2020-02..2020-04|pct0} between February and April 2020, while the economy was shut.",
+      "Jobs came back in 28 months instead of 77. Inflation came as well: {max:CPIAUCSL:yoy@2021-01..2023-12|pct1} in {maxd:CPIAUCSL:yoy@2021-01..2023-12}, the highest in four decades. Some economists see a clear lesson that the aid of 2009 was too small. Others see one that the aid of 2021 was too large. Shortages and energy prices pushed inflation up in countries that spent much less, which makes the size of its share hard to pin down."
+     ],
+     "quote": "Nobody lives at the worst point.",
+     "chart": {
+      "title": "After 2020: jobs, then prices",
       "from": "2019-01",
       "to": "2026-12",
       "series": [
        {
         "id": "CPIAUCSL",
-        "t": "yoy",
         "name": "CPI inflation, % on a year earlier",
         "fmt": "pct1",
-        "color": "var(--color-accent)"
+        "color": "var(--color-bad)",
+        "t": "yoy"
        },
        {
         "id": "UNRATE",
         "name": "Unemployment rate",
         "fmt": "pct1",
-        "color": "var(--color-bad)"
+        "color": "var(--color-cool)"
        }
       ],
       "notes": [
@@ -832,18 +686,25 @@
        },
        {
         "at": "2022-06",
-        "label": "Inflation peak"
+        "label": "Inflation peaks"
        }
       ],
-      "caption": "The two lines swap places: unemployment spikes first and falls, then inflation takes over. Getting inflation down from its peak did not need a rise in unemployment anywhere near past recessions.",
+      "caption": "Unemployment is back near 4% by the end of 2021. Inflation passes it on the way up that year and takes until 2023 to come down again.",
       "link": [
        "#economy?s=inflation",
        "Economy: inflation"
       ]
      }
+    },
+    {
+     "title": "Two kinds of harm",
+     "body": [
+      "This leaves a choice that no measure can make for us. Unemployment falls on a minority, and hits them hard: people who lose a job in a slump often earn less for many years. Inflation falls on everyone, most of all on those who spend all they earn, but by a smaller amount each.",
+      "After 2007 the country had low inflation and a long wait for work. After 2020 it had quick work and dearer groceries. In both cases many people felt that the wrong thing had been fixed. Counting the years of work lost shows what the first of those cost. A figure for the second would have to be set beside it, and there is no exchange rate between the two that everyone would accept."
+     ]
     }
    ],
-   "sources": "BLS (unemployment, CPI), BEA (real GDP growth), NBER (recession dates). CPI inflation is calculated here as the change on a year earlier.",
+   "sources": "Bureau of Labor Statistics (payrolls, unemployment, consumer prices), Bureau of Economic Analysis (real disposable income, output) and the National Bureau of Economic Research (recession dates). Years of work are calculated here: for each month from the peak in payrolls until payrolls passed that peak again, the shortfall in jobs is added up and divided by twelve. The peaks used are June 1990, February 2001, December 2007 and February 2020. The figures have been revised since each slump and may be revised again. The sum ignores growth in the population and changes in hours. The comparison with Texas and Florida uses payrolls of about 24 million in the two states together.",
    "lessons": [
     {
      "title": "Recessions after credit booms are deeper and longer",
@@ -857,7 +718,7 @@
     },
     {
      "title": "Output and unemployment move together",
-     "body": "Okun's law: when output falls below its potential, unemployment rises, by about a third of a point for each percentage point of lost output in his original estimate, and nearer half a point in later ones. The ratio is a rule of thumb, but it explains why a sudden, deep fall in output, as in 2020, sends unemployment up so fast.",
+     "body": "Okun's law: when output falls below what the economy could produce, unemployment rises. In his original estimate each extra point of unemployment went with about 3% of lost output; later estimates put it nearer 2%. It is a rule of thumb. After 1990 and 2001 output recovered well before jobs did, which it does not explain.",
      "cite": "Okun (1962), *Potential GNP: Its Measurement and Significance*, Proceedings of the American Statistical Association."
     }
    ]
@@ -867,58 +728,63 @@
    "id": "participation-puzzle",
    "tab": "demographics",
    "kicker": "Demographics",
-   "title": "The missing workers who weren't missing",
-   "dek": "For a decade, the falling share of Americans in the labour force was read as a sign of a broken job market: people giving up, dropping out, living off disability. One chart, the share of 25-to-54-year-olds with a job, shows most of that story was wrong. The country was getting older.",
+   "title": "Americans of most ages are more likely to work than in 2005. The overall rate still fell",
+   "dek": "In 2005, 66.0% of Americans aged 16 and over were working or looking for work. In 2025 it was 62.4%. That fall has been put down to discouragement, disability, video games and generous benefits. Before asking why people stopped working, it is worth checking whether they did.",
    "from": "1990-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{max:CIVPART@1997-01..2000-12|pct1}",
-     "label": "labour force participation at its peak, {maxd:CIVPART@1997-01..2000-12}"
+     "value": "66.0% to 62.4%",
+     "label": "share of people aged 16 and over in the labor force, 2005 and 2025"
     },
     {
-     "value": "{v:CIVPART@2026-11|pct1}",
-     "label": "participation in November 2026"
+     "value": "−4.5 points",
+     "label": "what the aging of the population alone would have done to it (calculated)"
+    },
+    {
+     "value": "+0.9 points",
+     "label": "what changes within age groups did (calculated)"
     },
     {
      "value": "{v:LNS12300060@2026-11|pct1}",
-     "label": "of 25–54-year-olds with a job, November 2026"
-    },
-    {
-     "value": "{max:LNS12300060@1990-01..2001-12|pct1}",
-     "label": "the prime-age high of the 2000 boom"
+     "label": "of people aged 25 to 54 had a job in November 2026, against {max:LNS12300060@1990-01..2001-12|pct1} at the peak of 2000"
     }
    ],
    "sections": [
     {
-     "title": "Two measures, two different stories",
+     "title": "A rate that counts everyone",
      "body": [
-      "The headline participation rate counts everyone 16 and over, including retirees. As the baby boomers, born between 1946 and 1964, reach their sixties, it falls even if nobody of working age loses a job.",
-      "The prime-age employment rate looks only at people aged 25 to 54, who are mostly past school and not yet retired. It removes ageing from the picture. When the two lines diverge, demographics is doing the work."
+      "The participation rate has the whole population aged 16 and over at the bottom of the fraction. That includes people of 85. Nobody expects them to work, but every year there are more of them. The baby boomers, born between 1946 and 1964, began to turn 62 in 2008.",
+      "So the rate can fall in two quite different ways. People of a given age may become less likely to work. Or nothing about anyone's behavior may change, and the country simply gets older. The headline can't tell these apart. A little arithmetic can."
+     ]
+    },
+    {
+     "title": "Holding behavior still",
+     "body": [
+      "The Bureau of Labor Statistics publishes the rate for each age group. Take the population of 2025, with the number of people it had at each age, and give each group the participation rate that it had in 2005. The overall rate comes out at 61.6% (calculated).",
+      "That is a fall of 4.5 points from aging alone, more than the whole fall that took place. The actual rate, 62.4%, is higher. In other words, once age is allowed for, Americans were slightly more likely to be in the labor force in 2025 than twenty years before.",
+      "Every group over 25 is up. Among people aged 65 to 74 the rate went from 22.9% to 26.7%, and among those aged 55 to 64 from 62.9% to 66.6%. The exception is the young. Between 16 and 24 it fell from 60.8% to 55.6%, partly because more of them stay in school."
      ],
+     "quote": "Before asking why people stopped working, it is worth checking whether they did.",
      "chart": {
-      "title": "Participation rate vs prime-age employment rate",
+      "title": "Everyone, and the middle",
       "from": "1990-01",
       "to": "2026-12",
       "series": [
        {
         "id": "CIVPART",
-        "name": "Labour force participation, 16+",
+        "name": "Labor force participation, 16 and over",
         "fmt": "pct1",
         "color": "var(--color-cool)"
        },
        {
         "id": "LNS12300060",
-        "name": "Employed, share of ages 25–54",
+        "name": "Employed, share of ages 25 to 54",
         "fmt": "pct1",
         "color": "var(--color-accent)"
        }
       ],
       "notes": [
-       {
-        "at": "2000-04",
-        "label": "Boom peak"
-       },
        {
         "at": "2008-01",
         "label": "First boomers turn 62"
@@ -928,82 +794,76 @@
         "label": "Pandemic"
        }
       ],
-      "caption": "After 2008 the blue line falls and never really recovers. The orange line falls, then climbs all the way back. Same workers, different denominator.",
+      "caption": "After 2008 both lines fall. The orange one, which leaves out the young and the old, climbs back. The blue one doesn't.",
       "link": [
        "#economy?s=labour",
-       "Economy: labour"
+       "Economy: labor"
       ]
      }
     },
     {
-     "title": "1990s: women join the workforce",
+     "title": "Why it was hard to see",
      "body": [
-      "Participation rose through the 1990s, mainly because more women worked, to {max:CIVPART@1990-01..2000-12|pct1} in {maxd:CIVPART@1990-01..2000-12}. In the tight labour market of 2000, {max:LNS12300060@1990-01..2001-12|pct1} of people aged 25–54 had a job. That was the high-water mark for both measures, and it came from a one-off shift that couldn't repeat."
-     ]
-    },
-    {
-     "title": "2008–2015: a recession and a retirement wave at the same time",
-     "body": [
-      "The oldest baby boomers turned 62, the first age for Social Security retirement benefits, in 2008, the same year the economy fell apart. Participation fell from {v:CIVPART@2008-01|pct1} to {v:CIVPART@2015-09|pct1} by late 2015, and the prime-age employment rate dropped to {min:LNS12300060@2008-01..2015-12|pct1} in {mind:LNS12300060@2008-01..2015-12}.",
-      "Both effects were real, which is why the debate lasted so long. The recession pushed prime-age workers out; age pushed older workers out. The next five years separated the two."
-     ]
-    },
-    {
-     "title": "2016–2020: the young came back, the old kept leaving",
-     "body": [
-      "A long expansion drew people back. The prime-age employment rate climbed {d:LNS12300060@2015-12..2020-01|pp1a} to {v:LNS12300060@2020-01|pct1} by January 2020. Overall participation stayed flat near {v:CIVPART@2020-01|pct1}: ageing pulled it down as fast as hiring pulled it up."
+      "In 2014 the argument was fierce, and for a good reason. The worst slump since the 1930s had begun in the same year that the boomers started to retire. Participation had dropped from {v:CIVPART@2007-12|pct1} at the end of 2007 to about 63%. Some of the people who had left were 62 and some were 35.",
+      "Economists at the Federal Reserve judged then that most of the fall was structural, and that aging was nearly half of it. That left a good deal to other things, and many people thought that they were too gloomy about the rest. The next few years gave an answer. As jobs became easier to find, the share of people aged 25 to 54 in work rose from {v:LNS12300060@2015-12|pct1} at the end of 2015 to {v:LNS12300060@2020-01|pct1} in January 2020, while overall participation hardly moved. Those in the middle had been waiting for work. The rest had retired."
      ],
-     "quote": "A flat participation rate in an ageing country is not stagnation. It means the economy is running fast enough to stand still.",
      "chart": {
-      "title": "The two measures, 2008–2020",
+      "title": "The years that settled it",
       "from": "2008-01",
       "to": "2020-02",
       "series": [
        {
         "id": "CIVPART",
-        "name": "Labour force participation, 16+",
+        "name": "Labor force participation, 16 and over",
         "fmt": "pct1",
         "color": "var(--color-cool)"
        },
        {
         "id": "LNS12300060",
-        "name": "Employed, share of ages 25–54",
+        "name": "Employed, share of ages 25 to 54",
         "fmt": "pct1",
-        "right": true,
-        "color": "var(--color-accent)"
+        "color": "var(--color-accent)",
+        "right": true
        }
       ],
       "notes": [
        {
         "at": "2015-12",
-        "label": "Prime-age turns up"
+        "label": "End of 2015"
        }
       ],
-      "caption": "On separate axes the split is plain: from late 2015 the orange line climbs steadily while the blue line goes sideways.",
+      "caption": "Both fall until about 2011. Then the orange line turns up and goes on rising, and the blue one flattens out.",
       "link": [
        "#economy?s=labour",
-       "Economy: labour"
+       "Economy: labor"
       ]
      }
     },
     {
-     "title": "After the pandemic: a full recovery that doesn't look like one",
+     "title": "What the average still hides",
      "body": [
-      "The pandemic cut the prime-age employment rate to {min:LNS12300060@2020-01..2020-12|pct1} in {mind:LNS12300060@2020-01..2020-12}. It recovered fully, reaching {max:LNS12300060@2021-01..2026-11|pct1}, yet overall participation was {v:CIVPART@2026-11|pct1} in November 2026, below its pre-pandemic level, as more boomers passed retirement age.",
-      "The youngest boomers turn 62 in 2026. The drag from ageing on the headline rate will continue, but it should get smaller from here."
+      "None of this means that there was never a problem. An average for everyone aged 25 to 54 can rise while some do badly. Men of that age have become less likely to work over the past half-century, and more so if they left school early. Women have made up the difference. Places that lost a large employer often have low employment for decades.",
+      "Those who worry about dropping out are looking at something real. It began long before 2005, and the overall rate is a poor place to look for it. A single number that is moved mostly by birthdays will not show it getting better or worse."
+     ]
+    },
+    {
+     "title": "The next ten years",
+     "body": [
+      "The youngest boomers turned 62 in 2026, so the pull of retirement is close to its strongest. The Bureau expects participation to be 61.1% in 2035. It will be reported as a decline, and on the evidence so far most of it will be people reaching an age at which their parents had stopped work as well.",
+      "The change that matters is in the numbers behind it. A smaller share of people at work has to support a larger share who are not, whoever is to blame, and even if nobody is. Later retirement, immigration, higher productivity and higher taxes could each make up part of it, and people disagree about the mix. Getting more 30-year-olds into work, which was much of the debate in 2014, would help those people a good deal and move the total only slightly."
      ]
     }
    ],
-   "sources": "BLS Current Population Survey: labour force participation rate (16 and over) and employment-population ratio for ages 25–54, seasonally adjusted. Retirement-age dates from the Social Security Administration.",
+   "sources": "Bureau of Labor Statistics, Current Population Survey. The rates by age for 2005 and 2025 and the projection for 2035 are from its Employment Projections tables, and the population by age for 2025 is its annual average. Calculated here: the rate that the population of 2025 would have had with the rates of 2005, using five age groups (16 to 24, 25 to 54, 55 to 64, 65 to 74, and 75 and over). Narrower groups would give a slightly different split. The figures count people outside the armed forces and institutions.",
    "lessons": [
     {
-     "title": "Ageing explains much of the fall in participation",
-     "body": "As baby boomers reach retirement age, the share of all adults working or looking for work falls even if no individual changes behaviour. Federal Reserve economists judged that most of the decline between 2007 and 2014 was structural, and that ageing was the biggest single cause, at nearly half of it.",
+     "title": "Aging explains much of the fall in participation",
+     "body": "As baby boomers reach retirement age, the share of all adults working or looking for work falls even if no individual changes behavior. Federal Reserve economists judged that most of the decline between 2007 and 2014 was structural, and that aging was the biggest single cause, at nearly half of it.",
      "cite": "Aaronson, Cajner, Fallick, Galbis-Reig, Smith and Wascher (2014), *Labor Force Participation: Recent Developments and Future Prospects*, Brookings Papers on Economic Activity."
     },
     {
      "title": "Look at prime-age workers to see the business cycle",
-     "body": "Comparing people aged 25 to 54 removes most of the effect of ageing and of students and retirees. That is why economists often use the prime-age employment rate as the cleanest gauge of how strong the job market is.",
+     "body": "Comparing people aged 25 to 54 removes most of the effect of aging and of students and retirees. That is why economists often use the prime-age employment rate as the cleanest gauge of how strong the job market is.",
      "cite": "Aaronson et al. (2014), as above; the BLS publishes the prime-age series monthly."
     },
     {
@@ -1018,70 +878,70 @@
    "id": "sun-belt",
    "tab": "states",
    "kicker": "States",
-   "title": "How Texas overtook New York",
-   "dek": "In 1997 New York's economy was bigger than Texas's by more than a full percentage point of US output. Since 2006 Texas has been ahead every year. The shift south is one of the slowest-moving and most consequential stories in American economics: factories leaving the Midwest, shale under Texas, and in the 2020s people and companies following.",
+   "title": "Texas added people. New York added output per person",
+   "dek": "In 2000 the economies of New York and Texas were {v:NY_GDP_SHARE@2000-01|pct1} and {v:TX_GDP_SHARE@2000-01|pct1} of the national total. In 2025 they were {v:NY_GDP_SHARE@2025-01|pct1} and {v:TX_GDP_SHARE@2025-01|pct1}. It is told as a story of one state rising and another being left behind. Divide by the number of people and the two states change places.",
    "from": "1997-01",
    "to": "2025-12",
    "stats": [
     {
-     "value": "{v:TX_GDP_SHARE@2025-01|pct1}",
-     "label": "Texas's share of US output in 2025, from {v:TX_GDP_SHARE@1997-01|pct1} in 1997"
+     "value": "{v:TX_GDP_SHARE@2000-01|pct1} to {v:TX_GDP_SHARE@2025-01|pct1}",
+     "label": "Texas's share of US output, 2000 and 2025"
     },
     {
-     "value": "{v:FL_GDP_SHARE@2025-01|pct1}",
-     "label": "Florida, from {v:FL_GDP_SHARE@1997-01|pct1}"
+     "value": "81%",
+     "label": "part of that rise explained by its share of the population (calculated)"
     },
     {
-     "value": "{d:MI_GDP_SHARE@1997-01..2025-01|pp2}",
-     "label": "change in Michigan's share since 1997"
+     "value": "22% to 38%",
+     "label": "how far output per person in New York was above the national average, 2000 and 2025 (calculated)"
     },
     {
-     "value": "{v:CA_GDP_SHARE@2025-01|pct1}",
-     "label": "California, still the largest by far"
+     "value": "−2% to +3%",
+     "label": "the same for Texas (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "The crossover",
+     "title": "The crossing",
      "body": [
-      "Texas's share of the output of the 50 states and DC rose from {v:TX_GDP_SHARE@1997-01|pct2} in 1997 to {v:TX_GDP_SHARE@2006-01|pct2} in 2006, the first year it passed New York ({v:NY_GDP_SHARE@2006-01|pct2}). The lead nearly vanished in the 2009 oil slump and again during the 2015–16 oil crash, but it never flipped back.",
-      "In 2025 Texas made up {v:TX_GDP_SHARE@2025-01|pct2} of US output and New York {v:NY_GDP_SHARE@2025-01|pct2}. These shares are calculated here from each state's GDP in current dollars, so oil prices move Texas's number a lot."
+      "Texas passed New York in 2006 and has been ahead ever since. By 2025 the gap was {v:TX_GDP_SHARE@2025-01|pct2} against {v:NY_GDP_SHARE@2025-01|pct2}. Florida's share went from {v:FL_GDP_SHARE@2000-01|pct1} to {v:FL_GDP_SHARE@2025-01|pct1}.",
+      "These are shares of everything produced in the 50 states and DC. A state's share can rise for two reasons. It can have a larger part of the nation's people, or each of its people can produce more, compared with other Americans. The two feel very different to live in."
      ],
      "chart": {
-      "title": "Share of US GDP: Texas, New York, Florida",
+      "title": "Share of US output",
       "from": "1997-01",
       "to": "2025-12",
       "series": [
        {
         "id": "TX_GDP_SHARE",
         "name": "Texas",
-        "fmt": "pct2",
+        "fmt": "pct1",
         "color": "var(--color-accent)"
        },
        {
         "id": "NY_GDP_SHARE",
         "name": "New York",
-        "fmt": "pct2",
+        "fmt": "pct1",
         "color": "var(--color-cool)"
        },
        {
         "id": "FL_GDP_SHARE",
         "name": "Florida",
-        "fmt": "pct2",
+        "fmt": "pct1",
         "color": "var(--color-ok)"
        }
       ],
       "notes": [
        {
         "at": "2006-01",
-        "label": "Texas passes NY"
+        "label": "Texas passes New York"
        },
        {
         "at": "2016-01",
         "label": "Oil crash"
        }
       ],
-      "caption": "Texas's line jumps with oil prices (2008, 2014, 2022) and sags when they crash, but each low is higher than the last. New York's line is almost flat for 28 years.",
+      "caption": "New York's line wanders and ends close to where it was in 2000. Texas's jumps and dips with the price of oil, around a rising path.",
       "link": [
        "#states?s=gdp",
        "States: share of US GDP"
@@ -1089,39 +949,64 @@
      }
     },
     {
-     "title": "1997–2008: the factory states fall behind",
+     "title": "People, or output per person?",
      "body": [
-      "Factory jobs moved abroad after China joined the World Trade Organization in 2001. Michigan's share fell from {v:MI_GDP_SHARE@1997-01|pct2} in 1997 to {v:MI_GDP_SHARE@2007-01|pct2} in 2007 and Ohio's from {v:OH_GDP_SHARE@1997-01|pct2} to {v:OH_GDP_SHARE@2007-01|pct2}. Florida's housing boom lifted its share to {v:FL_GDP_SHARE@2006-01|pct2} in 2006."
+      "Between 2000 and 2025 the population of Texas grew by 52%, more than twice as fast as the country's. Its share of the nation's people went from 7.4% to 9.3%. Suppose that output per person, compared with the average, had stayed as it was in 2000. Texas's share of the economy would have gone from 7.3% to 9.1%. It went to 9.6%. So 81% of the rise came from having more people, and in Florida it was 96% (calculated).",
+      "Now the same sum for New York. Its population grew by 5% and its share of the nation's people fell from 6.7% to 5.8%. With nothing else changed, its share of output would have dropped to about 7.1%. It fell only to 8.0%. Output per person was 22% above the national average in 2000 and 38% above it in 2025 (calculated).",
+      "California did both at once: a smaller share of the people and a larger share of the output. Its figure per person went from 10% above the average to 22%."
+     ],
+     "quote": "A state's share can rise because it has more people, or because each of them produces more."
+    },
+    {
+     "title": "Why did people go one way and output the other?",
+     "body": [
+      "It used to be simpler. For a century Americans moved from poor states to rich ones, and the gap between them shrank. Since about 1980 that has slowed. Economists who studied it point to housing. New York and coastal California have made it hard to build, so when their industries boom the gain goes largely into rents and house prices. A lawyer still comes out ahead by moving there. A janitor may not, after paying the rent.",
+      "Texas allows far more building. Homes stay cheaper, so growth brings people. Since 2010 about 2.1 million more Americans have moved to Texas from other states than have left, and 2.7 million more have left New York than have come. There are other reasons too, such as jobs, taxes, family and weather, and surveys and studies weigh them differently. New York also gained many people from abroad, who are not in that figure.",
+      "So both states are succeeding at something. One has turned demand into homes and the other into prices."
+     ]
+    },
+    {
+     "title": "What oil did",
+     "body": [
+      "Part of the story is luck under the ground. When crude rose above $100, Texas's share reached {v:TX_GDP_SHARE@2014-01|pct2} in 2014. When it crashed, the share fell to {v:TX_GDP_SHARE@2016-01|pct2} in 2016. It rose again to {max:TX_GDP_SHARE@2020-01..2025-12|pct2} in {maxd:TX_GDP_SHARE@2020-01..2025-12|yr}.",
+      "But look past the swings. Oil prices were lower in 2025 than in 2014, and the state's share was higher. The population doesn't fall when oil does."
+     ]
+    },
+    {
+     "title": "The states that lost both",
+     "body": [
+      "For some places neither half of the sum went well. Michigan's share of output fell from {v:MI_GDP_SHARE@2000-01|pct1} in 2000 to {v:MI_GDP_SHARE@2025-01|pct1} in 2025. Its share of the people went down too, but that is only about half of the fall. The rest is output per person, which went from close to the national average to about 19% below it (calculated). The car industry shrank and competition from imports hit factory towns hard. Ohio's path was similar and gentler.",
+      "A single table of rising and falling states puts New York and Michigan on the same side. They have almost nothing in common."
      ],
      "chart": {
-      "title": "Share of US GDP: Michigan and Ohio",
+      "title": "Two states that fell",
       "from": "1997-01",
       "to": "2025-12",
       "series": [
        {
         "id": "MI_GDP_SHARE",
         "name": "Michigan",
-        "fmt": "pct2",
+        "fmt": "pct1",
         "color": "var(--color-bad)"
        },
        {
         "id": "OH_GDP_SHARE",
         "name": "Ohio",
-        "fmt": "pct2",
+        "fmt": "pct1",
         "color": "var(--color-cool)"
        }
       ],
       "notes": [
        {
         "at": "2001-12",
-        "label": "China joins WTO"
+        "label": "China joins the WTO"
        },
        {
         "at": "2009-01",
-        "label": "GM, Chrysler bankrupt"
+        "label": "GM and Chrysler bankrupt"
        }
       ],
-      "caption": "The steepest part of the decline is 1999–2009. After that the fall slows to a drift, but there is no year of recovery to speak of.",
+      "caption": "Most of the fall comes before 2010. Since then both lines have drifted down much more slowly.",
       "link": [
        "#states?s=gdp",
        "States: share of US GDP"
@@ -1129,30 +1014,23 @@
      }
     },
     {
-     "title": "2008–2014: bust in Florida, shale in Texas",
+     "title": "Which one is doing better?",
      "body": [
-      "Florida's share fell back to {min:FL_GDP_SHARE@2008-01..2014-12|pct2} as its housing market collapsed, and Michigan's hit {min:MI_GDP_SHARE@2008-01..2012-12|pct2} in {mind:MI_GDP_SHARE@2008-01..2012-12|yr}, the year GM and Chrysler went through bankruptcy. Texas, helped by shale oil and $100 crude, rose to {v:TX_GDP_SHARE@2014-01|pct2} in 2014."
-     ],
-     "quote": "Two states sat on top of America's two great booms of the 2000s. Florida's was built on houses, and it reversed. Texas's was built on rock, and it compounded."
-    },
-    {
-     "title": "2015–2025: oil crash, tech boom, and the move south",
-     "body": [
-      "The 2015–16 oil crash cut Texas back to {v:TX_GDP_SHARE@2016-01|pct2}. California's technology industry carried its share to {max:CA_GDP_SHARE@2015-01..2025-12|pct2} in {maxd:CA_GDP_SHARE@2015-01..2025-12|yr}.",
-      "Then remote work and lower costs drew people and companies to the South. By 2025 Texas was up {d:TX_GDP_SHARE@1997-01..2025-01|pp2a} since 1997, and Florida stood at {v:FL_GDP_SHARE@2025-01|pct2}, its highest in this data. California slipped to {v:CA_GDP_SHARE@2025-01|pct2}: still the largest state economy by far, but no longer gaining."
+      "Texans can say that people vote with their feet, and that a place where a family on an ordinary income can buy a house is doing something right. New Yorkers can say that output per person is what pays for schools and trains, and that prices are high because so many people want to be there. Each measure flatters the state that quotes it.",
+      "A nation might want both: the places that are most productive, and room in them for more people to work there. For most of American history growth came from people moving to where they could produce more. In the past 25 years a great many have moved to where they could afford to live. That has been good for many of them. What the country as a whole gave up is harder to see, because it is output that never happened."
      ]
     }
    ],
-   "sources": "BEA state GDP in current dollars. Each state's share of the total of the 50 states and DC is calculated here; shares are annual and dated to January of each year.",
+   "sources": "Bureau of Economic Analysis, state GDP in current dollars. Each state's share of the total of the 50 states and DC is calculated here, by calendar year and dated January. Population is the Census Bureau's July 1 estimate for 2000 and 2025, and moves between states are its estimates from 2010 to the middle of 2026. Calculated here: a state's output per person against the average is its share of output divided by its share of people; the part explained by population is what its share of output would have become with that ratio held at its level of 2000. The split does not show cause: people may move because output is growing. Prices differ between states and are not allowed for, which makes incomes in high-cost states look higher than they feel.",
    "lessons": [
     {
      "title": "Regions rise and fall with their main industry",
-     "body": "Places specialise, so a shock to one industry hits one region hard. Local labour markets more exposed to Chinese import competition between 1990 and 2007 lost more manufacturing jobs, and saw higher unemployment and lower wages.",
+     "body": "Places specialize, so a shock to one industry hits one region hard. Local labor markets more exposed to Chinese import competition between 1990 and 2007 lost more manufacturing jobs, and saw higher unemployment and lower wages.",
      "cite": "Autor, Dorn and Hanson (2013), *The China Syndrome: Local Labor Market Effects of Import Competition in the United States*, American Economic Review."
     },
     {
      "title": "People and firms move to where housing is cheap",
-     "body": "High-productivity coastal cities have restricted new housing, which raises costs and pushes people towards places that build, such as Texas. Economists link this to the slowdown in income convergence between US states since about 1980.",
+     "body": "High-productivity coastal cities have restricted new housing, which raises costs and pushes people towards places that build, such as Texas. The authors link this to the slower catching up of poorer states since about 1980.",
      "cite": "Ganong and Shoag (2017), *Why Has Regional Income Convergence in the U.S. Declined?*, Journal of Urban Economics; Glaeser and Gyourko (2018), *The Economic Implications of Housing Supply*, Journal of Economic Perspectives."
     },
     {
@@ -1167,33 +1045,34 @@
    "id": "deficits-three-crises",
    "tab": "fiscal",
    "kicker": "Fiscal",
-   "title": "From surplus to 120% of GDP",
-   "dek": "In 2000 Washington was debating what to do once the federal debt was paid off. A quarter of a century later, total federal debt is larger than the whole economy. It didn't happen in one decision: three crises each added a step, and in between the deficit never went back to where it started.",
+   "title": "Most of the federal debt was not borrowed in a crisis",
+   "dek": "Federal debt was {v:GFDEGDQ188S@2001-04|pct0} of GDP in the spring of 2001 and {v:GFDEGDQ188S@2026-07|pct0} in the third quarter of 2026. On a chart the rise looks like two leaps, one after the banking crisis of 2008 and one in the pandemic. That picture is right about when the ratio rose. It is misleading about when the money was borrowed.",
    "from": "1990-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:FYFSGDA188S@2000-01|pct1}",
-     "label": "budget surplus as a share of GDP, fiscal 2000"
+     "value": "60%",
+     "label": "of all borrowing since 2001, as a share of GDP, was done outside the two crises (calculated)"
     },
     {
-     "value": "{v:FYFSGDA188S@2009-01|pct1}",
-     "label": "deficit in fiscal 2009"
+     "value": "{v:GFDEGDQ188S@2001-04|pct0} to {v:GFDEGDQ188S@2026-07|pct0}",
+     "label": "federal debt as a share of GDP, spring 2001 and Q3 2026"
     },
     {
-     "value": "{v:FYFSGDA188S@2020-01|pct1}",
-     "label": "deficit in fiscal 2020"
+     "value": "1.5% and 5.8%",
+     "label": "average deficit when unemployment was below 5%: fiscal 2006 and 2007, and 2022 to 2025 (calculated)"
     },
     {
-     "value": "{v:GFDEGDQ188S@2026-07|pct0}",
-     "label": "federal debt as a share of GDP, Q3 2026"
+     "value": "{v:A091RC1Q027SBEA@2021-01|tb1} to {v:A091RC1Q027SBEA@2026-07|tb1}",
+     "label": "yearly interest on the debt, early 2021 and Q3 2026"
     }
    ],
    "sections": [
     {
-     "title": "The staircase",
+     "title": "Two forces on one ratio",
      "body": [
-      "Federal debt fell to {min:GFDEGDQ188S@1995-01..2001-12|pct0} of GDP at the turn of the century. Since then it has risen in three steps: 2008–2012, the pandemic, and the slower climb between them. Each step was taken in an emergency; none was reversed when the emergency passed."
+      "The debt ratio is a fraction. Borrowing makes the top larger. Growth and inflation make the bottom larger, which pulls the ratio down. In a normal year both happen at once, and the ratio shows only what is left after one has been set against the other.",
+      "So a flat ratio does not mean that nothing was borrowed. It means that the economy grew fast enough to hide it."
      ],
      "chart": {
       "title": "Federal debt as a share of GDP",
@@ -1204,24 +1083,24 @@
         "id": "GFDEGDQ188S",
         "name": "Total public debt, % of GDP",
         "fmt": "pct0",
-        "color": "var(--color-bad)"
+        "color": "var(--color-cool)"
        }
       ],
       "notes": [
        {
-        "at": "2001-01",
+        "at": "2001-04",
         "label": "Low point"
        },
        {
         "at": "2008-10",
-        "label": "Financial crisis"
+        "label": "Banking crisis"
        },
        {
         "at": "2020-03",
         "label": "Pandemic"
        }
       ],
-      "caption": "The line never goes down for long. Even in the good years of 2014–2019, when unemployment fell to a 50-year low, debt held steady rather than falling.",
+      "caption": "Two steep climbs, with long gentler stretches between and after them. The stretches look calm. Large sums were borrowed during them.",
       "link": [
        "#fiscal?s=debt",
        "Fiscal: the debt"
@@ -1229,34 +1108,37 @@
      }
     },
     {
-     "title": "1990s: how the deficit was closed",
+     "title": "Pulling them apart",
      "body": [
-      "Tax increases and spending caps in 1990 and 1993, lower defence spending after the Cold War, and the 1990s boom in tax receipts turned a deficit of {v:FYFSGDA188S@1992-01|pct1a} of GDP in fiscal 1992 into a surplus of {v:FYFSGDA188S@2000-01|pct1} in 2000.",
-      "The capital-gains taxes paid at the top of the dot-com bubble helped a lot, which is why part of the surplus vanished with the bubble."
-     ]
+      "Take every quarter from the spring of 2001 to the third quarter of 2026, and write down how much was borrowed as a share of GDP. It adds up to 177 points. Growth and inflation took back 110. The ratio went up by the difference (calculated).",
+      "Now sort the borrowing by when it happened. Call the crises the five years from late 2007 to late 2012, and the five quarters from late 2019 to early 2021. In those six and a quarter years the government borrowed about 72 points of GDP. In the other nineteen it borrowed 105. That is 60% of the total.",
+      "Why does the chart look so different? In the crises the bottom of the fraction stalled, and nothing hid what was being added at the top. From 2021 to 2026 the government borrowed 42 points, almost as much as in the five years around the banking crisis. The ratio went down slightly, because prices and output rose so quickly."
+     ],
+     "quote": "A flat ratio does not mean that nothing was borrowed. It means that the economy grew fast enough to hide it."
     },
     {
-     "title": "Three crises",
+     "title": "What changed in the good years",
      "body": [
-      "Tax cuts in 2001 and 2003, the wars in Afghanistan and Iraq and a new Medicare drug benefit returned the budget to deficit, {v:FYFSGDA188S@2004-01|pct1a} of GDP in fiscal 2004. Then the financial crisis: falling tax receipts, the bank rescue and the 2009 stimulus pushed the deficit to {v:FYFSGDA188S@2009-01|pct1a} of GDP. Debt rose from {v:GFDEGDQ188S@2008-01|pct0} to {v:GFDEGDQ188S@2012-10|pct0} of GDP in under five years.",
-      "The pandemic was larger still. Relief payments, enhanced jobless benefits and business loans produced a deficit of {v:FYFSGDA188S@2020-01|pct1a} of GDP in fiscal 2020, the largest since the Second World War. Debt jumped to {max:GFDEGDQ188S@2020-01..2021-12|pct0} of GDP."
+      "Deficits in a slump are expected. Tax receipts fall, more people need help, and most economists think that some borrowing then does more good than harm. The test is what happens when jobs are plentiful.",
+      "In fiscal 2000, with unemployment at 4%, the budget had a surplus of {v:FYFSGDA188S@2000-01|pct1} of GDP. In 2007, with similar unemployment, it had a deficit of {v:FYFSGDA188S@2007-01|pct1a}. In 2019 the deficit was {v:FYFSGDA188S@2019-01|pct1a}, and in 2025 {v:FYFSGDA188S@2025-01|pct1a}. Each good time has started from a worse place than the last.",
+      "No single law did this. Taxes were cut in 2001, 2003 and 2017. Medicare began to pay for prescriptions in 2006, wars were fought without a tax to pay for them, and large spending bills were passed in 2021 and 2022. Meanwhile the baby boomers retired, which raises the cost of Social Security and Medicare every year without any new vote. Republicans and Democrats have each controlled the White House and Congress during the rise, and each can point to the other's part in it."
      ],
      "chart": {
-      "title": "Federal surplus or deficit, % of GDP (fiscal years)",
+      "title": "Surplus or deficit, % of GDP",
       "from": "1990-01",
       "to": "2025-12",
       "series": [
        {
         "id": "FYFSGDA188S",
-        "name": "Surplus (+) or deficit (−), % of GDP",
+        "name": "Federal surplus (+) or deficit (−), fiscal years",
         "fmt": "pct1",
-        "color": "var(--color-cool)"
+        "color": "var(--color-accent)"
        }
       ],
       "notes": [
        {
         "at": "2000-01",
-        "label": "Surplus"
+        "label": "2000"
        },
        {
         "at": "2009-01",
@@ -1267,7 +1149,7 @@
         "label": "2020"
        }
       ],
-      "caption": "The two troughs, 2009 and 2020, are the crises. The more telling part is the flat stretch between them: deficits of 3–5% of GDP in an expansion.",
+      "caption": "Ignore the two deep troughs and compare the high points: 2000, 2007, 2015 and 2022. Each is lower than the one before.",
       "link": [
        "#fiscal?s=budget",
        "Fiscal: the budget"
@@ -1275,25 +1157,25 @@
      }
     },
     {
-     "title": "Deficits in good times",
+     "title": "The interest",
      "body": [
-      "Spending caps narrowed the deficit to {max:FYFSGDA188S@2013-01..2016-01|pct1a} of GDP by fiscal 2015, but the 2017 tax cuts widened it again to {v:FYFSGDA188S@2019-01|pct1a} in 2019, while unemployment was at a 50-year low. In fiscal 2025 the deficit was {v:FYFSGDA188S@2025-01|pct1a} of GDP, again with low unemployment.",
-      "That is the real change since 2000. Crises have always added to the debt. What's new is that the budget stays in deficit even when the economy is strong, so the debt ratio can't come back down between crises."
-     ],
-     "quote": "The debt didn't jump because of one bad decade. It jumped in emergencies and then refused to come down in the good years in between."
+      "Debt that was cheap to take on has become dearer to keep. In early 2021 interest ran at {v:A091RC1Q027SBEA@2021-01|tb1} a year, or 2.3% of GDP. In the third quarter of 2026 it was {v:A091RC1Q027SBEA@2026-07|tb1}, or 4.0% (calculated). Old bonds sold at low rates are being replaced at today's.",
+      "Since that is borrowed too, it feeds on itself. Of the 177 points borrowed since 2001, interest accounts for about 70. Before the pandemic many economists were relaxed about this, because interest rates were below the growth rate of the economy, and a debt can then shrink against it even if it is never repaid. That still held for most of the past five years. It depends on both rates, and a government chooses neither."
+     ]
     },
     {
-     "title": "Why it matters more now",
+     "title": "How worried to be",
      "body": [
-      "For most of the 2010s, interest rates near zero made a large debt cheap to carry. With the 10-year Treasury yield at {v:DGS10@2026-11|pct2} in November 2026, rolling over the debt costs far more, and interest has become one of the largest items in the federal budget. Debt was {v:GFDEGDQ188S@2026-07|pct0} of GDP in the third quarter of 2026."
+      "Some economists say that the United States is in no danger of failing to pay, since it borrows in its own currency and investors still want its bonds, and that cutting too fast would do more damage than the debt. Others say that a country which can't balance its budget at full employment has nothing in reserve for the next war or pandemic, and that lenders are patient until they are not.",
+      "The figures can't say who is right about the future. They do correct one belief about the past, that the debt was the price of emergencies. Those were real and expensive. But a household that borrows in a flood and again in a fire is in one kind of trouble, and one that also borrows in every ordinary month is in another. The remedies are not the same."
      ]
     }
    ],
-   "sources": "Office of Management and Budget and Federal Reserve Bank of St. Louis (surplus or deficit as % of GDP, fiscal years), US Treasury and BEA via the Federal Reserve Bank of St. Louis (total public debt as % of GDP, quarterly), Federal Reserve H.15 (10-year yield).",
+   "sources": "US Treasury and Bureau of Economic Analysis via the Federal Reserve Bank of St. Louis (total public debt, GDP, interest payments), and the Office of Management and Budget (deficits by fiscal year). Total public debt includes what the government owes to its own trust funds, such as Social Security's; debt held by the public is lower and has followed a similar path. Calculated here, quarter by quarter: new borrowing is the change in the debt divided by GDP, and the rest of the change in the ratio is the effect of growth and inflation. The crises are dated from the fourth quarter of 2007 to the fourth quarter of 2012 and from the fourth quarter of 2019 to the first quarter of 2021; other dates would move the split by a few points. The average deficits are for fiscal years with average unemployment below 5%. Interest is what the federal government pays, at an annual rate.",
    "lessons": [
     {
      "title": "Deficits widen on their own in a recession",
-     "body": "Tax receipts fall and spending on unemployment insurance and other support rises automatically when the economy weakens. These automatic stabilisers cushion household income without any new law. The study below looks at the federal tax side, and finds its steadying role changed little from the 1960s to the 1990s despite many tax reforms.",
+     "body": "Tax receipts fall and spending on unemployment insurance and other support rises automatically when the economy weakens. These automatic stabilizers cushion household income without any new law. The study below looks at the federal tax side, and finds its steadying role changed little from the 1960s to the 1990s despite many tax reforms.",
      "cite": "Auerbach and Feenberg (2000), *The Significance of Federal Taxes as Automatic Stabilizers*, Journal of Economic Perspectives."
     },
     {
@@ -1303,7 +1185,7 @@
     },
     {
      "title": "What matters for debt is the interest rate against growth",
-     "body": "If the interest rate on government debt (r) stays below the economy's growth rate (g), the debt-to-GDP ratio can stabilise even with modest deficits. When r rises above g, the same deficits push the ratio up much faster.",
+     "body": "If the interest rate on government debt (r) stays below the economy's growth rate (g), the debt-to-GDP ratio can stabilize even with modest deficits. When r rises above g, the same deficits push the ratio up much faster.",
      "cite": "Blanchard (2019), *Public Debt and Low Interest Rates*, American Economic Review."
     }
    ]
@@ -1313,37 +1195,37 @@
    "id": "current-account",
    "tab": "external",
    "kicker": "Balance of payments",
-   "title": "Borrowing from the world, every quarter for 27 years",
-   "dek": "The US buys more from the rest of the world than it sells, and it has done so in every quarter of this century. The gap has to be paid for by selling assets to foreigners: Treasuries, stocks, companies, property. For decades America got a remarkably good deal on that borrowing. The data suggests the deal is getting worse.",
+   "title": "The US deficit with the world has doubled since 2013, and trade in goods is not the reason",
+   "dek": "In 2013 the United States ran a deficit with the rest of the world of 1.9% of GDP. In 2025 it was 3.8%. It is natural to look for the cause in imported goods, and most of the public argument does. As a share of the economy, the deficit in goods was the same in both years. The change came from a part of the accounts that is hardly ever mentioned.",
    "from": "1999-01",
    "to": "2026-12",
    "stats": [
     {
+     "value": "1.9% to 3.8%",
+     "label": "current account deficit as a share of GDP, 2013 and 2025 (calculated)"
+    },
+    {
+     "value": "4.15% and 4.08%",
+     "label": "deficit in goods in the same two years (calculated)"
+    },
+    {
+     "value": "69%",
+     "label": "share of the change that came from investment and other primary income (calculated)"
+    },
+    {
      "value": "{min:IEABC@2020-01..2026-07|bm0a}",
-     "label": "record quarterly current account deficit, {mind:IEABC@2020-01..2026-07|q}"
-    },
-    {
-     "value": "{min:IEABCG@2020-01..2026-07|bm0a}",
-     "label": "goods deficit in that quarter"
-    },
-    {
-     "value": "{v:IEABCS@2026-07|bm0}",
-     "label": "services surplus, Q3 2026"
-    },
-    {
-     "value": "{v:IEABCPI@2026-07|bm0}",
-     "label": "net investment income, Q3 2026: the US now pays out more than it earns"
+     "label": "largest quarterly deficit in dollars, {mind:IEABC@2020-01..2026-07|q}"
     }
    ],
    "sections": [
     {
-     "title": "Goods are almost the whole story",
+     "title": "Four boxes",
      "body": [
-      "The current account adds up trade in goods, trade in services, and the income that flows across borders from investments and transfers. For the US, the goods deficit dwarfs everything else. In the third quarter of 2026 the goods deficit was {v:IEABCG@2026-07|bm0a} and the whole current account deficit {v:IEABC@2026-07|bm0a}.",
-      "Services pull the other way. America sells software, finance, travel, education and intellectual property, and ran a services surplus of {v:IEABCS@2026-07|bm0} that quarter, up from {v:IEABCS@1999-01|bm0} in early 1999. It isn't close to enough to cover goods."
+      "The current account records what Americans earn from the rest of the world and what they pay to it. It has four boxes. Goods are things that cross a border. Services include tourism, software, finance and university places. Primary income is mostly the return on investments: what Americans earn on shares, bonds and factories abroad, less what foreigners earn on theirs in the United States. The last box is transfers, such as money that migrants send to their families.",
+      "In 2025 goods were {v:IEABCG@2025-07|bm0a} short in a typical quarter, services were ahead, and the other two were small and negative. Since goods are by far the largest box, it seems obvious that they explain any change. That doesn't follow."
      ],
      "chart": {
-      "title": "Current account, goods and services balances, $ billion a quarter",
+      "title": "Goods, services and the whole account, $ billion a quarter",
       "from": "1999-01",
       "to": "2026-12",
       "series": [
@@ -1351,39 +1233,39 @@
         "id": "IEABCG",
         "name": "Goods",
         "fmt": "num0",
-        "scale": 0.001,
-        "color": "var(--color-bad)"
+        "color": "var(--color-bad)",
+        "scale": 0.001
        },
        {
         "id": "IEABCS",
         "name": "Services",
         "fmt": "num0",
-        "scale": 0.001,
-        "color": "var(--color-ok)"
+        "color": "var(--color-ok)",
+        "scale": 0.001
        },
        {
         "id": "IEABC",
         "name": "Current account",
         "fmt": "num0",
-        "scale": 0.001,
-        "color": "var(--color-cool)"
+        "color": "var(--color-cool)",
+        "scale": 0.001
        }
       ],
       "notes": [
        {
         "at": "2006-07",
-        "label": "Pre-crisis low"
+        "label": "2006"
        },
        {
         "at": "2009-04",
-        "label": "Crisis shrinks it"
+        "label": "After the crisis"
        },
        {
         "at": "2025-01",
         "label": "Tariff rush"
        }
       ],
-      "caption": "The blue current-account line hugs the red goods line all the way. The green services surplus grows steadily, but it offsets only about a quarter of the goods gap.",
+      "caption": "From about 2009 to 2019 the blue line runs well above the red one. Since 2022 it has come back down to the red line, though services have gone on growing.",
       "link": [
        "#external?s=bop",
        "Balance of payments and trade"
@@ -1391,80 +1273,30 @@
      }
     },
     {
-     "title": "1999–2008: the 'global saving glut'",
+     "title": "Where the change came from",
      "body": [
-      "Imports from China and other exporters, plus high oil prices, widened the goods deficit from {v:IEABCG@1999-01|bm0a} a quarter in early 1999 to {min:IEABCG@1999-01..2006-12|bm0a} in {mind:IEABCG@1999-01..2006-12|q}. The current account deficit reached {min:IEABC@2005-01..2008-12|bm0a} in {mind:IEABC@2005-01..2008-12|q}, around 6% of GDP at the time.",
-      "Foreign central banks recycled their surpluses into Treasuries, which helped hold down US interest rates. Ben Bernanke, then a Fed governor, called it a global saving glut. Cheap foreign money was one of the ingredients of the housing boom."
+      "Put each box beside the size of the economy, so that growth and inflation drop out. Between 2013 and 2025 the whole deficit grew by 1.9 points of GDP. The goods deficit went from 4.15% to 4.08%, which is a tiny improvement. The surplus in services shrank by half a point, and transfers cost a little more.",
+      "The largest move was in primary income. In 2013 it brought in 1.2% of GDP. In 2025 it cost 0.15%. That swing of 1.3 points is 69% of the whole change (calculated)."
      ],
-     "quote": "A trade deficit is not a bill that arrives later. It is paid every quarter, by selling the world a piece of America."
+     "quote": "The goods deficit was the same share of the economy in 2013 and in 2025."
     },
     {
-     "title": "Crisis, shale, and a strong dollar",
+     "title": "How income turned round",
      "body": [
-      "When US demand collapsed in 2008–09, imports fell faster than exports. The deficit narrowed to {max:IEABC@2008-07..2010-12|bm0a} in {maxd:IEABC@2008-07..2010-12|q}.",
-      "In the 2010s two forces pulled against each other. The shale boom cut oil imports. The dollar strengthened as the Fed prepared to raise rates while Europe and Japan eased: the broad index rose from {v:DTWEXBGS@2014-06|num1} in mid-2014 to {v:DTWEXBGS@2016-12|num1} at the end of 2016, making imports cheaper. The deficit stayed roughly steady."
-     ]
-    },
-    {
-     "title": "2020–2025: pandemic spending and a tariff rush",
-     "body": [
-      "Americans spent stimulus money on goods, much of it imported. The goods deficit reached {min:IEABCG@2020-01..2026-07|bm0a} in {mind:IEABCG@2020-01..2026-07|q}, when importers rushed shipments, including gold, ahead of new tariffs. The dollar index peaked at {max:DTWEXBGS@2020-01..2026-12|num1} in {maxd:DTWEXBGS@2020-01..2026-12}.",
-      "After the rush, the current account deficit was {v:IEABC@2026-07|bm0a} in the third quarter of 2026, and the dollar index was {v:DTWEXBGS@2026-11|num1} in November 2026, a change of {pch:DTWEXBGS@2025-01..2026-11|spct1} since January 2025."
+      "For decades the United States owed the world more than it was owed, and still earned more than it paid. Americans held shares and companies abroad, which earned a good deal. Foreigners held Treasury bonds and bank deposits, which paid little. Net primary income peaked at {max:IEABCPI@1999-01..2026-07|bm0} in {maxd:IEABCPI@1999-01..2026-07|q}.",
+      "Two things ended that. The first is quantity. The United States has run a deficit in every quarter since 1999, $16 trillion in all, and pays for it by selling assets. By the third quarter of 2026 foreigners owned $23 trillion more in the United States than Americans owned abroad. The second is price. When the Federal Reserve raised rates in 2022, the interest on those Treasuries went up with them. In the third quarter of 2026 the balance was {v:IEABCPI@2026-07|bm0}."
      ],
      "chart": {
-      "title": "Goods deficit and the dollar",
-      "from": "2014-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "IEABCG",
-        "name": "Goods balance, $ billion a quarter",
-        "fmt": "num0",
-        "scale": 0.001,
-        "color": "var(--color-bad)"
-       },
-       {
-        "id": "DTWEXBGS",
-        "name": "Broad dollar index",
-        "fmt": "num1",
-        "right": true,
-        "color": "var(--color-cool)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2020-04",
-        "label": "Lockdown"
-       },
-       {
-        "at": "2025-01",
-        "label": "Tariff rush"
-       }
-      ],
-      "caption": "The goods deficit widens steadily from 2020, with a spike in early 2025 as importers front-ran tariffs, then partly snaps back. A stronger dollar usually widens the deficit; here spending did most of the work.",
-      "link": [
-       "#external?s=bop",
-       "Balance of payments and trade"
-      ]
-     }
-    },
-    {
-     "title": "The quiet change: the investment-income surplus is gone",
-     "body": [
-      "For years the US had an odd privilege. It owed the world more than it owned abroad, yet earned more on its foreign investments than it paid on its debts, because Americans held higher-yielding stocks and factories abroad while foreigners held low-yielding Treasuries. Net primary income peaked at {max:IEABCPI@1999-01..2026-07|bm0} a quarter in {maxd:IEABCPI@1999-01..2026-07|q}.",
-      "Higher US interest rates and a decade of foreign buying of US stocks reversed it. In the third quarter of 2026 net primary income was {v:IEABCPI@2026-07|bm0}: America now pays more on what it owes than it earns on what it owns. That makes each year's deficit a little more expensive than the last."
-     ],
-     "chart": {
-      "title": "Net primary (mostly investment) income, $ billion a quarter",
+      "title": "Primary income, $ billion a quarter",
       "from": "1999-01",
       "to": "2026-12",
       "series": [
        {
         "id": "IEABCPI",
-        "name": "Primary income balance",
+        "name": "What Americans earn abroad less what foreigners earn here",
         "fmt": "num0",
-        "scale": 0.001,
-        "color": "var(--color-accent)"
+        "color": "var(--color-accent)",
+        "scale": 0.001
        }
       ],
       "notes": [
@@ -1474,18 +1306,32 @@
        },
        {
         "at": "2022-03",
-        "label": "Fed hikes"
+        "label": "Rates rise"
        }
       ],
-      "caption": "The line rises for almost two decades, then falls through zero once US rates go up in 2022–23. This is the cost of the borrowing showing up.",
+      "caption": "It climbs for almost two decades and is below zero by 2024. The fall is steepest after rates go up.",
       "link": [
        "#external?s=bop",
        "Balance of payments and trade"
       ]
      }
+    },
+    {
+     "title": "A record, and not a record",
+     "body": [
+      "The deficit of early 2025, {v:IEABC@2025-01|bm0a}, was the largest ever in dollars. Importers were rushing goods in before new tariffs. As a share of the economy it was 5.8%, and the third quarter of 2006 was larger, at 6.2% (calculated). The dollar figure makes headlines because the economy keeps growing, and so do records.",
+      "In 2006 the cause really was goods, dear oil among them. Two deficits of similar size, twenty years apart, had different origins. That is a reason to be careful with any remedy that treats them as the same thing."
+     ]
+    },
+    {
+     "title": "What could change it",
+     "body": [
+      "Every current account deficit has another side. A country that spends more than it earns must be investing more than it saves, and the difference comes from abroad. Those who favor tariffs argue that they bring production home and that dependence on foreign suppliers is a risk in itself. Most economists doubt that tariffs alone can shrink the total deficit by much. If Americans, including their government, go on saving as little as before, the gap reappears in another box or with another country.",
+      "The income box adds something new to that argument. Interest on what has already been borrowed doesn't respond to a tariff, a trade deal or a new factory. It depends on past deficits and on the interest rate. A country can bring its trade closer to balance and find the total hardly smaller, because it is paying for the years when trade was not."
+     ]
     }
    ],
-   "sources": "BEA US international transactions (current account, goods, services, primary income balances; quarterly, seasonally adjusted), Federal Reserve H.10 (broad trade-weighted dollar index). Balances are shown in billions of dollars a quarter, calculated here from the published millions.",
+   "sources": "Bureau of Economic Analysis, international transactions (quarterly, seasonally adjusted) and GDP. Calculated here: each balance as a share of GDP, by calendar year, and each one's part in the change between 2013 and 2025. The answer depends on the starting year. Against 2006, when the deficit was 5.8% of GDP, the whole account has improved, and goods are the reason. Primary income is mostly the return on investments, and also includes the pay of people who work across a border. The amount that foreigners own beyond what Americans own abroad is the Bureau's net international investment position for the third quarter of 2026. It is larger than the sum of past deficits mainly because American shares, many of them foreign-owned, have risen more in value than foreign ones.",
    "lessons": [
     {
      "title": "A current-account deficit is saving minus investment",
@@ -1499,7 +1345,7 @@
     },
     {
      "title": "The US has long earned more on its foreign assets than it paid",
-     "body": "Looking back to 1952, researchers found a sizeable gap between what the US earned abroad and what it paid foreigners. Most of it came from earning more within each type of asset; the rest came from holding more shares and companies while foreigners held safer US debt. That gap helped slow the build-up of net debt while the US ran deficits.",
+     "body": "Looking back to 1952, researchers found a sizeable gap between what the US earned abroad and what it paid foreigners. Most of it came from earning more within each type of asset. The rest came from the mix, since the US tended to borrow short and lend long.",
      "cite": "Gourinchas and Rey (2007), *From World Banker to World Venture Capitalist*, in G7 Current Account Imbalances (NBER)."
     }
    ]
@@ -1509,37 +1355,37 @@
    "id": "pump-prices",
    "tab": "energy",
    "kicker": "Energy",
-   "title": "Why gasoline costs what it does",
-   "dek": "No price is watched more closely by American voters than the number on the sign at the gas station. Presidents get blamed for it and take credit for it. The data says most of the price is set far away, in the world market for crude oil, with a few weeks' lag, and that refineries and hurricanes matter more than most people think.",
+   "title": "Take out the oil, and a gallon of gasoline costs about what it did in 2000",
+   "dek": "Gasoline averaged {v:GASREGW@2000-07|usd2} a gallon in July 2000 and {v:GASREGW@2026-11|usd2} in November 2026. Drivers blame oil companies, refiners, taxes and presidents. There is a simple way to see how much is left for any of them: subtract the crude oil from the gallon, allow for inflation, and look at the rest.",
    "from": "2000-01",
    "to": "2026-12",
    "stats": [
     {
+     "value": "$1.58 and $1.59",
+     "label": "what a gallon cost beyond the crude oil in it, 2000 and 2026, in the money of November 2026 (calculated)"
+    },
+    {
      "value": "{max:GASREGW@2022-01..2022-12|usd2}",
-     "label": "record monthly average price of a gallon, {maxd:GASREGW@2022-01..2022-12}"
+     "label": "record monthly average, {maxd:GASREGW@2022-01..2022-12}"
     },
     {
-     "value": "{max:GASREGW@2008-01..2008-12|usd2}",
-     "label": "the 2008 high"
+     "value": "$6.29 and $5.63",
+     "label": "June 2008 and June 2022 in the money of November 2026 (calculated)"
     },
     {
-     "value": "{min:GASREGW@2020-01..2020-12|usd2}",
-     "label": "the 2020 lockdown low"
-    },
-    {
-     "value": "{v:GASREGW@2026-11|usd2}",
-     "label": "November 2026"
+     "value": "5 and 10 gallons",
+     "label": "what an hour's average pay bought in June 2008 and in November 2026 (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "The barrel sets the gallon",
+     "title": "What is in a gallon",
      "body": [
-      "Crude oil is roughly half the price of a gallon of regular gasoline; refining, distribution and taxes make up the rest. Because fuel taxes are mostly a fixed number of cents per gallon rather than a percentage, almost every big move at the pump starts in the oil market.",
-      "Put the two prices on one chart and they move like a single line. Gasoline follows crude up and down with a lag of a few weeks, the time it takes for oil bought at one price to become gasoline sold at another."
+      "A barrel holds 42 gallons. So when crude rises by $42 a barrel, the oil in each gallon costs a dollar more. Everything else, which means refining it, moving it, selling it and taxing it, has its own costs, and they have little to do with the price of crude.",
+      "That gives a test. Take the pump price each month, subtract one forty-second of a barrel of Brent, the world's main benchmark, and see what remains."
      ],
      "chart": {
-      "title": "Retail gasoline vs WTI crude",
+      "title": "Gasoline and crude",
       "from": "2000-01",
       "to": "2026-12",
       "series": [
@@ -1550,25 +1396,21 @@
         "color": "var(--color-accent)"
        },
        {
-        "id": "DCOILWTICO",
-        "name": "WTI crude, $ a barrel",
+        "id": "DCOILBRENTEU",
+        "name": "Brent crude, $ a barrel",
         "fmt": "usd0",
-        "right": true,
-        "color": "var(--color-cool)"
+        "color": "var(--color-cool)",
+        "right": true
        }
       ],
       "notes": [
        {
-        "at": "2005-09",
-        "label": "Katrina"
-       },
-       {
         "at": "2008-07",
-        "label": "2008 peak"
+        "label": "2008"
        },
        {
         "at": "2014-11",
-        "label": "OPEC won't cut"
+        "label": "Oil glut"
        },
        {
         "at": "2020-04",
@@ -1576,10 +1418,14 @@
        },
        {
         "at": "2022-06",
-        "label": "Ukraine"
+        "label": "June 2022"
+       },
+       {
+        "at": "2026-04",
+        "label": "Spring 2026"
        }
       ],
-      "caption": "The two lines track each other for 27 years. The exceptions are the interesting part: in 2005 and in 2022 gasoline jumped further than crude did, because refining, not oil, was the bottleneck.",
+      "caption": "The two lines rise and fall together for 27 years. Where gasoline stands clear of crude, as in 2022, something other than oil was scarce.",
       "link": [
        "#energy?s=prices",
        "Energy: prices"
@@ -1587,25 +1433,19 @@
      }
     },
     {
-     "title": "When refineries are the problem: Katrina",
+     "title": "The part that isn't oil",
      "body": [
-      "Hurricanes Katrina and Rita shut Gulf Coast refineries in 2005. Gasoline jumped from {v:GASREGW@2005-07|usd2} in July to {max:GASREGW@2005-08..2005-10|usd2} in {maxd:GASREGW@2005-08..2005-10} while crude rose far less. Oil was plentiful; the capacity to turn it into gasoline was not.",
-      "The same thing happened on a bigger scale in 2022, when Russian refined products were cut off from Europe and US refiners were running flat out."
-     ]
-    },
-    {
-     "title": "2008 and 2014: the world market decides",
-     "body": [
-      "Demand from China and tight supply took WTI to a monthly average of {max:DCOILWTICO@2008-01..2008-12|usd0} in {maxd:DCOILWTICO@2008-01..2008-12}, and gasoline to {max:GASREGW@2008-01..2008-12|usd2}. When the financial crisis hit, crude fell to {min:DCOILWTICO@2008-09..2009-06|usd0} and CPI inflation turned negative.",
-      "Six years later the shock came from supply. US shale output and OPEC's decision in November 2014 not to cut production sent WTI from {v:DCOILWTICO@2014-06|usd0} in June 2014 to {min:DCOILWTICO@2014-07..2016-12|usd0} in {mind:DCOILWTICO@2014-07..2016-12}. Gasoline fell below $2 and inflation dropped to about zero."
+      "In 2000 it was about 80 cents. In 2026 it averaged about $1.54, nearly twice as much. But almost everything costs nearly twice as much as in 2000. In the money of November 2026 the two figures are $1.58 and $1.59 (calculated).",
+      "It has moved in between. It fell to about $1.31 in 2011 and rose to $1.79 in 2022, when refineries were running flat out and Europe was replacing Russian fuel. Those are swings of 25 to 50 cents. Over the same years the oil in a gallon swung between less than 75 cents and about $3, more than once.",
+      "So nearly all of the big moves come from crude, and there is no long rise in the rest. If refiners or gas stations had slowly learned to charge more, it would show here, and it doesn't."
      ],
-     "quote": "The US is now the world's largest oil producer, and it still doesn't set its own gasoline price. Oil is priced in one global market, and American drivers pay the world price."
+     "quote": "If refiners or gas stations had slowly learned to charge more, it would show here, and it doesn't."
     },
     {
-     "title": "2020–2022: from empty roads to a record",
+     "title": "Which record?",
      "body": [
-      "With cars off the roads, WTI averaged {v:DCOILWTICO@2020-04|usd2} in April 2020; for one day the May futures contract settled below zero because storage was full. Gasoline fell to {min:GASREGW@2020-01..2020-12|usd2}.",
-      "Two years later Russia invaded Ukraine. Sanctions and fears of lost supply lifted WTI to {max:DCOILWTICO@2022-01..2022-12|usd0} in {maxd:DCOILWTICO@2022-01..2022-12} and gasoline to a record {max:GASREGW@2022-01..2022-12|usd2}. CPI inflation peaked at {max:CPIAUCSL:yoy@2022-01..2022-12|pct1} the same month."
+      "The highest price ever on the sign was {max:GASREGW@2022-01..2022-12|usd2}, the average for June 2022. After inflation it was not the highest. In June 2008 a gallon cost $6.29 in the money of November 2026, against $5.63 in June 2022 (calculated).",
+      "Pay is another yardstick. An hour's work at the average wage bought about 5 gallons in June 2008, 6.5 in June 2022 and 10 in November 2026. That is an average. Someone on low pay with a long drive and an old car buys far fewer, and feels every rise, because there is no quick way to drive less to a job."
      ],
      "chart": {
       "title": "Gasoline and inflation",
@@ -1620,20 +1460,24 @@
        },
        {
         "id": "CPIAUCSL",
-        "t": "yoy",
         "name": "CPI inflation, % on a year earlier",
         "fmt": "pct1",
+        "color": "var(--color-cool)",
         "right": true,
-        "color": "var(--color-bad)"
+        "t": "yoy"
        }
       ],
       "notes": [
        {
         "at": "2022-06",
         "label": "Both peak"
+       },
+       {
+        "at": "2026-05",
+        "label": "May 2026"
        }
       ],
-      "caption": "Gasoline and headline inflation peaked in the same month. Energy is a small share of the CPI basket but the most volatile one, so it decides the turning points of headline inflation.",
+      "caption": "Both peak in June 2022. Gasoline is a small part of the index, but it moves so much that it often decides which way inflation turns.",
       "link": [
        "#economy?s=inflation",
        "Economy: inflation"
@@ -1641,13 +1485,21 @@
      }
     },
     {
-     "title": "Where it stands",
+     "title": "What a president can do",
      "body": [
-      "Gasoline averaged {v:GASREGW@2026-11|usd2} in November 2026 and WTI {v:DCOILWTICO@2026-11|usd0} a barrel, with Brent at {v:DCOILBRENTEU@2026-11|usd0}. The pump price was {pch:GASREGW@2025-11..2026-11|spct0} on a year earlier. Whatever happens next, the first place to look is the crude market, and the second is the refineries."
+      "Presidents are praised and blamed for this price more than for almost any other. Both parties have used it. In the spring of 2026, when conflict involving Iran cut shipments through the Strait of Hormuz, Brent went from {v:DCOILBRENTEU@2026-02|usd0} in February to {v:DCOILBRENTEU@2026-04|usd0} in April. Gasoline went from {v:GASREGW@2026-02|usd2} to {v:GASREGW@2026-05|usd2} by May. The United States was the world's largest oil producer throughout. Its drivers paid the world price all the same, because its producers can sell to anyone.",
+      "A government can still matter. It can release oil from the national reserve, suspend the federal tax of 18.4 cents, change the rules for refineries and drilling, or act abroad in ways that raise or calm the price of crude. Most of these are worth cents, and drilling takes years to show. Decisions about war and sanctions can be worth dollars, and they are seldom made with the gas station in mind."
+     ]
+    },
+    {
+     "title": "Is the rest too high?",
+     "body": [
+      "A steady margin is not proof of a fair one. Studies find that pump prices rise quickly when crude goes up and fall more slowly when it comes down, which costs drivers money each time. Some regions have few refineries and special fuel rules, and pay much more than the average. Critics of the industry are right to look at those. What the national figures don't support is the idea that they explain the price on a bad day.",
+      "The lesson works for other prices too. Before asking who is to blame for a rise, split the price into the part that is set in a world market and the part that isn't, and then allow for inflation. Quite often the argument has been about the smaller part."
      ]
     }
    ],
-   "sources": "EIA (weekly retail regular gasoline price, WTI and Brent spot prices), BLS (CPI). Weekly and daily prices are shown as monthly averages calculated here; CPI inflation is calculated as the change on a year earlier. The share of crude in the pump price is from EIA's 'Gasoline explained'.",
+   "sources": "Energy Information Administration (retail price of regular gasoline, Brent and WTI crude), Bureau of Labor Statistics (consumer prices, average hourly earnings of all private employees, from 2006). Weekly and daily prices are monthly averages. Calculated here: the part that isn't oil, which is the pump price less Brent divided by 42, averaged over each year (2026 is January to November) and put into the money of November 2026 with the consumer price index; and gallons an hour, which is average hourly earnings divided by the pump price. The sum is an approximation. A barrel yields other fuels as well as gasoline, prices take a few weeks to pass through, and refiners don't all pay the price of Brent. State taxes, which have risen in some states, are part of what remains.",
    "lessons": [
     {
      "title": "Pump prices rise like rockets and fall like feathers",
