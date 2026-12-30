@@ -4850,34 +4850,34 @@
    "id": "oil-crash-no-boom",
    "tab": "energy",
    "kicker": "Energy",
-   "title": "Oil fell by two-thirds. Where was the boom?",
-   "dek": "Between the summer of 2014 and early 2016 the price of oil collapsed. Gasoline went below $2 a gallon. For Americans it was like a tax cut that Congress never had to vote for, and the economy was supposed to take off. For a few months it seemed to. Then growth faded. The money was real, and people did spend it. What the hopeful forecasts missed was the half of the oil business that sells.",
+   "title": "More than half of what drivers saved on oil in 2015 came out of other Americans' pockets",
+   "dek": "Between the summer of 2014 and early 2016 the price of oil fell by {pch:DCOILWTICO@2014-06..2016-02|pct0a}. It was like a tax cut that Congress never had to vote for, and the economy was supposed to take off. It didn't. The saving was real and people did spend it. The forecasts had forgotten to ask who was on the other side.",
    "from": "2013-01",
    "to": "2017-12",
    "stats": [
     {
-     "value": "{pch:DCOILWTICO@2014-06..2016-02|spct0}",
-     "label": "price of US crude oil, June 2014 to February 2016"
+     "value": "$334 billion",
+     "label": "saved by users of crude oil in the United States in a year (calculated)"
     },
     {
-     "value": "{pch:GASREGW@2014-06..2016-02|spct0}",
-     "label": "price of a gallon of gasoline, same months"
+     "value": "$191 billion",
+     "label": "lost by American producers over the same year (calculated)"
     },
     {
-     "value": "{v:GDPC1:yoy@2015-01|pct1}",
-     "label": "US growth over the year to early 2015"
+     "value": "34% to 88%",
+     "label": "American crude output as a share of what the country uses, 2008 and 2026 (calculated)"
     },
     {
-     "value": "{v:GDPC1:yoy@2016-04|pct1}",
-     "label": "growth over the year to spring 2016"
+     "value": "{pch:GDPC1@2014-01..2015-01|pct1} and {pch:GDPC1@2015-04..2016-04|pct1}",
+     "label": "growth over the year to early 2015 and the year to spring 2016"
     }
    ],
    "sections": [
     {
-     "title": "A present from the oil market",
+     "title": "A present from the market",
      "body": [
-      "In June 2014 a barrel of American crude averaged ${v:DCOILWTICO@2014-06|num0}. Shale drillers were adding supply faster than the world wanted it, growth in China and Europe was weakening, and in November OPEC decided not to cut its own output. By January 2015 the price was ${v:DCOILWTICO@2015-01|num0}. A year after that it was ${v:DCOILWTICO@2016-01|num0}.",
-      "Drivers noticed at once. Gasoline went from {v:GASREGW@2014-06|usd2} to {v:GASREGW@2016-02|usd2}. One bank reckoned that cheaper fuel would leave the average household $700 better off in 2015. The old rule said that dear oil brings recessions and cheap oil brings good times, so many forecasters raised their numbers for the year."
+      "In June 2014 a barrel of American crude averaged {v:DCOILWTICO@2014-06|usd0}. Shale was adding supply faster than the world wanted it, and in November OPEC decided not to cut. By February 2016 the price was {v:DCOILWTICO@2016-02|usd0}, and gasoline had gone from {v:GASREGW@2014-06|usd2} to {v:GASREGW@2016-02|usd2}.",
+      "The old rule said that dear oil brings recessions and cheap oil good times. Many forecasters raised their numbers."
      ],
      "chart": {
       "title": "Crude oil and gasoline",
@@ -4904,7 +4904,7 @@
         "label": "OPEC doesn't cut"
        }
       ],
-      "caption": "Most of the fall comes in a few months, from September 2014 to January 2015. A second leg down follows in late 2015. Orange falls less than blue, because a gallon also includes refining, transport and taxes.",
+      "caption": "Most of the fall comes in a few months, from September 2014 to January 2015. Gasoline falls less than crude, because a gallon also includes refining, transport and taxes.",
       "link": [
        "#energy",
        "Energy: oil and gas prices"
@@ -4912,17 +4912,18 @@
      }
     },
     {
-     "title": "The boost was real",
+     "title": "Both sides of the counter",
      "body": [
-      "It took a while to show. At first people seemed to be saving the money. The saving rate rose from {v:PSAVERT@2014-08|pct1} in August 2014 to {v:PSAVERT@2015-02|pct1} in February 2015.",
-      "But consumers were spending more. After inflation, their spending in February 2015 was {v:PCEC96:yoy@2015-02|pct1} higher than a year earlier, up from {v:PCEC96:yoy@2014-02|pct1} the February before. Car sales reached a yearly pace of {v:TOTALSA@2015-07|num1} million in July. If the story ended with the household, the forecasters would have been right."
-     ]
+      "Compare the year to February 2016 with the year to June 2014. Crude was $56 a barrel cheaper. The country was using 16.4 million barrels a day, so its users saved about $334 billion.",
+      "But 9.4 million of those barrels came from American wells. Their owners, workers and landlords received about $191 billion less. That is 57% of the saving. What was left as a gain for the country as a whole was $142 billion, or 0.8% of its output (calculated)."
+     ],
+     "quote": "Their owners, workers and landlords received about $191 billion less."
     },
     {
-     "title": "The other side of the ledger",
+     "title": "Why losing hurts faster",
      "body": [
-      "People think of America as a country that buys oil. It is also one of the biggest producers in the world, and shale had made it a much bigger one. Output had gone from {v:EIA_CRUDE_PROD@2008-06|mb1} barrels a day in June 2008 to {v:EIA_CRUDE_PROD@2014-06|mb1} in June 2014, and that growth took wells, steel, trucks, sand and a lot of workers.",
-      "Drilling collapsed soon after the price did. Investment in wells and mines dropped by about two-thirds between late 2014 and the middle of 2016, and the industry shed about a quarter of a million jobs. The damage travelled to places that had never seen an oil well: steel mills, railways, makers of pumps and trucks. Total business investment, which had been growing {v:PNFIC1:yoy@2014-07|pct1} a year, was growing {v:PNFIC1:yoy@2015-10|pct1} by the end of 2015."
+      "A gain of 0.8% should still have shown. It didn't, because the two sides reacted at different speeds. Drivers spent their savings bit by bit. Consumer spending did speed up, by a point or two.",
+      "Drillers stopped at once. Investment in wells and mines dropped by about two-thirds, and the industry shed about a quarter of a million jobs. The damage traveled to steel mills, railroads and makers of pumps. A study by two economists put the net effect on growth at close to zero."
      ],
      "chart": {
       "title": "Consumers sped up. Businesses hit the brakes.",
@@ -4954,46 +4955,7 @@
         "label": "Oil bottoms"
        }
       ],
-      "caption": "Both are after inflation. Green rises a little after oil peaks and then settles back. Orange falls from above nine per cent to less than one. Consumer spending is about five times as big, so a small rise in green can roughly balance a big fall in orange.",
-      "link": [
-       "#economy",
-       "Economy: growth, jobs and prices"
-      ]
-     },
-     "quote": "America is both the customer and the shop. Cheaper oil moved money from one pocket to the other."
-    },
-    {
-     "title": "A slump you could miss",
-     "body": [
-      "Factories, mines and power plants together were making {pch:INDPRO@2014-12..2016-03|pct0a} less in March 2016 than in December 2014. That is unusual outside a recession. Oil was not the only cause. The dollar had risen sharply, by {pch:DTWEXBGS@2014-06..2016-01|pct0} between June 2014 and January 2016, which hurt exporters.",
-      "Lenders got nervous as well. The extra interest that middling companies paid over the government went from {v:BAA10Y@2014-06|num1} points in June 2014 to {v:BAA10Y@2016-02|num1} in February 2016. The economy as a whole kept growing and kept adding jobs, so most people never knew there had been a slump. Growth just drifted down, from {v:GDPC1:yoy@2015-01|pct1} to {v:GDPC1:yoy@2016-04|pct1}."
-     ],
-     "chart": {
-      "title": "Oil and industry",
-      "from": "2013-01",
-      "to": "2017-12",
-      "series": [
-       {
-        "id": "INDPRO",
-        "name": "US industrial output, index",
-        "fmt": "num1",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "DCOILWTICO",
-        "name": "WTI crude, $ a barrel",
-        "fmt": "usd0",
-        "color": "var(--color-cool)",
-        "right": true
-       }
-      ],
-      "notes": [
-       {
-        "at": "2014-12",
-        "label": "Output peaks"
-       }
-      ],
-      "caption": "Orange starts to fall a few months after blue does. It levels off in 2016, once oil stops falling, and doesn't get back to its old level within this chart.",
+      "caption": "Consumer spending rises a little after oil peaks and then settles back. Business investment falls from above nine percent to less than one. Consumers spend about five times as much, so a small rise in one can balance a big fall in the other.",
       "link": [
        "#economy",
        "Economy: growth, jobs and prices"
@@ -5001,17 +4963,65 @@
      }
     },
     {
-     "title": "The film, run backwards",
+     "title": "When the rule was true",
      "body": [
-      "If cheap oil doesn't bring a boom, does dear oil bring a bust? 2026 has been a test. Crude went from ${v:DCOILWTICO@2025-12|num0} in December 2025 to ${v:DCOILWTICO@2026-05|num0} in May, and gasoline from {v:GASREGW@2025-12|usd2} to {v:GASREGW@2026-05|usd2}.",
-      "Households felt it. Inflation rose from {v:CPIAUCSL:yoy@2025-12|pct1} to {v:CPIAUCSL:yoy@2026-05|pct1}, and the saving rate slipped from {v:PSAVERT@2025-12|pct1} to {v:PSAVERT@2026-05|pct1}. Yet the economy was {v:GDPC1:yoy@2026-07|pct1} bigger in the third quarter than a year before.",
-      "One thing hasn't followed the script. When oil was dear before 2014, American output climbed fast. This time it has barely moved. It was {v:EIA_CRUDE_PROD@2025-12|mb1} barrels a day in December 2025 and {v:EIA_CRUDE_PROD@2026-09|mb1} in September. So the shop is earning more on what it already sells, and the customer is paying for it. Who gains and who loses is a different question from how fast the total grows, and for most families it is the one that matters."
+      "The old rule wasn't foolish. In 2008 American wells supplied 34% of the crude that the country used. Two dollars out of three saved at the pump came from foreign producers, and cheap oil was close to a pure gift.",
+      "Shale changed that, and few of the models had been updated. By 2015 it was 58%. In 2026 it is 88%."
+     ],
+     "chart": {
+      "kind": "bars",
+      "title": "American crude output as a share of the crude that the country uses, %",
+      "from": "2005-01",
+      "to": "2026-09",
+      "cats": [
+       "2005",
+       "2008",
+       "2014",
+       "2015",
+       "2025",
+       "2026"
+      ],
+      "series": [
+       {
+        "name": "Share, % (calculated)",
+        "values": [
+         34,
+         34,
+         56,
+         58,
+         86,
+         88
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num0"
+       }
+      ],
+      "src": "Energy Information Administration; output divided by output plus imports less exports (calculated)",
+      "caption": "The taller the bar, the more a change in the oil price moves money between Americans and not across the border.",
+      "link": [
+       "#oilgas?s=trade",
+       "Oil & Gas: trade"
+      ]
+     }
+    },
+    {
+     "title": "The film run backward",
+     "body": [
+      "So in 2026 the sum should work in reverse, and it has. Crude went from {v:DCOILWTICO@2025-12|usd0} in December 2025 to {v:DCOILWTICO@2026-05|usd0} in May. Inflation went up and savings down, and families that drive a lot were hurt. Yet the economy in the third quarter was {pch:GDPC1@2025-07..2026-07|pct1} larger than a year before.",
+      "Some see in this the reward of producing your own oil. Others see that it matters little to a nurse who commutes forty miles that the money stayed in the country. It went to Texas and she lives in Ohio."
+     ]
+    },
+    {
+     "title": "A country isn't a customer",
+     "body": [
+      "When a price falls it is natural to think of ourselves as buyers, and for most things most of us are. But every price is also somebody's income. For a country that buys everything abroad the difference doesn't matter. For one that makes nearly all of it at home, a price change is mainly a transfer.",
+      "The average can stay still while a great deal happens under it. That makes it a poor place to look for the effect of a price, and a good place to hide one."
      ]
     }
    ],
    "lessons": [
     {
-     "title": "The gains and losses roughly cancelled",
+     "title": "The gains and losses roughly canceled",
      "body": "The best-known study of this episode finds that cheaper gasoline did lift consumer spending, but that the plunge in oil investment took almost all of it away again. The net effect on growth was close to zero. The authors found the response after the oil price fall of 1986 was not very different.",
      "cite": "Baumeister and Kilian (2016), *Lower Oil Prices and the U.S. Economy: Is This Time Different?*, Brookings Papers on Economic Activity."
     },
@@ -5026,7 +5036,7 @@
      "cite": "Bjørnland, Nordvik and Rohrer (2021), *Supply Flexibility in the Shale Patch: Evidence from North Dakota*, Journal of Applied Econometrics."
     }
    ],
-   "sources": "EIA (WTI crude, retail gasoline, crude oil production), BEA (GDP, consumer spending, business investment, investment in mining structures, saving rate), Federal Reserve (industrial production, dollar index), BLS (consumer prices, mining jobs), Moody's (corporate bond yields). Prices are monthly averages, and growth rates are calculated here from the published levels. The $700 estimate was made by Société Générale and reported by the press at the end of 2014."
+   "sources": "Energy Information Administration (WTI crude, retail gasoline, crude output, imports and exports), Bureau of Economic Analysis (GDP, consumer spending, business investment, investment in mining structures), Bureau of Labor Statistics (mining jobs), Baumeister and Kilian (2016). Prices are monthly averages. Calculated here: the average price of WTI in July 2013 to June 2014 ($101) less that in March 2015 to February 2016 ($46), times barrels used and barrels produced in the second period. Use is output plus imports less exports, so it includes changes in stocks. Refiners and shippers kept some of the saving before it reached drivers, and some American wells have foreign owners."
   },
   {
    "kind": "case",
@@ -7400,34 +7410,33 @@
    "id": "income-went-up-2020",
    "tab": "fiscal",
    "kicker": "Fiscal",
-   "title": "The worst quarter on record, and Americans had more money than before",
-   "dek": "In the spring of 2020 the American economy shrank faster than at any time since records began. In the same spring the income of American households, added together, went up. Washington had borrowed three trillion dollars and posted a good part of it to people's homes. It kept millions out of poverty. It also helped to bring back inflation, and people still argue about whether it was worth it.",
+   "title": "Pandemic aid replaced half of what the economy lost in 2020, and more than twice what it lost in 2021",
+   "dek": "In the spring of 2020 the American economy shrank faster than at any time on record, and the income of American households went up. Was the help too small, too large, or about right? Added up over two years it matches the loss almost to the dollar. Taken a year at a time, it doesn't match at all.",
    "from": "2019-01",
    "to": "2023-12",
    "stats": [
     {
-     "value": "{pch:GDPC1@2019-10..2020-04|spct1}",
-     "label": "size of the economy after inflation, end of 2019 to spring 2020"
+     "value": "−{pch:GDPC1@2019-10..2020-04|pct1a}",
+     "label": "output after inflation, end of 2019 to spring 2020"
     },
     {
      "value": "{pch:DSPIC96@2020-02..2020-04|spct1}",
-     "label": "income after tax and inflation, February to April 2020"
+     "label": "household income after tax and inflation, February to April 2020"
     },
     {
-     "value": "{v:PSAVERT@2020-04|pct0}",
-     "label": "share of income saved in April 2020, against {v:PSAVERT@2020-01|pct0} in January"
+     "value": "53 cents",
+     "label": "extra household income in 2020 for each dollar of output lost (calculated)"
     },
     {
-     "value": "{v:FYFSGDA188S@2020-01|pct1a}",
-     "label": "of GDP: the federal deficit in fiscal 2020"
+     "value": "$2.50",
+     "label": "the same in 2021 (calculated)"
     }
    ],
    "sections": [
     {
      "title": "Two lines that should move together",
      "body": [
-      "When an economy shrinks, people lose work and incomes fall. Between the end of 2019 and the spring of 2020 American output fell {pch:GDPC1@2019-10..2020-04|pct1a}, a bigger drop in two quarters than in the whole of the 2008 crisis. Unemployment reached {v:UNRATE@2020-04|pct1}.",
-      "Yet income after tax and inflation was {pch:DSPIC96@2020-02..2020-04|pct0} higher in April than in February. Wages had dropped. What people received from the government had gone up by much more."
+      "When an economy shrinks, people lose work and incomes fall. By the second quarter of 2020 output was down by {pch:GDPC1@2019-10..2020-04|pct1a}. In April unemployment was {v:UNRATE@2020-04|pct1}. Yet income after tax and inflation was {pch:DSPIC96@2020-02..2020-04|pct0} higher than in February. Wages had dropped. What people received from the government had gone up by much more."
      ],
      "chart": {
       "title": "The economy falls. Income jumps.",
@@ -7453,18 +7462,14 @@
       "notes": [
        {
         "at": "2020-04",
-        "label": "First cheques"
-       },
-       {
-        "at": "2021-01",
-        "label": "Second"
+        "label": "2020"
        },
        {
         "at": "2021-03",
-        "label": "Third"
+        "label": "2021"
        }
       ],
-      "caption": "Orange has three spikes, one for each round of cheques. Blue has one hole. By 2022 the spikes are gone, and rising prices have pushed orange most of the way back to where it was before the pandemic.",
+      "caption": "Orange has three spikes, one for each round of checks. Blue has one hole. By 2022 the spikes are gone.",
       "link": [
        "#economy",
        "Economy: growth, jobs and prices"
@@ -7474,51 +7479,59 @@
     {
      "title": "Speed before precision",
      "body": [
-      "The CARES Act was signed on 27 March 2020. It sent up to $1,200 to each adult and $500 for each child. The first payments landed within three weeks, and about 162 million went out that year. A second round of $600 followed around New Year, and a third of up to $1,400 in March 2021.",
-      "Unemployment benefit was the other half. The states' computers were too old to work out a fair share of each person's wage, so Congress added a flat $600 a week for everybody. For about two-thirds of the unemployed who qualified, that came to more than their old pay. The extra money stopped at the end of July 2020, and a smaller version came back for most of 2021."
-     ],
-     "quote": "Nobody designed a system in which losing your job paid better than keeping it. It was the only button the old machines had."
+      "The CARES Act, signed on March 27, 2020 by President Trump, sent up to $1,200 to each adult. A second round of $600 followed at the end of the year. A third of up to $1,400 came in March 2021 under President Biden.",
+      "Unemployment benefits were the other half. The states' computers were too old to work out a fair share of each person's wage, so Congress added a flat $600 a week. For about two-thirds of those who qualified that came to more than their old pay."
+     ]
     },
     {
-     "title": "Nowhere to spend it",
+     "title": "Adding it up",
      "body": [
-      "The restaurants were shut and the planes were empty. In April 2020 people saved {v:PSAVERT@2020-04|pct0} of their income. In January it had been {v:PSAVERT@2020-01|pct0}. As the pandemic went on, fewer people fell behind on their credit cards, not more: {v:DRCCLACBS@2021-07|pct1} of balances in the summer of 2021, against {v:DRCCLACBS@2019-10|pct1} at the end of 2019.",
-      "The Census Bureau has a measure of poverty that counts government help. It fell to 7.8% in 2021, and for children to 5.2%, the lowest on record. Then the help ended. In 2022 child poverty more than doubled, to 12.4%, which is about where it had been before."
+      "How large was the help beside the hole? Suppose that without the pandemic output and incomes had both gone on growing as they had in the five years before. From March 2020 to the end of 2021 the economy produced about $1.34 trillion less than that. Households received $1.32 trillion more (calculated). It is a remarkable match, and nobody planned it.",
+      "It hides a mismatch in time. In 2020 the economy lost about $1 trillion and household income gained $0.55 trillion, or 53 cents on the dollar. In 2021 most of the hole had closed, with a loss of $0.31 trillion, and the gain in income was $0.77 trillion. That is $2.50 for each dollar."
      ],
+     "quote": "It is a remarkable match, and nobody planned it.",
      "chart": {
-      "title": "Share of income saved",
-      "from": "2015-01",
-      "to": "2025-12",
+      "kind": "bars",
+      "title": "Output lost and household income gained, $ trillion after inflation",
+      "from": "2020-01",
+      "to": "2021-12",
+      "cats": [
+       "2020",
+       "2021"
+      ],
       "series": [
        {
-        "id": "PSAVERT",
-        "name": "Personal saving rate",
-        "fmt": "pct0",
-        "color": "var(--color-ok)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2020-04",
-        "label": "April 2020"
+        "name": "Output lost against its old trend",
+        "values": [
+         1.03,
+         0.31
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num2"
        },
        {
-        "at": "2021-03",
-        "label": "March 2021"
+        "name": "Household income gained against its old trend",
+        "values": [
+         0.55,
+         0.77
+        ],
+        "color": "var(--color-accent)",
+        "fmt": "num2"
        }
       ],
-      "caption": "Three spikes again. The long dip in 2022 is people spending what they had put away, or stretching to keep up with prices. In 2024 and 2025 the rate was a little below where it had been before the pandemic.",
+      "src": "Bureau of Economic Analysis, 2017 dollars (calculated)",
+      "caption": "The two pairs together come out nearly even. Apart they are lopsided, in opposite directions.",
       "link": [
-       "#economy",
-       "Economy: growth, jobs and prices"
+       "#economy?s=consumer",
+       "Economy: consumer"
       ]
      }
     },
     {
-     "title": "The bill",
+     "title": "What it did",
      "body": [
-      "The federal deficit went from {v:FYFSGDA188S@2019-01|pct1a} of GDP in fiscal 2019 to {v:FYFSGDA188S@2020-01|pct1a} in 2020 and {v:FYFSGDA188S@2021-01|pct1a} in 2021. Nothing like it had been seen since the Second World War.",
-      "The second bill came at the checkout. When the third round arrived in March 2021, most shops were open and people were ready to buy. Retail sales jumped {pch:RSAFS@2021-02..2021-03|pct0} in a month. Factories and ports couldn't keep up. Inflation went from {v:CPIAUCSL:yoy@2021-02|pct1} in February 2021 to {v:CPIAUCSL:yoy@2022-06|pct1} in June 2022."
+      "The Census Bureau has a measure of poverty that counts government help. In 2021 it was the lowest on record, and for children it fell to 5.2%. When the help ended it more than doubled. Fewer people fell behind on their credit cards. With shops shut, people saved {v:PSAVERT@2020-04|pct0} of their income in April 2020.",
+      "In March 2021 the shops were open. Retail sales went up by {pch:RSAFS@2021-02..2021-03|pct0} in a month. Factories and ports couldn't keep up, and inflation went from {v:CPIAUCSL:yoy@2021-02|pct1} to {max:CPIAUCSL:yoy@2022-01..2022-12|pct1} by the summer of 2022."
      ],
      "chart": {
       "title": "Shopping, then prices",
@@ -7544,14 +7557,14 @@
       "notes": [
        {
         "at": "2020-04",
-        "label": "First cheques"
+        "label": "2020"
        },
        {
         "at": "2021-03",
-        "label": "Third"
+        "label": "2021"
        }
       ],
-      "caption": "Blue steps up in March 2021 and stays up. Orange starts climbing in the same spring. Part of the later rise in blue is the higher prices themselves, because sales are counted in dollars.",
+      "caption": "Sales step up in March 2021 and stay up. Inflation starts climbing in the same spring. Part of the later rise in sales is the higher prices themselves.",
       "link": [
        "#economy",
        "Economy: growth, jobs and prices"
@@ -7561,20 +7574,27 @@
     {
      "title": "Was it too much?",
      "body": [
-      "Prices rose almost everywhere, including in countries that sent out no cheques. Energy, shipping and the war in Ukraine all played a part. But American prices rose earlier than most, and many economists think the 2021 round was larger than the hole it was meant to fill.",
-      "It's harder to judge 2020. Nobody knew then how long the pandemic would last. After the crisis of 2008 many thought the government had done too little, and it took more than six years to get back to the same number of jobs. This time it took a little over two. By June 2022 income after inflation was {pch:DSPIC96@2020-02..2022-06|pct1} above its level before the pandemic. The cheques had been spent, and their purchasing power was mostly gone with them."
+      "Those who think so say that by 2021 the economy needed little more help, and that the last round was several times the size of the hole. Most agree that it added to inflation, though prices rose sharply in countries that sent no checks as well.",
+      "Those who defend it say that nobody in early 2021 knew whether the vaccines would work or what the next variant would do. After 2008 too little had been done, and jobs took more than six years to come back. This time it took a little over two. On that view the risk was taken with open eyes."
+     ]
+    },
+    {
+     "title": "The year after",
+     "body": [
+      "In 2022 household income was about $0.68 trillion below its old trend (calculated). The checks had ended, and higher prices had eaten into every paycheck. Some of what had been given early was being taken back late, and not always from the same people.",
+      "Help in a crisis is judged by its size, because that is what gets voted on. The people who receive it notice when it comes. In this case the total came close to the loss. Much of the argument since has been about the timing."
      ]
     }
    ],
    "lessons": [
     {
      "title": "Without the help, poverty would have risen",
-     "body": "Tracking incomes month by month, researchers found that poverty fell at the start of the pandemic while millions were losing their jobs. All of the fall can be put down to government help, mainly the cheques and unemployment benefit. Without it poverty would have gone up.",
+     "body": "Tracking incomes month by month, researchers found that poverty fell at the start of the pandemic while millions were losing their jobs. All of the fall can be put down to government help, mainly the checks and unemployment benefit. Without it poverty would have gone up.",
      "cite": "Han, Meyer and Sullivan (2020), *Income and Poverty in the COVID-19 Pandemic*, Brookings Papers on Economic Activity."
     },
     {
-     "title": "Cheques to everyone are a slow way to boost spending",
-     "body": "Families spent only a small part of their 2020 payments in the first month or two, less than they had with the cheques of 2001 and 2008. Those with little in the bank spent more. The authors point to closed businesses, other help that arrived at the same time, and payments to many people who had lost nothing.",
+     "title": "Checks to everyone are a slow way to boost spending",
+     "body": "Families spent only a small part of their 2020 payments in the first month or two, less than they had with the checks of 2001 and 2008. Those with little in the bank spent more. The authors point to closed businesses, other help that arrived at the same time, and payments to many people who had lost nothing.",
      "cite": "Parker, Schild, Erhard and Johnson (2022), *Economic Impact Payments and Household Spending During the Pandemic*, Brookings Papers on Economic Activity."
     },
     {
@@ -7583,7 +7603,7 @@
      "cite": "Jordà, Liu, Nechio and Rivera-Reyes (2022), *Why Is U.S. Inflation Higher than in Other Countries?*, FRBSF Economic Letter 2022-07."
     }
    ],
-   "sources": "Bureau of Economic Analysis (GDP, disposable income, saving), Office of Management and Budget (deficit), Census Bureau (retail sales; supplemental poverty measure, 2021 and 2022), Bureau of Labor Statistics (prices, unemployment), Federal Reserve (credit cards), IRS and US Treasury (payments), Ganong, Noel and Vavra (2020) on unemployment benefit and old pay. Income and GDP are at yearly rates, so one month's cheques look twelve times their size."
+   "sources": "Bureau of Economic Analysis (GDP and after-tax income, both after inflation, in 2017 dollars; saving), Census Bureau (retail sales; supplemental poverty measure, 2021 and 2022), Bureau of Labor Statistics (prices, unemployment), Ganong, Noel and Vavra (2020) on unemployment benefits and old pay. Calculated here: income in each month from March 2020 against a trend of 2.8% a year from February 2020, and output in each quarter against a trend of 2.5% a year from the end of 2019; both are the average growth of the five years before. With other trends the totals change: against flat lines the gain in income is much larger and the loss of output much smaller. Lost output falls on firms and government as well as on households, so the two are not the same kind of loss, and part of the income came from sources other than aid. Income and GDP are at yearly rates, so one month's checks look twelve times their size on the chart."
   },
   {
    "kind": "case",
@@ -9124,34 +9144,34 @@
    "id": "visitors-2020",
    "tab": "external",
    "kicker": "Balance of payments",
-   "title": "The export that walks in through the airport",
-   "dek": "When a Brazilian family pays for a hotel in Orlando, America has exported something. When a student from Mumbai pays tuition in Ohio, America has exported a great deal. Nothing is loaded on a ship. In March 2020 the customers were told to stay at home, and one of the country's best exports all but stopped.",
+   "title": "Foreign visitors came back to America. The surplus they used to bring didn't",
+   "dek": "When a Brazilian family pays for a hotel in Orlando, America has exported something. For twenty years these visitors spent far more in the United States than Americans spent abroad, and it was one of the country's most dependable surpluses. The pandemic stopped it. Spending has recovered since, and the surplus is nearly gone.",
    "from": "1999-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:IEAXSTV@2019-10|bm0} to {v:IEAXSTV@2020-07|bm0}",
-     "label": "what foreign visitors spent in America, last quarter of 2019 and summer quarter of 2020"
+     "value": "$16.2 to $1.6 billion",
+     "label": "travel surplus a quarter, Q3 2019 and Q3 2026 (calculated)"
     },
     {
-     "value": "{pch:IEAXSTV@2019-10..2020-07|spct0}",
-     "label": "the fall, in nine months"
+     "value": "−20%",
+     "label": "spending by foreign visitors after inflation, same quarters (calculated)"
     },
     {
-     "value": "{pch:IEAMSTV@2019-10..2020-04|spct0}",
-     "label": "fall in what Americans spent abroad, last quarter of 2019 to spring quarter of 2020"
+     "value": "+16%",
+     "label": "spending by Americans abroad after inflation (calculated)"
     },
     {
-     "value": "{v:IEAXSTV@2026-07|bm0} and {v:IEAMSTV@2026-07|bm0}",
-     "label": "spent by visitors here and by Americans abroad, Q3 2026"
+     "value": "−{pch:IEAXSTV@2019-10..2020-07|pct0a}",
+     "label": "fall in what visitors spent, end of 2019 to summer 2020"
     }
    ],
    "sections": [
     {
-     "title": "A strange sort of export",
+     "title": "An export that stays at home",
      "body": [
-      "An export is anything a foreigner pays an American for. It doesn't have to leave the country. A visitor's hotel, meals, theme park ticket and car hire all count, and so do a foreign student's fees and rent and a foreign patient's operation. The statisticians call the whole thing travel.",
-      "It grew quietly for twenty years, from {v:IEAXSTV@1999-01|bm0} in the first quarter of 1999 to {v:IEAXSTV@2019-10|bm0} in the last quarter of 2019. In 2019 there were 79.4 million visits. Americans went abroad too, but they spent much less, {v:IEAMSTV@2019-10|bm0} in that quarter. In travel, America ran a surplus that it could only dream of in cars or clothes."
+      "An export is anything a foreigner pays an American for. A visitor's hotel, meals and car rental all count, and so do a foreign student's tuition and a foreign patient's operation. The statisticians call the whole thing travel.",
+      "It grew quietly from {v:IEAXSTV@1999-01|bm0} in the first quarter of 1999 to {v:IEAXSTV@2019-10|bm0} in the last of 2019. Americans went abroad too, and spent {v:IEAMSTV@2019-10|bm0} in that quarter."
      ],
      "chart": {
       "title": "Visitors to America, and Americans abroad",
@@ -9183,7 +9203,7 @@
         "label": "Covid"
        }
       ],
-      "caption": "For most of these years the green line is well above the orange one. Both collapse together in 2020. Look at where they are now.",
+      "caption": "For most of these years the line for visitors is well above the one for Americans abroad. Both collapse together in 2020. Look at where they are now.",
       "link": [
        "#external?s=bop",
        "Balance of payments and trade"
@@ -9191,60 +9211,15 @@
      }
     },
     {
-     "title": "A rehearsal",
+     "title": "Everybody stays home",
      "body": [
-      "It had happened once before, on a smaller scale. After the attacks of September 2001, visitors' spending went from {v:IEAXSTV@2001-07|bm0} in the summer quarter to {v:IEAXSTV@2001-10|bm0} in the next one. It didn't get back to where it had been in the middle of 2000 until the end of 2006.",
-      "The travel industry blamed the new visa rules. Two economists later checked. The drop was largest among people from countries that needed no visa at all. Whatever was keeping them away, it wasn't mainly the paperwork."
+      "In March 2020 borders closed. By the summer quarter visitors were spending {v:IEAXSTV@2020-07|bm0}, much of it by students who were already here. Americans had stopped as well. In the spring quarter they spent {v:IEAMSTV@2020-04|bm0} abroad, about a sixteenth of what they had six months earlier. So the surplus shrank by less than you would think."
      ]
-    },
-    {
-     "title": "Everybody stays at home",
-     "body": [
-      "In March 2020 the government barred most travellers who had been in Europe, having already done the same for China. Other countries closed their doors to Americans. In the summer quarter foreign visitors spent {v:IEAXSTV@2020-07|bm0}. Much of what was left must have been students and other people who were already here.",
-      "You would expect this to wreck America's services surplus. It went from {v:IEABCS@2019-10|bm0} in the last quarter of 2019 to {v:IEABCS@2020-07|bm0} in the summer of 2020. That is a big fall, but nothing like the fall in visitors. The reason is that Americans had stopped spending abroad as well. In the spring quarter they spent {v:IEAMSTV@2020-04|bm0}, about a fifteenth of what they had spent six months earlier. Software, finance and film rights went on selling down the wire."
-     ],
-     "quote": "America lost its visitors and its tourists in the same month, and the trade figures only noticed half of it."
     },
     {
      "title": "One door opens first",
      "body": [
-      "The worst quarter for the surplus came a year later. By the summer of 2021 vaccinated Americans could holiday in Mexico and in much of Europe. Most Europeans still couldn't come here: the ban on 33 countries stayed until 8 November 2021. So Americans spent {v:IEAMSTV@2021-07|bm0} abroad while visitors spent {v:IEAXSTV@2021-07|bm0} here. The services surplus shrank to {v:IEABCS@2021-07|bm0}, the lowest since late 2011."
-     ],
-     "chart": {
-      "title": "America's surplus in services",
-      "from": "2015-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "IEABCS",
-        "name": "Services balance, $ billion a quarter",
-        "fmt": "num0",
-        "color": "var(--color-cool)",
-        "scale": 0.001
-       }
-      ],
-      "notes": [
-       {
-        "at": "2020-04",
-        "label": "Travel stops"
-       },
-       {
-        "at": "2021-07",
-        "label": "Low point"
-       }
-      ],
-      "caption": "The low point is in 2021, not 2020. By 2024 the surplus was back at its level of late 2019, and it is higher now. Travel isn't the reason.",
-      "link": [
-       "#external?s=bop",
-       "Balance of payments and trade"
-      ]
-     }
-    },
-    {
-     "title": "They came back. So did we.",
-     "body": [
-      "Visitors' spending passed its old record in early 2024 and reached {max:IEAXSTV@2023-01..2026-07|bm0} in {maxd:IEAXSTV@2023-01..2026-07|q}. It has drifted down since, to {v:IEAXSTV@2026-07|bm0} in the third quarter of 2026. That is before inflation, so in real terms it is well below 2019.",
-      "Americans didn't pause. They spent {v:IEAMSTV@2026-07|bm0} abroad in the same quarter, against {v:IEAMSTV@2019-07|bm0} in the summer of 2019. A surplus that seemed as permanent as the Grand Canyon has almost gone, and it wasn't the pandemic that finished it off. The visitors' money came back, if not quite all the visitors: there were 72.4 million visits in 2024. It is just that the hosts have taken to going out."
+      "By the summer of 2021 vaccinated Americans could vacation in Mexico and much of Europe. Most Europeans still couldn't come here, since the American ban stayed until November 8. For the first time in this record Americans spent more abroad than visitors spent in America."
      ],
      "chart": {
       "title": "Before, during and after",
@@ -9278,12 +9253,59 @@
        "Balance of payments and trade"
       ]
      }
+    },
+    {
+     "title": "Take out inflation",
+     "body": [
+      "The headlines since then say that visitors' spending has passed its old record. In dollars it has. But hotels and meals cost much more than they did. In the money of 2019, visitors spent $48.6 billion in the third quarter of that year and $38.7 billion in the third quarter of 2026. That is a fifth less.",
+      "Americans did the opposite. In the same money they went from $32.4 billion to $37.5 billion, 16% more (calculated). So the surplus was squeezed from both sides, and a larger part of it was lost on the side that is described as a recovery."
+     ],
+     "quote": "The surplus was squeezed from both sides"
+    },
+    {
+     "title": "Why fewer, why more?",
+     "body": [
+      "The dollar is one reason for both. It is stronger than in 2019, which makes America dearer for others and the world cheaper for Americans. Visitors from China have been slow to return. Many people in the travel trade say that long waits for visas, border rules and the tone of politics have put others off. Supporters of tighter rules say that security comes first, and that a country may choose who enters.",
+      "After the attacks of 2001 the drop was blamed on visa rules too. When two economists checked, it had been largest among people who didn't need a visa. That doesn't settle the matter today. It is a reason to look before deciding."
+     ]
+    },
+    {
+     "title": "A surplus made of two choices",
+     "body": [
+      "All other services together still earn a large surplus, {v:IEABCS@2026-07|bm0} in the third quarter of 2026, on software, finance and films. Travel hardly contributes any more.",
+      "It would be odd to call this a loss for the Americans who are having a good time in Lisbon. A balance of trade adds up what millions of people have decided to do with their own money and puts a sign in front of it. The hotel owner in Orlando has a real problem. The country as a whole has a preference."
+     ],
+     "chart": {
+      "title": "America's surplus in services",
+      "from": "2015-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "IEABCS",
+        "name": "Services balance, $ billion a quarter",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "scale": 0.001
+       }
+      ],
+      "notes": [
+       {
+        "at": "2021-07",
+        "label": "Low point"
+       }
+      ],
+      "caption": "The low point is in 2021, not 2020. By 2024 the surplus was back at its level of late 2019, and it is higher now. Travel isn't the reason.",
+      "link": [
+       "#external?s=bop",
+       "Balance of payments and trade"
+      ]
+     }
     }
    ],
    "lessons": [
     {
      "title": "Fear keeps visitors away more than forms do",
-     "body": "Comparing travellers who needed a visa after September 2001 with those who didn't, two economists find that tighter visa rules were not an important cause of the drop. Entries fell most among people who could come without one.",
+     "body": "Comparing travelers who needed a visa after September 2001 with those who didn't, two economists find that tighter visa rules were not an important cause of the drop. Entries fell most among people who could come without one.",
      "cite": "Neiman and Swagel (2009), *The Impact of Post-9/11 Visa Policies on Travel to the United States*, Journal of International Economics."
     },
     {
@@ -9293,11 +9315,11 @@
     },
     {
      "title": "Tourism helps a place more than it helps the country",
-     "body": "Along Mexico's coast, places with better beaches drew more tourists, and gained jobs, people and even factories. For the country as a whole most of that gain in factories was cancelled out by losses in places without beaches.",
+     "body": "Along Mexico's coast, places with better beaches drew more tourists, and gained jobs, people and even factories. For the country as a whole most of that gain in factories was canceled out by losses in places without beaches.",
      "cite": "Faber and Gaubert (2019), *Tourism and Economic Development: Evidence from Mexico's Coastline*, American Economic Review."
     }
    ],
-   "sources": "Bureau of Economic Analysis (travel exports and imports and the services balance, by quarter, seasonally adjusted, not adjusted for inflation), National Travel and Tourism Office (visits in 2019 and 2024), and press reports of November 2021. Travel leaves out air fares, which are counted under transport."
+   "sources": "Bureau of Economic Analysis (travel exports and imports and the services balance, by quarter, seasonally adjusted), Bureau of Labor Statistics (consumer prices), press reports of November 2021. Calculated here: visitors' spending less Americans' spending abroad; and both in the money of the third quarter of 2019, using the American consumer price index. That is a fair measure for what visitors buy here. For Americans abroad, prices in other countries and the exchange rate matter more, so the rise in what they actually bought is probably larger. Travel leaves out air fares, which are counted under transport, and includes foreign students' tuition and rent."
   },
   {
    "kind": "case",
@@ -10008,34 +10030,34 @@
    "id": "cut-that-raised-rates",
    "tab": "rates",
    "kicker": "Rates",
-   "title": "The Fed cut its rate by a full point. Mortgages got dearer.",
-   "dek": "In September 2024 the Federal Reserve began to cut interest rates, and millions of Americans who had been waiting to buy a house got ready. By January the Fed had taken off a whole percentage point. The rate on a 30-year mortgage had gone up by three-quarters of one. Nobody had made a mistake, exactly.",
+   "title": "Mortgages usually get cheaper before the Fed's first cut, not after it",
+   "dek": "In September 2024 the Federal Reserve began to cut its rate, and millions of Americans who had been waiting to buy a house got ready. Four months later the Fed's rate was a full point lower and a mortgage cost more than before. It was called highly unusual. Look at the six times the Fed has started cutting since 1995, and the waiting itself turns out to be the mistake.",
    "from": "2023-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:FEDFUNDS@2024-08|pct2} to {v:FEDFUNDS@2025-01|pct2}",
-     "label": "the Fed's overnight rate, August 2024 to January 2025"
-    },
-    {
      "value": "{v:MORTGAGE30US@2024-09|pct2} to {v:MORTGAGE30US@2025-01|pct2}",
-     "label": "average 30-year mortgage, September 2024 to January 2025"
+     "label": "30-year mortgage, September 2024 to January 2025, while the Fed cut by a point"
     },
     {
-     "value": "{v:DGS10@2024-09|pct2} to {v:DGS10@2025-01|pct2}",
-     "label": "10-year Treasury yield over the same months"
+     "value": "−0.7 points",
+     "label": "average change in mortgage rates in the six months before the Fed's first cut, six rounds since 1995 (calculated)"
     },
     {
-     "value": "{v:THREEFYTP10@2024-09|pct2} to {v:THREEFYTP10@2025-01|pct2}",
-     "label": "of which, extra pay for lending long (the term premium, an estimate)"
+     "value": "0.0 points",
+     "label": "average change in the six months after it (calculated)"
+    },
+    {
+     "value": "3 of 6",
+     "label": "rounds in which mortgages cost more six months after the first cut (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "The long wait",
+     "title": "The advice",
      "body": [
-      "For more than a year the Fed had held its rate at about {v:FEDFUNDS@2024-08|pct1}, the highest since 2001. Mortgages had touched {max:MORTGAGE30US@2023-06..2024-08|pct2} in {maxd:MORTGAGE30US@2023-06..2024-08}, as a monthly average. The advice from estate agents, newspapers and brothers-in-law was all the same: wait for the Fed.",
-      "On 18 September 2024 it came. The cut was half a point, twice the usual size, with more promised. Mortgages were already down to {v:MORTGAGE30US@2024-09|pct2} that month. Anyone could see where this was going."
+      "For more than a year the Fed had held its rate at about 5.3%. Mortgages had touched {v:MORTGAGE30US@2023-10|pct1}. Agents, newspapers and relatives said the same thing: wait for the Fed.",
+      "On September 18 it came, half a point and a promise of more. The Fed cut again in November and December. The ten-year Treasury yield, which mortgages follow, went from {v:DGS10@2024-09|pct2} to {v:DGS10@2025-01|pct2}, and those who had waited were offered {v:MORTGAGE30US@2025-01|pct2}."
      ],
      "chart": {
       "title": "The Fed goes down, mortgages go up",
@@ -10065,7 +10087,7 @@
         "label": "First rise"
        }
       ],
-      "caption": "Blue steps down twice, in late 2024 and late 2025. Orange goes up during the first set of cuts and falls a little before and during the second.",
+      "caption": "Blue steps down in late 2024 and again in late 2025. Orange goes up during the first set of cuts and falls a little around the second.",
       "link": [
        "#rates?s=history",
        "Rates: policy, spreads and credit"
@@ -10073,25 +10095,73 @@
      }
     },
     {
-     "title": "Up it went",
+     "title": "Six first cuts",
      "body": [
-      "The Fed cut again in November and in December, a full point in all. The 10-year Treasury yield, which mortgages follow, went from {v:DGS10@2024-09|pct2} in September to {v:DGS10@2025-01|pct2} in January. The people who had waited were offered {v:MORTGAGE30US@2025-01|pct2}.",
-      "This isn't how it usually goes. In the first months of cutting in 2007 the 10-year yield fell from {v:DGS10@2007-08|pct2} in August to {v:DGS10@2007-12|pct2} in December. In 2019 it went from {v:DGS10@2019-07|pct2} in July to {v:DGS10@2019-10|pct2} in October. The St. Louis Fed called the rise of 2024 highly unusual."
+      "Was it a freak? Take the month of the first cut in 1995, 1998, 2001, 2007, 2019 and 2024, and look at mortgages six months before and six months after.",
+      "In the half-year before, they fell in five cases out of six, by 0.7 points on average. In the half-year after, they fell in three and rose in three, and on average didn't move at all (calculated). What is unusual about 2024 is only how far they rose."
      ],
-     "quote": "Buyers were waiting for the Fed. The bond market had not been asked to."
+     "chart": {
+      "kind": "bars",
+      "title": "Change in the 30-year mortgage rate around the first cut, points",
+      "from": "1995-01",
+      "to": "2025-03",
+      "cats": [
+       "1995",
+       "1998",
+       "2001",
+       "2007",
+       "2019",
+       "2024"
+      ],
+      "series": [
+       {
+        "name": "Six months before",
+        "values": [
+         -1.54,
+         -0.41,
+         -1.12,
+         0.23,
+         -0.75,
+         -0.64
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num1"
+       },
+       {
+        "name": "Six months after",
+        "values": [
+         -0.58,
+         0.32,
+         0.1,
+         -0.41,
+         -0.15,
+         0.47
+        ],
+        "color": "var(--color-accent)",
+        "fmt": "num1"
+       }
+      ],
+      "src": "Freddie Mac, monthly averages; months of first cuts from the federal funds rate (calculated)",
+      "caption": "Nearly all the blue bars point down. The orange ones are smaller and point both ways.",
+      "link": [
+       "#economy?s=housing",
+       "Economy: housing"
+      ]
+     }
     },
     {
-     "title": "They had already had the cut",
+     "title": "Bought in advance",
      "body": [
-      "The Fed sets the price of money overnight. A mortgage is priced off what lenders think money will cost for years. By September they had been expecting cuts for months, and the 10-year yield had come down from {v:DGS10@2024-04|pct2} in April. The good news was in the price before it was in the news.",
-      "Then the news changed. Hiring turned out stronger than people had feared, and inflation stopped falling. An election brought promises of tariffs and tax cuts. Investors concluded that there would be fewer cuts than they had paid for, and gave some of the money back."
-     ]
+      "The Fed sets the price of money for one night. A lender for thirty years cares about all the nights to come. So long rates move when expectations change, and by the time the Fed acts everyone has usually been expecting it for months.",
+      "By September 2024 the ten-year yield had already come down from {v:DGS10@2024-04|pct2} in April. The good news was in the price before it was in the news. After that only a surprise could move it, and the surprises went the other way. Hiring was stronger than people had feared, inflation stopped falling, and an election brought plans for tariffs and tax cuts."
+     ],
+     "quote": "The good news was in the price before it was in the news."
     },
     {
-     "title": "The price of not knowing",
+     "title": "The part nobody can see",
      "body": [
-      "There was something else. A lender for ten years wants paying for the risk of having got the next ten years wrong. Economists call it the term premium. It can't be seen, only estimated, and by the Fed's own model it had been close to nothing. It went from {v:THREEFYTP10@2024-09|pct2} to {v:THREEFYTP10@2025-01|pct2} in four months, which is about two-thirds of the whole rise in the yield.",
-      "Nobody can say for certain why. Large deficits with no war or recession to explain them are one candidate. Doubt about inflation is another."
+      "There was a second reason. A lender for ten years wants something extra for the risk of having guessed wrong, which economists call the **term premium**. A model used at the Fed puts it at {v:THREEFYTP10@2024-09|pct2} in September and {v:THREEFYTP10@2025-01|pct2} in January. That is about two-thirds of the rise in the yield.",
+      "Some put it down to large deficits, others to doubt about inflation, and others to foreign buyers who had become less keen. The model can say how much and not why."
      ],
      "chart": {
       "title": "What lenders want for lending long",
@@ -10118,7 +10188,7 @@
         "label": "First cut"
        }
       ],
-      "caption": "The green line is below zero in 2020: lenders were in effect paying for safety. It has climbed since, and in October 2026 it passed one point.",
+      "caption": "Green was below zero in 2020, when lenders in effect paid for safety. It has climbed since.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
@@ -10126,45 +10196,18 @@
      }
     },
     {
-     "title": "And again, the other way round",
+     "title": "Should the Fed say so?",
      "body": [
-      "In late 2025 the Fed cut three more times. The 10-year yield hardly moved, from {v:DGS10@2025-09|pct2} in September to {v:DGS10@2025-12|pct2} in December. In September 2026 it began to raise rates again, with the 10-year already at {v:DGS10@2026-09|pct2}.",
-      "Add it all up. In November 2026 the Fed's rate was {v:FEDFUNDS@2026-11|pct2}, well below the {v:FEDFUNDS@2024-08|pct2} of August 2024. The 10-year yield was {v:DGS10@2026-11|pct2}, more than a point above where it was then, and a mortgage cost {v:MORTGAGE30US@2026-11|pct2}. Those who were told to wait for the Fed are, some of them, still waiting."
-     ],
-     "chart": {
-      "title": "The Fed's rate and the market's",
-      "from": "2023-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "FEDFUNDS",
-        "name": "Fed's overnight rate",
-        "fmt": "pct0",
-        "color": "var(--color-cool)"
-       },
-       {
-        "id": "DGS10",
-        "name": "10-year Treasury yield",
-        "fmt": "pct0",
-        "color": "var(--color-accent)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2024-09",
-        "label": "First cut"
-       },
-       {
-        "at": "2026-09",
-        "label": "First rise"
-       }
-      ],
-      "caption": "At the start of the chart it cost more to borrow overnight than for ten years. By the end it is the usual way round, and the change since the first cut came from a lower Fed rate and a higher market rate in about equal parts.",
-      "link": [
-       "#rates?s=history",
-       "Rates: policy, spreads and credit"
-      ]
-     }
+      "Politicians of both parties have asked the Fed for lower rates to help home buyers. Some economists say that the Fed should explain more plainly how little it controls the mortgage rate. Others say that it controls a good deal, by shaping what people expect, and that the falls before each cut are its doing as much as the cut is. If so, it gets the credit too late to notice.",
+      "In November 2026 the Fed's rate was {v:FEDFUNDS@2026-11|pct2}, well below that of August 2024, and a mortgage cost {v:MORTGAGE30US@2026-11|pct2}."
+     ]
+    },
+    {
+     "title": "Waiting for the announcement",
+     "body": [
+      "People who follow the news learn when something happens. Prices move when enough people think that it will. The gap between the two is where most of the change takes place, and it is never announced.",
+      "Nobody can use this to beat the market, because it takes knowing that a cut is coming before others do. It has a humbler use. When everyone agrees that something is about to become cheaper on a certain date, it's a fair guess that it already has."
+     ]
     }
    ],
    "lessons": [
@@ -10184,15 +10227,15 @@
      "cite": "Laubach (2009), *New Evidence on the Interest Rate Effects of Budget Deficits and Debt*, Journal of the European Economic Association."
     }
    ],
-   "sources": "Federal Reserve (overnight rate and the Kim and Wright estimate of the term premium), US Treasury (yields), Freddie Mac (mortgage rates), Federal Reserve Bank of St. Louis (note of May 2025). All are monthly averages."
+   "sources": "Federal Reserve (overnight rate; the Kim-Wright estimate of the term premium), US Treasury (10-year yield), Freddie Mac (mortgage rate), Federal Reserve Bank of St. Louis (note of May 2025). Monthly averages. Calculated here: the change in the mortgage rate from six months before the month of the first cut to that month, and from that month to six months later, for July 1995, September 1998, January 2001, September 2007, August 2019 (the cut was on July 31) and September 2024. Six cases are few, and in most of them other things were happening too."
   },
   {
    "kind": "case",
    "id": "connecticut-stood-still",
    "tab": "states",
    "kicker": "States",
-   "title": "The richest state in America forgot to grow",
-   "dek": "Connecticut has hedge funds, Yale, a good deal of coastline and the highest income per person of any state. In 2007 it also had a thriving economy. It then took fifteen years to get back to the same size. New York and Massachusetts had the same crash and were over it within three.",
+   "title": "Connecticut's lost years were not about people leaving",
+   "dek": "In 2007 Connecticut had hedge funds, Yale and the highest income per person of any state. Its economy then took fifteen years to get back to the same size. The usual explanation is that the rich and their companies fled high taxes. Some did. But count the people, and two-thirds of the decline has nothing to do with how many there are.",
    "from": "1997-01",
    "to": "2025-12",
    "stats": [
@@ -10201,24 +10244,23 @@
      "label": "Connecticut's share of US output, 2007 and 2025"
     },
     {
-     "value": "{pch:CT_GDP_SHARE@2007-01..2025-01|spct0}",
-     "label": "the change in that share"
+     "value": "38% to 15%",
+     "label": "how far its output per person was above the national average, same years (calculated)"
     },
     {
-     "value": "{pch:MA_GDP_SHARE@2007-01..2025-01|spct0}",
-     "label": "the same for Massachusetts, next door"
+     "value": "69%",
+     "label": "of the fall in its share that comes from output per person, not from its share of people (calculated)"
     },
     {
-     "value": "{pch:FL_GDP_SHARE@2007-01..2025-01|spct0}",
-     "label": "and for Florida, where some of the hedge funds went"
+     "value": "23% to 27%",
+     "label": "the same lead for Massachusetts, next door (calculated)"
     }
    ],
    "sections": [
     {
      "title": "Money town",
      "body": [
-      "In 2002 the Swiss bank UBS finished a trading floor in Stamford that was said to be the largest in the world. There was room for 1,400 traders. The Royal Bank of Scotland built one down the road. Greenwich, along the coast, filled up with hedge funds. In 2018 there were still 82 of them.",
-      "It suited everybody. New York was under an hour away by train, and the taxes were lower. Until 1991 Connecticut had not taxed wages at all. Finance grew to about a seventh of everything the state produced."
+      "In 2002 the Swiss bank UBS finished a trading floor in Stamford that was said to be the largest in the world. The Royal Bank of Scotland built one down the road, and Greenwich filled up with hedge funds. New York was under an hour away and taxes were lower. Finance grew to about a seventh of what the state produced."
      ],
      "chart": {
       "title": "Connecticut's slice of America",
@@ -10235,14 +10277,14 @@
       "notes": [
        {
         "at": "2007-01",
-        "label": "Before the crash"
+        "label": "2007"
        },
        {
         "at": "2016-01",
         "label": "GE leaves"
        }
       ],
-      "caption": "Flat for ten years, and then a slide that goes on for more than ten. It has levelled off since 2022.",
+      "caption": "Flat for ten years, and then a slide that goes on for more than ten. It has nearly leveled off since 2022.",
       "link": [
        "#states?s=gdp",
        "States: economy"
@@ -10250,17 +10292,74 @@
      }
     },
     {
-     "title": "The slowest recovery",
+     "title": "The usual suspect",
      "body": [
-      "After 2008 banks were made to take fewer risks, and computers took over much of the trading. UBS shrank, in spite of a $20 million loan from the state to stay. It moved out of the building in 2016. The trading floor went to a wrestling company, which wanted it for television.",
-      "Other states had crashes too, and then they grew. Connecticut's output, after inflation, was 7% lower in 2013 than in 2007. It didn't pass its level of 2007 until 2022. Finance alone was still a fifth smaller in 2021 than it had been before the crash."
+      "In 2015 the state raised taxes, and General Electric, in Fairfield since the 1970s, said that it might go. The next year it moved its head office to Boston. Some famous hedge fund managers left for Florida. It looked like proof.",
+      "Since mid-2010 about 234,000 more people have moved from Connecticut to other states than have come. But births and arrivals from abroad made up for them, and the population is 5% larger than in 2007."
      ]
     },
     {
-     "title": "A company packs its bags",
+     "title": "Divide by the number of people",
      "body": [
-      "In June 2015 the state raised taxes, and General Electric, in Fairfield since the 1970s, said publicly that it might go. In January 2016 it chose Boston, which with Massachusetts had offered up to $145 million in grants and tax breaks. About 800 people worked at the head office.",
-      "It was taken as proof that high taxes were driving business away. But Massachusetts is not famous for low taxes either. GE said that it wanted to be among universities and young engineers. In Fairfield it had been among trees."
+      "The state's share of the nation's people did fall, from 1.17% to 1.08%, because the rest of the country grew faster. That accounts for about a third of the decline in its share of output.",
+      "The rest is in what each person produces. In 2007 it was 38% above the national average. By 2013 it was 26%, and in 2025 15% (calculated). The people were still there. The most valuable work they had been doing wasn't."
+     ],
+     "quote": "The people were still there. The most valuable work they had been doing wasn't."
+    },
+    {
+     "title": "What went",
+     "body": [
+      "After 2008 banks were made to take fewer risks, and computers took over much of the trading. UBS shrank, in spite of a $20 million loan from the state to stay. Its trading floor went to a wrestling company, which wanted it for television. A trader on a large salary counts for as much in these figures as several nurses or teachers, so losing a few thousand such jobs moves the whole average.",
+      "Massachusetts had the same crash and isn't famous for low taxes either. Its lead over the average went from 23% to 27%. It had bet on medicine, software and universities. GE, which it had courted, soon shrank and split up. It hadn't mattered much either way."
+     ],
+     "chart": {
+      "kind": "bars",
+      "title": "Output per person, US average = 100",
+      "from": "2007-01",
+      "to": "2025-12",
+      "cats": [
+       "Connecticut",
+       "Massachusetts",
+       "New York",
+       "New Jersey"
+      ],
+      "series": [
+       {
+        "name": "2007",
+        "values": [
+         138,
+         123,
+         122,
+         114
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num0"
+       },
+       {
+        "name": "2025",
+        "values": [
+         115,
+         127,
+         138,
+         104
+        ],
+        "color": "var(--color-accent)",
+        "fmt": "num0"
+       }
+      ],
+      "src": "Bureau of Economic Analysis and Census Bureau; share of US output divided by share of US population (calculated)",
+      "caption": "New York and Connecticut have changed places. New Jersey, the other suburb of Wall Street, has slipped as well.",
+      "link": [
+       "#states?s=gdp",
+       "States: share of US GDP"
+      ]
+     }
+    },
+    {
+     "title": "Do taxes matter, then?",
+     "body": [
+      "Those who think so point out that businesses compare states, that the state's budget leaned on a small number of very rich people, and that uncertainty about taxes is itself a reason to go. Researchers who followed every million-dollar earner in the country found that a few do move for lower tax, most of them to Florida, and that the great majority stay.",
+      "Others blame the state's dependence on one trade, high housing costs that keep out the young, or simply bad luck. The sum above can't choose between them. It does say that a policy aimed at keeping people from leaving would be aimed at the smaller part of the problem."
      ],
      "chart": {
       "title": "Next door",
@@ -10287,58 +10386,19 @@
         "label": "GE moves"
        }
       ],
-      "caption": "Two small, rich, expensive states side by side. Blue wobbles and ends close to where it was in 2007. Orange doesn't. The scales are different, so compare the shapes.",
-      "link": [
-       "#states?s=gdp",
-       "States: economy"
-      ]
-     },
-     "quote": "Connecticut lost the company. Boston, as it turned out, won about 250 desks."
-    },
-    {
-     "title": "What Boston got",
-     "body": [
-      "In 2019, after its share price had collapsed, GE gave up its plan for a twelve-storey tower. It handed back $87 million to Massachusetts and kept room for about 250 people. In 2024 the company split itself into pieces, and the part that makes jet engines, and kept the old name, is run from Ohio.",
-      "So neither state has it. Massachusetts did well all the same, on medicine, software and universities. None of that had waited for GE."
-     ]
-    },
-    {
-     "title": "Rich and still",
-     "body": [
-      "Some of the rich did leave. Edward Lampert took his hedge fund to Florida in 2012, and Paul Tudor Jones moved there a few years later. Tax collectors noticed each one. Researchers who have followed every million-dollar earner in the country find that most of them stay where they are.",
-      "Connecticut is not poor. By income per person it was first among the states in 2025, just ahead of Massachusetts, and its economy has been growing again. For most people who live there the lost years were not a disaster. The state just stopped, comfortably, while the rest of the country got on with it."
-     ],
-     "chart": {
-      "title": "Where some of it went",
-      "from": "1997-01",
-      "to": "2025-12",
-      "series": [
-       {
-        "id": "CT_GDP_SHARE",
-        "name": "Connecticut, share of US output",
-        "fmt": "pct1",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "FL_GDP_SHARE",
-        "name": "Florida, share of US output",
-        "fmt": "pct1",
-        "color": "var(--color-ok)",
-        "right": true
-       }
-      ],
-      "notes": [
-       {
-        "at": "2007-01",
-        "label": "Before the crash"
-       }
-      ],
-      "caption": "Florida's crash was worse than Connecticut's, and it was growing faster than the country again by 2013. Most of that is people moving in from everywhere, not hedge funds.",
+      "caption": "Two small, rich, expensive states side by side. Massachusetts ends close to where it was in 2007 and Connecticut doesn't. The scales are different, so compare the shapes.",
       "link": [
        "#states?s=gdp",
        "States: economy"
       ]
      }
+    },
+    {
+     "title": "Rich and still",
+     "body": [
+      "By income per person Connecticut was still first among the states in 2025. That includes what people receive from shares and pensions, and what commuters bring home from New York. So the state can produce less, compared with others, and its residents can go on living very well.",
+      "A place can be rich because of what it does or because of what it did. For a long time they look the same from the street. The difference shows in who can afford to come, and in what there is for them to do when they arrive."
+     ]
     }
    ],
    "lessons": [
@@ -10358,7 +10418,7 @@
      "cite": "Slattery and Zidar (2020), *Evaluating State and Local Business Incentives*, Journal of Economic Perspectives."
     }
    ],
-   "sources": "Bureau of Economic Analysis (state output and income per person), State of Connecticut (UBS agreement of 2011), General Electric, and press reports of 2016 and 2019. Shares of US output are in the prices of the day. Changes in Connecticut's own output are after inflation."
+   "sources": "Bureau of Economic Analysis (state output; income per person), Census Bureau (population on July 1; moves between states from mid-2010 to mid-2026), State of Connecticut (UBS agreement of 2011), and press reports of 2016 and 2019. Shares of US output are in the prices of the day and by calendar year. Calculated here: output per person against the average is a state's share of output divided by its share of people; the fall in Connecticut's share is split between the two in logarithms, 31% to people and 69% to output per person. Output is counted where the work is done and income where people live. The figures are not adjusted for prices, which differ between states."
   },
   {
    "kind": "case",
@@ -10547,34 +10607,33 @@
    "id": "productivity-nineties",
    "tab": "economy",
    "kicker": "Economy",
-   "title": "The inflation that didn't turn up",
-   "dek": "In 1996 unemployment was falling below the level at which, according to most economists, inflation takes off. The Federal Reserve's own staff expected it. Alan Greenspan, who was in charge, said he thought the figures were wrong. It is a dangerous thing for a central banker to say. He happened to be right.",
+   "title": "Pay rose faster in the late 1990s and inflation fell. One subtraction explains it",
+   "dek": "By 1996 unemployment had fallen below the level at which, most economists agreed, inflation takes off. Wages did speed up. Prices didn't. Alan Greenspan guessed the reason before the figures showed it. The same subtraction can be done for today, and this time it doesn't come out so well.",
    "from": "1990-01",
    "to": "2005-12",
    "stats": [
     {
+     "value": "3.4% to 4.5%",
+     "label": "growth in hourly pay a year, 1990 to mid-1995 and mid-1995 to 1999 (calculated)"
+    },
+    {
+     "value": "1.6% to 2.9%",
+     "label": "growth in output per hour a year, same periods (calculated)"
+    },
+    {
+     "value": "1.7% to 1.5%",
+     "label": "the difference: growth in labor cost for each thing made (calculated)"
+    },
+    {
      "value": "{v:UNRATE@1996-07|pct1} to {v:UNRATE@2000-04|pct1}",
-     "label": "unemployment, July 1996 and April 2000"
-    },
-    {
-     "value": "{v:CPILFESL:yoy@1996-07|pct1} to {v:CPILFESL:yoy@1999-12|pct1}",
-     "label": "inflation without food and energy, July 1996 and December 1999"
-    },
-    {
-     "value": "{pch:OPHNFB@1995-07..2001-01|spct0}",
-     "label": "output per hour of work, mid-1995 to the start of 2001"
-    },
-    {
-     "value": "{pch:OPHNFB@1990-01..1995-07|spct0}",
-     "label": "and in the five and a half years before that"
+     "label": "unemployment, July 1996 to April 2000"
     }
    ],
    "sections": [
     {
      "title": "The speed limit",
      "body": [
-      "Economists in the 1990s had a number in their heads. If unemployment went below it, employers would have to compete for workers, wages would rise and prices would follow. The Fed's staff put it at about 6%. Others said a little less. In July 1996 unemployment was {v:UNRATE@1996-07|pct1}.",
-      "So the Fed should raise rates. Several members of its committee said so in the summer of 1996. Two of its governors, Janet Yellen and Laurence Meyer, went to tell Greenspan that they couldn't stay with him much longer if he kept putting it off."
+      "Economists in the 1990s had a number in their heads. If unemployment went below it, employers would compete for workers, pay would rise and prices would follow. The Fed's staff put it at about 6%. In July 1996 unemployment was {v:UNRATE@1996-07|pct1}, and several members of the Fed's committee wanted to raise rates."
      ],
      "chart": {
       "title": "Unemployment falls, and inflation doesn't rise",
@@ -10601,7 +10660,7 @@
         "label": "The Fed waits"
        }
       ],
-      "caption": "From 1992 to 2000 the blue line goes down year after year. By the book orange should turn up somewhere around 1996. It keeps drifting down until the end of 1999.",
+      "caption": "From 1992 to 2000 unemployment goes down year after year. Inflation ought to turn up around 1996, and it keeps drifting down until the end of 1999.",
       "link": [
        "#economy?s=labour",
        "Economy: jobs"
@@ -10609,18 +10668,18 @@
      }
     },
     {
-     "title": "A man who read footnotes",
+     "title": "The subtraction",
      "body": [
-      "Greenspan had spent his career with industrial statistics, which he is said to have read in the bath. Something didn't add up. Profits were good, wages were rising a little and prices weren't. That could happen only if each worker was producing more. But the official figures for output per hour showed nothing much. As the economist Robert Solow had put it in 1987, you could see the computer age everywhere but in the productivity statistics.",
-      "In September 1996 he told the committee that he believed the figures were missing it. Companies had been buying computers for years. Perhaps they had finally worked out what to do with them. He persuaded the others to leave the rate at 5.25%. Until the middle of 1999 the Fed raised it only once, by a quarter of a point, and it cut it in 1998 when there was a crisis abroad."
+      "What matters for prices is not pay but what a firm pays for each thing that it makes. If wages go up by 4% and every worker makes 3% more, the cost of each item goes up by only 1%.",
+      "In the first half of the decade hourly pay grew by 3.4% a year and output per hour by 1.6%, so labor costs per item rose by 1.7%. From the middle of 1995 to the end of 1999 pay grew by 4.5%. That is the acceleration that everyone was afraid of. But output per hour grew by 2.9%, and labor costs by only 1.5% (calculated). Workers got the raise and firms didn't have to charge for it."
      ],
-     "quote": "American workers were getting more done every hour. The people counting them had fallen behind."
+     "quote": "Workers got the raise and firms didn't have to charge for it."
     },
     {
-     "title": "There it was",
+     "title": "Seeing it at the time",
      "body": [
-      "Revised figures later found what he had guessed. Output per hour grew {pch:OPHNFB@1995-07..2001-01|pct0} between the summer of 1995 and the start of 2001, against {pch:OPHNFB@1990-01..1995-07|pct0} in the five and a half years before. When people produce more in an hour, a firm can pay them more without charging more.",
-      "It was a wonderful time to have a job. Unemployment was {v:UNRATE@2000-04|pct1} in April 2000, the lowest for thirty years."
+      "This is easy with revised figures. In 1996 the published ones showed no change in output per hour. Greenspan reasoned that profits were good, pay was rising and prices weren't, and that this could be true only if the figures were wrong. He persuaded the others to wait. Until the middle of 1999 they raised the rate once, by a quarter of a point.",
+      "Others read the same evidence differently and had good grounds. He was also lucky. Oil fell from $25 a barrel to $11, and a crisis in Asia made imports cheap."
      ],
      "chart": {
       "title": "Output per hour of work",
@@ -10640,7 +10699,7 @@
         "label": "Speeds up"
        }
       ],
-      "caption": "The line gets steeper in about 1996 and stays that way for the rest of the chart. At the time the early figures hardly showed it.",
+      "caption": "The line gets steeper in about 1996. At the time the early figures hardly showed it.",
       "link": [
        "#economy?s=labour",
        "Economy: jobs"
@@ -10648,52 +10707,73 @@
      }
     },
     {
-     "title": "Luck helped",
+     "title": "Now try it on today",
      "body": [
-      "He was also lucky. Oil fell from {v:DCOILWTICO@1996-12|usd0} a barrel at the end of 1996 to {v:DCOILWTICO@1998-12|usd0} at the end of 1998. Asia's crisis made imports cheap. Health insurance had stopped getting dearer for a while. Take those away and the story might have ended sooner.",
-      "And there was a bill. Low inflation and easy confidence are good for share prices too. The S&P 500 went from {v:SPX@1996-07|num0} in July 1996 to {v:SPX@2000-03|num0} in March 2000. Greenspan worried about that aloud in December 1996, with a phrase about irrational exuberance, and then on the whole let it be."
+      "Whenever a new machine arrives, someone recalls 1996 and says that the Fed should relax. Artificial intelligence is the latest. So take the four years to the third quarter of 2026. Pay grew by 4.4% a year and output per hour by 2.8%, which leaves 1.6% (calculated). It is almost exactly the sum of the late 1990s.",
+      "Prices haven't behaved in the same way. Without food and energy they rose by 3.4% a year, against 2.4% then. Something other than labor costs was pushing. Rents, tariffs, wider profit margins and the last of the pandemic's shortages have all been named, and economists weigh them differently."
      ],
      "chart": {
-      "title": "The Fed waits, and shares don't",
-      "from": "1993-01",
-      "to": "2002-12",
+      "kind": "bars",
+      "title": "Pay less output per hour, and inflation, % a year",
+      "from": "1995-04",
+      "to": "2026-09",
+      "cats": [
+       "1990–95",
+       "1995–99",
+       "2022–26"
+      ],
       "series": [
        {
-        "id": "FEDFUNDS",
-        "name": "Fed's overnight rate",
-        "fmt": "pct0",
-        "color": "var(--color-cool)"
+        "name": "Hourly pay",
+        "values": [
+         3.4,
+         4.5,
+         4.4
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num1"
        },
        {
-        "id": "SPX",
-        "name": "S&P 500",
-        "fmt": "num0",
+        "name": "Output per hour",
+        "values": [
+         1.6,
+         2.9,
+         2.8
+        ],
+        "color": "var(--color-ok)",
+        "fmt": "num1"
+       },
+       {
+        "name": "Prices, without food and energy",
+        "values": [
+         3.8,
+         2.4,
+         3.4
+        ],
         "color": "var(--color-accent)",
-        "right": true
+        "fmt": "num1"
        }
       ],
-      "notes": [
-       {
-        "at": "1996-09",
-        "label": "The Fed waits"
-       },
-       {
-        "at": "2000-03",
-        "label": "Share peak"
-       }
-      ],
-      "caption": "From 1996 to the middle of 1999 blue moves less than a point either way, and orange more than doubles. The rises that mattered came in 1999 and 2000.",
+      "src": "Bureau of Labor Statistics (calculated)",
+      "caption": "The first two bars of the last group are nearly the same as those of the late 1990s. The third is not.",
       "link": [
-       "#rates?s=history",
-       "Rates: policy, spreads and credit"
+       "#economy?s=inflation",
+       "Economy: inflation"
       ]
      }
     },
     {
-     "title": "Everybody's favourite precedent",
+     "title": "What the precedent can carry",
      "body": [
-      "Whenever a new machine arrives, someone recalls 1996 and says that the central bank should relax. It is a good story, and it is one case. Faster productivity can't be seen while it is happening. Greenspan inferred it from evidence that others read differently, and if he had been wrong we would tell the story as a warning.",
-      "It also didn't last. Between the summer of 2010 and the start of 2016 output per hour grew {pch:OPHNFB@2010-07..2016-01|pct0}. There were a great many more computers by then."
+      "Those who would relax say that productivity is now growing fast enough to pay for decent raises, that inflation from tariffs and rents will pass, and that the figures are again being read too slowly. Those who wouldn't say that Greenspan's bet had falling inflation on its side, and that this one doesn't.",
+      "Shares were a further complication. The S&P 500 more than doubled between the summer of 1996 and early 2000, and the Fed let that be too."
+     ]
+    },
+    {
+     "title": "One case",
+     "body": [
+      "The story of 1996 is told so often because it has a hero who was right against the experts. If he had been wrong it would be told just as often, as a warning.",
+      "What it leaves behind is a better question than whether a central banker should trust his instinct. It asks where the raise is coming from. If people are making more, it can go on for years. If they aren't, somebody else will be paying for it, usually at the cash register."
      ]
     }
    ],
@@ -10714,7 +10794,7 @@
      "cite": "Jorgenson, Ho and Stiroh (2008), *A Retrospective Look at the U.S. Productivity Growth Resurgence*, Journal of Economic Perspectives."
     }
    ],
-   "sources": "BLS (unemployment, consumer prices and output per hour), Federal Reserve (overnight rate), EIA (oil), S&P Dow Jones Indices, the minutes and transcripts of the Fed's meetings in 1996, and later accounts by the Federal Reserve Banks of St. Louis and Richmond."
+   "sources": "Bureau of Labor Statistics (unemployment, consumer prices without food and energy, output per hour and unit labor costs in business outside farming), Federal Reserve (overnight rate), Energy Information Administration (oil), S&P 500, and the minutes and transcripts of the Fed's meetings in 1996. Calculated here: hourly pay, which includes benefits, is output per hour times labor cost per unit; growth is the average yearly rate from the first quarter of 1990 to the second of 1995, from then to the fourth of 1999, and from the third of 2022 to the third of 2026. All figures are as revised since."
   },
   {
    "kind": "case",
@@ -11468,41 +11548,40 @@
    "id": "fed-lost-its-rate",
    "tab": "liquidity",
    "kicker": "Liquidity",
-   "title": "For ten weeks in 2008 the Federal Reserve couldn't set its own interest rate",
-   "dek": "The Fed has one famous lever, the rate at which banks lend to each other overnight. In October 2008, in the middle of the worst panic in seventy years, it said the rate should be 1.5%. Over the month it averaged less than 1%. Nobody had disobeyed. The Fed had put so much money into the banks that the lever had come off in its hand.",
+   "title": "In 2008 the Fed could have sold every Treasury it owned and still not got its interest rate back",
+   "dek": "The Federal Reserve has one famous lever, the rate at which banks lend to each other overnight. In November 2008, in the worst panic for seventy years, it said that the rate should be 1%. It averaged {v:FEDFUNDS@2008-11|pct2}. Nobody had disobeyed. The Fed had put out so much money to save the banks that the lever no longer worked, and it was too late to take the money back.",
    "from": "2008-01",
    "to": "2016-12",
    "stats": [
     {
-     "value": "{v:FEDFUNDS@2008-08|pct2}",
-     "label": "the overnight rate in August 2008, exactly on target"
+     "value": "{v:FEDFUNDS@2008-08|pct2} and {v:FEDFUNDS@2008-11|pct2}",
+     "label": "overnight rate in August 2008, with a target of 2%, and in November, with a target of 1%"
     },
     {
-     "value": "{v:FEDFUNDS@2008-11|pct2}",
-     "label": "the overnight rate in November 2008, with the target at 1%"
+     "value": "$564 billion",
+     "label": "rise in the banks' cash at the Fed in those three months (calculated)"
     },
     {
-     "value": "{v:WRESBAL@2008-08|bm0}",
-     "label": "money banks held at the Fed in August 2008"
+     "value": "$476 billion",
+     "label": "Treasuries that the Fed owned in November 2008"
     },
     {
-     "value": "{v:WRESBAL@2008-11|bm0}",
-     "label": "and in November"
+     "value": "55 times",
+     "label": "banks' cash in November against August (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "How the lever used to work",
+     "title": "A price needs scarcity",
      "body": [
-      "Banks keep accounts at the Fed. Until 2008 those accounts paid nothing, so banks left as little in them as the rules allowed. In August 2008 it was {v:WRESBAL@2008-08|bm0} for the entire country. At the end of each day some banks were a little short and others had a little over, and they lent to one another until the morning.",
-      "Because there was so little to go round, the Fed could move the price by adding or removing a few billion dollars. It wanted 2%. It got {v:FEDFUNDS@2008-08|pct2}."
+      "Banks keep accounts at the Fed. Until 2008 these paid no interest, so banks held as little as the rules allowed, {v:WRESBAL@2008-08|bm0} for the whole country in August. At the end of each day some were short and some had a little over, and they lent to each other until morning.",
+      "Because there was so little, the Fed could move the price by adding or removing a few billion dollars. It wanted 2% and got {v:FEDFUNDS@2008-08|pct2}."
      ]
     },
     {
-     "title": "Too much of a good thing",
+     "title": "The flood",
      "body": [
-      "Lehman Brothers failed on September 15. The Fed lent to banks, to dealers, to money funds, to foreign central banks, to an insurance company. Every dollar it lent ended up in somebody's account at the Fed. Its assets went from {v:WALCL@2008-08|bm0} in August to {v:WALCL@2008-11|tm1} in November.",
-      "It tried to mop up. The Treasury borrowed money it didn't need and left it at the Fed so that the banks wouldn't have it. That wasn't enough. By November banks had {v:WRESBAL@2008-11|bm0} in their accounts, more than fifty times as much as in the summer. When everybody has money over, nobody pays to borrow it."
+      "Lehman Brothers failed on September 15. The Fed lent to banks, dealers, money funds, foreign central banks and an insurance company. Every dollar ended up in some bank's account at the Fed. By November there was {v:WRESBAL@2008-11|bm0} in them. When everybody has cash to spare, nobody pays to borrow it."
      ],
      "chart": {
       "title": "The flood",
@@ -11530,7 +11609,7 @@
         "label": "Lehman fails"
        }
       ],
-      "caption": "Until September orange lies along the bottom, because there is almost nothing there to see.",
+      "caption": "Until September orange lies along the bottom, because there is almost nothing to see.",
       "link": [
        "#liquidity",
        "Liquidity"
@@ -11538,11 +11617,13 @@
      }
     },
     {
-     "title": "A target nobody could hit",
+     "title": "Why not mop it up?",
      "body": [
-      "The Fed cut its target to 1.5% on October 8 and to 1% on October 29. The rate averaged {v:FEDFUNDS@2008-10|pct2} in October and {v:FEDFUNDS@2008-11|pct2} in November.",
-      "There was an answer on the shelf. If the Fed paid interest on those accounts, no bank would lend to another for less. Congress had agreed to that in 2006, to begin in 2011. The bank rescue law of October 2008 brought it forward by three years, and the Fed started on October 9. At first it paid three quarters of a point below its target. Two weeks later it was about a third of a point, and in November it was the target itself."
+      "The textbook answer is that the Fed sells bonds and takes in cash. It did try something like it. The Treasury borrowed money that it didn't need and left it at the Fed.",
+      "But do the sum. To make cash scarce again the Fed would have had to remove about $564 billion. In November it owned $476 billion of Treasuries, after using some earlier in the crisis to pay for its lending. If it had sold every one, there would still have been about $88 billion too much, some nine times the amount of the summer (calculated). The rest of what it owned was loans to firms that couldn't pay them back yet.",
+      "So it couldn't keep both. It could save the system or steer the rate in the old way, and it had already chosen."
      ],
+     "quote": "It could save the system or steer the rate in the old way, and it had already chosen.",
      "chart": {
       "title": "The rate slips away",
       "from": "2008-01",
@@ -11565,33 +11646,27 @@
        {
         "at": "2008-09",
         "label": "Lehman fails"
-       },
-       {
-        "at": "2008-12",
-        "label": "Target becomes 0 to 0.25%"
        }
       ],
-      "caption": "The target was 2% until October 8, 1.5% until October 29 and 1% until the middle of December. From October orange is below it every month.",
+      "caption": "The target was 2% until October 8, 1.5% until October 29 and 1% until the middle of December. From October the overnight rate is below it every month.",
       "link": [
        "#rates?s=history",
        "Rates: policy, spreads and credit"
       ]
-     },
-     "quote": "A bank won't lend for less than it can earn by doing nothing. It took a while to see who wasn't a bank."
+     }
     },
     {
-     "title": "The hole in the floor",
+     "title": "A floor with a hole in it",
      "body": [
-      "It still didn't work. The rate stayed below what the Fed was paying. That should have been impossible.",
-      "The reason was a detail. Fannie Mae, Freddie Mac and the Federal Home Loan Banks also have accounts at the Fed, and by law those can't earn interest. They had spare cash every night and nowhere to put it. Banks took it off them at a price that suited the banks, handed it to the Fed and kept the difference.",
-      "In December the Fed stopped pretending. It gave up on a single number and announced a range from zero to a quarter of a point. The rate was already in it."
+      "There was another way. If the Fed paid interest on those accounts, no bank would lend to another for less. Congress had agreed to this for 2011, and the bank rescue law of October 2008 brought it forward. By November the Fed was paying 1%.",
+      "The rate stayed below that, which should have been impossible. Fannie Mae, Freddie Mac and the Federal Home Loan Banks also had accounts, and by law theirs couldn't earn interest. Banks took their spare cash at a low price, left it at the Fed and kept the difference. In December the Fed gave up on a single number and announced a range from zero to a quarter of a point."
      ]
     },
     {
-     "title": "A new lever",
+     "title": "The new lever",
      "body": [
-      "The old way of doing things never came back. When the Fed was ready to raise rates in December 2015 there were still trillions of dollars in the banks. So it used two floors. It paid interest to banks, and it offered everyone else, money funds and Fannie Mae included, a place to leave cash overnight for a little less. The rate went from {v:FEDFUNDS@2015-11|pct2} in November to {v:FEDFUNDS@2016-01|pct2} in January, inside the new range.",
-      "It has worked more or less like that since. The Fed no longer makes money scarce in order to make it dear. It just says what it will pay."
+      "When it was ready to raise rates in December 2015 there were still trillions of dollars in the banks. So the Fed used two floors. It paid interest to banks, and it offered everyone else a place to leave cash overnight for a little less. The rate went up as it was told.",
+      "Critics dislike that this pays banks, foreign ones among them, large sums for holding money that the Fed itself created. Defenders say that the alternative is to give up either the ability to act in a crisis or control of the rate, and that 2008 shows what that is like."
      ],
      "chart": {
       "title": "The second attempt",
@@ -11629,6 +11704,13 @@
        "Rates: policy, spreads and credit"
       ]
      }
+    },
+    {
+     "title": "Too much of a good thing",
+     "body": [
+      "Power over a price usually comes from being able to withhold something. The Fed had that power for as long as it kept money scarce, and it lost it by being generous at the moment when generosity was needed.",
+      "The way out was to stop depending on scarcity and simply say what it would pay. It seems obvious now. It had been written up in a research paper published in the very month when Lehman failed."
+     ]
     }
    ],
    "lessons": [
@@ -11648,7 +11730,7 @@
      "cite": "Keister and McAndrews (2009), *Why Are Banks Holding So Many Excess Reserves?*, Current Issues in Economics and Finance, Federal Reserve Bank of New York."
     }
    ],
-   "sources": "Federal Reserve (overnight rate, target range, bank reserves, balance sheet, and its announcements of October and November 2008), Treasury (bills and the Supplementary Financing Program). Figures are monthly averages."
+   "sources": "Federal Reserve (overnight rate, target range, bank reserves, balance sheet, Treasury securities held, series TREAST, and its announcements of October and November 2008), Treasury (Supplementary Financing Program). Monthly averages. Calculated here: the change in banks' balances from August to November 2008, $10 billion to $574 billion, set against the Treasuries that the Fed held. The Fed could also have sold securities that it had lent or taken as security only after getting them back, and it held a small amount of agency debt, which would not change the result. It could have borrowed from the public by other means, and the Treasury's program was one of them."
   },
   {
    "kind": "case",
@@ -11854,41 +11936,41 @@
    "id": "back-to-the-bedroom",
    "tab": "demographics",
    "kicker": "Demographics",
-   "title": "A generation moved back into its childhood bedroom, and America stopped building houses",
-   "dek": "A household is a simple thing to start. You need a door and a way to pay for it. After 2008 a great many young Americans couldn't pay, so they stayed with their parents or went back to them. By 2011 there were 5.9 million of them, over a million more than four years before. Builders looked at all the empty houses, decided that nobody needed another one, and went on thinking so for ten years. Then the young people wanted to leave.",
+   "title": "For every home too many that America built in the boom, it built two too few afterward",
+   "dek": "In the housing boom Americans put up more homes than they needed. When it ended, builders looked at the empty houses and stopped. That was sensible. What wasn't foreseen is how long they went on stopping, and that the people who would need the missing homes were meanwhile sleeping in their childhood bedrooms.",
    "from": "1990-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:HOUST@2006-01|mb1}",
-     "label": "new homes started a year, at the pace of January 2006"
+     "value": "2.2 million",
+     "label": "homes started in 2003 to 2006 beyond the pace of the 1990s (calculated)"
     },
     {
-     "value": "{min:HOUST@2008-01..2011-12|k0}",
-     "label": "the pace in {mind:HOUST@2008-01..2011-12}"
+     "value": "5.1 million",
+     "label": "fewer than that pace in 2007 to 2019 (calculated)"
     },
     {
-     "value": "{v:LNS12300060@2007-01|pct1} to {v:LNS12300060@2010-01|pct1}",
-     "label": "people aged 25 to 54 with a job, January 2007 and January 2010"
+     "value": "{max:HOUST@2005-01..2006-12|mb1} to {min:HOUST@2008-01..2010-12|k0}",
+     "label": "yearly pace of homes started, {maxd:HOUST@2005-01..2006-12} and {mind:HOUST@2008-01..2010-12}"
     },
     {
      "value": "{pch:CSUSHPINSA@2020-01..2022-06|spct0}",
-     "label": "house prices, January 2020 to June 2022"
+     "label": "home prices, January 2020 to June 2022"
     }
    ],
    "sections": [
     {
-     "title": "Where households come from",
+     "title": "What a household is",
      "body": [
-      "A country needs more homes when it has more households, which isn't the same as more people. Four friends in a flat are one household. When each of them moves out they are four. A daughter who loses her job and goes back to her parents takes one away.",
-      "So the number of homes a country needs can stand almost still while its population grows. In a deep recession that is roughly what happens."
+      "A country needs more homes when it has more households, which isn't the same as more people. Four friends in one apartment are one household. When each finds a place they are four. A daughter who loses her job and goes back to her parents takes one away.",
+      "So the number of homes needed can stand almost still while the population grows. In a deep recession it nearly does."
      ]
     },
     {
      "title": "Going home",
      "body": [
-      "Between January 2008 and January 2010 unemployment went from {v:UNRATE@2008-01|pct1} to {v:UNRATE@2010-01|pct1}. People at the start of their working lives were hit hard. In 2005, 14% of American men aged 25 to 34 lived with their parents. In 2011 it was 19%. For women it went from 8% to 10%.",
-      "It was a sensible arrangement. A parent's spare room is the oldest unemployment insurance there is. It pays out at once and there are no forms, although there may be remarks."
+      "Between January 2007 and January 2010 the share of people aged 25 to 54 with a job fell from {v:LNS12300060@2007-01|pct1} to {v:LNS12300060@2010-01|pct1}. People at the start of their working lives were hit hard. In 2005, 14% of men aged 25 to 34 lived with their parents. In 2011 it was 19%.",
+      "It was a good arrangement. A parent's spare room is the oldest unemployment insurance there is, and it pays out at once."
      ],
      "chart": {
       "title": "Fewer jobs, and far fewer houses",
@@ -11912,10 +11994,10 @@
       "notes": [
        {
         "at": "2006-01",
-        "label": "Building peaks"
+        "label": "2006"
        }
       ],
-      "caption": "Orange turns down about two years before blue turns up. By the time people were losing their jobs there were already too many houses.",
+      "caption": "Building turns down about two years before unemployment turns up. When people began to lose their jobs there were already too many houses.",
       "link": [
        "#economy?s=housing",
        "Economy: housing"
@@ -11923,19 +12005,12 @@
      }
     },
     {
-     "title": "The builders go home too",
+     "title": "Counting the homes",
      "body": [
-      "In the boom America had built for buyers who couldn't really pay. When they defaulted, the houses came back on the market, and nobody orders a new house while the one next door is being auctioned. Building fell by {pch:HOUST@2006-01..2009-04|pct0a} from January 2006 to April 2009.",
-      "Firms closed. Carpenters and electricians found other work. What surprised people was how long it lasted. In January 2015 unemployment was down to {v:UNRATE@2015-01|pct1} and builders were starting homes at a pace of {v:HOUST@2015-01|mb1} a year. The average pace in the 1990s had been well above that."
+      "In the 1990s builders started 1.37 million homes in an average year. Take that as a rough guide to what the country needed. From 2003 to 2006 they beat it every year, by 2.2 million homes in all. That is the excess of the boom.",
+      "If the slump had only canceled it, building would have been back to normal within about three years. It stayed below the old pace for thirteen, from 2007 to 2019. The shortfall came to 5.1 million (calculated). The hangover was more than twice the size of the party."
      ],
-     "quote": "An empty bedroom upstairs looked, to a builder, like proof that nobody needed a house."
-    },
-    {
-     "title": "The missing decade",
-     "body": [
-      "Young people didn't rush out again when the jobs came back. A study by the Pew Research Center found that 12% of Americans aged 25 to 35 were living at their parents' home in 2010 and 15% in 2016. Rent had gone up. Lenders had become choosy, and many people in their twenties had student debt.",
-      "Each side could point at the other. Builders saw weak demand. The young saw homes they couldn't afford, partly because so few were being built."
-     ],
+     "quote": "The hangover was more than twice the size of the party.",
      "chart": {
       "title": "Homes started, since 1990",
       "from": "1990-01",
@@ -11958,7 +12033,7 @@
         "label": "Pandemic"
        }
       ],
-      "caption": "Before 2008 the line was hardly ever below a million, even in recessions. Afterwards it took until 2014 to get back there for more than a month or two.",
+      "caption": "Before 2008 the line was hardly ever below a million a year. Afterward it took until 2014 to get back there for more than a month or two.",
       "link": [
        "#economy?s=housing",
        "Economy: housing"
@@ -11966,45 +12041,24 @@
      }
     },
     {
-     "title": "Everybody wants a door",
+     "title": "Why it went on so long",
      "body": [
-      "One of the largest groups of Americans ever born turned thirty at about the time the pandemic arrived. They had been shut in with their parents or their flatmates, mortgages cost less than 3%, and they wanted somewhere of their own. There weren't enough places. House prices rose {pch:CSUSHPINSA@2020-01..2022-06|pct0} in two and a half years.",
-      "Freddie Mac, which buys mortgages, reckoned in 2024 that the country was 3.7 million homes short. Others get much smaller numbers, and one can get to almost none by choosing the assumptions. The prices are not in doubt. In July 2026 builders were starting homes at a pace of {v:HOUST@2026-07|mb1} a year."
-     ],
-     "chart": {
-      "title": "What a shortage looks like",
-      "from": "2006-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "CSUSHPINSA",
-        "name": "House prices, January 2000 = 100",
-        "fmt": "num0",
-        "color": "var(--color-accent)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2012-02",
-        "label": "Lowest since the crash"
-       },
-       {
-        "at": "2020-03",
-        "label": "Pandemic"
-       }
-      ],
-      "caption": "Prices take ten years to get back to where they were in 2006. The next climb of that size takes about two.",
-      "link": [
-       "#economy?s=housing",
-       "Economy: housing"
-      ]
-     }
+      "Each side could point at the other. Builders saw weak demand. The young saw homes they couldn't afford, partly because so few were being built. Firms had closed, and carpenters had found other work. Lenders had become choosy. In many cities rules on what may be built where made it hard to start again.",
+      "Then one of the largest groups of Americans ever born turned thirty, at about the time of the pandemic, with mortgages below 3%. Prices rose by {pch:CSUSHPINSA@2020-01..2022-06|pct0} in two and a half years."
+     ]
     },
     {
-     "title": "What it showed",
+     "title": "Is there a shortage?",
      "body": [
-      "Recessions are supposed to be about income: people lose some, and later they get it back. This one also changed how many homes there were, and houses take years to put up. The people who paid for it were often too young to have had anything to do with the boom.",
-      "It is also a warning about reading demand from what people do when they are broke. The young hadn't stopped wanting homes. They were waiting upstairs."
+      "Freddie Mac reckoned in 2024 that the country was 3.7 million homes short. Others get much smaller numbers, and the sum above can be made smaller too. The population grew more slowly after 2008, so fewer homes were needed. With different assumptions almost none are missing.",
+      "People who live in expensive cities tend to believe the large figure. Those who have watched houses stand empty in shrinking towns find it hard to credit. Both can be right, because a house in one place doesn't shelter anyone in another."
+     ]
+    },
+    {
+     "title": "An echo",
+     "body": [
+      "Recessions are supposed to be about income: people lose some and later get it back. This one also changed how many homes there were, and that can't be put right in a year or two. In 2026 builders are working at about the pace of the 1990s, which adds what is needed and does nothing for what was missed.",
+      "The bill went to people who had been at school during the boom. It is a warning about reading demand from what people do when they are short of money. The young hadn't stopped wanting homes. They had stopped being able to say so."
      ]
     }
    ],
@@ -12025,7 +12079,7 @@
      "cite": "Dettling and Hsu (2018), *Returning to the Nest: Debt and Parental Co-residence among Young Adults*, Labour Economics."
     }
    ],
-   "sources": "Census Bureau (homes started, and young adults living with their parents, release of November 2011), Population Reference Bureau (numbers at home in 2007 and 2011), BLS (unemployment and employment), S&P Cotality Case-Shiller (house prices), Pew Research Center (2017), Freddie Mac (November 2024) and the Cato Institute (criticism of shortage estimates). Homes started are at a yearly rate, seasonally adjusted."
+   "sources": "Census Bureau (homes started, and young adults living with their parents, release of November 2011), Bureau of Labor Statistics (employment), S&P Cotality Case-Shiller (home prices), Freddie Mac (November 2024) and the Cato Institute (criticism of shortage estimates). Homes started are monthly figures at a yearly rate, seasonally adjusted. Calculated here: the average of each year less the average of 1990 to 1999, 1.372 million, added up over 2003 to 2006 and over 2007 to 2019. The pace of the 1990s is a benchmark and not a measure of need. It leaves out mobile homes and homes that were demolished."
   },
   {
    "kind": "case",
