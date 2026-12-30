@@ -3,10 +3,10 @@ import { load } from '../data.js';
 import { failed, note, panel, seg, table, viewHead } from '../ui.js';
 
 const LOCAL = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-const CITY = { 'America/New_York': 'New York', 'Europe/London': 'London', 'Europe/Berlin': 'Berlin', 'Asia/Kolkata': 'India' };
+const CITY = { 'America/New_York': 'New York', 'Europe/London': 'London', 'Europe/Berlin': 'Berlin', 'Asia/Kolkata': 'India', 'Asia/Tokyo': 'Tokyo' };
 
 // the name each source goes by in the update log, where it differs from the name shown
-const LOGGED = { 'US-listed companies by sector': 'SEC', 'GDP by industry': 'BEA', 'Household wealth': 'Z.1', 'Oil and gas': 'Oil', 'World economy': 'IMF', 'Germany statistics': 'Germany', 'Neutral rate': 'Neutral', 'Stock studies': 'Stock', 'World rates': 'World',
+const LOGGED = { 'US-listed companies by sector': 'SEC', 'GDP by industry': 'BEA', 'Household wealth': 'Z.1', 'Oil and gas': 'Oil', 'World economy': 'IMF', 'Germany statistics': 'Germany', 'Japan statistics': 'Japan', 'Neutral rate': 'Neutral', 'Stock studies': 'Stock', 'World rates': 'World',
   JODI: 'Inventories', USDA: 'Inventories', USGS: 'Inventories', 'IMF prices': 'Inventories', PortWatch: 'Transport', UNCTAD: 'Transport', 'Freight rates': 'Transport', 'Freight futures': 'Transport', 'Air cargo': 'Transport' };
 const FIXED = { Digitraffic: 'Live in your browser', 'Map shapes': 'Does not change', 'Sea routes': 'Does not change', 'World trade': 'Once a year', 'Investment banking': 'After each annual report' };
 const logged = (k) => LOGGED[k] || (/^(UK|India) /.test(k) ? k.split(' ')[0] : k);

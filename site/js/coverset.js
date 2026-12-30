@@ -252,8 +252,22 @@ export const COVERSET = {
     gas: { title: ['Gas from home, ', 'gas by ship'], scene: 'harbor', seed: 134, sub: 'What India produces, what it buys, and from whom.' },
   },
   'in-liquidity': { _: { title: ['Money at the ', 'Reserve Bank'], scene: 'reservoir', seed: 79, sub: 'Cash parked by banks, what adds to it or drains it, reserves and the rupee.' } },
+  'jp-economy': {
+    growth: { title: ['How fast Japan ', 'grows'], scene: 'skyline', seed: 182, sub: 'Real GDP, output a person, and the spending and investment behind it.' },
+    industries: { title: ['What Japan ', 'makes and does'], scene: 'industries', seed: 183, sub: 'Every industry\'s share of the economy, how it has grown and how the mix has shifted.' },
+    factories: { title: ['Factories ', 'and the wider world'], scene: 'factory', seed: 184, sub: 'Output, what managers say, and what is sold abroad and bought in.' },
+    labour: { title: ['Who is working ', 'in Japan'], scene: 'commute', seed: 185, sub: 'Few people without work, many jobs open, and whether pay keeps up with prices.' },
+    inflation: { title: ['When prices ', 'began to move'], scene: 'groceries', seed: 186, sub: 'Consumer prices, food, rice, energy, services, and what firms pay.' },
+    energy: { title: ['Power after ', 'Fukushima'], scene: 'windsolar', seed: 187, sub: 'Gas, coal, nuclear and sun, and what households pay.' },
+    housing: { title: ['Homes, building ', 'and debt'], scene: 'framing', seed: 188, sub: 'Home prices since the boom of the 1980s, homes started, and the cost of borrowing.' },
+    autos: { title: ['The country\'s ', 'largest factory industry'], scene: 'cars', seed: 189, sub: 'What vehicle makers add, how they feel, and the cars on the road.' },
+    consumer: { title: ['How Japanese households ', 'are doing'], scene: 'market', seed: 190, sub: 'Spending, shops, confidence, savings, and where the money goes.' },
+    business: { title: ['What companies ', 'build and plan'], scene: 'blueprint', seed: 191, sub: 'Investment, machinery orders, the Tankan survey and bankruptcies.' },
+    travel: { title: ['Who comes ', 'to Japan'], scene: 'terraces', seed: 192, sub: 'Entries from abroad, trips by Japanese people, and nights in hotels and inns.' },
+  },
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
   'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-liquidity': 'UK · Liquidity',
   'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States', 'de-fiscal': 'Germany · Public finances and debt', 'de-external': 'Germany · Balance of payments and trade', 'de-rates': 'Germany · Rates and credit', 'de-liquidity': 'Germany · Liquidity', 'de-banking': 'Germany · Banking', 'de-energyflows': 'Germany · Energy flows', 'de-oilgas': 'Germany · Oil and gas', 'de-power': 'Germany · Power and utilities',
+  'jp-economy': 'Japan · Economy',
   'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-energyflows': 'India · Energy flows', 'in-oilgas': 'India · Oil and gas', 'in-liquidity': 'India · Liquidity' };
