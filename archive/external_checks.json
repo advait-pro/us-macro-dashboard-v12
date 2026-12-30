@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-30T03:51+00:00",
+"generated": "2026-12-30T04:18+00:00",
 "counts": {
 "checked": 587,
 "independent": 268,
@@ -2530,9 +2530,9 @@
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1075,
+"ours": 0.1076,
 "theirs": 0,
-"gap": 0.1075,
+"gap": 0.1076,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
@@ -2553,7 +2553,7 @@
 "status": "ok",
 "asof": "2026-09-29",
 "unit": "points",
-"note": "FRED has data to 2026-12-28"
+"note": "FRED has data to 2026-12-29"
 },
 {
 "area": "Global markets",
@@ -2567,7 +2567,7 @@
 "status": "ok",
 "asof": "2026-06-30",
 "unit": "points",
-"note": "FRED has data to 2026-12-28"
+"note": "FRED has data to 2026-12-29"
 },
 {
 "area": "Global markets",
@@ -2581,14 +2581,14 @@
 "status": "ok",
 "asof": "2025-12-29",
 "unit": "points",
-"note": "FRED has data to 2026-12-28"
+"note": "FRED has data to 2026-12-29"
 },
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 3 months change",
-"ours": 66752.8021,
+"ours": 66753.2078,
 "theirs": 66753.72,
-"gap": -0.9179,
+"gap": -0.5122,
 "tol": 133.5074,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2600,9 +2600,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 6 months change",
-"ours": 70478.8628,
+"ours": 70472.0065,
 "theirs": 70474.96,
-"gap": 3.9028,
+"gap": -2.9535,
 "tol": 140.9499,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2614,9 +2614,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 12 months change",
-"ours": 50338.7206,
+"ours": 50340.4723,
 "theirs": 50339.48,
-"gap": -0.7594,
+"gap": 0.9923,
 "tol": 100.679,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -3384,9 +3384,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.081,
+"ours": 58.0779,
 "theirs": 57.89,
-"gap": 0.191,
+"gap": 0.1879,
 "tol": 6.9468,
 "source": "EIA spot price",
 "level": 1,
@@ -3398,9 +3398,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 61.9409,
+"ours": 61.9403,
 "theirs": 63.1,
-"gap": -1.1591,
+"gap": -1.1597,
 "tol": 7.572,
 "source": "EIA spot price",
 "level": 1,
