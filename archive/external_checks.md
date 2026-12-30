@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-30T22:00+00:00 UTC. 661 numbers compared: 303 with an independent source, 275 with the publisher's own figure, 83 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-30T22:19+00:00 UTC. 686 numbers compared: 320 with an independent source, 280 with the publisher's own figure, 86 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -267,7 +267,7 @@ None.
 | India sector mix | Market value of all listed companies, since 2018 | 4.3875 | 4.3401 | $T | 2023 | World Bank (World Federation of Exchanges) | 1 | ok |
 | India sector mix | Market value of all listed companies, before 2018 | 1.5177 | 1.7452 | $T | 2015 | World Bank (World Federation of Exchanges) | 1 | ok |
 | Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.2958 | 100.0 | % of Fed rate | BRL 2025-12-30 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1083 | 0 | % | 2026-12-30 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
+| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1072 | 0 | % | 2026-12-30 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7651.2628 | 7651.54 | points | 2026-09-30 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7483.352 | 7483.23 | points | 2026-07-01 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6896.2845 | 6896.24 | points | 2025-12-30 | SP500 via FRED (index owner) | 2 | ok |
@@ -461,6 +461,31 @@ None.
 | UK | House prices, change on a year | 2.2434 | 2.1696 | pts | 2025-11-01 | recomputed from the UK House Price Index | 3 | ok |
 | Front page | GDP of Japan, $bn | 4207.63 | 4190.0082 | $bn | 2024 | World Bank | 1 | ok |
 | Front page | GDP of the United States, $bn | 30861.3 | 30769.7 | $bn | 2025 | World Bank | 1 | ok |
+| UK | Electricity from all sources: four quarters added up | 293.5622 | 293.5618 | TWh | 2025-01-01 | DESNZ, Digest of UK Energy Statistics 5.6 | 1 | ok |
+| UK | Electricity from wind: four quarters added up | 64.924 | 64.9243 | TWh | 2021-01-01 | DESNZ, Digest of UK Energy Statistics 5.6 | 1 | ok |
+| UK | Electricity from gas: four quarters added up | 131.4897 | 131.4898 | TWh | 2018-01-01 | DESNZ, Digest of UK Energy Statistics 5.6 | 1 | ok |
+| UK | Electricity from nuclear: four quarters added up | 40.596 | 40.5961 | TWh | 2023-01-01 | DESNZ, Digest of UK Energy Statistics 5.6 | 1 | ok |
+| UK | Electricity from the sun: four quarters added up | 12.4181 | 12.4181 | TWh | 2019-01-01 | DESNZ, Digest of UK Energy Statistics 5.6 | 1 | ok |
+| UK | Electricity made: the sources added up | 350.8687 | 350.867 | TWh | 1996-01-01 | DESNZ, its own total | 1 | ok |
+| UK | Solar panels: the monthly table in December | 22.1487 | 21.915 | GW | 2025-01-01 | DESNZ, Digest of UK Energy Statistics 6.2 | 1 | ok |
+| UK | Solar panels: the sizes added up | 19.515 | 19.5296 | GW | 2024-12-01 | DESNZ, its own total | 1 | ok |
+| UK | Power bought from abroad: four quarters added up | 15.5064 | 15.506 | TWh | 2022-01-01 | DESNZ, Digest of UK Energy Statistics 5.13 | 1 | ok |
+| UK | Power sold abroad: four quarters added up | 2.2248 | 2.225 | TWh | 2018-01-01 | DESNZ, Digest of UK Energy Statistics 5.13 | 1 | ok |
+| UK | Power bought from abroad: the neighbours added up | 7.143 | 7.144 | TWh | 2010-01-01 | DESNZ, its own total | 1 | ok |
+| UK | Power sold abroad: the neighbours added up | 1.271 | 1.272 | TWh | 2008-01-01 | DESNZ, its own total | 1 | ok |
+| UK | Power used by homes: twelve months of sales | 92.813 | 96.1888 | TWh | 2025-01-01 | DESNZ, Digest of UK Energy Statistics 5.2 | 1 | ok |
+| UK | Power used by industry: the industries added up | 84.5089 | 84.5087 | TWh | 2021-01-01 | DESNZ, its own total | 1 | ok |
+| UK | Power used, Great Britain: the regions added up | 248.385 | 250.883 | TWh | 2025 | DESNZ, its own total | 1 | ok |
+| UK | Power stations on the map, added up | 85.0997 | 85.0995 | GW | May 2026 | DESNZ, its own total (5.11) | 1 | ok |
+| UK | Wind farms at sea on the map, added up | 16.8849 | 16.6496 | GW | May 2026 | DESNZ, Digest of UK Energy Statistics 6.2, end of the year before | 1 | ok |
+| UK | A year's electricity bill for 3,400 kWh | 1061.29 | 1061.14 | pounds | 2026 | pence a kWh for the same use, table 2.2.3 | 3 | ok |
+| UK | Electricity from wind | 82.767 | 82.15 | TWh | 2023-01-01 | Ember and the Energy Institute, via Our World in Data | 2 | ok |
+| UK | Electricity from gas | 93.1914 | 90.91 | TWh | 2025-01-01 | Ember and the Energy Institute, via Our World in Data | 2 | ok |
+| UK | Electricity from nuclear | 35.8508 | 36.38 | TWh | 2025-01-01 | Ember and the Energy Institute, via Our World in Data | 2 | ok |
+| UK | Electricity from the sun | 14.892 | 13.88 | TWh | 2023-01-01 | Ember and the Energy Institute, via Our World in Data | 2 | ok |
+| UK | Power bought from abroad, less sold | -5.31 | -4.3 | TWh | 2022-01-01 | Ember, via Our World in Data | 2 | ok |
+| UK | Price of power for German homes, in pence | 31.39 | 31.3757 | pence | 2026-01-01 | Eurostat's price in euros, at the half-year's average pound | 3 | ok |
+| UK | Price of power for German mid-sized firms, in pence | 15.11 | 15.1068 | pence | 2026-01-01 | Eurostat's price in euros, at the half-year's average pound | 3 | ok |
 | Germany | Real GDP, year over year | -3.2517 | -3.3 | % | 2020-07-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Household spending, year over year | 11.0487 | 11.0 | % | 2022-01-01 | Eurostat, its own published growth rate | 2 | ok |
 | Germany | Investment, year over year | -2.5508 | -2.6 | % | 2021-10-01 | Eurostat, its own published growth rate | 2 | ok |
