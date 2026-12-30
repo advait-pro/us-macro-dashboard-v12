@@ -3342,6 +3342,179 @@
     }
    ],
    "sources": "FTSE 100 and FTSE 250: FTSE Russell, via Yahoo Finance, monthly averages without dividends, set to 100 in September 2021 here. Consumer prices: Office for National Statistics. Where companies make their sales is from FTSE Russell. The numbers of companies, takeovers and bidders are from press reports of 2026, and different people count them differently."
+  },
+  {
+   "kind": "case",
+   "id": "coal-last-day-2024",
+   "tab": "uk-energyflows",
+   "kicker": "UK · Energy flows",
+   "title": "Britain burned coal for power for 142 years. It gave it up in about eight",
+   "dek": "The world's first public coal power station opened in London in 1882. The last one in Britain closed at midnight on 30 September 2024, near Nottingham. It looks like the end of a long decline. It was really three sudden falls with long rests in between, and each had a different cause.",
+   "from": "1970-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "{v:COALSHARE@1970-01|pct0}",
+     "label": "of all the energy used in Britain in 1970 came from coal (calculated)"
+    },
+    {
+     "value": "{v:COALSHARE@2025-01|pct1}",
+     "label": "of it in 2025"
+    },
+    {
+     "value": "{pch:COALUSED@2012-01..2020-01|pct0a}",
+     "label": "fall in coal use from 2012 to 2020 alone"
+    },
+    {
+     "value": "{pch:ENERGYALL@1970-01..2025-01|pct0a}",
+     "label": "less energy used altogether in 2025 than in 1970"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A country made of coal",
+     "body": [
+      "In 1970 coal heated the houses, drove the works and made most of the electricity. Britain used {v:COALUSED@1970-01|num0} terawatt-hours of it, nearly half of all its energy. Whole valleys and counties had been built on top of it, for the purpose of getting it out.",
+      "If you had drawn a line from there to nothing you would have expected it to take a century, with some fuss. The fuss came. The line didn't look like that at all."
+     ]
+    },
+    {
+     "title": "The first fall: gas in the kitchen",
+     "body": [
+      "Gas from under the North Sea arrived in the late 1960s, and within ten years every home with a gas supply had been changed over to it. Trains had already given up coal. Households liked not having to carry it or sweep up after it. By 1980 coal use was down by {pch:COALUSED@1970-01..1980-01|pct0a}.",
+      "Then came the strike. For a year from March 1984 most of the miners stopped work to try to save the pits. Coal use dropped to {v:COALUSED@1984-01|num0} terawatt-hours and the power stations burned oil instead. The next year it was back at {v:COALUSED@1985-01|num0}. The strike was lost, and pits closed one after another. But the country went on burning coal. More of it came by ship."
+     ],
+     "chart": {
+      "title": "Three falls and two rests",
+      "from": "1970-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "COALUSED",
+        "name": "Coal, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "GASUSED",
+        "name": "Gas, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "1984-01",
+        "label": "Miners' strike"
+       },
+       {
+        "at": "1990-01",
+        "label": "Sell-off"
+       },
+       {
+        "at": "2013-01",
+        "label": "Carbon tax"
+       },
+       {
+        "at": "2024-01",
+        "label": "Last station closes"
+       }
+      ],
+      "caption": "Red falls in the 1970s, again in the 1990s and again after 2012. In between it wobbles and gets nowhere. Blue is what took its place the first two times, and not the third.",
+      "link": [
+       "#uk-energyflows",
+       "UK energy flows"
+      ]
+     }
+    },
+    {
+     "title": "The second fall: a dash for something cheaper",
+     "body": [
+      "In 1990 the electricity industry was sold. The new owners could build what they liked, and what they liked was gas. A gas station was cheap, went up in a couple of years and needed few people to run it. Coal use fell by {pch:COALUSED@1990-01..2000-01|pct0a} in ten years. Nobody had set out to do this for the climate, though the climate got the benefit.",
+      "Then it stopped. For twelve years nothing happened. In 2012 Britain burned {v:COALUSED@2012-01|num0} terawatt-hours of coal, a little more than in 2000. There were speeches about the climate in most of those years."
+     ]
+    },
+    {
+     "title": "The third fall: a tax",
+     "body": [
+      "In April 2013 the government put a tax on the carbon in fuel burned to make electricity, on top of the price of the European permits. It rose for two years. European rules on dirty air were closing the oldest stations at the same time.",
+      "The arithmetic of a power station is unkind. It runs when it can sell for more than its fuel costs. Once the tax had made gas the cheaper of the two, coal stations went from running nearly always to running on cold evenings, and then hardly at all. Coal use fell by {pch:COALUSED@2012-01..2020-01|pct0a} in eight years. In 2012 it had seemed that nothing could shift it."
+     ],
+     "quote": "A fuel can last for a century on habit and be gone in a few years on price.",
+     "chart": {
+      "title": "What filled the space",
+      "from": "2000-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "COALUSED",
+        "name": "Coal, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "BIOUSED",
+        "name": "Wood, waste and plants, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "WINDUSED",
+        "name": "Wind, sun and water, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2013-01",
+        "label": "Carbon tax"
+       },
+       {
+        "at": "2024-01",
+        "label": "Last station closes"
+       }
+      ],
+      "caption": "Green and blue rise, but by less than red falls. The rest of the gap was filled by using less. Power from wind counts here as the electricity it makes; coal counts as all its heat, most of which was wasted, so the lines aren't quite like for like.",
+      "link": [
+       "#uk-energyflows",
+       "UK energy flows"
+      ]
+     }
+    },
+    {
+     "title": "What it does not prove",
+     "body": [
+      "There are good reasons not to cheer too loudly. The biggest of the old coal stations now burns wood, most of it shipped from America, and whether that is clean is disputed. Some of what Britain used to make with coal it now buys from countries that make it with coal. The last blast furnace at Port Talbot went out on the same day as the last power station.",
+      "And the places that did the digging mostly paid for the first two falls. The third one, the quick one, was the easy one, because there were few miners left to lose their jobs. Other countries that would like to copy Britain still have theirs."
+     ]
+    },
+    {
+     "title": "Fast and slow",
+     "body": [
+      "Britain now uses {pch:ENERGYALL@1970-01..2025-01|pct0a} less energy than in 1970, and for each pound's worth of goods and services, after inflation, it uses {pch:ENERGYRATIO@1970-01..2025-01|pct0a} less. That change came slowly, a little every year, and nobody noticed. The change in coal came in lurches, and everybody did.",
+      "When people say that energy takes generations to change, they are thinking of averages. A power station isn't an average. By 2012 there were fewer than twenty left that ran on coal, each had an owner, and each owner could do a sum. Change the sum, and they all come to much the same answer at much the same time."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Most of the third fall was the tax",
+     "body": "The author compares British power stations with a mixture of other European countries that had no such tax. Emissions were 20 to 26% lower a year from 2013 to 2017 than they would have been. Most of that is put down to the carbon tax and the rest to other causes, such as rules on dirty air.",
+     "cite": "Leroutier (2022), *Carbon Pricing and Power Sector Decarbonization: Evidence from the UK*, Journal of Environmental Economics and Management."
+    },
+    {
+     "title": "When a pit closed, men and women were hit differently",
+     "body": "In places where a mine shut, more men found work in factories and services afterwards, and fewer women did. The men who had lost their jobs were competing for the ones that women had been doing.",
+     "cite": "Aragón, Rud and Toews (2018), *Resource Shocks, Employment, and Gender: Evidence from the Collapse of the UK Coal Industry*, Labour Economics."
+    },
+    {
+     "title": "Coal mattered less at the start than people think",
+     "body": "Britain dug more coal in the Industrial Revolution mostly because more people wanted it. By the authors' reckoning, owning the coal itself added very little to national income. Other historians disagree and put it at the centre of the story.",
+     "cite": "Clark and Jacks (2007), *Coal and the Industrial Revolution, 1700–1869*, European Review of Economic History."
+    }
+   ],
+   "sources": "Everything in figures is from the Department for Energy Security and Net Zero, Digest of UK Energy Statistics, turned into terawatt-hours. Coal includes coke and other fuels made from it, for homes and industry as well as power stations. Coal's share is calculated here. The dates of the first and last stations, the strike and the tax are from the public record."
   }
  ]
 }

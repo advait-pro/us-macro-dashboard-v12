@@ -3263,6 +3263,164 @@
     }
    ],
    "sources": "Who traded, who lost and who won: Securities and Exchange Board of India, study of August 2026 on the two years to March 2026, and its earlier study of the three years to March 2024. Individuals' losses are after costs and others' gains before them. What was paid for options: SEBI Bulletin, both exchanges added up here; the monthly tables begin in April 2025. India VIX: National Stock Exchange, via Yahoo Finance, monthly averages. The case against Jane Street is from court reports up to December 2026. The comparison of what firms gained with what individuals lost is a rough one made here, because the first is before costs and the second after."
+  },
+  {
+   "kind": "case",
+   "id": "capacity-is-not-energy",
+   "tab": "in-energyflows",
+   "kicker": "India · Energy flows",
+   "title": "Half of India's power capacity is clean. Coal has still added many times more energy than the sun and the wind",
+   "dek": "In July 2025 the government announced that half of the country's capacity to make electricity no longer ran on coal, oil or gas. It was five years early. In the same years India was using more coal than it ever had. Both are true, and the two numbers are measuring different things.",
+   "from": "2012-04",
+   "to": "2025-03",
+   "stats": [
+    {
+     "value": "{pch:RENEWUSE@2012-10..2024-10|spct0}",
+     "label": "growth in energy from sun, wind and other renewables, 2012-13 to 2024-25"
+    },
+    {
+     "value": "{pch:COALUSE@2012-10..2024-10|spct0}",
+     "label": "growth in energy from coal"
+    },
+    {
+     "value": "{v:COALPART@2024-10|pct0}",
+     "label": "of all India's energy came from coal in 2024-25, against {v:COALPART@2012-10|pct0} in 2012-13 (calculated)"
+    },
+    {
+     "value": "{pch:POWERHEAD@2012-10..2024-10|spct0}",
+     "label": "growth in electricity used per person"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A target, five years early",
+     "body": [
+      "India had promised the world that by 2030 half of its capacity to make electricity would come from sources that are not coal, oil or gas. It got there in the middle of 2025. Solar panels cover square miles of Rajasthan and Gujarat, and the price of the power they sell had fallen to among the lowest anywhere.",
+      "Energy from sun, wind and other new sources went up from {v:RENEWUSE@2012-10|num1} million tonnes of oil equivalent in 2012-13 to {v:RENEWUSE@2024-10|num1} million in 2024-25. That is more than four times as much in twelve years."
+     ]
+    },
+    {
+     "title": "The other number",
+     "body": [
+      "Over the same twelve years energy from coal went from {v:COALUSE@2012-10|num0} to {v:COALUSE@2024-10|num0}. In percentages that looks modest beside the first figure. In tonnes it is an increase of {d:COALUSE@2012-10..2024-10|num0}, against {d:RENEWUSE@2012-10..2024-10|num0} for the sun and the wind.",
+      "So coal's share of all India's energy didn't fall. It went up, from {v:COALPART@2012-10|pct0} to {v:COALPART@2024-10|pct0}. Something that quadruples from very little is easily outrun by something large that only grows by two-thirds."
+     ],
+     "quote": "Four times a little is still less than two-thirds of a lot.",
+     "chart": {
+      "title": "Fast growth and large growth",
+      "from": "2012-04",
+      "to": "2025-03",
+      "series": [
+       {
+        "id": "COALUSE",
+        "name": "Coal, million tonnes of oil equivalent",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "OILUSE",
+        "name": "Oil",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "RENEWUSE",
+        "name": "Sun, wind and other renewables",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Green has grown fastest, and you have to look for it. The figures count sun and wind as the electricity they make and coal as all its heat, which makes green look smaller than its real use, but nowhere near enough to change the picture.",
+      "link": [
+       "#in-energyflows",
+       "India energy flows"
+      ]
+     }
+    },
+    {
+     "title": "Why half isn't half",
+     "body": [
+      "Capacity is what a machine could make if it ran flat out. A solar panel does that around noon on a clear day. It does nothing at night. A coal station can go day and night until it needs mending. Give each the same capacity and over a year the coal station will make about three times as much.",
+      "So half the capacity makes far less than half the electricity. By the government's own count, renewables with the big dams included made a little over a fifth of India's electricity in the year to early 2025. It is like owning ten umbrellas and ten coats. You have equal numbers, but what you wear depends on the weather."
+     ]
+    },
+    {
+     "title": "Why the coal keeps coming",
+     "body": [
+      "The easy reading is that India isn't trying. Look at the other line, though. Electricity used per person rose from {v:POWERHEAD@2012-10|num0} units a year to {v:POWERHEAD@2024-10|num0}. In those years nearly every village was joined to the grid, and tens of millions of families bought their first fridge or fan.",
+      "That is the best thing in these figures. It also means that new clean power didn't have to replace old dirty power, as it does in Europe. It had to keep up with people who were having some for the first time. And most of them want it in the evening, when the sun has gone in."
+     ],
+     "chart": {
+      "title": "More for each person",
+      "from": "2012-04",
+      "to": "2025-03",
+      "series": [
+       {
+        "id": "POWERHEAD",
+        "name": "Electricity used per person, units (kWh) a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "COALPART",
+        "name": "Coal, share of all energy (calculated)",
+        "fmt": "pct0",
+        "color": "var(--color-bad)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Blue climbs by nearly three-quarters. Red wobbles and ends a little higher than it began. New demand has been large enough for both coal and sun.",
+      "link": [
+       "#in-energyflows",
+       "India energy flows"
+      ]
+     }
+    },
+    {
+     "title": "Made at home",
+     "body": [
+      "There is another reason, and it is written on the import bills. India buys {v:OILBOUGHT@2024-10|pct0} of its crude oil from abroad, the most in these figures. Of its coal it buys {v:COALBOUGHT@2024-10|pct0}, less than the {max:COALBOUGHT@2012-10..2024-10|pct0} of a few years ago, because it digs more itself. Coal is dirty, but it is there, it is paid for in rupees, and several states and a great many jobs depend on it.",
+      "The case the other way is also made in India, and by people who breathe the air. Coal smoke shortens lives now, not in 2070. Batteries have got much cheaper, and with enough of them the evening stops being the coal station's hour."
+     ]
+    },
+    {
+     "title": "Which number to watch",
+     "body": [
+      "The hopeful view is that this is what the middle of the change looks like. Clean sources first grow fast and don't matter, then take all of the new demand, and only then begin to eat into the old. India is somewhere between the first and the second. In a year when demand grows slowly and a lot of sun is added, coal could already slip back, as it did in the pandemic.",
+      "So leave the capacity figures to the ministers. Watch how much coal is burned in a year, and whether the growth in clean electricity is larger than the growth in all electricity. On the day it is, year after year, the coal line turns, and it won't matter who got to a half first."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "The first fridge counts for more than the tenth lamp",
+     "body": "As poor families cross a certain income they buy their first appliances, nearly all at about the same stage. The authors think that forecasts miss this, and that energy use in poorer countries will grow by more than expected.",
+     "cite": "Wolfram, Shelef and Gertler (2012), *How Will Energy Demand Develop in the Developing World?*, Journal of Economic Perspectives."
+    },
+    {
+     "title": "When power is treated as a right, it runs short",
+     "body": "Where bills go unpaid and theft is let pass, a power company loses money on each unit it sells. So it sells fewer hours. The authors, with much of their evidence from India, argue that this is why supply is patchy even for people who would gladly pay.",
+     "cite": "Burgess, Greenstone, Ryan and Sudarshan (2020), *The Consequences of Treating Electricity as a Right*, Journal of Economic Perspectives."
+    },
+    {
+     "title": "Solar is dearer when the buyer might not pay",
+     "body": "Looking at all of India's solar auctions, the author finds that the risk of a state not paying adds about 10% to the price and leads to less being built. When the central government stands in the middle, the extra cost goes away.",
+     "cite": "Ryan (2026), *Holding Up Green Energy: Counterparty Risk in the Indian Solar Power Market*, Econometrica."
+    }
+   ],
+   "sources": "Everything in the charts is from the statistics ministry's Energy Statistics, by financial year from April to March. Energy is in million tonnes of oil equivalent. Shares are calculated here. The capacity figure is the government's, for the end of June 2025, and counts big dams and nuclear power as well as sun and wind. The share of electricity from renewables is the government's for April 2024 to February 2025, as reported in the Indian press."
   }
  ]
 }

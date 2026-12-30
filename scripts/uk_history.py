@@ -225,6 +225,13 @@ def build(offline=False):
     for who, (sid, name) in SENDERS.items():  # a month in which a country sent nothing is not in the file: it counts as nought
         got = og['lng'][who]
         add(f'{sid}_Y', years([[d, got.get(d, 0) / 1000] for d in months]), f'Liquefied gas from {name}, by year', 'TWh a year', DES)
+    # fifty years of energy, by fuel and year, in terawatt-hours
+    fuel = C.read_json('uk_energy.json')['series']
+    for k, sid, title in (('COAL', 'COALUSED', 'Coal used in the UK'), ('GAS', 'GASUSED', 'Gas used in the UK'), ('ALL', 'ENERGYALL', 'All energy used in the UK'), ('NUC', 'NUCUSED', 'Nuclear power'), ('WIND', 'WINDUSED', 'Wind, sun and water power'), ('BIO', 'BIOUSED', 'Energy from wood, waste and plants')):
+        add(sid, [[d, v] for d, v in fuel[k] if v is not None], f'{title}, by year', 'TWh a year', DES)
+    add('ENERGYRATIO', [[d, v] for d, v in fuel['RATIO'] if v is not None], 'Energy used for each £1 million of GDP after inflation', 'tonnes of oil equivalent', DES)
+    every = dict(map(tuple, fuel['ALL']))
+    add('COALSHARE', [[d, round(v / every[d] * 100, 2)] for d, v in fuel['COAL'] if every.get(d)], 'Coal, share of all energy used in the UK (calculated)', '%', DES)
     C.write_json('uk_history.json', {'series': series, 'meta': meta, 'stats': {'MISSED': round((path[-1][1] / series['OPH'][-1][1] - 1) * 100, 2), 'OLDPACE': round((g - 1) * 100, 3), 'NEWPACE': round(((lambda y: sum(v for d, v in series['OPH'] if d[:4] == y) / 4)('2025') / (sum(v for d, v in series['OPH'] if d[:4] == '2007') / 4)) ** (1 / 18) * 100 - 100, 3)}})
     C.log('UK', 'uk_history.json', 'ok', f'{len(series)} series')
 

@@ -238,6 +238,21 @@ def build(offline=False):
     series['GFCFSH'], meta['GFCFSH'] = [[d, v] for d, v in S['GFCFSH']], {'t': 'All investment, share of GDP', 'u': '%', 's': MOSPI}
     for sid, t, u in (('RAIL', 'Freight carried by the railways, by financial year', 'million tonnes'), ('TOLL', 'Tolls collected on national highways, by financial year', '₹ billion')):
         series[sid], meta[sid] = [[d, v] for d, v in gov[sid]], {'t': t, 'u': u, 's': 'Ministry of Railways' if sid == 'RAIL' else 'Ministry of Road Transport and Highways'}
+    # energy by source, by financial year (April to March), dated at its middle
+    es = C.read_json('in_energy.json')
+    ES, mid = 'Ministry of Statistics, Energy Statistics', lambda y: f'{y[:4]}-10-01'  # noqa: E731
+    for sid, k, title in (('COALUSE', 'coal', 'Coal'), ('OILUSE', 'oil', 'Oil'), ('RENEWUSE', 'ren', 'Sun, wind and other renewables')):
+        series[sid] = [[mid(y), v[k]['supply']] for y, v in sorted(es['years'].items())]
+        meta[sid] = {'t': f'{title} used in India, by financial year', 'u': 'million tonnes of oil equivalent', 's': ES}
+    series['ENERGYUSE'] = [[mid(y), v['supply']] for y, v in sorted(es['printed'].items())]
+    meta['ENERGYUSE'] = {'t': 'All energy used in India, by financial year', 'u': 'million tonnes of oil equivalent', 's': ES}
+    every = dict(map(tuple, series['ENERGYUSE']))
+    for sid, k, title in (('COALPART', 'COALUSE', 'Coal'), ('RENEWPART', 'RENEWUSE', 'Sun, wind and other renewables')):
+        series[sid] = [[d, round(v / every[d] * 100, 2)] for d, v in series[k]]
+        meta[sid] = {'t': f'{title}, share of all energy used in India (calculated)', 'u': '%', 's': ES}
+    for sid, kind, k, title, u in (('POWERHEAD', 'head', 'Electricity', 'Electricity used per person', 'kWh a year'), ('COALBOUGHT', 'depend', 'Coal', 'Coal bought from abroad, share of all coal used', '%'), ('OILBOUGHT', 'depend', 'Crude Oil', 'Crude oil bought from abroad, share of all crude used', '%')):
+        series[sid] = [[mid(y), v] for y, v in sorted(es['indicators'][kind][k].items())]
+        meta[sid] = {'t': f'{title}, by financial year', 'u': u, 's': ES}
     C.write_json('in_history.json', {'series': series, 'meta': meta, 'stats': stats})
     C.log('India', 'in_history.json', 'ok', f'{len(series)} series')
 
