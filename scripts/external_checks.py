@@ -48,6 +48,8 @@ UNCOVERED = [
     ('Power and utilities', 'Owners grouped under a parent, and the share of the largest', 'the groups are assigned by this site from company names in EIA\'s files; EIA publishes no ranking by parent'),
     ('Power and utilities', 'Home price by county', 'an average of the utilities that serve a county, weighted by their customers in the state; nobody publishes prices by county. Prices by state are checked'),
     ('Power and utilities', 'Length of the high-voltage lines, by voltage and owner', 'measured on the public HIFLD map, whose own length field is in map units; no other open source lists lines one by one'),
+    ('Power and utilities', 'Data centers: number, ground covered, operators, and sums by state and county', 'counted from the one open map, made by volunteers; company lists are sold, not published. Electricity sold to businesses is checked'),
+    ('Power and utilities', 'Water and sewer bills in 29 cities, and their averages by region', 'copied by hand from the City of Phoenix\'s yearly comparison; checked when copied against the report\'s own totals and its water-only and sewer-only tables'),
     ('Power and utilities', 'Planned plants in the PJM area', 'added up from the only public list of planned plants; the auction figures in the case study are typed from PJM\'s own report'),
     ('Power and utilities', 'Miles of high-voltage line', 'measured on the public map, which has gaps; the industry\'s own count is not free'),
     ('Company values', 'Total by group, and price change weighted by size', 'added up by this site for its own groups; the share counts of the largest are checked'),
@@ -1424,6 +1426,17 @@ def power():
     NAMES = set('Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada Ohio Oklahoma Oregon Pennsylvania Tennessee Texas Utah Vermont Virginia Washington Wisconsin Wyoming'.split()) | {
         'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Rhode Island', 'South Carolina', 'South Dakota', 'West Virginia', 'District of Columbia'}
     yield prices
+
+    def business():   # 12-month sums by state added up, against the national series in another EIA report
+        d = (J('power-dc.json') or {}).get('sales')
+        if not d:
+            return
+        mer = {k[:7]: v for k, v in o['hist']['T07.06']['ESCCPUS']}
+        us = {m: sum(s['twh'][i] for s in d['states'].values()) for i, m in enumerate(d['months'])}
+        ks = sorted(mer)
+        full = {m: sum(mer[k] for k in ks[ks.index(m) - 11:ks.index(m) + 1]) / 1000 for m in us if m in ks}
+        series('Power and utilities', 'Electricity sold to businesses, states added up over 12 months', us, full, 'EIA Monthly Energy Review, Table 7.6', 2, 0.01, 'TWh', True)
+    yield business
 
     def story():   # the 12-month sums in the case study against the yearly survey of utilities: customers x average use a month
         h, y = J('history.json')['series'], str(o['util_year'])

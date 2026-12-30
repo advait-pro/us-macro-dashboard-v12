@@ -11,6 +11,9 @@ Sources (none needs a key)
   EIA-860, yearly: owners of jointly owned units.
   EIA-923, yearly: net generation by plant.
   EIA-861, yearly: utilities, the counties they serve, prices by state, outages by state.
+  EIA-861M, monthly: electricity sold to businesses, by state.
+  IM3 Data Center Atlas (Pacific Northwest National Laboratory, from OpenStreetMap; ODbL): data centers.
+  City of Phoenix: water and sewer bills in 29 cities, once a year.
   EIA Monthly Energy Review: generation by source, sales and prices, month by month.
   HIFLD (US government) transmission lines, last edited 2023. Census Bureau county outlines.
 """
@@ -465,6 +468,82 @@ def build(fred=fred_csv):
     return out, mp, areas
 
 
+# ---------------------------------------------------------------- data centers
+ATLAS = 'https://immm-sfa.github.io/datacenter-atlas/im3_datacenter_centroids.geojson'
+SALES = B + '/eia861m/xls/sales_revenue.xlsx'
+# the map writes some companies in several ways, and leaves the operator blank where only the name of the site shows it
+DC_OPS = [(r'amazon|\baws\b', 'Amazon'), (r'google', 'Google'), (r'microsoft', 'Microsoft'), (r'\bmeta\b|facebook', 'Meta'), (r'quality technology|\bqts\b', 'QTS'), (r'digital realty', 'Digital Realty'),
+          (r'equinix', 'Equinix'), (r'\bstack infra', 'Stack Infrastructure'), (r'^vantage', 'Vantage'), (r'^aligned', 'Aligned'), (r'century ?link|lumen', 'Lumen'), (r'^stream\b', 'Stream'), (r'^h5\b', 'H5 Data Centers'),
+          (r'cyrusone', 'CyrusOne'), (r'flexential', 'Flexential'), (r'coresite', 'CoreSite'), (r'^apple\b', 'Apple'), (r'verizon', 'Verizon'), (r'^ntt\b', 'NTT'), (r'cloudhq', 'CloudHQ'), (r'edgeconnex', 'EdgeConneX'), (r'iron mountain', 'Iron Mountain'), (r'^xai\b', 'xAI'), (r'^ovh', 'OVHcloud')]
+
+
+def dc_op(op, name):
+    for s in (op, name):
+        for pat, n in DC_OPS:
+            if s and re.search(pat, s, re.I):
+                return n
+    return re.sub(r',? (Inc\.?|LLC|Incorporated)$', '', op.split(';')[0]).strip() if op else ''
+
+
+def dc_sites():
+    """Data centers on the public map: {'ops': [...], 'rows': [[x, y, operator or -1, name, county, state, thousand sq ft, kind]]}.
+    kind 'b' a building (its ground area), 'c' a campus with no building drawn yet (its land area), 'p' a point with no size."""
+    import oilgas_geo as G
+    raw = json.loads(http_get(ATLAS, timeout=90))['features']
+    rows = []
+    for f in raw:
+        a, xy = f['properties'], G.project(*f['geometry']['coordinates'][:2])
+        if not xy:
+            continue
+        op, name = dc_op(a.get('operator'), a.get('name')), a.get('name') or ''
+        rows.append([round(xy[0], 2), round(xy[1], 2), op, name, a.get('county') or '', a.get('state_abb') or '', round(a['sqft'] / 1000) if a.get('sqft') else None, a['type'][0]])
+    if len(rows) < 1200:
+        raise RuntimeError(f'only {len(rows)} data centers')
+    ops = sorted({r[2] for r in rows if r[2]})
+    at = {o: i for i, o in enumerate(ops)}
+    rows.sort(key=lambda r: -(r[6] or 0))
+    return {'n': len(raw), 'ops': ops, 'rows': [[*r[:2], at.get(r[2], -1), *r[3:]] for r in rows]}
+
+
+def business_sales():
+    """Electricity sold to businesses, 12-month sums in TWh by state, and the latest 12-month average price."""
+    ws = book(http_get(SALES, timeout=120))['Monthly-States']
+    m = collections.defaultdict(dict)
+    for r in ws.iter_rows(values_only=True, min_row=4):
+        if isinstance(r[0], int) and r[0] >= 2018 and isinstance(r[9], (int, float)):
+            m[r[2]][(r[0], r[1])] = (r[9], r[8])
+    months = sorted(max(m.values(), key=len))
+    keep = [i for i in range(11, len(months)) if months[i] >= (2019, 12)]
+    out = {}
+    for s, v in m.items():
+        if len(v) != len(months):
+            continue
+        w = [v[k] for k in months]
+        e = w[-12:]
+        out[s] = {'twh': [round(sum(x[0] for x in w[i - 11:i + 1]) / 1e6, 3) for i in keep], 'price': round(sum(x[1] for x in e) / sum(x[0] for x in e) * 100, 2)}
+    if len(out) != 51:
+        raise RuntimeError(f'{len(out)} states')
+    return {'months': [f'{y}-{q:02d}' for y, q in (months[i] for i in keep)], 'states': out}
+
+
+# ---------------------------------------------------------------- water
+# Read by hand from Table 5 of the City of Phoenix's yearly comparison, which has no data file. Dollars a month for water and for
+# sewer at each city's own rates, for one pattern of use: a Phoenix home that takes 182 hundred cubic feet a year.
+WATER = {'asof': '2026-04', 'src': 'https://www.phoenix.gov/content/dam/phoenix/financesite/documents/investor-info/WATER-AND-WASTEWATER-UTILITY-BILL-COMPARISON-2026.pdf', 'cities': [
+    ('Albuquerque', 'NM', 35.08, -106.65, 43.79, 17.88), ('Austin', 'TX', 30.27, -97.74, 135.38, 88.62), ('Charlotte', 'NC', 35.23, -80.84, 77.83, 96.63), ('Chandler', 'AZ', 33.31, -111.84, 34.10, 31.80),
+    ('Chicago', 'IL', 41.88, -87.63, 55.37, 47.75), ('Columbus', 'OH', 39.96, -83.00, 84.83, 86.44), ('Dallas', 'TX', 32.78, -96.80, 57.01, 46.01), ('Detroit', 'MI', 42.33, -83.05, 70.31, 63.53),
+    ('El Paso', 'TX', 31.76, -106.49, 76.07, 39.03), ('Fort Worth', 'TX', 32.76, -97.33, 66.76, 46.21), ('Glendale', 'AZ', 33.54, -112.19, 58.67, 42.30), ('Houston', 'TX', 29.76, -95.37, 134.27, 126.40),
+    ('Indianapolis', 'IN', 39.77, -86.16, 63.49, 74.57), ('Jacksonville', 'FL', 30.33, -81.66, 48.84, 67.60), ('Los Angeles', 'CA', 34.05, -118.24, 189.83, 80.02), ('Memphis', 'TN', 35.15, -90.05, 36.29, 40.05),
+    ('Mesa', 'AZ', 33.42, -111.83, 72.24, 31.15), ('New York', 'NY', 40.71, -74.01, 76.59, 105.01), ('Oklahoma City', 'OK', 35.47, -97.52, 91.25, 50.90), ('Peoria', 'AZ', 33.58, -112.24, 63.27, 25.71),
+    ('Philadelphia', 'PA', 39.95, -75.17, 119.04, 67.57), ('Phoenix', 'AZ', 33.45, -112.07, 66.65, 26.65), ('San Antonio', 'TX', 29.42, -98.49, 76.79, 27.91), ('San Diego', 'CA', 32.72, -117.16, 170.11, 61.62),
+    ('San Francisco', 'CA', 37.77, -122.42, 205.33, 226.09), ('San Jose', 'CA', 37.34, -121.89, 194.57, 50.42), ('Scottsdale', 'AZ', 33.49, -111.92, 46.86, 27.09), ('Tempe', 'AZ', 33.43, -111.94, 61.32, 25.97), ('Tucson', 'AZ', 32.22, -110.97, 100.74, 52.02)]}
+
+
+def water():
+    import oilgas_geo as G
+    return {'asof': WATER['asof'], 'src': WATER['src'], 'cities': [[n, s, *(round(v, 1) for v in G.project(lon, lat)), w, d] for n, s, lat, lon, w, d in WATER['cities']]}
+
+
 def run(offline=False, fred=fred_csv):
     prev = C.read_json('power.json') or {}
     if offline or time.time() - prev.get('built_ts', 0) < 20 * 3600:
@@ -479,6 +558,16 @@ def run(offline=False, fred=fred_csv):
             C.write_json('power-lines.json', {'ts': int(time.time()), **lines()})
     except Exception as e:
         log('Power', 'transmission lines', 'STALE', f'{type(e).__name__}: {e}')
+    d = C.read_json('power-dc.json') or {}
+    for key, get, days in (('sites', dc_sites, 30), ('sales', business_sales, 0)):   # the map of data centers changes a few times a year
+        try:
+            if time.time() - (d.get(key) or {}).get('ts', 0) > days * 86400:
+                d[key] = {'ts': int(time.time()), **get()}
+        except Exception as e:
+            log('Power', f'data centers: {key}', 'STALE', f'{type(e).__name__}: {e}')
+    if d:
+        C.write_json('power-dc.json', d)
+    o['water'] = water()
     o['built_ts'] = int(time.time())
     C.write_json('power.json', o)
     C.write_json('power-map.json', m)

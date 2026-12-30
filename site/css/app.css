@@ -905,6 +905,9 @@ div:has(> .panels) + .note { margin-top: var(--space-md); }
 /* power and utilities */
 .pw-dots circle { fill: var(--c); fill-opacity: .7; stroke: var(--color-paper-2); stroke-width: .5; vector-effect: non-scaling-stroke; cursor: pointer; }
 .pw-dots circle.hollow { fill-opacity: .08; stroke: var(--c); stroke-width: 1.3; }
+.pw-dots.pw-city circle { fill-opacity: 1; stroke: var(--color-ink); stroke-width: .7; }
+.pw-names text { font-size: calc(11px * var(--k, 1)); fill: var(--color-ink); pointer-events: none; }
+@media (max-width: 40rem) { .pw-names { display: none; } }
 .pw-dots circle:hover, .pw-dots circle.picked { stroke: var(--color-ink); stroke-width: 2; }
 .pw-line { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; pointer-events: none; }
 .pw-own { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 3px; }
