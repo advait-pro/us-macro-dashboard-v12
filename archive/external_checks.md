@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-30T14:11+00:00 UTC. 599 numbers compared: 279 with an independent source, 242 with the publisher's own figure, 78 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-30T14:25+00:00 UTC. 621 numbers compared: 279 with an independent source, 264 with the publisher's own figure, 78 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -23,6 +23,10 @@ None.
 - Transport: Tanker and dry bulk futures prices. calculated from the holdings of two funds; the exchanges' own prices are licensed. The Gulf to China price is read against the Shanghai Shipping Exchange spot rate shown beside it
 - Rates: Today's curve between the quoted maturities. an intraday estimate, replaced each evening by the Treasury's official figures
 - Liquidity: Net liquidity (Fed assets less Treasury cash and reverse repo). a market convention; no agency publishes it. The three inputs are Fed and Treasury figures as published
+- Power and utilities: Owners grouped under a parent, and the share of the largest. the groups are assigned by this site from company names in EIA's files; EIA publishes no ranking by parent
+- Power and utilities: Home price by county. an average of the utilities that serve a county, weighted by their customers in the state; nobody publishes prices by county. Prices by state are checked
+- Power and utilities: Miles of high-voltage line. measured on the public map, which has gaps; the industry's own count is not free
+- Company values: Total by group, and price change weighted by size. added up by this site for its own groups; the share counts of the largest are checked
 - Oil and gas: Regional groupings of trade partners. the groups are defined by this site; country figures add up to the EIA total, which is checked
 - Oil and gas: Pennsylvania well totals. the state publishes wells, not a statewide unconventional total by month
 - Banking: Incremental loan-to-deposit ratio. defined by this site; its loan and deposit inputs are checked
@@ -251,8 +255,8 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.2954 | 100.0 | % of Fed rate | BRL 2025-12-30 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1068 | 0 | % | 2026-12-29 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.2933 | 100.0 | % of Fed rate | BRL 2025-12-30 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1093 | 0 | % | 2026-12-29 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7671.0936 | 7670.84 | points | 2026-09-29 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7499.1378 | 7499.36 | points | 2026-06-30 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6905.8472 | 6905.74 | points | 2025-12-29 | SP500 via FRED (index owner) | 2 | ok |
@@ -313,10 +317,10 @@ None.
 | Global markets | Uber: market value against its reported public float | 120.2 | 187.6 | $bn | 2026-12-29 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 111.0 | 187.4 | $bn | 2026-12-29 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 75.0 | 145.3 | $bn | 2026-12-29 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 57.9507 | 57.79 | $ | 2025-12-30 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 61.9221 | 62.3 | $ | 2025-12-30 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 57.9493 | 57.79 | $ | 2025-12-30 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 61.9186 | 62.3 | $ | 2025-12-30 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 6016.9972 | 5814.8569 | $/tonne | 2025-12-30 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 6017.1887 | 5814.8569 | $/tonne | 2025-12-30 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
@@ -346,6 +350,28 @@ None.
 | Energy | WTI futures curve: nearest contract | 83.98 | 87.59 | $ | 2026-11-20 | EIA spot price | 1 | ok |
 | Energy | Brent futures curve: nearest contract | 90.75 | 101.36 | $ | 2026-12-08 | EIA spot price | 1 | ok |
 | Energy | Henry Hub gas futures curve: nearest contract | 3.584 | 2.54 | $ | 2026-12-04 | EIA spot price | 1 | ok |
+| Power and utilities | Output of every plant added up | 4412.549 | 4425.0285 | TWh | 2025 | EIA Monthly Energy Review, Table 7.2a | 2 | ok |
+| Power and utilities | Electricity by source adds up to the total | 331110.708 | 331636.668 | GWh | 2025-11 | EIA, published total | 2 | ok |
+| Power and utilities | Plant load factor, coal | 48.9 | 48.8 | % | 2025 | EIA Electric Power Monthly, Table 6.07 | 2 | ok |
+| Power and utilities | Plant load factor, hydro | 34.0 | 34.4 | % | 2025 | EIA Electric Power Monthly, Table 6.07 | 2 | ok |
+| Power and utilities | Plant load factor, nuclear | 92.0 | 91.1 | % | 2025 | EIA Electric Power Monthly, Table 6.07 | 2 | ok |
+| Power and utilities | Plant load factor, solar | 22.1 | 24.0 | % | 2025 | EIA Electric Power Monthly, Table 6.07 | 2 | ok |
+| Power and utilities | Plant load factor, wind | 33.7 | 33.8 | % | 2025 | EIA Electric Power Monthly, Table 6.07 | 2 | ok |
+| Power and utilities | Average home price of electricity | 17.23 | 17.3317 | cents | 2025 | EIA Monthly Energy Review, average of the months | 2 | ok |
+| Power and utilities | Home customers, states added up | 144.8009 | 144.8009 | million | 2025 | EIA-861, its own total | 2 | ok |
+| Power and utilities | Customers of every kind of utility added up | 165.7298 | 165.488 | million | 2025 | EIA-861, all customers | 2 | ok |
+| Company values | Shares counted: NextEra Energy | 2097.306 | 2097.307 | million | 2026-09-30 | the heatmap's own reading of the SEC data service | 2 | ok |
+| Company values | Shares counted: JPMorgan Chase | 2655.6095 | 2655.6095 | million | 2026-09-30 | the heatmap's own reading of the SEC data service | 2 | ok |
+| Company values | Shares counted: Bank of America | 6900.209 | 6900.209 | million | 2026-09-30 | the heatmap's own reading of the SEC data service | 2 | ok |
+| Company values | Shares counted: Morgan Stanley | 1563.0439 | 1563.0439 | million | 2026-09-30 | the heatmap's own reading of the SEC data service | 2 | ok |
+| Company values | Shares counted: Wells Fargo | 3001.8503 | 3001.8503 | million | 2026-09-30 | the heatmap's own reading of the SEC data service | 2 | ok |
+| Company values | Shares counted: Goldman Sachs | 288.4346 | 288.4346 | million | 2026-09-30 | the heatmap's own reading of the SEC data service | 2 | ok |
+| Company values | Shares counted: American Express | 670.552 | 670.552 | million | 2026-09-30 | the heatmap's own reading of the SEC data service | 2 | ok |
+| Company values | Shares counted: Citigroup | 1655.2045 | 1655.2045 | million | 2026-09-30 | the heatmap's own reading of the SEC data service | 2 | ok |
+| Company values | Shares counted: Charles Schwab | 1726.0077 | 1726.0077 | million | 2026-09-30 | the heatmap's own reading of the SEC data service | 2 | ok |
+| Company values | Shares counted: ExxonMobil | 4079.2224 | 4111.912 | million | 2026-09-30 | the heatmap's own reading of the SEC data service | 2 | ok |
+| Company values | Shares counted: Chevron | 1965.4217 | 1965.4217 | million | 2026-09-30 | the heatmap's own reading of the SEC data service | 2 | ok |
+| Company values | Shares counted: ConocoPhillips | 1182.3351 | 1182.3351 | million | 2026-09-30 | the heatmap's own reading of the SEC data service | 2 | ok |
 | Global trade | US crude imports | 7066.5216 | 6491.0 | thousand b/d | 2023 | EIA | 1 | ok |
 | Global trade | US crude exports | 2984.6719 | 3204.5833 | thousand b/d | 2020 | EIA | 1 | ok |
 | Global trade | US crude imports from Canada | 2880.5896 | 3169.0833 | thousand b/d | 2015 | EIA | 1 | ok |
