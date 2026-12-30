@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-30T00:00+00:00",
+"generated": "2026-12-30T01:18+00:00",
 "counts": {
-"checked": 559,
+"checked": 562,
 "independent": 253,
 "published": 232,
-"recalculated": 74,
+"recalculated": 77,
 "review": 0,
-"not_run": 1
+"not_run": 0
 },
 "checks": [
 {
@@ -1898,6 +1898,48 @@
 "note": "Ours is read between two weekly surveys.; worst of 6 dates to 202609"
 },
 {
+"area": "Commodities",
+"name": "World corn left over at the end of the season",
+"ours": 314965,
+"theirs": 314965.0,
+"gap": 0.0,
+"tol": 629.93,
+"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
+"level": 3,
+"status": "ok",
+"asof": "2019",
+"unit": "k tonnes",
+"note": "worst of 8 dates to 2026"
+},
+{
+"area": "Commodities",
+"name": "World wheat left over at the end of the season",
+"ours": 298612,
+"theirs": 298612.0,
+"gap": 0.0,
+"tol": 597.224,
+"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
+"level": 3,
+"status": "ok",
+"asof": "2019",
+"unit": "k tonnes",
+"note": "worst of 8 dates to 2026"
+},
+{
+"area": "Commodities",
+"name": "World soybeans left over at the end of the season",
+"ours": 95214,
+"theirs": 95214.0,
+"gap": 0.0,
+"tol": 190.428,
+"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
+"level": 3,
+"status": "ok",
+"asof": "2019",
+"unit": "k tonnes",
+"note": "worst of 8 dates to 2026"
+},
+{
 "area": "Global markets",
 "name": "Country risk: total premium less country premium is the mature market premium",
 "ours": 0,
@@ -2474,23 +2516,23 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.2624,
+"ours": 99.3433,
 "theirs": 100.0,
-"gap": -0.7376,
+"gap": -0.6567,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
 "status": "ok",
-"asof": "NOK 2026-09-29",
+"asof": "BRL 2025-12-29",
 "unit": "% of Fed rate",
-"note": "close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it; worst of 51 dates to ZAR 2026-09-29"
+"note": "close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it; worst of 51 dates to ZAR 2026-09-30"
 },
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1009,
+"ours": 0.1077,
 "theirs": 0,
-"gap": 0.1009,
+"gap": 0.1077,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
@@ -2544,42 +2586,42 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 3 months change",
-"ours": 65483.7357,
-"theirs": 65481.27,
-"gap": 2.4657,
-"tol": 130.9625,
+"ours": 66756.1217,
+"theirs": 66753.72,
+"gap": 2.4017,
+"tol": 133.5074,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
 "status": "ok",
-"asof": "2026-09-29",
+"asof": "2026-09-30",
 "unit": "points",
 "note": "FRED has data to 2026-12-29"
 },
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 6 months change",
-"ours": 70059.744,
-"theirs": 70062.32,
-"gap": -2.576,
-"tol": 140.1246,
+"ours": 70478.5532,
+"theirs": 70474.96,
+"gap": 3.5932,
+"tol": 140.9499,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
 "status": "ok",
-"asof": "2026-06-30",
+"asof": "2026-07-01",
 "unit": "points",
 "note": "FRED has data to 2026-12-29"
 },
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 12 months change",
-"ours": 50528.7841,
-"theirs": 50526.92,
-"gap": 1.8641,
-"tol": 101.0538,
+"ours": 50339.3227,
+"theirs": 50339.48,
+"gap": -0.1573,
+"tol": 100.679,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
 "status": "ok",
-"asof": "2025-12-29",
+"asof": "2025-12-30",
 "unit": "points",
 "note": "FRED has data to 2026-12-29"
 },
@@ -3342,30 +3384,30 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.0783,
+"ours": 58.0795,
 "theirs": 57.89,
-"gap": 0.1883,
+"gap": 0.1895,
 "tol": 6.9468,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
 "asof": "2025-12-29",
 "unit": "$",
-"note": "futures against spot; 2026-12-29"
+"note": "futures against spot; 2026-12-30"
 },
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 61.9408,
+"ours": 61.9417,
 "theirs": 63.1,
-"gap": -1.1592,
+"gap": -1.1583,
 "tol": 7.572,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
 "asof": "2025-12-29",
 "unit": "$",
-"note": "futures against spot; 2026-12-29"
+"note": "futures against spot; 2026-12-30"
 },
 {
 "area": "Global markets",
@@ -7848,13 +7890,7 @@
 "note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
 }
 ],
-"not_run": [
-[
-"inventories",
-"crops",
-"URLError: <urlopen error timed out>"
-]
-],
+"not_run": [],
 "uncovered": [
 [
 "India",
