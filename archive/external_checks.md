@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-30T01:18+00:00 UTC. 562 numbers compared: 253 with an independent source, 232 with the publisher's own figure, 77 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-30T01:32+00:00 UTC. 587 numbers compared: 268 with an independent source, 241 with the publisher's own figure, 78 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -252,13 +252,13 @@ None.
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
 | Global markets | Exchange rates behind the 3, 6 and 12-month changes | 99.3433 | 100.0 | % of Fed rate | BRL 2025-12-29 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1077 | 0 | % | 2026-12-29 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
+| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.107 | 0 | % | 2026-12-29 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7671.0936 | 7670.84 | points | 2026-09-29 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7499.1378 | 7499.36 | points | 2026-06-30 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6905.8472 | 6905.74 | points | 2025-12-29 | SP500 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 3 months change | 66756.1217 | 66753.72 | points | 2026-09-30 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 6 months change | 70478.5532 | 70474.96 | points | 2026-07-01 | NIKKEI225 via FRED (index owner) | 2 | ok |
-| Global markets | Nikkei 225: level at the start of the 12 months change | 50339.3227 | 50339.48 | points | 2025-12-30 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 3 months change | 66751.4348 | 66753.72 | points | 2026-09-30 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 6 months change | 70471.8548 | 70474.96 | points | 2026-07-01 | NIKKEI225 via FRED (index owner) | 2 | ok |
+| Global markets | Nikkei 225: level at the start of the 12 months change | 50337.8707 | 50339.48 | points | 2025-12-30 | NIKKEI225 via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 3 months change | 26798.8501 | 26797.54 | points | 2026-09-29 | NASDAQCOM via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 6 months change | 26212.8981 | 26213.72 | points | 2026-06-30 | NASDAQCOM via FRED (index owner) | 2 | ok |
 | Global markets | Nasdaq Composite: level at the start of the 12 months change | 23473.9057 | 23474.35 | points | 2025-12-29 | NASDAQCOM via FRED (index owner) | 2 | ok |
@@ -313,8 +313,8 @@ None.
 | Global markets | Uber: market value against its reported public float | 120.2 | 187.6 | $bn | 2026-12-29 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 111.0 | 187.4 | $bn | 2026-12-29 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 75.0 | 145.3 | $bn | 2026-12-29 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 58.0795 | 57.89 | $ | 2025-12-29 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 61.9417 | 63.1 | $ | 2025-12-29 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 58.0781 | 57.89 | $ | 2025-12-29 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 61.9392 | 63.1 | $ | 2025-12-29 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
 | Global markets | Cocoa: price a year ago | 6160.0629 | 5814.8569 | $/tonne | 2025-12-29 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
@@ -527,6 +527,31 @@ None.
 | Germany | Euro against the currencies of trading partners | 129.3919 | 129.3919 | index | 2026-03-19 | Bundesbank, its own copy | 2 | ok |
 | Germany | Cash and money in current accounts (M1), growth over a year | 3.9107 | 3.9106 | % | 2026-04-01 | worked out from the European Central Bank's monthly amounts and flows | 3 | ok |
 | Germany | Broad money (M3), growth over a year | 2.8639 | 2.867 | % | 2025-12-01 | worked out from the European Central Bank's monthly amounts and flows | 3 | ok |
+| Germany | Energy used: the fuels added up | 2961.909 | 2961.87 | TWh | 2024-01-01 | Eurostat, its own total | 1 | ok |
+| Germany | Energy by user, added up over fuels and users | 2153.869 | 2154.611 | TWh | 2025-01-01 | Eurostat, its own total | 1 | ok |
+| Germany | Electricity made: the sources added up | 505.459 | 504.584 | TWh | 2024-01-01 | Eurostat, its own total | 1 | ok |
+| Germany | Net imports of energy, share of energy used | 60.126 | 60.1265 | % | 2002-01-01 | worked out from the energy balance | 3 | ok |
+| Germany | Natural gas used: twelve months added up, without the heat of the steam | 828.3273 | 855.412 | TWh | 2018-01-01 | Eurostat, yearly energy balance | 1 | ok |
+| Germany | Electricity from wind | 134.161 | 136.03 | TWh | 2025-01-01 | Ember and the Energy Institute, via Our World in Data | 2 | ok |
+| Germany | Electricity from the sun | 92.2 | 89.62 | TWh | 2025-01-01 | Ember and the Energy Institute, via Our World in Data | 2 | ok |
+| Germany | Electricity from coal, without steelworks' gases | 108.304 | 103.15 | TWh | 2025-01-01 | Ember and the Energy Institute, via Our World in Data | 2 | ok |
+| Germany | Electricity from nuclear plants | 7.216 | 7.22 | TWh | 2023-01-01 | Ember and the Energy Institute, via Our World in Data | 2 | ok |
+| Germany | Natural gas used, the year | 754.185 | 785.71 | TWh | 2024-01-01 | Energy Institute, via Our World in Data | 2 | ok |
+| Germany | Coal used, the year | 656.688 | 624.218 | TWh | 2019-01-01 | Energy Institute, via Our World in Data | 2 | ok |
+| Germany | Coal, oil and gas, share of energy used | 78.6485 | 78.08 | pts | 2019-01-01 | International Energy Agency, via the World Bank | 2 | ok |
+| Germany | Gas output: twelve months added up | 47.5893 | 52.0874 | TWh | 2020-01-01 | Eurostat, yearly tables | 1 | ok |
+| Germany | Crude oil output: twelve months added up | 1.5072 | 1.564 | Mt | 2025-01-01 | Eurostat, yearly tables | 1 | ok |
+| Germany | Crude oil imports: twelve months added up | 84.3911 | 84.018 | Mt | 2024-01-01 | Eurostat, yearly tables | 1 | ok |
+| Germany | Crude oil processed: twelve months added up | 89.312 | 89.682 | Mt | 2022-01-01 | Eurostat, yearly tables | 1 | ok |
+| Germany | Oil products used: twelve months added up | 93.0701 | 96.32 | Mt | 2025-01-01 | Eurostat, yearly tables | 1 | ok |
+| Germany | Gas used: the users added up | 809.3569 | 809.3569 | TWh | 2022-01-01 | Eurostat: gas supplied, biogas added, less the difference between its surveys | 1 | ok |
+| Germany | Gas imports by country, total of 12 months | 1076.871 | 1076.8706 | TWh | 2026-10-01 | Eurostat, monthly balance | 1 | ok |
+| Germany | Gas exports by country, total of 12 months | 288.095 | 288.0949 | TWh | 2026-10-01 | Eurostat, monthly balance | 1 | ok |
+| Germany | Crude oil imports by country, total of 12 months | 80.738 | 80.7381 | Mt | 2026-09-01 | Eurostat, monthly balance | 1 | ok |
+| Germany | Fuel imports by country, total of 12 months | 27.59 | 27.59 | Mt | 2026-09-01 | Eurostat, monthly balance | 1 | ok |
+| Germany | Fuel exports by country, total of 12 months | 25.778 | 25.7781 | Mt | 2026-09-01 | Eurostat, monthly balance | 1 | ok |
+| Germany | Gas put into store, a month | 12.0662 | 12.0661 | TWh | 2026-09-01 | Eurostat, stock change in the monthly balance | 2 | ok |
+| Germany | Gas output, a year | 51.0062 | 53.308 | TWh | 2019-01-01 | Energy Institute, via Our World in Data | 2 | ok |
 | India | Net profit of banks, by year | -324.38 | -324.38 | ₹bn | 2018-03-31 | Reserve Bank of India, its summary table | 1 | ok |
 | India | Net profit, sum of the types of bank | 109.1 | 109.11 | ₹bn | 2020-03-31 | Reserve Bank of India, its total for all banks | 1 | ok |
 | India | Bank income less interest, costs and provisions | 4011.79 | 4011.8 | ₹bn | 2025-03-31 | recomputed from the income and spending lines | 3 | ok |
