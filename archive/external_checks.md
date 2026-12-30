@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-30T09:21+00:00 UTC. 587 numbers compared: 268 with an independent source, 241 with the publisher's own figure, 78 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-30T13:55+00:00 UTC. 587 numbers compared: 268 with an independent source, 241 with the publisher's own figure, 78 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -251,8 +251,8 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.2954 | 100.0 | % of Fed rate | BRL 2025-12-30 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1073 | 0 | % | 2026-12-29 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.2952 | 100.0 | % of Fed rate | BRL 2025-12-30 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1078 | 0 | % | 2026-12-29 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7671.0936 | 7670.84 | points | 2026-09-29 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7499.1378 | 7499.36 | points | 2026-06-30 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6905.8472 | 6905.74 | points | 2025-12-29 | SP500 via FRED (index owner) | 2 | ok |
@@ -313,10 +313,10 @@ None.
 | Global markets | Uber: market value against its reported public float | 120.2 | 187.6 | $bn | 2026-12-29 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 111.0 | 187.4 | $bn | 2026-12-29 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 75.0 | 145.3 | $bn | 2026-12-29 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 57.9506 | 57.79 | $ | 2025-12-30 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 61.9201 | 62.3 | $ | 2025-12-30 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 57.9507 | 57.79 | $ | 2025-12-30 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 61.9203 | 62.3 | $ | 2025-12-30 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 6131.6827 | 5814.8569 | $/tonne | 2025-12-29 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 6016.8048 | 5814.8569 | $/tonne | 2025-12-30 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
@@ -474,13 +474,13 @@ None.
 | Germany | Debt per resident, Bavaria | 2612.0 | 2591.8919 | € | 2016-04-01 | Total debt divided by Eurostat's population | 2 | ok |
 | Germany | Debt per resident, Bremen | 32984.0 | 32596.2153 | € | 2016-01-01 | Total debt divided by Eurostat's population | 2 | ok |
 | Germany | Debt per resident, North Rhine-Westphalia | 13285.0 | 13148.9065 | € | 2016-10-01 | Total debt divided by Eurostat's population | 2 | ok |
-| Germany | Real yield of the inflation-linked bond due in 2030 | 1.2 | 1.1974 | % | 2026-11-26 | worked out from the bond's price (Bundesbank) | 3 | ok |
+| Germany | Real yield of the inflation-linked bond due in 2030 | 1.192 | 1.1886 | % | 2026-12-30 | worked out from the bond's price (Bundesbank) | 3 | ok |
 | Germany | Real yield of the inflation-linked bond due in 2033 | 1.179 | 1.1764 | % | 2026-12-23 | worked out from the bond's price (Bundesbank) | 3 | ok |
 | Germany | Real yield of the inflation-linked bond due in 2046 | 1.323 | 1.3217 | % | 2026-04-30 | worked out from the bond's price (Bundesbank) | 3 | ok |
 | Germany | Breakeven inflation to 2033 | 1.908 | 1.8978 | % | 2026-12-22 | worked out from the Bundesbank's yields for every whole year | 3 | ok |
 | Germany | German shares without dividends, monthly average, change on the month before | 4.9004 | 3.7726 | % | 2024-12-01 | OECD via FRED (SPASTT01DEM661N) | 2 | ok |
-| Germany | ECB deposit rate | 2.0 | 2.0 | % | 2026-01-14 | FRED (ECBDFR) | 2 | ok |
-| Germany | Overnight rate, €STR | 1.933 | 1.933 | % | 2026-01-07 | FRED | 2 | ok |
+| Germany | ECB deposit rate | 2.0 | 2.0 | % | 2026-01-15 | FRED (ECBDFR) | 2 | ok |
+| Germany | Overnight rate, €STR | 1.933 | 1.933 | % | 2026-01-08 | FRED | 2 | ok |
 | Germany | Yield of the newest 10-year Bund, monthly average | 2.8595 | 2.807 | % | 2026-01-01 | European Central Bank, long-term interest rates | 1 | ok |
 | Germany | Italy's 10-year yield, beside Germany's | 3.712 | 3.7115 | % | 2025-04-01 | OECD via FRED (IRLTLT01ITM156N) | 2 | ok |
 | Germany | France's 10-year yield, beside Germany's | 3.73 | 3.6749 | % | 2026-04-01 | OECD via FRED (IRLTLT01FRM156N) | 2 | ok |
@@ -521,9 +521,9 @@ None.
 | Germany | Bundesbank loans to banks | 3.954 | 3.9535 | €bn | 2025-02-28 | European Central Bank, monthly balance sheets | 1 | ok |
 | Germany | Government cash at the Bundesbank | 100.886 | 100.8864 | €bn | 2023-03-31 | European Central Bank, monthly balance sheets | 1 | ok |
 | Germany | Owed to the Bundesbank through TARGET | 1061.1105 | 1061.111 | €bn | 2024-05-31 | European Central Bank, monthly balance sheets | 1 | ok |
-| Germany | Banks' money across the euro area | 2623.037 | 2623.037 | €bn | 2025-12-26 | European Central Bank, weekly balance sheets | 1 | ok |
-| Germany | Bonds euro central banks bought for monetary policy | 3751.532 | 3751.532 | €bn | 2025-12-26 | European Central Bank, weekly balance sheets | 1 | ok |
-| Germany | Euro central banks' loans to banks | 36.707 | 36.707 | €bn | 2025-12-26 | European Central Bank, weekly balance sheets | 1 | ok |
+| Germany | Banks' money across the euro area | 2636.574 | 2636.574 | €bn | 2026-01-02 | European Central Bank, weekly balance sheets | 1 | ok |
+| Germany | Bonds euro central banks bought for monetary policy | 3745.462 | 3745.462 | €bn | 2026-01-02 | European Central Bank, weekly balance sheets | 1 | ok |
+| Germany | Euro central banks' loans to banks | 36.727 | 36.727 | €bn | 2026-01-02 | European Central Bank, weekly balance sheets | 1 | ok |
 | Germany | Euro against the currencies of trading partners | 129.3919 | 129.3919 | index | 2026-03-19 | Bundesbank, its own copy | 2 | ok |
 | Germany | Cash and money in current accounts (M1), growth over a year | 3.9107 | 3.9106 | % | 2026-04-01 | worked out from the European Central Bank's monthly amounts and flows | 3 | ok |
 | Germany | Broad money (M3), growth over a year | 2.8639 | 2.867 | % | 2025-12-01 | worked out from the European Central Bank's monthly amounts and flows | 3 | ok |

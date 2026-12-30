@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-30T09:21+00:00",
+"generated": "2026-12-30T13:55+00:00",
 "counts": {
 "checked": 587,
 "independent": 268,
@@ -2516,9 +2516,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 101.2954,
+"ours": 101.2952,
 "theirs": 100.0,
-"gap": 1.2954,
+"gap": 1.2952,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2530,9 +2530,9 @@
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1073,
+"ours": 0.1078,
 "theirs": 0,
-"gap": 0.1073,
+"gap": 0.1078,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
@@ -2595,7 +2595,7 @@
 "status": "ok",
 "asof": "2026-09-30",
 "unit": "points",
-"note": "FRED has data to 2026-12-29"
+"note": "FRED has data to 2026-12-30"
 },
 {
 "area": "Global markets",
@@ -2609,7 +2609,7 @@
 "status": "ok",
 "asof": "2026-07-01",
 "unit": "points",
-"note": "FRED has data to 2026-12-29"
+"note": "FRED has data to 2026-12-30"
 },
 {
 "area": "Global markets",
@@ -2623,7 +2623,7 @@
 "status": "ok",
 "asof": "2025-12-30",
 "unit": "points",
-"note": "FRED has data to 2026-12-29"
+"note": "FRED has data to 2026-12-30"
 },
 {
 "area": "Global markets",
@@ -3384,9 +3384,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 57.9506,
+"ours": 57.9507,
 "theirs": 57.79,
-"gap": 0.1606,
+"gap": 0.1607,
 "tol": 6.9348,
 "source": "EIA spot price",
 "level": 1,
@@ -3398,9 +3398,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 61.9201,
+"ours": 61.9203,
 "theirs": 62.3,
-"gap": -0.3799,
+"gap": -0.3797,
 "tol": 7.476,
 "source": "EIA spot price",
 "level": 1,
@@ -3426,14 +3426,14 @@
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 6131.6827,
+"ours": 6016.8048,
 "theirs": 5814.8569,
-"gap": 316.8258,
+"gap": 201.9479,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
 "status": "ok",
-"asof": "2025-12-29",
+"asof": "2025-12-30",
 "unit": "$/tonne",
 "note": "one futures contract against a month's average"
 },
@@ -3575,7 +3575,7 @@
 "status": "ok",
 "asof": "2015-12-01",
 "unit": "%",
-"note": "worst of 4047 dates to 2026-12-29"
+"note": "worst of 4048 dates to 2026-12-30"
 },
 {
 "area": "Neutral rate",
@@ -4163,7 +4163,7 @@
 "status": "ok",
 "asof": "2026-12-23",
 "unit": "€",
-"note": "worst of 20 dates to 2026-12-24"
+"note": "worst of 20 dates to 2026-12-29"
 },
 {
 "area": "UK",
@@ -5638,16 +5638,16 @@
 {
 "area": "Germany",
 "name": "Real yield of the inflation-linked bond due in 2030",
-"ours": 1.2,
-"theirs": 1.1974,
-"gap": 0.0026,
+"ours": 1.192,
+"theirs": 1.1886,
+"gap": 0.0034,
 "tol": 0.02,
 "source": "worked out from the bond's price (Bundesbank)",
 "level": 3,
 "status": "ok",
-"asof": "2026-11-26",
+"asof": "2026-12-30",
 "unit": "%",
-"note": "worst of 200 dates to 2026-12-29"
+"note": "worst of 200 dates to 2026-12-30"
 },
 {
 "area": "Germany",
@@ -5661,7 +5661,7 @@
 "status": "ok",
 "asof": "2026-12-23",
 "unit": "%",
-"note": "worst of 200 dates to 2026-12-29"
+"note": "worst of 200 dates to 2026-12-30"
 },
 {
 "area": "Germany",
@@ -5675,7 +5675,7 @@
 "status": "ok",
 "asof": "2026-04-30",
 "unit": "%",
-"note": "worst of 200 dates to 2026-12-29"
+"note": "worst of 200 dates to 2026-12-30"
 },
 {
 "area": "Germany",
@@ -5689,7 +5689,7 @@
 "status": "ok",
 "asof": "2026-12-22",
 "unit": "%",
-"note": "worst of 60 dates to 2026-12-29"
+"note": "worst of 60 dates to 2026-12-30"
 },
 {
 "area": "Germany",
@@ -5715,9 +5715,9 @@
 "source": "FRED (ECBDFR)",
 "level": 2,
 "status": "ok",
-"asof": "2026-01-14",
+"asof": "2026-01-15",
 "unit": "%",
-"note": "worst of 250 dates to 2026-12-29"
+"note": "worst of 250 dates to 2026-12-30"
 },
 {
 "area": "Germany",
@@ -5729,9 +5729,9 @@
 "source": "FRED",
 "level": 2,
 "status": "ok",
-"asof": "2026-01-07",
+"asof": "2026-01-08",
 "unit": "%",
-"note": "worst of 250 dates to 2026-12-28"
+"note": "worst of 250 dates to 2026-12-29"
 },
 {
 "area": "Germany",
@@ -6296,44 +6296,44 @@
 {
 "area": "Germany",
 "name": "Banks' money across the euro area",
-"ours": 2623.037,
-"theirs": 2623.037,
+"ours": 2636.574,
+"theirs": 2636.574,
 "gap": 0.0,
 "tol": 0.1,
 "source": "European Central Bank, weekly balance sheets",
 "level": 1,
 "status": "ok",
-"asof": "2025-12-26",
+"asof": "2026-01-02",
 "unit": "€bn",
-"note": "worst of 52 dates to 2026-12-18"
+"note": "worst of 52 dates to 2026-12-25"
 },
 {
 "area": "Germany",
 "name": "Bonds euro central banks bought for monetary policy",
-"ours": 3751.532,
-"theirs": 3751.532,
+"ours": 3745.462,
+"theirs": 3745.462,
 "gap": 0.0,
 "tol": 0.1,
 "source": "European Central Bank, weekly balance sheets",
 "level": 1,
 "status": "ok",
-"asof": "2025-12-26",
+"asof": "2026-01-02",
 "unit": "€bn",
-"note": "worst of 52 dates to 2026-12-18"
+"note": "worst of 52 dates to 2026-12-25"
 },
 {
 "area": "Germany",
 "name": "Euro central banks' loans to banks",
-"ours": 36.707,
-"theirs": 36.707,
+"ours": 36.727,
+"theirs": 36.727,
 "gap": 0.0,
 "tol": 0.1,
 "source": "European Central Bank, weekly balance sheets",
 "level": 1,
 "status": "ok",
-"asof": "2025-12-26",
+"asof": "2026-01-02",
 "unit": "€bn",
-"note": "worst of 52 dates to 2026-12-18"
+"note": "worst of 52 dates to 2026-12-25"
 },
 {
 "area": "Germany",
