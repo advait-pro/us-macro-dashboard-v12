@@ -257,7 +257,7 @@
       "It is tempting to match the two lines and stop there. But a country's trade has to add up, so the sum can be checked.",
       "In 2021 Britain took slightly more gas from Belgium and the Netherlands than it sent them, by 17 terawatt-hours. In 2022 it sent them 208 more than it took. That is a swing of 225 (calculated). Extra gas from ships comes to 118 of it, about half.",
       "The rest was closer to home. Output from Britain's own fields rose from {v:GAS_Y@2021-01|num0} to {v:GAS_Y@2022-01|num0} terawatt-hours, after a year of heavy maintenance: another 59. And Britain itself used about 68 less, a fall of 8%. Those three come to a little more than the swing, because Norway sent less by pipe and Ireland took slightly more.",
-      "Why did Britain use less? The official energy statistics point to warm weather, plenty of wind power and high prices. The figures here cannot say how much each of them did. It matters, because one of the three was luck, and high prices meant that some households heated their homes less than they needed."
+      "Why did Britain use less? The official energy statistics point to warm weather, plenty of wind power and high prices. The figures here cannot say how much each of them did. It matters, because the first two were weather, which could have gone the other way, and the third meant that some households heated their homes less than they needed."
      ],
      "quote": "Half of what Britain sent came off the extra ships. Much of the rest was gas that it did not burn.",
      "chart": {
@@ -406,7 +406,7 @@
     },
     {
      "title": "A pipe makes two markets one, until it is full",
-     "body": "Once the pipe between Bacton and Zeebrugge was in use, the price of gas at the two ends moved together almost exactly. That is what trade does. The spring of 2022 shows the other half of the rule: when no more can go through, the prices come apart.",
+     "body": "The authors tracked the price of gas in Britain and at Zeebrugge in Belgium, the two ends of the pipe, and found that they had fully converged. That is what trade does. The spring of 2022 shows the other half of the rule: when no more can go through, the prices come apart.",
      "cite": "Neumann, Siliverstovs and von Hirschhausen (2006), *Convergence of European spot market prices for natural gas? A real-time analysis of market integration using the Kalman filter*, Applied Economics Letters."
     }
    ],
@@ -646,7 +646,7 @@
     },
     {
      "title": "Telling people is not enough",
-     "body": "A trial with 124,000 savers at five British firms gave some of them clear information about better accounts, including better ones at their own bank. Moving took about 15 minutes and was worth about £120 a year. Very few moved. Many expected it to be more trouble than it was.",
+     "body": "A trial with 124,000 savers at five British firms gave some of them clear information about better accounts, including better ones at their own bank. Moving took about 15 minutes and was worth, on average, about $190 a year. Very few moved. Many expected it to be more trouble than it was.",
      "cite": "Adams, Hunt, Palmer and Zaliauskas (2021), *Testing the Effectiveness of Consumer Financial Disclosure: Experimental Evidence from Savings Accounts*, Journal of Financial Economics."
     },
     {
@@ -808,7 +808,7 @@
    "id": "linked-debt-2022",
    "tab": "uk-fiscal",
    "kicker": "UK · Public finances and debt",
-   "title": "Inflation added £57 billion to Britain's interest bill in a year, and the debt still shrank against the economy",
+   "title": "Record interest, shrinking debt: what inflation did to Britain's public finances in 2022",
    "dek": "About a quarter of the British government's bonds go up in value with prices. When inflation passed 10% in 2022, interest on the debt reached a record: £{v:INTEREST@2022-06|num0} billion in a single month. It looked as if inflation had been a disaster for the public finances. The other three-quarters of the bonds tell a different story.",
    "from": "2018-04",
    "to": "2026-03",
@@ -822,7 +822,7 @@
      "label": "interest for the whole year, 2020-21 and 2022-23"
     },
     {
-     "value": "92%",
+     "value": "91%",
      "label": "share of that rise that came from linking bonds to prices (calculated)"
     },
     {
@@ -878,7 +878,7 @@
     {
      "title": "How much of it was inflation?",
      "body": [
-      "For the whole of 2022-23 interest was £{v:INTERESTY@2022-10|num0} billion. Two years before it had been £{v:INTERESTY@2020-10|num0} billion. That is a rise of £67 billion, and £61 billion of it, or 92%, came from the link to prices (calculated). The year's interest was about as much as the government spent on education, £{v:SPEDU@2022-10|num0} billion, and nearly twice what it spent on defence.",
+      "For the whole of 2022-23 interest was £{v:INTERESTY@2022-10|num0} billion. Two years before it had been £{v:INTERESTY@2020-10|num0} billion. That is a rise of £67 billion, and £61 billion of it, or 91%, came from the link to prices (calculated). The year's interest was about as much as the government spent on education, £{v:SPEDU@2022-10|num0} billion, and nearly twice what it spent on defence.",
       "So the plain reading seems right. Inflation rose, a quarter of the debt was tied to it, and the taxpayer got the bill. But that quarter is only one side of the account."
      ],
      "chart": {
@@ -922,7 +922,7 @@
      "title": "What happened to the other three-quarters?",
      "body": [
       "The other bonds, £1,500 billion of them, pay back a fixed number of pounds whatever happens to prices. Over the year to March 2023 consumer prices rose by {v:CPIY@2023-03|pct1}. A loan of £100 made before it was still a loan of £100, and would now buy what about £91 had bought.",
-      "On £1,500 billion that is a loss of about £150 billion in what the lenders' money would buy (calculated). For each pound that inflation added to the linked bonds, it took roughly £2.60 off the value of the ordinary ones. Set the whole year's interest against the whole of the debt, £2,344 billion, and after inflation the debt cost the government less than nothing: about minus £130 billion.",
+      "On £1,500 billion that is a loss of about £150 billion in what the lenders' money would buy (calculated). For each pound that inflation added to the linked bonds, it took a little over £2 off the value of the ordinary ones. Set the whole year's interest against the whole of the debt, £2,344 billion, and after inflation the debt cost the government less than nothing: about minus £130 billion.",
       "The result shows in the ratio that governments watch. In 2022-23 Britain borrowed £{v:BORROWED@2022-10|num0} billion and paid record interest, and its debt went from {v:DEBTPCT@2022-03|pct1} of GDP to {v:DEBTPCT@2023-03|pct1}.",
       "That was not free money. It came from whoever held ordinary government bonds: pension funds, insurers, banks, savers and investors abroad. The Bank of England held a large share as well, and there the loss came back to the public purse by another route."
      ],
@@ -959,7 +959,7 @@
     {
      "title": "What stayed",
      "body": [
-      "By 2025-26 the link to prices was adding only £17 billion. Yet interest was £{v:INTERESTY@2025-10|num0} billion, not far below the record. Take the linked part out of each year and the rest goes from £45 billion in 2020-21 to £51 billion in 2022-23 and £80 billion in 2025-26 (calculated).",
+      "In 2022-23 the link to prices added £67 billion. In 2025-26 it added £24 billion. Yet total interest that year was £{v:INTERESTY@2025-10|num0} billion, not far below the record. The rest of the bill, everything except the link to prices, went from £35 billion in 2020-21 to £41 billion in 2022-23 and £72 billion in 2025-26.",
       "This is the slower half of the story, and it had no single dramatic month. Old loans made at very low rates keep falling due, and the government replaces them at today's. The ten-year rate averaged {v:SPOT10@2020-10|pct1} in October 2020 and {v:SPOT10@2025-10|pct1} five years later. Lenders who have lost money to inflation once ask for more the next time. The gain came in a year, and the cost arrives bond by bond."
      ],
      "chart": {
@@ -1019,7 +1019,7 @@
      "cite": "Campbell, Shiller and Viceira (2009), *Understanding Inflation-Indexed Bond Markets*, Brookings Papers on Economic Activity."
     }
    ],
-   "sources": "Interest, borrowing, debt and prices: Office for National Statistics; spending on defence and education: HM Treasury; the ten-year rate: Bank of England. Interest is what the central government owes for the period, including the amount added to index-linked bonds, which the statistics office publishes separately (series MW7L, net of redemption proceeds): minus £3.9 billion in 2020-21, £57.3 billion in 2022-23 and £17.0 billion in 2025-26. The rest of the interest is the total less that. The size of each kind of bond, and net debt of £2,344 billion, are the office's figures for the end of March 2022. The loss on ordinary bonds is their amount times consumer price inflation over the following year; the cost after inflation is the year's interest less net debt times the same rate. Both are rough and ignore changes in bond prices. The comparison with the G7 is from S&P Global. A financial year runs from April to March."
+   "sources": "Interest, borrowing, debt and prices: Office for National Statistics; spending on defence and education: HM Treasury; the ten-year rate: Bank of England. Interest is what the central government owes for the period, including the amount added to index-linked bonds, which the statistics office publishes separately (series JNYY, which leaves out amounts paid when a bond is redeemed, because they were already counted as they built up): £6.2 billion in 2020-21, £67.2 billion in 2022-23 and £24.4 billion in 2025-26. The rest of the interest is its series JNYX. Months are added up here into financial years. The size of each kind of bond, and net debt of £2,344 billion, are the office's figures for the end of March 2022. The loss on ordinary bonds is their amount times consumer price inflation over the following year; the cost after inflation is the year's interest less net debt times the same rate. Both are rough and ignore changes in bond prices. The comparison with the G7 is from S&P Global. A financial year runs from April to March."
   },
   {
    "kind": "case",
@@ -1473,7 +1473,7 @@
      "title": "The price that buyers pay",
      "body": [
       "In 2022 inflation passed 10% and mortgage rates rose with it. Take a buyer who puts down a quarter and borrows the rest over 25 years on a two-year fixed rate. In July 2016 that rate was {v:MORT2@2016-07|pct2}, and the average London home cost about £1,570 a month. In October 2026 the rate was {v:MORT2@2026-10|pct2} and the monthly cost was about £2,440. That is 56% more, for a home whose price had risen by {pch:HP_LON@2016-07..2026-10|pct0} (calculated).",
-      "Average pay rose by about 52% over the same ten years. So for a new buyer, measured by the month, London is about as expensive as it was at the top of the boom. What has become cheaper is the deposit. What has become dearer is the money.",
+      "Part of that is only the rise in prices. After inflation the monthly payment is up by about 8%, while the home itself is worth {pch:HPREAL_LON@2016-07..2026-10|pct0a} less (calculated). Average pay rose by about 52% in cash over the same ten years. So for a new buyer, measured by the month, London is about as expensive as it was at the top of the boom. What has become cheaper is the deposit. What has become dearer is the money.",
       "Then who gained from the fall? Somebody with savings and little need to borrow. A person starting out with a small deposit did not."
      ],
      "quote": "What has become cheaper is the deposit. What has become dearer is the money.",
@@ -1803,7 +1803,7 @@
      "title": "The gap with America opened later than it seems",
      "body": [
       "Since January 2000 the S&P 500 has risen by {pch:IDXSPX@2000-01..2026-11|pct0} in dollars, and the FTSE 100 by {pch:IDX100@2000-01..2026-11|pct0}. It is easy to imagine a quarter-century of slow British decline. The years don't bear that out.",
-      "By December 2012 the S&P 500 was up by {pch:IDXSPX@2000-01..2012-12|pct0}. The FTSE 100 was down by {pch:IDX100@2000-01..2012-12|pct0a}. After thirteen years there was hardly anything between them. Nearly all of the gap has opened since, and a large part of America's rise came from a few very large technology companies.",
+      "By December 2012 the S&P 500 was up by {pch:IDXSPX@2000-01..2012-12|pct0}. The FTSE 100 was down by {pch:IDX100@2000-01..2012-12|pct0a}. After thirteen years there was hardly anything between them. Nearly all of the gap has opened since. A few very large technology companies explain a good deal of it: on one estimate, seven of them supplied more than half of the American index's gains in both 2023 and 2024.",
       "The FTSE 100 has few companies of that kind. It is mostly banks, oil, mining, medicines, tobacco and household goods. That is a fact about which industries grew where, and it says little about how well any one British company was run."
      ],
      "chart": {
@@ -1850,7 +1850,7 @@
     {
      "title": "The index is not the country",
      "body": [
-      "Companies in the FTSE 100 earn most of their money abroad. The FTSE 250, made of the next 250, does more of its business in Britain. It gained {pch:IDX250@2000-01..2026-11|pct0} and was ahead of the American index for most of twenty years.",
+      "Companies in the FTSE 100 make most of their sales abroad: FTSE Russell puts Britain's share at about 30%. For the FTSE 250, made of the next 250, it is about 55%. It gained {pch:IDX250@2000-01..2026-11|pct0} and was ahead of the American index for most of twenty years.",
       "Since the autumn of 2021 the order has turned round. From that September to November 2026 the FTSE 100 rose by {pch:BIG21@2021-09..2026-11|pct0} and the FTSE 250 by {pch:MID21@2021-09..2026-11|pct0}. Higher interest rates help banks and weigh on firms that borrow at home, which may explain some of it.",
       "The owners have changed as well. In 1997 British pension funds and insurers held 45.7% of shares quoted in London. By 2022 they held 4.2%, and investors abroad held 57.7%. New accounting rules and regulation had encouraged pension schemes to hold bonds that match what they owe. That made pensions safer in one way. Some argue that it also left British companies with fewer natural buyers and a lower price. Others answer that a cheap share is cheap for investors everywhere, and that somebody would have bought. The evidence doesn't settle it."
      ],
@@ -1888,7 +1888,7 @@
     {
      "title": "What the index leaves out",
      "body": [
-      "A share pays its owner in two ways. The price may rise, and the company may hand over cash. An index of prices counts only the first. A company that pays out much of its profit has less left to grow with, so its price tends to rise more slowly. British companies have long paid out more than American ones.",
+      "A share pays its owner in two ways. The price may rise, and the company may hand over cash. An index of prices counts only the first. A company that pays out much of its profit has less left to grow with, so its price tends to rise more slowly. British companies tend to pay larger dividends than American ones, which more often buy back their own shares.",
       "There is a neat way to see how much that is worth. Between the two record closes, in December 1999 and February 2015, the index went nowhere. So whatever an owner earned in those years was dividends. London Business School worked it out: 67% in all, or 3.4% a year.",
       "Carry that rate on to November 2026 and take off inflation. The buyer of January 2000, the one with the famous loss, has roughly doubled their money, a return of about 2.6% a year above prices. The buyer who put in the same amount every month earned about 4.3% (calculated). These are sums before tax and costs, and they assume that every dividend was used to buy more shares."
      ],
@@ -1919,7 +1919,7 @@
      "cite": "Bessembinder (2018), *Do Stocks Outperform Treasury Bills?*, Journal of Financial Economics."
     }
    ],
-   "sources": "Share indices: FTSE Russell and S&P Dow Jones Indices, via Yahoo Finance. British indices are monthly averages and the American one is the close of each month. None includes dividends. After inflation means the consumer prices index of the Office for National Statistics. Calculated here: the number of starting months, from January 2000 to October 2026, whose index after inflation is below that of November 2026; the monthly buyer, who puts in the same amount after inflation each month; and the sums with dividends, which add 3.4% a year throughout. That rate is London Business School's figure for the end of 1999 to February 2015, and applying it to later years is an assumption. The record closes were reported at the time. Who owns British shares is from the Office for National Statistics' survey for 2022."
+   "sources": "Share indices: FTSE Russell and S&P Dow Jones Indices, via Yahoo Finance. British indices are monthly averages and the American one is the close of each month. None includes dividends. After inflation means the consumer prices index of the Office for National Statistics. Calculated here: the number of starting months, from January 2000 to October 2026, whose index after inflation is below that of November 2026; the monthly buyer, who puts in the same amount after inflation each month; and the sums with dividends, which add 3.4% a year throughout. That rate is London Business School's figure for the end of 1999 to February 2015, and applying it to later years is an assumption. The record closes were reported at the time. Where sales are made is from FTSE Russell, September 2026; the part played by seven technology companies is WisdomTree's estimate. Who owns British shares is from the Office for National Statistics' survey for 2022."
   },
   {
    "kind": "case",
@@ -2110,7 +2110,7 @@
     },
     {
      "title": "The cheap brands went up most",
-     "body": "Two economists collected prices from big shops in ten countries, Britain among them. Between 2020 and 2024 the cheapest brands went up more than the dear ones. Those who already bought the cheapest had nothing to switch to.",
+     "body": "Two economists collected food prices from 91 large retailers in ten countries between 2018 and 2024. In the surge, cheaper versions of a product went up faster than dearer ones. Those who already bought the cheapest had nothing to switch to.",
      "cite": "Cavallo and Kryvtsov (2024), *Price Discounts and Cheapflation during the Post-Pandemic Inflation Surge*, Journal of Monetary Economics."
     }
    ],
@@ -2121,8 +2121,8 @@
    "id": "deficit-forecasts",
    "tab": "uk-fiscal",
    "kicker": "UK · Public finances and debt",
-   "title": "Since 2010 nearly every forecast has had the deficit shrinking. Taxes met the plan. Spending went past it",
-   "dek": "In June 2010 the British government was forecast to borrow £{v:FC2010@2015-10|num0} billion in 2015-16. It borrowed £{v:BORROWED@2015-10|num0} billion. In March 2022 it was forecast to borrow £{v:FC2022@2025-10|num0} billion in 2025-26. It borrowed £{v:BORROWED@2025-10|num0} billion. Governments of different parties were in office, the forecasters were independent, and the errors point the same way. The usual explanation is that the forecasters hoped for too much tax. The figures say otherwise.",
+   "title": "Since 2010 nearly every forecast has had the deficit shrinking. Both taxes and spending came in higher",
+   "dek": "In June 2010 the British government was forecast to borrow £{v:FC2010@2015-10|num0} billion in 2015-16. It borrowed £{v:BORROWED@2015-10|num0} billion. In March 2022 it was forecast to borrow £{v:FC2022@2025-10|num0} billion in 2025-26. It borrowed £{v:BORROWED@2025-10|num0} billion. Governments of different parties were in office, the forecasters were independent, and the errors point the same way. The usual explanation is that the forecasters hoped for too much tax. In cash terms, at least, that is not where the gap lies.",
    "from": "2008-04",
    "to": "2032-03",
    "stats": [
@@ -2241,9 +2241,9 @@
      "body": [
       "Borrowing is spending less receipts, so a miss has two possible sources. The common view is that growth was overestimated and the taxes never arrived. Growth was indeed weaker than forecast for much of this time. But look at the money.",
       "Take the same four-year comparison for each side, again without the pandemic years. Receipts came in above the forecast by £62 billion a year on average. Spending came in above it by £116 billion. Receipts beat the forecast in ten of the eleven years, and spending in all of them (calculated).",
-      "Inflation accounts for part of both. When prices rise faster than expected, tax receipts swell, and so do benefits, wages and the interest on linked bonds. Before 2020, though, when inflation was mostly low, the pattern was similar: receipts £23 billion over, spending £60 billion over. The taxes came. More was spent."
+      "Inflation accounts for part of both. When prices rise faster than expected, tax receipts swell, and so do benefits, wages and the interest on linked bonds. Before 2020, though, when inflation was mostly low, the pattern was similar: receipts £23 billion over, spending £60 billion over. In cash, the gap comes from spending that rose by more than planned. If prices had behaved as forecast, the split might look different."
      ],
-     "quote": "The taxes came. More was spent."
+     "quote": "Receipts came in above the plan, and spending came in further above it."
     },
     {
      "title": "Why spending?",
@@ -2300,12 +2300,12 @@
    "lessons": [
     {
      "title": "Many countries do it",
-     "body": "The author collected official forecasts of growth and budgets from 33 countries. They were too hopeful on average, more so three years ahead than one, and more so in good times. Among countries with formal budget rules the bias was larger, which suggests that a rule can bend the forecast before it bends the budget.",
+     "body": "The author collected official forecasts of growth and budgets from 33 countries. They were too hopeful on average, more so three years ahead than one, and more so in good times. The bias was larger among countries bound by the euro area's budget rules, which suggests that a rule can bend the forecast before it bends the budget.",
      "cite": "Frankel (2011), *Over-optimism in Forecasts by Official Budget Agencies and Its Implications*, Oxford Review of Economic Policy."
     },
     {
      "title": "Cutting in a slump is expensive",
-     "body": "Budget cuts slow an economy, and slow it more when it is already weak. The authors estimate that cuts worth 1% of GDP made in a slump leave the economy about 4% smaller after five years. They try it out on Britain after 2010, and find that it explains a good part of the disappointment. Others put the damage lower.",
+     "body": "Budget cuts slow an economy, and the authors find that cuts made in a slump do much more damage than the same cuts made in a boom. They apply it to Britain's turn to tighter budgets in 2010, and find that it held back the growth that followed. Others put the damage lower.",
      "cite": "Jordà and Taylor (2016), *The Time for Austerity: Estimating the Average Treatment Effect of Fiscal Policy*, Economic Journal."
     },
     {
