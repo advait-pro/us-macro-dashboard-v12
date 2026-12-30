@@ -5302,34 +5302,33 @@
    "id": "quiet-austerity",
    "tab": "fiscal",
    "kicker": "Federal fiscal and debt",
-   "title": "America cut its deficit by two-thirds and hardly anyone noticed",
-   "dek": "In 2011 the federal deficit was {v:FYFSGDA188S@2011-01|pct1a} of GDP, a rating agency took away America's top grade, and serious people warned of a debt crisis. Four years later the deficit was {v:FYFSGDA188S@2015-01|pct1a}. That is a faster repair than the famous one of the 1990s. There was no crisis and no celebration. There was a cost, though, and an awkward surprise about the debt.",
+   "title": "By 2015 America had cut its deficit far enough. Had it stopped there, debt would be near 76% of GDP",
+   "dek": "In 2011 the federal deficit was {v:FYFSGDA188S@2011-01|pct1a} of GDP, a rating agency had taken away the country's top grade, and people warned of a debt crisis. Four years later the deficit was {v:FYFSGDA188S@2015-01|pct1a}. Hardly anyone noticed, and the debt hadn't gone down. That made the effort look pointless. A simple projection shows how close it had come to working.",
    "from": "2007-01",
    "to": "2019-12",
    "stats": [
     {
-     "value": "{v:FYFSGDA188S@2011-01|pct1a}",
-     "label": "deficit as a share of GDP, fiscal 2011"
+     "value": "{v:FYFSGDA188S@2011-01|pct1a} to {v:FYFSGDA188S@2015-01|pct1a}",
+     "label": "federal deficit as a share of GDP, fiscal 2011 and 2015"
     },
     {
-     "value": "{v:FYFSGDA188S@2015-01|pct1a}",
-     "label": "deficit as a share of GDP, fiscal 2015"
+     "value": "{v:GFDEGDQ188S@2015-10|pct0} to {v:GFDEGDQ188S@2026-07|pct0}",
+     "label": "federal debt as a share of GDP, end of 2015 and Q3 2026"
     },
     {
-     "value": "{v:GFDEGDQ188S@2011-10|pct0} to {v:GFDEGDQ188S@2015-10|pct0}",
-     "label": "federal debt as a share of GDP, end of 2011 and end of 2015"
+     "value": "76%",
+     "label": "what it would be in 2026 with deficits held at 2.4% since then (calculated)"
     },
     {
-     "value": "{v:DGS10@2012-07|pct2}",
-     "label": "10-year Treasury yield, July 2012, a year after the downgrade"
+     "value": "{v:DGS10@2011-07|pct1} to {v:DGS10@2012-07|pct1}",
+     "label": "10-year Treasury yield in the year after the downgrade"
     }
    ],
    "sections": [
     {
-     "title": "The summer of panic",
+     "title": "The summer of alarm",
      "body": [
-      "The financial crisis blew a hole in the budget. Tax receipts collapsed, spending on benefits and rescue measures jumped, and the deficit reached {v:FYFSGDA188S@2009-01|pct1a} of GDP in fiscal 2009. Two years later it was still {v:FYFSGDA188S@2011-01|pct1a}. Total federal debt had reached {v:GFDEGDQ188S@2011-01|pct0} of GDP.",
-      "A widely quoted study had suggested that growth drops sharply once government debt passes 90% of GDP. In August 2011, after a long fight in Congress over the debt limit, Standard & Poor's cut the United States from its top rating for the first time. Investors were supposed to demand higher interest. They did the reverse. The 10-year Treasury yield averaged {v:DGS10@2011-07|pct2} in July 2011 and {v:DGS10@2012-07|pct2} a year later."
+      "The financial crisis had pushed the deficit to {v:FYFSGDA188S@2009-01|pct1a} of GDP. In August 2011, after a long fight in Congress over the debt limit, Standard & Poor's cut its rating. Investors were supposed to ask for higher interest. They asked for less, and within a year the ten-year yield had halved."
      ],
      "chart": {
       "title": "The federal deficit and the 10-year yield",
@@ -5354,9 +5353,13 @@
        {
         "at": "2011-08",
         "label": "Downgrade"
+       },
+       {
+        "at": "2015-01",
+        "label": "2015"
        }
       ],
-      "caption": "Below zero is a deficit, so orange rising means the gap is closing. Blue is the interest rate that was supposed to jump. It falls to a low in 2012, when the debt was at its most frightening.",
+      "caption": "Orange rising means that the deficit is shrinking. Blue is the interest rate that was supposed to jump, and it falls to a low in 2012.",
       "link": [
        "#fiscal",
        "Federal fiscal and debt"
@@ -5366,93 +5369,68 @@
     {
      "title": "How it was done",
      "body": [
-      "There was no grand bargain. There was a string of deals made at the last minute. The law that ended the 2011 fight put caps on yearly spending. At the start of 2013 a temporary cut in payroll tax ran out and top income tax rates went up. That March, automatic cuts called the sequester began, a threat so blunt it had been designed never to be used.",
-      "The rest came from recovery. More people had jobs and paid tax, and fewer needed help. Fannie Mae and Freddie Mac, the mortgage companies rescued in 2008, made large payments to the Treasury. As a share of the economy, taxes rose by about three points between 2011 and 2015 and spending fell by about three."
+      "There was no grand bargain. The law that ended the fight of 2011 put limits on yearly spending. In 2013 a temporary cut in payroll tax ran out, tax rates on high incomes went up, and automatic cuts began that had been designed as a threat never to be used. Recovery did the rest, with more people at work and paying tax.",
+      "It had a cost. The Congressional Budget Office reckoned that the measures of 2013 would take about one and a half points off that year's growth. The economy grew anyway, helped by a central bank that was pushing the other way. How much better it might have done nobody can observe."
+     ]
+    },
+    {
+     "title": "Why the debt didn't fall",
+     "body": [
+      "A deficit is what is added to the debt each year. Cutting it means that the debt grows more slowly. Whether it falls beside the economy depends on a race between the two.",
+      "The rule is short. With debt about as large as GDP and an economy growing by 4% a year in dollars, a deficit of 4% keeps the ratio where it is. Anything smaller brings it down. From 2012 to 2014 deficits averaged more than that, so the ratio crept up. In 2015, at 2.4%, the line had been crossed."
+     ],
+     "quote": "With debt about as large as GDP and an economy growing by 4% a year, a deficit of 4% keeps the ratio where it is."
+    },
+    {
+     "title": "If it had stayed there",
+     "body": [
+      "Suppose that the deficit had been 2.4% every year since, with the economy growing as it did. Debt would now be about 76% of GDP. It is 121% (calculated). Part of that would be owed to the high inflation of 2021 to 2023, which nobody should count on. With growth of only 4% a year it would be 88%.",
+      "It isn't a fair comparison in one respect. The pandemic would have come in any case, and hardly anyone thinks that the government should have run a deficit of 2.4% in 2020. But the deficit had already grown every year from 2016 to 2019, when nothing had gone wrong."
      ],
      "chart": {
-      "title": "The budget and unemployment",
-      "from": "2007-01",
-      "to": "2019-12",
+      "kind": "bars",
+      "title": "Federal debt in 2026, % of GDP",
+      "from": "2015-10",
+      "to": "2026-07",
+      "cats": [
+       "End of 2015",
+       "2026, actual",
+       "2.4% deficits",
+       "Slower growth"
+      ],
       "series": [
        {
-        "id": "FYFSGDA188S",
-        "name": "Budget balance, % of GDP (fiscal year)",
-        "fmt": "pct1",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "UNRATE",
-        "name": "Unemployment rate",
-        "fmt": "pct1",
-        "color": "var(--color-ok)",
-        "right": true
+        "name": "Debt, % of GDP",
+        "values": [
+         103,
+         121,
+         76,
+         88
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num0"
        }
       ],
-      "notes": [
-       {
-        "at": "2013-03",
-        "label": "Sequester"
-       },
-       {
-        "at": "2015-10",
-        "label": "Smallest gap"
-       }
-      ],
-      "caption": "From 2011 to 2015 orange climbs as green falls, which is the normal pattern. After 2015 they part. Unemployment keeps falling and the deficit starts to grow again.",
+      "src": "US Treasury, Bureau of Economic Analysis; the last two bars are calculated",
+      "caption": "The first two bars are what happened. The others hold the deficit at its level of 2015, first with the growth that took place and then with growth of 4% a year.",
       "link": [
-       "#fiscal",
-       "Federal fiscal and debt"
+       "#fiscal?s=debt",
+       "Fiscal: the debt"
       ]
      }
     },
     {
-     "title": "What it cost",
+     "title": "Who let go?",
      "body": [
-      "Cutting a deficit takes money out of people's pockets. In early 2013 the Congressional Budget Office reckoned that the year's tax rises and spending cuts would take about one and a half percentage points off growth.",
-      "The economy grew {v:GDPC1:yoy@2013-10|pct1} over the four quarters of 2013, and unemployment went on falling, from {v:UNRATE@2013-01|pct1} in January to {v:UNRATE@2013-12|pct1} in December. That looks like proof that the cuts were harmless. It isn't. The Federal Reserve was buying bonds and holding rates near zero to push the other way, and nobody can observe the recovery that might have happened without the cuts."
-     ],
-     "quote": "The deficit was falling, the debt was rising, and both statements were true."
+      "Once the fear had passed the limits on spending were loosened several times, with votes from both parties. Taxes were cut in 2017. By fiscal 2019 the deficit was {v:FYFSGDA188S@2019-01|pct1a} with unemployment under 4%.",
+      "Those who wanted lower taxes say that they helped growth and that spending was the problem. Those who wanted more spending say that it met real needs and that the tax cuts were the problem. Many economists said at the time that with interest rates so low there was no hurry. In fiscal 2025 the deficit was {v:FYFSGDA188S@2025-01|pct1a}, and rates were no longer low."
+     ]
     },
     {
-     "title": "The awkward surprise",
+     "title": "Effort without a prize",
      "body": [
-      "Many people heard that the deficit had been cut by two-thirds and assumed the debt was falling. It wasn't. A deficit is what you add to the pile each year. Cutting it means the pile grows more slowly.",
-      "Federal debt was {v:GFDEGDQ188S@2011-10|pct0} of GDP at the end of 2011 and {v:GFDEGDQ188S@2015-10|pct0} at the end of 2015. All that effort bought a levelling off. To bring the ratio down you need either a deficit small enough for the economy to outgrow it, for many years, or no deficit at all."
-     ],
-     "chart": {
-      "title": "Federal debt as a share of GDP",
-      "from": "2007-01",
-      "to": "2019-12",
-      "series": [
-       {
-        "id": "GFDEGDQ188S",
-        "name": "Federal debt, % of GDP",
-        "fmt": "pct0",
-        "color": "var(--color-accent)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2011-08",
-        "label": "Spending caps"
-       },
-       {
-        "at": "2015-10",
-        "label": "Smallest gap"
-       }
-      ],
-      "caption": "Between the two dotted lines the deficit fell faster than it had in the 1990s. The line still ends higher than it began. It wobbles around 100% from 2013, partly because fights over the debt limit held borrowing back and then released it, and it never comes down for good.",
-      "link": [
-       "#fiscal",
-       "Federal fiscal and debt"
-      ]
-     }
-    },
-    {
-     "title": "And then it stopped",
-     "body": [
-      "Once the fear went, so did the discipline. Congress loosened the caps several times. The deficit grew every year from 2016, and by fiscal 2019, after the tax cut of 2017, it was {v:FYFSGDA188S@2019-01|pct1a} of GDP with unemployment at {v:UNRATE@2019-09|pct1}.",
-      "In fiscal 2025 the deficit was {v:FYFSGDA188S@2025-01|pct1a} of GDP. The 10-year yield was {v:DGS10@2026-11|pct2} in November 2026, more than three times its level in July 2012. The years when borrowing was cheapest were the years when Washington worried about it most."
+      "The years when borrowing was cheapest were the years when Washington worried about it most. By the time it was dear the worry had worn out.",
+      "The people who made the cuts could show a smaller deficit and the same debt, which is hard to be proud of. The reward would have come later, and only if everyone had gone on doing nothing remarkable for ten years. Politics is good at crises. It has no ceremony for a number that stays where it is."
      ]
     }
    ],
@@ -5473,7 +5451,7 @@
      "cite": "Fernald, Hall, Stock and Watson (2017), *The Disappointing Recovery of Output after 2009*, Brookings Papers on Economic Activity."
     }
    ],
-   "sources": "OMB and Federal Reserve Bank of St. Louis (federal balance, receipts and outlays as a share of GDP, by fiscal year ending in September; total federal debt as a share of GDP), US Treasury (10-year yield, monthly average), BEA (real GDP), BLS (unemployment), Congressional Budget Office (February 2013 estimate of fiscal tightening; monthly budget reviews). The fiscal-year balance is plotted at January of each year. Total debt includes what the government owes its own trust funds."
+   "sources": "Office of Management and Budget and Federal Reserve Bank of St. Louis (federal balance by fiscal year; total federal debt as a share of GDP), US Treasury (10-year yield, monthly average), Bureau of Economic Analysis (GDP), Congressional Budget Office (February 2013 estimate of the effect on growth). Calculated here, quarter by quarter from the end of 2015: last quarter's ratio divided by the growth of GDP, plus a quarter of 2.4%. It supposes that debt rises by exactly the deficit, though in practice it also moves with the Treasury's cash and its lending, and that growth and interest rates would have been the same with smaller deficits, which is unlikely to be exactly true. Total debt includes what the government owes its own trust funds."
   },
   {
    "kind": "case",
@@ -6027,34 +6005,34 @@
    "id": "taper-tantrum",
    "tab": "rates",
    "kicker": "Rates",
-   "title": "The Fed hinted that it might do a little less. The bond market panicked.",
-   "dek": "In May 2013 the chairman of the Federal Reserve told Congress that the Fed might, in the next few meetings, start buying bonds a little more slowly. Not selling. Not even stopping. Four months later the 10-year Treasury yield had gone from {v:DGS10@2013-04|pct2} to {v:DGS10@2013-09|pct2}, and currencies were falling from Jakarta to Johannesburg. Then the Fed really did slow down, and yields went the other way.",
+   "title": "Hinting at fewer bond purchases moved rates more than canceling them all should have",
+   "dek": "In May 2013 the chairman of the Federal Reserve said that it might, in the next few meetings, begin to buy bonds a little more slowly. Four months later the ten-year yield had gone from {v:DGS10@2013-04|pct2} to {v:DGS10@2013-09|pct2}. The Fed's own rule of thumb says how much a change in purchases ought to move that yield. Put the two side by side and most of the jump has no purchases to explain it.",
    "from": "2012-06",
    "to": "2015-06",
    "stats": [
     {
      "value": "{d:DGS10@2013-04..2013-09|pp2}",
-     "label": "change in the 10-year Treasury yield, April to September 2013"
+     "label": "change in the 10-year yield, April to September 2013"
+    },
+    {
+     "value": "0.3 to 0.4 points",
+     "label": "what canceling every purchase still to come would have been worth (calculated)"
     },
     {
      "value": "{d:DGS2@2013-04..2013-09|pp2}",
-     "label": "change in the 2-year yield over the same months"
-    },
-    {
-     "value": "{d:MORTGAGE30US@2013-04..2013-09|pp2}",
-     "label": "change in the 30-year mortgage rate"
+     "label": "change in the 2-year yield"
     },
     {
      "value": "{d:DGS10@2013-12..2014-12|pp2}",
-     "label": "change in the 10-year yield in the year the Fed actually cut back"
+     "label": "change in the 10-year yield in the year when the Fed really did cut back"
     }
    ],
    "sections": [
     {
      "title": "A sentence in a hearing room",
      "body": [
-      "By the spring of 2013 the Fed's policy rate had been near zero for more than four years. To help further, it was buying $85 billion of bonds a month, which pushed up their prices and so held long-term interest rates down. Everyone knew that it would stop one day. Nobody was in a hurry to ask when.",
-      "On 22 May Ben Bernanke was asked. If the economy kept improving, he said, the Fed could slow its purchases in the next few meetings. In June he gave a rough timetable. That was all. The press called it the taper, and what followed the taper tantrum."
+      "The Fed's policy rate had been near zero for more than four years. To help further it was buying $85 billion of bonds a month, which held long-term rates down. On May 22 Ben Bernanke was asked when it would stop. If the economy kept improving, he said, the purchases could slow in the next few meetings.",
+      "That was all. The press called it the taper, and what followed the taper tantrum."
      ],
      "chart": {
       "title": "Long rates jump, short rates hardly stir",
@@ -6077,14 +6055,14 @@
       "notes": [
        {
         "at": "2013-05",
-        "label": "The remark"
+        "label": "May 2013"
        },
        {
         "at": "2013-12",
-        "label": "Real taper"
+        "label": "The cut"
        }
       ],
-      "caption": "Orange leaps between the spring and autumn of 2013. Blue, which depends mostly on where people expect the Fed's own rate to be, barely lifts. After the second dotted line, when the Fed really cuts back, orange drifts down.",
+      "caption": "Orange leaps between the spring and fall of 2013. Blue hardly moves. After the second line, when the Fed really cuts back, orange drifts down.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
@@ -6092,62 +6070,12 @@
      }
     },
     {
-     "title": "What exactly went up",
+     "title": "What should have happened",
      "body": [
-      "The split between the two lines is a clue. The 2-year yield rose {d:DGS2@2013-04..2013-09|pp2a} while the 10-year rose {d:DGS10@2013-04..2013-09|pp2a}. Investors were not mainly betting on early rate rises.",
-      "Economists divide a long-term yield into two parts: the short-term rates people expect over the years ahead, and a bit extra for the risk of tying money up. That extra is called the term premium. It can't be seen, only estimated. One widely used Fed estimate went from {v:THREEFYTP10@2013-04|pp2} in April to {v:THREEFYTP10@2013-09|pp2} in September. So more than half of the jump was the price of risk coming back. Expected inflation wasn't behind it either. The yield after inflation rose by {d:DFII10@2013-04..2013-09|pp2a}, more than the ordinary yield did."
+      "The Fed's economists had studied what its purchases did. An estimate published by the San Francisco Fed that fall was that each $100 billion lowered the ten-year yield by about 0.03 to 0.04 points.",
+      "Now use it. From May 2013 until the program ended, in October 2014, the Fed's holdings grew by about $1.1 trillion. Suppose that Bernanke had said that all of it was canceled as of that day. The yield should have risen by 0.3 to 0.4 points. It rose by 1.05 (calculated). And he had canceled nothing. In those months the Fed went on buying at full speed."
      ],
-     "chart": {
-      "title": "The yield, and the part that pays for risk",
-      "from": "2012-06",
-      "to": "2014-12",
-      "series": [
-       {
-        "id": "DGS10",
-        "name": "10-year Treasury yield",
-        "fmt": "pct1",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "THREEFYTP10",
-        "name": "Estimated term premium",
-        "fmt": "pct1",
-        "color": "var(--color-ok)"
-       },
-       {
-        "id": "DFII10",
-        "name": "10-year yield after inflation (TIPS)",
-        "fmt": "pct1",
-        "color": "var(--color-cool)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2013-05",
-        "label": "The remark"
-       }
-      ],
-      "caption": "All three rise together from May. Green had been slightly below zero, meaning that investors were accepting less for a ten-year bond than they expected to earn from rolling over short ones. The Fed's buying helps explain why.",
-      "link": [
-       "#rates?s=yields",
-       "Rates: live yields and the curve"
-      ]
-     },
-     "quote": "The market wasn't surprised that the Fed would leave. It was surprised to be reminded."
-    },
-    {
-     "title": "People who had never heard of tapering",
-     "body": [
-      "The 30-year mortgage rate went from {v:MORTGAGE30US@2013-04|pct2} in April to {v:MORTGAGE30US@2013-09|pct2} in September. New homes had been selling at a pace of {v:HSN1F@2013-06|k0} a year in June. In July it was {v:HSN1F@2013-07|k0}.",
-      "Abroad it was rougher. For years investors had borrowed cheaply in dollars and bought whatever paid more. Now they brought the money home. India, Indonesia, Brazil, Turkey and South Africa saw their currencies fall sharply, and a bank analyst gave them a name that stuck: the Fragile Five."
-     ]
-    },
-    {
-     "title": "The Fed blinks",
-     "body": [
-      "By September almost everyone expected the first small cut. It didn't come. The Fed said that higher borrowing costs could slow the recovery, and it wanted more evidence. It had talked rates up so effectively that it no longer dared to act.",
-      "All this time it had been buying at full speed. Its balance sheet went from {v:WALCL@2013-05|tm2} in May to {v:WALCL@2013-12|tm2} in December. Nothing had changed except what people thought would happen."
-     ],
+     "quote": "He had canceled nothing. In those months the Fed went on buying at full speed.",
      "chart": {
       "title": "What the Fed did, and what the market did",
       "from": "2012-06",
@@ -6171,18 +6099,14 @@
       "notes": [
        {
         "at": "2013-05",
-        "label": "The remark"
-       },
-       {
-        "at": "2013-12",
-        "label": "Real taper"
+        "label": "May 2013"
        },
        {
         "at": "2014-10",
         "label": "Buying ends"
        }
       ],
-      "caption": "Green climbs without a pause through the whole tantrum. It only flattens in late 2014. If the buying itself set yields from day to day, orange would have fallen in 2013 and risen in 2014. It did the opposite.",
+      "caption": "Green climbs straight through the tantrum and flattens only in late 2014. Orange rises while the buying goes on and falls as it winds down.",
       "link": [
        "#liquidity",
        "Liquidity: the Fed's balance sheet"
@@ -6190,10 +6114,31 @@
      }
     },
     {
-     "title": "The real thing was a bore",
+     "title": "Then what were investors selling?",
      "body": [
-      "On 18 December 2013 the Fed finally cut its purchases, by $10 billion a month, and promised to keep its policy rate low for a long while. It cut again at every meeting until the buying ended in October 2014. The 10-year yield fell from {v:DGS10@2013-12|pct2} to {v:DGS10@2014-12|pct2} over the year.",
-      "Weak growth in Europe and falling oil prices helped. But so did the lesson the Fed had learned. When it came to do the same again in 2021 it talked about it for months beforehand, and hardly anyone flinched. The lesson has limits. In 2022 the Fed raised rates far faster than it had led anyone to expect, and bonds had one of their worst years on record."
+      "The two-year yield barely moved, so they didn't expect the Fed to raise its rate soon. What rose was the extra that they ask for tying money up, the **term premium**. A model used at the Fed puts it at {v:THREEFYTP10@2013-04|pct2} in April and {v:THREEFYTP10@2013-09|pct2} in September.",
+      "One way to understand it is as insurance. While the Fed was buying without a date for stopping, it seemed that somebody would always be there if prices fell. Many had borrowed to buy bonds on that belief. Bernanke hadn't taken the buyer away. He had reminded everyone that it would leave one day, and they all moved toward the door."
+     ]
+    },
+    {
+     "title": "People who had never heard of it",
+     "body": [
+      "The 30-year mortgage rate went from {v:MORTGAGE30US@2013-04|pct2} to {v:MORTGAGE30US@2013-09|pct2}. Sales of new homes fell by a fifth in a month. Investors who had borrowed cheaply in dollars and lent in India, Indonesia, Brazil, Turkey and South Africa brought their money home, and those currencies dropped.",
+      "Officials there complained that a decision made for Americans had been paid for by others. The Fed answered that its duty in law is to the American economy, and that a stronger one is good for everybody. Both statements are true, which is why the complaint comes back each time."
+     ]
+    },
+    {
+     "title": "The real thing",
+     "body": [
+      "In September the Fed was expected to make the first cut, and didn't. In December it did, by $10 billion a month, and went on at every meeting until it was done. Over the next year the ten-year yield fell from {v:DGS10@2013-12|pct2} to {v:DGS10@2014-12|pct2}. Weak growth in Europe and cheaper oil helped.",
+      "When the Fed did it again in 2021 it talked for months beforehand, and hardly anyone flinched. That was put down to better communication. It may also have helped that everyone had seen the film."
+     ]
+    },
+    {
+     "title": "Doing and saying",
+     "body": [
+      "Central banks like to be judged by what they do. In 2013 the doing was worth a few tenths of a point at most and the saying was worth a full one. Studies since then find the same thing more generally: announcements about the future move markets about as much as actions do.",
+      "That is a strange kind of power. It is used by speaking, so it can't be put down between uses, and silence is also taken for a message. Someone who has it has to consider not only whether a statement is true but who has borrowed money on the assumption that nobody would say it."
      ]
     }
    ],
@@ -6205,7 +6150,7 @@
     },
     {
      "title": "It matters which bonds are bought",
-     "body": "A study of the first two rounds of bond buying finds that they worked through several routes at once, including what they signalled about future rates. Buying mortgage bonds brought down mortgage and company borrowing costs. Buying only Treasuries mostly moved Treasuries.",
+     "body": "A study of the first two rounds of bond buying finds that they worked through several routes at once, including what they signaled about future rates. Buying mortgage bonds brought down mortgage and company borrowing costs. Buying only Treasuries mostly moved Treasuries.",
      "cite": "Krishnamurthy and Vissing-Jorgensen (2011), *The Effects of Quantitative Easing on Interest Rates: Channels and Implications for Policy*, Brookings Papers on Economic Activity."
     },
     {
@@ -6214,7 +6159,7 @@
      "cite": "Eichengreen and Gupta (2015), *Tapering Talk: The Impact of Expectations of Reduced Federal Reserve Security Purchases on Emerging Markets*, Emerging Markets Review."
     }
    ],
-   "sources": "US Treasury (2-year, 10-year and inflation-protected yields), Federal Reserve (Kim-Wright term premium, a model estimate; balance sheet; statements of 22 May, 19 June, 18 September and 18 December 2013), Freddie Mac (30-year mortgage rate), Census Bureau (new homes sold, yearly rate). Everything is a monthly average, so single days went further: the 10-year yield came close to 3% in early September 2013."
+   "sources": "US Treasury (2-year and 10-year yields), Federal Reserve (Kim-Wright term premium, a model estimate; balance sheet; statements of May 22, June 19, September 18 and December 18, 2013), Freddie Mac (30-year mortgage rate), Census Bureau (new homes sold). Monthly averages, so single days went further. The rule of thumb is from John Williams, *Will Unconventional Policy Be the New Normal?*, FRBSF Economic Letter, October 2013. Calculated here: that rule applied to the growth of the Fed's total assets from May 2013 to October 2014, $3.36 trillion to $4.47 trillion. Investors in May may have expected more buying than that, which would raise the figure. To explain the whole move they would have had to give up about $3 trillion of it."
   },
   {
    "kind": "case",
@@ -6696,41 +6641,40 @@
    "id": "texas-freeze",
    "tab": "energy",
    "kicker": "Energy",
-   "title": "The richest gas state in America ran out of gas",
-   "dek": "Texas produces more natural gas than any other state. In February 2021 it got very cold there, and millions of Texans sat in the dark, many of them because power stations couldn't get gas. The wells needed electricity to run. The power stations needed gas from the wells. When one went down it took the other with it.",
+   "title": "One power plant could have earned $300 million in the Texas freeze. Protecting all of them might have cost $95 million",
+   "dek": "In February 2021 it got very cold in the state that produces the most natural gas, and millions of Texans sat in the dark, many of them because power stations couldn't get gas. The Texas market is built on the idea that a high enough price brings out supply. The price went as high as the law allowed. It is worth asking why that hadn't been enough.",
    "from": "2020-06",
    "to": "2021-12",
    "stats": [
     {
-     "value": "{pch:EIA_GAS_PROD@2021-01..2021-02|spct0}",
+     "value": "$9,000",
+     "label": "price of a megawatt-hour, held for days, against a usual few tens of dollars"
+    },
+    {
+     "value": "$324 million",
+     "label": "what a plant of 500 megawatts would have sold in three days at that price (calculated)"
+    },
+    {
+     "value": "$95 million",
+     "label": "highest estimate for protecting all 162 gas-fired plants in the state"
+    },
+    {
+     "value": "−{pch:EIA_GAS_PROD@2021-01..2021-02|pct0a}",
      "label": "US natural gas output, January to February 2021"
-    },
-    {
-     "value": "{d:EIA_CRUDE_PROD@2021-01..2021-02|mb1}",
-     "label": "change in US crude output, barrels a day, over the same month"
-    },
-    {
-     "value": "{v:DHHNGSP@2021-02|usd2}",
-     "label": "average gas price in February 2021, about twice January's"
-    },
-    {
-     "value": "{pch:INDPRO@2021-01..2021-02|spct1}",
-     "label": "US industrial output, in the month of the storm"
     }
    ],
    "sections": [
     {
      "title": "Four and a half million homes",
      "body": [
-      "The cold came down from Canada in the second week of February and stayed for days. Early on Monday the 15th, power stations began to drop off the Texas grid just as people turned up their heating. To stop the whole system from collapsing, the operator ordered cuts. They were meant to rotate. For many homes they lasted days.",
-      "At the worst point more than four and a half million homes and businesses had no electricity. The state later put the number of deaths at 246, many of them from the cold. One group of researchers put the economic damage in Texas at about $130 billion."
+      "The cold came down in the second week of February and stayed. Early on Monday the 15th power stations began to drop off the grid as people turned up their heating. To save the whole system from collapse the operator ordered cuts. At the worst point more than four and a half million homes and businesses had no electricity. The state later put the deaths at 246."
      ]
     },
     {
      "title": "A ring with no way out",
      "body": [
-      "Everything failed a bit. Wind turbines iced up, coal piles froze, and a nuclear unit tripped. But about half of the state's power stations burn gas, and that was where most of the missing power had been expected to come from.",
-      "Gas comes out of the ground with water in it, and in hard frost the water freezes in the pipes at the wellhead. Pumps and processing plants run on electricity. When the grid operator cut power, some of the places it cut were supplying gas to the power stations. Federal investigators found that frozen equipment and the lack of gas explained most of the lost power."
+      "Everything failed a bit. Wind turbines iced up, coal piles froze and a nuclear unit tripped. The largest losses were at plants that burn gas, which had been expected to carry the load.",
+      "Gas comes out of the ground with water in it, and the water froze at the wellhead. Pumps and processing plants run on electricity. When power was cut, some of the places cut off were supplying gas to the power stations. The wells needed the plants and the plants needed the wells."
      ],
      "chart": {
       "title": "A hole in the output",
@@ -6758,54 +6702,33 @@
         "label": "The freeze"
        }
       ],
-      "caption": "Both lines have the same notch in the same month and are back by March. These are monthly averages for the whole country. On the worst days output in Texas, Oklahoma and Louisiana together had fallen by more than half.",
+      "caption": "Both lines have the same notch in the same month and are back by March. These are monthly averages for the whole country, so they hide the worst days.",
       "link": [
        "#oilgas?s=basins",
        "Oil and gas: the basins"
       ]
-     },
-     "quote": "The gas needed the power and the power needed the gas. Each was the other's emergency plan."
-    },
-    {
-     "title": "What a shortage costs",
-     "body": [
-      "Natural gas had been trading at about $3 per million Btu. On 17 February the main American price reached $23.86, and at some hubs near the storm it was hundreds. The average for the whole month was {v:DHHNGSP@2021-02|usd2}. In March it was back to {v:DHHNGSP@2021-03|usd2}.",
-      "Electricity in Texas went to its legal maximum of $9,000 a megawatt-hour, against a usual price of a few tens, and was held there for days. The idea of the Texas market is that high prices call forth supply. That works if there is supply to call. Frozen wells don't respond to a price, however high it goes."
-     ],
-     "chart": {
-      "title": "Two storms, two spikes",
-      "from": "2019-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "DHHNGSP",
-        "name": "Natural gas at Henry Hub, $ per million Btu",
-        "fmt": "num0",
-        "color": "var(--color-accent)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2021-02",
-        "label": "Texas freeze"
-       },
-       {
-        "at": "2026-01",
-        "label": "January 2026"
-       }
-      ],
-      "caption": "The first dotted line is the freeze of 2021, and the hump in 2022 is the war in Ukraine. The spike at the second line is another storm. A month's average flattens all of them: single days went several times higher.",
-      "link": [
-       "#energy?s=prices",
-       "Energy: prices"
-      ]
      }
     },
     {
-     "title": "Far from Texas",
+     "title": "The prize for staying on",
      "body": [
-      "The Gulf coast makes a large share of America's plastics and basic chemicals, and refines about half of its oil. Much of that stopped. American industry as a whole produced {pch:INDPRO@2021-01..2021-02|pct1a} less in February than in January, in a year when it was otherwise growing.",
-      "Oil wells froze too. Crude output fell by {d:EIA_CRUDE_PROD@2021-01..2021-02|mb1a} barrels a day, the second-largest monthly fall in this data after the pandemic spring of 2020. Shortages of resin and packaging were still being reported months later in factories that had never lost their lights."
+      "Texas pays power plants only for what they sell. In return the price is free to go very high when power is short, so that owners have a reason to be ready. In that week it was $9,000 a megawatt-hour for about four days.",
+      "A gas plant of ordinary size, 500 megawatts, running for three of them would have sold $324 million of electricity (calculated). Economists at the Dallas Fed estimated that fitting all 162 gas-fired plants in the state against frost would cost $95 million at most, once. The reward for one was more than three times the cost for all."
+     ],
+     "quote": "The reward for one was more than three times the cost for all."
+    },
+    {
+     "title": "Then why weren't they ready?",
+     "body": [
+      "Some couldn't have run however well they were wrapped, because there was no gas to burn, or only at a price that ate the profit. No single company owned the whole chain. A plant's owner can't insulate somebody else's well.",
+      "The other reason is about rare things. A cold spell like it had last come in 1989. A manager who spent the money would have shown a cost every year and a benefit perhaps once in a career. After a smaller freeze in 2011 investigators had recommended protection, and most of it was left as advice.",
+      "Those who defend the market say that it has given Texans cheap power for years, and that the failures were mostly in the gas supply, which works under other rules. Those who criticize it say that a price which arrives after the pipes have frozen is no use to anyone, and that some things have to be required. In 2021 the state chose to require it."
+     ]
+    },
+    {
+     "title": "The bill",
+     "body": [
+      "Early estimates of the damage ran from $80 billion to $130 billion, for burst pipes, closed factories and lost work. The Gulf Coast makes much of the country's plastics and refines about half of its oil. American industry as a whole produced {pch:INDPRO@2021-01..2021-02|pct1a} less in February than in January."
      ],
      "chart": {
       "title": "Industry trips",
@@ -6825,7 +6748,7 @@
         "label": "The freeze"
        }
       ],
-      "caption": "One month down, one month back up. Without the dip the line would be a fairly steady climb out of the pandemic.",
+      "caption": "One month down and one month back. Without the dip the line would be a steady climb out of the pandemic.",
       "link": [
        "#economy?s=business",
        "Economy: business"
@@ -6835,8 +6758,8 @@
     {
      "title": "The next exam",
      "body": [
-      "It wasn't the coldest weather Texas has known. The December of 1989 was worse. After a smaller freeze in 2011 federal investigators had recommended protecting wells and power stations from frost, and most of it was left as advice. After 2021 the state made it law.",
-      "The test came in January 2026, with a storm that covered much of the country. Gas wells froze again and the daily price touched $30.72, a record. US gas output for the month was {pch:EIA_GAS_PROD@2025-12..2026-01|pct0a} lower than in December, against {pch:EIA_GAS_PROD@2021-01..2021-02|pct0a} in 2021. This time the Texas grid operator did not have to order blackouts. It's one storm, and not proof, but it's the kind of quiet that costs money to arrange."
+      "In January 2026 a storm covered much of the country. Gas wells froze again and the daily price of gas passed $30. This time the Texas grid didn't order cuts. It is one storm and not a proof.",
+      "Prices are good at telling people what is scarce today. They are less good at persuading anyone to prepare for a day that may not come while they still have the job. That isn't special to Texas or to markets. Governments that run their own power companies put off the same work for the same reason. The cost of being ready is certain and has a date, and the benefit has neither."
      ]
     }
    ],
@@ -6857,41 +6780,40 @@
      "cite": "Levin, Botterud, Mann, Kwon and Zhou (2022), *Extreme Weather and Electricity Markets: Key Lessons from the February 2021 Texas Crisis*, Joule."
     }
    ],
-   "sources": "EIA (marketed natural gas output, crude oil output, Henry Hub spot price; daily prices for 17 February 2021 and 23 January 2026), Federal Reserve (industrial production), joint report of the Federal Energy Regulatory Commission and NERC (November 2021) on the causes, Texas Department of State Health Services (deaths), Public Utility Commission of Texas (price cap). Output figures are averages for the month, so they understate the worst days."
+   "sources": "Energy Information Administration (natural gas and crude output; daily gas price of January 2026), Federal Reserve (industrial production), joint report of the Federal Energy Regulatory Commission and NERC, November 2021 (causes), Texas Department of State Health Services (deaths), Public Utility Commission of Texas (price cap), Federal Reserve Bank of Dallas, *Cost of Texas' 2021 Deep Freeze Justifies Weatherization*, April 2021 (cost of protecting plants; range of damage). Calculated here: 500 megawatts times 72 hours times $9,000. It is sales and not profit: many plants had sold their power ahead at ordinary prices, and those that bought gas that week paid many times the usual price. Protecting wells, at an estimated $20,000 to $50,000 each, would have cost far more than protecting plants. Output figures are monthly averages."
   },
   {
    "kind": "case",
    "id": "dollar-2022",
    "tab": "external",
    "kicker": "Balance of payments and trade",
-   "title": "The Fed raised rates for America. The rest of the world paid them too.",
-   "dek": "In 2022 the Federal Reserve raised interest rates faster than it had in forty years, to deal with American prices. The dollar went up {pch:DTWEXBGS@2021-06..2022-10|pct0} from the middle of 2021 to October 2022. In America most people noticed only that Paris was cheap. Elsewhere it made oil, wheat and debt dearer, all at once, for countries that had no vote on the matter.",
+   "title": "In dollars, the oil price of 2022 fell short of 2008. In everyone else's money it was a record",
+   "dek": "In June 2022 a barrel of oil averaged {v:DCOILBRENTEU@2022-06|usd0}. In July 2008 it had been {v:DCOILBRENTEU@2008-07|usd0}. So Americans could say that they had seen worse. Hardly anyone else could, because the dollar was much stronger the second time, and the dollar is what oil is sold for.",
    "from": "2021-01",
    "to": "2023-12",
    "stats": [
     {
+     "value": "−8%",
+     "label": "price of oil in dollars, June 2022 against July 2008 (calculated)"
+    },
+    {
+     "value": "+28%",
+     "label": "the same in an average of other currencies (calculated)"
+    },
+    {
      "value": "{pch:DTWEXBGS@2021-06..2022-10|spct0}",
-     "label": "rise in the broad dollar index, June 2021 to October 2022"
+     "label": "rise in the dollar, June 2021 to October 2022"
     },
     {
-     "value": "{v:FEDFUNDS@2022-02|pct2} to {v:FEDFUNDS@2022-12|pct2}",
+     "value": "{v:FEDFUNDS@2022-02|pct1} to {v:FEDFUNDS@2022-12|pct1}",
      "label": "the Fed's policy rate, February to December 2022"
-    },
-    {
-     "value": "{pch:DCOILBRENTEU@2021-12..2022-10|spct0}",
-     "label": "price of oil in dollars, December 2021 to October 2022"
-    },
-    {
-     "value": "{pch:DTWEXBGS@2022-10..2023-07|spct0}",
-     "label": "the dollar over the nine months after its peak"
     }
    ],
    "sections": [
     {
      "title": "Money goes where it's paid",
      "body": [
-      "At the start of 2022 the Fed's rate was {v:FEDFUNDS@2022-01|pct2}. By December it was {v:FEDFUNDS@2022-12|pct2}. Two-year Treasuries went from {v:DGS2@2021-12|pct2} to {v:DGS2@2022-10|pct2} in ten months. An investor in Tokyo or Frankfurt could earn far more in dollars than at home, so money moved, and the dollar rose.",
-      "Two other things pushed the same way. Russia's invasion of Ukraine sent energy prices up, which hurt Europe and Japan more than an America that produces its own. And when the world looks dangerous, people buy dollars whatever they pay."
+      "The Federal Reserve raised interest rates in 2022 faster than it had for forty years, because of prices in America. An investor in Tokyo or Frankfurt could suddenly earn far more in dollars than at home. Russia's invasion of Ukraine pushed in the same direction, since it hurt Europe and Japan more than an America that has its own oil and gas. The dollar rose by {pch:DTWEXBGS@2021-06..2022-10|pct0}."
      ],
      "chart": {
       "title": "The dollar and the 2-year yield",
@@ -6922,7 +6844,7 @@
         "label": "Dollar peaks"
        }
       ],
-      "caption": "They climb together until October 2022. Then orange turns while blue stays high. The dollar moves on what people expect next, and by that autumn they had begun to expect the end of the rate rises.",
+      "caption": "They climb together until October 2022. Then orange turns while blue stays high, because the dollar moves on what people expect next.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
@@ -6930,100 +6852,77 @@
      }
     },
     {
-     "title": "The world's price tag",
+     "title": "One price, two meters",
      "body": [
-      "A Brazilian firm buying Chinese steel will often pay in dollars. So will a Kenyan importer of wheat. A large part of world trade is priced that way, including trade that never touches the United States. When the dollar rises, all of it gets dearer in everybody else's money, even if nothing else has changed.",
-      "Oil is the plainest case. Between June and October 2022 the price of a barrel fell {pch:DCOILBRENTEU@2022-06..2022-10|pct0a} in dollars. For a country whose currency moved with the average, about a fifth of that relief was lost to the exchange rate."
+      "Oil is priced in dollars nearly everywhere. A Japanese refiner has to buy the dollars first. So its bill depends on two prices, that of oil and that of the dollar, and the news usually mentions only one.",
+      "Put them together. Multiply the oil price by the dollar's value against other currencies, and set July 2008 beside June 2022. In dollars oil was 8% cheaper the second time. In an average of other currencies it was 28% dearer, the highest there had ever been until then (calculated)."
      ],
+     "quote": "In dollars oil was 8% cheaper the second time. In an average of other currencies it was 28% dearer.",
      "chart": {
-      "title": "Oil down, dollar up",
-      "from": "2021-06",
-      "to": "2023-06",
+      "kind": "bars",
+      "title": "Oil in dollars and in other currencies, July 2008 = 100",
+      "from": "2008-07",
+      "to": "2026-10",
+      "cats": [
+       "July 2008",
+       "June 2022",
+       "October 2026"
+      ],
       "series": [
        {
-        "id": "DCOILBRENTEU",
-        "name": "Brent crude, $ a barrel",
-        "fmt": "usd0",
-        "color": "var(--color-ok)"
-       },
-       {
-        "id": "DTWEXBGS",
-        "name": "Broad dollar index",
-        "fmt": "num0",
-        "color": "var(--color-accent)",
-        "right": true
-       }
-      ],
-      "notes": [
-       {
-        "at": "2022-06",
-        "label": "Oil peaks"
-       },
-       {
-        "at": "2022-10",
-        "label": "Dollar peaks"
-       }
-      ],
-      "caption": "Between the two dotted lines green falls and orange rises. In earlier decades a strong dollar and cheap oil often came as a pair, and one softened the other. In the first half of 2022 both rose, so there was nothing to soften.",
-      "link": [
-       "#external?s=bop",
-       "Balance of payments and trade"
-      ]
-     },
-     "quote": "In America a strong dollar is a story for the business pages. In Cairo it is the price of bread."
-    },
-    {
-     "title": "Three ways to be squeezed",
-     "body": [
-      "Japan kept its own rates at zero and let the yen slide. In September it stepped in to buy yen for the first time since 1998, with the dollar at almost 146 yen. A month later it had passed 150.",
-      "Britain announced large tax cuts without saying how it would pay for them. On 26 September the pound fell to about $1.03, the lowest ever recorded, and the Bank of England had to rescue the market in government bonds.",
-      "Poorer countries had less room. Many of them borrow in dollars and earn in something else. When the dollar rises the debt grows without anyone having borrowed more. Most raised interest rates, often before the Fed did, and paid for it in slower growth."
-     ]
-    },
-    {
-     "title": "Why America hardly noticed",
-     "body": [
-      "American imports are mostly priced in dollars. So the exchange rate doesn't show up at the till, or only slowly. The goods deficit didn't widen as the textbook says it should. It was {v:IEABCG@2022-01|bm0a} in the first quarter of 2022 and {v:IEABCG@2022-10|bm0a} in the last, as Americans finished stocking up after the pandemic.",
-      "There was a cost at home, to exporters and to companies that earn abroad. But most of what Americans buy, sell and owe is in dollars already, so for most of them nothing changed."
-     ],
-     "chart": {
-      "title": "A rising dollar and a shrinking deficit",
-      "from": "2021-01",
-      "to": "2023-12",
-      "series": [
-       {
-        "id": "DTWEXBGS",
-        "name": "Broad dollar index",
-        "fmt": "num0",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "IEABCG",
-        "name": "US goods balance, $ billion a quarter",
-        "fmt": "num0",
+        "name": "In dollars",
+        "values": [
+         100,
+         92,
+         93
+        ],
         "color": "var(--color-cool)",
-        "right": true,
-        "scale": 0.001
-       }
-      ],
-      "notes": [
+        "fmt": "num0"
+       },
        {
-        "at": "2022-10",
-        "label": "Dollar peaks"
+        "name": "In an average of other currencies",
+        "values": [
+         100,
+         128,
+         131
+        ],
+        "color": "var(--color-accent)",
+        "fmt": "num0"
        }
       ],
-      "caption": "Blue is a deficit, so higher means smaller. Through most of 2022 it rises along with the dollar. Prices are not the only thing that moves trade, and that year they weren't even the main one.",
+      "src": "Energy Information Administration (Brent, monthly average) and Federal Reserve (broad dollar index) (calculated)",
+      "caption": "Blue never gets back to 100. Orange passes it by more than a quarter, in 2022 and again in 2026.",
       "link": [
-       "#external?s=bop",
-       "Balance of payments and trade"
+       "#energy?s=prices",
+       "Energy: prices"
       ]
      }
     },
     {
-     "title": "It passed, and it came back",
+     "title": "The relief that didn't arrive",
      "body": [
-      "The dollar turned in the autumn, when American inflation finally came in lower than expected. By July 2023 the index was {pch:DTWEXBGS@2022-10..2023-07|pct0a} below its peak. Many of the larger emerging economies came through better than in earlier episodes. They had borrowed more in their own money and raised rates early.",
-      "The peak of 2022 didn't stand for long. The index went past it in January 2025, at {v:DTWEXBGS@2025-01|num1}, and in November 2026 it was {v:DTWEXBGS@2026-11|num1}. Whoever sets interest rates in Washington is setting part of everyone's, and answers to only one country's voters."
+      "From June to October 2022 oil fell by {pch:DCOILBRENTEU@2022-06..2022-10|pct0a} in dollars. The dollar was still rising, so for a country with an average currency about a fifth of that relief was lost on the way (calculated).",
+      "It isn't only oil. Wheat, copper and a large part of world trade are priced in dollars, including trade that never touches the United States. A Kenyan importer who buys from Ukraine pays in them."
+     ]
+    },
+    {
+     "title": "Three ways to be squeezed",
+     "body": [
+      "Japan kept its own rates at zero and let the yen slide, until it stepped in to support it for the first time since 1998. In Britain a plan for large tax cuts met a market already nervous, and the pound fell to the lowest ever recorded against the dollar.",
+      "Poorer countries had less room. Many borrow in dollars and earn in something else, so their debt grew without anyone having borrowed more. Most raised their own interest rates, often before the Fed did, and paid for it with slower growth."
+     ]
+    },
+    {
+     "title": "Should the Fed care?",
+     "body": [
+      "Some economists say that a central bank whose decisions reach the whole world ought to weigh what they do there. The Fed answers that Congress gave it American goals, and that high American inflation would have been worse for everyone. Both sides mostly agree that countries do better if they borrow in their own money, let their currency move, and act early. Many of the larger emerging economies had done so by 2022, and came through better than in earlier episodes."
+     ]
+    },
+    {
+     "title": "It passed, and came back",
+     "body": [
+      "By July 2023 the dollar was 7% below its peak. In 2025 it went past it. In October 2026, with conflict in the Middle East, Brent averaged {v:DCOILBRENTEU@2026-10|usd0}, still below 2008. In other currencies it was a new record, a little above that of 2022.",
+      "Americans measure the world in their own money, as everyone does. The difference is that the world is also priced in it. When a price is quoted as falling or rising, it is worth asking for whom, because on some days the answer is different for one person in twenty-five and for the other twenty-four."
      ]
     }
    ],
@@ -7044,7 +6943,7 @@
      "cite": "Jiang, Krishnamurthy and Lustig (2021), *Foreign Safe Asset Demand and the Dollar Exchange Rate*, Journal of Finance."
     }
    ],
-   "sources": "Federal Reserve (broad trade-weighted dollar index, fed funds rate), US Treasury (2-year yield), EIA (Brent crude), BEA (goods balance), press reports of 2022 (the yen and the pound). All are monthly averages, except the goods balance, which is quarterly. How much of the oil relief was lost is worked out here from the two series and treats the broad index as an average foreign currency."
+   "sources": "Energy Information Administration (Brent crude), Federal Reserve (broad trade-weighted dollar index, federal funds rate), US Treasury (2-year yield), press reports of 2022 (the yen and the pound). Monthly averages. Calculated here: the price of Brent times the broad dollar index, set to 100 in July 2008. It treats that index as an average foreign currency; each country's own figure differs, and some currencies rose. Neither price allows for inflation. After American inflation oil was well below its level of 2008, and in many countries with high inflation the same would hold."
   },
   {
    "kind": "case",
@@ -7961,42 +7860,56 @@
    "id": "alaska-oil-cheque",
    "tab": "states",
    "kicker": "States",
-   "title": "Alaska pays people to live there. They keep leaving anyway.",
-   "dek": "Every autumn nearly everyone in Alaska gets a cheque from the state, paid for by oil. There is no state income tax and no statewide sales tax. In 2022 the cheque was $3,284 a head. And yet in every one of the thirteen years to mid-2025, more people moved out of Alaska than moved in.",
+   "title": "Alaska's oil check is worth a week or two of income. People move for the rest of the year",
+   "dek": "Every fall nearly everyone in Alaska gets a check from the state, paid for by oil. There is no state income tax either. And yet in every year since 2011 more Americans have left for other states than have come. It sounds like a paradox, until you work out how much the check is worth.",
    "from": "1997-01",
    "to": "2025-12",
    "stats": [
     {
-     "value": "{v:AK_GDP_SHARE@2008-01|pct2}",
-     "label": "Alaska's share of the American economy in 2008"
+     "value": "$1,000 to $3,284",
+     "label": "yearly payment for each resident, from the 2025 figure to the record of 2022"
     },
     {
-     "value": "{v:AK_GDP_SHARE@2025-01|pct2}",
-     "label": "its share in 2025"
+     "value": "5 to 17 days",
+     "label": "of the average Alaskan's income that those payments come to (calculated)"
     },
     {
-     "value": "{pch:EIA_CRUDE_PROD@2008-01..2025-12|spct0}",
-     "label": "US oil output, January 2008 to December 2025, while Alaska's fell"
+     "value": "−96,000",
+     "label": "people: moves in from other states less moves out, mid-2010 to mid-2026 (calculated)"
     },
     {
-     "value": "{v:DCOILWTICO@2022-06|usd0}",
-     "label": "a barrel of oil in June 2022, a boom that hardly showed in Alaska"
+     "value": "{v:AK_GDP_SHARE@2008-01|pct2} to {v:AK_GDP_SHARE@2025-01|pct2}",
+     "label": "Alaska's share of US output, 2008 and 2025"
     }
    ],
    "sections": [
     {
-     "title": "A bank account for a whole state",
+     "title": "A bank account for a state",
      "body": [
-      "Oil began to flow down the Trans-Alaska Pipeline in 1977. Alaskans had already seen one windfall come and go, so the year before they had voted to put at least a quarter of the state's oil royalties into a fund that politicians couldn't spend. The first dividends from it were paid in 1982.",
-      "The fund grew to more than $80 billion, over $100,000 for each person in the state. In a good year a family of five could get more than $10,000. Economists come from all over the world to study it, because it is the nearest thing there is to a basic income that has run for decades."
-     ],
-     "quote": "Most oil states spent the money. Alaska kept some, and has been arguing about it ever since."
+      "Oil began to flow through the Trans-Alaska Pipeline in 1977. The year before, Alaskans had voted to put at least a quarter of the oil royalties into a fund that politicians couldn't spend. It was reported at about $87 billion in early 2026, or nearly $120,000 for each resident. It has paid a dividend to everyone since 1982.",
+      "Economists come from all over the world to study it. It is the nearest thing there is to a basic income that has run for decades."
+     ]
     },
     {
-     "title": "Tied to a price nobody in Alaska sets",
+     "title": "What it amounts to",
      "body": [
-      "In 1999 Alaska made up {v:AK_GDP_SHARE@1999-01|pct2} of the American economy. Oil went from {v:DCOILWTICO@1999-01|usd0} a barrel that January to {v:DCOILWTICO@2008-06|usd0} in June 2008, and Alaska's share went up to {v:AK_GDP_SHARE@2008-01|pct2}. When the price fell by two-thirds after the middle of 2014, the share fell to {v:AK_GDP_SHARE@2016-01|pct2} in two years.",
-      "In 2015 the dividend had been $2,072, a record at the time. The next year the state was so short that the governor cut it by about half, to $1,022. In 2018 the state began to pay its ordinary bills from the fund as well. That now brings in more than half of its general revenue."
+      "Alaskans' income averaged about $80,500 in 2025. A check of $1,000 is what the average resident makes in between four and five days. In 2022, the best year of all, it was $3,284, or seventeen days (calculated).",
+      "Now think of someone deciding whether to stay. A better job in Washington or Texas might pay 10% more, which is worth 36 days a year. Groceries and heating in Alaska cost more every week. Against those, a check that comes once a year and may be cut hardly weighs. Between mid-2010 and mid-2026 about 96,000 more people moved to other states than came from them, some 13% of the population. Births and arrivals from abroad have kept the total from falling."
+     ],
+     "quote": "A check of $1,000 is what the average resident makes in between four and five days."
+    },
+    {
+     "title": "Why it isn't larger",
+     "body": [
+      "The payment is set by politicians, who also have schools, ferries and roads to pay for. By one formula in state law it would have been over $3,600 in 2026. The legislature chose $1,000 and a further $200 for energy.",
+      "Every spring the argument is the same. Those who want a large dividend say that the oil belongs to the people, and that a cut takes the same sum from a fisherman as from a surgeon. Those who want a smaller one say that services would otherwise have to go. Others would bring in an income tax, which Alaska gave up in 1980. None of the three has had a lasting majority."
+     ]
+    },
+    {
+     "title": "A price that nobody in Alaska sets",
+     "body": [
+      "The state's economy has followed oil up and down. With crude above $130 in 2008 Alaska produced {v:AK_GDP_SHARE@2008-01|pct2} of the nation's output. After the crash of 2014 it was {v:AK_GDP_SHARE@2016-01|pct2}.",
+      "But when oil passed $110 again in 2022, the share barely stirred. There was too little Alaskan oil left to be dear. The state produced two million barrels a day in 1988 and under half a million in 2020."
      ],
      "chart": {
       "title": "Alaska's share and the price of oil",
@@ -8020,14 +7933,14 @@
       "notes": [
        {
         "at": "2008-06",
-        "label": "Price peaks"
+        "label": "2008"
        },
        {
         "at": "2022-06",
-        "label": "Another boom"
+        "label": "2022"
        }
       ],
-      "caption": "For most of the time until 2016 orange follows blue, though it was already slipping in 2013. In 2022 blue jumps again and orange barely stirs. By then there was much less Alaskan oil to be dear.",
+      "caption": "Until 2016 orange mostly follows blue. In 2022 blue jumps again and orange hardly responds.",
       "link": [
        "#energy",
        "Energy: oil and gas prices"
@@ -8035,49 +7948,9 @@
      }
     },
     {
-     "title": "The oil is running down",
+     "title": "The other oil state",
      "body": [
-      "In 1988 Alaska produced two million barrels a day. In 2020 it produced 448,000. The great field at Prudhoe Bay is old, and the pipeline is now so empty that oil which took four and a half days to cross the state takes about eighteen.",
-      "Meanwhile the rest of the country learned to get oil out of shale. American output was {v:EIA_CRUDE_PROD@2008-01|mb1} barrels a day in January 2008 and {v:EIA_CRUDE_PROD@2025-12|mb1} in December 2025. Drilling in Texas is cheaper, quicker and warmer. New fields on the North Slope are due to turn Alaska's decline around, though only by a little."
-     ],
-     "chart": {
-      "title": "America's oil and Alaska's economy",
-      "from": "1997-01",
-      "to": "2025-12",
-      "series": [
-       {
-        "id": "EIA_CRUDE_PROD",
-        "name": "US crude output, million barrels a day",
-        "fmt": "num0",
-        "color": "var(--color-ok)",
-        "scale": 0.001
-       },
-       {
-        "id": "AK_GDP_SHARE",
-        "name": "Alaska, % of US GDP",
-        "fmt": "pct2",
-        "color": "var(--color-accent)",
-        "right": true
-       }
-      ],
-      "notes": [
-       {
-        "at": "2008-06",
-        "label": "Shale takes off"
-       }
-      ],
-      "caption": "The more oil America produces, the less Alaska matters to it. That is no coincidence after 2014: shale helped to bring down the price that Alaska lives on.",
-      "link": [
-       "#oilgas?s=trade",
-       "Oil & Gas: trade"
-      ]
-     }
-    },
-    {
-     "title": "Two oil states",
-     "body": [
-      "North Dakota has about as many people as Alaska, similar winters and no dividend. It had the good luck to sit on shale. In 1999 its economy was much smaller than Alaska's. In 2025 it was bigger: {v:ND_GDP_SHARE@2025-01|pct2} of the American economy, against {v:AK_GDP_SHARE@2025-01|pct2}.",
-      "A cheque doesn't seem to decide where people live. People go where there is work, and they leave when it's better elsewhere. Alaska's population has not collapsed, because births still outnumber deaths. It was about 739,000 in July 2025, 5,000 more than in 2020."
+      "North Dakota has about as many people, similar winters and no dividend. Its economy was much smaller than Alaska's in 1999. In 2025 it was larger. Shale oil brought jobs that paid well, and for some years people came from all over the country to take them, in towns that had nowhere to put them."
      ],
      "chart": {
       "title": "Alaska and North Dakota",
@@ -8103,7 +7976,7 @@
         "label": "The lines cross"
        }
       ],
-      "caption": "Both ride the oil price. Green had the new wells as well, and it passes orange in the middle of the shale boom and stays ahead.",
+      "caption": "Both ride the oil price. Green had new wells as well. It passes orange during the shale boom and stays ahead.",
       "link": [
        "#states",
        "States"
@@ -8111,22 +7984,22 @@
      }
     },
     {
-     "title": "What the money is for",
+     "title": "What a check can do",
      "body": [
-      "The argument in Juneau every spring is the same. A bigger dividend means less for schools, roads and the ferries. A smaller one takes the same sum from every person, rich or poor, so it hurts the poorest most. An income tax would spread it differently, and it has never found enough votes.",
-      "Still, the plan of 1976 worked better than most. The oil is going, and the fund is still there. It now gives the state more to spend than the oil does."
+      "Studies find that the dividend hasn't made people stop working, and that it has kept some of the poorest out of poverty. For a family of five on a low income, $5,000 is not a few days' pay. It may be the month in which nothing is overdue.",
+      "So it does what a gift does. It helps, it's welcome, and it helps most those who have least. What it can't do is give anybody a reason to live in one place and not another. That was never what it was for, though it is often what it is judged by."
      ]
     }
    ],
    "lessons": [
     {
-     "title": "A cheque for everyone didn't make people stop working",
+     "title": "A check for everyone didn't make people stop working",
      "body": "Comparing Alaska with a blend of similar states, two economists find that the dividend had no effect on the share of people with a job. Part-time work rose by 1.8 percentage points. They think the money people spend creates enough work locally to make up for those who choose to do less.",
      "cite": "Jones and Marinescu (2022), *The Labor Market Impacts of Universal and Permanent Cash Transfers: Evidence from the Alaska Permanent Fund*, American Economic Journal: Economic Policy."
     },
     {
      "title": "Even well-off people spend it when it lands",
-     "body": "Everyone in Alaska knows the cheque is coming, so in theory it shouldn't change what they do in October. In practice people spend about a quarter of it on everyday things within three months. The surprise is that the better-off, with plenty in the bank, react the most.",
+     "body": "Everyone in Alaska knows the check is coming, so in theory it shouldn't change what they do in October. In practice people spend about a quarter of it on everyday things within three months. The surprise is that the better-off, with plenty in the bank, react the most.",
      "cite": "Kueng (2018), *Excess Sensitivity of High-Income Consumers*, Quarterly Journal of Economics."
     },
     {
@@ -8135,41 +8008,40 @@
      "cite": "James (2015), *US State Fiscal Policy and Natural Resources*, American Economic Journal: Economic Policy."
     }
    ],
-   "sources": "Bureau of Economic Analysis (state GDP; shares calculated here), EIA (oil price and output; Alaska's output and pipeline times), Alaska Permanent Fund Corporation (the fund and the draw on it), Alaska Department of Labor (population and migration to July 2025), Alaska Department of Revenue and press reports (dividends). State shares are yearly figures, and oil prices are monthly averages."
+   "sources": "Bureau of Economic Analysis (state GDP; income per person, $80,510 in 2025 and $69,151 in 2022, not on the charts), Energy Information Administration (oil price; Alaska's output), Alaska Permanent Fund Corporation and press reports (the fund), Alaska Department of Revenue and press reports (dividends: $1,000 in 2025, and $1,000 plus $200 in 2026), Census Bureau (moves between states, estimates to July 2026). Calculated here: a year's dividend divided by the average income per person, times 365; and the sum of yearly net moves. Income per person includes income from property and benefits as well as pay, and is an average, so the check is worth many more days to someone on a low income. State shares are calculated on this site."
   },
   {
    "kind": "case",
    "id": "jobless-recovery-2001",
    "tab": "economy",
    "kicker": "Economy",
-   "title": "The recession ended. For two more years the jobs kept disappearing.",
-   "dek": "The recession of 2001 lasted eight months and was so mild that the economy hardly shrank. Then came the recovery, which for workers was worse. Output grew, profits came back, and month after month there were fewer people at work. It took until 2005 to get back to the number of jobs there had been before it all began.",
+   "title": "Why jobs kept vanishing after the 2001 recession: each hour of work produced 7.6% more",
+   "dek": "The recession of 2001 lasted eight months and hardly dented the economy. In the 21 months after it ended output grew by more than 5%, and a million more jobs disappeared. It is often told as a mystery. The arithmetic isn't mysterious, and it shows that slow recoveries, which look alike, are not all the same illness.",
    "from": "2000-01",
    "to": "2005-12",
    "stats": [
     {
-     "value": "{pch:GDPC1@2001-10..2003-07|spct1}",
-     "label": "size of the economy after inflation, end of 2001 to summer 2003"
+     "value": "+5.2% and −0.8%",
+     "label": "output and jobs, end of 2001 to summer 2003 (calculated)"
     },
     {
-     "value": "{d:PAYEMS@2001-11..2003-08|k0}",
-     "label": "change in the number of jobs in the 21 months after the recession ended"
+     "value": "+7.6%",
+     "label": "output per hour over the same time, twice its usual pace (calculated)"
     },
     {
-     "value": "{v:OPHNFB:yoy@2002-01|pct1}",
-     "label": "growth in output per hour over the year to early 2002"
+     "value": "4 million",
+     "label": "jobs that would have been added at the usual pace, in place of a million lost (calculated)"
     },
     {
-     "value": "{max:UNRATE@2001-11..2004-12|pct1}",
-     "label": "unemployment at its worst, in {maxd:UNRATE@2001-11..2004-12}"
+     "value": "{max:UNRATE@2001-01..2004-12|pct1}",
+     "label": "unemployment at its worst, {maxd:UNRATE@2001-01..2004-12}"
     }
    ],
    "sections": [
     {
-     "title": "A committee has to explain itself",
+     "title": "A committee explains itself",
      "body": [
-      "In America a group of academic economists decides when recessions begin and end. On 17 July 2003 they announced that the last one had finished in November 2001. Unemployment at the time was {v:UNRATE@2003-07|pct1}, higher than on the day it was supposed to have ended. Nearly a million jobs had gone since.",
-      "They had to publish a list of questions and answers. A recession, they said, is about what the economy produces, and that had been rising for a year and a half. They added that they weren't saying things were good. Only that they had stopped getting worse, by the measure they used."
+      "A group of academic economists decides when American recessions begin and end. In July 2003 they announced that the last one had finished in November 2001. Unemployment was {v:UNRATE@2003-07|pct1}, higher than when it was supposed to have ended. They published a list of questions and answers. A recession is about what the economy produces, they said, and that had been rising for a year and a half."
      ],
      "chart": {
       "title": "Output recovers, jobs don't",
@@ -8195,111 +8067,97 @@
       "notes": [
        {
         "at": "2001-11",
-        "label": "Recession ends"
+        "label": "It ends"
        },
        {
         "at": "2003-08",
-        "label": "Jobs hit bottom"
+        "label": "Jobs turn"
        }
       ],
-      "caption": "Blue is flat for a year and then climbs. Orange turns down in early 2001 and goes on falling, slowly, long after the grey band. The two dotted lines are 21 months apart.",
+      "caption": "Blue is flat for a year and then climbs. Orange turns down in early 2001 and goes on falling long after the gray band.",
       "link": [
        "#economy?s=labour",
-       "Economy: labour"
+       "Economy: labor"
       ]
      }
     },
     {
      "title": "More from fewer",
      "body": [
-      "How can an economy make more with fewer people? Each of them has to make more. Output per hour of work rose {v:OPHNFB:yoy@2002-01|pct1} over the year to early 2002 and {v:OPHNFB:yoy@2003-10|pct1} over the year to the end of 2003. A normal year is about two.",
-      "Companies had bought mountains of computers and software in the late 1990s, and in 2002 they were still learning what they could do with them. They had also hired freely, and were in no hurry to do it again. When orders picked up they found they could manage."
-     ],
-     "chart": {
-      "title": "Output per hour, and unemployment",
-      "from": "2000-01",
-      "to": "2005-12",
-      "series": [
-       {
-        "id": "OPHNFB",
-        "name": "Output per hour, % on a year earlier",
-        "fmt": "pct0",
-        "color": "var(--color-ok)",
-        "t": "yoy"
-       },
-       {
-        "id": "UNRATE",
-        "name": "Unemployment rate",
-        "fmt": "pct0",
-        "color": "var(--color-cool)",
-        "right": true
-       }
-      ],
-      "notes": [
-       {
-        "at": "2001-11",
-        "label": "Recession ends"
-       },
-       {
-        "at": "2003-06",
-        "label": "Unemployment peaks"
-       }
-      ],
-      "caption": "Usually output per hour sags in a slump, because firms hold on to people they'll need later. Here green jumps as the recession ends. The gain in efficiency and the missing jobs are the same event.",
-      "link": [
-       "#economy?s=business",
-       "Economy: business"
-      ]
-     },
-     "quote": "For a company it was a good year. It had learned to do without people."
-    },
-    {
-     "title": "The factories",
-     "body": [
-      "Factories took the worst of it. Between the end of 2000 and the end of 2003 they shed about 2.9 million jobs, and most of those never came back. Factory output did recover. The jobs were leaving for two reasons at once, and economists still argue about the shares.",
-      "One was machines. The other was China. In the autumn of 2000 Congress gave up its yearly vote on whether to raise tariffs on Chinese goods, and a year later China joined the World Trade Organization. Buyers who had been afraid to depend on a Chinese supplier no longer were."
+      "What an economy makes is the number of hours worked times what each hour produces. Output grew by 5.2% in those 21 months. Output per hour grew by 7.6%. So fewer hours were needed, and fewer people.",
+      "The usual pace over the past thirty years would have given 3.6% in that time. If that is all there had been, making the same output would have taken about 4 million more jobs than at the start. There were a million fewer. The difference is 5 million (calculated).",
+      "Why was efficiency rising so quickly? Companies had bought mountains of computers in the late 1990s and were learning to use them. They had hired freely in the boom, and when orders returned found that they could manage. Some of the most labor-intensive work was moving to China."
      ]
     },
     {
-     "title": "Laid off for good",
+     "title": "A family of slow recoveries?",
      "body": [
-      "In older recessions a car worker was sent home and told to wait for the call. When demand came back the same people went back to the same line, and jobs recovered quickly. This time there were few such calls. The old job was gone, and the next one was in a different trade, perhaps in a different town.",
-      "The Fed did what it could and cut its rate to {v:FEDFUNDS@2003-12|pct1} in 2003, the lowest in more than forty years. Cheap money got people building and buying houses, which made plenty of jobs for a while. How that ended is another story."
+      "After 1991 and 2009 jobs were slow to return as well. The three are often called jobless recoveries, as if they had a common cause. Run the same sum for the first 21 months of each.",
+      "After 1991 it was much the same story: output up 6.1%, output per hour up 7.5%. After 2009 it wasn't. Output per hour rose by 3.6%, which is ordinary. Output itself rose by only 4%, after a far deeper fall. In 2003 the economy was growing without needing people. In 2010 it was hardly growing (calculated)."
      ],
+     "quote": "In 2003 the economy was growing without needing people. In 2010 it was hardly growing.",
      "chart": {
-      "title": "People aged 25 to 54 with a job",
-      "from": "1998-01",
-      "to": "2008-12",
+      "kind": "bars",
+      "title": "The first 21 months of three recoveries, % change",
+      "from": "1991-01",
+      "to": "2011-03",
+      "cats": [
+       "1991",
+       "2001",
+       "2009"
+      ],
       "series": [
        {
-        "id": "LNS12300060",
-        "name": "Share of 25 to 54-year-olds with a job",
-        "fmt": "pct1",
-        "color": "var(--color-cool)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2001-03",
-        "label": "Recession starts"
+        "name": "Output",
+        "values": [
+         6.1,
+         5.2,
+         4.0
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num1"
        },
        {
-        "at": "2003-09",
-        "label": "Low point"
+        "name": "Output per hour",
+        "values": [
+         7.5,
+         7.6,
+         3.6
+        ],
+        "color": "var(--color-ok)",
+        "fmt": "num1"
+       },
+       {
+        "name": "Jobs",
+        "values": [
+         0.5,
+         -0.8,
+         -0.3
+        ],
+        "color": "var(--color-accent)",
+        "fmt": "num1"
        }
       ],
-      "caption": "The share falls by almost three points and gets back less than two-thirds of that before the next recession begins. The total number of jobs recovered in 2005. This measure did not.",
+      "src": "Bureau of Economic Analysis and Bureau of Labor Statistics (calculated)",
+      "caption": "In the first two recoveries green is taller than blue. In the third both are short.",
       "link": [
-       "#demographics",
-       "Demographics: who works, and who will"
+       "#economy?s=labour",
+       "Economy: labor"
       ]
      }
     },
     {
-     "title": "What it changed",
+     "title": "Does it matter which?",
      "body": [
-      "The same thing had happened after the recession of 1990 and 1991, in a milder form, and it happened again after 2009. Before 1990, jobs had generally come back within a year. Three slow recoveries in a row began to look like a rule.",
-      "Then 2020 broke it. Most of the people laid off in the pandemic were told they would be called back, and a great many were. What decides the speed of a recovery may not be how deep the hole is. It may be whether the old jobs are still there at the bottom of it."
+      "It matters for what might help. When demand is short, spending by governments or lower interest rates can bring jobs back. When people are being replaced by better methods, more demand helps less, and what they need is another trade. The Fed cut its rate to {v:FEDFUNDS@2003-07|pct1} in 2003. That got people building houses, which made jobs for a while and ended badly.",
+      "Some economists put the losses of those years down mostly to machines and software. Others give a larger part to trade: Chinese goods became much harder to compete with after 2001. Factories lost 2.9 million jobs between the end of 2000 and the end of 2003. Both raise output per worker, one by changing how work is done and the other by moving some of it away, so this sum can't separate them."
+     ]
+    },
+    {
+     "title": "The same thing, called good",
+     "body": [
+      "A rise in output per hour is what makes a country richer. Most economists would call 2002 and 2003 excellent years for it. The people who paid for them were, in many cases, not the ones who gained. Jobs didn't get back to their old number until {v:PAYEMS@2005-02|mb1} were at work in February 2005, four years after the peak.",
+      "That is worth keeping in mind when the next such rise is forecast. It will be reported as good news and it will be good news. Whether it feels like it depends on how fast the rest of the economy can think of something else for people to do."
      ]
     }
    ],
@@ -8320,7 +8178,7 @@
      "cite": "Pierce and Schott (2016), *The Surprisingly Swift Decline of US Manufacturing Employment*, American Economic Review."
     }
    ],
-   "sources": "Bureau of Economic Analysis (GDP), Bureau of Labor Statistics (jobs, unemployment, output per hour, employment by age; factory jobs from December 2000 to December 2003), Federal Reserve (policy rate), National Bureau of Economic Research (recession dates; announcement of 17 July 2003). Figures are as revised since, so they differ a little from those reported at the time."
+   "sources": "Bureau of Economic Analysis (GDP after inflation), Bureau of Labor Statistics (jobs, unemployment, output per hour in business outside farming; factory jobs from December 2000 to December 2003), Federal Reserve (policy rate), National Bureau of Economic Research (recession dates; announcement of July 17, 2003). Calculated here: changes over seven quarters from the last quarter of each recession or the first after it (the fourth quarter of 2001, the first of 1991 and the second of 2009). The usual pace of output per hour is its average from 1990 to 2019, 2.0% a year. The sum supposes that output would have been the same and that hours per worker didn't change; both did a little. Figures are as revised since."
   },
   {
    "kind": "case",
@@ -8701,42 +8559,43 @@
    "id": "dash-for-cash-2020",
    "tab": "liquidity",
    "kicker": "Liquidity",
-   "title": "For ten days in March nobody wanted the safest asset in the world",
-   "dek": "When frightened, investors buy US Treasuries. It has worked that way for so long that it's almost a law of nature. In the second week of March 2020, with the world shutting its doors, it stopped. People were selling Treasuries too. They didn't want safe. They wanted cash, that day, and there was only one institution that could make enough of it.",
+   "title": "In nine days the safest investment in the world lost 6%, because it wasn't cash",
+   "dek": "When investors are frightened they buy US Treasuries. In the second week of March 2020, with much of the world shutting down, they sold them. Nobody thought that the United States would fail to pay. It is a good moment for seeing the difference between something that is safe and something that is money.",
    "from": "2019-07",
    "to": "2021-06",
    "stats": [
     {
+     "value": "0.54% to 1.18%",
+     "label": "10-year Treasury yield, March 9 and March 18, 2020"
+    },
+    {
+     "value": "−6%",
+     "label": "loss in the price of a 10-year Treasury in those nine days (calculated)"
+    },
+    {
      "value": "{pch:SPX@2020-01..2020-03|spct0}",
-     "label": "S&P 500, end of January to end of March 2020"
+     "label": "S&P 500, end of January to end of March"
     },
     {
      "value": "{d:WALCL@2020-02..2020-06|tm1}",
      "label": "growth of the Fed's balance sheet, February to June 2020"
-    },
-    {
-     "value": "{pch:DTWEXBGS@2020-01..2020-04|spct1}",
-     "label": "rise in the dollar against other currencies, January to April 2020"
-    },
-    {
-     "value": "{v:NFCI@2020-04|num2}",
-     "label": "index of financial stress in April 2020; above zero is tighter than usual"
     }
    ],
    "sections": [
     {
-     "title": "The normal kind of fear",
+     "title": "Until Monday it was normal",
      "body": [
-      "Until 9 March it was an ordinary panic. Shares fell and people bought Treasuries. The 10-year yield went from about 1.5% in the middle of February to 0.55%, lower than it had ever been. Anyone who held shares and bonds together was losing on one and making it back on the other.",
-      "Then the bonds began to fall as well. Over the next nine days the yield rose by 0.64 points while shares went on dropping. Dealers who normally quote a price in an instant gave bad prices, or didn't pick up the phone."
+      "Shares had been falling since late February and Treasuries rising, as they are supposed to. On Monday, March 9 the ten-year yield closed at 0.54%, the lowest on record until then. Someone who owned both was losing on one and earning on the other.",
+      "Then both fell together. By the Wednesday of the next week the yield was 1.18%. That sounds tiny. For a ten-year bond that pays so little it is a loss of 6% (calculated), or about ten years of its interest."
      ]
     },
     {
-     "title": "Who was selling",
+     "title": "Who sells what is safe?",
      "body": [
-      "Mutual funds were, because their customers were taking money out, and you sell what you can sell. Foreign central banks were, because they needed dollars to steady their own currencies. Hedge funds were, because they had borrowed heavily to earn a sliver of difference between Treasuries and Treasury futures, and the sliver had turned against them.",
-      "None of them thought America wouldn't pay. A Treasury is a promise of money later. They had bills to pay now."
+      "Mutual funds did, because customers were taking money out and you sell what can be sold. Foreign central banks did, because they needed dollars to steady their own currencies. Hedge funds did. They had borrowed heavily to earn a tiny difference between Treasuries and Treasury futures, and the lenders wanted more security.",
+      "A Treasury is a promise of money later. All of them had bills to pay that day."
      ],
+     "quote": "A Treasury is a promise of money later. All of them had bills to pay that day.",
      "chart": {
       "title": "Everybody wants dollars",
       "from": "2019-07",
@@ -8759,61 +8618,28 @@
       "notes": [
        {
         "at": "2020-03",
-        "label": "Dash for cash"
+        "label": "March 2020"
        }
       ],
-      "caption": "Both lines jump together. The dollar isn't rising because America is doing well. It is rising because so many debts have to be paid in it. Stress eases by May. The dollar takes until late summer to come back down.",
+      "caption": "Both jump together. The dollar rises because so many debts have to be paid in it. Stress eases by May, and the dollar takes until late summer.",
       "link": [
        "#external?s=bop",
        "Balance of payments and trade"
       ]
-     },
-     "quote": "In a real panic there are two kinds of asset. There's cash, and there's everything else."
-    },
-    {
-     "title": "The pipes were too narrow",
-     "body": [
-      "Treasuries are traded through a small group of big banks, which buy from one customer and hold the bonds until they find another. After 2008 they were told to keep more capital against everything they own, however safe. That made them sturdier. It also meant that their shelves were nearly full.",
-      "Meanwhile the shop had grown. Federal debt was {v:GFDEBTN@2008-01|tm1} in early 2008 and {v:GFDEBTN@2020-01|tm1} in early 2020. When everyone came to sell on the same day, there was nowhere to put it all."
-     ]
-    },
-    {
-     "title": "The buyer of last resort",
-     "body": [
-      "On Sunday 15 March the Fed cut its rate to nearly zero and promised to buy at least $500 billion of Treasuries. Yields kept rising. Four days later it stopped being polite and bought on a scale never seen before. By the end of the month it had taken about $1 trillion, and the yields came down.",
-      "The Fed pays by creating reserves, which are banks' deposits at the Fed. Its balance sheet went from {v:WALCL@2020-02|tm1} to {v:WALCL@2020-06|tm1} in four months. It took more than five years to grow by that much after 2008."
-     ],
-     "chart": {
-      "title": "The Fed's balance sheet",
-      "from": "2019-07",
-      "to": "2021-06",
-      "series": [
-       {
-        "id": "WALCL",
-        "name": "Everything the Fed owns, $ trillions",
-        "fmt": "num0",
-        "color": "var(--color-cool)",
-        "scale": 1e-06
-       }
-      ],
-      "notes": [
-       {
-        "at": "2020-03",
-        "label": "Fed starts buying"
-       }
-      ],
-      "caption": "The steep part is about ten weeks long. The line goes flat in the summer and then climbs again steadily, because the Fed went on buying long after the emergency was over.",
-      "link": [
-       "#liquidity",
-       "Liquidity"
-      ]
      }
     },
     {
-     "title": "Where the cash went",
+     "title": "Too large for its shop",
      "body": [
-      "Banks' reserves rose from {v:WRESBAL@2020-02|tm1} to {v:WRESBAL@2020-05|tm1} by May. But a good part of the new money ended up in a place few people look: the government's own bank account. The Treasury was borrowing in a hurry to pay for cheques and small business loans, and its balance at the Fed went from {v:WTREGEN@2020-02|tm1} to {v:WTREGEN@2020-07|tm1}.",
-      "The rescue worked, and it left a question. If the safest market in the world needs a rescue, how safe is it? In 2023 regulators decided that most trades should go through a central clearing house, so that one weak dealer can't jam the pipes. The debt has gone on growing in the meantime."
+      "To turn a bond into money you need someone to sell it to. Treasuries go through a small group of large dealers, which buy from one customer and hold on until they find another. After 2008 they were told to hold more capital against everything they own, however safe.",
+      "The market had meanwhile grown. Federal debt was {v:GFDEBTN@2008-01|tm1} in early 2008 and {v:GFDEBTN@2020-01|tm1} in early 2020. Dealers' room to hold bonds had not grown in step. On ordinary days it didn't show."
+     ]
+    },
+    {
+     "title": "Only one buyer",
+     "body": [
+      "On Sunday, March 15 the Fed promised to buy at least $500 billion of Treasuries. Yields went on rising for three days. On the 19th it began to buy far more, and by the end of the month it had bought about $1 trillion. By March 27 the yield was 0.72%.",
+      "The promise hadn't worked, because the sellers weren't frightened by the future. They needed cash. The Fed pays with reserves that it creates, and it was the only institution able to make as much as was wanted. Its balance sheet went from {v:WALCL@2020-02|tm1} to {v:WALCL@2020-06|tm1}."
      ],
      "chart": {
       "title": "Two accounts at the Fed",
@@ -8838,25 +8664,34 @@
       "notes": [
        {
         "at": "2020-03",
-        "label": "Dash for cash"
-       },
-       {
-        "at": "2020-07",
-        "label": "Peak"
+        "label": "2020"
        }
       ],
-      "caption": "Blue jumps first. In the summer it slips back while orange climbs, because money the Treasury collects leaves the banks. When the Treasury spends it in 2021, blue goes up again.",
+      "caption": "Blue, the banks' cash, jumps first. In the summer orange climbs as the Treasury borrows ahead of its spending.",
       "link": [
        "#liquidity",
        "Liquidity"
       ]
      }
+    },
+    {
+     "title": "Rescue or reward?",
+     "body": [
+      "Supporters say that there was no time to sort the careful from the careless, and that a frozen Treasury market would have stopped mortgages, payrolls and the government itself. Critics say that funds which had borrowed many times their own money were saved from their own bets, and will do it again because they expect the same. Regulators later decided that most trades should go through a central clearing house. The borrowing behind such bets has since grown past its level of 2020."
+     ]
+    },
+    {
+     "title": "Three words that aren't the same",
+     "body": [
+      "People use safe, liquid and cash as if they meant one thing. Safe means that you will be paid. Liquid means that you can sell quickly without losing much. Cash means that you don't have to sell at all.",
+      "In ordinary times one asset can be all three, and nobody has to ask which of them they are relying on. It took nine days in 2020 to find out that many large institutions had written down the first and needed the third."
+     ]
     }
    ],
    "lessons": [
     {
      "title": "It took purchases, not promises",
-     "body": "Announcing the programme on 15 March didn't stop the selling, since the sellers needed cash whatever the Fed said. Yields turned when the buying was stepped up on 19 March. The study names the sellers as mutual funds, foreign official holders and hedge funds.",
+     "body": "Announcing the program on 15 March didn't stop the selling, since the sellers needed cash whatever the Fed said. Yields turned when the buying was stepped up on 19 March. The study names the sellers as mutual funds, foreign official holders and hedge funds.",
      "cite": "Vissing-Jorgensen (2021), *The Treasury Market in Spring 2020 and the Response of the Federal Reserve*, Journal of Monetary Economics."
     },
     {
@@ -8870,7 +8705,7 @@
      "cite": "Barth and Kahn (2021), *Hedge Funds and the Treasury Cash-Futures Disconnect*, Office of Financial Research Working Paper 21-01."
     }
    ],
-   "sources": "Federal Reserve (balance sheet, reserves, the Treasury's account, dollar index), Federal Reserve Bank of Chicago (financial conditions index), US Treasury (debt), Vissing-Jorgensen (2021) and the Federal Reserve Bank of New York on daily yields. The daily jump in yields can't be seen in monthly averages, so it is given in the text and not in a chart."
+   "sources": "US Treasury (daily 10-year yields of March 9, 18 and 27, 2020), Federal Reserve (balance sheet, reserves, the Treasury's account, dollar index), Federal Reserve Bank of Chicago (financial conditions index), S&P 500 at month-end, Vissing-Jorgensen (2021) on the sellers and the Fed's purchases. Calculated here: the price on March 18 of a 10-year bond sold at par on March 9. At 0.54% a year, 6% is about eleven years of interest. Federal debt includes what the government owes its own trust funds. The charts use monthly averages, in which the jump in yields can't be seen."
   },
   {
    "kind": "case",
@@ -9399,69 +9234,86 @@
    "id": "great-resignation",
    "tab": "demographics",
    "kicker": "People and work",
-   "title": "Everybody was quitting. Almost nobody stopped working.",
-   "dek": "In 2021 Americans walked out of their jobs in record numbers. There were essays about burnout, and about a generation that had looked at death and decided against spreadsheets. Meanwhile the share of people with a job was going up every season. Both things were true, and the explanation is less romantic than the essays.",
+   "title": "Five in six of the people who quit in the Great Resignation would have quit in a normal year",
+   "dek": "In 2021 Americans left their jobs in record numbers. There were essays about burnout, and about people who had looked at death and thought again about spreadsheets. More than 47 million resignations were counted that year. It is a huge number, and the first thing to ask about a huge number is what it usually is.",
    "from": "2000-12",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:JTSQUR@2021-11|pct1}",
-     "label": "of all workers quit in November 2021, a record matched the next April"
+     "value": "47.6 million",
+     "label": "times that Americans quit a job in 2021 (calculated)"
     },
     {
-     "value": "{v:JTSQUR@2009-08|pct1}",
-     "label": "quit in August 2009, the lowest month on record"
+     "value": "40.7 million",
+     "label": "times they would have at the rate of 2019 (calculated)"
+    },
+    {
+     "value": "76.2 million",
+     "label": "people hired in 2021 (calculated)"
     },
     {
      "value": "{v:LNS12300060@2020-12|pct1} to {v:LNS12300060@2022-12|pct1}",
      "label": "people aged 25 to 54 with a job, December 2020 to December 2022"
-    },
-    {
-     "value": "{v:JTSQUR@2026-10|pct1}",
-     "label": "quit in October 2026"
     }
    ],
    "sections": [
     {
-     "title": "The professor's phrase",
+     "title": "A phrase that beat its facts",
      "body": [
-      "In May 2021 a management professor in Texas, Anthony Klotz, told a reporter that “the great resignation is coming”. He thought people had been putting off leaving, and had used the pandemic to think about their lives. For a forecast it did very well. Over the year Americans quit more than 47 million times.",
-      "The phrase did even better than the forecast. A resignation sounds like an ending. Readers pictured people clearing their desks and going to live by a lake."
+      "In May 2021 a management professor in Texas, Anthony Klotz, told a reporter that the great resignation was coming. As a forecast it did very well. The share of workers quitting each month reached {max:JTSQUR@2021-01..2022-12|pct1}, the highest since the figures began in 2000.",
+      "A resignation sounds like an ending. Readers pictured people clearing their desks and going to live by a lake."
+     ]
+    },
+    {
+     "title": "The usual number",
+     "body": [
+      "Americans quit all the time. In 2019, which nobody wrote essays about, they did it 42 million times. With the same rate and the jobs of 2021, there would have been 40.7 million. There were 47.6 million, so the extra was 6.9 million. In 2022 it was about 8 million (calculated).",
+      "In other words roughly five out of six of those who quit were doing what people do in an ordinary year. The part that was new is about one in six, and it needs a smaller explanation than a change in the meaning of work."
      ],
+     "quote": "Five out of six of those who quit were doing what people do in an ordinary year.",
      "chart": {
-      "title": "How many workers quit each month",
-      "from": "2000-12",
-      "to": "2026-12",
+      "kind": "bars",
+      "title": "Americans who quit a job, millions a year",
+      "from": "2019-01",
+      "to": "2025-12",
+      "cats": [
+       "2019",
+       "2020",
+       "2021",
+       "2022",
+       "2023",
+       "2024",
+       "2025"
+      ],
       "series": [
        {
-        "id": "JTSQUR",
-        "name": "Quits, % of all workers",
-        "fmt": "pct1",
-        "color": "var(--color-accent)"
+        "name": "Quits, millions (added up from monthly figures)",
+        "values": [
+         42.2,
+         35.9,
+         47.6,
+         50.6,
+         44.2,
+         39.3,
+         38.0
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num1"
        }
       ],
-      "notes": [
-       {
-        "at": "2009-08",
-        "label": "Lowest"
-       },
-       {
-        "at": "2021-11",
-        "label": "Record"
-       }
-      ],
-      "caption": "People quit when times are good and stay put when they are frightened. The figures start in December 2000. The peak of 2021 and 2022 is the highest in them.",
+      "src": "Bureau of Labor Statistics (calculated)",
+      "caption": "The bars of 2021 and 2022 stand above that of 2019, though not by much. By 2024 there were fewer than before the pandemic.",
       "link": [
        "#economy?s=labour",
-       "Economy: jobs"
+       "Economy: labor"
       ]
      }
     },
     {
-     "title": "Where did they all go?",
+     "title": "Where did they go?",
      "body": [
-      "To work, mostly. In November 2021, when about 4.5 million people quit, employers took on 6.9 million. When Pew Research asked people who had left a job in 2021 what they were doing a few months later, 55% were working full time and 23% part time. Pew left out those who had retired.",
-      "The share of people aged 25 to 54 with a job went from {v:LNS12300060@2020-12|pct1} at the end of 2020 to {v:LNS12300060@2021-12|pct1} a year later, right through the year of the great resignation. By March 2023 it was {v:LNS12300060@2023-03|pct1}, higher than just before the pandemic."
+      "To another job, mostly. In 2021 employers hired 76.2 million people while 68.9 million left for any reason. When Pew Research asked people who had left a job that year what they were doing some months later, more than three-quarters were working. It didn't count those who had retired.",
+      "The share of people aged 25 to 54 with a job rose right through the year of the great resignation, and by March 2023 it was higher than before the pandemic."
      ],
      "chart": {
       "title": "Quitting and working, together",
@@ -9484,72 +9336,36 @@
       ],
       "notes": [
        {
-        "at": "2020-04",
-        "label": "Lockdown"
-       },
-       {
         "at": "2021-11",
-        "label": "Record quits"
+        "label": "Quits peak"
        }
       ],
-      "caption": "If people had been leaving work, blue would fall as orange rises. They climb together.",
+      "caption": "If people had been giving up work, one line would fall as the other rises. They climb together.",
       "link": [
        "#demographics",
        "Demographics"
       ]
-     },
-     "quote": "It was called the Great Resignation. The Great Job Swap would have been more accurate and sold fewer magazines."
-    },
-    {
-     "title": "Why then?",
-     "body": [
-      "Because they could. There were {v:JTSJOL@2021-01|mb1} vacancies in January 2021 and {v:JTSJOL@2022-03|mb1} in March 2022. Every restaurant had a sign in the window. A cook who disliked the boss could cross the street and earn more by dinner time.",
-      "One person's exit is another's opening. Somebody leaves the warehouse for the office, and somebody leaves the café for the warehouse. Economists call it a vacancy chain, and in a good year the chains get long. In the Pew survey the reasons people gave were old ones: low pay, no prospects and not being respected."
-     ]
-    },
-    {
-     "title": "What it did to pay",
-     "body": [
-      "The Atlanta Fed follows the same people from one year to the next. Their typical raise went from {v:FRBATLWGT3MMAUMHWGO@2021-05|pct1} in May 2021 to {v:FRBATLWGT3MMAUMHWGO@2022-07|pct1} in July 2022, the largest in a record that goes back to 1997. The biggest gains went to the worst paid, which undid part of a forty-year trend.",
-      "It wasn't pure profit. In June 2022 prices were {v:CPIAUCSL:yoy@2022-06|pct1} higher than a year before, so the typical raise bought less than the old wage had. Swapping jobs was how many people kept up."
-     ],
-     "chart": {
-      "title": "Quits come first, and raises follow",
-      "from": "2001-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "JTSQUR",
-        "name": "Quits, % of all workers",
-        "fmt": "pct1",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "FRBATLWGT3MMAUMHWGO",
-        "name": "Typical raise over a year, %",
-        "fmt": "pct0",
-        "color": "var(--color-ok)",
-        "right": true
-       }
-      ],
-      "notes": [
-       {
-        "at": "2021-11",
-        "label": "Record quits"
-       }
-      ],
-      "caption": "Raises peak more than half a year after quits do. The two have come down together since. That they move together doesn't show which moves the other.",
-      "link": [
-       "#economy?s=labour",
-       "Economy: jobs"
-      ]
      }
     },
     {
-     "title": "The part that was true",
+     "title": "Why one in six?",
      "body": [
-      "Some people did leave for good. The share of everyone over 16 who is working or looking was {v:CIVPART@2020-02|pct1} in February 2020 and {v:CIVPART@2022-12|pct1} at the end of 2022. The missing were largely older people. Some had retired early, and many had simply reached the age for it.",
-      "Then it ended, without an essay. By 2024 the quits rate was back below its level of 2019, and in October 2026 it was {v:JTSQUR@2026-10|pct1}. Hardly anyone writes about people who would like to leave and don't. The typical raise is {v:FRBATLWGT3MMAUMHWGO@2026-11|pct1}, much what it was in 2019."
+      "Because they could. There were {v:JTSJOL@2021-01|mb1} openings in January 2021 and {v:JTSJOL@2022-03|mb1} in March 2022. A cook who disliked the boss could cross the street and earn more by dinner time. One person's exit is also another's opening, so quitting feeds on itself.",
+      "Raises followed. The Atlanta Fed's figure for the same person's pay went from {v:FRBATLWGT3MMAUMHWGO@2021-05|pct1} to {v:FRBATLWGT3MMAUMHWGO@2022-07|pct1} in little more than a year, and rose most for the worst paid. Prices went up faster still for much of that time."
+     ]
+    },
+    {
+     "title": "What the essays got right",
+     "body": [
+      "Some people did stop for good, chiefly older ones who retired a little early. Surveys of those who quit found real grievances: low pay, no prospects, not being respected. They were the same reasons that people had given before. What had changed was that acting on them had become cheap.",
+      "Employers complained of disloyalty and some commentators of laziness. Others saw a new independence. Neither account fits the figures very well. The figures show people who wanted a better job and for once could get one."
+     ]
+    },
+    {
+     "title": "The quiet that followed",
+     "body": [
+      "In October 2026 the share quitting each month was {v:JTSQUR@2026-10|pct1}, lower than in 2019. That should mean some millions a year who would have left in an ordinary market and are staying where they are. There is no name for it and there are few essays.",
+      "A record always comes with a story, and the story grows to the size of the record. It ought to grow to the size of the difference. What stood out in 2021 was not that so many people quit. It was that so many always do."
      ]
     }
    ],
@@ -9570,7 +9386,7 @@
      "cite": "Akerlof, Rose and Yellen (1988), *Job Switching and Job Satisfaction in the U.S. Labor Market*, Brookings Papers on Economic Activity."
     }
    ],
-   "sources": "Bureau of Labor Statistics (quits, hires, vacancies, employment and prices), Federal Reserve Bank of Atlanta (Wage Growth Tracker, three-month average), Pew Research Center (survey of February 2022), Bloomberg Businessweek (May 2021)."
+   "sources": "Bureau of Labor Statistics (quits, hires, separations, openings, employment), Federal Reserve Bank of Atlanta (Wage Growth Tracker, three-month average), Pew Research Center (survey of February 2022), Bloomberg Businessweek (May 2021). Calculated here: monthly quits, hires and separations added up over each year (series JTSQUL, JTSHIL and JTSTSL, seasonally adjusted, not on the charts); and the quits there would have been with the average monthly rate of 2019, 2.3%, applied to the jobs of 2021 and 2022. One person can quit more than once in a year. The rate of 2019 was itself high by the standards of the past, so against a longer average the extra would be larger."
   },
   {
    "kind": "case",
