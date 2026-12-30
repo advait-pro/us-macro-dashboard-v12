@@ -3,7 +3,7 @@ site/data/power-map.json (plants, planned units, high-voltage lines) and site/da
 (counties and the utilities that serve them).
 
 Every number is published by EIA, except the ones worked out here and labelled so on the page:
-  plant load factor = a plant's net generation in the year / (its nameplate capacity x hours in the year),
+  plant load factor = a plant's net generation in the year / (its net summer capacity x hours in the year), the way EIA works it out,
   owners' capacity  = each unit's nameplate capacity x the share EIA lists for that owner.
 
 Sources (none needs a key)
@@ -20,8 +20,10 @@ import csv
 import datetime as dt
 import io
 import json
+import math
 import re
 import time
+import unicodedata
 import urllib.parse
 import zipfile
 
@@ -124,7 +126,7 @@ def plants():
             y = r.get('Operating Year')
             if isinstance(y, int):
                 p['y0'] = min(p['y0'] or y, y)
-            units.append((pid, str(r['Generator ID']).strip(), r['Entity Name'], mw, f, y if isinstance(y, int) else None))
+            units.append((pid, str(r['Generator ID']).strip(), r['Entity Name'], mw, f, y if isinstance(y, int) else None, num(r.get('Net Summer Capacity (MW)')) or mw))
             ry = r.get('Planned Retirement Year')
             if isinstance(ry, int):
                 retire[ry, f] += mw
@@ -177,6 +179,7 @@ def shares():
 
 # ---------------------------------------------------------------- utilities
 def norm(s):
+    s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode()
     s = re.sub(r'[^a-z]', '', re.sub(r'\b(county|parish|borough|census area|municipality|city and)\b', '', str(s).lower().replace('saint ', 'st ').replace('ste. ', 'ste ')))
     return s
 
@@ -184,13 +187,14 @@ def norm(s):
 def utilities():
     y, z = latest_zip('eia861', r'f861(\d{4})\.zip')
     U = {}
-    ws = member(z, 'Sales_Ult_Cust_2')['States']
-    for i, r in enumerate(ws.iter_rows(min_row=4, values_only=True)):
+    # the second file has the wire companies of Texas, whose customers buy from separate sellers
+    rows = [r for f, s in (('Sales_Ult_Cust_2', 'States'), ('Delivery_Companies', 'Delivery Companies')) for r in member(z, f)[s].iter_rows(min_row=4, values_only=True)]
+    for r in rows:
         if not r or not isinstance(r[1], (int, float)) or r[1] in (99999, 88888):
             continue
         if r[4] not in ('Bundled', 'Delivery'):   # each customer once: energy-only sellers use another firm's wires
             continue
-        u = U.setdefault((int(r[1]), r[6]), {'id': int(r[1]), 'n': r[2], 'st': r[6], 'own': r[7], 'rr': 0, 'rs': 0, 'cust': 0, 'mwh': 0, 'deliv': 0})
+        u = U.setdefault((int(r[1]), r[6]), {'id': int(r[1]), 'n': r[2], 'st': r[6], 'own': r[7], 'rr': 0, 'rs': 0, 'cust': 0, 'mwh': 0, 'deliv': 0, 'ba': r[8]})
         u['cust'] += num(r[23]) or 0
         u['mwh'] += num(r[22]) or 0
         if r[4] == 'Bundled':
@@ -198,6 +202,11 @@ def utilities():
             u['rs'] += num(r[10]) or 0
         else:
             u['deliv'] = 1
+    # small utilities fill in a short form: totals only, no split by kind of customer
+    for r in table(member(z, 'Short_Form').worksheets[0], 'Utility Number'):
+        if num(r['Total Customers']) and (int(r['Utility Number']), r['State']) not in U:
+            U[int(r['Utility Number']), r['State']] = {'id': int(r['Utility Number']), 'n': r['Utility Name'], 'st': r['State'], 'own': r['Ownership'], 'rr': 0, 'rs': 0,
+                                                       'cust': r['Total Customers'], 'mwh': num(r['Total Sales (MWh)']) or 0, 'deliv': 0, 'ba': r['BA Code']}
     names = {}
     for r in table(member(z, 'Service_Territory')['Counties_States'], 'Utility Number'):
         names.setdefault((r['State'], norm(r['County'])), set()).add((int(r['Utility Number']), r['Utility Name']))
@@ -234,12 +243,12 @@ def mer(tbl):
 # ---------------------------------------------------------------- lines and counties
 def lines():
     import oilgas_geo as G
-    out = collections.defaultdict(list)
+    out, miles = collections.defaultdict(list), collections.defaultdict(float)
     n = 0
     for lo, hi, k in ((230, 344, '230'), (345, 499, '345'), (500, 734, '500'), (735, 2000, '765')):
         off = 0
         while True:
-            q = urllib.parse.urlencode({'where': f"VOLTAGE>={lo} AND VOLTAGE<={hi} AND STATUS='IN SERVICE'", 'outFields': 'OBJECTID', 'outSR': 4326, 'geometryPrecision': 3,
+            q = urllib.parse.urlencode({'where': f"VOLTAGE>={lo} AND VOLTAGE<={hi} AND STATUS IN ('IN SERVICE','NOT AVAILABLE')", 'outFields': 'OBJECTID', 'outSR': 4326, 'geometryPrecision': 3,
                                         'maxAllowableOffset': 0.01, 'resultOffset': off, 'resultRecordCount': 2000, 'orderByFields': 'OBJECTID', 'f': 'json'})
             d = json.loads(http_get(f'{LINES}/query?{q}', timeout=90))
             if 'error' in d:
@@ -247,6 +256,8 @@ def lines():
             fs = d.get('features', [])
             for f in fs:
                 for path in (f.get('geometry') or {}).get('paths', []):
+                    for (x0, y0), (x1, y1) in zip([c[:2] for c in path], [c[:2] for c in path[1:]]):
+                        miles[k] += 69.05 * math.hypot(y1 - y0, (x1 - x0) * math.cos(math.radians((y0 + y1) / 2)))
                     pts = [p for p in (G.project(*c[:2]) for c in path) if p]
                     pts = G._dp(pts, 0.35)
                     if len(pts) > 1:
@@ -257,7 +268,7 @@ def lines():
                 break
     if n < 5000:
         raise RuntimeError(f'only {n} line sections')
-    return {k: ''.join(v) for k, v in out.items()}
+    return {k: ''.join(v) for k, v in out.items()}, {k: round(v) for k, v in miles.items()}
 
 
 def counties(names):
@@ -267,18 +278,45 @@ def counties(names):
     for sr in r.iterShapeRecords():
         a = sr.record.as_dict()
         st, key = a['STUSPS'], (a['STUSPS'], norm(a['NAME']))
-        full = (st, norm(a['NAMELSAD']) + 'city') if 'city' in a['NAMELSAD'].lower() else key
-        us = names.get(key) or names.get(full)
+        if a['NAMELSAD'].endswith(' city'):   # an independent city: never the county of the same name
+            key = (st, norm(a['NAMELSAD']))
+        us = names.get(key)
         if us:
-            hit.add(key if key in names else full)
+            hit.add(key)
         d = G._path(G._parts(sr.shape), 0.25, close=True)
         if d:
             out.append({'f': a['GEOID'], 'n': a['NAMELSAD'], 'st': st, 'd': d, 'u': sorted(i for i, _ in us or [])})
     return out, sorted(set(names) - hit)
 
 
+# ---------------------------------------------------------------- parents
+# EIA lists the company that holds each unit, not the group above it. These are the large groups whose companies carry
+# names that show it; project companies with other names stay on their own, so wind and solar groups are understated.
+PARENTS = [
+    ('NextEra Energy', r'florida power & light|nextera|^fpl |esi '), ('Duke Energy', r'^duke energy|piedmont natural'), ('Southern Company', r'^(georgia|alabama|mississippi|southern) power co|^southern power'),
+    ('Dominion Energy', r'^virginia electric|^dominion|^coastal virginia'), ('Constellation', r'^constellation|^calpine|^exelon (nuclear|power|generation)'), ('Vistra', r'^luminant|^vistra|^dynegy|^energy harbor|^la ?frontera'),
+    ('American Electric Power', r'^(appalachian|indiana michigan|kentucky|ohio) power co|^public service co of oklahoma|^southwestern electric power|^aep |^wheeling power'),
+    ('Berkshire Hathaway Energy', r'^pacificorp|^midamerican|^nevada power|^sierra pacific power|^bhe |^calenergy'), ('Entergy', r'^entergy|^system energy res'), ('Xcel Energy', r'^northern states power|^public service co of colorado|^southwestern public service'),
+    ('NRG Energy', r'^nrg '), ('Ameren', r'^union electric|^ameren'), ('DTE Energy', r'^dte '), ('AES', r'^aes |^indianapolis power|^dayton power'), ('PPL', r'^kentucky utilities|^louisville gas|^ppl '),
+    ('Evergy', r'^evergy|^westar|^kansas city power'), ('Alliant Energy', r'^interstate power|^wisconsin power & light'), ('WEC Energy', r'^wisconsin electric|^wisconsin public service|^we power'),
+    ('US Army Corps of Engineers', r'^usace'), ('US Bureau of Reclamation', r'^u ?s bureau of rec'), ('CMS Energy', r'^consumers energy|^cms '), ('PSEG', r'^pseg'), ('Talen Energy', r'^talen'),
+    ('Tennessee Valley Authority', r'^tennessee valley auth'), ('Avangrid (Iberdrola)', r'^avangrid'), ('RWE', r'^rwe'), ('Invenergy', r'^invenergy'), ('Pacific Gas & Electric', r'^pacific gas & elec'),
+    ('EDP Renewables', r'^edp |^edpr'), ('Enel', r'^enel '), ('Clearway Energy', r'^clearway'), ('Ørsted', r'^orsted|^ørsted'), ('Brookfield', r'^brookfield|^great river hydro'), ('ENGIE', r'^engie'),
+    ('FirstEnergy', r'^firstenergy|^monongahela power'), ('OGE Energy', r'^oklahoma gas & elec'), ('Emera', r'^tampa electric'), ('Pinnacle West', r'^arizona public service'),
+]
+
+
+def parent(n):
+    return next((p for p, rx in PARENTS if re.search(rx, n, re.I)), n)
+
+
 # ---------------------------------------------------------------- build
-def build():
+def fred_csv(sid, start):
+    t = http_get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}', timeout=40).decode()
+    return {dt.date.fromisoformat(d): float(v) if v not in ('', '.') else None for d, v in (x.strip().split(',')[:2] for x in t.splitlines()[1:])}
+
+
+def build(fred=fred_csv):
     asof, P, units, plan, retire, gone = plants()
     log('Power', 'generators', 'ok', f'{len(P)} plants, to {asof}')
     gy, gen = generation()
@@ -288,15 +326,15 @@ def build():
 
     # capacity in service all year, for the plant load factor
     full = collections.defaultdict(float)
-    for pid, _, _, mw, _, y in units:
+    for pid, _, _, _, _, y, summer in units:
         if y and y < gy:
-            full[pid] += mw
+            full[pid] += summer
     rows, by_state, plf = [], {}, collections.defaultdict(lambda: [0.0, 0.0])
     owners = collections.defaultdict(lambda: collections.defaultdict(float))
-    for pid, unit, op, mw, f, _ in units:
+    for pid, unit, op, mw, f, _, _ in units:
         for o, s in own.get((pid, unit)) or [(op, 1)]:
             owners[o][f] += mw * s
-    newer = {pid for pid, _, _, _, _, y in units if y and y >= gy}
+    newer = {pid for pid, _, _, _, _, y, _ in units if y and y >= gy}
     for p in P.values():
         mw = sum(p['mw'].values())
         main = max(p['mw'], key=p['mw'].get)
@@ -313,6 +351,7 @@ def build():
         if lf is not None:
             plf[main][0] += g
             plf[main][1] += full[p['id']] * hours
+            s['lf'] = [a + b for a, b in zip(s.get('lf', (0, 0)), (g, full[p['id']] * hours))]
         if p['xy']:
             rows.append([p['n'], p['st'], p['co'], p['op'], p['xy'][0], p['xy'][1], FUELS.index(main), round(mw, 1), None if g is None else round(g / 1000, 1),
                          None if lf is None else round(lf, 1), p['y0']])
@@ -324,6 +363,24 @@ def build():
         h, d = mer(t)
         hist[t], desc[t] = {k: [x for x in v if x[0] >= '1990'] for k, v in h.items()}, d
 
+    groups = collections.defaultdict(lambda: [collections.defaultdict(float), set()])
+    for o, v in owners.items():
+        g = groups[parent(o)]
+        g[1].add(o)
+        for f, x in v.items():
+            g[0][f] += x
+    gtop = sorted(groups.items(), key=lambda kv: -sum(kv[1][0].values()))
+    bas = collections.defaultdict(lambda: collections.defaultdict(float))
+    for p in P.values():
+        for f, v in p['mw'].items():
+            bas[p['ba'] or '?'][f] += v
+    prices = {}
+    for sid, k in (('CUSR0000SEHG', 'water'), ('CUSR0000SEHF01', 'power'), ('CPIAUCSL', 'all')):   # consumer price indexes, BLS via FRED
+        try:
+            prices[k] = [[d.isoformat()[:7], v] for d, v in sorted(fred(sid, '2000-01-01').items()) if v is not None]
+        except Exception as e:
+            log('Power', sid, 'STALE', f'{type(e).__name__}: {e}')
+            prices[k] = ((C.read_json('power.json') or {}).get('prices') or {}).get(k)
     top = sorted(owners.items(), key=lambda kv: -sum(kv[1].values()))
     kinds = collections.defaultdict(lambda: [0, 0, 0.0])
     for u in U.values():
@@ -338,15 +395,17 @@ def build():
                    'planned_mw': round(sum(q['mw'] for q in plan)), 'building_mw': round(sum(q['mw'] for q in plan if q['b'])), 'gwh': round(sum(gen.values()) / 1000)},
         'fuel_mw': {f: round(sum(p['mw'].get(f, 0) for p in P.values())) for f in FUELS},
         'plf': {f: round(a / b * 100, 1) for f, (a, b) in plf.items() if b},
-        'states': {s: {'n': v['n'], 'mw': {f: round(x) for f, x in v['mw'].items() if x >= 0.5}, 'gwh': round(v['gwh'])} for s, v in by_state.items()},
+        'states': {s: {'n': v['n'], 'mw': {f: round(x) for f, x in v['mw'].items() if x >= 0.5}, 'gwh': round(v['gwh']), 'plf': round(v['lf'][0] / v['lf'][1] * 100, 1) if v.get('lf') else None} for s, v in by_state.items()},
         'planned': {str(y): {f: round(sum(q['mw'] for q in plan if q['f'] == f and q['on'][:4] == str(y))) for f in FUELS} for y in years if y >= int(asof[:4])},
         'retiring': {str(y): {f: round(retire.get((y, f), 0)) for f in FUELS} for y in range(int(asof[:4]), int(asof[:4]) + 10)},
         'retired': {str(y): {f: round(gone.get((y, f), 0)) for f in FUELS} for y in range(2005, int(asof[:4]) + 1)},
         'added': {str(y): {f: round(sum(u[3] for u in units if u[4] == f and u[5] == y)) for f in FUELS} for y in range(2005, int(asof[:4]) + 1)},
         'owners': [{'n': o, 'mw': round(sum(v.values())), 'by': {f: round(x) for f, x in v.items() if x >= 0.5}} for o, v in top[:60]],
+        'groups': [{'n': g, 'mw': round(sum(v.values())), 'cos': len(c), 'by': {f: round(x) for f, x in v.items() if x >= 0.5}} for g, (v, c) in gtop[:40]],
+        'operators': {b: {f: round(x) for f, x in v.items() if x >= 0.5} for b, v in bas.items()},
         'owner_count': len(owners),
         'bills': bills, 'outages': rel, 'kinds': {k: [a, round(b), round(c / 1000)] for k, (a, b, c) in kinds.items()},
-        'hist': hist, 'hist_names': desc,
+        'prices': prices, 'hist': hist, 'hist_names': desc,
     }
     mp = {'asof': asof, 'cols': ['name', 'state', 'county', 'operator', 'x', 'y', 'fuel', 'mw', 'gwh', 'plf', 'since'], 'plants': [r for r in rows if r[7] >= 5],
           'small': {'n': sum(r[7] < 5 for r in rows), 'mw': round(sum(r[7] for r in rows if r[7] < 5))},
@@ -354,36 +413,42 @@ def build():
     cs, missed = counties(names)
     if missed:
         log('Power', 'counties without an outline', 'warn', f'{len(missed)}: {missed[:12]}')
-    ids = {i for c in cs for i in c['u']}
-    label = {i: n for v in names.values() for i, n in v}
-    big = collections.defaultdict(lambda: {'cust': 0, 'mwh': 0, 'rr': 0, 'rs': 0, 'own': '', 'deliv': 0})
+    # each utility by state: a firm with millions of customers next door may serve a handful of homes in this one
+    ids = {f"{c['st']}{i}" for c in cs for i in c['u']}
+    for c in cs:
+        c['u'] = [f"{c['st']}{i}" for i in c['u']]
+    label = {f'{k[0]}{i}': n for k, v in names.items() for i, n in v}
+    big = collections.defaultdict(lambda: {'cust': 0, 'mwh': 0, 'rr': 0, 'rs': 0, 'own': '', 'deliv': 0, 'ba': ''})
     for u in U.values():
-        b = big[u['id']]
+        b = big[f"{u['st']}{u['id']}"]
         for k in ('cust', 'mwh', 'rr', 'rs'):
             b[k] += u[k]
+        b['ba'] = u['ba']
         b['own'], b['deliv'] = u['own'], max(b['deliv'], u['deliv'])
-    areas = {'year': uy, 'counties': cs, 'utilities': {str(i): [label[i], big[i]['own'] if i in big else '', round(big[i]['cust']) if i in big else None,
-             round(big[i]['rr'] / big[i]['rs'] * 100, 2) if i in big and big[i]['rs'] else None, big[i]['deliv'] if i in big else 0] for i in sorted(ids)}}
+    areas = {'year': uy, 'counties': cs, 'utilities': {i: [label[i], big[i]['own'] if i in big else '', round(big[i]['cust']) if i in big else None,
+             round(big[i]['rr'] / big[i]['rs'] * 100, 2) if i in big and big[i]['rs'] else None, big[i]['deliv'] if i in big else 0, big[i]['ba'] if i in big else ''] for i in sorted(ids)}}
     return out, mp, areas
 
 
-def run(offline=False):
+def run(offline=False, fred=fred_csv):
     prev = C.read_json('power.json') or {}
-    if offline or time.time() - prev.get('built_ts', 0) < 6 * 86400:
+    if offline or time.time() - prev.get('built_ts', 0) < 20 * 3600:
         return
     try:
-        o, m, a = build()
+        o, m, a = build(fred)
     except Exception as e:
         log('Power', 'power and utilities', 'STALE', f'{type(e).__name__}: {e}')
         return
     old = C.read_json('power-map.json') or {}
     try:
-        m['lines'] = old['lines'] if old.get('lines') and time.time() - old.get('lines_ts', 0) < 90 * 86400 else lines()
-        m['lines_ts'] = old['lines_ts'] if m['lines'] is old.get('lines') else int(time.time())
+        if old.get('miles') and time.time() - old.get('lines_ts', 0) < 90 * 86400:
+            m.update({k: old[k] for k in ('lines', 'miles', 'lines_ts')})
+        else:
+            (m['lines'], m['miles']), m['lines_ts'] = lines(), int(time.time())
     except Exception as e:
         log('Power', 'transmission lines', 'STALE', f'{type(e).__name__}: {e}')
         if old.get('lines'):
-            m['lines'], m['lines_ts'] = old['lines'], old.get('lines_ts', 0)
+            m.update({k: old.get(k) for k in ('lines', 'miles', 'lines_ts')})
     o['built_ts'] = int(time.time())
     C.write_json('power.json', o)
     C.write_json('power-map.json', m)

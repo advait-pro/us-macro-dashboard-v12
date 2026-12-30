@@ -45,6 +45,10 @@ UNCOVERED = [
     ('Transport', 'Tanker and dry bulk futures prices', 'calculated from the holdings of two funds; the exchanges\' own prices are licensed. The Gulf to China price is read against the Shanghai Shipping Exchange spot rate shown beside it'),
     ('Rates', 'Today\'s curve between the quoted maturities', 'an intraday estimate, replaced each evening by the Treasury\'s official figures'),
     ('Liquidity', 'Net liquidity (Fed assets less Treasury cash and reverse repo)', 'a market convention; no agency publishes it. The three inputs are Fed and Treasury figures as published'),
+    ('Power and utilities', 'Owners grouped under a parent, and the share of the largest', 'the groups are assigned by this site from company names in EIA\'s files; EIA publishes no ranking by parent'),
+    ('Power and utilities', 'Home price by county', 'an average of the utilities that serve a county, weighted by their customers in the state; nobody publishes prices by county. Prices by state are checked'),
+    ('Power and utilities', 'Miles of high-voltage line', 'measured on the public map, which has gaps; the industry\'s own count is not free'),
+    ('Company values', 'Total by group, and price change weighted by size', 'added up by this site for its own groups; the share counts of the largest are checked'),
     ('Oil and gas', 'Regional groupings of trade partners', 'the groups are defined by this site; country figures add up to the EIA total, which is checked'),
     ('Oil and gas', 'Pennsylvania well totals', 'the state publishes wells, not a statewide unconventional total by month'),
     ('Banking', 'Incremental loan-to-deposit ratio', 'defined by this site; its loan and deposit inputs are checked'),
@@ -1345,6 +1349,53 @@ def energy():
     yield curves
 
 
+def power():
+    o = J('power.json')
+    if not o:
+        return
+    Y = str(o['gen_year'])
+
+    def output():
+        tot = sum(v for d, v in o['hist']['T07.02A']['ELETPUS'] if d[:4] == Y) / 1000
+        add('Power and utilities', 'Output of every plant added up', o['totals']['gwh'] / 1000, tot, 'EIA Monthly Energy Review, Table 7.2a', 2, 0.015, 'TWh', Y, True, 'EIA adds an estimate for plants it does not survey')
+        s = {}
+        for k in ('CLETPUS', 'PAETPUS', 'NGETPUS', 'OJETPUS', 'NUETPUS', 'HPETPUS', 'HVETPUS', 'WDETPUS', 'WSETPUS', 'GEETPUS', 'SOETPUS', 'WYETPUS'):
+            for d, v in o['hist']['T07.02A'][k]:
+                s[d] = s.get(d, 0) + v
+        series('Power and utilities', 'Electricity by source adds up to the total', s, dict(o['hist']['T07.02A']['ELETPUS']), 'EIA, published total', 2, 0.01, 'GWh', True)
+    yield output
+
+    def factors():
+        def year(t, cols):
+            for r in re.findall(r'<tr.*?</tr>', get(f'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_{t}', ua='us-macro-dashboard research bot admin@example.org').decode('utf-8', 'replace'), re.S):
+                c = [re.sub(r'<[^>]+>|&nbsp;|[,%\s]', '', x) for x in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', r, re.S)]
+                if c and c[0] == Y and len(c) > max(cols.values()):
+                    return {k: float(c[i]) for k, i in cols.items()}
+            raise ValueError(f'no row for {Y}')
+        eia = {**year('6_07_a', {'coal': 2}), **year('6_07_b', {'hydro': 4, 'nuclear': 6, 'solar': 12, 'wind': 16})}
+        for k, v in eia.items():
+            add('Power and utilities', f'Plant load factor, {k}', o['plf'][k], v, 'EIA Electric Power Monthly, Table 6.07', 2, 2.5, '%', Y, note='ours leaves out plants with a unit that opened during the year')
+    yield factors
+
+    def prices():
+        m = [v for d, v in o['hist']['T09.08']['ESRCUUS'] if d[:4] == Y]
+        add('Power and utilities', 'Average home price of electricity', o['bills']['U.S. Total']['res'][2], sum(m) / len(m), 'EIA Monthly Energy Review, average of the months', 2, 0.02, 'cents', Y, True)
+        B = [b['res'] for s, b in o['bills'].items() if s in NAMES]
+        add('Power and utilities', 'Home customers, states added up', sum(b[0] for b in B) / 1e6, o['bills']['U.S. Total']['res'][0] / 1e6, 'EIA-861, its own total', 2, 0.001, 'million', Y, True)
+        k = o['kinds']
+        add('Power and utilities', 'Customers of every kind of utility added up', sum(v[1] for n, v in k.items() if not n.startswith(('Retail', 'Behind'))) / 1e6, sum(o['bills']['U.S. Total'][x][0] for x in ('res', 'com', 'ind')) / 1e6, 'EIA-861, all customers', 2, 0.02, 'million', Y, True)
+    NAMES = set('Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada Ohio Oklahoma Oregon Pennsylvania Tennessee Texas Utah Vermont Virginia Washington Wisconsin Wyoming'.split()) | {
+        'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Rhode Island', 'South Carolina', 'South Dakota', 'West Virginia', 'District of Columbia'}
+    yield prices
+
+    def values():
+        d, heat = J('companies.json'), {x['t']: x for x in J('markets.json')['heat']['equities']['items']}
+        both = [(x, heat[x['t']]) for k in ('power', 'banking', 'oilgas') for x in d[k]['items'] if x['t'] in heat]
+        for x, y in both:
+            add('Company values', f"Shares counted: {x['name']}", x['shares'] / 1e6, y['shares'] / 1e6, 'the heatmap\'s own reading of the SEC data service', 2, 0.03, 'million', x['shares_asof'], True)
+    yield values
+
+
 def world_trade():
     W = J('world-energy.json')
     if not W:
@@ -1947,7 +1998,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_overview, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_overview, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

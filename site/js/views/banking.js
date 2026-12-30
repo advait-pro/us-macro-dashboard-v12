@@ -3,6 +3,7 @@
 import { h, legend, legendHighlight, countUp, timeChart } from '../charts.js';
 import { barChart } from '../bars.js';
 import { load, T, yoy, last, at, fmt, startOf } from '../data.js';
+import { companies } from './companies.js';
 import { viewHead, section, failed, panel, panels, readingCell, note, table, seg, control, select } from '../ui.js';
 import { rangeControl, controls, C } from './common.js';
 import { chartGrid } from './grid.js';
@@ -11,7 +12,7 @@ import { tileMap, scale } from './demographics.js';
 import { GRID } from './states.js';
 
 export const SUBS = [['snapshot', 'Snapshot'], ['loans', 'Loans'], ['deposits', 'Deposits and funding'], ['pricing', 'Yields and costs'],
-  ['profit', 'Profitability'], ['rates', 'Deposit rates'], ['cards', 'Credit cards'], ['quality', 'Asset quality'], ['mortgages', 'Mortgages'], ['households', 'Household wealth'], ['ib', 'IB details']];
+  ['profit', 'Profitability'], ['rates', 'Deposit rates'], ['cards', 'Credit cards'], ['quality', 'Asset quality'], ['mortgages', 'Mortgages'], ['households', 'Household wealth'], ['ib', 'IB details'], ['companies', 'Companies']];
 
 const SRC = {
   fdic: 'FDIC call reports, all insured banks',
@@ -62,19 +63,20 @@ export async function render(root, params, { setParam, sub }) {
   const ctx = { b, f, F, q, r, fr, ny, tq, params, setParam };
   if (sub === 'ib') { try { ctx.mix = await load('bankmix.json'); } catch (e) { ctx.mix = null; } }
   if (sub === 'households') { try { ctx.hh = await load('households.json'); } catch (e) { root.append(failed('Household wealth data', e)); return; } }
-  const draw = { snapshot, loans, deposits, pricing, profit, rates, cards, quality, mortgages, households, ib }[sub] || snapshot;
+  const draw = { snapshot, loans, deposits, pricing, profit, rates, cards, quality, mortgages, households, ib, companies: (r, c) => companies(r, 'banking', c, 'Interactive Brokers is counted by its listed Class A shares only; most of the business belongs to a private holding company.') }[sub] || snapshot;
   const cv = COVERS[sub] || COVERS.snapshot;
   try { const c = cv(ctx); root.append(cover({ ...c, old: [], now: [], scene: SCENE_OF[sub] || 'skyline', seed: (sub || 'x').length * 7 + 3, cap: null })); } catch (e) { console.error(e); }
-  draw(root, ctx);
-  if (sub !== 'households') root.append(note(`Bank totals are summed from the quarterly call reports of every FDIC-insured bank and savings institution (${(f.banks || []).slice(-1)[0]?.toLocaleString('en-US') || 'about 4,300'} institutions in the latest quarter); dollar figures are not adjusted for inflation. Ratios that use a quarter's income are annualised and divide by the average of the quarter's opening and closing balance. This section is in beta: tell us what is missing or wrong.`));
+  await draw(root, ctx);
+  if (sub !== 'households' && sub !== 'companies') root.append(note(`Bank totals are summed from the quarterly call reports of every FDIC-insured bank and savings institution (${(f.banks || []).slice(-1)[0]?.toLocaleString('en-US') || 'about 4,300'} institutions in the latest quarter); dollar figures are not adjusted for inflation. Ratios that use a quarter's income are annualised and divide by the average of the quarter's opening and closing balance. This section is in beta: tell us what is missing or wrong.`));
 }
 
 
 // ---------------------------------------------------------------- covers: one per sub-tab, its own history behind the title
 const pctYoY = (pts) => { const a = lastV(pts), b2 = a && ago(pts, a[0], 12); return a && b2 ? ((a[1] / b2[1]) - 1) * 100 : null; };
 const lastN = (pts, d = 2) => { const a = lastV(pts); return a ? a[1].toFixed(d) : 'n/a'; };
-const SCENE_OF = { snapshot: 'skyline', loans: 'build', deposits: 'reservoir', pricing: 'balance', profit: 'profits', rates: 'savings', cards: 'street', quality: 'storm', mortgages: 'suburb', households: 'family', ib: 'river' };
+const SCENE_OF = { snapshot: 'skyline', loans: 'build', deposits: 'reservoir', pricing: 'balance', profit: 'profits', rates: 'savings', cards: 'street', quality: 'storm', mortgages: 'suburb', households: 'family', ib: 'river', companies: 'tickerboard' };
 const COVERS = {
+  companies: () => ({ kicker: 'Banking · Companies', title: ['The listed ', 'banks'], sub: 'What the market says the largest US banks, brokers and advisory firms are worth.' }),
   snapshot: ({ q, r }) => ({ kicker: 'Banking · Snapshot', title: ['US banks, ', 'at a glance'],
     sub: `${tn(2)(lastV(q('loans'))[1])} of loans, ${tn(2)(lastV(q('deposits'))[1])} of deposits and a ${lastN(r('nim'))}% net interest margin across every insured bank.`,
     cap: 'Behind this text: every loan and deposit category since 2015, with total loans in orange.',

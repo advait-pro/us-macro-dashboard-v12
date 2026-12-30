@@ -1173,6 +1173,8 @@ SOURCES = [
     ('Household wealth', 'Federal Reserve Z.1 Financial Accounts of the United States, table S1M.b (formerly B.101): households and nonprofit organizations, quarterly since 1952, from the tables published with each release; personal saving rate (BEA, via FRED)', 'https://www.federalreserve.gov/releases/z1/'),
     ('Investment banking', 'Annual reports (10-K) of JPMorgan Chase, Goldman Sachs, Morgan Stanley, Bank of America and Citigroup on SEC EDGAR: investment banking fees by activity and markets revenue', 'https://www.sec.gov/edgar/search/'),
     ('Oil and gas', 'EIA: spot prices, weekly petroleum and gas storage reports, monthly production, imports and exports by country, refinery capacity report, refinery utilisation, PADD pipeline movements, company-level crude imports, U.S. crude oil and natural gas proved reserves, Short-Term Energy Outlook regional production, Drilling Productivity Report (to June 2024), U.S. liquefaction capacity, state-to-state gas pipeline capacity and EIA public map layers; Census Gazetteer files for place locations; Pennsylvania DEP oil and gas production reports for well-level data', 'https://www.eia.gov/'),
+    ('Power and utilities', 'EIA: monthly inventory of generators (EIA-860M) for plants, planned units and retirements; owners of jointly owned units (EIA-860); output by plant (EIA-923); utilities, the counties they serve, prices, bills and outages (EIA-861); generation, sales and prices by month (Monthly Energy Review). High-voltage lines: Homeland Infrastructure Foundation-Level Data, last updated in 2023. County outlines: Census Bureau. Consumer prices: BLS through FRED', 'https://www.eia.gov/electricity/data.php'),
+    ('Company values', 'Market value of listed companies in Banking, Oil and gas, and Power and utilities: Yahoo Finance daily closes (unofficial) times the common shares on the cover of each company\'s latest quarterly or annual report on SEC EDGAR', 'https://www.sec.gov/edgar/search/'),
     ('Markets', 'Yahoo Finance daily closes (unofficial) for the S&P 500, Nasdaq-100, Nikkei 225, KOSPI, VIX, COMEX gold, the ICE dollar index and the dollar against the Indian rupee, ten years', 'https://finance.yahoo.com'),
     ('World economy', 'International Monetary Fund, World Economic Outlook, through the IMF DataMapper: GDP in dollars, growth, inflation, unemployment, government balance and debt, and current account, yearly since 2000 for 21 economies and the world; the current year is an IMF estimate', 'https://www.imf.org/external/datamapper/'),
     ('UK statistics', 'Office for National Statistics: GDP, output by industry, labour market, prices, retail sales, household accounts, public sector finances, balance of payments, trade in goods and services, regional accounts, population, migration, life expectancy and the UK House Price Index; Nomis for regional labour market and pay (Open Government Licence)', 'https://www.ons.gov.uk'),
@@ -1340,8 +1342,8 @@ def build_markets(offline, quick=False):
 LANES = [
     ('rates', 'fred,worldrates,rstar', None),
     ('uk', 'uk', 'rates'), ('india', 'india', 'rates'), ('banks', 'bank,sectors', 'rates'),
-    ('trade', 'trade', None), ('transport', 'transport', None), ('energy', 'energy,oil,inventories', None),
-    ('germany', 'germany,lessons,world', None), ('markets', 'markets,futures,treasury,sep,industry', None), ('people', 'states,demo', None),
+    ('trade', 'trade', None), ('transport', 'transport', None), ('energy', 'energy,oil,inventories,power', None),
+    ('germany', 'germany,lessons,world', None), ('markets', 'markets,futures,treasury,sep,industry,companies', None), ('people', 'states,demo', None),
 ]
 LANES_LIMIT = 40 * 60  # seconds for all of them together; whatever is still running is stopped and its last files are kept
 
@@ -1403,7 +1405,7 @@ def side_by_side(backfill):
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
-    ap.add_argument('--only', default='', help='comma-separated: fred,world,uk,germany,india,worldrates,rstar,lessons,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,markets')
+    ap.add_argument('--only', default='', help='comma-separated: fred,world,uk,germany,india,worldrates,rstar,lessons,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,power,companies,markets')
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quick', action='store_true', help='with --only markets: the 15-minute update')
     ap.add_argument('--quiet', action='store_true')
@@ -1442,6 +1444,18 @@ def main():
                 C.write_json('rstar.json', rs)
         except Exception as e:
             log('Neutral rate', 'rstar.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')
+    if run('power') and not a.offline:
+        try:
+            import power
+            power.run(fred=lambda sid, start: fred_download(sid, start))
+        except Exception as e:
+            log('Power', 'power.json', 'FAILED', f'{type(e).__name__}: {e}; last files kept')
+    if run('companies') and not a.offline:  # market value of the listed companies in Banking, Oil and gas, and Power
+        try:
+            import companies
+            companies.run()
+        except Exception as e:
+            log('Companies', 'companies.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')
     if run('lessons'):  # country risk premiums and long-run stock returns, from the authors' own files
         try:
             import stocklessons

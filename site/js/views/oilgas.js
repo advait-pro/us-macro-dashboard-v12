@@ -11,9 +11,10 @@ import { chartGrid } from './grid.js';
 import { sankey } from '../sankey.js';
 import { cover } from '../cover.js';
 import { liveCells } from './overview.js';
+import { companies } from './companies.js';
 
 export const SUBS = [['snapshot', 'Snapshot'], ['map', 'Infrastructure map'], ['basins', 'Basins'], ['wells', 'Well decline curves'],
-  ['refining', 'Refining'], ['trade', 'LNG and trade'], ['markets', 'Markets']];
+  ['refining', 'Refining'], ['trade', 'LNG and trade'], ['markets', 'Markets'], ['companies', 'Companies']];
 
 const P = ['var(--ind-trade)', 'var(--ind-health)', 'var(--ind-mfg)', 'var(--ind-cons)', 'var(--ind-info)', 'var(--ind-fin)',
   'var(--ind-prof)', 'var(--ind-mine)', 'var(--ind-gov)', 'var(--ind-leis)', 'var(--ind-other)'];
@@ -47,7 +48,7 @@ export async function render(root, params, { setParam, sub }) {
   try { o = await load('oilgas.json'); } catch (e) { root.append(failed('Oil and gas data', e)); return; }
   const ctx = { o, params, setParam };
   try { root.append(cover(OG_COVERS[sub] ? OG_COVERS[sub](o) : OG_COVERS.snapshot(o))); } catch (e) { console.error(e); }
-  const draw = { snapshot, map: mapSub, basins, wells, refining, trade, markets }[sub] || snapshot;
+  const draw = { snapshot, map: mapSub, basins, wells, refining, trade, markets, companies: (r, c) => companies(r, 'oilgas', c, 'Shell, BP, TotalEnergies and other foreign majors are listed here too but are not in this table. Pipeline partnerships are counted by their units.') }[sub] || snapshot;
   await draw(root, ctx);
   root.append(note('Labels: Reported = as published by the agency. Calculated = our arithmetic on reported numbers (shares, growth, ratios, sums). EIA estimate = EIA\'s modelled figure where nothing is reported yet (basin output, weekly production). Forecast = EIA Short-Term Energy Outlook projection. Nothing on these pages is filled in where data are missing. This section is in beta: tell us what is missing or wrong.'));
 }
@@ -472,6 +473,7 @@ const GAS_RES = { permian: 'Permian', bakken: 'Williston', eagleford: 'Western G
 
 // ---------------------------------------------------------------- covers: an original illustration and a line from the data
 const OG_COVERS = {
+  companies: () => ({ kicker: 'Oil and gas · Companies', title: ['The listed ', 'companies'], scene: 'tickerboard', seed: 19, sub: 'What the market says US producers, pipelines, refiners and service companies are worth.' }),
   snapshot: (o) => { const c = lastOf(steo(o, 'crude_PUS').hist); return { kicker: 'Oil and gas · Snapshot', title: ['From the well ', 'to the world'], scene: 'oilfield', seed: 11,
     sub: c ? `The US pumps about ${Number(c[1]).toFixed(1)} million barrels of crude a day (EIA estimate, ${fmt.month(T(iso(c[0])))}).` : 'The US oil and gas industry from basin to export.' }; },
   map: () => ({ kicker: 'Oil and gas · Infrastructure map', title: ['The pipes, plants ', 'and ports'], scene: 'pipeline', seed: 5,
@@ -496,7 +498,7 @@ const centre = (d) => { // average of a path's vertices: good enough to place a 
 };
 // a smaller map on the same base as the infrastructure map: filled land, crisp borders, and the same
 // zoom (buttons, wheel, pinch) and drag. Text, circles and the key keep their on-screen size when zoomed.
-function miniMap(container, g, paint) {
+export function miniMap(container, g, paint) {
   const W = g.frame?.[0] || 975, H = g.frame?.[1] || 610;
   container.classList.add('og-mapbox');
   const tip = h('div', { class: 'tooltip', hidden: true });
@@ -551,6 +553,8 @@ function miniMap(container, g, paint) {
     h('button', { type: 'button', 'aria-label': 'Reset view', onclick: () => { vb = { x: 0, y: 0, w: W, h: H }; setVB(); } }, '⟲'));
   container.append(svg, tip, zoomBtns);
   setVB();
+  // zoom to a box on the map ({x, y, width, height}), or back to the whole country
+  return { svg, zoomTo: (b) => { const w = b ? Math.max(b.width, b.height * (W / H)) * 1.3 : W; vb = b ? { w, h: 0, x: b.x + b.width / 2 - w / 2, y: b.y + b.height / 2 - (w * (H / W)) / 2 } : { x: 0, y: 0, w: W, h: H }; clamp(); setVB(); } };
 }
 async function basinMap(root, o, B) {
   const p = panel('Where the basins are', 'EIA sedimentary basin and shale play boundaries (U.S. Energy Atlas) · Reported; output EIA, see the scorecard below');

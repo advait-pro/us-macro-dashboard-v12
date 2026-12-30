@@ -71,6 +71,8 @@ R = [
     ('Mortgage rates', 'US', 'Economy: Housing', 'Freddie Mac', NY, '12:00', ('week', THU), 'fred'),
     ('Oil, gasoline and refinery weekly report', 'US', 'Oil and gas', 'Energy Information Administration', NY, '10:30', ('eia',), 'oil'),
     ('Natural gas in storage', 'US', 'Oil and gas', 'Energy Information Administration', NY, '10:30', ('week', THU), 'oil'),
+    ('Power plants, planned units, electricity output, sales and prices', 'US', 'Power and utilities', 'Energy Information Administration', NY, None, ('free', 'monthly, near the end of the month; the site looks every day'), 'power'),
+    ('Utilities, power rates, outages and output by plant', 'US', 'Power and utilities', 'Energy Information Administration', NY, None, ('free', 'once a year, in the autumn; the site looks every day'), 'power'),
     ('Federal receipts, spending and deficit', 'US', 'Federal fiscal and debt', 'US Treasury, Monthly Treasury Statement', NY, '14:00', ('month8',), 'treasury'),
     ('Debt to the penny', 'US', 'Federal fiscal and debt', 'US Treasury', NY, '15:30', ('work',), 'treasury'),
     ('Credit spreads', 'US', 'Rates and credit', 'ICE BofA indexes, via FRED', NY, '09:30', ('work',), 'fred'),

@@ -246,6 +246,8 @@ const INDUSTRIES = [
     head: ['Banks, ', 'in one read'], load: () => Promise.all([load('banking.json'), get('macro.json')]), sub: ([b]) => { const L = b.fdic.lv, n = L.loans.length - 1; return `${b.fdic.banks[n].toLocaleString('en-US')} insured banks hold ${fmt.tn(L.assets[n] / 1000, 1)} of assets and earned ${fmt.bn(L.netinc[n])} in the latest quarter.`; }, write: banking },
   { id: 'oilgas', name: 'Oil and gas', view: 'oilgas', scene: 'oilfield', line: 7, about: 'Production, basins, wells, refining, LNG, trade and prices',
     head: ['Oil and gas, ', 'in one read'], load: () => Promise.all([load('oilgas.json'), get('macro.json'), get('live.json', { fresh: true })]), sub: ([o]) => `The US pumps ${(last(o.prod.crude.US)[1] / 1000).toFixed(1)} million barrels of crude and markets ${last(o.prod.gas.US)[1].toFixed(0)} billion cubic feet of gas a day.`, write: oilgas },
+  { id: 'power', name: 'Power and utilities', view: 'power', scene: 'power', line: 10, about: 'Power plants, new projects, the grid, owners, utilities, rates and company values',
+    head: ['Power, ', 'in one read'], load: () => Promise.all([load('power.json'), get('companies.json')]), sub: ([o]) => `${o.totals.plants.toLocaleString('en-US')} plants can make ${Math.round(o.totals.mw / 1000).toLocaleString('en-US')} GW, and developers plan ${Math.round(o.totals.planned_mw / 1000)} GW more.`, write: power },
 ];
 
 function banking([b]) {
@@ -306,6 +308,28 @@ function oilgas([o, m, live]) {
     { kicker: 'Prices', title: yoyOf(wti) > 5 ? 'Oil costs more than a year ago' : yoyOf(wti) < -5 ? 'Oil costs less than a year ago' : 'Oil is close to where it was a year ago',
       body: [`${live?.quotes?.wti ? `WTI futures trade at ${fmt.usd(live.quotes.wti.price)} a barrel. ` : ''}The latest spot price is ${fmt.usd(last(wti)[1])} (${fmt.date(last(wti)[0])}), ${move(yoyOf(wti))} on a year. Natural gas is ${fmt.usd(last(hhub)[1])}, ${move(yoyOf(hhub))}.`, util.length ? `Refineries ran at ${pc(last(util)[1])} of capacity in ${fmt.month(last(util)[0])}.` : ''],
       link: ['#oilgas?s=markets', 'Markets'], chartTitle: 'WTI crude, $ a barrel', chart: { freq: 'd', x0: yearsAgo(5), yFmt: (v) => `$${v.toFixed(0)}`, tipFmt: (v) => fmt.usd(v), series: [{ name: 'WTI spot', color: A, points: wti }] } },
+  ];
+}
+
+function power([o, co]) {
+  const y12 = (a, k = 0.001) => a.slice(11).map(([d], i) => [T(d), a.slice(i, i + 12).reduce((x, p) => x + p[1], 0) * k]), g = o.hist['T07.02A'], sl = o.hist['T07.06'], pr = o.hist['T09.08'];
+  const all = y12(g.ELETPUS), src = { Gas: 'NGETPUS', Nuclear: 'NUETPUS', Coal: 'CLETPUS', Wind: 'WYETPUS', Solar: 'SOETPUS' }, S12 = Object.fromEntries(Object.entries(src).map(([k, v]) => [k, y12(g[v])]));
+  const sh = (k) => (last(S12[k])[1] / last(all)[1]) * 100, top = Object.keys(src).sort((a, b) => sh(b) - sh(a)), chg = (s, yrs = 1) => { const l = last(s), a = at(s, l[0] - yrs * Y + 10 * 864e5); return (l[1] / a[1] - 1) * 100; };
+  const sold = y12(sl.ESTCPUS), biz = y12(sl.ESCCPUS), home = y12(sl.ESRCPUS), res = pr.ESRCUUS.map(([d, v]) => [T(d), v]), ind = pr.ESICUUS.map(([d, v]) => [T(d), v]);
+  const add = Object.fromEntries(['solar', 'storage', 'gas', 'wind', 'nuclear'].map((f) => [f, Object.values(o.planned).reduce((a, y) => a + y[f], 0) / 1000])), ord = Object.keys(add).sort((a, b) => add[b] - add[a]), nm = { solar: 'solar', storage: 'batteries and other storage', gas: 'gas', wind: 'wind', nuclear: 'nuclear' };
+  const when = fmt.month(last(all)[0]), st = Object.entries(o.bills).filter(([s]) => !['U.S. Total', 'New England', 'Middle Atlantic', 'East North Central', 'West North Central', 'South Atlantic', 'East South Central', 'West South Central', 'Mountain', 'Pacific Contiguous', 'Pacific Noncontiguous'].includes(s)).sort((a, b) => b[1].res[2] - a[1].res[2]);
+  const P = co?.power?.items || [], tot = P.reduce((a, x) => a + x.cap, 0), G = o.groups;
+  return [
+    { kicker: 'What makes the power', title: `${top[0]} makes ${pc(sh(top[0]), 0)} of US electricity`, body: [`${top[1]} made ${pc(sh(top[1]), 0)} in the 12 months to ${when} and ${lc(top[2])} ${pc(sh(top[2]), 0)}. Wind and solar made ${pc(sh('Wind') + sh('Solar'), 0)} together.`, `Ten years earlier coal made ${pc((at(S12.Coal, last(all)[0] - 10 * Y + 10 * 864e5)[1] / at(all, last(all)[0] - 10 * Y + 10 * 864e5)[1]) * 100, 0)}.`],
+      link: ['#power?s=snapshot', 'Power snapshot'], chartTitle: 'Electricity made, TWh over 12 months', chart: { freq: 'm', x0: yearsAgo(20), zero: true, yFmt: (v) => v.toFixed(0), series: [{ name: 'Gas', color: A, points: S12.Gas }, { name: 'Coal', color: D, points: S12.Coal }, { name: 'Nuclear', color: B, points: S12.Nuclear }, { name: 'Wind and solar', color: 'var(--color-ok)', points: S12.Wind.map(([t, v], i) => [t, v + S12.Solar[i][1]]) }] } },
+    { kicker: 'Demand', title: chg(sold) > 1 ? 'Demand for power is growing again' : chg(sold) < -1 ? 'Demand for power is falling' : 'Demand for power is flat', body: [`Sales were ${move(chg(sold))} in the 12 months to ${fmt.month(last(sold)[0])}. Over five years, sales to businesses, which include data centers, are ${move(chg(biz, 5))} and sales to homes ${move(chg(home, 5))}.`],
+      link: ['#power?s=snapshot', 'Power snapshot'], chartTitle: 'Electricity sold, TWh over 12 months', chart: { freq: 'm', x0: yearsAgo(20), yFmt: (v) => v.toFixed(0), series: [{ name: 'Homes', color: B, points: home }, { name: 'Businesses', color: A, points: biz }] } },
+    { kicker: 'Coming next', title: `${Math.round(o.totals.planned_mw / 1000)} GW is planned, most of it ${nm[ord[0]]} and ${nm[ord[1]]}`, body: [`That is ${pc((o.totals.planned_mw / o.totals.mw) * 100, 0)} of what exists today. ${pc((o.totals.building_mw / o.totals.planned_mw) * 100, 0)} of it is being built or tested; the rest may be delayed or dropped.`],
+      link: ['#power?s=coming', 'Coming online'], chartTitle: 'Planned capacity, GW', rows: ord.map((f) => ({ label: nm[f].charAt(0).toUpperCase() + nm[f].slice(1), v: add[f] })), rowFmt: (v) => v.toFixed(0) },
+    { kicker: 'What it costs', title: `Homes pay ${last(res)[1].toFixed(1)} cents a kilowatt-hour`, body: [`That is ${move(chg(res))} on a year and ${move(chg(res, 5), 0)} on five. Industry pays ${last(ind)[1].toFixed(1)} cents.`, `In ${o.util_year}, homes in ${st[0][0]} paid ${st[0][1].res[2].toFixed(1)} cents and homes in ${last(st)[0]} ${last(st)[1].res[2].toFixed(1)}.`],
+      link: ['#power?s=rates', 'Utilities and rates'], chartTitle: 'Average price, cents a kWh', chart: { freq: 'm', x0: yearsAgo(20), yFmt: (v) => v.toFixed(0), tipFmt: (v) => v.toFixed(2), series: [{ name: 'Homes', color: A, points: res }, { name: 'Industry', color: B, points: ind }] } },
+    { kicker: 'Who owns it', title: `${G[0].n} owns the most, with ${pc((G[0].mw / o.totals.mw) * 100)}`, body: [`Ownership is spread thin: ${o.owner_count.toLocaleString('en-US')} companies, cities and agencies own at least part of a plant, and the ten largest groups hold ${pc((G.slice(0, 10).reduce((a, x) => a + x.mw, 0) / o.totals.mw) * 100, 0)}.`, P.length ? `${P.length} listed companies in and around the industry are worth ${fmt.tn(tot / 1000, 1)} together. The largest is ${P[0].name}.` : ''],
+      link: ['#power?s=owners', 'Who owns it'], chartTitle: 'Largest owners, GW', rows: G.slice(0, 8).map((x) => ({ label: x.n, v: x.mw / 1000 })), rowFmt: (v) => v.toFixed(0) },
   ];
 }
 
