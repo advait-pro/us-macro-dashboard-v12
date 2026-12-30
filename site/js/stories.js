@@ -12,14 +12,15 @@
 //              tm ($ millions as trillions), bm ($ millions as billions), tb ($ billions as trillions), mb (thousands as millions)
 // A series may carry scale (multiplies the charted values only, e.g. 1e-6 for $ millions in trillions) and unit.
 import { h, timeChart, categoryChart, scatterChart, legend } from './charts.js';
+import { barChart } from './bars.js';
 import { load, fmt } from './data.js';
 import { section, note, seg, control, select, failed } from './ui.js';
 
 // sections with a Stories sub-tab
-export const TAB_NAMES = { economy: 'Economy', demographics: 'Demographics', states: 'States', fiscal: 'Federal fiscal and debt', external: 'Balance of payments and trade', rates: 'Rates and credit', liquidity: 'Liquidity', energy: 'Energy', markets: 'Global markets', banking: 'Banking and financial services', oilgas: 'Oil and gas',
+export const TAB_NAMES = { economy: 'Economy', demographics: 'Demographics', states: 'States', fiscal: 'Federal fiscal and debt', external: 'Balance of payments and trade', rates: 'Rates and credit', liquidity: 'Liquidity', energy: 'Energy', markets: 'Global markets', banking: 'Banking and financial services', oilgas: 'Oil and gas', power: 'Power and utilities',
   'uk-economy': 'Economy', 'uk-regions': 'Nations and regions', 'uk-demographics': 'Demographics', 'uk-fiscal': 'Public finances and debt', 'uk-external': 'Balance of payments and trade', 'uk-rates': 'Rates and credit', 'uk-banking': 'Banking', 'uk-liquidity': 'Liquidity', 'uk-markets': 'Market overview', 'uk-oilgas': 'Oil and gas', 'uk-energyflows': 'Energy flows', 'in-energyflows': 'Energy flows', 'in-economy': 'Economy', 'in-states': 'States', 'in-rates': 'Rates and credit', 'in-demographics': 'Demographics', 'in-fiscal': 'Public finances and debt', 'in-external': 'Balance of payments and trade', 'in-banking': 'Banking', 'in-liquidity': 'Liquidity', 'in-markets': 'Market overview', 'in-oilgas': 'Oil and gas',
   'de-economy': 'Economy', 'de-demographics': 'Demographics', 'de-states': 'States', 'de-energyflows': 'Energy flows', 'de-fiscal': 'Public finances and debt', 'de-external': 'Balance of payments and trade', 'de-banking': 'Banking', 'de-rates': 'Rates and credit', 'de-liquidity': 'Liquidity', 'de-markets': 'Market overview', 'de-oilgas': 'Oil and gas' };
-export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas', 'uk-economy', 'uk-demographics', 'uk-regions', 'uk-fiscal', 'uk-external', 'uk-rates', 'uk-banking', 'uk-liquidity', 'uk-markets', 'uk-oilgas', 'uk-energyflows', 'in-energyflows', 'in-economy', 'in-demographics', 'in-states', 'in-rates', 'in-fiscal', 'in-external', 'in-banking', 'in-liquidity', 'in-markets', 'in-oilgas', 'de-economy', 'de-demographics', 'de-states', 'de-energyflows', 'de-fiscal', 'de-external', 'de-banking', 'de-rates', 'de-liquidity', 'de-markets', 'de-oilgas'];
+export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas', 'power', 'uk-economy', 'uk-demographics', 'uk-regions', 'uk-fiscal', 'uk-external', 'uk-rates', 'uk-banking', 'uk-liquidity', 'uk-markets', 'uk-oilgas', 'uk-energyflows', 'in-energyflows', 'in-economy', 'in-demographics', 'in-states', 'in-rates', 'in-fiscal', 'in-external', 'in-banking', 'in-liquidity', 'in-markets', 'in-oilgas', 'de-economy', 'de-demographics', 'de-states', 'de-energyflows', 'de-fiscal', 'de-external', 'de-banking', 'de-rates', 'de-liquidity', 'de-markets', 'de-oilgas'];
 // a country's stories have their own two files: the text, and the series it quotes. The rest are about the United States
 const FILES = { uk: ['uk_history.json', 'uk_stories.json'], in: ['in_history.json', 'in_stories.json'], de: ['de_history.json', 'de_stories.json'] };
 const filesFor = (view) => FILES[/^([a-z]{2})-/.exec(view)?.[1]] || ['history.json', 'stories.json'];
@@ -122,13 +123,13 @@ export async function renderStories(root, view, params, setParam) {
     // the explorer below the essay: every series the essay uses, over the whole period
     const all = [];
     // only rates, spreads and % changes share one axis sensibly; levels (jobs, starts, index points) are one click away in the add list
-    for (const sec of story.sections) for (const sr of sec.chart?.series || []) {
+    for (const sec of story.sections) for (const sr of (sec.chart?.kind === 'bars' ? [] : sec.chart?.series) || []) {
       if (!/^(pct|pp|spct)/.test(sr.fmt || '') || /_D$/.test(sr.id) || all.some((x) => x.id === sr.id && x.t === sr.t)) continue;
       const { right, ...rest } = sr;
       all.push({ ...rest, color: sr.color || COLORS[sec.chart.series.indexOf(sr) % COLORS.length], link: sec.chart.link });
     }
     // a case whose charts are all levels (barrels, dollars): explore the first chart's series instead
-    if (!all.length) for (const sec of story.sections.filter((x) => x.chart).slice(0, 1)) for (const sr of sec.chart.series) all.push({ ...sr, color: sr.color || COLORS[sec.chart.series.indexOf(sr) % COLORS.length], link: sec.chart.link });
+    if (!all.length) for (const sec of story.sections.filter((x) => x.chart && x.chart.kind !== 'bars').slice(0, 1)) for (const sr of sec.chart.series) all.push({ ...sr, color: sr.color || COLORS[sec.chart.series.indexOf(sr) % COLORS.length], link: sec.chart.link });
     // keep each line the colour it has in the essay's charts; where two would clash, the later one takes a free colour
     const used = new Set();
     for (const sr of all.slice(0, 5)) { if (used.has(sr.color)) sr.color = COLORS.find((c) => !used.has(c)) || sr.color; used.add(sr.color); }
@@ -230,6 +231,27 @@ function inline(text) {
   // **bold** in essay text
   // **bold** and *italic* in essay text
   return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((p) => (p.startsWith('**') ? h('strong', {}, p.slice(2, -2)) : p.length > 2 && p.startsWith('*') && p.endsWith('*') ? h('em', {}, p.slice(1, -1)) : p));
+}
+
+// kind 'bars': bars over named items, or over years for a yearly series.
+// cats: names; series: {name, color, values: [one per name]} typed from the source named in `src`, or {id, ...} read from the history for from..to
+function barsChart(c, hist, onMissing) {
+  const box = h('div', { class: 'chart case-chart' });
+  const y0 = +c.from.slice(0, 4), cats = c.cats || Array.from({ length: +c.to.slice(0, 4) - y0 + 1 }, (_, i) => String(y0 + i));
+  const series = c.series.map((sr, i) => {
+    const got = sr.id ? new Map((hist.series?.[sr.id] || []).map(([d, v]) => [d.slice(0, 4), v])) : null;
+    if (got && !got.size) onMissing?.(`${sr.id}: no data`);
+    return { name: sr.name, color: sr.color || COLORS[i % COLORS.length], values: Object.fromEntries(cats.map((k, j) => [k, got ? got.get(k) : sr.values[j]])) };
+  });
+  const f = c.series[0].fmt || 'num0';
+  requestAnimationFrame(() => barChart(box, { cats, series, stacked: !!c.stacked, allLabels: !!c.cats, label: fill(c.title, hist, onMissing), yFmt: (v) => format(v, f) }));
+  const src = [c.src, ...new Set(c.series.map((sr) => hist.meta?.[sr.id]?.s).filter(Boolean))].filter(Boolean).join('; ');
+  return h('figure', { class: 'case-figure' },
+    h('figcaption', { class: 'case-fig-title' }, fill(c.title, hist, onMissing)),
+    legend(series.map(({ name, color }) => ({ name, color, box: true }))),
+    box,
+    c.caption ? h('p', { class: 'case-fig-note' }, h('strong', {}, 'What to notice: '), ...inline(fill(c.caption, hist, onMissing))) : '',
+    h('p', { class: 'case-fig-src' }, `Source: ${src}.`, c.link ? [' ', h('a', { href: c.link[0] }, `${c.link[1]} →`)] : ''));
 }
 
 function caseChart(c, hist, onMissing) {
@@ -356,13 +378,13 @@ function caseArticle(story, hist, view, onMissing) {
       h('p', { class: 'case-kicker' }, `Case study · ${story.kicker || TAB_NAMES[view] || ''}`),
       h('h2', { class: 'case-title' }, story.title),
       h('p', { class: 'case-dek' }, ...inline(F(story.dek))),
-      h('p', { class: 'case-meta' }, `${Math.max(3, Math.round(words / 220))} min read · ${story.from.slice(0, 4)}–${story.to.slice(0, 4)} · figures calculated from the data when the page loads`)),
+      h('p', { class: 'case-meta' }, `${Math.max(3, Math.round(words / 220))} min read · ${story.from.slice(0, 4)}–${story.to.slice(0, 4)} · ${story.basis || 'figures calculated from the data when the page loads'}`)),
     story.stats?.length ? h('div', { class: 'case-stats' }, story.stats.map((x) => h('div', { class: 'case-stat' }, statValue(F(x.value)), h('span', { class: 'case-stat-l' }, ...inline(F(x.label)))))) : '',
     ...story.sections.map((sec, i) => h('section', { class: 'case-sec' },
       h('h3', {}, h('span', { class: 'case-sec-n' }, String(i + 1).padStart(2, '0')), sec.title),
       ...sec.body.map((p) => h('p', {}, ...inline(F(p)))),
       sec.quote ? h('blockquote', { class: 'case-quote' }, ...inline(F(sec.quote))) : '',
-      sec.chart ? (sec.chart.kind ? lagChart : caseChart)(sec.chart, hist, onMissing) : '')),
+      sec.chart ? (sec.chart.kind === 'bars' ? barsChart : sec.chart.kind ? lagChart : caseChart)(sec.chart, hist, onMissing) : '')),
     story.lessons?.length ? h('aside', { class: 'case-lessons', 'aria-label': 'What economists have learned' },
       h('p', { class: 'case-lessons-kicker' }, 'The economics behind it'),
       h('h3', {}, 'What economists have learned'),

@@ -113,11 +113,16 @@ if __name__ == '__main__':
                 if sec.get('quote'): print('  > ' + fill(sec['quote']))
                 c = sec.get('chart')
                 if c:
+                    bars = c.get('kind') == 'bars'
                     for sr in c['series']:
+                        if bars and 'values' in sr:   # typed from the source named under the chart
+                            print(f"  BARS {sr['name']}: {dict(zip(c['cats'], sr['values']))}")
+                            if len(sr['values']) != len(c['cats']) or not c.get('src'): missing.append(f"bars need one value per name, and a src: {sr['name']}")
+                            continue
                         if sr['id'] not in H['series']: print('  !! series missing', sr['id']); missing.append(sr['id'])
                     print(f"  [chart {c['from']}..{c['to']}] {fill(c['title'])}\n  NOTICE: {fill(c.get('caption', ''))}{check_link(c['link'][0], R) if c.get('link') else '  !! chart has no full-chart link'}")
                     for sr in c['series']:  # the reader adds "(right axis)" to the legend itself
-                        for k in set(sr) - {'id', 'name', 'fmt', 'color', 'right', 'scale', 't'}: print('  !! unknown setting', k, 'on', sr['id']); missing.append(f"unknown setting {k}: {sr['id']}")
+                        for k in set(sr) - ({'id', 'name', 'fmt', 'color', 'right', 'scale', 't'} | ({'values'} if bars else set())): print('  !! unknown setting', k, 'on', sr['name']); missing.append(f"unknown setting {k}: {sr['name']}")
                         if sr.get('right') and '(right' in sr['name']: print('  !! the name repeats the axis:', sr['name']); missing.append(f"axis in name: {sr['name']}")
                     if not c.get('link'): missing.append(f"no link: {sec['title']}")
             ls = s.get('lessons', [])

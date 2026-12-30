@@ -47,6 +47,7 @@ UNCOVERED = [
     ('Liquidity', 'Net liquidity (Fed assets less Treasury cash and reverse repo)', 'a market convention; no agency publishes it. The three inputs are Fed and Treasury figures as published'),
     ('Power and utilities', 'Owners grouped under a parent, and the share of the largest', 'the groups are assigned by this site from company names in EIA\'s files; EIA publishes no ranking by parent'),
     ('Power and utilities', 'Home price by county', 'an average of the utilities that serve a county, weighted by their customers in the state; nobody publishes prices by county. Prices by state are checked'),
+    ('Power and utilities', 'Planned plants in the PJM area', 'added up from the only public list of planned plants; the auction figures in the case study are typed from PJM\'s own report'),
     ('Power and utilities', 'Miles of high-voltage line', 'measured on the public map, which has gaps; the industry\'s own count is not free'),
     ('Company values', 'Total by group, and price change weighted by size', 'added up by this site for its own groups; the share counts of the largest are checked'),
     ('Oil and gas', 'Regional groupings of trade partners', 'the groups are defined by this site; country figures add up to the EIA total, which is checked'),
@@ -1387,6 +1388,14 @@ def power():
     NAMES = set('Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada Ohio Oklahoma Oregon Pennsylvania Tennessee Texas Utah Vermont Virginia Washington Wisconsin Wyoming'.split()) | {
         'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Rhode Island', 'South Carolina', 'South Dakota', 'West Virginia', 'District of Columbia'}
     yield prices
+
+    def story():   # the 12-month sums in the case study against the yearly survey of utilities: customers x average use a month
+        h, y = J('history.json')['series'], str(o['util_year'])
+        for sid, k, nm in (('PWR_BIZ', 'com', 'businesses'), ('PWR_HOME', 'res', 'homes'), ('PWR_IND', 'ind', 'industry')):
+            n, use = o['bills']['U.S. Total'][k][:2]
+            add('Power and utilities', f'Electricity sold to {nm} in a year', dict(map(tuple, h[sid]))[f'{y}-12-01'], n * use * 12 / 1e9, 'EIA-861, customers times average use', 2, 0.02, 'TWh', y, True)
+        add('Power and utilities', 'Planned plants, years added up', sum(sum(v.values()) for v in o['planned'].values()) / 1000, o['totals']['planned_mw'] / 1000, 'total of the same EIA file', 3, 0.001, 'GW', o['asof'], True)
+    yield story
 
     def values():
         d, heat = J('companies.json'), {x['t']: x for x in J('markets.json')['heat']['equities']['items']}

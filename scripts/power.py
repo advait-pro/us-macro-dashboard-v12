@@ -138,7 +138,7 @@ def plants():
             f = fuel(r['Technology'])
             built = '(U)' in str(r['Status']) or '(V)' in str(r['Status']) or '(TS)' in str(r['Status'])
             k = (r['Plant ID'], f, y, m, built)
-            q = plan.setdefault(k, {'n': r['Plant Name'], 'st': r['Plant State'], 'co': r['County'], 'op': r['Entity Name'], 'f': f, 'mw': 0.0,
+            q = plan.setdefault(k, {'n': r['Plant Name'], 'st': r['Plant State'], 'co': r['County'], 'op': r['Entity Name'], 'ba': r.get('Balancing Authority Code'), 'f': f, 'mw': 0.0,
                                     'on': f'{y}-{m:02d}' if isinstance(m, int) else str(y), 'b': int(built), 'll': (num(r['Longitude']), num(r['Latitude']))})
             q['mw'] += mw
     for r in table(b['Retired'], 'Plant ID'):
@@ -397,6 +397,8 @@ def build(fred=fred_csv):
         'plf': {f: round(a / b * 100, 1) for f, (a, b) in plf.items() if b},
         'states': {s: {'n': v['n'], 'mw': {f: round(x) for f, x in v['mw'].items() if x >= 0.5}, 'gwh': round(v['gwh']), 'plf': round(v['lf'][0] / v['lf'][1] * 100, 1) if v.get('lf') else None} for s, v in by_state.items()},
         'planned': {str(y): {f: round(sum(q['mw'] for q in plan if q['f'] == f and q['on'][:4] == str(y))) for f in FUELS} for y in years if y >= int(asof[:4])},
+        # the same for the largest wholesale market, which the case study on power deals uses
+        'planned_pjm': {str(y): {f: round(sum(q['mw'] for q in plan if q['ba'] == 'PJM' and q['f'] == f and q['on'][:4] == str(y))) for f in FUELS} for y in years if y >= int(asof[:4])},
         'retiring': {str(y): {f: round(retire.get((y, f), 0)) for f in FUELS} for y in range(int(asof[:4]), int(asof[:4]) + 10)},
         'retired': {str(y): {f: round(gone.get((y, f), 0)) for f in FUELS} for y in range(2005, int(asof[:4]) + 1)},
         'added': {str(y): {f: round(sum(u[3] for u in units if u[4] == f and u[5] == y)) for f in FUELS} for y in range(2005, int(asof[:4]) + 1)},

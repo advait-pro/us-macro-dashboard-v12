@@ -53,8 +53,8 @@ point (an inversion squashed onto a wide right axis doesn't). Use distinct colou
 4. **Look at every chart** on laptop and phone, light and dark: lines distinguishable, notes readable,
    the caption true of what is drawn.
 5. Plain English, short sentences, no jargon without a gloss.
-6. Spread stories evenly across the 11 tabs: `economy, demographics, states, fiscal, external, rates,
-   liquidity, energy, markets, banking, oilgas`. Target is 200 in all (about 18 per tab).
+6. Spread stories evenly across the 12 tabs: `economy, demographics, states, fiscal, external, rates,
+   liquidity, energy, markets, banking, oilgas, power`. Target is 200 in all (about 18 per tab).
 
 ## Insight: what lifts a story above a summary
 
@@ -129,6 +129,12 @@ A chart may set `kind`: `lab` (reader picks the lag and the loans; scatter plus 
 `lags` (fit at each lag); both read `x`, `y` (series ids) and `lag`. `stress` lets the reader cut asset values and see debt
 as a share of assets (`x` ratio, `y` assets). `lab: {...}` replaces the wording of a `lab` chart (see `o` in `lagChart`), `lab.fixed`
 hides the delay slider, and `pairs` offers other `x` and `y` series. All still need `series` for the source line.
+
+A case built partly on outside figures says so in `basis`, which replaces the line under the title about where the figures come from.
+
+`bars` draws bars: over years for yearly series (`id`, with `from` and `to`), or over named items (`cats`, each series with
+`values`, one per name, and `src` naming the published source they were typed from). `stacked: true` piles the series up.
+Typed bars are only for outside records the site has no series for, such as deal sizes or auction results.
 
 Formats: `pct0-2`, `spct0-2` (signed %), `pp0-2` (points, signed), `bp`, `num0-2`, `usd0-2`, `k0`
 (thousands), `mb1` (thousands as millions), `tm1` ($ millions as trillions), `bm0` ($ millions as

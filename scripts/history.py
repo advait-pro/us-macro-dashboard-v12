@@ -51,6 +51,19 @@ def local_extras(states):
     ]:
         if pts:
             out[sid] = ([[d, v] for d, v in pts if d >= START.isoformat() and v is not None], {'t': meta[0], 'u': meta[1], 's': meta[2]})
+    pw = C.read_json('power.json') or {}
+    sales = (pw.get('hist') or {}).get('T07.06') or {}
+    for sid, k, nm in (('PWR_BIZ', 'ESCCPUS', 'commercial customers, which include most data centers'), ('PWR_HOME', 'ESRCPUS', 'homes'), ('PWR_IND', 'ESICPUS', 'industry')):
+        a = sales.get(k) or []
+        if len(a) > 12:
+            out[sid] = ([[a[i][0][:7] + '-01', round(sum(v for _, v in a[i - 11:i + 1]) / 1000, 1)] for i in range(11, len(a))],
+                        {'t': f'US electricity sold to {nm}, 12 months (calculated)', 'u': 'TWh', 's': 'EIA Monthly Energy Review, Table 7.6; 12-month sums calculated here'})
+    for sid, fs, nm in (('PWR_PJM_GAS', ('gas',), 'gas'), ('PWR_PJM_SUN', ('solar', 'wind'), 'solar and wind'), ('PWR_PJM_BATT', ('storage',), 'batteries and other storage'),
+                        ('PWR_PJM_REST', ('coal', 'nuclear', 'hydro', 'oil', 'other'), 'other fuels')):
+        p = pw.get('planned_pjm') or {}
+        if p:
+            out[sid] = ([[f'{y}-01-01', round(sum(p[y][f] for f in fs) / 1000, 2)] for y in sorted(p) if y <= '2031'],
+                        {'t': f'Planned power plants in the PJM region by opening year: {nm}', 'u': 'GW', 's': 'EIA, Form EIA-860M; added up here'})
     gsp = {st: C.read_series(f'{st}NGSP') for st in states}
     years = sorted({d for ser in gsp.values() for d, v in ser.items() if v is not None})
     tot = {d: sum(ser.get(d) or 0 for ser in gsp.values()) for d in years if all(ser.get(d) is not None for ser in gsp.values())}
@@ -94,8 +107,13 @@ def build(F, catalogue, offline, fetch, states=None):
             out['series'][sid] = pts
             out['meta'][sid] = meta
     prev = C.read_json('history.json') or {}
+    planned = (C.read_json('power.json') or {}).get('planned_pjm') or {}
     # series and regression results worked out for the case studies; if one fails, its last results stay
     out['stats'] = dict(prev.get('stats') or {})
+    if planned:   # GW due to open in the PJM region by the end of 2029
+        soon = [v for y, v in planned.items() if y <= '2029']
+        out['stats']['PJM_GAS_2029'] = round(sum(v['gas'] for v in soon) / 1000, 1)
+        out['stats']['PJM_ALL_2029'] = round(sum(sum(v.values()) for v in soon) / 1000, 1)
     long = fetch(list(wealth.FRED), offline, kind='FRED', start=wealth.START)
     for name, make in (('Low scores and late mortgages', lambda: subprime.build(C.read_json('banking.json'))),
                        ('Household wealth, prices and debt', lambda: wealth.build(C.read_json('households.json'), long))):
