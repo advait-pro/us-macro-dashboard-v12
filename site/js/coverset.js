@@ -261,6 +261,13 @@ export const COVERSET = {
     gas: { title: ['Gas from home, ', 'gas by ship'], scene: 'harbor', seed: 134, sub: 'What India produces, what it buys, and from whom.' },
   },
   'in-liquidity': { _: { title: ['Money at the ', 'Reserve Bank'], scene: 'reservoir', seed: 79, sub: 'Cash parked by banks, what adds to it or drains it, reserves and the rupee.' } },
+  'jp-demographics': {
+    population: { title: ['A country with ', 'fewer people each year'], scene: 'patchwork', seed: 194, sub: 'All 47 prefectures, who moves where, and the official projection to 2070.' },
+    age: { title: ['Longer lives, ', 'smaller families'], scene: 'commute', seed: 195, sub: 'Age, births, marriages, life expectancy and people living alone.' },
+    income: { title: ['What each prefecture ', 'earns'], scene: 'market', seed: 196, sub: 'Income and output per person, the minimum wage and jobs open.' },
+    education: { title: ['Leaving home ', 'to study'], scene: 'skyline', seed: 197, sub: 'Who goes on after high school, who stays close to home and who holds a degree.' },
+    industries: { title: ['What people do ', 'for work'], scene: 'industries', seed: 198, sub: 'Nineteen industries in every prefecture, and how the mix has moved.' },
+  },
   'jp-economy': {
     growth: { title: ['How fast Japan ', 'grows'], scene: 'skyline', seed: 182, sub: 'Real GDP, output a person, and the spending and investment behind it.' },
     industries: { title: ['What Japan ', 'makes and does'], scene: 'industries', seed: 183, sub: 'Every industry\'s share of the economy, how it has grown and how the mix has shifted.' },
@@ -278,5 +285,5 @@ export const COVERSET = {
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
   'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-power': 'UK · Power and utilities', 'uk-liquidity': 'UK · Liquidity',
   'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States', 'de-fiscal': 'Germany · Public finances and debt', 'de-external': 'Germany · Balance of payments and trade', 'de-rates': 'Germany · Rates and credit', 'de-liquidity': 'Germany · Liquidity', 'de-banking': 'Germany · Banking', 'de-energyflows': 'Germany · Energy flows', 'de-oilgas': 'Germany · Oil and gas', 'de-power': 'Germany · Power and utilities',
-  'jp-economy': 'Japan · Economy',
+  'jp-economy': 'Japan · Economy', 'jp-demographics': 'Japan · Demographics',
   'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-energyflows': 'India · Energy flows', 'in-oilgas': 'India · Oil and gas', 'in-liquidity': 'India · Liquidity' };

@@ -166,6 +166,11 @@ table.data th button:focus-visible { outline: 2px solid var(--color-focus); outl
 .geo-shape:focus { outline: none; }
 .geo-shape:focus-visible, .geo-shape[aria-pressed="true"] { stroke: var(--color-ink); stroke-width: 1.8; }
 circle.geo-shape { stroke-width: 1.2; }
+.rank-scroll { max-height: 38rem; overflow: auto; }
+.rank-scroll thead th { position: sticky; top: 0; background: var(--color-paper-2); }
+.heat.keep th:first-child { position: sticky; left: 0; z-index: 1; background: var(--color-paper-2); }
+.jp-map-box .geo-shape { stroke-width: 0.5; }
+.jp-map-box .geo-shape:focus-visible, .jp-map-box .geo-shape[aria-pressed="true"] { stroke: var(--color-accent); stroke-width: 1; }
 .geo-tag { font-size: 10.5px; font-weight: 600; fill: var(--color-ink); pointer-events: none; }
 .geo-tag .val { font-size: 9.5px; font-weight: 400; }
 .geo-tag.dark-text { fill: var(--heat-text-dark); }

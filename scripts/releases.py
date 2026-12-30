@@ -131,6 +131,7 @@ R = [
     ('Pay, household spending, balance of payments and producer prices', 'Japan', 'Economy: Labour, Consumer, Inflation', 'Labour ministry, Statistics Bureau of Japan and Bank of Japan', TOK, None, ('free', 'in the first half of the month; the site looks every evening'), 'japan'),
     ('Exports and imports of goods', 'Japan', 'Economy: Factories and exports', 'Ministry of Finance, Japan Customs', TOK, None, ('free', 'at 8:50 in Tokyo around the 20th of the month; the site looks every evening'), 'japan'),
     ('Government bond yields', 'Japan', 'Economy: Housing', 'Ministry of Finance', TOK, None, ('free', 'every working day; the site looks every evening'), 'japan'),
+    ('Population, births, deaths and migration', 'Japan', 'Demographics', 'Statistics Bureau of Japan and the labour ministry', TOK, None, ('free', 'monthly estimates around the 20th; figures by prefecture once a year; the site looks every evening'), 'japan'),
     ('Yearly accounts, energy and cars on the road', 'Japan', 'Economy: GDP by industry, Energy, Autos', 'Cabinet Office, US Energy Information Administration and the land ministry', TOK, None, ('free', 'once a year, the yearly accounts in December; the site looks every evening'), 'japan'),
     # The world
     ('Share prices, currencies, gold, metals, oil and grains', 'Global markets', 'Equities; World indexes; Commodities; Forex', 'Yahoo Finance', NY, None, ('free', 'every 15 minutes in US trading hours; daily closes after 17:00 in New York'), 'markets'),

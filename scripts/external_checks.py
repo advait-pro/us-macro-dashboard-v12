@@ -34,6 +34,8 @@ BUDGET = 600  # seconds; checks not started by then are listed as not run
 
 # numbers with no outside equivalent, and why
 UNCOVERED = [
+    ('Japan', 'Projection of people, births and deaths to 2070', 'copied from the national population institute; other projections, such as the United Nations one, make their own assumptions'),
+    ('Japan', 'Income per person, minimum wage, jobs open, degrees and studying on, by prefecture', 'copied as published; no second source breaks them down by prefecture'),
     ('India', 'Listed companies: revenue, net profit and each sector\'s share', 'one yearly source; the exchanges and the Reserve Bank publish totals only for samples of companies. The sectors must add up to the source\'s own totals or the update stops, and total market value is checked against the World Bank'),
     ('India', 'Reservoirs: level against usual, and by river basin', 'the usual level is this site\'s own average, and the bulletins print basins on another list'),
     ('India', 'Rural jobs scheme: wages per day, work by state, and years after 2023-24', 'added up from the ministry\'s district file; its own totals are on a site that refuses automated downloads. National days, homes and people are checked up to 2023-24'),
@@ -1518,6 +1520,40 @@ def japan():
             by[d[:7] + '-01'] = v
         series('Japan', '10-year government bond, last of the month', dict(list(by.items())[:-1]), fred('IRLTLT01JPM156N'), 'OECD via FRED (IRLTLT01JPM156N)', 2, 0.1, n=60)
     yield ten_year
+
+    R = J('jp_places.json')
+    if not R:
+        return
+    P = R['places']
+
+    def prefectures():
+        for k, nm, f, u in (('pop', 'Population', 1e-6, 'm'), ('births', 'Births', 1e-3, 'k'), ('deaths', 'Deaths', 1e-3, 'k'), ('foreign', 'Residents with another nationality', 1e-3, 'k')):
+            tot = {}
+            for c, v in P[k].items():
+                for y, x in v.items() if c != 'JP' else ():
+                    tot.setdefault(y, []).append(x * f)
+            series('Japan', f'{nm}: 47 prefectures added up', yr({y: sum(v) for y, v in tot.items() if len(v) == 47}), yr({y: x * f for y, x in P[k]['JP'].items()}), 'the national figure', 3, 0.005, u, True, n=4 if k == 'foreign' else 10, note='people not assigned to a prefecture are only in the national figure' + ('; 2020 is left out: 22 thousand people, 0.75%, had none that year' if k == 'foreign' else ''))
+        gdp = {}
+        for c, v in P['gdp'].items():
+            for y, x in v.items() if c != 'JP' else ():
+                gdp[y] = gdp.get(y, 0) + x / 1e6
+        q = s['GDPCASH']
+        quarters = lambda y: (f'{y}-04-01', f'{y}-07-01', f'{y}-10-01', f'{int(y) + 1}-01-01')  # noqa: E731
+        fy = {y: sum(q[d] for d in quarters(y)) / 4 for y in gdp if all(d in q for d in quarters(y))}
+        series('Japan', 'Output of the 47 prefectures added up, against GDP', yr(gdp), yr(fy), 'Cabinet Office, quarterly GDP of the same twelve months', 2, 0.05, '¥T', True, n=8, note='each prefecture draws up its own accounts, so the sum does not match exactly')
+    yield prefectures
+
+    def ages():
+        series('Japan', 'People aged 65 and over', yr(P['old']['JP']), yr(wb('SP.POP.65UP.TO.ZS', 'JPN')), 'World Bank, from the United Nations', 1, 1.0, 'pts', n=8)
+        series('Japan', 'Children per woman', s['TFR'], yr(wb('SP.DYN.TFRT.IN', 'JPN')), 'World Bank', 1, 0.06, '', n=8)
+        lf, lm = s['LIFEF'], s['LIFEM']
+        series('Japan', 'Life expectancy, women', lf, yr(wb('SP.DYN.LE00.FE.IN', 'JPN')), 'World Bank', 1, 0.3, 'years', n=3)
+        series('Japan', 'Life expectancy, men', lm, yr(wb('SP.DYN.LE00.MA.IN', 'JPN')), 'World Bank', 1, 0.3, 'years', n=3)
+        bands = {y: sum(v[13:]) / sum(v) * 100 for y, v in R['ages']['JP'].items()}
+        series('Japan', 'People aged 65 and over, from the census age groups', yr(bands), yr(P['old']['JP']), 'the Statistics Bureau\'s own share', 3, 0.6, 'pts', n=5)
+        jobs = {y: sum(v[c][y][i] for c in v if c != 'JP') for i in (4,) for v in (R['jobs'],) for y in R['jobs']['JP']}
+        series('Japan', 'People working in factories: 47 prefectures added up', yr(jobs), yr({y: v[4] for y, v in R['jobs']['JP'].items()}), 'the national figure', 3, 0.005, 'k', True, n=3)
+    yield ages
 
 
 def energy():

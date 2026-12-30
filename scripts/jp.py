@@ -39,6 +39,10 @@ DASHBOARD = {
     'STARTS': ('0802010103000010000', 1, 2), 'STARTSOWN': ('0802010103010010010', 1, 2), 'STARTSRENT': ('0802010103010010020', 1, 2), 'STARTSSALE': ('0802010103010010030', 1, 2),
     'NIGHTS': ('1003010201000010000', 1, 1), 'NIGHTSFOR': ('1003010201000110000', 1, 1), 'ARRIVALS': ('0204030003000010010', 1, 1), 'JPOUT': ('0204040002000010010', 1, 1),
     'CURRENT': ('1601010100000010000', 1, 1), 'GOODSBAL': ('1601010101000010020', 1, 1), 'SERVBAL': ('1601010101000010030', 1, 1), 'INCOMEBAL': ('1601010102000010010', 1, 1),
+    'TFR': ('0203010010000020010', 3, 1), 'MARRIAGES': ('0203070000000010010', 3, 1), 'BIRTHSALL': ('0203100000000010010', 1, 1), 'DEATHSALL': ('0203200000000010000', 1, 1),
+    'POPJP': ('0201020000000010000', 1, 1), 'NETMOVE': ('0204050000000010020', 1, 1), 'NETMOVEJP': ('0204050000000010010', 1, 1), 'FOREIGNRES': ('0201120001000010000', 3, 1),
+    'LIFEM': ('0203090101000010010', 3, 1), 'LIFEF': ('0203090201000010010', 3, 1), 'AGE0': ('0201010010000020010', 3, 1), 'AGE15': ('0201010010000020020', 3, 1), 'AGE65': ('0201010010000020030', 3, 1),
+    'HOUSEHOLDS': ('0202010000000010010', 3, 1), 'ALONE': ('0202010103000010020', 3, 1), 'OLDALONE': ('0202010203000010010', 3, 1), 'STUDENTS': ('1201050800000010000', 3, 1),
     'BIRTHS': ('0203010000000010000', 1, 1), 'DEATHS': ('0203020000000010000', 1, 1), 'USDJPY': ('0702020401000010010', 1, 1),
     'POP': ('0201010000000010000', 1, 1), 'POP65': ('0201010010000020030', 1, 1), 'NIKKEI': ('0702020501000010010', 1, 1), 'LANDHOME': ('0703020000000030010', 3, 1), 'CARS': ('1001040101000010010', 3, 1),
 }
@@ -320,6 +324,65 @@ def f_homes():
     return out
 
 
+# by prefecture: indicator and cycle (3 calendar year, 4 fiscal year); False where only prefectures have a figure
+PLACES = {
+    'pop': ('0201010000000010000', 3), 'old': ('0201010010000020030', 3), 'young': ('0201010010000020010', 3), 'median': ('0201010060000010010', 3),
+    'births': ('0203010000000010000', 3), 'deaths': ('0203020000000010000', 3), 'fertility': ('0203010010000020010', 3),
+    'lifem': ('0203090101000010010', 3), 'lifef': ('0203090201000010010', 3), 'foreign': ('0201120001000010000', 3), 'density': ('0201300100000020010', 4),
+    'netmove': ('0204060000000020020', 4, False), 'alone': ('0202010103000020020', 4), 'income': ('0705100400020110010', 4), 'gdp': ('0705100401010010000', 4),
+    'minwage': ('0302140000000010010', 4), 'jobsper': ('0301020001000010010', 3), 'unemp': ('0301100000020020010', 4),
+    'degree': ('1201410400000020020', 4), 'onward': ('1201110500010020010', 3), 'stay': ('1201110500010220010', 4, False),
+}
+# jobs by industry in the population census, every five years
+JOBS = {f'{i:02d}': f'0301100300010010{i:02d}0' for i in range(1, 20)}
+# five-year age groups up to 95 to 99; people of 100 and over and those of unknown age are not in them
+AGES = {f'{i:02d}': f'0201010020000010{i:02d}0' for i in range(1, 21)}
+
+
+def by_place(code, cycle, national=True):
+    """{'JP': {year: value}, '01': {...}, ... '47': {...}}"""
+    out = {}
+    for rank in (3, 2) if national else (3,):
+        q = {'Lang': 'EN', 'IndicatorCode': code, 'Cycle': cycle, 'RegionalRank': rank, 'IsSeasonalAdjustment': 1}
+        for o in json.loads(get(DASH + urllib.parse.urlencode(q)))['GET_STATS']['STATISTICAL_DATA']['DATA_INF']['DATA_OBJ']:
+            r = o['VALUE']
+            if num(r['$']) is not None and r['@cycle'] == str(cycle):
+                out.setdefault('JP' if rank == 2 else r['@regionCode'][:2], {})[r['@time'][:4]] = float(r['$'])
+    if len(out) != 47 + national:
+        raise ValueError(f'{len(out)} places, expected 47 prefectures' + ' and Japan' * national)
+    return out
+
+
+def f_places():
+    return each('prefecture', {k: (lambda a=a: by_place(*a)) for k, a in PLACES.items()})
+
+
+def f_placejobs():
+    return each('prefecture jobs', {k: (lambda a=a: by_place(a, 3)) for k, a in JOBS.items()})
+
+
+def f_ages():
+    """People by five-year age group at each census"""
+    census = lambda o: {c: {y: v for y, v in ys.items() if int(y) % 5 == 0} for c, ys in o.items()}
+    return each('age group', {k: (lambda a=a: census(by_place(a, 3))) for k, a in AGES.items()})
+
+
+def f_future():
+    """The National Institute of Population and Social Security Research's 2023 projection, middle case"""
+    base = 'https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/db_zenkoku2023/s_tables/'
+    out = {'PEOPLE': {}, 'YOUNG': {}, 'WORKING': {}, 'OLD': {}, 'BIRTHS': {}, 'DEATHS': {}}
+    for f, keys in (('1-1', ('PEOPLE', 'YOUNG', 'WORKING', 'OLD')), ('1-8', ('BIRTHS', 'DEATHS'))):
+        for r in book(base + f + '.xlsx').worksheets[0].iter_rows(values_only=True):
+            year = next((int(c) for c in r[:3] if isinstance(c, (int, float)) and 2015 < c < 2100), None)
+            v = [c for c in r[r.index(year) + 1:] if isinstance(c, (int, float))] if year else []
+            if len(v) >= len(keys):
+                for k, x in zip(keys, v):
+                    out[k][str(year)] = round(x, 1)  # thousands
+    if any(max(v) != '2070' for v in out.values()):
+        raise ValueError('projection tables changed')
+    return out
+
+
 def part(name):
     try:
         d = globals()['f_' + name]()
@@ -336,7 +399,7 @@ def part(name):
         print(f'FAILED {name}: {type(e).__name__}: {str(e)[:160]}')
 
 
-PARTS = ('estat', 'boj', 'gdp', 'output', 'accounts', 'cpi', 'mood', 'customs', 'yields', 'energy', 'homes')
+PARTS = ('estat', 'boj', 'gdp', 'output', 'accounts', 'cpi', 'mood', 'customs', 'yields', 'energy', 'homes', 'places', 'placejobs', 'ages', 'future')
 
 if __name__ == '__main__':
     for n in sys.argv[1].split(',') if len(sys.argv) > 1 else PARTS:
