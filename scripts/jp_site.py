@@ -62,5 +62,25 @@ def build(at):
     return {'generated': at, 'read': min(v['at'] for v in raw.values()), 'series': {k: r(v) for k, v in S.items()}, 'weights': d['cpi']['weights'], 'sectors': sectors, 'branches': branches, 'real': real, 'spend': spend}
 
 
+PREFECTURES = """Hokkaido Aomori Iwate Miyagi Akita Yamagata Fukushima Ibaraki Tochigi Gunma Saitama Chiba Tokyo Kanagawa Niigata Toyama Ishikawa Fukui Yamanashi Nagano Gifu Shizuoka Aichi Mie Shiga Kyoto Osaka Hyogo Nara Wakayama Tottori Shimane Okayama Hiroshima Yamaguchi Tokushima Kagawa Ehime Kochi Fukuoka Saga Nagasaki Kumamoto Oita Miyazaki Kagoshima Okinawa""".split()  # in the order of the official codes, 01 to 47
+SECTIONS = ('farm', 'fish', 'mining', 'building', 'factories', 'utilities', 'info', 'transport', 'shops', 'finance', 'estate', 'professional', 'hotels', 'personal', 'education', 'health', 'postcoop', 'other', 'public')
+
+
+def places(at):
+    """The 47 prefectures, the ages of the people at each census, and the official projection to 2070"""
+    raw = {n: data(n) for n in ('places', 'placejobs', 'ages', 'future')}
+    P, J, A, F = (raw[n]['data'] for n in ('places', 'placejobs', 'ages', 'future'))
+    codes = ['JP'] + [f'{i:02d}' for i in range(1, 48)]
+    whole = lambda o: {c: {y: int(v) if v == int(v) else round(v, 2) for y, v in ys.items()} for c, ys in o.items()}
+    out = {'generated': at, 'names': dict(zip(codes, ['Japan'] + PREFECTURES)), 'places': {k: whole(o) for k, o in P.items()}}
+    # thousands of people in work, by industry; 'unable to classify' is left out of every share
+    out['jobs'] = {c: {y: [round((J[f'{i:02d}'][c].get(y) or 0) / 1000, 2) for i in range(1, 20)] for y in J['01'][c]} for c in codes}
+    out['jobkeys'] = SECTIONS
+    out['ages'] = {c: {y: [round((A[g][c].get(y) or 0) / 1000, 1) for g in sorted(A)] for y in sorted(A['01'][c]) if y >= '1950' and A['20'][c].get(y) is not None} for c in codes}
+    out['future'] = F
+    return out
+
+
 if __name__ == '__main__':
+    C.write_json('jp_places.json', places(C.now_utc().isoformat(timespec='minutes')))
     C.write_json('jp.json', build(C.now_utc().isoformat(timespec='minutes')))

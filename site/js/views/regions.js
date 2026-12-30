@@ -10,7 +10,8 @@ export const sg = (v, d = 1, u = '%') => { const r = Number(v.toFixed(d)); retur
 
 // place: { grid: code -> [column, row] on the tile map, short: code -> short name, tile: code -> text on its tile, all: code of the
 // whole country, whole: its name, first: the place shown first, unit / units: what a place is called, cls: the map's class,
-// least: how many places must have a figure for a year to be offered }
+// least: how many places must have a figure for a year to be offered, scroll: a long ranking scrolls beside the map, plain: changes in
+// one colour, where up and down are neither good nor bad }
 // a measure: { label, short, f, src, about, hist(code) -> [[time, value]], per(time) -> its name, freq, cuts, noUK, change: 'pct' for a % change }
 // Years are picked from the history, so every measure can be compared with an earlier year, as on the US pages.
 export const yOf = (t) => String(new Date(t).getUTCFullYear());
@@ -39,7 +40,7 @@ function outlineMap(G, codes, cell, onPick) {
   return svg;
 }
 
-export const explorerFor = ({ grid: GRID, short: SHORT, all, whole, first, unit, units, tile = SHORT, cls, least = 10, geo = null }) => function regionExplorer(root, R, metrics, params, setParam, { extra, keep = {} } = {}) {
+export const explorerFor = ({ grid: GRID, short: SHORT, all, whole, first, unit, units, tile = SHORT, cls, least = 10, geo = null, scroll = false, plain = false }) => function regionExplorer(root, R, metrics, params, setParam, { extra, keep = {} } = {}) {
   const CODES = Object.keys(GRID);
   const keys = Object.keys(metrics);
   if (tap.on) { // every measure for every place
@@ -98,7 +99,7 @@ export const explorerFor = ({ grid: GRID, short: SHORT, all, whole, first, unit,
     const q = (p) => { const x = cv.map(Math.abs).sort((i, j) => i - j); return x[Math.min(x.length - 1, Math.floor(p * x.length))] || 1e-9; };
     const sc = show === 'chg' ? scale(cv, Math.min(up, dn) >= 2 ? [-q(0.7), -q(0.25), q(0.25), q(0.7)] : null, cf) : scale(rows.map((r) => r.v), M.cuts, M.f); // the map compares places within the year; the table below colours all years together
     mapP.replaceChildren(h('div', { class: 'panel-head' }, h('h3', {}, show === 'chg' ? `${M.short}: change, ${was} to ${now}` : `${M.label}, ${now}`), h('span', { class: 'src' }, `select one`)),
-      R.map ? h('div', { class: 'geo-box' }, outlineMap({ ...R.map, ...geo, at: { ...R.map.at, ...geo.at } }, CODES, (c) => {
+      R.map ? h('div', { class: `geo-box ${cls}-box` }, outlineMap({ ...R.map, ...geo, at: { ...R.map.at, ...geo.at } }, CODES, (c) => {
         const v = show === 'chg' ? chg(c) : val(c, t);
         return { v, on: c === sel, name: R.names[c], tag: tile[c], txt: v == null ? 'no figure' : show === 'chg' ? cf(v) : M.f(v), fill: v == null ? null : sc.fill(v), dark: v != null && sc.strong(v) };
       }, choose), h('p', { class: 'geo-note' }, ...geo.note)) : h('div', { class: `tilemap ${cls}` }, CODES.map((c) => {
@@ -109,10 +110,10 @@ export const explorerFor = ({ grid: GRID, short: SHORT, all, whole, first, unit,
         return el;
       })), legendRow(sc));
     rankP.head.querySelector('h3').textContent = `From highest to lowest in ${now}`;
-    rankP.head.querySelector('.src').textContent = same ? '' : `change since ${was}`;
-    rankP.body.replaceChildren(h('div', { class: 'table-wrap' }, table([{ label: '#', num: true, get: (r) => String(rows.indexOf(r) + 1) }, { label: unit, get: (r) => (small ? SHORT : R.names)[r.c] },
+    rankP.head.querySelector('.src').textContent = `${same ? '' : `change since ${was}`}${scroll ? `${same ? '' : '; '}scroll for all ${rows.length}` : ''}`;
+    rankP.body.replaceChildren(h('div', { class: `table-wrap${scroll ? ' rank-scroll' : ''}`, ...(scroll ? { tabindex: '0', role: 'group', 'aria-label': 'Ranking, scrolls' } : {}) }, table([{ label: '#', num: true, get: (r) => String(rows.indexOf(r) + 1) }, { label: unit, get: (r) => (small ? SHORT : R.names)[r.c] },
       { label: was, num: true, get: (r) => (r.b == null ? 'n/a' : M.f(r.b)) }, { label: now, num: true, get: (r) => M.f(r.v) },
-      { label: 'Change', num: true, get: (r) => (r.ch == null ? 'n/a' : cf(r.ch)), tone: (r) => (r.ch == null || !r.ch ? '' : (r.ch > 0) !== !!M.bad ? 'up' : 'down') }].filter((_, i) => (!same || (i !== 2 && i !== 4)) && !(small && (i === 0 || i === 2))), rows, { onRow: (r) => choose(r.c), selected: rows.findIndex((r) => r.c === sel) })));
+      { label: 'Change', num: true, get: (r) => (r.ch == null ? 'n/a' : cf(r.ch)), tone: (r) => (plain || r.ch == null || !r.ch ? '' : (r.ch > 0) !== !!M.bad ? 'up' : 'down') }].filter((_, i) => (!same || (i !== 2 && i !== 4)) && !(small && (i === 0 || i === 2))), rows, { onRow: (r) => choose(r.c), selected: rows.findIndex((r) => r.c === sel) })));
     const hs = M.hist(sel) || [], hu = M.noUK ? [] : M.hist(all) || [];
     histP.node.hidden = hs.length < 2;
     if (hs.length > 1) {
@@ -133,8 +134,9 @@ export const explorerFor = ({ grid: GRID, short: SHORT, all, whole, first, unit,
       return td;
     }));
     heatP.replaceChildren(h('div', { class: 'panel-head' }, h('h3', {}, `${M.label}: every ${units}, every year`), h('span', { class: 'src' }, `${xs.length < ts.length ? 'every other year; ' : ''}select a cell`)),
-      h('div', { class: 'table-wrap' }, h('table', { class: 'heat' }, h('thead', {}, h('tr', {}, h('th', {}, unit), xs.map((x) => h('th', { class: 'year', scope: 'col' }, name(x))))),
+      h('div', { class: 'table-wrap' }, h('table', { class: `heat${scroll ? ' keep' : ''}` }, h('thead', {}, h('tr', {}, h('th', {}, unit), xs.map((x) => h('th', { class: 'year', scope: 'col' }, name(x))))),
         h('tbody', {}, !M.noUK && ts.some((x) => val(all, x) != null) ? row(all) : null, rows.map((r) => row(r.c)), CODES.filter((c) => !rows.some((r) => r.c === c)).map((c) => row(c))))));
+    if (scroll) requestAnimationFrame(() => { const w = heatP.querySelector('.table-wrap'); w.scrollLeft = w.scrollWidth; }); // the newest years first
     more.replaceChildren(...(extra ? [extra(sel, { y: yOf(t), b: yOf(b), now, was, same })].flat().filter(Boolean) : []));
   };
   const choose = (c) => { sel = c; keep.sel = c; setParam('rg', c); draw(); };
