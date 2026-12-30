@@ -345,7 +345,7 @@
         "label": "ECB raises rates"
        }
       ],
-      "caption": "Most of the fall came in 2022, when yields rose fastest. The line has to come back to a hundred by August 2050, whatever happens on the way.",
+      "caption": "Most of the fall came in 2022, when yields rose fastest. The blue line has to come back to a hundred by August 2050, whatever happens on the way.",
       "link": [
        "#de-rates?s=history",
        "Germany rates: history"
@@ -377,7 +377,7 @@
      "cite": "Heider, Saidi and Schepens (2019), *Life below Zero: Bank Lending under Negative Policy Rates*, Review of Financial Studies."
     }
    ],
-   "sources": "Yields, the yield curve and mortgage rates are from the Bundesbank, the deposit rate from the European Central Bank, interest payments and consumer prices from Eurostat. The worth of the 2050 bond is calculated here from the Bundesbank's curve for the years still to run. It is close to the market price, not equal to it. The size and terms of the sale are from the German Finance Agency and the Bundesbank. Lines are monthly averages."
+   "sources": "Yields, the yield curve and mortgage rates are from the Bundesbank, the deposit rate from the European Central Bank, interest payments and consumer prices from Eurostat. The worth of the 2050 bond is calculated here from the Bundesbank's curve for the years still to run. It is close to the market price, not equal to it: at the sale itself buyers paid €103.61 on average. The size and terms of the sale are from the German Finance Agency and the Bundesbank. Lines are monthly averages."
   },
   {
    "kind": "case",
@@ -910,7 +910,7 @@
      "title": "The rule",
      "body": [
       "After the banking crisis of 2008 the state had rescued banks, paid for shorter hours and lost a good deal of tax. Debt went from {v:DEBTPCT@2007-10|pct0} of GDP to {v:DEBTPCT@2010-10|pct0} in three years. In 2009 parliament changed the constitution. In normal times the federal government might borrow about a third of one per cent of GDP a year, and the states nothing. It is called the debt brake.",
-      "It is a very German idea, people said, and pointed out that the German word for debt is also the word for guilt. It was also a popular one. Voters who had just watched other countries lose the trust of their lenders could see the point."
+      "The idea was popular. Voters who had just watched other countries lose the trust of their lenders could see the point."
      ]
     },
     {
@@ -1010,7 +1010,7 @@
      "title": "The bill for standing still",
      "body": [
       "Critics say the brake was paid for in bridges. All through the 2010s public investment sat between {min:INVESTPCT@2010-01..2019-01|pct1} and {max:INVESTPCT@2010-01..2019-01|pct1} of GDP, low for a rich country, and there was a growing list of things that needed mending. Defenders answer that no rule forbade investment, that governments chose to spend on other things, and that a state which can't say no in good times won't manage it in bad ones.",
-      "The bad ones came. The brake was suspended from 2020. In November 2023 the constitutional court stopped the government moving sixty billion euros of unused pandemic credit to climate projects, and the coalition fell apart over the budget a year later. In March 2025 parliament changed the constitution again: defence spending above one per cent of GDP no longer counts, and there is a fund of €500 billion for infrastructure."
+      "The bad ones came. The brake was suspended from 2020. In November 2023 the constitutional court stopped the government moving sixty billion euros of unused pandemic credit to climate projects, and the coalition fell apart over the budget a year later. In March 2025 parliament changed the constitution again: defence spending above one per cent of GDP no longer counts, the states may borrow a little, and there is a fund of €500 billion for infrastructure."
      ]
     },
     {
