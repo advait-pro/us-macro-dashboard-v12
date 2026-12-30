@@ -1188,7 +1188,7 @@ SOURCES = [
     ('India share options', 'Securities and Exchange Board of India: SEBI Bulletin, trends in the equity derivatives segment at the National Stock Exchange and BSE', 'https://www.sebi.gov.in'),
     ('India banks, funds and vehicles', 'Reserve Bank of India: Bulletin tables on banks and commercial credit, Handbook tables on bank balance sheets, bad loans and mutual funds, the Report on Trend and Progress of Banking for non-bank lenders, and auction results for bills and bonds. Vehicle registrations are from VAHAN, the register of the Ministry of Road Transport and Highways, through the India Data Portal of the Indian School of Business. State outlines: MapSVG, CC BY 4.0', 'https://www.rbi.org.in'),
     ('India energy, travel and firms', 'Open Government Data platform of India (data.gov.in): fuel use, refining, crude output and oil trade from the Ministry of Petroleum; renewable power from the Central Electricity Authority; rail freight; tolls and road safety from the Ministry of Road Transport; airline passengers; tourism; foreign direct investment and startups from the Department for Promotion of Industry; small firms from the Ministry of MSME; and goods and services tax by state', 'https://www.data.gov.in'),
-    ('Stock studies', 'Country risk premiums: Aswath Damodaran, NYU Stern School of Business, his yearly files since 2000. Long-run stock returns: Hendrik Bessembinder, Arizona State University, the data published with his papers', 'https://pages.stern.nyu.edu/~adamodar/'),
+    ('Stock studies', 'Country risk premiums: Aswath Damodaran, NYU Stern School of Business, his yearly files since 2000. Market value, revenue and net profit of listed Indian companies by industry: his yearly files since 2014. Long-run stock returns: Hendrik Bessembinder, Arizona State University, the data published with his papers', 'https://pages.stern.nyu.edu/~adamodar/'),
     ('Germany statistics', 'Eurostat, which carries the Federal Statistical Office\'s figures: GDP, output by industry, prices, labour market, housing, trade, customs data by product, balance of payments, energy suppliers, households, population and the states; Deutsche Bundesbank: current account by month, loans, deposits, state debt and population; Federal Statistical Office tables through DBnomics, including goods trade by country; credit by sector from the Bank for International Settlements; federal budgets, results and the debt brake from the Federal Court of Audit\'s yearly reports to the Bundestag, the government\'s financial plan and the budget as passed', 'https://ec.europa.eu/eurostat'),
     ('Neutral rate', 'Each central bank\'s own latest estimate of its neutral rate, with the New York Fed\'s models', 'https://www.newyorkfed.org/research/policy/rstar'),
     ('The rupee', 'Calculated from Bank of England daily spot rates; the dollar by month from the Reserve Bank of India. Bank for International Settlements: effective exchange rate of India, broad basket, nominal and real. Trade by partner from the Ministry of Commerce', 'https://data.bis.org/topics/EER'),
@@ -1462,6 +1462,11 @@ def main():
             C.log('Stock studies', 'crp.json', 'ok', str(stocklessons.build(a.offline))[:200])
         except Exception as e:
             log('Stock studies', 'crp.json', 'FAILED', f'{type(e).__name__}: {e}; last files kept')
+        try:
+            import india_mix
+            C.log('India listed companies', 'in_mix.json', 'ok', india_mix.build(a.offline))
+        except Exception as e:
+            log('India listed companies', 'in_mix.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')
     if run('world'):
         try:
             import world

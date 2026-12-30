@@ -4,8 +4,10 @@ import { barChart } from '../bars.js';
 import { load } from '../data.js';
 import { panel, panels, readingCell, section, note, seg, control, select, table, failed, viewHead } from '../ui.js';
 import { controls } from './common.js';
+import { mixPlay } from './mixplay.js';
+import { GROUPS, GROUP_OF } from './gdpind.js';
 
-const COL = {
+export const COL = {
   'Information technology': 'var(--ind-info)', Financials: 'var(--ind-fin)', 'Health care': 'var(--ind-health)',
   'Consumer discretionary': 'var(--ind-cons)', 'Communication services': 'var(--ind-trade)', Industrials: 'var(--ind-mfg)',
   'Consumer staples': 'var(--ind-prof)', Energy: 'var(--ind-mine)', 'Real estate': 'var(--ind-gov)', Materials: 'var(--ind-leis)',
@@ -21,8 +23,8 @@ const sg = (d = 1) => (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).t
 const lc = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
 export async function sectorMix(root, params, setParam) {
-  let d;
-  try { d = await load('sector_mix.json'); } catch (e) { root.append(failed('Sector mix', e)); return; }
+  let d, g;
+  try { [d, g] = await Promise.all([load('sector_mix.json'), load('gdp_industry.json').catch(() => null)]); } catch (e) { root.append(failed('Sector mix', e)); return; }
   const Y = d.years.map(String), y1 = Y[Y.length - 1], y0 = Y[0];
   const S = d.sectors.filter((s) => s !== 'Unclassified' || Y.some((y) => d.by_year[y][s]?.n));
   const real = S.filter((s) => s !== 'Unclassified');
@@ -50,6 +52,16 @@ export async function sectorMix(root, params, setParam) {
     h('li', {}, `From ${y0} to ${y1}, ${lc(mv[0].s)} gained the most share of market value (${sg(1)(mv[0].d)} pts, to ${pc(1)(share(y1, mv[0].s, 'float'))}); ${lc(mv[mv.length - 1].s)} lost the most (${sg(1)(mv[mv.length - 1].d)} pts, to ${pc(1)(share(y1, mv[mv.length - 1].s, 'float'))}).`),
     h('li', {}, `${gap[0].s} ${gap[0].s.endsWith('s') ? 'are' : 'is'} ${pc(1)(share(y1, gap[0].s, 'float'))} of market value but ${pc(1)(share(y1, gap[0].s, 'rev'))} of revenue, the widest gap of that kind: investors pay well above the average for each dollar of its sales. ${gap[gap.length - 1].s} ${gap[gap.length - 1].s.endsWith('s') ? 'are' : 'is'} the reverse: ${pc(1)(share(y1, gap[gap.length - 1].s, 'rev'))} of revenue, ${pc(1)(share(y1, gap[gap.length - 1].s, 'float'))} of value.`),
     h('li', {}, `${prof} earned the largest share of net income in ${y1} (${pc(1)(share(y1, prof, 'ni'))}). ${lossN.toLocaleString('en-US')} of the ${niN.toLocaleString('en-US')} companies that reported net income (${pc(0)((lossN / niN) * 100)}) made a loss.`))));
+
+  // ---- the mix played through the years, next to the mix of GDP
+  const A = g?.annual, gdp = (y, k) => { const i = A.periods.indexOf(y); return i < 0 ? null : A.rows.filter((r) => r.level === 2 && r.line < 98 && GROUP_OF[r.line] === k).reduce((a, r) => a + (r.share[i] || 0), 0); };
+  const byGdp = A ? GROUPS.slice().sort((a, b) => (gdp(A.periods[A.periods.length - 1], b[0]) || 0) - (gdp(A.periods[A.periods.length - 1], a[0]) || 0)) : [];
+  root.append(...section('Watch the mix change', 'Press play, or drag the slider. Every column adds up to 100% of its own total.'), mixPlay({
+    frames: Y.map((y) => ({ id: y, label: y })), start: params.get('y'), onFrame: (y) => setParam('y', y),
+    blocks: [{ title: 'Listed companies: share of', cols: MEAS.map(([key, name]) => ({ key, name })), rows: real.slice().sort((a, b) => B(y1)[b].float - B(y1)[a].float).map((s) => ({ key: s, name: s, color: COL[s] })), val: (k, s, y) => share(y, s, k),
+      foot: (y) => `${y}: market value ${tn(tot(y, 'float'))}, revenue ${tn(tot(y, 'rev'))}, net income ${tn(tot(y, 'ni'), 2)}. ${tot(y, 'n').toLocaleString('en-US')} companies.` },
+    ...(A ? [{ title: 'The whole economy: share of', cols: [{ key: 'gdp', name: 'GDP' }], rows: byGdp.map(([key, name, color]) => ({ key, name, color })), val: (k, s, y) => gdp(y, s),
+      foot: (y) => (gdp(y, 'fin') == null ? `GDP by industry for ${y} is not out yet.` : `Value added in ${y}, Bureau of Economic Analysis. It uses its own list of industries, so the colours match the other table only where the sector is close to the same.`) }] : [])] }));
 
   // ---- the mix over time
   let meas = MEAS.some(([k]) => k === params.get('v')) ? params.get('v') : 'float';

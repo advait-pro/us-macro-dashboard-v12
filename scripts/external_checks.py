@@ -34,6 +34,7 @@ BUDGET = 600  # seconds; checks not started by then are listed as not run
 
 # numbers with no outside equivalent, and why
 UNCOVERED = [
+    ('India', 'Listed companies: revenue, net profit and each sector\'s share', 'one yearly source; the exchanges and the Reserve Bank publish totals only for samples of companies. The sectors must add up to the source\'s own totals or the update stops, and total market value is checked against the World Bank'),
     ('India', 'Reservoirs: level against usual, and by river basin', 'the usual level is this site\'s own average, and the bulletins print basins on another list'),
     ('India', 'Rural jobs scheme: wages per day, work by state, and years after 2023-24', 'added up from the ministry\'s district file; its own totals are on a site that refuses automated downloads. National days, homes and people are checked up to 2023-24'),
     ('India', 'Payroll additions, e-way bills, port cargo and AAA yields by month, bond issues, milk, fish, eggs, and food per person', 'copied from the Economic Survey, the only open source for them; four yearly editions are read against each other and the differences are the revisions'),
@@ -704,6 +705,21 @@ def sector_mix():
         series('US sector mix', 'Listed companies\' net income as % of all US corporate profits, two years together', A, B, 'BEA corporate profits after tax (CPATAX)', 1, 15, n=99,
                note='62% is a typical share, not a published figure. BEA includes private companies and leaves out write-downs and loan-loss provisions, which cut reported 2020 profits')
     yield profits
+
+
+def india_mix():
+    d = J('in_mix.json')
+    if not d:
+        return
+
+    def world_bank():
+        cap = {str(int(y) - 1): sum(v['cap'] for v in b.values()) / 1000 for y, b in d['by_year'].items()}  # a January file is the end of the year before
+        # nearly every company is listed on both Indian exchanges; in some years (2018, 2025) the World Bank adds the two together
+        bank = {y: v / 1e12 for y, v in wb('CM.MKT.LCAP.CD', 'IND').items()}
+        bank = {y: v / 2 if y in cap and 1.9 < v / cap[y] < 2.1 else v for y, v in bank.items()}
+        for name, tol, keep, why in (('since 2018', 0.03, lambda y: y >= '2018', 'halved in the years when the World Bank counts both exchanges'), ('before 2018', 0.15, lambda y: y < '2018', 'the source covered fewer companies then, so it runs 7-13% below')):
+            series('India sector mix', f'Market value of all listed companies, {name}', {y: v for y, v in cap.items() if keep(y)}, bank, 'World Bank (World Federation of Exchanges)', 1, tol, '$T', rel=True, n=99, note=why)
+    yield world_bank
 
 
 # ------------------------------------------------------------------ markets
@@ -2056,7 +2072,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_overview, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_overview, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):
