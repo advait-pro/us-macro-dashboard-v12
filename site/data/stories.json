@@ -2992,11 +2992,7 @@
        },
        {
         "at": "2000-01",
-        "label": "Dot-com"
-       },
-       {
-        "at": "2005-10",
-        "label": "Housing"
+        "label": "2000"
        }
       ],
       "caption": "The blue line has had three big peaks before now and the orange line one. After the first two blue peaks, stocks took decades to win back the same share.",
@@ -3013,7 +3009,85 @@
       "And prices can keep going. The share passed its high of 2007 in 2017. Real share prices have risen by half since. In 2016 it stood at {v:HH_EQ_SHARE@2016-07|pct0}, about where it was before the crash of 2008, and in the next ten years prices grew by 62% after inflation (calculated). Anyone who had obeyed the signal would have missed all of it.",
       "It isn't worthless. Over the decades since 1957, high shares have tended to be followed by weaker growth. But the ten-year periods overlap, so there are really only a handful of them, and the last one broke the rule."
      ],
-     "quote": "The share is mostly the price, seen from another side."
+     "quote": "The share is mostly the price, seen from another side.",
+     "chart": {
+      "title": "Ownership share and the ten years that followed",
+      "kind": "lab",
+      "from": "1957-01",
+      "to": "2026-12",
+      "x": "HH_EQ_SHARE",
+      "y": "STOCKS_10Y",
+      "lag": 40,
+      "series": [
+       {
+        "id": "HH_EQ_SHARE",
+        "name": "Stocks, share of financial assets",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "HH_RE_SHARE",
+        "name": "Real estate, share of all assets",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "REAL_STOCKS",
+        "name": "Share prices after inflation",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "REAL_HOMES",
+        "name": "Home prices after inflation",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "pairs": [
+       {
+        "name": "Stocks",
+        "x": "HH_EQ_SHARE",
+        "y": "STOCKS_10Y",
+        "xName": "Stocks as a share of financial assets",
+        "xRow": "Stocks’ share",
+        "each": "Each extra point in stocks went with"
+       },
+       {
+        "name": "Homes",
+        "x": "HH_RE_SHARE",
+        "y": "HOMES_10Y",
+        "xName": "Real estate as a share of all assets",
+        "xRow": "Real estate’s share",
+        "each": "Each extra point in real estate went with"
+       }
+      ],
+      "lab": {
+       "fixed": true,
+       "pastOnly": true,
+       "cut": "1990-01",
+       "pick": "Starting points",
+       "eras": [
+        "All",
+        "Before 1990",
+        "Since 1990"
+       ],
+       "dots": [
+        "Started before 1990",
+        "Started since 1990"
+       ],
+       "at": "Start:",
+       "yRow": "Growth a year to",
+       "what": "percentage points a year in real price growth over the next ten years",
+       "scatter": "Real price growth a year over the next ten years, against the share at the start",
+       "time": "Predicted against actual, real price growth a year over the past ten years"
+      },
+      "caption": "Dots further right start from a more crowded market and mostly sit lower. In the bottom chart, look at the last few years for stocks: actual growth ran far above the prediction. It also missed how bad the 1970s were.",
+      "link": [
+       "#banking?s=households",
+       "Banking: household wealth"
+      ]
+     }
     },
     {
      "title": "What it does measure",
@@ -3143,10 +3217,6 @@
        }
       ],
       "notes": [
-       {
-        "at": "2001-01",
-        "label": "Boom starts"
-       },
        {
         "at": "2009-01",
         "label": "Peak"
@@ -6390,11 +6460,11 @@
       "notes": [
        {
         "at": "2017-10",
-        "label": "Shrinking starts"
+        "label": "2017"
        },
        {
         "at": "2019-09",
-        "label": "The spike"
+        "label": "2019"
        }
       ],
       "caption": "Blue had been falling for years before orange began to, because banknotes and the Treasury's account were taking up more of the total.",
