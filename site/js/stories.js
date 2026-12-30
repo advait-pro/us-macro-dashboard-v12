@@ -130,6 +130,11 @@ export async function renderStories(root, view, params, setParam) {
     }
     // a case whose charts are all levels (barrels, dollars): explore the first chart's series instead
     if (!all.length) for (const sec of story.sections.filter((x) => x.chart && x.chart.kind !== 'bars').slice(0, 1)) for (const sr of sec.chart.series) all.push({ ...sr, color: sr.color || COLORS[sec.chart.series.indexOf(sr) % COLORS.length], link: sec.chart.link });
+    // only one such line: the first chart with two or more lines says more than that line alone
+    if (all.length === 1) {
+      const c = story.sections.map((x) => x.chart).find((x) => x && x.kind !== 'bars' && x.series?.length > 1);
+      if (c) all.splice(0, all.length, ...c.series.map((sr, i) => ({ ...sr, color: sr.color || COLORS[i % COLORS.length], link: c.link })));
+    }
     // keep each line the colour it has in the essay's charts; where two would clash, the later one takes a free colour
     const used = new Set();
     for (const sr of all.slice(0, 5)) { if (used.has(sr.color)) sr.color = COLORS.find((c) => !used.has(c)) || sr.color; used.add(sr.color); }
