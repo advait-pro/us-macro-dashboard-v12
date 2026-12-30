@@ -65,6 +65,10 @@ UNCOVERED = [
     ('Banking', 'Card limits and balances per adult in today\'s dollars', 'no agency publishes them; they divide New York Fed totals by the BLS adult population and restate them with the CPI, all as published'),
     ('Banking', 'Typical (median) noninterest share by bank size, and any single bank\'s mix', 'calculated by this site from each bank\'s FDIC call report as published'),
     ('Banking', 'Big-ten and big-five fee shares', 'shares of banks chosen by this site; each bank\'s fee total is checked'),
+    ('Japan', 'Tankan survey, consumer confidence, retail sales, homes started, machinery orders, services index and bankruptcies', 'one publisher each; no other free source measures the same thing. Latest values are read against press reports when a page is changed'),
+    ('Japan', 'Real pay as an index', 'joined up by this site from the labour ministry\'s published yearly rates, because its index jumps when the workplaces surveyed change'),
+    ('Japan', 'Foreign nationals entering, and nights in hotels and inns', 'counted by the immigration and tourism agencies only; the tourist board counts visitors without returning residents'),
+    ('Japan', 'Household spending by kind, shares of factory value added, and share of nights by guests from abroad', 'published amounts divided by their published total by this site'),
     ('Germany', 'Shares of electricity by source, and totals over 12 months', 'sums and shares of Eurostat\'s monthly figures; the national figures use another definition of output'),
     ('Germany', 'States: taxes and equalisation per resident, debt against GDP, and shares of jobs', 'published totals divided by Eurostat\'s population, output or jobs by this site; the totals themselves are checked'),
     ('Germany', 'Public finances: shares of revenue and spending by category, share of debt by holder, and debt due within a year', 'published amounts divided by their published total by this site; the totals themselves are checked'),
@@ -1357,6 +1361,109 @@ def germany():
     yield debts
 
 
+def japan():
+    D = J('jp.json')
+    if not D:
+        return
+    s = {k: dict(v) for k, v in D['series'].items()}
+    yr = lambda m: {f'{y}-01-01': v for y, v in m.items()}  # noqa: E731
+    up = lambda m, n: {d: (v / m[p] - 1) * 100 for d, v in m.items() if (p := f'{int(d[:4]) - n}{d[4:]}') in m}  # noqa: E731
+
+    def years(k):  # whole years only
+        by = {}
+        for d, v in s[k].items():
+            by.setdefault(d[:4], []).append(v)
+        return {f'{y}-01-01': sum(v) for y, v in by.items() if len(v) == 12}
+
+    def prices():
+        theirs = {p + '-01': v for c, r in C.bis_bulk('WS_LONG_CPI', FREQ='M', REF_AREA='JP', UNIT_MEASURE='771') for p, v in r.items()}
+        series('Japan', 'Consumer prices, growth over a year', {d: v for d, v in s['CPIALL'].items() if d >= '2026-01'}, theirs, 'Bank for International Settlements, long price series', 2, 0.15, n=24, note='from 2026: before that Japan\'s published rates come from the older index, and theirs from the new one')
+    yield prices
+
+    def index_rates():
+        for k, nm in (('ALL', 'all items'), ('FOOD', 'food'), ('ENERGY', 'energy'), ('SERVICES', 'services')):
+            series('Japan', f'Consumer prices, {nm}: published rate against the index', s['CPI' + k], up(s['PX' + k], 1), 'worked out from the published index', 3, 0.15, n=10)
+    yield index_rates
+
+    def output():
+        q = sorted(s['GDP'])
+        series('Japan', 'GDP: household, business and public spending, home building and trade against the total', {d: sum(s[k][d] for k in ('CONSCASH', 'HOMESCASH', 'CAPEXCASH', 'GOVCASH', 'PUBINVCASH', 'NXCASH')) for d in q[-24:]}, s['GDPCASH'], 'Cabinet Office, its own total', 1, 0.02, '¥T', True, n=24, note='what goes into stores is not in the sum')
+        wbn = yr({y: v / 1e12 for y, v in wb('NY.GDP.MKTP.CN', 'JPN').items()})
+        by = {}
+        for d, v in s['GDPCASH'].items():
+            by.setdefault(d[:4], []).append(v)
+        series('Japan', 'GDP in yen of the day, a year', {f'{y}-01-01': sum(v) / 4 for y, v in by.items() if len(v) == 4}, wbn, 'World Bank', 1, 0.03, '¥T', True, n=8, note='the World Bank takes in the yearly accounts later')
+    yield output
+
+    def industries():
+        sums, tot = {}, {}
+        for k, v in D['sectors'].items():
+            for y, x in v.items():
+                (tot if k == 'TOTAL' else sums)[f'{y}-01-01'] = (tot if k == 'TOTAL' else sums).get(f'{y}-01-01', 0) + x
+        by = {}
+        for d, v in s['GDPCASH'].items():
+            by.setdefault(d[:4], []).append(v)
+        series('Japan', 'Industries added up, against GDP', sums, {f'{y}-01-01': sum(v) / 4 for y, v in by.items() if len(v) == 4}, 'Cabinet Office, its own total', 1, 0.03, '¥T', True, n=20, note='import taxes and a statistical gap are not in the sum')
+        series('Japan', 'Factories, share of the economy', {d: D['sectors']['factories'][d[:4]] / sums[d] * 100 for d in sums}, yr(wb('NV.IND.MANF.ZS', 'JPN')), 'World Bank', 1, 1.5, 'pts', n=8)
+    yield industries
+
+    def people():
+        series('Japan', 'Unemployment, average of the year', {d: v / 12 for d, v in years('UNEMP').items()}, yr(wb('SL.UEM.TOTL.NE.ZS', 'JPN')), 'World Bank, national estimate', 1, 0.15, n=8)
+        by = {}
+        for d, v in s['POP'].items():
+            by.setdefault(d[:4], []).append(v)
+        series('Japan', 'Population', {f'{y}-01-01': sum(v) / len(v) for y, v in by.items() if len(v) == 12}, yr({y: v / 1e6 for y, v in wb('SP.POP.TOTL', 'JPN').items()}), 'World Bank', 1, 0.5, 'M', n=8)
+        pop = wb('SP.POP.TOTL', 'JPN')
+        for k, i, nm, tol in (('BIRTHS', 'SP.DYN.CBRT.IN', 'Births', 0.06), ('DEATHS', 'SP.DYN.CDRT.IN', 'Deaths', 0.04)):
+            series('Japan', f'{nm} in the year', {d: v * 1000 for d, v in years(k).items()}, yr({y: v * pop[y] / 1e6 for y, v in wb(i, 'JPN').items() if y in pop}), 'World Bank, its rate times its population', 1, tol, 'thousand', True, n=6, note='ours counts Japanese citizens in Japan, theirs everyone living there')
+    yield people
+
+    def abroad():
+        fx, cur = {}, years('CURRENT')
+        for d, v in s['USDJPY'].items():
+            fx.setdefault(d[:4], []).append(v)
+        fx = {f'{y}-01-01': sum(v) / len(v) for y, v in fx.items() if len(v) == 12}
+        their = yr({y: v / 1e12 for y, v in wb('BN.CAB.XOKA.CD', 'JPN').items()})
+        series('Japan', 'Current account, a year', cur, {d: v * fx[d] for d, v in their.items() if d in fx}, 'IMF, via the World Bank, in dollars times the average rate', 1, 0.05, '¥T', True, n=8)
+        series('Japan', 'Goods exports less imports, a year: customs against the balance of payments', {d: v - years('CUSTIMP')[d] for d, v in years('CUSTEXP').items()}, years('GOODSBAL'), 'Bank of Japan, balance of payments', 1, 5, '¥T', n=8, note='customs counts freight and insurance in imports')
+    yield abroad
+
+    def power():
+        rows = [r for r in csv.DictReader(io.StringIO(get('https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv', timeout=120).decode('utf-8-sig'))) if r['country'] == 'Japan']
+        last = max(s['EALL'])
+        for nm, k, c, tol in (('from nuclear plants', 'ENUC', 'nuclear_electricity', 0.05), ('from the sun', 'ESUN', 'solar_electricity', 0.1), ('in total', 'EALL', 'electricity_generation', 0.08)):
+            t = {r['year'] + '-01-01': float(r[c]) for r in rows if r[c]}
+            series('Japan', f'Electricity {nm}', {d: v for d, v in s[k].items() if t.get(d, 0) > 2 and d < last}, t, 'Ember and the Energy Institute, via Our World in Data', 1, tol, 'TWh', True, n=6, note='theirs adds the power that plants use themselves; the latest year is left out because both are early estimates')
+        for nm, k, c in (('Gas, coal and oil', ('EGAS', 'ECOAL', 'EOIL'), 'fossil_electricity'),):
+            t = {r['year'] + '-01-01': float(r[c]) / float(r['electricity_generation']) * 100 for r in rows if r[c] and r['electricity_generation']}
+            series('Japan', f'{nm}, share of electricity', {d: sum(s[x][d] for x in k) / s['EALL'][d] * 100 for d in s['EGAS'] if d < last}, t, 'Ember and the Energy Institute, via Our World in Data', 1, 6, 'pts', n=6, note='a steady gap of 3 to 5 points, as the page says: theirs adds gas from steelworks and counts less biomass')
+    yield power
+
+    def money():
+        theirs = {}
+        for c, r in C.bis_bulk('WS_TC', FREQ='Q', BORROWERS_CTY='JP', TC_BORROWERS='H', TC_LENDERS='A', VALUATION='M', UNIT_TYPE='770', TC_ADJUST='A'):
+            theirs = {f'{p[:4]}-{int(p[-1]) * 3 - 2:02d}-01': v for p, v in r.items()}
+        q = sorted(s['GDPCASH'])
+        year = {d: sum(s['GDPCASH'][x] for x in q[i - 3:i + 1]) / 4 for i, d in enumerate(q) if i > 2}
+        series('Japan', 'Household debt, share of GDP', {d: v / year[d] * 100 for d, v in s['HHLOANS'].items() if d in year}, theirs, 'Bank for International Settlements', 1, 6, 'pts', n=8, note='the BIS counts a wider group of borrowers')
+    yield money
+
+    def fred_ones():
+        series('Japan', 'Unemployment rate', s['UNEMP'], fred('LRUNTTTTJPM156S'), 'OECD via FRED (LRUNTTTTJPM156S)', 2, 0.11, n=24)
+    yield fred_ones
+
+    def real_gdp():
+        series('Japan', 'Real GDP', s['GDP'], {d: v / 1000 for d, v in fred('JPNRGDPEXP').items()}, 'Cabinet Office via FRED (JPNRGDPEXP)', 2, 0.01, '¥T', True, n=20)
+    yield real_gdp
+
+    def ten_year():
+        by = {}
+        for d, v in sorted(s['JGB10'].items()):
+            by[d[:7] + '-01'] = v
+        series('Japan', '10-year government bond, last of the month', dict(list(by.items())[:-1]), fred('IRLTLT01JPM156N'), 'OECD via FRED (IRLTLT01JPM156N)', 2, 0.1, n=60)
+    yield ten_year
+
+
 def energy():
     o = J('oilgas.json')
     e = J('energy.json')['years']
@@ -2072,7 +2179,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_overview, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (japan, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_overview, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

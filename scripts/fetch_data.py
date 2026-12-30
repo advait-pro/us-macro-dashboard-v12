@@ -1190,6 +1190,7 @@ SOURCES = [
     ('India energy, travel and firms', 'Open Government Data platform of India (data.gov.in): fuel use, refining, crude output and oil trade from the Ministry of Petroleum; renewable power from the Central Electricity Authority; rail freight; tolls and road safety from the Ministry of Road Transport; airline passengers; tourism; foreign direct investment and startups from the Department for Promotion of Industry; small firms from the Ministry of MSME; and goods and services tax by state', 'https://www.data.gov.in'),
     ('Stock studies', 'Country risk premiums: Aswath Damodaran, NYU Stern School of Business, his yearly files since 2000. Market value, revenue and net profit of listed Indian companies by industry: his yearly files since 2014. Long-run stock returns: Hendrik Bessembinder, Arizona State University, the data published with his papers', 'https://pages.stern.nyu.edu/~adamodar/'),
     ('Germany statistics', 'Eurostat, which carries the Federal Statistical Office\'s figures: GDP, output by industry, prices, labour market, housing, trade, customs data by product, balance of payments, energy suppliers, households, population and the states; Deutsche Bundesbank: current account by month, loans, deposits, state debt and population; Federal Statistical Office tables through DBnomics, including goods trade by country; credit by sector from the Bank for International Settlements; federal budgets, results and the debt brake from the Federal Court of Audit\'s yearly reports to the Bundestag, the government\'s financial plan and the budget as passed', 'https://ec.europa.eu/eurostat'),
+    ('Japan statistics', 'Statistics Bureau of Japan: its Statistics Dashboard, which also carries the figures of the labour, industry, land and tourism ministries, and the consumer price index on e-Stat; Cabinet Office: GDP, value added by industry, yearly accounts, consumer confidence; Bank of Japan: Tankan survey, producer and import prices, overnight rate, balance of payments, household assets and debts; Ministry of Finance: bond yields and customs trade; US Energy Information Administration: electricity, gas and oil; Bank for International Settlements: house prices', 'https://dashboard.e-stat.go.jp/en/'),
     ('Neutral rate', 'Each central bank\'s own latest estimate of its neutral rate, with the New York Fed\'s models', 'https://www.newyorkfed.org/research/policy/rstar'),
     ('The rupee', 'Calculated from Bank of England daily spot rates; the dollar by month from the Reserve Bank of India. Bank for International Settlements: effective exchange rate of India, broad basket, nominal and real. Trade by partner from the Ministry of Commerce', 'https://data.bis.org/topics/EER'),
     ('The pound', 'Bank of England: daily spot rates of the pound against 25 currencies. Bank for International Settlements: effective exchange rate of the UK, narrow basket, nominal and real', 'https://www.bankofengland.co.uk/boeapps/database/'),
@@ -1343,7 +1344,7 @@ LANES = [
     ('rates', 'fred,worldrates,rstar', None),
     ('uk', 'uk', 'rates'), ('india', 'india', 'rates'), ('banks', 'bank,sectors', 'rates'),
     ('trade', 'trade', None), ('transport', 'transport', None), ('energy', 'energy,oil,inventories,power', None),
-    ('germany', 'germany,lessons,world', None), ('markets', 'markets,futures,treasury,sep,industry,companies', None), ('people', 'states,demo', None),
+    ('germany', 'germany,lessons,world', None), ('japan', 'japan', None), ('markets', 'markets,futures,treasury,sep,industry,companies', None), ('people', 'states,demo', None),
 ]
 LANES_LIMIT = 40 * 60  # seconds for all of them together; whatever is still running is stopped and its last files are kept
 
@@ -1405,7 +1406,7 @@ def side_by_side(backfill):
 def main():
     ap = argparse.ArgumentParser(description='US Macro Dashboard v12 data update')
     ap.add_argument('--offline', action='store_true')
-    ap.add_argument('--only', default='', help='comma-separated: fred,world,uk,germany,india,worldrates,rstar,lessons,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,power,companies,markets')
+    ap.add_argument('--only', default='', help='comma-separated: fred,world,uk,germany,japan,india,worldrates,rstar,lessons,industry,treasury,sep,futures,states,trade,energy,demo,bank,oil,power,companies,markets')
     ap.add_argument('--backfill-curves', action='store_true')
     ap.add_argument('--quick', action='store_true', help='with --only markets: the 15-minute update')
     ap.add_argument('--quiet', action='store_true')
@@ -1516,6 +1517,17 @@ def main():
             C.log('Germany', 'de.json', 'partial' if bad or de.FAILED else 'ok', f"not refreshed: {', '.join(dict.fromkeys(bad + de.FAILED))}"[:200] if bad or de.FAILED else '')
         except Exception as e:
             log('Germany', 'de.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')
+    if run('japan'):
+        try:
+            import jp
+            import jp_site
+            if not a.offline:
+                for n in jp.PARTS:
+                    jp.part(n)
+            C.write_json('jp.json', jp_site.build(C.now_utc().isoformat(timespec='minutes')))
+            C.log('Japan', 'jp.json', 'partial' if jp.FAILED else 'ok', f"not refreshed: {', '.join(dict.fromkeys(jp.FAILED))}"[:200] if jp.FAILED else '')
+        except Exception as e:
+            log('Japan', 'jp.json', 'FAILED', f'{type(e).__name__}: {e}; last file kept')
     if run('india'):
         try:
             import india

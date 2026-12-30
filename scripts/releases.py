@@ -21,7 +21,7 @@ import common as C
 import keep_newer
 
 UTC = dt.timezone.utc
-NY, LON, BER, IND, PAR = (ZoneInfo(z) for z in ('America/New_York', 'Europe/London', 'Europe/Berlin', 'Asia/Kolkata', 'Europe/Paris'))
+NY, LON, BER, IND, PAR, TOK = (ZoneInfo(z) for z in ('America/New_York', 'Europe/London', 'Europe/Berlin', 'Asia/Kolkata', 'Europe/Paris', 'Asia/Tokyo'))
 OUT = os.path.join(C.ROOT, 'site', 'data', 'releases.json')
 KEEP = os.path.join(C.ROOT, 'archive', 'release_calendars.json')  # the last good copy of each calendar
 LOG = os.path.join(C.ROOT, 'archive', 'release_log.csv')
@@ -123,6 +123,15 @@ R = [
     ('Government bond auctions', 'India', 'Rates and credit', 'Reserve Bank of India', IND, '16:00', ('week', FRI), 'india:auctions'),
     ('Vehicles, state accounts, bank tables and surveys', 'India', 'Economy: Autos; States; Banking', 'Ministries, the Reserve Bank and the audit office', IND, None, ('free', 'monthly to yearly, without a published hour; the site looks every one to thirty days'), 'india'),
     ('Farm, power, travel and firm statistics', 'India', 'Economy: Farms, Energy, Travel, Business', 'data.gov.in', IND, None, ('free', 'monthly or later, without a published hour; the site looks every day'), ''),
+    # Japan
+    ('Consumer prices', 'Japan', 'Economy: Inflation', 'Statistics Bureau of Japan', TOK, None, ('free', 'at 8:30 in Tokyo on a Friday around the 20th of the month; the site looks every evening'), 'japan'),
+    ('Jobs, factory output and shop sales', 'Japan', 'Economy: Labour, Factories and exports, Consumer', 'Statistics Bureau of Japan and the ministries', TOK, None, ('free', 'in the last days of the month; the site looks every evening'), 'japan'),
+    ('GDP', 'Japan', 'Economy: Growth, Factories and exports', 'Cabinet Office', TOK, None, ('free', 'at 8:50 in Tokyo about six weeks after each quarter, with a second estimate three weeks later; the site looks every evening'), 'japan'),
+    ('Tankan survey of firms', 'Japan', 'Economy: Factories and exports, Business', 'Bank of Japan', TOK, None, ('free', 'at 8:50 in Tokyo at the start of April, July and October and in mid-December; the site looks every evening'), 'japan'),
+    ('Pay, household spending, balance of payments and producer prices', 'Japan', 'Economy: Labour, Consumer, Inflation', 'Labour ministry, Statistics Bureau of Japan and Bank of Japan', TOK, None, ('free', 'in the first half of the month; the site looks every evening'), 'japan'),
+    ('Exports and imports of goods', 'Japan', 'Economy: Factories and exports', 'Ministry of Finance, Japan Customs', TOK, None, ('free', 'at 8:50 in Tokyo around the 20th of the month; the site looks every evening'), 'japan'),
+    ('Government bond yields', 'Japan', 'Economy: Housing', 'Ministry of Finance', TOK, None, ('free', 'every working day; the site looks every evening'), 'japan'),
+    ('Yearly accounts, energy and cars on the road', 'Japan', 'Economy: GDP by industry, Energy, Autos', 'Cabinet Office, US Energy Information Administration and the land ministry', TOK, None, ('free', 'once a year, the yearly accounts in December; the site looks every evening'), 'japan'),
     # The world
     ('Share prices, currencies, gold, metals, oil and grains', 'Global markets', 'Equities; World indexes; Commodities; Forex', 'Yahoo Finance', NY, None, ('free', 'every 15 minutes in US trading hours; daily closes after 17:00 in New York'), 'markets'),
     ('Futures curves for oil and gas', 'Global markets', 'Energy', 'Yahoo Finance, NYMEX and ICE closes', NY, '18:00', ('work',), 'futures,energy,markets'),

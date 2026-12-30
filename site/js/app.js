@@ -32,6 +32,8 @@ import { in_home, in_markets, indemographics, instates, infiscal, inexternal, in
 import * as inbanking from './views/inbanking.js';
 import * as ukbanking from './views/ukbanking.js';
 import { de_home, deindustries } from './views/dehome.js';
+import { jp_home } from './views/jphome.js';
+import * as jpeconomy from './views/jpeconomy.js';
 import * as deoilgas from './views/deoilgas.js';
 import * as depower from './views/depower.js';
 import * as deenergy from './views/deenergy.js';
@@ -53,11 +55,12 @@ import { STORY_TABS, TAB_NAMES, renderStories } from './stories.js';
 import { COVERSET, COVER_KICKER } from './coverset.js';
 
 const FLUID = new Set(['banking']); // trial of the smoother, more presented layout
-const PLACES = [['nav-us', 'US'], ['nav-uk', 'UK'], ['nav-de', 'Germany'], ['nav-in', 'India']]; // country menus
+const PLACES = [['nav-us', 'US'], ['nav-uk', 'UK'], ['nav-de', 'Germany'], ['nav-in', 'India'], ['nav-jp', 'Japan']]; // country menus
 const VIEWS = { overview, power, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, energyflows, sectormix, rates, liquidity, markets, worldtrade, external, banking, oilgas, overlay, guide, sources,
   'uk-home': uk_home, 'uk-economy': ukeconomy, 'uk-demographics': ukdemographics, 'uk-regions': ukregions, 'uk-fiscal': ukfiscal, 'uk-external': ukexternal, 'uk-markets': uk_markets, 'uk-rates': ukrates, 'uk-industries': ukindustries, 'uk-banking': ukbanking, 'uk-energyflows': ukenergy, 'uk-oilgas': ukoilgas, 'uk-liquidity': ukliquidity,
   'de-home': de_home, 'de-industries': deindustries, 'de-economy': deeconomy, 'de-demographics': dedemographics, 'de-states': destates, 'de-fiscal': defiscal, 'de-external': detrade, 'de-markets': demarkets, 'de-rates': derates, 'de-liquidity': deliquidity, 'de-banking': debanking, 'de-energyflows': deenergy, 'de-oilgas': deoilgas, 'de-power': depower,
-  'in-home': in_home, 'in-economy': ineconomy, 'in-demographics': indemographics, 'in-states': instates, 'in-fiscal': infiscal, 'in-external': inexternal, 'in-markets': in_markets, 'in-rates': inrates, 'in-sectormix': insectormix, 'in-industries': inindustries, 'in-banking': inbanking, 'in-energyflows': inenergy, 'in-oilgas': inoilgas, 'in-liquidity': inliquidity };
+  'in-home': in_home, 'in-economy': ineconomy, 'in-demographics': indemographics, 'in-states': instates, 'in-fiscal': infiscal, 'in-external': inexternal, 'in-markets': in_markets, 'in-rates': inrates, 'in-sectormix': insectormix, 'in-industries': inindustries, 'in-banking': inbanking, 'in-energyflows': inenergy, 'in-oilgas': inoilgas, 'in-liquidity': inliquidity,
+  'jp-home': jp_home, 'jp-economy': jpeconomy };
 const main = document.getElementById('main');
 
 // ---- URL state: #view?key=value&key=value ----
@@ -225,7 +228,7 @@ async function footer() {
   const foot = document.getElementById('foot');
   const left = h('div', { class: 'foot-credit' },
     h('span', { class: 'foot-by' }, 'Created by ', h('span', { class: 'foot-name' }, AUTHOR)));
-  const mid = h('span', { class: 'foot-src' }, 'Public data from FRED, BLS, BEA, Census, the Federal Reserve, US Treasury, EIA, the UK Office for National Statistics, the Bank of England, Eurostat, the Bundesbank, India\'s Ministry of Statistics, the Reserve Bank of India and the IMF; market quotes via Yahoo Finance; bank outlooks from public summaries. Not investment advice.');
+  const mid = h('span', { class: 'foot-src' }, 'Public data from FRED, BLS, BEA, Census, the Federal Reserve, US Treasury, EIA, the UK Office for National Statistics, the Bank of England, Eurostat, the Bundesbank, India\'s Ministry of Statistics, the Reserve Bank of India, Japan\'s Cabinet Office and Statistics Bureau, the Bank of Japan and the IMF; market quotes via Yahoo Finance; bank outlooks from public summaries. Not investment advice.');
   const right = h('span', { id: 'visits' });
   left.append(h('button', { type: 'button', class: 'btn foot-sub', onclick: () => subscribe.open('footer') }, 'Subscribe to Substack'));
   foot.replaceChildren(left, mid, right);
