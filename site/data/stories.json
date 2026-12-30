@@ -10687,6 +10687,190 @@
   },
   {
    "kind": "case",
+   "id": "record-in-a-slump-2020",
+   "tab": "markets",
+   "kicker": "Markets",
+   "title": "The stock market set a record while one worker in twelve had no job",
+   "dek": "In August 2020 the S&P 500 reached the highest level in its history. Unemployment was {v:UNRATE@2020-08|pct1}, many businesses were closed and nobody had a vaccine. It looked like proof that Wall Street had lost touch with everyone else. Part of the answer is simpler. A share price is about the next thirty years, and 2020 was one of them.",
+   "from": "2019-06",
+   "to": "2021-06",
+   "stats": [
+    {
+     "value": "{pch:SPX@2020-01..2020-03|pct0}",
+     "label": "the S&P 500 from the end of January to the end of March 2020"
+    },
+    {
+     "value": "{pch:SPX@2020-03..2020-08|spct0}",
+     "label": "and from the end of March to the end of August"
+    },
+    {
+     "value": "{v:UNRATE@2020-08|pct1}",
+     "label": "unemployment in the month of the record"
+    },
+    {
+     "value": "{v:DFII10@2020-08|pct2}",
+     "label": "what a ten-year government bond paid after expected inflation, that month"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Two pictures of the same summer",
+     "body": [
+      "The first picture is of work. Between February and April 2020 the number of Americans on a payroll fell by {d:PAYEMS@2020-02..2020-04|mb1a}. Unemployment went from {v:UNRATE@2020-02|pct1} to {v:UNRATE@2020-04|pct1}. By August it had come down to {v:UNRATE@2020-08|pct1}, which in any other year would have been called a deep recession.",
+      "The second picture is of the S&P 500, the price of about 500 large American companies. It fell by a third in under five weeks, touched bottom on March 23, and was back at a record on August 18. Someone who looked only at February and August would have seen nothing at all."
+     ],
+     "chart": {
+      "title": "Prices came back, jobs did not",
+      "from": "2019-06",
+      "to": "2021-06",
+      "series": [
+       {
+        "id": "SPX",
+        "name": "S&P 500, month-end",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Low, March 23"
+       },
+       {
+        "at": "2020-08",
+        "label": "Record, August 18"
+       }
+      ],
+      "caption": "Orange is above where it began by August 2020. Blue has fallen a long way from its peak and is still more than twice what it was in February.",
+      "link": [
+       "#markets?s=equities",
+       "Global markets: equities"
+      ]
+     }
+    },
+    {
+     "title": "What one lost year is worth",
+     "body": [
+      "A share is a claim on a company's profits for as long as the company lasts. Suppose it costs twenty times a year's profits, which is ordinary for a large American firm. Now take away one entire year. Not a bad year: a year of nothing. The owner has lost about one part in twenty, or 5%.",
+      "Nobody expected profits to vanish for a whole year. Economists who followed stock analysts' forecasts found that they cut their figures for 2020 by 16%, and hardly touched the later years. On that arithmetic the market should have dipped and gone back to sleep. So the hard question is the opposite of the usual one. The puzzle isn't why shares recovered. It is why they fell so far."
+     ],
+     "quote": "The puzzle isn't why shares recovered. It is why they fell so far."
+    },
+    {
+     "title": "The price of being afraid",
+     "body": [
+      "Two things can move a share price: what people expect a company to earn, and how much they want to be paid for waiting and worrying. In March the second one jumped. You can see it in the bond market, where there are no dreams of future growth to confuse things. Investors wanted {v:BAA10Y@2020-01|pp2a} more than the government pays to lend to a medium-grade company in January 2020. In April they wanted {v:BAA10Y@2020-04|pp2a}.",
+      "It then went into reverse. On March 23 the Fed said it would stand behind company borrowing, and four days later a rescue law of more than two trillion dollars was signed. By August the extra yield was down to {v:BAA10Y@2020-08|pp2a}. Fear had become cheaper long before jobs came back."
+     ],
+     "chart": {
+      "title": "Fear, priced by lenders",
+      "from": "2019-06",
+      "to": "2021-06",
+      "series": [
+       {
+        "id": "BAA10Y",
+        "name": "Extra yield on medium-grade company bonds, points",
+        "fmt": "num2",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Fed steps in"
+       }
+      ],
+      "caption": "The peak is in the spring. By the end of the year it is close to where it started.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "And then waiting became free",
+     "body": [
+      "The last piece is the rate that everything else is measured against. In January 2020 a ten-year Treasury bond paid {v:DGS10@2020-01|pct2}. In August it paid {v:DGS10@2020-08|pct2}. After the inflation that investors expected, it paid {v:DFII10@2020-08|pct2}: a saver could expect to lose a little buying power every year.",
+      "When the safe choice pays less than nothing, a dollar of profit in 2035 is worth more today. That helps most the companies whose profits lie furthest ahead, and in 2020 those were large technology firms, which were also the ones that lockdowns made busier. They weigh a great deal in the index. The restaurant on the corner isn't in it."
+     ],
+     "chart": {
+      "title": "The safe rate falls through the floor",
+      "from": "2019-06",
+      "to": "2021-06",
+      "series": [
+       {
+        "id": "DGS10",
+        "name": "10-year Treasury yield",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DFII10",
+        "name": "The same, after expected inflation",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Fed cuts to zero"
+       },
+       {
+        "at": "2020-08",
+        "label": "Shares at a record"
+       }
+      ],
+      "caption": "Orange is below zero for the whole of the recovery in shares.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "The case that it was a mood",
+     "body": [
+      "Plenty of careful people think this account is too tidy. The Fed's promises moved prices at once, although almost none of the money had been lent by the end of July. One group of economists who fitted a model to those weeks concluded that the swings had more to do with sentiment than with substance. If they are right, the market was not wisely looking through the slump. It panicked, was reassured, and got lucky with the vaccines.",
+      "The two stories agree on more than it seems. Both say that the lost profits of 2020 are too small to explain a fall of a third and its reversal. They differ on whether the change in nerves was sensible. That can't be settled from prices alone, because nobody publishes the price that calm people would have paid."
+     ]
+    },
+    {
+     "title": "What an index can't tell you",
+     "body": [
+      "The record in August 2020 was not a verdict on the economy, and it was not an error either. It answered a narrow question: what are the far-off profits of 500 large companies worth to someone who can earn nothing elsewhere? For the people who had lost their work that was no comfort, and it wasn't meant to be a measure of them.",
+      "It also carried a warning. If low rates can lift shares when profits are falling, higher rates can sink them when profits are fine. In 2022 that is roughly what happened. When the market and the news disagree, ask which of the three has moved: the profits, the fear or the price of waiting."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A shock to one year is a small part of a share price",
+     "body": "Stock analysts cut their forecasts of 2020 profits by 16% but changed the later years much less. The rate at which investors discounted those profits went from 8.5% in February to 11% at the end of March, and was back where it began by the middle of May. What was left of the fall in prices by then came from the lower forecasts.",
+     "cite": "Landier and Thesmar (2020), *Earnings Expectations during the COVID-19 Crisis*, Review of Asset Pricing Studies."
+    },
+    {
+     "title": "Markets price years separately",
+     "body": "There are contracts on the dividends of a single year, and they show which years investors were worried about. News of the rescue law in March 2020 lifted the stock market and hopes for long-run growth, but did little for the next year or two.",
+     "cite": "Gormsen and Koijen (2020), *Coronavirus: Impact on Stock Prices and Growth Expectations*, Review of Asset Pricing Studies."
+    },
+    {
+     "title": "Not everyone thinks it was about value",
+     "body": "This model-based study puts most of the swings down to changes in investors' appetite for risk, and gives the Fed's announcements a part in them. It is a working paper, and other studies give more weight to interest rates and to expected profits. The question is still open.",
+     "cite": "Cox, Greenwald and Ludvigson (2020), *What Explains the COVID-19 Stock Market?*, National Bureau of Economic Research Working Paper 27784."
+    }
+   ],
+   "sources": "S&P Dow Jones (month-end closes, so the daily low of March 23 and the record of August 18 fall between the points), Bureau of Labor Statistics, US Treasury, Moody's via FRED, Federal Reserve statement of March 23, 2020, CARES Act of March 27, 2020. The sum about one lost year is this site's own illustration."
+  },
+  {
+   "kind": "case",
    "id": "cut-that-raised-rates",
    "tab": "rates",
    "kicker": "Rates",
