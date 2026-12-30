@@ -141,7 +141,7 @@ export async function renderStories(root, view, params, setParam) {
   root.append(box);
 
   // state
-  const firstY = Math.min(1990, +story.from.slice(0, 4)), lastY = new Date().getUTCFullYear();
+  const firstY = Math.min(1990, +story.from.slice(0, 4)), lastY = Math.max(new Date().getUTCFullYear(), +story.to.slice(0, 4));
   let from = +(params.get('from') || story.from.slice(0, 4)), to = +(params.get('to') || story.to.slice(0, 4));
   // the reader can add any indicator the site carries (param add=ID,ID); added ones sit on the right axis when their units differ
   const metaOf = (id) => hist.meta?.[id] || { t: id, u: '' };
