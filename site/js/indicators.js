@@ -72,6 +72,10 @@ const MORE = {
     const s = await load('sector_mix.json');
     return [['float', 'Market value of US listed companies by sector'], ['rev', 'Revenue of US listed companies by sector'], ['ni', 'Net income of US listed companies by sector']].map(([k, chart]) => ({ chart, f: (v) => `$${fmt.num(v)}B`, freq: 'y', codes: same(s.sectors), hist: (c) => yr(s.by_year, (x) => x[c]?.[k]) }));
   },
+  'in-sectormix._': async () => {
+    const s = await load('in_mix.json');
+    return [['cap', 'Market value of listed Indian companies by sector'], ['rev', 'Revenue of listed Indian companies by sector'], ['ni', 'Net profit of listed Indian companies by sector']].map(([k, chart]) => ({ chart, f: (v) => `$${fmt.num(v)}B`, freq: 'y', codes: same(s.sectors), hist: (c) => s.years.map((y) => [Date.UTC(y, 0, 1), s.by_year[y][c][k]]) }));
+  },
   'fiscal.mix': async () => {
     const m = (await load('fiscal.json')).mix;
     return [['rev', 'Federal revenue by source, fiscal years'], ['out', 'Federal spending by purpose, fiscal years']].map(([k, chart]) => ({ chart, f: (v) => `$${fmt.num(v)}B`, freq: 'y', codes: m[k].labels.map((x, i) => [i, x]), hist: (i) => m.cols.map((c, j) => [Date.UTC(c.fy, 2, 31), c.partial ? null : m[k].vals[j][i]]).filter((p) => p[1] != null) }));
