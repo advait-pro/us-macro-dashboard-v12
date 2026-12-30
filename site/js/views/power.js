@@ -295,7 +295,7 @@ async function grid(root, { o }) {
   const r = panel('Capacity by grid operator, GW', `EIA-860M, ${fmt.month(T(o.asof))} · Reported`, { chartCls: 'tall' });
   r.head.after(box(FK.map((f) => F[f])));
   root.append(...section('What each operator can call on'), panels(1, r.node));
-  const NM = { ...Object.fromEntries(Object.entries(RTO).map(([k, v]) => [k, v[0].replace(' (Texas)', '').replace('Southwest Power Pool', 'SPP')])), SOCO: 'Southern', FPL: 'Florida P&L', DUK: 'Duke', BPAT: 'Bonneville', PACE: 'PacifiCorp E', SRP: 'Salt River', TVA: 'TVA' };
+  const NM = { ...Object.fromEntries(Object.entries(RTO).map(([k, v]) => [k, v[0].replace(' (Texas)', '').replace('Southwest Power Pool', 'SPP').replace(' ISO', '')])), SOCO: 'Southern', FPL: 'Florida P&L', DUK: 'Duke', BPAT: 'Bonneville', PACE: 'PacifiCorp E', SRP: 'Salt River', TVA: 'TVA' };
   barChart(r.body, { cats: ops.map((x) => x.k), catFmt: (k) => NM[k] || k, stacked: true, series: FK.map((f) => ({ name: F[f][0], color: F[f][1], values: Object.fromEntries(ops.map((x) => [x.k, (x.v[f] || 0) / 1000])) })), yFmt: (v) => v.toFixed(0), allLabels: true, label: 'Capacity by grid operator' });
 }
 const biggest = (A, c, ok = () => true) => c.u.filter((i) => ok(A.utilities[i])).slice().sort((x, y) => (A.utilities[y]?.[2] || 0) - (A.utilities[x]?.[2] || 0))[0];
