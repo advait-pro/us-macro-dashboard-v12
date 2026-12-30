@@ -2720,34 +2720,34 @@
    "id": "subprime-four-year-fuse",
    "tab": "banking",
    "kicker": "Banking",
-   "title": "The four-year fuse",
-   "dek": "In early 2007, {v:MTG_SUB620@2007-01|pct0} of new US mortgage dollars went to people with credit scores under 620. Mortgage trouble that quarter still looked modest. Compare the two lines on the same date and there is no link at all. Shift one by four years and it looks like a forecast. It nearly is one, and the reasons it isn't are the interesting part.",
+   "title": "Even if every subprime loan had failed, it would explain less than half of the mortgage crisis",
+   "dek": "The crisis of 2008 has a one-word explanation, subprime: loans to people who were never likely to pay. There is a good deal in it. Lending to weak borrowers rose first, and trouble followed four years later like a fuse burning down. But count the dollars that went bad and there are far too many of them for that to be the whole story.",
    "from": "2003-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{max:MTG_SUB620@2003-01..2026-12|pct1}",
-     "label": "of new mortgage dollars went to scores under 620 at the peak, {maxd:MTG_SUB620@2003-01..2026-12|q}"
+     "value": "{max:MTG_SUB620@2006-01..2007-12|pct1}",
+     "label": "of new mortgage dollars went to scores under 620 at the peak, {maxd:MTG_SUB620@2006-01..2007-12|q}"
     },
     {
-     "value": "{max:MTG_NEW90@2003-01..2026-12|pct1}",
-     "label": "of mortgage balances fell seriously behind in the year to {maxd:MTG_NEW90@2003-01..2026-12|q}, the worst on record here"
+     "value": "12%",
+     "label": "their average share, 2003 to 2007 (calculated)"
     },
     {
-     "value": "{s:SUB_R2|pct0}",
-     "label": "of the movement in new serious delinquency is explained by the under-620 share four years earlier"
+     "value": "29%",
+     "label": "of mortgage balances became seriously overdue from 2007 to 2011, adding up the years (calculated)"
     },
     {
-     "value": "{s:SUB_R2_NEW|pct0}",
-     "label": "is explained when only loans made since 2010 are counted"
+     "value": "83%",
+     "label": "of the movement in serious trouble matched by the under-620 share four years earlier, and 0% for loans since 2010"
     }
    ],
    "sections": [
     {
      "title": "The loans came first",
      "body": [
-      "A credit score sums up how someone has handled debt. Under 620 is the weak end, where missed payments are most likely. From 2004 to early 2007 these borrowers took more than a tenth of all new mortgage dollars, reaching {max:MTG_SUB620@2003-01..2008-12|pct1} in {maxd:MTG_SUB620@2003-01..2008-12|q}.",
-      "Then the lending stopped. New Century, one of the biggest subprime lenders, filed for bankruptcy in April 2007. By the end of 2010 the share was down to {v:MTG_SUB620@2010-10|pct1}. But the loans already made were still out there, and the share of balances falling seriously behind kept climbing until {maxd:MTG_NEW90@2003-01..2026-12|q}."
+      "A credit score sums up how someone has handled debt. Under 620 is the weak end. From 2003 to 2007 these borrowers took about 12% of all new mortgage dollars, and more than 15% at the peak in early 2007.",
+      "Then the lending stopped. New Century, one of the biggest subprime lenders, filed for bankruptcy that April. The loans already made were still out there, and the share of balances falling seriously behind went on climbing until late 2009."
      ],
      "chart": {
       "title": "Risky lending and serious mortgage trouble, 2003–2026",
@@ -2773,10 +2773,6 @@
         "label": "New Century fails"
        },
        {
-        "at": "2008-09",
-        "label": "Lehman"
-       },
-       {
         "at": "2020-03",
         "label": "Payment pauses"
        }
@@ -2789,12 +2785,11 @@
      }
     },
     {
-     "title": "Same quarter, no signal. Four years later, a strong one.",
+     "title": "Four years later, a strong signal",
      "body": [
       "A lagged regression asks a simple question: if I know the under-620 share today, how much does it tell me about late payments some quarters from now? In the same quarter the answer is {s:SUB_R2_0|pct0}. The link then grows with every year of delay and is strongest at {s:SUB_BESTLAG|num0} quarters, where it explains {s:SUB_R2|pct0} of the movement.",
       "The delay has a plain explanation. A borrower who runs into trouble while prices are rising can sell or refinance. When prices fall, that exit closes, and weak loans from several earlier years go bad together."
      ],
-     "quote": "A risky loan does not look risky on the day it is made. It looks like growth.",
      "chart": {
       "title": "How much of later delinquency the under-620 share explains, by delay",
       "kind": "lags",
@@ -2859,6 +2854,22 @@
      }
     },
     {
+     "title": "Now count the dollars",
+     "body": [
+      "In the five years from 2007 to 2011, mortgages worth about 29% of all balances became seriously overdue. The worst was 2009, with {max:MTG_NEW90@2009-01..2009-12|pct1} in a year.",
+      "Loans to people with scores under 620 can't have been much more than 12% of the total. Suppose that every single one of them went bad, which is far from what happened. That would account for 12 of the 29 points. The other 17, or nearly 60%, must have come from people whose credit had looked better (calculated).",
+      "Economists who followed individual borrowers found the same. The share of trouble that came from middle-class and wealthier borrowers, and from those with good scores, went up in the crisis. A line that rises and falls at the right time can match most of the movement in something and still be a small part of its size."
+     ],
+     "quote": "A line that rises and falls at the right time can match most of the movement in something and still be a small part of its size."
+    },
+    {
+     "title": "Then what else was burning?",
+     "body": [
+      "House prices. While they rose, anyone in difficulty could sell or refinance. When they fell that way out closed, for people with good scores as well as bad, and unemployment did the rest. Price changes over the past year explain 70% of the movement in overdue mortgages by themselves.",
+      "Some people blame lenders who sold loans that they knew were bad. Some blame borrowers who took on more than they could carry, or bought houses to sell on. Some blame government policies that encouraged owning a home, or regulators who looked away. Subprime can be made to fit each of these. A crisis spread across borrowers of every kind fits none of them neatly."
+     ]
+    },
+    {
      "title": "Would it have worked at the time?",
      "body": [
       "Not in 2007. The data begin in 2003, so with a four-year delay there was not one complete pair of observations until that year. Nobody could have fitted this line before the crash.",
@@ -2900,17 +2911,10 @@
      }
     },
     {
-     "title": "One crisis is not a law",
-     "body": [
-      "The regression uses {s:SUB_N|num0} quarters, which sounds like plenty. But neighbouring quarters are nearly copies of each other, and almost all the signal comes from one boom and one bust. Keep only loans made since 2010 and the under-620 share explains {s:SUB_R2_NEW|pct0} of what followed. Rules written after the crisis made lenders check that borrowers can repay, and with the share stuck in the low single digits there is little left to predict with.",
-      "House prices matter too. On their own, price changes over the past year explain {s:SUB_R2_HP|pct0} of the movement in delinquency. Put both in and the fit rises to {s:SUB_R2_BOTH|pct0}, but the effect of each extra point of weak lending falls from {s:SUB_SLOPE|num2} to {s:SUB_SLOPE_BOTH|num2}. Part of what looked like credit scores was falling prices."
-     ]
-    },
-    {
      "title": "What it says now",
      "body": [
-      "In the third quarter of 2026, {v:MTG_SUB620@2026-07|pct1} of new mortgage dollars went to scores under 620, about a fifth of the 2007 peak. The formula turns that into {v:MTG_FIT@2030-07|pct1} newly delinquent in 2030. Treat that as arithmetic, not a forecast: for the third quarter of 2026 it pointed to {v:MTG_FIT@2026-07|pct1} and the actual figure was {v:MTG_NEW90@2026-07|pct1}.",
-      "The useful lesson is about where to look. Late payments tell you about loans made years ago. If the next mortgage problem builds the same way, it will show up first in who is being lent to."
+      "In the third quarter of 2026 only {v:MTG_SUB620@2026-07|pct1} of new mortgage dollars went to scores under 620. That is reassuring about one thing. It says nothing about the next lot of borrowers who look safe because prices have been rising.",
+      "Subprime was the part of the boom that was easiest to see, and it did fail first. It is natural to take what fails first for the cause. In a building it is often only the weakest wall, and the reason it gave way is under all of them."
      ]
     }
    ],
@@ -2931,7 +2935,7 @@
      "cite": "Mian and Sufi (2009), *The Consequences of Mortgage Credit Expansion*, Quarterly Journal of Economics; Adelino, Schoar and Severino (2016), *Loan Originations and Defaults in the Mortgage Crisis: The Role of the Middle Class*, Review of Financial Studies."
     }
    ],
-   "sources": "Federal Reserve Bank of New York, Household Debt and Credit Report (mortgage originations by credit score, and the share of mortgage balances newly 90 or more days late, a four-quarter sum), and the FHFA house price index via FRED. Scores are the Equifax Risk Score at the time of the loan, which is not the same as FICO, and originations include refinancing. The regression is ordinary least squares, calculated by this site. The late payments cover all mortgages outstanding, not only the loans made four years earlier, and the four-year delay was picked because it fits best, which flatters the result. A link in the data does not prove cause. Quarterly data are dated to the start of the quarter."
+   "sources": "Federal Reserve Bank of New York, Household Debt and Credit Report (mortgage originations by credit score, and the share of mortgage balances newly 90 or more days late, a four-quarter sum), and the FHFA house price index via FRED. Scores are the Equifax Risk Score at the time of the loan, which is not the same as FICO, and originations include refinancing. Calculated here: the average under-620 share of new lending, and the sum of the four-quarter figures for the fourth quarter of each year from 2007 to 2011. A loan that recovered and failed again is counted twice in that sum, and the share of new lending is not exactly the share of loans outstanding, so the split is approximate. The regression is ordinary least squares, calculated by this site. The four-year delay was picked because it fits best, which flatters the result, and a link in the data does not prove cause. Quarterly data are dated to the start of the quarter."
   },
   {
    "kind": "case",
@@ -4141,34 +4145,34 @@
    "id": "stocks-and-bonds-2022",
    "tab": "markets",
    "kicker": "Markets",
-   "title": "2022: the year the safety net fell too",
-   "dek": "For twenty years there was a simple deal for anyone with savings. Own some shares and some government bonds, and when one goes down the other will go up. It worked in 2001, in 2008 and in 2020. In 2022 shares fell by a quarter and bonds had their worst year on record at the same time. The deal had a condition that most people had forgotten.",
+   "title": "Bonds protect you from a slump. In 2022 it was inflation",
+   "dek": "For twenty years there was a simple deal for anyone with savings. Own some shares and some government bonds, and when one goes down the other will go up. In 2022 both fell, and savers felt cheated. Go through every bad month for shares since 1990 and the deal turns out to have had a condition all along.",
    "from": "1993-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{pch:SPX@2021-12..2022-09}",
-     "label": "S&P 500, end of December 2021 to end of September 2022"
+     "value": "20 of 25",
+     "label": "bad months for shares in which bonds helped, with inflation under 3% (calculated)"
+    },
+    {
+     "value": "8 of 15",
+     "label": "the same with inflation at 3% or more (calculated)"
+    },
+    {
+     "value": "{pch:SPX@2021-12..2022-09|spct0}",
+     "label": "S&P 500, December 2021 to September 2022"
     },
     {
      "value": "{d:DGS10@2021-12..2022-09|pp1}",
-     "label": "change in the 10-year Treasury yield over the same months. Higher yields mean lower bond prices"
-    },
-    {
-     "value": "{d:DGS10@2007-10..2009-02|pp1}",
-     "label": "change in the 10-year yield while shares fell {pch:SPX@2007-10..2009-02|pct0a} in 2007–09"
-    },
-    {
-     "value": "{max:CPIAUCSL:yoy@2022-01..2022-12|pct1}",
-     "label": "peak inflation, {maxd:CPIAUCSL:yoy@2022-01..2022-12}"
+     "label": "change in the 10-year yield over the same months; higher yields mean lower bond prices"
     }
    ],
    "sections": [
     {
      "title": "The deal",
      "body": [
-      "A bond pays a fixed amount. If new bonds start paying less, the old one is worth more. So when the yield falls, the price rises, and people who already own bonds make money.",
-      "That is what happened in each big stock market fall of the 2000s. Between August 2000 and September 2002 the S&P 500 lost {pch:SPX@2000-08..2002-09|pct0a} and the 10-year yield dropped from {v:DGS10@2000-08|pct1} to {v:DGS10@2002-09|pct1}. In the financial crisis shares lost {pch:SPX@2007-10..2009-02|pct0a} and the yield went from {v:DGS10@2007-10|pct1} to {v:DGS10@2009-02|pct1}. In early 2020 it happened again in two months. Bonds were insurance, and they paid you interest while you held them."
+      "A bond pays a fixed amount. If new bonds start paying less, the old one is worth more. So when yields fall, people who already own bonds make money.",
+      "That is what happened in each big fall of the 2000s. While the S&P 500 lost 46% between 2000 and 2002, the ten-year yield dropped from {v:DGS10@2000-08|pct1} to {v:DGS10@2002-09|pct1}. In the financial crisis it went from {v:DGS10@2007-10|pct1} to {v:DGS10@2009-02|pct1}. Bonds were insurance, and they paid you while you held them."
      ],
      "chart": {
       "title": "Shares and the 10-year yield, 1998 to 2010",
@@ -4192,22 +4196,22 @@
       "notes": [
        {
         "at": "2000-08",
-        "label": "Shares peak"
+        "label": "2000"
        },
        {
         "at": "2002-09",
-        "label": "Market low"
+        "label": "2002"
        },
        {
         "at": "2007-10",
-        "label": "Shares peak"
+        "label": "2007"
        },
        {
         "at": "2009-02",
-        "label": "Market low"
+        "label": "2009"
        }
       ],
-      "caption": "Follow both lines between the first and second dotted lines, then between the third and fourth. Orange falls and blue falls with it. A falling blue line means bond prices going up, just when shareholders needed it.",
+      "caption": "Follow both lines between the first and second dotted lines, then between the third and fourth. Shares fall and the yield falls with them, which means that bond prices rise.",
       "link": [
        "#markets?s=equities",
        "Global markets: equities"
@@ -4217,8 +4221,7 @@
     {
      "title": "The year it broke",
      "body": [
-      "From the end of December 2021 to the end of September 2022 the S&P 500 fell {pch:SPX@2021-12..2022-09|pct0a}. The 10-year yield should have fallen. It more than doubled, from {v:DGS10@2021-12|pct2} to {v:DGS10@2022-09|pct2}, and reached {v:DGS10@2022-10|pct2} in October.",
-      "The main index of American bonds lost about 13% over the year, its worst since it began in 1976. The previous worst was a loss of about 3%, in 1994. A saver with the classic mix, 60% shares and 40% bonds, lost around a sixth of their money. Cautious savers, who held more bonds, got far less protection than they had been led to expect."
+      "Between the end of December 2021 and the end of September 2022 shares fell by a quarter. The yield should have fallen. It more than doubled, from {v:DGS10@2021-12|pct2} to {v:DGS10@2022-09|pct2}. The main index of American bonds lost about 13% over the year, its worst since it began in 1976. A saver with 60% in shares and 40% in bonds lost around a sixth."
      ],
      "chart": {
       "title": "Shares and the 10-year yield, 2021 to 2023",
@@ -4245,15 +4248,11 @@
         "label": "Shares peak"
        },
        {
-        "at": "2022-03",
-        "label": "Fed starts raising rates"
-       },
-       {
         "at": "2022-09",
         "label": "Market low"
        }
       ],
-      "caption": "Now the lines are mirror images. As orange falls, blue climbs, so both shares and bonds were losing money. It is the opposite of the pattern in the chart above.",
+      "caption": "Now the lines are mirror images. As shares fall the yield climbs, so both were losing money.",
       "link": [
        "#markets?s=equities",
        "Global markets: equities"
@@ -4261,12 +4260,48 @@
      }
     },
     {
-     "title": "One cause for both",
+     "title": "Forty bad months",
      "body": [
-      "In the earlier crashes the fear was recession. Recessions bring lower inflation and lower interest rates, which is bad for shares and good for bonds. In 2022 the fear was inflation itself. It was already {v:CPIAUCSL:yoy@2021-12|pct1} at the end of 2021 and peaked at {max:CPIAUCSL:yoy@2022-01..2022-12|pct1}.",
-      "The surprise is what kind of yield rose. The market's forecast of inflation over ten years hardly moved: {v:T10YIE@2021-12|pct2} in December 2021 and {v:T10YIE@2022-09|pct2} the next September. What rose was the real yield, the return after inflation, from {v:DFII10@2021-12|pct2} to {v:DFII10@2022-09|pct2}. Investors seemed to believe the Fed would beat inflation, but that it would take much higher rates to do it. Higher real rates make every future payment worth less today, whether it is a bond's interest or a company's profit."
+      "Was that a freak? Since 1990 the S&P 500 has lost 5% or more in 40 months for which there are inflation figures. Sort them by inflation at the time.",
+      "When it was under 3%, the ten-year yield fell in 20 months out of 25. The insurance paid in four cases out of five. When inflation was 3% or more, it paid in 8 out of 15, which is no better than tossing a coin. At 4% or more it paid in 3 out of 8 (calculated)."
      ],
-     "quote": "Bonds protect you from a recession. They don't protect you from the cure for inflation.",
+     "quote": "The insurance paid in four cases out of five.",
+     "chart": {
+      "kind": "bars",
+      "title": "Share of bad months for stocks in which the 10-year yield fell, %",
+      "from": "1990-01",
+      "to": "2026-11",
+      "cats": [
+       "Inflation under 3%",
+       "3% or more",
+       "4% or more"
+      ],
+      "series": [
+       {
+        "name": "% of months (calculated)",
+        "values": [
+         80,
+         53,
+         38
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num0"
+       }
+      ],
+      "src": "S&P 500 month-end closes, US Treasury yields and Bureau of Labor Statistics (calculated)",
+      "caption": "There were 25, 15 and 8 such months. The last group is part of the second.",
+      "link": [
+       "#markets?s=equities",
+       "Global markets: equities"
+      ]
+     }
+    },
+    {
+     "title": "Why inflation decides",
+     "body": [
+      "Shares can fall for two reasons. If people fear a recession, they expect lower inflation and lower interest rates, and bonds gain. If they fear inflation, they expect the Fed to raise rates, and that is bad for both.",
+      "In 2022 it was the second. The market's forecast of inflation over ten years hardly moved. What rose was the real yield, from {v:DFII10@2021-12|pct2} to {v:DFII10@2022-09|pct2}. Investors believed that the Fed would win, and that it would take high rates to do it. Those make every future payment worth less today, a bond's or a company's."
+     ],
      "chart": {
       "title": "What made the 10-year yield rise",
       "from": "2021-01",
@@ -4288,14 +4323,10 @@
       "notes": [
        {
         "at": "2022-03",
-        "label": "Fed starts raising rates"
-       },
-       {
-        "at": "2022-06",
-        "label": "Inflation peaks"
+        "label": "Fed starts"
        }
       ],
-      "caption": "The ordinary 10-year yield is these two lines added together. Green stays within about a point all the way through. Red does nearly all the work, going from about minus one to above plus two.",
+      "caption": "The ordinary yield is these two lines added together. Expected inflation stays within about a point. The real yield does nearly all the work.",
       "link": [
        "#rates?s=history",
        "Rates: policy, spreads and credit"
@@ -4305,15 +4336,15 @@
     {
      "title": "It used to be normal",
      "body": [
-      "Older investors had seen this before. In 1994 the Fed raised rates to head off inflation. Between January and November the 10-year yield went from {v:DGS10@1994-01|pct1} to {v:DGS10@1994-11|pct1} and the S&P 500 slipped {pch:SPX@1994-01..1994-11|pct0a}. Shares and bonds had often fallen together in the 1970s and 1980s too, when inflation was the main worry.",
-      "So the happy arrangement of the 2000s was not a law of finance. It came with a particular world, one where inflation was low and the big danger was a slump."
+      "In 1994 shares and bonds fell together when the Fed raised rates to head off inflation, and in the 1970s and 1980s it was common. Someone who learned to invest between 2000 and 2020 had never seen it. Most of the advice about mixing the two was tested on those years.",
+      "Defenders of the classic mix say that one bad year in twenty is a fair price, and that bonds bought at today's yields have income to cushion a fall. Doubters say that debts are large, inflation has been above the Fed's goal for years, and the old pattern may not come back soon."
      ]
     },
     {
-     "title": "What to ask now",
+     "title": "What was insured",
      "body": [
-      "Inflation was {v:CPIAUCSL:yoy@2026-11|pct1} in November 2026, well above the Fed's 2% target. The 10-year yield averaged {v:DGS10@2026-12|pct2} in December, so bonds at least pay a decent income again, which cushions a fall. At the start of 2022 they paid less than 2% and had almost no cushion at all.",
-      "Before counting on bonds to save a portfolio, ask what the next scare is likely to be. If it is a recession, the old deal should hold. If it is inflation, it may not."
+      "In November 2026 inflation was {v:CPIAUCSL:yoy@2026-11|pct1}. By the count above that makes bonds an uncertain protector for the time being.",
+      "Nobody lied to the savers of 2022. A policy that covers fire doesn't cover flood, and there hadn't been a flood for so long that the wording was forgotten. It is worth reading again before relying on anything because it has always worked: what exactly has it been working against?"
      ]
     }
    ],
@@ -4334,7 +4365,7 @@
      "cite": "Baele, Bekaert and Inghelbrecht (2010), *The Determinants of Stock and Bond Return Comovements*, Review of Financial Studies."
     }
    ],
-   "sources": "S&P Dow Jones Indices (S&P 500, month-end closes, without dividends), US Treasury (10-year yield), Federal Reserve and Federal Reserve Bank of St. Louis (10-year real yield and breakeven inflation), BLS (CPI). Yields are monthly averages. The 2022 bond index and 60/40 returns are as reported for the Bloomberg US Aggregate index. Percentage changes and inflation are calculated from the published series."
+   "sources": "S&P Dow Jones Indices (S&P 500, month-end closes, without dividends), US Treasury (10-year yield, monthly average), Federal Reserve and Federal Reserve Bank of St. Louis (10-year real yield and breakeven inflation), Bureau of Labor Statistics (CPI). The returns of the bond index and of the 60/40 mix in 2022 are as reported for the Bloomberg US Aggregate index. Calculated here: all months from 1991 to November 2026 in which the S&P 500 closed at least 5% below the month before, sorted by CPI inflation over the year to that month, and whether that month's average yield was below the last month's. Mixing month-end and average figures blurs the timing. Forty months are not many, and several belong to the same crash."
   },
   {
    "kind": "case",
@@ -5910,34 +5941,34 @@
    "id": "promise-of-750-billion",
    "tab": "markets",
    "kicker": "Markets",
-   "title": "The Fed promised $750 billion, spent $14 billion, and it worked",
-   "dek": "In March 2020 the market where American companies borrow stopped working. The Federal Reserve said it would do something it had never done and buy company bonds, and it soon put the limit at $750 billion. The panic began to ease the same day. By the time the Fed bought its first individual bond, almost three months later, companies were already borrowing at a record pace. It looks like a very cheap rescue, unless you count what it taught people to expect.",
+   "title": "A promise that cost $14 billion moved bond prices by about 25 times as much",
+   "dek": "In March 2020 the market where American companies borrow stopped working. The Federal Reserve said that it would do something it had never done and buy company bonds, up to $750 billion. The panic began to ease the same day. When it was over the Fed had spent $14 billion. It looks like the cheapest rescue in history, and the question is who else was paying.",
    "from": "2019-01",
    "to": "2021-12",
    "stats": [
     {
-     "value": "{v:BAA10Y@2020-02|num1} points",
-     "label": "extra yield on Baa company bonds, February 2020"
+     "value": "4.3 to 3.4 points",
+     "label": "extra yield on middling company bonds, March 23 to April 14, 2020, before the Fed had bought any"
     },
     {
-     "value": "{v:BAA10Y@2020-04|num1} points",
-     "label": "April 2020, the highest month"
+     "value": "$360 billion",
+     "label": "rough gain in the value of company bonds from that fall (calculated)"
     },
     {
-     "value": "{v:BAA10Y@2020-12|num1} points",
-     "label": "December 2020"
+     "value": "$14 billion",
+     "label": "what the Fed spent by the end of the year"
     },
     {
-     "value": "{d:BCNSDODNS@2019-10..2020-04|tm1}",
-     "label": "rise in American companies' debt in two quarters"
+     "value": "$1.1 trillion",
+     "label": "rise in American companies' debt in the first half of 2020"
     }
    ],
    "sections": [
     {
-     "title": "When cash is the only thing anyone wants",
+     "title": "When cash is all that anyone wants",
      "body": [
-      "Companies borrow by selling bonds. A middling one, rated Baa, has to pay more than the government does, and the gap is a measure of how nervous lenders are. In February 2020 it was {v:BAA10Y@2020-02|num2} points on average. On 23 March it was above four and a quarter.",
-      "Some of that was sensible. The country was shutting down and some companies were bound to fail. But the oddest thing was which bonds were hit. Investors who needed cash in a hurry sold whatever they could, and what they could sell was the good stuff. Bonds of strong companies fell further than the risk of default could explain."
+      "Companies borrow by selling bonds. A middling one, rated Baa, has to pay more than the government does, and the gap shows how nervous lenders are. In February 2020 it averaged {v:BAA10Y@2020-02|num1} points. On March 23 it was 4.3.",
+      "Some of that was sensible, with the country shutting down. The odd part was which bonds were hit. Investors who needed cash sold whatever they could, and what they could sell was the good stuff."
      ],
      "chart": {
       "title": "The price of being a middling company",
@@ -5957,7 +5988,7 @@
         "label": "Fed steps in"
        }
       ],
-      "caption": "The jump takes one month. The way down takes most of a year. These are monthly averages, so the worst days in late March are hidden. By the spring of 2021 the gap is about as small as it was before the pandemic.",
+      "caption": "The jump takes one month and the way down most of a year. These are monthly averages, so the worst days in late March are hidden.",
       "link": [
        "#rates?s=history",
        "Rates: history"
@@ -5965,10 +5996,10 @@
      }
     },
     {
-     "title": "Three sentences that moved a market",
+     "title": "Three sentences",
      "body": [
-      "On Monday 23 March the Fed announced that it would buy bonds of companies with good credit ratings. On 9 April it raised the ceiling to $750 billion and added companies that had only just lost their good rating. It had not bought anything. The staff were still writing the rules.",
-      "The daily gap peaked on the day of the first announcement and had fallen by about a point by the middle of April. The stock market also hit its low on 23 March. The S&P 500 ended that month at {v:SPX@2020-03|num0} and August at {v:SPX@2020-08|num0}, a rise of {pch:SPX@2020-03..2020-08|pct0}. The company bond scheme was only one of a dozen things the Fed and Congress did in those weeks, so it can't take all the credit."
+      "On Monday, March 23 the Fed announced that it would buy bonds of companies with good credit. On April 9 it raised the limit to $750 billion and added some that had just lost their good rating. It hadn't bought anything. The staff were still writing the rules.",
+      "By April 14 the gap was down to 3.4 points. The Fed bought its first bond funds in May and its first individual bonds in June. By then companies were borrowing at a record pace."
      ],
      "chart": {
       "title": "Company borrowing costs and the stock market",
@@ -5995,7 +6026,7 @@
         "label": "Fed steps in"
        }
       ],
-      "caption": "The two lines are close to mirror images. They turn within weeks of each other, in the spring of 2020, when unemployment was still climbing to its peak.",
+      "caption": "The two lines are close to mirror images. They turn within weeks of each other in the spring of 2020.",
       "link": [
        "#markets?s=equities",
        "Equities"
@@ -6003,18 +6034,47 @@
      }
     },
     {
-     "title": "The purchases that hardly happened",
+     "title": "What the words were worth",
      "body": [
-      "The Fed bought its first bond funds in May and its first individual bonds in June. By the end of the year it had spent about $14 billion, less than two cents of every dollar promised. It sold the lot in 2021.",
-      "It didn't need to buy, because everyone else did. Once lenders knew there was a buyer of last resort, they were happy to be the buyer of first resort. American companies' debt went from {v:BCNSDODNS@2019-10|tm1} at the end of 2019 to {v:BCNSDODNS@2020-04|tm1} by the middle of 2020. Sales of highly rated bonds set a record for the year."
+      "When the extra yield falls, bonds that already exist are worth more. American companies outside finance had about $5.4 trillion of them. A fall of nearly one point on bonds with an average life like theirs raises their value by some 7%, or about $360 billion (calculated).",
+      "It is a rough sum, and not all of it was the Fed's doing. In the same weeks Congress voted $2 trillion of aid. But set it beside the $14 billion. Each dollar that the Fed went on to spend had been preceded by about $25 of higher prices."
      ],
-     "quote": "A promise that is big enough doesn't have to be kept."
+     "quote": "Each dollar that the Fed went on to spend had been preceded by about $25 of higher prices.",
+     "chart": {
+      "kind": "bars",
+      "title": "Promised, gained and spent, $ billion",
+      "from": "2020-03",
+      "to": "2020-12",
+      "cats": [
+       "Limit announced",
+       "Gain in bond values by April 14",
+       "Spent by December"
+      ],
+      "series": [
+       {
+        "name": "$ billion",
+        "values": [
+         750,
+         360,
+         14
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num0"
+       }
+      ],
+      "src": "Federal Reserve; gain in bond values calculated",
+      "caption": "The third bar is there, if you look for it.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     }
     },
     {
-     "title": "Compare 2008",
+     "title": "Why it worked",
      "body": [
-      "In the financial crisis the same gap averaged more than five points for seven months in a row, from October 2008 to April 2009, and touched {max:BAA10Y@2008-01..2009-12|num1} in {maxd:BAA10Y@2008-01..2009-12}. The Fed cut rates to zero and bought mortgage bonds, but it did not offer to buy company bonds. The gap took until August 2009 to get back below three.",
-      "Business investment tells a similar story. After 2008 it took years to recover. This time it was back above its level of late 2019 by the spring of 2021. The two crises were different in kind, and in 2020 Congress spent far more, so this is a comparison and not a proof."
+      "A buyer who will always be there changes what everyone else is willing to do. If you know that you can sell to the Fed next month, you don't have to sell to a stranger today, and you may even buy. Once lenders knew who the last buyer was, they were happy to be the first.",
+      "In 2008 the Fed made no such offer for company bonds. The gap averaged more than five points for seven months. The two crises were different, and Congress spent far more in 2020, so it is a comparison and not a proof."
      ],
      "chart": {
       "title": "Two panics",
@@ -6046,7 +6106,7 @@
         "label": "Fed steps in"
        }
       ],
-      "caption": "Orange is the panic and green is what businesses did next. The first orange hill is higher and much wider. Green falls for about a year after Lehman, and only for a couple of quarters after the second.",
+      "caption": "Orange is the panic and green is what businesses did next. The first hill is higher and much wider, and investment takes years to recover from it.",
       "link": [
        "#rates?s=history",
        "Rates: history"
@@ -6054,10 +6114,17 @@
      }
     },
     {
-     "title": "The bill that comes later",
+     "title": "Who carried the risk?",
      "body": [
-      "The Fed sold the bonds without trouble a year later. The cost, if there is one, is harder to see. Investors have now watched the Fed stand behind company bonds once. They may lend a little more cheaply next time, to companies that should pay more, because they expect to be rescued.",
-      "In November 2026 the gap averaged {v:BAA10Y@2026-11|num1} points, below its level before the pandemic, with the Fed's policy rate at {v:FEDFUNDS@2026-11|pct1}. That may mean companies are healthy. It may also mean that nobody quite believes in the next panic. The number can't tell you which."
+      "A promise is free only if nobody has to collect. Had the panic returned the Fed might have bought the full $750 billion, and taken losses on it, with taxpayers' money from the Treasury standing behind. In effect it wrote an insurance policy for the whole market and charged nothing.",
+      "Supporters say that this is what a central bank is for, and that it sold the bonds in 2021 without a loss. Critics say that it helped owners of bonds, who are mostly well off, and taught them that the Fed will be there next time, so they will lend too cheaply to companies that ought to pay more."
+     ]
+    },
+    {
+     "title": "A thing that works once",
+     "body": [
+      "In November 2026 the gap was {v:BAA10Y@2026-11|num1} points, below its level before the pandemic. That may mean that companies are healthy. It may mean that lenders are counting on another promise. The number can't tell you which.",
+      "Words are the cheapest tool a central bank has, for as long as they are believed. Each time they work they are believed a little more, and more is lent on the strength of them. The bill for a promise doesn't come when it is made. It comes when it is tested, and by then it is for a larger amount."
      ]
     }
    ],
@@ -6078,7 +6145,7 @@
      "cite": "Hanson, Stein, Sunderam and Zwick (2020), *Business Credit Programs in the Pandemic Era*, Brookings Papers on Economic Activity."
     }
    ],
-   "sources": "Moody's and US Treasury via FRED (Baa bond yields less the 10-year Treasury yield, monthly averages; daily figures for March and April 2020), S&P Dow Jones Indices (S&P 500, month-end), Federal Reserve (Z.1 debt of nonfinancial companies; Secondary Market Corporate Credit Facility announcements, purchases and sales), BEA (business investment), press and industry reports (record bond sales in 2020). The $750 billion was the combined limit for two schemes, one for new bonds, which was never used, and one for existing bonds."
+   "sources": "Moody's and US Treasury via the Federal Reserve Bank of St. Louis (Baa bond yields less the 10-year Treasury yield, monthly averages; daily figures for March 23, 4.31, and April 14, 2020, 3.36), S&P 500 at month-end, Federal Reserve (Z.1: debt of nonfinancial companies, and their bonds, $5.4 trillion in early 2020; announcements, purchases and sales of the Secondary Market Corporate Credit Facility), Bureau of Economic Analysis (business investment). The $750 billion was the combined limit for two schemes, one for new bonds, which was never used. Calculated here: $5.4 trillion times 0.95 points times a sensitivity of 7, a round figure for how much bond prices move when yields change by a point. It supposes that all company bonds moved like Baa bonds. The safest moved less and the riskiest more, so take it as a rough size only."
   },
   {
    "kind": "case",
@@ -8464,34 +8531,34 @@
    "id": "oil-147",
    "tab": "energy",
    "kicker": "Energy",
-   "title": "Oil at $147: the recession's forgotten accomplice",
-   "dek": "Ask anyone what caused the recession of 2008 and they'll say houses and banks. But for most of that year, before Lehman Brothers fell, what Americans talked about was the price of gasoline. Oil had doubled in a year. It emptied car showrooms, frightened central banks, and then, in five months, lost three-quarters of its value.",
+   "title": "In 2008 Washington mailed out $96 billion to revive spending. Dearer foreign oil took $137 billion",
+   "dek": "Ask what caused the recession of 2008 and people will say houses and banks. For most of that year, before Lehman Brothers fell, Americans talked about gasoline. In the spring the government sent checks to 130 million households so that they would spend. They did. A good deal of it went into the tank and out of the country.",
    "from": "2006-01",
    "to": "2009-12",
    "stats": [
     {
      "value": "{v:DCOILWTICO@2007-06|usd0} to {v:DCOILWTICO@2008-06|usd0}",
-     "label": "a barrel of US crude, June 2007 to June 2008"
+     "label": "a barrel of US crude, June 2007 and June 2008"
     },
     {
-     "value": "{v:GASREGW@2008-07|usd2}",
-     "label": "a gallon of gasoline in July 2008, against {v:GASREGW@2007-02|usd2} in February 2007"
+     "value": "$137 billion",
+     "label": "rise in the bill for imported crude, year to July 2008 against the year before (calculated)"
     },
     {
-     "value": "{pch:TOTALSA@2007-07..2008-07|spct0}",
+     "value": "$96 billion",
+     "label": "paid to households in rebates in 2008"
+    },
+    {
+     "value": "−{pch:TOTALSA@2007-07..2008-07|pct0a}",
      "label": "car and light truck sales, July 2007 to July 2008, before the banks failed"
-    },
-    {
-     "value": "{pch:DCOILWTICO@2008-07..2008-12|spct0}",
-     "label": "price of oil, July to December 2008"
     }
    ],
    "sections": [
     {
      "title": "Nobody turned off a tap",
      "body": [
-      "The oil shocks of the 1970s had villains. There was an embargo, then a revolution, then a war. In 2007 nothing was blown up and nobody stopped selling. The price just climbed, from {v:DCOILWTICO@2007-01|usd0} a barrel in January 2007 to {v:DCOILWTICO@2008-01|usd0} a year later. On 11 July 2008 it touched $147.27.",
-      "China and other fast-growing countries wanted more oil every year, and the world wasn't producing any more of it. When supply is stuck, the price has to rise until somebody goes without. Congress held hearings about speculators. In May a well-known bank said that $200 was possible."
+      "The oil shocks of the 1970s had an embargo, a revolution and a war. In 2007 nobody stopped selling. China and other growing countries wanted more every year, and the world wasn't producing any more. When supply is stuck the price has to rise until somebody goes without. On July 11, 2008 it touched $147.27 for part of a day.",
+      "Congress held hearings about speculators. Economists who looked for them later checked whether oil had been piling up in tanks, as it would if traders were hoarding. It hadn't."
      ],
      "chart": {
       "title": "Oil and gasoline",
@@ -8516,13 +8583,9 @@
        {
         "at": "2008-07",
         "label": "$147"
-       },
-       {
-        "at": "2008-12",
-        "label": "Bottom"
        }
       ],
-      "caption": "Five years up and five months down. These are averages for each month, so the peak is lower than the famous $147, which lasted for part of a single day.",
+      "caption": "Five years up and five months down. These are averages for each month, so the peak is lower than the famous $147.",
       "link": [
        "#energy",
        "Energy: oil and gas prices"
@@ -8530,10 +8593,47 @@
      }
     },
     {
-     "title": "Four dollars",
+     "title": "Money in, money out",
      "body": [
-      "Gasoline passed $4 in June 2008. People can't quickly stop driving to work, so they paid, and had less left for everything else. Households' spending after inflation was {pch:PCEC96@2007-11..2008-08|pct1a} lower in August than the November before, and that was before the crash.",
-      "What they stopped buying was big cars. In May sales of General Motors' pickups and sport utility vehicles were 37% lower than a year earlier. On 3 June the company said that it would close four truck factories and might sell Hummer. Detroit went into the financial crisis already bleeding."
+      "In February 2008 Congress passed rebates with large majorities of both parties, and President Bush signed them. Most were paid between late April and July, about $96 billion to households.",
+      "Over the same time the country was buying ten million barrels of foreign crude a day. In the year to July 2007 that cost $232 billion. In the year to July 2008 it cost $369 billion, for slightly less oil. The extra $137 billion was more than the rebates (calculated). In effect the checks were passed on to oil producers abroad, with something added.",
+      "Studies found that people did spend a large part of the money within a few months. Total spending after inflation still slipped between May and August."
+     ],
+     "quote": "In effect the checks were passed on to oil producers abroad, with something added.",
+     "chart": {
+      "kind": "bars",
+      "title": "The bill for imported crude and the rebates, $ billion",
+      "from": "2006-08",
+      "to": "2008-07",
+      "cats": [
+       "Crude, year to July 2007",
+       "Crude, year to July 2008",
+       "Rebates, 2008"
+      ],
+      "series": [
+       {
+        "name": "$ billion",
+        "values": [
+         232,
+         369,
+         96
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num0"
+       }
+      ],
+      "src": "Energy Information Administration (calculated); rebates from research on the 2008 program",
+      "caption": "The second bar is taller than the first by more than the height of the third.",
+      "link": [
+       "#oilgas?s=trade",
+       "Oil & Gas: trade"
+      ]
+     }
+    },
+    {
+     "title": "Showrooms",
+     "body": [
+      "People can't quickly stop driving to work. So they paid, and put off what could be put off. In May, sales of General Motors' pickups and sport utility vehicles were 37% lower than a year earlier. In June it said that it would close four truck factories. Detroit went into the financial crisis already bleeding."
      ],
      "chart": {
       "title": "When gas goes up, showrooms empty",
@@ -8556,15 +8656,11 @@
       ],
       "notes": [
        {
-        "at": "2008-06",
-        "label": "$4 a gallon"
-       },
-       {
         "at": "2008-09",
         "label": "Lehman"
        }
       ],
-      "caption": "Green falls while orange rises, well before the second line. After it, orange collapses and green falls faster still. From then on it wasn't fuel that people lacked. It was credit, and jobs. The spike in August 2009 is a government scheme that paid people to trade in old cars.",
+      "caption": "Car sales fall while gasoline rises, well before Lehman fails. After that gasoline collapses and sales fall faster still. By then it wasn't fuel that people lacked. It was credit, and jobs.",
       "link": [
        "#economy?s=autos",
        "Economy: cars"
@@ -8574,8 +8670,15 @@
     {
      "title": "The wrong alarm",
      "body": [
-      "Inflation reached {v:CPIAUCSL:yoy@2008-07|pct1} in July 2008. People told a regular survey that they expected prices to go up {max:MICH@2008-01..2008-09|pct1} over the next year. Central bankers remembered the 1970s. That month the European Central Bank raised its rate. The Fed, with banks already in trouble, stopped cutting and held at 2%.",
-      "It was the wrong fire. By December inflation had vanished, and the next summer prices were {v:CPIAUCSL:yoy@2009-07|pct1a} lower than a year before. Oil makes inflation jump, but unless wages follow it doesn't last, and in 2008 wages had no reason to follow."
+      "Inflation reached {v:CPIAUCSL:yoy@2008-07|pct1} in July 2008, and the European Central Bank raised its rate. The Fed stopped cutting. By December inflation had vanished. Oil makes inflation jump, but unless wages follow it doesn't last, and in 2008 they had no reason to.",
+      "Those who defend the central banks say that they had lived through the 1970s and couldn't see what the banks were hiding. Those who don't say that a price set in a world market is the last thing that a higher interest rate can cure."
+     ]
+    },
+    {
+     "title": "How much was oil to blame?",
+     "body": [
+      "One study concludes that without the oil shock the year to the fall of 2008 might not have counted as a recession at all. What turned it into a catastrophe was the collapse of the banks.",
+      "The two were linked. Some of the people hit hardest had bought homes far from town, with a large mortgage and a long drive. For them two dollars more a gallon arrived in the same months as the higher payment."
      ],
      "chart": {
       "title": "Inflation, and what people expected",
@@ -8602,33 +8705,25 @@
         "label": "Oil peaks"
        }
       ],
-      "caption": "Blue follows orange up, then down. People judge inflation largely by what they pay at the pump. Orange goes from more than five to below zero in about half a year.",
+      "caption": "What people expect follows gasoline up and then down. Actual inflation goes from more than five to below zero in about half a year.",
       "link": [
        "#economy?s=inflation",
        "Economy: inflation"
       ]
-     },
-     "quote": "Oil that was going to run out in July was filling every tank in the world by Christmas."
+     }
     },
     {
-     "title": "The other half of the crash",
+     "title": "A leak in the bucket",
      "body": [
-      "Then it all went into reverse. Lehman failed in September, factories around the world stopped, and the demand that had pushed oil up disappeared. By December a barrel averaged {v:DCOILWTICO@2008-12|usd0}. It had dropped below $34 on its worst day.",
-      "For drivers it was the one good thing about that winter. Gasoline went back to {v:GASREGW@2008-12|usd2}. For companies that had borrowed to drill at $100 it was a disaster. But the ones that survived had learned something from the high prices: there was oil in shale rock, and at the right price it could be got out."
-     ]
-    },
-    {
-     "title": "How much was oil to blame?",
-     "body": [
-      "The recession officially began in December 2007. For its first nine months it was mild, and oil may be most of the reason it was a recession at all. What turned it into a catastrophe was the collapse of the banks. Without the houses, 2008 might be remembered as the year of the oil shock.",
-      "The two were linked, too. Some of the people hit hardest had bought houses far from town, with a big mortgage and a long drive. A rise of two dollars a gallon arrived in the same months as the higher mortgage payments."
+      "Rebates are judged by whether people spend them. In 2008 they did, and the economy shrank. That was taken by some as proof that such checks don't work, and by others as proof that they were too small.",
+      "The oil bill suggests a different question, about where the money goes next. A dollar spent at a diner is somebody's wage. A dollar that pays for a dearer barrel from abroad has done its work in this country as soon as the pump clicks off."
      ]
     }
    ],
    "lessons": [
     {
      "title": "Oil may have tipped the economy over",
-     "body": "Earlier oil shocks came from lost supply. This one, the study argues, came from strong demand meeting world output that wasn't growing. The effect on spending and car sales was much the same. Without it, the author doubts that the year to the autumn of 2008 would have counted as a recession.",
+     "body": "Earlier oil shocks came from lost supply. This one, the study argues, came from strong demand meeting world output that wasn't growing. The effect on spending and car sales was much the same. Without it, the author doubts that the year to the fall of 2008 would have counted as a recession.",
      "cite": "Hamilton (2009), *Causes and Consequences of the Oil Shock of 2007–08*, Brookings Papers on Economic Activity."
     },
     {
@@ -8642,7 +8737,7 @@
      "cite": "Busse, Knittel and Zettelmeyer (2013), *Are Consumers Myopic? Evidence from New and Used Car Purchases*, American Economic Review."
     }
    ],
-   "sources": "EIA (oil and gasoline prices), Bureau of Economic Analysis (car sales, household spending), Bureau of Labor Statistics (prices), University of Michigan (expected inflation), press reports of 2008 (daily oil prices, General Motors, the forecast of $200). Oil and gasoline are monthly averages."
+   "sources": "Energy Information Administration (oil and gasoline prices, crude imports and exports), Bureau of Economic Analysis (car sales, household spending), Bureau of Labor Statistics (prices), University of Michigan (expected inflation), press reports of 2008 (daily oil prices, General Motors), and research on the rebates of 2008 ($96 billion; other counts, which include tax reductions, run up to about $117 billion). Calculated here: net imports of crude, a yearly average in barrels a day, times 365 and the average price of WTI over the same twelve months. Importers paid somewhat less than WTI for heavier oil, so the bill is a little overstated. Some of the money came back, since oil producers buy American goods and bonds. Oil and gasoline are monthly averages."
   },
   {
    "kind": "case",
@@ -8802,34 +8897,34 @@
    "id": "downgrade-2011",
    "tab": "fiscal",
    "kicker": "Fiscal",
-   "title": "America lost its perfect credit rating, and lenders charged it less",
-   "dek": "On a Friday evening in August 2011 a rating agency announced that the United States was no longer among the world's safest borrowers. By the rules of finance, a borrower who gets riskier pays more. Investors took the weekend to think it over. On Monday they sold everything they could and bought American government debt.",
+   "title": "America has been downgraded three times, and the bond market gave three different answers",
+   "dek": "In August 2011 a rating agency announced that the United States was no longer among the world's safest borrowers. A borrower who gets riskier is supposed to pay more. Investors spent the weekend thinking it over, and on Monday they bought American government debt. It is a favorite story about how little ratings matter. Two more downgrades have followed, which makes it possible to check.",
    "from": "2010-06",
    "to": "2012-12",
    "stats": [
     {
-     "value": "{v:DGS10@2011-07|pct1} to {v:DGS10@2011-09|pct1}",
-     "label": "what America paid to borrow for ten years, the month before the downgrade and the month after"
+     "value": "{d:DGS10@2011-07..2011-09|pp1}",
+     "label": "change in the 10-year yield, July to September 2011 (Standard & Poor's)"
     },
     {
-     "value": "{pch:SPX@2011-07..2011-09|spct0}",
-     "label": "S&P 500 over the same two months"
+     "value": "{d:DGS10@2023-07..2023-09|pp1}",
+     "label": "July to September 2023 (Fitch)"
     },
     {
-     "value": "{v:UMCSENT@2011-08|num0}",
-     "label": "consumer confidence in August 2011, down from {v:UMCSENT@2011-05|num0} in May"
+     "value": "{d:DGS10@2025-04..2025-06|pp1}",
+     "label": "April to June 2025 (Moody's)"
     },
     {
-     "value": "{v:GFDEGDQ188S@2011-07|pct0}",
-     "label": "federal debt as a share of GDP, up from {v:GFDEGDQ188S@2007-07|pct0} four years before"
+     "value": "{v:GFDEGDQ188S@2011-07|pct0} to {v:GFDEGDQ188S@2026-07|pct0}",
+     "label": "federal debt as a share of GDP, Q3 2011 and Q3 2026"
     }
    ],
    "sections": [
     {
      "title": "A bill for things already bought",
      "body": [
-      "Congress decides what the government spends and what taxes it collects. Then, separately, it votes on whether the government may borrow the difference. For most of its history that second vote was a formality with speeches. In the summer of 2011 the new majority in the House said it would vote yes only in exchange for deep spending cuts.",
-      "The Treasury said it would run out of ways to pay on 2 August. A deal was reached two days before and signed on the day itself. Government auditors later worked out that the delay had cost taxpayers about $1.3 billion in extra interest that year."
+      "Congress decides what to spend and what to tax. Then, separately, it votes on whether the government may borrow the difference. In the summer of 2011 the new majority in the House said that it would agree only in return for deep spending cuts. Supporters saw a rare chance to restrain a debt that was growing fast. Opponents saw a threat not to pay for what had already been bought.",
+      "A deal was signed on August 2, the day when the Treasury said that it would run out of ways to pay. Auditors later put the cost of the delay at about $1.3 billion in extra interest that year."
      ],
      "chart": {
       "title": "Consumer confidence",
@@ -8849,7 +8944,7 @@
         "label": "Debt limit and downgrade"
        }
       ],
-      "caption": "The line drops for three months while Washington argues, and it takes until the winter to climb back. Nobody's taxes or wages had changed yet.",
+      "caption": "The line drops for three months while Washington argues, and takes until the winter to climb back.",
       "link": [
        "#economy?s=consumer",
        "Economy: consumer"
@@ -8857,18 +8952,10 @@
      }
     },
     {
-     "title": "A mistake of two trillion dollars",
+     "title": "The first answer",
      "body": [
-      "Standard & Poor's had given America its top grade since 1941. On 5 August it took it away. Hours earlier, officials at the Treasury had been shown a draft and found an error in it of about $2 trillion. The agency corrected the number, changed the argument and published anyway.",
-      "Its point was about politics more than arithmetic. A country that prints the money it owes can always pay. S&P's worry was that America had shown it might choose not to. Critics replied that this was the same firm that had given its top grade to bundles of bad mortgages."
-     ],
-     "quote": "The agency said America might not pay. Investors heard that the world was in trouble, and asked America to hold their money."
-    },
-    {
-     "title": "The wrong thing went up",
-     "body": [
-      "On Monday 8 August the S&P 500 fell more than 6%, its worst day since 2008. Treasuries, the very thing that had been marked down, rose. The 10-year yield averaged {v:DGS10@2011-07|pct2} in July and {v:DGS10@2011-09|pct2} in September, the lowest month in data that begin in 1990.",
-      "The downgrade wasn't the only news. The euro area's debt crisis had spread to Italy and Spain, American growth was weak, and on 9 August the Fed said it would keep rates near zero for about two more years. In a frightened world there was no other market big enough to hide in."
+      "On Friday, August 5 Standard & Poor's took away the top grade that it had given since 1941. Hours earlier the Treasury had found an error of about $2 trillion in its draft. The agency corrected the number, rewrote its argument and published anyway. Its worry was less about money than about whether politicians would always choose to pay.",
+      "On Monday the S&P 500 fell by more than 6%, and Treasuries rose. Someone who had bought a ten-year bond at July's yield was 9% ahead by September, while shares were down by 12% (calculated)."
      ],
      "chart": {
       "title": "Shares fall, and the downgraded bonds rise",
@@ -8895,7 +8982,7 @@
         "label": "Downgrade"
        }
       ],
-      "caption": "Both lines fall together in the summer of 2011. A falling yield means a rising price, so whoever owned the bonds made money. Shares are back above their old level by early 2012. The yield keeps going down.",
+      "caption": "Both lines fall together in the summer of 2011. A falling yield means a rising price, so whoever owned the bonds made money.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
@@ -8903,17 +8990,54 @@
      }
     },
     {
-     "title": "The privilege",
+     "title": "The second and the third",
      "body": [
-      "Economists have a name for what America enjoys. Investors accept a lower return on Treasuries than on anything similar, because Treasuries are easy to sell and no one doubts them. Between 1926 and 2008 this was worth about 0.7 points a year on average. On a debt of trillions that is a great deal of money.",
-      "It is also why the argument about the debt limit is so strange. The privilege rests on the belief that the question of paying never comes up."
+      "Fitch cut its grade in August 2023. This time the yield went up, by half a point in two months, and the bond lost 4%. Moody's followed in May 2025, and the yield hardly moved (calculated).",
+      "So the market has answered cheaper, dearer and no opinion. If the ratings were telling investors something new, the three ought to point the same way."
+     ],
+     "quote": "The market has answered cheaper, dearer and no opinion.",
+     "chart": {
+      "kind": "bars",
+      "title": "Change in the 10-year yield in the two months around each downgrade, points",
+      "from": "2011-07",
+      "to": "2025-06",
+      "cats": [
+       "S&P, 2011",
+       "Fitch, 2023",
+       "Moody's, 2025"
+      ],
+      "series": [
+       {
+        "name": "Points (calculated)",
+        "values": [
+         -1.03,
+         0.48,
+         0.1
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num1"
+       }
+      ],
+      "src": "US Treasury, monthly averages (calculated)",
+      "caption": "One down, one up, one close to nothing.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ]
+     }
+    },
+    {
+     "title": "What was really going on",
+     "body": [
+      "Each time something else was moving the market. In 2011 the euro was in danger and the Fed had just promised two years of rates near zero. In 2023 the Fed was raising rates and the Treasury had announced that it would sell more bonds than expected. In 2025 tariffs were the news.",
+      "A rating agency works from published figures, and thousands of investors have already read them. For a small company that few people follow a grade carries information. For the most closely watched borrower on earth there is very little left to tell."
      ]
     },
     {
-     "title": "Two more, and a different answer",
+     "title": "Is the warning wrong, then?",
      "body": [
-      "Fitch, the second of the three big agencies, cut its grade in August 2023, and Moody's followed in May 2025. The debt was {v:GFDEGDQ188S@2026-07|pct0} of GDP in the summer of 2026. America no longer has a perfect grade from any of them.",
-      "It would be a mistake to conclude that ratings and debts don't matter. In 2011 inflation was low, the Fed had been buying bonds and everyone was afraid of something else. In November 2026 the government was paying {v:DGS10@2026-11|pct1} for ten years, on a debt more than two and a half times as large as in 2011."
+      "It doesn't follow. Critics of the agencies recall that they gave top grades to bundles of bad mortgages, and say that a country which prints its own money can't be forced to default. Defenders answer that all three gave the same reasons, a rising debt and repeated standoffs over it, and that both have gone on since.",
+      "The market has moved too, though not on the days of the announcements. In November 2026 the government paid {v:DGS10@2026-11|pct1} for ten years, against {v:DGS10@2011-09|pct1} in September 2011, on a debt two and a half times as large."
      ],
      "chart": {
       "title": "More debt, and what it costs",
@@ -8944,12 +9068,19 @@
         "label": "Fitch"
        }
       ],
-      "caption": "For twenty years orange went up and blue went down, and it began to look as if debt were free. Since 2020 both have been high at the same time.",
+      "caption": "For twenty years one line went up and the other down, and it began to look as if debt were free. Since 2022 both have been high at the same time.",
       "link": [
        "#fiscal?s=debt",
        "Fiscal: debt"
       ]
      }
+    },
+    {
+     "title": "Judging a verdict by the reaction",
+     "body": [
+      "The story of 2011 is told as a joke on the agencies. It could as easily be told as a joke on whoever expects a price to answer a question about the next twenty years by Monday afternoon.",
+      "A market shows what changed that day. If nothing changed, because everybody knew already, it will be silent or busy with something else. Silence of that kind isn't agreement, and it isn't disagreement. It means only that nobody was surprised."
+     ]
     }
    ],
    "lessons": [
@@ -8969,7 +9100,7 @@
      "cite": "US Government Accountability Office (2012), *Debt Limit: Analysis of 2011–2012 Actions Taken and Effect of Delayed Increase on Borrowing Costs*, GAO-12-701."
     }
    ],
-   "sources": "US Treasury (yields), S&P Dow Jones Indices (month-end closes), University of Michigan (confidence), Office of Management and Budget and Federal Reserve Bank of St. Louis (debt to GDP), Government Accountability Office, and press reports of August 2011. Yields are monthly averages."
+   "sources": "US Treasury (10-year yield, monthly averages), S&P Dow Jones Indices (month-end closes), University of Michigan (confidence), Office of Management and Budget and Federal Reserve Bank of St. Louis (debt to GDP), Government Accountability Office (cost of the delay in 2011), and press reports of August 2011, August 2023 and May 2025. Calculated here: the change in the average yield between the month before each announcement and the month after it; and the change in price of a 10-year bond bought at par at the first yield. The announcements were on August 5, 2011, August 1, 2023 and May 16, 2025. Three cases can't prove a rule."
   },
   {
    "kind": "case",
@@ -9485,65 +9616,75 @@
    "id": "five-dollar-gas",
    "tab": "energy",
    "kicker": "Energy",
-   "title": "Gasoline had never cost so much. Oil had.",
-   "dek": "In June 2022 a gallon of regular cost five dollars, the most ever. Everyone knew why: the war in Ukraine had made oil expensive. But oil had been dearer in 2008, when gasoline was almost a dollar cheaper. Something between the barrel and the pump had gone missing, and it wasn't only the oil companies' sense of shame.",
+   "title": "In June 2022 there was less oil money in a gallon than in 2008, and it cost 87 cents more",
+   "dek": "In June 2022 a gallon of regular passed five dollars, the most ever. Everyone knew why: war in Ukraine had made oil expensive. But oil had been dearer in 2008, when gasoline was almost a dollar cheaper. Take the crude out of both gallons and what remains more than doubled. That part has its own story.",
    "from": "2005-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:GASREGW@2008-07|usd2} to {v:GASREGW@2022-06|usd2}",
-     "label": "average price of a gallon of regular, July 2008 and June 2022"
+     "value": "{v:GASREGW@2008-07|usd2} and {v:GASREGW@2022-06|usd2}",
+     "label": "average price of a gallon, July 2008 and June 2022"
     },
     {
-     "value": "{v:DCOILWTICO@2008-07|usd0} to {v:DCOILWTICO@2022-06|usd0}",
-     "label": "average price of a barrel of US crude in the same two months"
+     "value": "$3.18 and $2.73",
+     "label": "of which crude oil (calculated)"
     },
     {
-     "value": "{v:UMCSENT@2022-06|num0}",
-     "label": "consumer confidence in June 2022, then the lowest on record"
+     "value": "$0.89 and $2.19",
+     "label": "of which everything else (calculated)"
     },
     {
-     "value": "{pch:GASREGW@2022-06..2022-12|spct0}",
-     "label": "gasoline over the next six months"
+     "value": "{min:UMCSENT@2022-01..2022-12|num0}",
+     "label": "consumer confidence in {mind:UMCSENT@2022-01..2022-12}, then the lowest on record"
     }
    ],
    "sections": [
     {
      "title": "The wrong record",
      "body": [
-      "On 13 June 2022 the motoring club AAA put the national average at $5.016. Over the month as a whole the government's figure was {v:GASREGW@2022-06|usd2}, which is {pch:GASREGW@2008-07..2022-06|pct0} more than in July 2008, the peak of the last great oil boom.",
-      "Crude oil was {pch:DCOILWTICO@2008-07..2022-06|pct0a} cheaper than in July 2008. A barrel holds 42 gallons, and oil is what gasoline is made of. If the pump simply followed the barrel, June 2022 should not have been a record at all."
+      "A barrel holds 42 gallons, so it's easy to see how much of a gallon is oil. In July 2008 American crude averaged {v:DCOILWTICO@2008-07|usd0} a barrel, or $3.18 a gallon, and gasoline sold for {v:GASREGW@2008-07|usd2}. In June 2022 crude was {v:DCOILWTICO@2022-06|usd0}, or $2.73, and gasoline {v:GASREGW@2022-06|usd2}.",
+      "So the oil in the gallon was 44 cents cheaper, and the rest of it $1.30 dearer (calculated). If the pump simply followed the barrel, June 2022 wouldn't have been a record at all."
      ],
      "chart": {
-      "title": "The pump and the barrel",
-      "from": "2005-01",
+      "kind": "bars",
+      "title": "What was in a gallon of regular, $",
+      "from": "2008-07",
       "to": "2026-12",
+      "cats": [
+       "July 2008",
+       "April 2012",
+       "June 2022",
+       "May 2026",
+       "December 2026"
+      ],
       "series": [
        {
-        "id": "GASREGW",
-        "name": "Regular gasoline, $ a gallon",
-        "fmt": "usd0",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "DCOILWTICO",
-        "name": "US crude oil, $ a barrel",
-        "fmt": "usd0",
+        "name": "Crude oil",
+        "values": [
+         3.18,
+         2.46,
+         2.73,
+         2.43,
+         1.98
+        ],
         "color": "var(--color-cool)",
-        "right": true
-       }
-      ],
-      "notes": [
-       {
-        "at": "2008-07",
-        "label": "2008 peak"
+        "fmt": "usd2"
        },
        {
-        "at": "2022-06",
-        "label": "Record"
+        "name": "Everything else",
+        "values": [
+         0.89,
+         1.44,
+         2.19,
+         2.05,
+         1.39
+        ],
+        "color": "var(--color-accent)",
+        "fmt": "usd2"
        }
       ],
-      "caption": "In 2008 both lines peak together. In 2022 orange goes past its old record and blue doesn't. The two scales are different, so compare each line with its own past.",
+      "src": "Energy Information Administration; crude is the price of WTI divided by 42 (calculated)",
+      "caption": "In 2008 the first bar towers over the second. In June 2022 they are nearly level.",
       "link": [
        "#energy?s=prices",
        "Energy: prices"
@@ -9553,23 +9694,23 @@
     {
      "title": "You can't burn crude",
      "body": [
-      "Between the well and the car there is a refinery. In 2020, when nobody was driving, refineries lost money, and some old ones closed for good. By the start of 2022 America had lost about a million barrels a day of capacity, roughly one barrel in nineteen. It seemed sensible. The future was electric.",
-      "Then everybody went back to driving at once. Europe stopped buying much of its fuel from Russia and went shopping elsewhere. In June the plants that were left ran at 94% of what they could do. There was oil to be had. There was nowhere left to boil it."
-     ],
-     "quote": "The world was not short of oil that summer. It was short of very large kettles."
+      "Between the well and the car there is a refinery. In 2020, when nobody was driving, refineries lost money and some old ones closed for good. By the start of 2022 America had lost about a million barrels a day of capacity, roughly one barrel in nineteen.",
+      "Then everybody went back to driving at once, and Europe stopped buying much of its fuel from Russia. In June the plants that were left ran at 94% of what they could do. There was oil to be had. There wasn't enough room to refine it, and what is scarce is what gets expensive."
+     ]
     },
     {
-     "title": "A letter to the kettles",
+     "title": "A letter to the refiners",
      "body": [
-      "On 15 June President Biden wrote to seven oil companies. Margins well above normal, he said, were “not acceptable”. The refiners replied that they were already running flat out, which was true. They were also making more money than they had for years, which was true as well.",
-      "Both were the same fact. When everyone wants a thing and no more can be made this month, the price rises until some people give up. That is a miserable way to share out gasoline. It is also a signal to build, but nobody spends billions on a refinery because of one good summer."
-     ]
+      "On June 15 President Biden wrote to seven oil companies that margins well above normal were not acceptable. The refiners replied that they were already running flat out. They were also making more money than they had for years. All of that was true.",
+      "To critics of the industry, companies were profiting from a war. To its defenders, a high price was sharing out fuel that was short and telling somebody to build. Both are descriptions of the same margin. Nobody built much, though. A refinery takes years and is meant to last for decades, and a good summer doesn't pay for it when the government and the car makers say that the future is electric."
+     ],
+     "quote": "Both are descriptions of the same margin."
     },
     {
      "title": "The price on a pole",
      "body": [
-      "No other price is written in figures a foot high beside the road. Confidence fell to {v:UMCSENT@2022-06|num0} in June 2022, lower than in the crash of 2008 ({min:UMCSENT@2008-01..2008-12|num0} at its worst), although almost anyone who wanted a job had one. Inflation peaked in the same month at {v:CPIAUCSL:yoy@2022-06|pct1}.",
-      "In one way the gloom was overdone. Prices in general had risen too, and in the money of June 2022 the gasoline of July 2008 had cost about $5.47. Measured like that it was not a record. Nobody has ever been cheered up at a filling station by being told this."
+      "No other price is written in figures a foot high beside the road. Confidence fell to {v:UMCSENT@2022-06|num0} in June 2022, lower than in the crash of 2008, though almost anyone who wanted a job had one.",
+      "Prices in general had gone up too. In the money of June 2022 the gallon of July 2008 had cost about $5.47, so after inflation it wasn't a record. In the same money the part that isn't oil had gone from $1.19 to $2.19 (calculated). Very few months have been higher."
      ],
      "chart": {
       "title": "Gasoline up, spirits down",
@@ -9608,10 +9749,10 @@
      }
     },
     {
-     "title": "Going down, slowly",
+     "title": "Going down, and up again",
      "body": [
-      "By 11 August the average was under $4, and in December it was {v:GASREGW@2022-12|usd2}. Crude had fallen, the government had sold oil from its reserve, and people had driven a little less. The recession that many expected didn't come.",
-      "It has nearly happened again. In 2026 war closed the Strait of Hormuz. Gasoline averaged {v:GASREGW@2026-05|usd2} in May, with crude at {v:DCOILWTICO@2026-05|usd0}. Oil was dearer in 2012 and gasoline was cheaper. By December it was {v:GASREGW@2026-12|usd2}, but the refineries that closed in 2020 have not come back."
+      "By December gasoline was {v:GASREGW@2022-12|usd2}. Crude had fallen, the government had sold oil from its reserve, and people had driven a little less.",
+      "In 2026, with shipping through the Strait of Hormuz disrupted, the pattern came back. In May gasoline averaged {v:GASREGW@2026-05|usd2} with crude at {v:DCOILWTICO@2026-05|usd0}. Everything apart from crude came to $2.05. In April 2012, with oil just as dear, it had been $1.44 (calculated)."
      ],
      "chart": {
       "title": "Two wars, one pump",
@@ -9642,12 +9783,19 @@
         "label": "Hormuz"
        }
       ],
-      "caption": "Two spikes, four years apart. Look at how long orange stays up in the summer of 2026 after blue has turned down.",
+      "caption": "Two spikes, four years apart. Look at how long gasoline stays up in the summer of 2026 after crude has turned down.",
       "link": [
        "#energy?s=prices",
        "Energy: prices"
       ]
      }
+    },
+    {
+     "title": "The narrowest part",
+     "body": [
+      "When something becomes expensive we look at its source, which for gasoline is a well in Texas or a war far away. But a gallon passes through a chain, and the price is set at whichever link is tightest that month. It used to be the well. In 2022 it was the plant.",
+      "That matters for what might help. Drilling more does little when the refineries are full, and a new refinery does little when oil is short. Most of the public argument is about the link that everyone can picture."
+     ]
     }
    ],
    "lessons": [
@@ -9667,7 +9815,7 @@
      "cite": "Binder and Makridis (2022), *Stuck in the Seventies: Gas Prices and Consumer Sentiment*, Review of Economics and Statistics."
     }
    ],
-   "sources": "EIA (gasoline and crude prices, refinery capacity), University of Michigan (confidence), BLS (consumer prices), AAA (daily averages) and press reports of June and August 2022. Prices are monthly averages. The 2008 price in 2022 money is calculated from the consumer price index."
+   "sources": "Energy Information Administration (gasoline and crude prices, monthly averages; refinery capacity and use), University of Michigan (confidence), Bureau of Labor Statistics (consumer prices), press reports of June 2022. Calculated here: crude in a gallon is the price of WTI divided by 42, and the rest is the pump price less that. The rest covers refining, transport, selling and taxes. It uses American crude; with Brent, the world price, the rest in June 2022 would be about $2.00. Pump prices lag crude by some weeks, so in months when crude is falling quickly the rest looks larger than it is."
   },
   {
    "kind": "case",
@@ -10801,34 +10949,33 @@
    "id": "debt-doubled-interest-didnt",
    "tab": "fiscal",
    "kicker": "Fiscal",
-   "title": "America doubled its debt, and the interest bill hardly moved",
-   "dek": "Between 2007 and 2015 the federal government borrowed as much again as it had in its whole history. You would expect it to notice when the interest came due. It paid almost the same as before. A lot of clever people drew conclusions from this. Then the other half of the sum changed.",
+   "title": "Falling interest rates saved the Treasury $5 trillion. That is over",
+   "dek": "Between 2007 and 2015 the federal government borrowed as much again as it had in its whole history, and its interest bill hardly moved. Many people concluded that the debt didn't matter much. They were looking at a discount. It lasted fourteen years, it can be added up, and it has nearly run out.",
    "from": "2000-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{pch:GFDEBTN@2007-10..2015-10|spct0}",
-     "label": "federal debt, end of 2007 to end of 2015"
+     "value": "{pch:GFDEBTN@2007-10..2015-10|spct0} and {pch:A091RC1Q027SBEA@2007-10..2015-10|spct0}",
+     "label": "change in the debt and in yearly interest, end of 2007 to end of 2015"
     },
     {
-     "value": "{pch:A091RC1Q027SBEA@2007-10..2015-10|spct0}",
-     "label": "yearly interest payments over the same eight years"
+     "value": "$5.1 trillion",
+     "label": "saved from 2008 to 2021, against paying the average rate of 2007 (calculated)"
     },
     {
-     "value": "{v:DGS10@2007-06|pct1} to {v:DGS10@2012-07|pct1}",
-     "label": "yield on ten-year Treasuries, June 2007 and July 2012"
+     "value": "4.5%, 1.9%, 3.3%",
+     "label": "average rate on the debt: end of 2007, end of 2020, Q3 2026 (calculated)"
     },
     {
-     "value": "{pch:A091RC1Q027SBEA@2020-10..2026-07|spct0}",
-     "label": "interest payments since the end of 2020, against {pch:GFDEBTN@2020-10..2026-07|spct0} for the debt"
+     "value": "72%",
+     "label": "of the rise in interest since 2020 that comes from the rate and not from the debt (calculated)"
     }
    ],
    "sections": [
     {
      "title": "A sum with two halves",
      "body": [
-      "What a borrower pays depends on how much is owed and on the rate. Most arguments about the national debt mention only the first. It is the bigger number and it sounds frightening.",
-      "At the end of 2007 the debt was {v:GFDEBTN@2007-10|tm1}. By the end of 2015, after a financial crisis and a long, slow recovery, it was {v:GFDEBTN@2015-10|tm1}. Interest payments went from ${v:A091RC1Q027SBEA@2007-10|num0} billion a year to ${v:A091RC1Q027SBEA@2015-10|num0} billion."
+      "What a borrower pays depends on how much is owed and on the rate. Arguments about the national debt mostly mention the first. At the end of 2007 the debt was {v:GFDEBTN@2007-10|tm1}, and by the end of 2015 {v:GFDEBTN@2015-10|tm1}. Interest went from {v:A091RC1Q027SBEA@2007-10|usd0} billion a year to {v:A091RC1Q027SBEA@2015-10|usd0} billion."
      ],
      "chart": {
       "title": "Twice the debt, for the same money",
@@ -10856,7 +11003,7 @@
         "label": "Lehman fails"
        }
       ],
-      "caption": "Both lines pass through 100 at the end of 2007. Eight years later blue is above 200, and orange is still close to 100.",
+      "caption": "Both lines pass through 100 at the end of 2007. Eight years later the debt is above 200, and interest is still close to 100.",
       "link": [
        "#fiscal?s=debt",
        "Fiscal: debt"
@@ -10864,11 +11011,12 @@
      }
     },
     {
-     "title": "The other half",
+     "title": "The discount",
      "body": [
-      "Rates had collapsed. The Fed cut its own rate to nearly zero in December 2008 and left it there for seven years. It bought bonds. Inflation was low, savers all over the world were nervous, and Treasuries were what they bought. In June 2007 the government paid {v:DGS10@2007-06|pct1} to borrow for ten years. In July 2012 it paid {v:DGS10@2012-07|pct1}. For three months it paid {v:DGS3MO@2012-07|pct2}.",
-      "Government debt is never really paid off. Old bonds come due and are replaced with new ones. So every year a slice of the debt that had been borrowed at 4% or 5% was borrowed again at 2%. New debt pushed the bill up, and cheap replacements pulled it down. For eight years they more or less cancelled out."
+      "Divide the interest by the debt and you have the average rate. It was 4.5% at the end of 2007, 2.3% in 2015 and 1.9% at the end of 2020. The Fed held its own rate near zero, and nervous savers all over the world wanted something safe. Government debt is never really paid off. Old bonds come due and are replaced, so each year a slice borrowed at 5% was borrowed again at 2%.",
+      "Now suppose that the average rate had stayed where it was in 2007. From 2008 to 2021 the government would have paid $5.1 trillion more than it did (calculated). That is about as much as it spent on defense in seven or eight years."
      ],
+     "quote": "From 2008 to 2021 the government would have paid $5.1 trillion more than it did.",
      "chart": {
       "title": "What the government pays to borrow",
       "from": "2000-01",
@@ -10890,14 +11038,14 @@
       "notes": [
        {
         "at": "2008-12",
-        "label": "Fed near zero"
+        "label": "2008"
        },
        {
         "at": "2022-03",
-        "label": "Fed starts to raise"
+        "label": "2022"
        }
       ],
-      "caption": "From 2009 to 2015 the blue line lies on the floor. In 2023 both lines are back where they were before the crisis, on a debt more than three times the size.",
+      "caption": "From 2009 to 2015 the three-month rate lies on the floor. In 2023 both lines are back where they were before the crisis, on a debt more than three times the size.",
       "link": [
        "#rates?s=history",
        "Rates: policy, spreads and credit"
@@ -10905,18 +11053,16 @@
      }
     },
     {
-     "title": "Is debt free, then?",
+     "title": "The lesson that was drawn",
      "body": [
-      "By 2019 this had become a serious question. In January that year Olivier Blanchard, who had been chief economist at the International Monetary Fund, told a room full of economists that American interest rates had usually been lower than the growth rate of the economy. When that is true a country can borrow, roll the debt over, and watch it shrink next to its income without ever raising taxes. He took care to say that he wasn't arguing for more debt. It wasn't the part that people quoted.",
-      "Then came the pandemic. At the end of 2020 the debt was {v:GFDEBTN@2020-10|tm1}, and interest payments, at ${v:A091RC1Q027SBEA@2020-10|num0} billion a year, were lower than they had been a year before."
-     ],
-     "quote": "Cheap debt has the same small print as a cheap mortgage. The rate may change."
+      "In January 2019 Olivier Blanchard, who had been chief economist at the International Monetary Fund, pointed out that American interest rates had usually been lower than the growth rate of the economy. When that is true a country can roll its debt over and watch it shrink beside its income. He added that this wasn't an argument for more debt. It wasn't the part that people quoted."
+     ]
     },
     {
-     "title": "The rate changed",
+     "title": "The discount ends",
      "body": [
-      "Inflation arrived in 2021 and the Fed began raising rates in March 2022. By {maxd:DGS10@2023-01..2023-12} the ten-year yield was {max:DGS10@2023-01..2023-12|pct1}, and three-month bills cost more than that.",
-      "The machine that had pulled the bill down now ran backwards. Bonds sold at 1% or 2% came due and had to be replaced at 4% or 5%, and there was a new deficit to pay for as well. Interest payments passed a trillion dollars a year in {mind:A091RC1Q027SBEA@2023-10..2024-01|q}. In 2024 the government spent more on interest than on defence. By {maxd:A091RC1Q027SBEA@2026-07..2026-07|q} the bill was {v:A091RC1Q027SBEA@2026-07|tb1}."
+      "The Fed began raising rates in March 2022, and the machine ran backward. Bonds sold at 1% came due and were replaced at 4% or 5%. Interest went from {v:A091RC1Q027SBEA@2020-10|usd0} billion a year at the end of 2020 to {v:A091RC1Q027SBEA@2026-07|tb1} in the third quarter of 2026.",
+      "The debt grew by {pch:GFDEBTN@2020-10..2026-07|pct0} in that time. By itself that would have added $231 billion. The bill rose by $812 billion. So 72% of the increase came from the rate, partly on old debt and partly on new (calculated)."
      ],
      "chart": {
       "title": "The bill arrives",
@@ -10940,15 +11086,11 @@
       ],
       "notes": [
        {
-        "at": "2020-10",
-        "label": "Pandemic debt"
-       },
-       {
         "at": "2022-03",
         "label": "Rates rise"
        }
       ],
-      "caption": "Both lines pass through 100 at the end of 2020. In 2020 itself blue jumps and orange falls. From 2022 blue goes on much as before, and it is orange that takes off.",
+      "caption": "Both lines pass through 100 at the end of 2020. The debt goes on much as before, and it is interest that takes off.",
       "link": [
        "#fiscal?s=debt",
        "Fiscal: debt"
@@ -10956,10 +11098,17 @@
      }
     },
     {
-     "title": "What it showed",
+     "title": "What is still to come",
      "body": [
-      "Neither side had it quite right. People who said that doubling the debt would ruin the country in 2010 waited more than ten years for the bill. People who said that debt was nearly free were describing the rate of the day.",
-      "The size of the debt is decided by Congress. The rate isn't decided by anybody in particular: it depends on inflation, on the Fed, and on how much savers want something safe. A large debt is a bet on that second number. In the 2010s the bet paid. It would be unwise to call it a plan."
+      "The average rate is 3.3%, and a new ten-year bond costs {v:DGS10@2026-11|pct1}. The old cheap ones are still being replaced. If the whole debt paid 5% the bill would be about $2 trillion a year, half as much again as now, without another dollar borrowed (calculated).",
+      "It may not get there. Rates could fall, and most of the debt is shorter than ten years, at a lower rate. Those who worry most would cut spending or raise taxes now. Those who worry less say that growth and inflation shrink the debt as well, and that cutting in a hurry does its own damage. They disagree about what rates will do, which nobody knows."
+     ]
+    },
+    {
+     "title": "Mistaking a sale for the price",
+     "body": [
+      "Neither side had it quite right. People who said in 2010 that doubling the debt would soon ruin the country waited more than ten years for the bill. People who said that debt was nearly free were reading the price on a day when everything was reduced.",
+      "The size of the debt is chosen in Washington. The rate on it isn't chosen by anybody in particular. When one half of a sum is decided and the other half just happens, it is easy to take credit for the second, and hard to budget for it."
      ]
     }
    ],
@@ -10980,7 +11129,7 @@
      "cite": "Greenwood, Hanson and Stein (2015), *A Comparative-Advantage Approach to Government Debt Maturity*, Journal of Finance."
     }
    ],
-   "sources": "BEA (federal interest payments in the national accounts, at a yearly rate), Treasury (debt and yields), Federal Reserve, Congressional Budget Office and Council on Foreign Relations (interest and defence in 2024). The budget's own figure for net interest is lower than the one here, because it leaves out what one part of the government pays another."
+   "sources": "Bureau of Economic Analysis (federal interest payments in the national accounts, at a yearly rate), Treasury (debt and yields), Federal Reserve. The budget's own figure for net interest is lower than the one here, because it leaves out what one part of the government pays another. Calculated here: the average rate is yearly interest divided by the total debt of the same quarter; the saving is that rate at the end of 2007 (4.48%) times each quarter's debt, less what was paid, added up from 2008 to 2021. It supposes that Congress would have borrowed the same at higher rates, and leaves out the interest on the interest. The part due to the debt is its growth since 2020 times the rate of 2020."
   },
   {
    "kind": "case",
@@ -11374,34 +11523,34 @@
    "id": "paid-to-owe",
    "tab": "external",
    "kicker": "External",
-   "title": "America owed the world trillions, and the world paid it for the trouble",
-   "dek": "Most people who owe more than they own have to pay interest. For at least a quarter of a century the United States was in debt to the rest of the world and collected money from it nearly every quarter all the same. Economists had a name for it, exorbitant privilege. At the end of 2023 the money began to flow the other way.",
+   "title": "America still earns more on each dollar abroad than it pays. It has run out of dollars to earn it on",
+   "dek": "Most people who owe more than they own have to pay interest. For decades the United States was in debt to the rest of the world and still collected more from it than it paid. At the end of 2023 the money began to flow the other way. The usual explanation is that the trick stopped working. It didn't. It was overwhelmed.",
    "from": "1999-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{max:IEABCPI@1999-01..2023-12|bm0}",
-     "label": "most earned from abroad in one quarter, after paying foreigners, in {maxd:IEABCPI@1999-01..2023-12|q}"
+     "value": "3.7% and 2.5%",
+     "label": "what America earned on its foreign assets and paid on its foreign debts, 2026 (calculated)"
     },
     {
-     "value": "{v:IEABCPI@2024-07|bm0}",
-     "label": "the same balance in the third quarter of 2024"
+     "value": "$1.07 to $1.49",
+     "label": "owed abroad for each dollar owned abroad, 2007 and 2026 (calculated)"
     },
     {
-     "value": "{v:DGS3MO@2021-01|pct1} to {v:DGS3MO@2024-01|pct1}",
-     "label": "what the Treasury paid to borrow for three months, January 2021 and January 2024"
+     "value": "$1.47",
+     "label": "where the two flows cancel, at the rates of 2026 (calculated)"
     },
     {
-     "value": "{v:IEABC@2026-07|bm0}",
-     "label": "the whole current account in the third quarter of 2026"
+     "value": "{max:IEABCPI@2010-01..2026-07|bm0} to {v:IEABCPI@2026-07|bm0}",
+     "label": "net income from abroad a quarter: the peak in {maxd:IEABCPI@2010-01..2026-07|q}, and Q3 2026"
     }
    ],
    "sections": [
     {
      "title": "A debtor who gets paid",
      "body": [
-      "Every year since the early 1980s, with one tiny exception, America has bought more from the world than it has sold. It pays for the difference with IOUs: Treasury bonds, company bonds, shares, office blocks. By the end of 2025 foreigners owned over $20 trillion more of America than Americans owned of everywhere else.",
-      "Then look at the income. Interest, dividends and profits flow both ways across the border. In the first quarter of 2018 Americans received {v:IEABCPI@2018-01|bm0} more than they paid out."
+      "The United States buys more from the world than it sells, and pays for the difference with bonds, shares and buildings. By the third quarter of 2026 foreigners owned $70 trillion of America, and Americans owned $47 trillion of everywhere else.",
+      "Yet for years the income ran in America's favor. In the first quarter of 2018 Americans received {v:IEABCPI@2018-01|bm0} more in interest, dividends and profits than they paid out."
      ],
      "chart": {
       "title": "Income from abroad, less income paid to foreigners",
@@ -11432,63 +11581,77 @@
     {
      "title": "How it was done",
      "body": [
-      "It ran the business of a bank. Foreigners who buy America mostly want something safe, so they take Treasuries and other bonds that pay modest interest. Americans who invest abroad buy companies. They own factories in Ireland and shares in Japan, and those earn more, because they are riskier.",
-      "A bank does the same with your savings account and somebody's mortgage. The rest of the world was the depositor.",
-      "Some of it was bookkeeping. American firms in drugs and software like to report profits in countries with low taxes, and those profits count as income from abroad."
-     ],
-     "quote": "The world wanted a safe place to put its money and America charged for the parking."
-    },
-    {
-     "title": "Cheap money made it better",
-     "body": [
-      "After 2008 the Fed cut its rate to nearly nothing. The government's foreign lenders found that they had lent at almost no interest. In {mind:DGS3MO@2011-01..2015-12} a three-month Treasury bill paid {min:DGS3MO@2011-01..2015-12|pct2}. America's income from its factories abroad carried on.",
-      "The balance went from {v:IEABCPI@2007-01|bm0} in the first quarter of 2007 to {v:IEABCPI@2012-01|bm0} in the first quarter of 2012."
+      "It ran the business of a bank. Foreigners who invest in America often want something safe, and take bonds that pay modest interest. Americans who invest abroad buy companies, which earn more because they are riskier. Some of it was bookkeeping, since American firms like to report their profits in countries with low taxes.",
+      "In 2012 Americans earned 3.7% on what they owned abroad and paid 2.2% on what they owed (calculated). On sums like these a gap of a point and a half is worth hundreds of billions of dollars."
      ]
     },
     {
-     "title": "The depositor asks for interest",
+     "title": "Two things can end it",
      "body": [
-      "In 2022 and 2023 the Fed raised rates faster than at any time since the early 1980s. Three-month bills paid {v:DGS3MO@2021-01|pct1} at the start of 2021 and {v:DGS3MO@2024-01|pct1} three years later. By then foreigners held a great many of them. Americans were still earning more abroad than before, but the cost of the debt was rising faster.",
-      "In the last quarter of 2023 the balance was {v:IEABCPI@2023-10|bm0}. By the third quarter of 2026 it was {v:IEABCPI@2026-07|bm0}, and in the three years between only one quarter had been above zero."
+      "Such a business can fail in two ways. The gap between the two rates can close. Or the debts can grow until even a good gap isn't enough.",
+      "In 2026 America earned 3.7% and paid 2.5%. The gap had narrowed a little, because the Fed's higher rates made its debts dearer. It was still wide. At those rates the country could owe $1.47 for each dollar that it owned and break even. In 2007 it owed $1.07. In 2026 it owed $1.49 (calculated).",
+      "So the line was crossed because of the amount. Had America owed no more beside its assets than it did in 2012, it would still have been earning."
      ],
+     "quote": "Had America owed no more beside its assets than it did in 2012, it would still have been earning.",
      "chart": {
-      "title": "Rates go up, and the income goes away",
-      "from": "2015-01",
-      "to": "2026-12",
+      "kind": "bars",
+      "title": "Owed abroad for each dollar owned abroad, $",
+      "from": "2007-01",
+      "to": "2026-09",
+      "cats": [
+       "2007",
+       "2012",
+       "2017",
+       "2022",
+       "2024",
+       "2026"
+      ],
       "series": [
        {
-        "id": "IEABCPI",
-        "name": "Income balance, $ billions a quarter",
-        "fmt": "num0",
-        "color": "var(--color-accent)",
-        "scale": 0.001
+        "name": "Actually owed",
+        "values": [
+         1.07,
+         1.22,
+         1.3,
+         1.47,
+         1.55,
+         1.49
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num2"
        },
        {
-        "id": "DGS3MO",
-        "name": "Three-month Treasury bill, %",
-        "fmt": "pct0",
-        "color": "var(--color-cool)",
-        "right": true
+        "name": "Where income would be zero",
+        "values": [
+         1.21,
+         1.7,
+         1.81,
+         1.68,
+         1.52,
+         1.47
+        ],
+        "color": "var(--color-accent)",
+        "fmt": "num2"
        }
       ],
-      "notes": [
-       {
-        "at": "2022-03",
-        "label": "Fed raises rates"
-       }
-      ],
-      "caption": "Blue goes from zero to above 5% in under two years. Orange was already sliding, and it crosses zero soon after.",
+      "src": "Bureau of Economic Analysis (calculated)",
+      "caption": "While the second bar is taller, America is paid. In 2024 the first one passes it.",
       "link": [
-       "#external",
+       "#external?s=bop",
        "Balance of payments and trade"
       ]
      }
     },
     {
+     "title": "Why the debts grew",
+     "body": [
+      "Part is borrowing, a deficit in every quarter since 1999. Part is success. American shares have risen far more than foreign ones, and foreigners own a good many of them, so what America owes is worth more. Nobody borrowed that money and nobody will ask for it back, but dividends are paid on it."
+     ]
+    },
+    {
      "title": "Does it matter?",
      "body": [
-      "Not very much by itself. Set beside the trade deficit the sums are small. The current account was {v:IEABC@2026-07|bm0} in the third quarter of 2026, and lost income made up {v:IEABCPI@2026-07|bm0a} of it.",
-      "But something useful has gone. For years people who worried about America's foreign debt were told that it cost nothing, which was true. It isn't true now. A country that pays its creditors out of new borrowing has a debt that grows by itself, slowly, whatever it does about trade. Rates may fall and the old arrangement may come back. It would be a mistake to think of it as a law of nature."
+      "In size, not very much. The whole current account was {v:IEABC@2026-07|bm0} in the third quarter of 2026, and income made up {v:IEABCPI@2026-07|bm0} of it. Some economists say that a country in whose companies everyone wants to invest has nothing to apologize for. Others say that people who worried about the foreign debt used to be told that it cost nothing, that this was true, and that it no longer is."
      ],
      "chart": {
       "title": "The income was always the small part",
@@ -11516,12 +11679,19 @@
         "label": "Income turns negative"
        }
       ],
-      "caption": "Orange used to fill in a little of the hole that blue shows. Now it makes the hole slightly deeper.",
+      "caption": "Income used to fill in a little of the hole that the current account shows. Now it makes the hole slightly deeper.",
       "link": [
        "#external",
        "Balance of payments and trade"
       ]
      }
+    },
+    {
+     "title": "A good margin and a large book",
+     "body": [
+      "Lower interest rates would turn the balance round for a while, since 2024 and 2026 are close to the line. They wouldn't change the direction of the other half of the sum.",
+      "Banks know this. A lender can earn a fine margin on every loan and still get into trouble by growing the wrong side of its books. For fifty years economists have admired the margin and called it a privilege. It was one. It worked on the amount that America owned, and the bill came from the amount that it owed."
+     ]
     }
    ],
    "lessons": [
@@ -11541,7 +11711,7 @@
      "cite": "Bertaut, Curcuru, Faia and Gourinchas (2024), *New Evidence on the US Excess Return on Foreign Portfolios*, IMF Working Paper."
     }
    ],
-   "sources": "BEA (international transactions by quarter and the international investment position), Treasury and Federal Reserve (interest rates). The income balance is what BEA calls the balance on primary income. It is seasonally adjusted and is revised every June."
+   "sources": "Bureau of Economic Analysis: net primary income by quarter (international transactions), income received from and paid to the rest of the world (national accounts, series B645RC1Q027SBEA and A655RC1Q027SBEA), and the international investment position (assets and liabilities, series IIPUSASSQ and IIPUSLIAQ). The last four are not on the charts. Calculated here: yearly income divided by the average of assets, and of liabilities, over the year; 2026 is the first three quarters. The break-even is the first rate divided by the second. The national accounts and the international transactions define income slightly differently, so the national accounts turn negative in 2024 and the other series in late 2023. Income includes profits that are kept abroad, and leaves out gains in the value of shares."
   },
   {
    "kind": "case",
