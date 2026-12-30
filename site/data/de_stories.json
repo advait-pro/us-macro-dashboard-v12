@@ -695,6 +695,680 @@
     }
    ],
    "sources": "Both versions of the DAX are STOXX's, by way of Yahoo Finance, as monthly averages of the daily closes; the index grew from 30 companies to 40 in September 2021. The S&P 500 is its close at the end of each month, in dollars. Everything is set to 100 in March 2013, when our figures for the plain DAX begin. The DAX assumes that dividends are put back in full, with no tax or fees."
+  },
+  {
+   "kind": "case",
+   "id": "factories-less-worth-more",
+   "tab": "de-economy",
+   "kicker": "Germany · Economy",
+   "title": "German factories make a lot less than they did. What they make is worth more, so the loss is smaller than it looks",
+   "dek": "The output of German factories has been falling since 2018. It fell before the pandemic, before the gas ran short and before the war. By that measure the country is losing its industry. By another one, which gets much less attention, it is mostly changing what its industry does. The two can't both be the whole story.",
+   "from": "2005-01",
+   "to": "2026-10",
+   "stats": [
+    {
+     "value": "{pch:MADE18@2018-01..2025-01|pct0a}",
+     "label": "fall in what factories make, 2018 to 2025"
+    },
+    {
+     "value": "{pch:ADDED18@2018-01..2025-01|pct0a}",
+     "label": "fall in what factories add to the economy over the same years, after inflation"
+    },
+    {
+     "value": "{v:FACTORYJOBS@2026-07|num1} million",
+     "label": "people working in manufacturing in the third quarter of 2026, against {v:FACTORYJOBS@2019-07|num1} million in 2019"
+    },
+    {
+     "value": "{max:MANUF@2005-01..2026-10|num0}",
+     "label": "the highest reading of the output index, in {maxd:MANUF@2005-01..2026-10}"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A fall that started too early",
+     "body": [
+      "Ask why German industry is in trouble and most people will say energy. It is a good answer to a different question. Factory output was at its highest in {maxd:MANUF@2005-01..2026-10}. By the end of 2019, with Russian gas flowing and nobody yet wearing a mask, it was already {pch:MANUF@2017-11..2019-12|pct0a} lower.",
+      "Cars went first. In 2018 a new European test for exhaust fumes left finished cars standing in fields, waiting for papers. That was supposed to last a few months. The papers came. The old volume of cars didn't."
+     ],
+     "chart": {
+      "title": "Before anything had happened",
+      "from": "2005-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "MANUF",
+        "name": "Factory output, index",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "CARMAKING",
+        "name": "Cars, index",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-01",
+        "label": "Banking crisis"
+       },
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       },
+       {
+        "at": "2022-09",
+        "label": "Gas stops"
+       }
+      ],
+      "caption": "Compare the two crises with the long slope between 2018 and 2020. After 2009 output climbed back above its old level within a few years. After 2018 it never has.",
+      "link": [
+       "#de-economy?s=factories",
+       "Germany economy: factories"
+      ]
+     }
+    },
+    {
+     "title": "Two gauges",
+     "body": [
+      "The usual index counts what comes out of the factory gate: how many cars, how many tonnes of plastic. The national accounts ask something else. They take what a factory sells, subtract what it bought in, and call the rest value added. That is what pays the wages and the profits.",
+      "For years the two went up and down together, with value added rising a little faster, and nobody had to choose. Since 2018 it matters which one you pick. Output fell by {pch:MADE18@2018-01..2025-01|pct0a} by 2025. Value added, with inflation taken out, fell by {pch:ADDED18@2018-01..2025-01|pct0a}."
+     ],
+     "quote": "One gauge weighs what leaves the factory. The other asks what it was worth to have made it there.",
+     "chart": {
+      "title": "The gap that opened after 2018",
+      "from": "2005-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "ADDED18",
+        "name": "What factories add, after inflation, 2018 = 100",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "MADE18",
+        "name": "What factories make, 2018 = 100",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2018-01",
+        "label": "Both at 100"
+       }
+      ],
+      "caption": "Up to 2018 both lines climb and stumble in the same years, the green one a little faster. Since then the blue one has fallen more than twice as far.",
+      "link": [
+       "#de-economy?s=industries",
+       "Germany economy: industries"
+      ]
+     }
+    },
+    {
+     "title": "How to make less and lose little",
+     "body": [
+      "One way is to stop making the cheap ones. If a firm drops its small car and sells more of the large, the count of cars falls further than the money does. Another is to keep the drawing office at home and move the assembly line to Hungary or China. The design, the software and the brand still count as German value added. The car doesn't count as German output.",
+      "How much each of these explains isn't settled, and part of the gap may be a matter of measuring. Working out the real value of a better car is hard, and first guesses get revised. But both gauges point down. They argue about how far."
+     ]
+    },
+    {
+     "title": "The people in between",
+     "body": [
+      "Fewer people work there now. Manufacturing had {v:FACTORYJOBS@2019-07|num1} million workers in the summer of 2019 and {v:FACTORYJOBS@2026-07|num1} million in the summer of 2026. Over the same years public services, schools and health went from {v:CAREJOBS@2019-07|num1} million to {v:CAREJOBS@2026-07|num1} million, so that the total hardly shows it.",
+      "A total is not much comfort to a toolmaker in a small town with one large works. An engineer moved to design has gained something. Someone on the line that went abroad has lost a trade learnt over years, and the hospital that is hiring may be in another town and pay less."
+     ],
+     "chart": {
+      "title": "Where the work went",
+      "from": "2005-01",
+      "to": "2026-09",
+      "series": [
+       {
+        "id": "FACTORYJOBS",
+        "name": "Manufacturing, millions of people",
+        "fmt": "num1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "CAREJOBS",
+        "name": "Public services, schools and health, millions",
+        "fmt": "num1",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2019-07",
+        "label": "Factory jobs turn down"
+       }
+      ],
+      "caption": "Factory jobs held up well for a decade after 2009, which few other rich countries managed. The turn comes in 2019 and has not stopped.",
+      "link": [
+       "#de-economy?s=labour",
+       "Germany economy: labour"
+      ]
+     }
+    },
+    {
+     "title": "Which one to believe",
+     "body": [
+      "If you are worried about ports, power stations or the firm that supplies the bolts, the output index is the honest one. Bolts are bought by the car, not by the euro. If you want to know whether industry still pays its way, look at value added.",
+      "The hopeful case is that Germany is doing what rich countries do, and making fewer, better things. The worried case is that design follows the factory sooner or later, because engineers learn from the shop floor, and that the second gauge is only the first one running late. Ten more years will tell. In the meantime, when somebody quotes a number about industry, it is worth asking whether it was weighed or priced."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Rich countries lost factory jobs before factory output",
+     "body": "Looking across many countries, the author finds that rich ones have lost a great many factory jobs but held on to a surprisingly good share of factory output, counted at constant prices. Poorer countries now turn away from industry sooner, and at lower incomes.",
+     "cite": "Rodrik (2016), *Premature Deindustrialization*, Journal of Economic Growth."
+    },
+    {
+     "title": "Why it held up for so long",
+     "body": "In the 1990s Germany was called the sick man of Europe. The authors argue that its recovery owed more to wage bargaining moving down to the level of the firm than to the government's labour reforms. That kept costs in check and factories at home.",
+     "cite": "Dustmann, Fitzenberger, Schönberg and Spitz-Oener (2014), *From Sick Man of Europe to Economic Superstar: Germany's Resurgent Economy*, Journal of Economic Perspectives."
+    },
+    {
+     "title": "Trade gave as well as took",
+     "body": "From 1988 to 2008 areas that competed with imports from China and eastern Europe lost jobs, and areas that exported gained more. Overall the authors find a gain, nearly all of it from eastern Europe. Their figures stop before the years on this page.",
+     "cite": "Dauth, Findeisen and Suedekum (2014), *The Rise of the East and the Far East: German Labor Markets and Trade Integration*, Journal of the European Economic Association."
+    }
+   ],
+   "sources": "Factory output, value added and jobs are from Eurostat. The two lines set to 100 in 2018 are calculated here from averages of full calendar years. Value added is after inflation and adjusted for the season; it is revised for several years after it first appears. Public services, schools and health is Eurostat's group for public administration, education, health and social work."
+  },
+  {
+   "kind": "case",
+   "id": "debt-brake-2009",
+   "tab": "de-fiscal",
+   "kicker": "Germany · Public finances and debt",
+   "title": "Germany's debt shrank for nine years as a share of GDP, and almost none of it was repaid",
+   "dek": "In 2009 Germany wrote into its constitution that the state may hardly borrow. Ten years later its debt was the envy of Europe. The rule got the credit. But look at the debt in euros and it has scarcely moved, and that tells you something about debt that the rule doesn't.",
+   "from": "2007-10",
+   "to": "2026-06",
+   "stats": [
+    {
+     "value": "{v:DEBTPCT@2010-10|pct0} to {v:DEBTPCT@2019-10|pct0}",
+     "label": "public debt as a share of GDP, end of 2010 to end of 2019"
+    },
+    {
+     "value": "{pch:DEBTEUR@2010-10..2019-10|pct0a}",
+     "label": "how much smaller the debt itself became over those nine years"
+    },
+    {
+     "value": "{v:INTPCT@2010-01|pct1} to {v:INTPCT@2019-01|pct1}",
+     "label": "interest on it as a share of GDP, 2010 and 2019"
+    },
+    {
+     "value": "{v:DEBTPCT@2026-04|pct0}",
+     "label": "debt as a share of GDP in the spring of 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The rule",
+     "body": [
+      "After the banking crisis of 2008 the state had rescued banks, paid for shorter hours and lost a good deal of tax. Debt went from {v:DEBTPCT@2007-10|pct0} of GDP to {v:DEBTPCT@2010-10|pct0} in three years. In 2009 parliament changed the constitution. In normal times the federal government might borrow about a third of one per cent of GDP a year, and the states nothing. It is called the debt brake.",
+      "It is a very German idea, people said, and pointed out that the German word for debt is also the word for guilt. It was also a popular one. Voters who had just watched other countries lose the trust of their lenders could see the point."
+     ]
+    },
+    {
+     "title": "The success",
+     "body": [
+      "Then the numbers came right. By the end of 2019 debt was {v:DEBTPCT@2019-10|pct0} of GDP. France had started from almost the same place in 2008 and was at {v:DEBTFR@2019-10|pct0}. The federal government borrowed nothing on balance in six years running, and the habit got a name of its own, the black zero."
+     ],
+     "chart": {
+      "title": "Two neighbours",
+      "from": "2007-10",
+      "to": "2026-06",
+      "series": [
+       {
+        "id": "DEBTFR",
+        "name": "France, debt as a share of GDP",
+        "fmt": "pct0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "DEBTPCT",
+        "name": "Germany, debt as a share of GDP",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-07",
+        "label": "Debt brake"
+       },
+       {
+        "at": "2020-04",
+        "label": "Brake suspended"
+       },
+       {
+        "at": "2025-03",
+        "label": "Brake loosened"
+       }
+      ],
+      "caption": "The two start side by side. France's debt goes on climbing. Germany's peaks at the end of 2010 and falls for nine years.",
+      "link": [
+       "#de-fiscal?s=debt",
+       "Germany public finances: debt"
+      ]
+     }
+    },
+    {
+     "title": "The sum",
+     "body": [
+      "Now look at the euros. At the end of 2010 Germany owed €{v:DEBTEUR@2010-10|num0} billion. At the end of 2019 it owed €{v:DEBTEUR@2019-10|num0} billion. Nearly a decade of virtue had taken {pch:DEBTEUR@2010-10..2019-10|pct0a} off it.",
+      "What shrank the ratio was the bottom half. The economy grew and prices rose, so the same debt weighed less each year. Had Germany neither repaid nor borrowed a single euro after 2010, the ratio would still have dropped to {v:DEBTFROZEN@2019-10|pct0}. The repaying did the last point or so."
+     ],
+     "quote": "Debt is rarely paid off. It is outgrown.",
+     "chart": {
+      "title": "With and without the repaying",
+      "from": "2010-10",
+      "to": "2026-06",
+      "series": [
+       {
+        "id": "DEBTFROZEN",
+        "name": "If the debt had stayed at its 2010 amount (calculated)",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "DEBTPCT",
+        "name": "What happened",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       },
+       {
+        "at": "2025-03",
+        "label": "Brake loosened"
+       }
+      ],
+      "caption": "The lines are never more than a few points apart in the first nine years, and by 2019 they have met. The gap after 2020 is new borrowing. Even with it, the ratio is far below where it was in 2010.",
+      "link": [
+       "#de-fiscal?s=debt",
+       "Germany public finances: debt"
+      ]
+     }
+    },
+    {
+     "title": "A present from the lenders",
+     "body": [
+      "This doesn't make the rule useless. Standing still is hard. Between a debt that grows by a bit each year and one that doesn't there is a good deal of saying no to ministers, and France shows what happens otherwise.",
+      "But the saying no was made easier. Germany's balance improved from a deficit of {v:BALANCE@2010-01|pct1a} of GDP in 2010 to a surplus of {v:BALANCE@2019-01|pct1} in 2019. Over the same years its interest bill fell from {v:INTPCT@2010-01|pct1} of GDP to {v:INTPCT@2019-01|pct1}. More than a quarter of the improvement was a smaller bill for interest, from investors who had decided that Germany was so safe that they would lend to it for nothing."
+     ]
+    },
+    {
+     "title": "The bill for standing still",
+     "body": [
+      "Critics say the brake was paid for in bridges. All through the 2010s public investment sat between {min:INVESTPCT@2010-01..2019-01|pct1} and {max:INVESTPCT@2010-01..2019-01|pct1} of GDP, low for a rich country, and there was a growing list of things that needed mending. Defenders answer that no rule forbade investment, that governments chose to spend on other things, and that a state which can't say no in good times won't manage it in bad ones.",
+      "The bad ones came. The brake was suspended from 2020. In November 2023 the constitutional court stopped the government moving sixty billion euros of unused pandemic credit to climate projects, and the coalition fell apart over the budget a year later. In March 2025 parliament changed the constitution again: defence spending above one per cent of GDP no longer counts, and there is a fund of €500 billion for infrastructure."
+     ]
+    },
+    {
+     "title": "What to watch",
+     "body": [
+      "The ratio has stopped falling. It was {v:DEBTPCT@2026-04|pct0} in the spring of 2026, up from {min:DEBTPCT@2024-01..2025-12|pct0} at its lowest in 2025, and interest took {v:INTPCT@2025-01|pct1} of GDP in 2025 where it had taken {min:INTPCT@2010-01..2025-01|pct1} at the least.",
+      "So don't ask only how much a country borrows. Ask whether its economy is growing faster than its debt, and what the debt costs. Germany had growth and free money in the 2010s and used neither to build very much. Now it wants to build, with slow growth and lenders who expect to be paid. Whether that is wise depends mostly on what gets built."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "When interest is lower than growth",
+     "body": "If the economy grows faster than the interest on safe debt, a government can roll its debt over and see it shrink as a share of income, without raising taxes. The author points out that this has been usual in America and not an exception. He does not say that debt is therefore free.",
+     "cite": "Blanchard (2019), *Public Debt and Low Interest Rates*, American Economic Review."
+    },
+    {
+     "title": "Do rules work?",
+     "body": "Pulling together 30 studies, the authors find that fiscal rules seem to hold deficits down. The effect gets weaker once you allow for the fact that careful countries are the ones that choose rules, and that journals prefer clear results.",
+     "cite": "Heinemann, Moessinger and Yeter (2018), *Do Fiscal Rules Constrain Fiscal Policy? A Meta-Regression-Analysis*, European Journal of Political Economy."
+    },
+    {
+     "title": "The trouble with designing one",
+     "body": "A rule should be simple, bend in a crisis and be hard to dodge. The authors, at the International Monetary Fund, look at how countries have tried to have all three and how they pull against each other. They find that rules can help to restrain deficits even when they are not kept.",
+     "cite": "Eyraud, Debrun, Hodge, Lledó and Pattillo (2018), *Second-Generation Fiscal Rules: Balancing Simplicity, Flexibility, and Enforceability*, IMF Staff Discussion Note."
+    }
+   ],
+   "sources": "Everything in figures is from Eurostat and covers all levels of government, not only the federal one that the brake mostly binds. The line for unchanged debt is calculated here: the amount owed at the end of 2010, divided by the GDP of the four quarters up to each date. The terms of the rule and its changes are from the constitution and the record of parliament. The court's ruling is that of the Federal Constitutional Court of 15 November 2023."
+  },
+  {
+   "kind": "case",
+   "id": "china-customer",
+   "tab": "de-external",
+   "kicker": "Germany · Balance of payments and trade",
+   "title": "China was the perfect customer for Germany, until it learned to make what it was buying",
+   "dek": "For twenty years the bargain looked perfect. China was building factories and Germany makes the machines that go in them. China's new middle class wanted cars and Germany had some. Then sales stopped growing and began to fall, while the ships coming the other way kept getting fuller.",
+   "from": "2000-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "€{max:TOCHINA@2000-01..2025-01|num0} billion",
+     "label": "the most Germany has sold to China in a year, in {maxd:TOCHINA@2000-01..2025-01|yr}"
+    },
+    {
+     "value": "€{v:TOCHINA@2025-01|num0} billion",
+     "label": "sold in 2025"
+    },
+    {
+     "value": "€{v:FROMCHINA@2025-01|num0} billion",
+     "label": "bought from China in 2025"
+    },
+    {
+     "value": "{pch:CARSTOCHINA@2022-01..2025-01|pct0a}",
+     "label": "fall in sales of new cars to China, 2022 to 2025"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The perfect customer",
+     "body": [
+      "In 2000 Germany sold €{v:TOCHINA@2000-01|num0} billion of goods to China. In 2010 it sold €{v:TOCHINA@2010-01|num0} billion. While southern Europe was being told to tighten its belt, German firms were running extra shifts for Shenyang.",
+      "Economists have a picture of trade in which each country does what it is best at and both gain. This looked like a photograph of it. One side sold shirts and telephones, the other sold the machines that made them. The figures for {maxd:TOCHINA@2000-01..2025-01|yr} were the highest ever, at €{max:TOCHINA@2000-01..2025-01|num0} billion."
+     ],
+     "chart": {
+      "title": "What went out and what came in",
+      "from": "2000-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "FROMCHINA",
+        "name": "Bought from China, € billion a year",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "TOCHINA",
+        "name": "Sold to China, € billion a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2001-01",
+        "label": "China joins the WTO"
+       },
+       {
+        "at": "2022-01",
+        "label": "Sales peak"
+       }
+      ],
+      "caption": "The lines run close together until 2020. Since then red has pulled away upwards and blue has turned down. The spike in red in 2022 is partly a one-off.",
+      "link": [
+       "#de-external?s=uschina",
+       "Germany trade: the US and China"
+      ]
+     }
+    },
+    {
+     "title": "The turn",
+     "body": [
+      "Three years later it was €{v:TOCHINA@2025-01|num0} billion. Purchases from China were €{v:FROMCHINA@2025-01|num0} billion, so that Germany bought about €{v:CHINAGAP@2025-01|num0a} billion more than it sold. China took {max:CHINASHARE@2000-01..2025-01|pct1} of all German exports in {maxd:CHINASHARE@2000-01..2025-01|yr} and {v:CHINASHARE@2025-01|pct1} in 2025.",
+      "It is easy to blame a weak Chinese economy, and it was weak: a long slump in building had left people careful with money. But a weak economy buys less of everything. This one bought less of some things in particular."
+     ]
+    },
+    {
+     "title": "It is mostly cars",
+     "body": [
+      "Sales of machinery slipped by {pch:MACHCHINA@2022-01..2025-01|pct0a} from 2022 to 2025. Electrical goods fell by {pch:ELECCHINA@2022-01..2025-01|pct0a}. Vehicles and their parts fell by {pch:VEHCHINA@2022-01..2025-01|pct0a}, and make up well over half of everything that was lost.",
+      "What Chinese drivers wanted had changed. They wanted electric cars, with a good screen, at a lower price, and there were dozens of local firms glad to oblige. German firms had spent a century getting very good at the petrol engine. New cars worth €{v:CARSTOCHINA@2022-01|num1} billion went to China in 2022, and €{v:CARSTOCHINA@2025-01|num1} billion in 2025."
+     ],
+     "chart": {
+      "title": "Three things Germany sells to China",
+      "from": "2015-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "VEHCHINA",
+        "name": "Vehicles and parts, € billion a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "MACHCHINA",
+        "name": "Machinery, € billion a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "ELECCHINA",
+        "name": "Electrical goods, € billion a year",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-01",
+        "label": "Sales peak"
+       }
+      ],
+      "caption": "In 2022 orange was well above the others. By 2025 it was well below. The other two have drooped, not dropped.",
+      "link": [
+       "#de-external?s=cars",
+       "Germany trade: cars"
+      ]
+     }
+    },
+    {
+     "title": "The fee",
+     "body": [
+      "To make cars in China, foreign firms had to do it in partnership with a Chinese one. Everybody knew what the partner was there to learn. The German firms looked at the size of the market and signed. For decades it paid them handsomely.",
+      "It would be neat to say they sold the rope. The evidence is less neat. Researchers find that the partners did pick up quality from the foreign firms, but that this was a modest part of how Chinese cars got better. Suppliers, engineers who changed jobs, public money and a very large home market did the rest. China might well have got there without them. It would have taken longer."
+     ],
+     "quote": "If you sell somebody the machines, you should expect one day to meet what they make with them."
+    },
+    {
+     "title": "What it does and does not mean",
+     "body": [
+      "Keep it in proportion. Germany sold €{v:TOWORLD@2025-01|num0} billion of goods abroad in 2025, and €{v:TOUSA@2025-01|num0} billion of it to the United States. China is one customer among many. Many German cars sold in China are built there and never appeared in these figures, so exports alone miss part of both the good years and the bad ones.",
+      "Buying more than you sell to one country isn't a loss either. The batteries and parts that come in make things here cheaper to build. The question under all this is whether Germany finds the next thing that others can't yet make. That is how it had got the machines and the cars in the first place."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Market access has a price",
+     "body": "China long asked foreign firms to share what they knew in return for being allowed in. The authors build a model of this bargain and find large gains for China and losses for the countries whose firms invested there. That is a result from a model, not a count.",
+     "cite": "Holmes, McGrattan and Prescott (2015), *Quid Pro Quo: Technology Capital Transfers for Market Access in China*, Review of Economic Studies."
+    },
+    {
+     "title": "The partners learned something, but not everything",
+     "body": "Chinese carmakers with a foreign partner came to share its strengths. The tie explains about 8% of how much their cars improved from 2001 to 2014 compared with other Chinese makes. Workers changing jobs and shared suppliers passed on know-how too.",
+     "cite": "Bai, Barwick, Cao and Li (2025), *Quid Pro Quo, Knowledge Spillovers, and Industrial Quality Upgrading: Evidence from the Chinese Auto Industry*, American Economic Review."
+    },
+    {
+     "title": "Germany was not America",
+     "body": "Trade with China and eastern Europe cost jobs in German areas that competed with imports and added more in areas that exported. The gain came almost wholly from eastern Europe. China was less of a job machine for Germany than it looked, even in the good years.",
+     "cite": "Dauth, Findeisen and Suedekum (2014), *The Rise of the East and the Far East: German Labor Markets and Trade Integration*, Journal of the European Economic Association."
+    }
+   ],
+   "sources": "Trade figures are customs figures from Eurostat, in euros of the day, by calendar year. China does not include Hong Kong. Purchases in 2022 include an unusually large amount of organic chemicals, about €16 billion against two or three in other years, which makes that year look higher. New cars are counted without parts; vehicles and parts is the whole customs chapter. Shares and gaps are calculated here."
+  },
+  {
+   "kind": "case",
+   "id": "savers-both-ways",
+   "tab": "de-banking",
+   "kicker": "Germany · Banking",
+   "title": "For eight years German banks were too kind to savers. Then rates rose and it was the other way round",
+   "dek": "Germans keep nearly two trillion euros in accounts they can empty at any time. For eight years banks lost a little on that money even though they paid nothing on it. When interest rates jumped in 2022 they went on paying almost nothing, and it became one of the best businesses in the country. The savers had barely moved.",
+   "from": "2008-01",
+   "to": "2026-10",
+   "stats": [
+    {
+     "value": "€{v:SIGHT@2026-10|num0} billion",
+     "label": "household savings that can be drawn at any time, October 2026"
+    },
+    {
+     "value": "{v:SIGHTRATE@2026-10|pct1}",
+     "label": "what they earned, when the ECB was paying banks {v:DEPOSIT@2026-10|pct1}"
+    },
+    {
+     "value": "€{max:SAVERSGAP@2022-01..2026-10|num0} billion a year",
+     "label": "the gap between the two on all that money at its widest, in {maxd:SAVERSGAP@2022-01..2026-10} (calculated)"
+    },
+    {
+     "value": "€{v:BANKPROFIT@2025-01|num0} billion",
+     "label": "profit of banks before tax in 2025, against €{v:BANKPROFIT@2021-01|num0} billion in 2021"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A price that does not move",
+     "body": [
+      "The money in an ordinary account belongs to you, and the bank has the use of it. What it pays you for that is a price. Prices usually move when things change. This one has some trouble getting out of its chair.",
+      "In 2008 it was {max:SIGHTRATE@2008-01..2008-12|pct1}. It sank with the rates of the European Central Bank until, around 2016, it arrived at zero. There it stopped, though the central bank's own rate went on down to {min:DEPOSIT@2014-01..2021-12|pct1}."
+     ]
+    },
+    {
+     "title": "The kind years",
+     "body": [
+      "Below zero the banks had a problem. The central bank charged them for spare money. They could have charged their customers, and some did charge the very rich and large firms. For everybody else they swallowed it. People don't understand much about monetary policy but they do understand a savings account that goes down.",
+      "So for eight years the ordinary saver had a better deal than the bank. Measured against the central bank's rate it was worth up to €{min:SAVERSGAP@2014-01..2022-06|num0a} billion a year. Nobody sent a thank-you card. It felt like getting nothing, because it was."
+     ],
+     "chart": {
+      "title": "Two rates, one of them asleep",
+      "from": "2008-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "DEPOSIT",
+        "name": "What the ECB pays banks",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "SIGHTRATE",
+        "name": "What banks pay on money you can draw at any time",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2014-06",
+        "label": "ECB below zero"
+       },
+       {
+        "at": "2022-07",
+        "label": "ECB raises rates"
+       }
+      ],
+      "caption": "The blue line is under the orange one for most of the time from 2009 to 2022. Then it shoots up past it and the orange line hardly notices.",
+      "link": [
+       "#de-banking?s=rates",
+       "Germany banking: rates"
+      ]
+     }
+    },
+    {
+     "title": "The other years",
+     "body": [
+      "From July 2022 the central bank raised its rate from below zero to {max:DEPOSIT@2022-07..2024-05|pct0} in just over a year. By October 2023 it was paying banks that much for doing nothing at all. The banks were paying their customers {v:SIGHTRATE@2023-10|pct1}.",
+      "On all that money the gap came to €{max:SAVERSGAP@2022-01..2026-10|num0} billion a year at its widest. Banks didn't put it all in the central bank, so this isn't what they earned. It shows what the customers' patience was worth. What banks earned from interest in total went from €{v:BANKINTEREST@2021-01|num0} billion in 2021 to €{v:BANKINTEREST@2023-01|num0} billion in 2023, and their profit went from €{v:BANKPROFIT@2021-01|num0} billion to €{v:BANKPROFIT@2023-01|num0} billion."
+     ],
+     "quote": "The bank's best product was the customer's intention to look into it at the weekend.",
+     "chart": {
+      "title": "Who was doing whom a favour",
+      "from": "2008-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "SAVERSGAP",
+        "name": "ECB rate less the rate paid, on all easy savings, € billion a year (calculated)",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2014-06",
+        "label": "ECB below zero"
+       },
+       {
+        "at": "2022-07",
+        "label": "ECB raises rates"
+       }
+      ],
+      "caption": "Below the line the savers had the better of it, above it the banks. All the years below it add up to less than the first two above it.",
+      "link": [
+       "#de-banking?s=deposits",
+       "Germany banking: deposits"
+      ]
+     }
+    },
+    {
+     "title": "Some people did move",
+     "body": [
+      "It would be unfair to say that nobody noticed. Savings locked in for a fixed time went from €{v:FIXED@2022-06|num0} billion in June 2022 to €{v:FIXED@2024-06|num0} billion two years later. Banks were paying {max:FIXEDRATE@2022-01..2024-12|pct1} on new ones at the best moment.",
+      "The lesson is odd. The banks did pay up, but only to customers who asked. The price of money was not one price. It was a low one for those who stayed put and a fair one for those who filled in a form."
+     ],
+     "chart": {
+      "title": "The money that got up",
+      "from": "2015-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "SIGHT",
+        "name": "Can be drawn at any time, € billion",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "FIXED",
+        "name": "Locked in for a time, € billion",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-07",
+        "label": "ECB raises rates"
+       }
+      ],
+      "caption": "Green more than doubles after 2022. Blue dips for the first time in years, then starts climbing again. Most of the money never left.",
+      "link": [
+       "#de-banking?s=deposits",
+       "Germany banking: deposits"
+      ]
+     }
+    },
+    {
+     "title": "The case for the banks",
+     "body": [
+      "The banks have a fair answer. They had made ten-year home loans at one per cent, and were stuck with them when rates rose. A bank that had paid savers the full rate at once would have lost money on every old mortgage. Germany also has {v:BANKCOUNT@2025-01|num0} banks, most of them small, owned by towns or by their own members, and their profits go into reserves and not to a man with a yacht. Many years were thin: in 2019 all of them together made €{v:BANKPROFIT@2019-01|num0} billion.",
+      "And a customer can always leave. That is true, and in a way it is the whole point. When a price stays put while everything round it moves, somebody is gaining, and it may be you or may be them. In the eight years it was the savers, and they complained. When it was the banks, hardly anybody rang."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Banks use the fact that we stay put",
+     "body": "When the central bank raises rates, banks raise what they pay on deposits by less, and more so where there are few rivals. Some money leaves and goes to something better paid. The work is about America, but the pattern on this page is the same.",
+     "cite": "Drechsler, Savov and Schnabl (2017), *The Deposits Channel of Monetary Policy*, Quarterly Journal of Economics."
+    },
+    {
+     "title": "Low rates squeeze banks slowly",
+     "body": "Across more than 3,000 banks in 47 countries, a fall of one point in interest rates cut the margin between lending and deposits by 0.08 points, and by 0.20 when rates were already low. Each further year of low rates took a little more.",
+     "cite": "Claessens, Coleman and Donnelly (2018), *'Low-for-Long' Interest Rates and Banks' Interest Margins and Profitability: Cross-Country Evidence*, Journal of Financial Intermediation."
+    },
+    {
+     "title": "Zero is not a wall for everyone",
+     "body": "Sound banks in the euro area did pass negative rates on to firms with large deposits. Those firms then left less money lying idle and invested more. Families were mostly spared, which is why the wall looked solid from a kitchen table.",
+     "cite": "Altavilla, Burlon, Giannetti and Holton (2022), *Is There a Zero Lower Bound? The Effects of Negative Policy Rates on Banks and Firms*, Journal of Financial Economics."
+    }
+   ],
+   "sources": "Savings, the rates paid on them, bank profits and the number of banks are from the Bundesbank; the ECB's deposit rate is from the European Central Bank. The gap in euros is calculated here: the savings that can be drawn at any time, times the difference between the two rates in that month. It is a yardstick, not a measure of what banks earned. Bank profits cover all banks in Germany by year."
   }
  ]
 }

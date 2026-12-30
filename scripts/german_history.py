@@ -36,6 +36,15 @@ def zero_bond(curve):
     return out
 
 
+def averages(pts, n):
+    """{year: average} of the years with all n values"""
+    by = {}
+    for d, v in pts:
+        if v is not None:
+            by.setdefault(d[:4], []).append(v)
+    return {y: sum(v) / n for y, v in sorted(by.items()) if len(v) == n}
+
+
 def build(offline=False):
     read = lambda f: C.read_json(f)['series']  # noqa: E731
     de, rates, money, gas, stocks = (read(f'de{f}.json') for f in ('', '_rates', '_money', '_oilgas', '_stocks'))
@@ -96,6 +105,52 @@ def build(offline=False):
     add('GASPRICE', [[d, round(v * 100, 2)] for d, v in de['GASHOME']], 'Price of gas for homes, by half-year', 'cents a kWh', EURO)
     for sid, title, unit in (('CHEM', 'Output of the chemical industry', 'index'), ('PROD', 'Industrial output', 'index'), ('GDP', 'GDP after inflation, a quarter', '€ billion')):
         add(sid, [[d, v] for d, v in de[sid] if v is not None], title, unit, EURO)
+
+    # factories: how much they make, how much they add to the economy, and who works in them
+    site, public, trade = C.read_json('de.json'), C.read_json('de_public.json'), C.read_json('de_trade.json')
+    for sid, k, title in (('MANUF', 'MANUF', 'Factory output'), ('CARMAKING', 'CARS', 'Output of the car industry'), ('MACHINES', 'MACH', 'Output of the machinery industry')):
+        add(sid, [[d, v] for d, v in de[k] if v is not None], title, 'index', EURO)
+    add('FACTORYJOBS', [[d, v] for d, v in de['JOBSC'] if v is not None], 'People working in manufacturing', 'million', EURO)
+    add('CAREJOBS', [[d, v] for d, v in de['JOBSO'] if v is not None], 'People working in public services, schools and health', 'million', EURO)
+    add('ALLJOBS', [[d, v] for d, v in de['JOBS'] if v is not None], 'People in work', 'million', EURO)
+    made, added = averages(de['MANUF'], 12), averages(site['real']['C'], 4)
+    for sid, by, title in (('MADE18', made, 'What factories make'), ('ADDED18', added, 'What factories add to the economy, after inflation')):
+        add(sid, [[f'{y}-01-01', round(v / by['2018'] * 100, 2)] for y, v in by.items()], f'{title}, 2018 = 100 (calculated)', 'index', EURO)
+
+    # public debt: as a share of GDP, in euros, and what the share would be if not a euro had been repaid or borrowed since the end of 2010
+    owed, share = dict(map(tuple, public['debt']['all'])), dict(map(tuple, public['neighbours']['DE']))
+    add('DEBTPCT', [[d, v] for d, v in public['neighbours']['DE']], 'Public debt, share of GDP', '%', EURO)
+    add('DEBTFR', [[d, v] for d, v in public['neighbours']['FR']], 'Public debt of France, share of GDP', '%', EURO)
+    add('DEBTEUR', [[d, round(v, 1)] for d, v in sorted(owed.items())], 'Public debt', '€ billion', EURO)
+    add('DEBTFROZEN', [[d, round(owed['2010-10-01'] / v * share[d], 2)] for d, v in sorted(owed.items()) if d >= '2010-10-01' and d in share], 'Debt as a share of GDP, had the amount stayed as it was at the end of 2010 (calculated)', '%', EURO)
+    for sid, k, title in (('BALANCE', 'B9', 'Public surplus or deficit in the year'), ('INTPCT', 'D41PAY', 'Interest paid on public debt in the year'), ('INVESTPCT', 'P51G', 'Public investment in the year')):
+        add(sid, [[d, v] for d, v in public['share'][k]], f'{title}, share of GDP', '%', EURO)
+
+    # trade with China: by year, by the last twelve months, and in cars
+    CUSTOMS = f'{EURO} (customs figures)'
+    for sid, c, i, title in (('TOCHINA', 'CN', 0, 'Goods sold to China'), ('FROMCHINA', 'CN', 1, 'Goods bought from China'), ('TOUSA', 'US', 0, 'Goods sold to the United States'), ('TOWORLD', 'WORLD', 0, 'Goods sold abroad')):
+        add(sid, [[f'{y}-01-01', round(v / 1000, 2)] for y, v in zip(trade['cyears'], trade['annual'][c][i]) if v is not None], f'{title}, by year', '€ billion', CUSTOMS)
+    sold = dict(map(tuple, series['TOCHINA']))
+    add('CHINAGAP', [[d, round(sold[d] - v, 2)] for d, v in series['FROMCHINA'] if d in sold], 'Goods sold to China less goods bought (calculated)', '€ billion', CUSTOMS)
+    world = dict(map(tuple, series['TOWORLD']))
+    add('CHINASHARE', [[d, round(v / world[d] * 100, 2)] for d, v in series['TOCHINA'] if d in world], 'China, share of all goods sold abroad (calculated)', '%', CUSTOMS)
+    for sid, i, title in (('CARSTOCHINA', 0, 'New cars sold to China'), ('CARSFROMCHINA', 1, 'New cars bought from China')):
+        add(sid, [[f'{y}-01-01', round(v / 1000, 3)] for y, v in zip(trade['cars']['years'], trade['cars']['total']['CN'][i])], f'{title}, by year', '€ billion', CUSTOMS)
+    kinds = C.read_json('de_trade_by.json')
+    for sid, ch, title in (('VEHCHINA', '87', 'Vehicles and their parts'), ('MACHCHINA', '84', 'Machinery'), ('ELECCHINA', '85', 'Electrical goods')):
+        add(sid, [[f'{y}-01-01', round(v / 1000, 2)] for y, v in zip(kinds['years'], kinds['by']['CN'][ch][0])], f'{title} sold to China, by year', '€ billion', CUSTOMS)
+
+    # savings that can be drawn at any time, what they earn, and what the same money would earn at the ECB
+    banks = read('de_banks.json')
+    for sid, k, title in (('SIGHT', 'HHSIGHT', 'Household savings that can be drawn at any time'), ('FIXED', 'HHTIME', 'Household savings locked in for a time'), ('SAVINGS', 'HHDEP', 'All household savings at banks')):
+        add(sid, [[d, round(v / 1000, 2)] for d, v in banks[k] if v is not None], title, '€ billion', BUBA)
+    for sid, k, title in (('SIGHTRATE', 'RSIGHT', 'Interest on savings that can be drawn at any time'), ('FIXEDRATE', 'RTIMENEW', 'Interest on new savings locked in for a time')):
+        add(sid, [[d, v] for d, v in banks[k] if v is not None], title, '%', BUBA)
+    at_ecb, paid = dict(map(tuple, series['DEPOSIT'])), dict(map(tuple, series['SIGHTRATE']))
+    add('SAVERSGAP', [[d, round(v * (at_ecb[d] - paid[d]) / 100, 2)] for d, v in series['SIGHT'] if d in at_ecb and d in paid], 'ECB deposit rate less the rate paid, on all savings that can be drawn at any time (calculated)', '€ billion a year', f'{BUBA}; {ECB}')
+    for sid, k, title in (('BANKINTEREST', 'YNII', 'What banks earned from interest, less what they paid'), ('BANKPROFIT', 'YPRETAX', 'Profit of banks before tax')):
+        add(sid, [[d, round(v / 1000, 2)] for d, v in banks[k]], f'{title}, by year', '€ billion', BUBA)
+    add('BANKCOUNT', [[d, v] for d, v in banks['YCOUNT']], 'Banks in Germany', 'number', BUBA)
 
     last = '2026-11-01'  # the last full month when the story was written
     a, b = dict(map(tuple, series['DAX13'])), dict(map(tuple, series['PRICE13']))
