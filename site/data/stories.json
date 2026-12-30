@@ -5232,79 +5232,84 @@
    "id": "oil-below-zero",
    "tab": "oilgas",
    "kicker": "Oil and gas",
-   "title": "The day they paid you to take the oil",
-   "dek": "On 20 April 2020 the benchmark price of American crude closed at minus $37.63 a barrel. Sellers were paying buyers to take it away. It is remembered as a freak, a glitch in a panicking market. It was also a price doing its job. It told an industry to stop, and the industry did, far faster than in any ordinary slump.",
+   "title": "For one day an empty tank in Oklahoma was worth more than the oil to fill it",
+   "dek": "On April 20, 2020 the benchmark price of American crude closed at minus $37.63 a barrel. Sellers were paying buyers to take it away. It is remembered as a glitch in a panicking market. The price of oil for delivery a month later was $20.43. Subtract one from the other and you find out what was really being traded that afternoon.",
    "from": "2019-01",
    "to": "2023-12",
    "stats": [
     {
-     "value": "${v:DCOILWTICO@2020-01|num0}",
-     "label": "average price of a barrel, January 2020"
+     "value": "−$37.63 and $20.43",
+     "label": "closing price on April 20, 2020 for oil delivered in May and in June"
     },
     {
-     "value": "{v:DCOILWTICO@2020-04|usd2}",
-     "label": "average in April 2020, the month that included the day below zero"
+     "value": "$58",
+     "label": "what a place to keep a barrel for a month was worth that day (calculated)"
     },
     {
-     "value": "{pch:EIA_CRUDE_PROD@2020-03..2020-05|spct0}",
+     "value": "−{pch:EIA_CRUDE_PROD@2020-03..2020-05|pct0a}",
      "label": "US crude output, March to May 2020"
     },
     {
-     "value": "{v:GASREGW@2020-04|usd2}",
-     "label": "a gallon of gasoline that April. It never got near zero"
+     "value": "$22 to $6 billion",
+     "label": "value of US crude output, January and April 2020 (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "Too much oil, all at once",
+     "title": "Too much oil at once",
      "body": [
-      "At the start of 2020 the United States was pumping {v:EIA_CRUDE_PROD@2020-01|mb1} barrels of crude a day, close to the most it ever had. Then two things went wrong in the same month. The pandemic grounded planes and emptied roads. And in early March Russia and Saudi Arabia fell out over how to respond, and the Saudis opened the taps.",
-      "The price had averaged ${v:DCOILWTICO@2020-01|num0} in January. In March it was ${v:DCOILWTICO@2020-03|num0}. On 12 April the big producers made peace and agreed to cut 9.7 million barrels a day, the largest cut ever arranged. It would not start until May."
+      "At the start of 2020 the United States was pumping {v:EIA_CRUDE_PROD@2020-01|mb1} barrels a day. Then the pandemic grounded planes and emptied roads, and in the same weeks Russia and Saudi Arabia fell out and the Saudis opened the taps. The price averaged {v:DCOILWTICO@2020-01|usd0} in January and {v:DCOILWTICO@2020-03|usd0} in March. In April the big producers agreed to cut 9.7 million barrels a day, the largest cut ever arranged. It wouldn't start until May."
      ]
     },
     {
-     "title": "A contract with a delivery address",
+     "title": "A contract with an address",
      "body": [
-      "To see how a price goes below zero, you have to know what was being sold. The famous American oil price is a futures contract. Most people who trade it never see any oil. But whoever still holds the contract when it expires has to take delivery of a thousand barrels for each one, by pipe, at Cushing, a small town in Oklahoma ringed with storage tanks.",
-      "The contract for May delivery expired on 21 April. Cushing's tanks could hold about 76 million barrels. They were not completely full, but the space that was left was widely reported to be rented already. On the 20th, holders who had nowhere to put any oil had one day to find someone who did. Few buyers were left. A barrel you can't store is not an asset. It is a disposal problem, and people pay to have those taken away."
-     ],
-     "chart": {
-      "title": "American and world oil prices",
-      "from": "2019-06",
-      "to": "2021-06",
-      "series": [
-       {
-        "id": "DCOILBRENTEU",
-        "name": "Brent, the world price, $ a barrel",
-        "fmt": "usd0",
-        "color": "var(--color-cool)"
-       },
-       {
-        "id": "DCOILWTICO",
-        "name": "WTI, the American price, $ a barrel",
-        "fmt": "usd0",
-        "color": "var(--color-accent)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2020-04",
-        "label": "Below zero"
-       }
-      ],
-      "caption": "Monthly averages hide the single day below zero, so the lowest point here is about sixteen dollars. Notice that blue falls nearly as far. Brent is settled in cash and loaded on ships, so it never went negative, but the whole world had too much oil.",
-      "link": [
-       "#energy",
-       "Energy: oil and gas prices"
-      ]
-     },
-     "quote": "Oil is only worth something if you have somewhere to put it."
+      "The famous American oil price is that of a futures contract. Most people who trade it never see any oil. But whoever still holds one when it expires has to take a thousand barrels, by pipe, at Cushing, a small town in Oklahoma ringed with storage tanks.",
+      "The contract for May expired on April 21. The tanks weren't completely full, but the room that was left was reported to be rented already. On the 20th, those who had nowhere to put any oil had one day to find somebody who did."
+     ]
     },
     {
-     "title": "An industry hits the off switch",
+     "title": "The price of a tank",
      "body": [
-      "Oil wells are not usually turned off. The costly part is drilling. After that a well is cheap to run, so owners keep pumping even at poor prices. In the slump that began in 2014 it took well over a year for American output to fall by a tenth.",
-      "In 2020 it fell from {v:EIA_CRUDE_PROD@2020-03|mb1} barrels a day in March to {v:EIA_CRUDE_PROD@2020-05|mb1} in May. That is {pch:EIA_CRUDE_PROD@2020-03..2020-05|pct0a} in two months, a drop of about three million barrels a day. Companies closed working wells, because with refineries cutting back and tanks filling up there was no one to send the oil to."
+      "Now imagine that you owned an empty tank that day. You could be paid $37.63 to take a barrel, and sell it for delivery in June at $20.43. You would keep $58.06, for storing it for a month (calculated). In January the oil itself had cost that much.",
+      "Oil hadn't become worthless. For June it had an ordinary low price. What had become priceless was space. The strange number on the screens was the rent for a tank, with the value of the oil taken off."
+     ],
+     "quote": "Oil hadn't become worthless. For June it had an ordinary low price. What had become priceless was space.",
+     "chart": {
+      "kind": "bars",
+      "title": "April 20, 2020, $ a barrel",
+      "from": "2020-04",
+      "to": "2020-04",
+      "cats": [
+       "Oil in May",
+       "Oil in June",
+       "A month's storage"
+      ],
+      "series": [
+       {
+        "name": "$ a barrel",
+        "values": [
+         -37.63,
+         20.43,
+         58.06
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "usd0"
+       }
+      ],
+      "src": "CME settlement prices; storage is the difference between the two (calculated)",
+      "caption": "The third bar is the second less the first.",
+      "link": [
+       "#oilgas?s=markets",
+       "Oil & Gas: markets"
+      ]
+     }
+    },
+    {
+     "title": "The off switch",
+     "body": [
+      "Wells are not usually turned off. The costly part is drilling, and after that owners keep pumping even at poor prices. In the slump of 2014 to 2016 it took well over a year for output to fall by a tenth. In 2020 it fell by {pch:EIA_CRUDE_PROD@2020-03..2020-05|pct0a} in two months. A low price says that you will earn little. No room says that you can't deliver at any price.",
+      "What the country's wells produced was worth about $22 billion in January. In April it was $6 billion (calculated)."
      ],
      "chart": {
       "title": "The price and the output of American crude",
@@ -5336,7 +5341,7 @@
         "label": "Ukraine"
        }
       ],
-      "caption": "Green drops by a quarter within weeks of the crash. Then compare the two recoveries. Orange is back at its old level by early 2021 and above $100 in 2022. Green takes until the second half of 2023.",
+      "caption": "Output drops by a quarter within weeks. Then compare the two recoveries. The price is back by early 2021, and output takes until the second half of 2023.",
       "link": [
        "#oilgas",
        "Oil and gas: production and trade"
@@ -5344,10 +5349,10 @@
      }
     },
     {
-     "title": "Nobody gave you free gasoline",
+     "title": "Was the market broken?",
      "body": [
-      "If oil was worth less than nothing, why wasn't gasoline? Because the price below zero was for one kind of delivery, in one town, on one day. The contract for June was still above twenty dollars. And a gallon carries refining, transport and fuel taxes whatever the crude costs.",
-      "Gasoline averaged {v:GASREGW@2020-04|usd2} in April 2020, down from {v:GASREGW@2020-01|usd2} in January. By the following spring it was above that January price."
+      "Some say so. A handful of traders held unusually large positions that they couldn't have taken delivery of, and producers far from Cushing were paid according to a price that had nothing to do with their oil. Others say that it did its job, harshly. It told people to stop sending oil to a place that was full, and they did. The official report didn't settle on a single cause.",
+      "Gasoline averaged {v:GASREGW@2020-04|usd2} that month. A gallon carries refining, transport and taxes whatever the crude costs, and the negative price was for one kind of delivery, in one town, on one day."
      ],
      "chart": {
       "title": "Crude oil and gasoline through 2020",
@@ -5374,7 +5379,7 @@
         "label": "Below zero"
        }
       ],
-      "caption": "Blue loses more than two-thirds of its value in three months. Orange loses a little over a quarter. Both are back to where they began by early 2021.",
+      "caption": "Crude loses more than two-thirds of its value in three months, and gasoline a little over a quarter.",
       "link": [
        "#energy",
        "Energy: oil and gas prices"
@@ -5382,11 +5387,41 @@
      }
     },
     {
-     "title": "What it left behind",
+     "title": "What a thing is worth, and where",
      "body": [
-      "The price was positive again the next day and averaged ${v:DCOILWTICO@2020-06|num0} by June. The effect on the industry lasted longer. Investors had now sat through two crashes in six years, and many wanted their money back and not another round of drilling.",
-      "When oil averaged ${v:DCOILWTICO@2022-06|num0} in June 2022, American output was {v:EIA_CRUDE_PROD@2022-06|mb1} barrels a day, still below where it had been before the pandemic. It didn't pass its old monthly record of {max:EIA_CRUDE_PROD@2019-01..2020-03|mb1} until {maxd:EIA_CRUDE_PROD@2023-08..2023-08}. In September 2026 it was {v:EIA_CRUDE_PROD@2026-09|mb1}."
-     ]
+      "We say that oil has a price, as if it were a property of oil. It is the price of oil in a certain place, on a certain day, for someone able to take it. Most of the time the extra words can be left out.",
+      "They came back that afternoon. A great many things are worth something only as long as there is somewhere to put them, and nobody thinks about the shelf until it is full."
+     ],
+     "chart": {
+      "title": "American and world oil prices",
+      "from": "2019-06",
+      "to": "2021-06",
+      "series": [
+       {
+        "id": "DCOILBRENTEU",
+        "name": "Brent, the world price, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "DCOILWTICO",
+        "name": "WTI, the American price, $ a barrel",
+        "fmt": "usd0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Below zero"
+       }
+      ],
+      "caption": "Monthly averages hide the single day below zero. World oil fell nearly as far, but it is loaded on ships and settled in cash, so it never went negative.",
+      "link": [
+       "#energy",
+       "Energy: oil and gas prices"
+      ]
+     }
     }
    ],
    "lessons": [
@@ -5406,7 +5441,7 @@
      "cite": "Newell and Prest (2019), *The Unconventional Oil Supply Boom: Aggregate Price Response from Microdata*, The Energy Journal."
     }
    ],
-   "sources": "EIA (WTI and Brent spot prices, US crude output, retail gasoline, storage at Cushing), Commodity Futures Trading Commission (interim staff report on 20 April 2020), CME Group (settlement price and contract terms), OPEC (April 2020 agreement). Prices in the charts are monthly averages of daily figures, calculated here."
+   "sources": "CME Group (closing prices of the May and June contracts on April 20, 2020), Commodity Futures Trading Commission (interim staff report, November 2020), Energy Information Administration (WTI and Brent spot prices, US crude output, retail gasoline, storage at Cushing), OPEC (April 2020 agreement). Prices in the charts are monthly averages of daily figures. Calculated here: the June price less the May price; and output times the average WTI price times 30.4 days. Few people could have made the trade described, because almost all the space was taken. Many producers had sold ahead at higher prices, so their income fell by less than the value of the oil."
   },
   {
    "kind": "case",
@@ -5746,18 +5781,18 @@
    "id": "svb-safe-bonds",
    "tab": "banking",
    "kicker": "Banking",
-   "title": "The safest investment in the world sank a bank",
-   "dek": "Silicon Valley Bank didn't lend to people who couldn't pay. It didn't gamble on strange securities. It took in deposits and bought bonds that were backed, almost all of them, by the American government or its agencies. Nobody thought they would fail to pay. In March 2023 it collapsed in two days. What killed it was a rise in interest rates, customers with far too much money in one place, and the speed of a phone.",
+   "title": "Silicon Valley Bank's customers asked for 81% of its deposits in two days. Its bonds were perfectly safe",
+   "dek": "Silicon Valley Bank didn't lend to people who couldn't pay. It took in deposits and bought bonds that were backed, almost all of them, by the American government or its agencies. In March 2023 it collapsed in two days. The bonds are still being repaid on time. What went wrong was the word safe, which had been used for two different things.",
    "from": "2020-01",
    "to": "2024-12",
    "stats": [
     {
-     "value": "{v:DGS10@2020-08|pct2}",
-     "label": "10-year Treasury yield, August 2020"
+     "value": "$142 billion",
+     "label": "withdrawn on March 9 or due to leave on March 10, 2023, out of $175 billion (calculated)"
     },
     {
-     "value": "{v:DGS10@2023-02|pct2}",
-     "label": "the same yield in February 2023, the month before the run"
+     "value": "−18%",
+     "label": "price in February 2023 of a 10-year Treasury bought in July 2021 (calculated)"
     },
     {
      "value": "{v:FEDFUNDS@2022-02|pct2} to {v:FEDFUNDS@2023-02|pct2}",
@@ -5765,22 +5800,22 @@
     },
     {
      "value": "{d:WALCL@2023-02..2023-04|bm0}",
-     "label": "growth in the Fed's balance sheet, February to April 2023, after months of shrinking"
+     "label": "growth in the Fed's balance sheet, February to April 2023"
     }
    ],
    "sections": [
     {
      "title": "Too much money, nowhere to put it",
      "body": [
-      "In 2020 and 2021 technology start-ups were showered with cash, and many of them kept it at Silicon Valley Bank. The bank's deposits roughly tripled in two years. It couldn't find enough borrowers, so it bought bonds: Treasuries and mortgage securities guaranteed by government agencies. They were as safe as anything gets, in one sense. You would be paid back.",
-      "But they paid very little. The 10-year Treasury yield averaged {v:DGS10@2021-07|pct2} in July 2021. The bank had tied up its customers' money for years at rates like that, while the customers could ask for it back any afternoon."
+      "In 2020 and 2021 technology start-ups were showered with cash, and many of them kept it at Silicon Valley Bank. Its deposits roughly tripled in two years. It couldn't find enough borrowers, so it bought Treasuries and mortgage bonds guaranteed by government agencies.",
+      "They paid very little. The ten-year yield averaged {v:DGS10@2021-07|pct2} in July 2021. The bank had tied up its customers' money for years at rates like that, while the customers could ask for it back any afternoon."
      ]
     },
     {
-     "title": "How a safe bond loses a fifth of its value",
+     "title": "How a safe bond loses a sixth of its value",
      "body": [
-      "Then inflation arrived and the Federal Reserve raised rates from {v:FEDFUNDS@2022-02|pct2} in February 2022 to {v:FEDFUNDS@2023-02|pct2} a year later. New bonds paid much more, so nobody would pay full price for old ones. As a rule of thumb, a ten-year bond that pays 1.5% is worth about a fifth less once new ones pay 4%.",
-      "You lose nothing if you can wait ten years. Accounting rules let banks take that view: bonds they planned to keep could stay on the books at what they cost, with the loss mentioned further down the page. One team of researchers reckoned that a year of rising rates had cut the value of all American banks' bonds and loans by about $2 trillion."
+      "Then the Federal Reserve raised rates. New bonds paid much more, so nobody would pay full price for old ones. A ten-year Treasury bought in July 2021 would have fetched about 18% less in February 2023 (calculated).",
+      "You lose nothing if you can wait. Accounting rules let banks take that view. Bonds that they planned to keep could stay on the books at what they cost, with the loss mentioned further down the page. One team of researchers reckoned that rising rates had cut the value of all American banks' bonds and loans by about $2 trillion."
      ],
      "chart": {
       "title": "Bond yields and the Fed's policy rate",
@@ -5816,26 +5851,33 @@
         "label": "Bank fails"
        }
       ],
-      "caption": "Everything below two per cent on the left is where the bank bought. Everything on the right is what those bonds had to compete with a year or two later.",
+      "caption": "Everything below two percent on the left is where the bank bought. Everything on the right is what those bonds had to compete with a year or two later.",
       "link": [
        "#rates?s=history",
        "Rates: history"
       ]
-     },
-     "quote": "A government bond can't default on you. It can still ruin you if you have to sell it on a bad day."
+     }
     },
     {
-     "title": "Forty-two billion dollars in a day",
+     "title": "Two days",
      "body": [
-      "By early 2023 start-ups were burning through their savings and taking money out. On Wednesday 8 March the bank said it had sold $21 billion of bonds at a loss of $1.8 billion and needed to raise capital. The paper loss had become a real one, and everyone could now guess at the rest.",
-      "Most bank customers would not have cared, because deposits are insured up to $250,000. Almost none of this bank's money was. Its customers were companies with millions in one account, advised by the same few investors, and all of them had phones. On Thursday they pulled out about $42 billion. Another $100 billion was due to leave on Friday. Regulators closed the bank that morning."
+      "On Wednesday, March 8 the bank said that it had sold $21 billion of bonds at a loss of $1.8 billion and needed capital. On Thursday customers took out $42 billion. On Friday morning another $100 billion was due to go. That is 81% of what it had held at the end of the year (calculated). Regulators closed it before lunch.",
+      "Most bank customers wouldn't have cared, because deposits are insured up to $250,000. Nearly 90% of this bank's money was above that limit. Its customers were companies with millions in one account, advised by the same few investors."
      ]
     },
     {
-     "title": "The weekend rescue",
+     "title": "Was it badly run?",
      "body": [
-      "On Sunday the government promised that every depositor would be paid, insured or not. The Fed opened a new lending scheme with an unusual feature. Banks could borrow against their old bonds at face value, as if the losses weren't there.",
-      "Within two weeks the Fed's loans to banks, and to the bodies set up to wind up failed ones, had passed $350 billion. Its balance sheet, which had been shrinking for months, grew from {v:WALCL@2023-02|tm2} on average in February to {v:WALCL@2023-04|tm2} in April. Investors rushed into Treasuries. The 2-year yield fell by about a full percentage point in three trading days."
+      "Yes, by most accounts, including the Fed's own review, which also blamed the Fed's supervisors. It had hardly protected itself against higher rates.",
+      "But no bank in the world keeps 81% of its deposits where it can hand them over by Friday. Holding long bonds against deposits is what banks have always done, and usually it works, because most customers don't bother to move. The researchers found that many banks had lost as much on their bonds. What set this one apart was who its customers were."
+     ],
+     "quote": "Holding long bonds against deposits is what banks have always done, and usually it works, because most customers don't bother to move."
+    },
+    {
+     "title": "The weekend",
+     "body": [
+      "On Sunday the government promised that every depositor would be paid, insured or not. The Fed offered to lend against old bonds at face value, as if the losses weren't there. Supporters say that this stopped a run on dozens of other banks. Critics say that it rescued rich companies that could have read the bank's accounts, and told everyone else not to bother.",
+      "Banks lent more carefully for a while. In the Fed's survey a net {v:DRTSCILM@2023-07|pct0} were tightening by the summer. The recession that many expected didn't come."
      ],
      "chart": {
       "title": "The Fed's balance sheet",
@@ -5864,10 +5906,10 @@
      }
     },
     {
-     "title": "The recession that was expected and didn't come",
+     "title": "Safe for whom?",
      "body": [
-      "Two more banks of a similar kind, Signature and First Republic, failed that spring. Banks grew more careful about lending. In the Fed's survey a net {v:DRTSCILM@2023-07|pct0} of them said in the summer that they were tightening terms for larger companies, a level seen before only around recessions.",
-      "Yet the economy grew {v:GDPC1:yoy@2023-10|pct1} over the year to the fourth quarter, and unemployment ended 2023 at {v:UNRATE@2023-12|pct1}. Banks had in fact begun tightening well before March, with {v:DRTSCILM@2023-01|pct0} doing so in January. The panic made lending a little scarcer. It did not start the change."
+      "In November 2026 the ten-year yield averaged {v:DGS10@2026-11|pct2}, higher than before the run. Bonds bought in 2020 and 2021 are still worth less than they cost, and each year brings them closer to being repaid in full.",
+      "A bond can be safe in that you will be paid. It can be safe in that you can sell it for what you gave. For an owner who can wait the two are the same, and for one who can't they have nothing to do with each other. The bank had bought the first kind with money that needed the second."
      ],
      "chart": {
       "title": "Banks tightening loans, and unemployment",
@@ -5902,19 +5944,12 @@
         "label": "2023"
        }
       ],
-      "caption": "There are three peaks in orange. After the first, green climbs for a year. In the second they rise together. After the third, green only edges up.",
+      "caption": "There are three peaks in bank tightening. After the first, unemployment climbs for a year. In the second they rise together. After the third, unemployment only edges up.",
       "link": [
        "#banking",
        "Banking"
       ]
      }
-    },
-    {
-     "title": "Is it fixed?",
-     "body": [
-      "Not entirely. The 10-year yield averaged {v:DGS10@2026-11|pct2} in November 2026, against {v:DGS10@2023-02|pct2} just before the run. Bonds bought in 2020 and 2021 are still worth less than they cost. Every year brings them closer to being repaid in full, which is the slow cure.",
-      "The faster part of the problem hasn't gone away. A run used to need a queue on the pavement. Now it needs a group chat."
-     ]
     }
    ],
    "lessons": [
@@ -5934,7 +5969,7 @@
      "cite": "Cipriani, Eisenbach and Kovner (2024), *Tracing Bank Runs in Real Time*, Federal Reserve Bank of New York Staff Report."
     }
    ],
-   "sources": "Federal Reserve (policy rate, balance sheet and loans to banks from the H.4.1 release, senior loan officer survey), US Treasury (yields), BEA (real GDP), BLS (unemployment), testimony of the Fed's Vice Chair for Supervision, 28 March 2023, and the Fed's review of April 2023 (the bank's deposits, bond sale and withdrawals). Monthly averages unless stated. The fall in value of a ten-year bond is worked out here from the standard price formula."
+   "sources": "Federal Reserve (policy rate, balance sheet, senior loan officer survey), US Treasury (yields), testimony of the Fed's Vice Chair for Supervision, March 28, 2023, and the Fed's review of April 2023 (the bank's deposits, bond sale and withdrawals), Jiang and others (2024) on losses at all banks. Monthly averages unless stated. Calculated here: $42 billion that left on March 9 and $100 billion scheduled for March 10, against deposits of about $175 billion at the end of 2022; and the price of a bond with a coupon of 1.32% and 8.4 years to run at a yield of 3.75%. The bank's own bonds were mostly backed by mortgages, whose prices fell by a similar amount."
   },
   {
    "kind": "case",
@@ -7292,34 +7327,34 @@
    "id": "opec-price-war",
    "tab": "oilgas",
    "kicker": "Oil & Gas",
-   "title": "OPEC let the price of oil collapse to stop American shale. Shale came back cheaper.",
-   "dek": "In November 2014 the price of oil was falling and everyone expected the big exporters to cut production, as they had before. They refused. Most people read it as a bet: if low prices drove out the expensive newcomers, the old producers could have their customers back. It took two years, more than a hundred North American producers went bankrupt, and then OPEC gave up first.",
+   "title": "OPEC earned $560 billion less while it waited for shale to stop. Output was back in thirteen months",
+   "dek": "In November 2014 the price of oil was falling and everyone expected the big exporters to cut production. They refused. Most people read it as a bet: if low prices drove out the expensive newcomers, the old producers could have their customers back. The bet can now be priced, though not everyone agrees that it was one.",
    "from": "2013-01",
    "to": "2019-12",
    "stats": [
     {
-     "value": "{pch:DCOILBRENTEU@2014-06..2016-01|spct0}",
-     "label": "world oil price, June 2014 to January 2016"
+     "value": "$564 billion",
+     "label": "how much less OPEC earned from oil exports in 2015 and 2016 than at the rate of 2014 (calculated)"
     },
     {
-     "value": "{pch:EIA_CRUDE_PROD@2015-04..2016-09|spct0}",
+     "value": "−{pch:EIA_CRUDE_PROD@2015-04..2016-09|pct0a}",
      "label": "US crude output, from its peak in April 2015 to its low in September 2016"
     },
     {
-     "value": "{pch:EIA_CRUDE_PROD@2016-09..2018-12|spct0}",
-     "label": "US crude output over the next 27 months"
+     "value": "13 months",
+     "label": "from the low until output was above the old peak"
     },
     {
-     "value": "{v:DCOILBRENTEU@2018-12|usd0}",
-     "label": "a barrel of oil in December 2018, against {v:DCOILBRENTEU@2014-06|usd0} in June 2014"
+     "value": "{v:DCOILBRENTEU@2014-06|usd0} to {v:DCOILBRENTEU@2016-01|usd0}",
+     "label": "world oil price, June 2014 to January 2016"
     }
    ],
    "sections": [
     {
      "title": "The meeting where nothing happened",
      "body": [
-      "OPEC's ministers met in Vienna on 27 November 2014. A barrel that had cost {v:DCOILBRENTEU@2014-06|usd0} in June was selling for less than $80. The usual answer was to pump less. Saudi Arabia, the only member with much room to do it, said no, and the group left its target alone.",
-      "The Saudis had tried the other way. In the early 1980s they cut and cut to hold the price up, from about ten million barrels a day to less than four, and other countries took their customers. This time, the oil minister Ali al-Naimi told a trade journal, it was not in OPEC's interest to cut whatever the price. Whether it went to $20, $40, $50 or $60 was, he said, irrelevant."
+      "OPEC's ministers met in Vienna on November 27, 2014. Oil had lost a third of its price since June. The usual answer was to pump less. Saudi Arabia, the only member with much room to do it, said no.",
+      "The Saudis had tried the other way. In the early 1980s they cut from about ten million barrels a day to less than four, and other countries took their customers. This time their oil minister, Ali al-Naimi, said that it wasn't in OPEC's interest to cut whatever the price."
      ],
      "chart": {
       "title": "The oil price and American output",
@@ -7361,8 +7396,8 @@
     {
      "title": "Waiting for the wells to stop",
      "body": [
-      "The theory was simple. Saudi oil costs a few dollars a barrel to lift. Shale oil cost many times that. At $50 the shale companies would stop drilling, and because a shale well loses much of its flow in the first year, output would soon follow.",
-      "The first half happened. In October 2014 there were 1,609 rigs drilling for oil in America. By the end of April 2016 there were 332. But output went on rising until April 2015, and at its low in September 2016 it was still {v:EIA_CRUDE_PROD@2016-09|mb1} barrels a day, about what it had been in the spring of 2014. The price had fallen by nearly three-quarters at its worst, and output by {pch:EIA_CRUDE_PROD@2015-04..2016-09|pct0a}."
+      "The theory was simple. Shale oil cost far more to produce than Saudi oil, and a shale well loses much of its flow in the first year. At $50 the drilling would stop and output would soon follow.",
+      "The first half happened. In October 2014 there were 1,609 rigs drilling for oil in America, and by April 2016 there were 332. But output went on rising for five months, and at its lowest it was down by {pch:EIA_CRUDE_PROD@2015-04..2016-09|pct0a}, or 1.1 million barrels a day."
      ],
      "chart": {
       "title": "Output follows the price, months behind",
@@ -7388,26 +7423,64 @@
        {
         "at": "2016-02",
         "label": "Price bottoms"
-       },
-       {
-        "at": "2016-09",
-        "label": "Output bottoms"
        }
       ],
-      "caption": "Blue bottoms in February 2016. Output growth is at its worst in the summer and autumn, then swings back. American oil did respond to the price. It bent, and it didn't break.",
+      "caption": "The price bottoms in February 2016. Output growth is at its worst that summer and fall, then swings back. American oil bent, and it didn't break.",
       "link": [
        "#oilgas?s=trade",
        "Oil & Gas: trade"
       ]
-     },
-     "quote": "The plan was to make shale unprofitable. It made shale learn to live on half the money."
+     }
     },
     {
-     "title": "Who paid",
+     "title": "The bill",
      "body": [
-      "Shale companies did suffer. By December 2016 one law firm had counted 114 oil and gas producers in North America that had gone bankrupt since the start of 2015. North Dakota, home of the Bakken field, went from {v:ND_GDP_SHARE@2014-01|pct2} of the American economy in 2014 to {v:ND_GDP_SHARE@2016-01|pct2} in 2016.",
-      "But a bankruptcy doesn't fill in a well. New owners bought the land and the equipment for less and carried on. The companies that lived drilled only their best rock, drilled it faster, and got discounts from suppliers with nothing else to do. A study for the US government put the cost of a typical well in 2015 at 25% to 30% below 2012.",
-      "Saudi Arabia went on paying for an army, a welfare state and a war in Yemen. Its government ran a deficit of about 16% of GDP in 2015 and 17% in 2016. The central bank's foreign assets fell by nearly $200 billion in two years."
+      "OPEC's members earned $753 billion from oil exports in 2014. In 2015 they earned $509 billion and in 2016 $433 billion. Against two more years like 2014 that is $564 billion less (calculated). Saudi Arabia ran a deficit of about 16% of GDP and its foreign assets fell by nearly $200 billion.",
+      "In November 2016 OPEC agreed to cut, and then brought in Russia and ten others. By October 2017 American output was above its old peak. By the end of 2018 it was {v:EIA_CRUDE_PROD@2018-12|mb1} barrels a day."
+     ],
+     "quote": "By October 2017 American output was above its old peak.",
+     "chart": {
+      "kind": "bars",
+      "title": "What OPEC's members earned from oil exports, $ billion",
+      "from": "2014-01",
+      "to": "2016-12",
+      "cats": [
+       "2014",
+       "2015",
+       "2016"
+      ],
+      "series": [
+       {
+        "name": "$ billion",
+        "values": [
+         753,
+         509,
+         433
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num0"
+       }
+      ],
+      "src": "Energy Information Administration estimates, as published in 2016 and 2017",
+      "caption": "The gap between the first bar and the two others adds up to $564 billion.",
+      "link": [
+       "#oilgas?s=markets",
+       "Oil & Gas: markets"
+      ]
+     }
+    },
+    {
+     "title": "Was it a choice?",
+     "body": [
+      "It is easy to call this a blunder, and it may not be fair. The price had begun to fall before the meeting, because the world had too much oil. A cut would have held it up for the shale drillers as well. Two economists who modeled the decision found that refusing made sense at the time.",
+      "On that view most of the $564 billion was lost already, and the question was only who else would lose with them. The opposite view points to what they did two years later, which was to cut after all. If it was right in 2016 it might have been right in 2014, and cheaper."
+     ]
+    },
+    {
+     "title": "Who else paid",
+     "body": [
+      "By the end of 2016 one law firm had counted 114 oil and gas producers in North America that had gone bankrupt. North Dakota went from {v:ND_GDP_SHARE@2014-01|pct2} of the American economy to {v:ND_GDP_SHARE@2016-01|pct2}. But a bankruptcy doesn't fill in a well. New owners bought the land and equipment for less and carried on.",
+      "Those who survived drilled only their best rock, drilled it faster and got discounts from suppliers with nothing else to do. A study for the government put the cost of a typical well in 2015 at 25% to 30% below 2012."
      ],
      "chart": {
       "title": "North Dakota's share of the American economy",
@@ -7424,14 +7497,14 @@
       "notes": [
        {
         "at": "2014-01",
-        "label": "Oil above $100"
+        "label": "2014"
        },
        {
         "at": "2016-01",
-        "label": "Oil near $30"
+        "label": "2016"
        }
       ],
-      "caption": "One figure for each year. The boom nearly doubles the state's weight, and the price war takes back about two-fifths of the gain. After that the line drifts. It hasn't returned to 2014, or to 2005.",
+      "caption": "The boom nearly doubles the state's weight, and the price war takes back about two-fifths of the gain.",
       "link": [
        "#states",
        "States"
@@ -7439,17 +7512,10 @@
      }
     },
     {
-     "title": "Vienna, again",
+     "title": "Training the opponent",
      "body": [
-      "In February 2016 al-Naimi went to Houston and told a hall full of oil executives that producers of expensive barrels must lower their costs, borrow cash or liquidate. He also said that Saudi Arabia had not declared war on shale. They took the first piece of advice.",
-      "On 30 November 2016 OPEC agreed to cut by 1.2 million barrels a day, its first cut in eight years. Ten days later eleven other countries, led by Russia, joined in. That alliance, now called OPEC+, may be the most lasting result of the whole affair: to manage the oil market, OPEC now needed Moscow."
-     ]
-    },
-    {
-     "title": "The ones who weren't at the table",
-     "body": [
-      "With OPEC holding the price up, the shale companies went back to work. By November 2017 American output was {v:EIA_CRUDE_PROD@2017-11|mb1} barrels a day, above anything since 1970. By December 2018 it was {v:EIA_CRUDE_PROD@2018-12|mb1}. Oil cost about half of what it had in June 2014.",
-      "It wasn't free money. Investors who had paid for the growth saw little profit from it, and later made companies hold back. And it would be unfair to say OPEC had an easy alternative. Cutting in 2014 would have held the price up for the shale drillers as well. In September 2026 America produced {v:EIA_CRUDE_PROD@2026-09|mb1} barrels a day."
+      "A price war works when the rival has fixed costs that he can't change. The Saudis had beaten opponents of that kind before. Shale was made up of hundreds of small companies and thousands of short decisions, and two hard years taught them to do the same thing for less.",
+      "So the pressure that was meant to remove the weak ones removed the waste. It is a risk that anyone takes who sets out to starve a competitor. He may die, or he may learn to eat less."
      ]
     }
    ],
@@ -7470,7 +7536,7 @@
      "cite": "Kilian (2017), *The Impact of the Fracking Boom on Arab Oil Producers*, The Energy Journal."
     }
    ],
-   "sources": "EIA (Brent and WTI spot prices, US crude output; well costs from its 2016 study with IHS), Bureau of Economic Analysis (state GDP shares, calculated), Baker Hughes rig counts and OPEC statements as reported at the time, International Monetary Fund (Saudi budget and foreign assets, 2017 review), Haynes and Boone (bankruptcies), al-Naimi's remarks to the Middle East Economic Survey, December 2014, and in Houston, 23 February 2016."
+   "sources": "Energy Information Administration (Brent and WTI spot prices, US crude output; OPEC net oil export revenues, $753 billion for 2014 as published in 2016, and $509 billion for 2015 and $433 billion for 2016 as published in May 2017; well costs from its 2016 study with IHS), Bureau of Economic Analysis (state GDP shares, calculated), Baker Hughes rig counts and OPEC statements as reported at the time, International Monetary Fund (Saudi budget and foreign assets), Haynes and Boone (bankruptcies). Calculated here: twice the revenue of 2014 less that of 2015 and 2016. An earlier estimate for 2015 was lower, $404 billion, which would make the loss larger. The sum isn't the cost of the decision by itself, since prices would have fallen to some extent in any case."
   },
   {
    "kind": "case",
@@ -7836,41 +7902,49 @@
    "id": "ltcm-1998",
    "tab": "markets",
    "kicker": "Markets",
-   "title": "The fund with two Nobel laureates that nearly broke Wall Street",
-   "dek": "In 1998 a hedge fund called Long-Term Capital Management had some of the best minds in finance, about $5 billion of its own and some $125 billion of other people's. It made small, careful bets that prices would return to normal. That summer they went the other way, all at once. Within six weeks its competitors were in a room at the Federal Reserve Bank of New York, buying it so that it wouldn't fall on them.",
+   "title": "The fund with two Nobel laureates lost 44% of its money because what it owned fell by less than 2%",
+   "dek": "In 1998 a hedge fund called Long-Term Capital Management had some of the best minds in finance, about $5 billion of its own and some $125 billion of other people's. It made small, careful bets that prices would return to normal. That summer they went a little the other way. Within six weeks its competitors were in a room at the Federal Reserve Bank of New York, buying it so that it wouldn't fall on them.",
    "from": "1997-06",
    "to": "1999-12",
    "stats": [
     {
-     "value": "{pch:SPX@1998-07..1998-08|spct0}",
-     "label": "S&P 500, end of July to end of August 1998"
+     "value": "About 25 to 1",
+     "label": "borrowed money for each dollar of its own, start of 1998"
     },
     {
-     "value": "{v:BAA10Y@1998-07|pct1} to {v:BAA10Y@1998-10|pct1}",
-     "label": "extra interest paid by middling companies over the Treasury, July to October 1998"
+     "value": "4%",
+     "label": "fall in what it owned that would have wiped it out (calculated)"
     },
     {
-     "value": "{d:FEDFUNDS@1998-08..1998-12|pp1}",
-     "label": "change in the Fed's rate, August to December 1998"
+     "value": "−44%",
+     "label": "its own capital in August 1998"
     },
     {
-     "value": "{pch:SPX@1998-08..1999-12|spct0}",
-     "label": "S&P 500 over the next sixteen months"
+     "value": "{v:BAA10Y@1998-07|num1} to {v:BAA10Y@1998-10|num1} points",
+     "label": "extra yield on middling company bonds, July to October 1998"
     }
    ],
    "sections": [
     {
-     "title": "Picking up pennies with borrowed hands",
+     "title": "Small sure things",
      "body": [
-      "Two American government bonds, one issued today and one issued six months ago, are nearly the same thing. The new one costs a little more because it's easier to trade. In time the gap closes. LTCM bought the cheaper one and sold the dearer one, and did the same with many other pairs all over the world.",
-      "The profit on each trade was tiny, so the fund borrowed. At the start of 1998 it owed about $25 for every dollar of its own. It worked beautifully for years. Two of the partners, Robert Merton and Myron Scholes, shared the Nobel prize in economics in 1997. At the end of that year the fund gave $2.7 billion back to its investors, because it had more money than ideas."
+      "Two American government bonds, one issued today and one six months ago, are nearly the same thing. The new one costs a little more because it's easier to trade. In time the gap closes. LTCM bought the cheaper one and sold the dearer, and did the same with many other pairs all over the world.",
+      "The profit on each trade was tiny, so the fund borrowed. It worked beautifully for years. Two of the partners, Robert Merton and Myron Scholes, shared the Nobel prize in economics in 1997. At the end of that year the fund gave $2.7 billion back to its investors, because it had more money than ideas."
      ]
+    },
+    {
+     "title": "What borrowing does to a small number",
+     "body": [
+      "Suppose that you have $1 of your own and borrow $25. You own $26 of bonds. If they rise by 1%, you make 26 cents, a return of 26%. If they fall by 4%, you have lost more than your dollar.",
+      "In August 1998 the fund lost 44% of its capital. Set that against everything that it owned, and the loss is about 1.6% (calculated). A saver whose bonds slipped by that much in a month might not notice.",
+      "It gets worse by itself. The debt stays the same while the capital shrinks, so 25 to 1 becomes nearly 50 to 1 without anyone borrowing another cent (calculated). The next small loss counts double."
+     ],
+     "quote": "A saver whose bonds slipped by that much in a month might not notice."
     },
     {
      "title": "Russia",
      "body": [
-      "On 17 August 1998 Russia devalued the rouble and stopped paying part of its debt. LTCM had little money in Russia. But investors everywhere wanted out of anything risky and into whatever was safest and easiest to sell. That was the opposite of what the fund owned.",
-      "Every gap it had bet would close opened wider, in Denmark and Japan as well as in America. On Friday 21 August it lost about $550 million in a day. By the end of the month it had lost 44% of its capital. The 10-year Treasury yield fell from {v:DGS10@1998-07|pct2} in July to {v:DGS10@1998-10|pct2} in October as people paid up for safety."
+      "On August 17 Russia devalued the ruble and stopped paying part of its debt. LTCM had little money there. But investors everywhere wanted out of anything risky and into whatever was safest and easiest to sell, which was the opposite of what the fund owned. Every gap that it had bet would close opened wider, in Denmark and Japan as well as in America."
      ],
      "chart": {
       "title": "Shares fall. Lending gets nervous.",
@@ -7895,13 +7969,9 @@
        {
         "at": "1998-08",
         "label": "Russia"
-       },
-       {
-        "at": "1998-10",
-        "label": "Fed cuts"
        }
       ],
-      "caption": "Blue is back at a new high within three months. Orange isn't. At the end of 1999 lenders still ask for more than they did before the summer of 1998.",
+      "caption": "Shares are back at a new high within three months. The extra yield isn't. At the end of 1999 lenders still ask for more than before the summer of 1998.",
       "link": [
        "#markets",
        "Markets"
@@ -7911,16 +7981,8 @@
     {
      "title": "Fourteen firms in a room",
      "body": [
-      "If the fund failed, everyone it traded with would seize what they were owed and sell it on the same morning, into markets where nobody was buying. Many of those firms held the same bets themselves. On 23 September fourteen banks and brokers put in $3.6 billion and took over nearly all of the fund. The New York Fed had called the meeting. It put in no money.",
-      "Bear Stearns, which handled the fund's trades, was asked and said no. Ten years later Bear Stearns ran out of money itself."
-     ],
-     "quote": "The bets were probably right. The fund just couldn't stay in the game long enough to be paid."
-    },
-    {
-     "title": "Three cuts and a party",
-     "body": [
-      "The Fed cut its rate by a quarter point on 29 September. On 15 October it cut again without waiting for a meeting, which it hadn't done since 1994, and then once more in November. The S&P 500 finished 1998 {pch:SPX@1997-12..1998-12|pct0} higher than it began. Unemployment never rose above {max:UNRATE@1998-08..1999-06|pct1}.",
-      "Some people think that was the real cost. Investors saw that when things went wrong the Fed would step in. Shares rose another {pch:SPX@1998-12..1999-12|pct0} in 1999, and the internet bubble had one more year to grow. Others answer that nobody knew in October 1998 how it would end, and that a quarter point here and there doesn't make a bubble."
+      "If the fund failed, everyone it traded with would seize what they were owed and sell it on the same morning. Many of them held the same bets. On September 23 fourteen banks and brokers put in $3.6 billion and took over nearly all of it. The New York Fed had called the meeting and put in no money. Bear Stearns was asked and said no. Ten years later Bear Stearns ran out of money itself.",
+      "The Fed then cut its rate three times in seven weeks. Some people think that this was the real cost, since investors learned that it would step in, and the internet boom had another year to grow. Others answer that nobody knew in October 1998 how it would end."
      ],
      "chart": {
       "title": "The Fed's rate and the 10-year yield",
@@ -7950,7 +8012,7 @@
         "label": "Fed raises"
        }
       ],
-      "caption": "Blue drops below orange in the panic: people accept less for ten years than for one night. By the summer of 1999 the scare is over, and the Fed starts to take the cuts back.",
+      "caption": "The ten-year yield drops below the Fed's rate in the panic. By the summer of 1999 the scare is over, and the Fed starts to take the cuts back.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
@@ -7960,8 +8022,8 @@
     {
      "title": "The rehearsal",
      "body": [
-      "The investors in the rescue got their money back, and the fund was closed in early 2000. It looked like a success. A government report in April 1999 said that the main lesson was about too much borrowing, by banks as well as by hedge funds. Not much changed.",
-      "Ten years later the big investment banks owed about as much for each dollar of their own as LTCM had, on bets that were far bigger. In December 2008 the same gap between company bonds and Treasuries reached {max:BAA10Y@2008-06..2009-06|pct1}. In 1998 it had peaked at {max:BAA10Y@1998-06..1998-12|pct1}."
+      "The investors in the rescue got their money back. A government report in 1999 said that the main lesson was about too much borrowing, by banks as well as hedge funds. Little changed. Some said that rules would drive the business elsewhere, others that the lenders had learned to watch each other.",
+      "Ten years later the big investment banks owed about as much for each dollar of their own as LTCM had, on far bigger bets. In December 2008 the same gap reached {v:BAA10Y@2008-12|num1} points."
      ],
      "chart": {
       "title": "A tremor, and the earthquake",
@@ -7982,7 +8044,7 @@
        },
        {
         "at": "2008-12",
-        "label": "Lehman's aftermath"
+        "label": "2008"
        }
       ],
       "caption": "What felt like the end of the world in 1998 is a step on this chart. The peak ten years later is more than twice as high.",
@@ -7991,6 +8053,13 @@
        "Markets"
       ]
      }
+    },
+    {
+     "title": "Right in the end",
+     "body": [
+      "Most of the gaps that LTCM had bet on did close, some of them within a year. The fund had been right about nearly everything except how long it could wait.",
+      "People ask how such clever men could be so wrong, and it is the wrong question. With borrowed money it isn't enough to be right about where a price will end up. You have to be right about every place that it might visit on the way."
+     ]
     }
    ],
    "lessons": [
@@ -8010,7 +8079,7 @@
      "cite": "MacKenzie (2003), *Long-Term Capital Management and the Sociology of Arbitrage*, Economy and Society."
     }
    ],
-   "sources": "Federal Reserve (policy rate; statements of 1998), US Treasury (10-year yield), Moody's (yields on Baa company bonds, less the Treasury), S&P Dow Jones Indices (month-end closes), Bureau of Labor Statistics (unemployment), Federal Reserve History and the Congressional Research Service on the rescue, President's Working Group on Financial Markets (April 1999), press reports of the fund's losses. Accounts differ slightly on the size of the fund and of the rescue."
+   "sources": "Federal Reserve (policy rate), US Treasury (10-year yield), Moody's (yields on Baa company bonds, less the Treasury), S&P 500 at month-end, Federal Reserve History and the Congressional Research Service on the rescue, President's Working Group on Financial Markets (April 1999), press reports of the fund's losses. Accounts differ on the size of the fund, from $4 billion to $5 billion, and of its borrowing, from about 25 to about 30 times. Calculated here: 44% of $4.7 billion divided by $130 billion of assets, and the ratio of $125 billion to the capital that was left. The sums use the balance sheet only. The fund also held contracts on a far larger scale, so its true exposure was greater."
   },
   {
    "kind": "case",
@@ -8342,8 +8411,8 @@
    "id": "credit-crunch-1990",
    "tab": "banking",
    "kicker": "Banking",
-   "title": "The Fed cut rates by five points, and the banks still wouldn't lend",
-   "dek": "In the 1980s American banks had lent on every half-empty office block in the country. In 1990 the bills came in. Over the next two and a half years the Federal Reserve made money cheaper and cheaper, from 8% to 3%, and lending to companies shrank. A central bank can lead a bank to water. A bank that has just swallowed a skyscraper isn't thirsty.",
+   "title": "After 1990 America's banks lent $286 billion more to the government and $58 billion less to business",
+   "dek": "Between the summer of 1990 and the end of 1992 the Federal Reserve cut its rate by five points, and lending to companies shrank. It became known as the credit crunch, a time when banks wouldn't lend. They were lending a great deal. They had found a borrower who gave no trouble, and in a roundabout way that is what the Fed's cuts were for.",
    "from": "1990-01",
    "to": "1995-12",
    "stats": [
@@ -8352,31 +8421,30 @@
      "label": "change in the Fed's rate, July 1990 to December 1992"
     },
     {
-     "value": "{v:DRTSCILM@1990-04|num0}%",
-     "label": "net share of banks making business loans harder to get, spring 1990"
+     "value": "+$286 billion",
+     "label": "banks' holdings of Treasury and agency bonds, June 1990 to December 1993 (calculated)"
     },
     {
-     "value": "{v:BCNSDODNS:yoy@1991-10|spct1}",
-     "label": "change in what companies owed, over the year to the end of 1991"
+     "value": "−$58 billion",
+     "label": "their loans to businesses over the same time (calculated)"
     },
     {
-     "value": "{max:UNRATE@1990-07..1993-12|pct1}",
-     "label": "unemployment in {maxd:UNRATE@1990-07..1993-12}, more than a year after the recession ended"
+     "value": "0.2 to 3.9 points",
+     "label": "gap between the 10-year yield and the Fed's rate, June 1990 and December 1992 (calculated)"
     }
    ],
    "sections": [
     {
      "title": "Offices nobody needed",
      "body": [
-      "For most of the 1980s it was hard to lose money on property, so nobody worried about losing it. Tax rules rewarded building whether or not there was a tenant. Savings and loans, small lenders that had been set up to finance family homes, were let loose on shopping centres and desert land.",
-      "More than a thousand of them failed between 1986 and 1995, about a third of the total. Cleaning up cost taxpayers as much as $124 billion. Then it was the turn of the ordinary banks. On 6 January 1991 the government seized the Bank of New England, which had $22 billion of assets. In the Northeast 16 banks failed in 1990 and 52 in 1991."
+      "For most of the 1980s it was hard to lose money on property, so nobody worried about losing it. Savings and loans, small lenders set up to finance homes, were let loose on shopping centers and desert land. More than a thousand of them failed, and cleaning up cost taxpayers as much as $124 billion.",
+      "Then it was the ordinary banks' turn. In January 1991 the government seized the Bank of New England. In the Northeast 16 banks failed in 1990 and 52 in 1991."
      ]
     },
     {
      "title": "The door closes",
      "body": [
-      "The Fed asks bank loan officers every three months whether they are making it harder to borrow. When it began asking in this form, in the spring of 1990, a net {v:DRTSCILM@1990-04|num0}% said yes. A year later it was still {v:DRTSCILM@1991-04|num0}%. Each quarter's answer comes on top of the last, so the door kept closing.",
-      "Banks had reasons. They had lost capital, and new international rules said they had to hold more of it by the end of 1992. The quickest way to look stronger is to lend less. Examiners who had been blamed for sleeping through the 1980s were now wide awake. And in 1991 the fund that insures deposits ran out of money: on paper it ended the year almost $7 billion below zero."
+      "In the spring of 1990 a net {v:DRTSCILM@1990-04|pct0} of loan officers told the Fed that they were making business loans harder to get. They had lost capital, and new international rules said that they must hold more of it by the end of 1992. Examiners who had been blamed for sleeping through the 1980s were wide awake."
      ],
      "chart": {
       "title": "Cheaper money, tighter banks",
@@ -8400,14 +8468,14 @@
       "notes": [
        {
         "at": "1990-07",
-        "label": "Recession starts"
+        "label": "1990"
        },
        {
         "at": "1992-09",
-        "label": "Rate reaches 3%"
+        "label": "1992"
        }
       ],
-      "caption": "Blue goes down almost without a break. Orange stays above zero for two years, which means that more banks were tightening than easing in every quarter. They begin to ease in earnest only in 1993.",
+      "caption": "The Fed's rate goes down almost without a break. More banks tighten than ease in every quarter for two years.",
       "link": [
        "#banking",
        "Banking"
@@ -8415,10 +8483,60 @@
      }
     },
     {
-     "title": "Everybody stops borrowing",
+     "title": "Where the money went",
      "body": [
-      "Companies owed {pch:BCNSDODNS@1990-10..1991-10|pct1a} less at the end of 1991 than a year before. In a growing economy that almost never happens. It didn't happen again until after 2008. What families owed on cards, cars and other loans was no higher in the middle of 1992 than at the end of 1990.",
-      "Not all of this was the banks' doing. Firms that had loaded up on debt in the takeover boom wanted to pay it down. Families were worried about work. When lending falls, it's hard to tell a bank that won't lend from a customer who won't borrow, and there was plenty of both."
+      "The new rules measured capital against risk. A loan to a company needed the full amount. A Treasury bond needed none.",
+      "At the same time the Fed's cuts made Treasuries more and more profitable to hold. In June 1990 a ten-year bond paid only 0.2 points more than overnight money. By December 1992 it paid 3.9 points more. A banker could take deposits at about 3%, buy a government bond at almost 7% and go home early.",
+      "So they did. From June 1990 to the end of 1993 banks' holdings of Treasury and agency bonds went from $444 billion to $730 billion. Business loans went from $641 billion to $584 billion (calculated)."
+     ],
+     "quote": "A loan to a company needed the full amount. A Treasury bond needed none.",
+     "chart": {
+      "kind": "bars",
+      "title": "What banks held, $ billion",
+      "from": "1990-06",
+      "to": "1993-12",
+      "cats": [
+       "June 1990",
+       "December 1991",
+       "December 1992",
+       "December 1993"
+      ],
+      "series": [
+       {
+        "name": "Treasury and agency bonds",
+        "values": [
+         444,
+         563,
+         666,
+         730
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num0"
+       },
+       {
+        "name": "Loans to businesses",
+        "values": [
+         641,
+         618,
+         596,
+         584
+        ],
+        "color": "var(--color-accent)",
+        "fmt": "num0"
+       }
+      ],
+      "src": "Federal Reserve, all commercial banks",
+      "caption": "By the end of 1992 banks had lent more to the government than to business.",
+      "link": [
+       "#rates?s=history",
+       "Rates: policy, spreads and credit"
+      ]
+     }
+    },
+    {
+     "title": "Wouldn't lend, or wouldn't borrow?",
+     "body": [
+      "Not all of it was the banks' choice. Companies that had loaded up on debt in the takeover boom wanted to pay it down, and families were worried about work. Two economists who studied it at the time, one of them Ben Bernanke, thought that weak banks had hurt some borrowers and doubted that this explained most of the slump."
      ],
      "chart": {
       "title": "Borrowing stalls",
@@ -8450,26 +8568,18 @@
         "label": "Jobs recover"
        }
       ],
-      "caption": "Both lines are below zero for much of 1991 and 1992, when the recession was already over. Then both take off. By 1995 families are borrowing faster than in any year since.",
+      "caption": "What companies and families owe shrinks for much of 1991 and 1992, when the recession was already over. Then both take off.",
       "link": [
        "#economy?s=consumer",
        "Economy: consumer"
       ]
-     },
-     "quote": "A cheap loan is no help to someone who can't get one."
+     }
     },
     {
-     "title": "A slow recovery, and an election",
+     "title": "A cure or a gift?",
      "body": [
-      "The recession itself was short, from July 1990 to March 1991. Few people noticed it had ended. Unemployment went on rising for more than a year, to {max:UNRATE@1990-07..1993-12|pct1} in {maxd:UNRATE@1990-07..1993-12}. The number of jobs didn't pass its old peak until February 1993.",
-      "In March 1991, just after the Gulf War, President Bush had some of the highest approval ratings ever measured. In November 1992 he lost to a candidate whose campaign office had a sign on the wall that said, among other things, “the economy, stupid”."
-     ]
-    },
-    {
-     "title": "How the banks got well",
-     "body": [
-      "The cure was dull and it worked. By late 1992 a bank could take in deposits at about 3%, buy a 10-year Treasury that paid {v:DGS10@1992-12|pct1}, and keep the difference. It needed no borrowers and no courage. Profits came back, then capital, then the appetite for risk.",
-      "By 1994 the loan officers were easing and companies were borrowing {v:BCNSDODNS:yoy@1994-10|pct1} more than a year before. The Fed learned something too. After 2008, when it met the same problem on a much larger scale, the government put capital into the banks within weeks."
+      "The profits from the gap rebuilt the banks' capital, and by 1994 they were eager to lend again. It cost the budget nothing that anyone had to vote for. Some admire it as a quiet rescue that needed no bailout.",
+      "Others say that savers paid, through low interest on their deposits, and small firms paid by going without loans for three years, and that it would have been quicker and more honest to put money into the banks. Unemployment reached {max:UNRATE@1991-01..1993-12|pct1} in {maxd:UNRATE@1991-01..1993-12}, more than a year after the recession ended. After 2008 the government did put in capital, within weeks, and was attacked for that."
      ],
      "chart": {
       "title": "The gap that healed the banks",
@@ -8499,12 +8609,19 @@
         "label": "Fed raises"
        }
       ],
-      "caption": "In 1990 the two lines are almost together and there is nothing to be earned between them. By 1992 the gap is more than three points. It closes again once the Fed starts to raise.",
+      "caption": "In 1990 the two lines are almost together. By 1992 the gap is close to four points. It closes again once the Fed starts to raise.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
       ]
      }
+    },
+    {
+     "title": "What a lower rate does",
+     "body": [
+      "It is usually explained as making loans cheaper, so that people borrow more. In 1991 it did something else first. It made lenders healthy, and they got healthy by not lending to anyone who might fail.",
+      "Policies often work, when they do, by a route that nobody would have put in the speech. This one took three years. A person who was refused a loan in 1991 was told that money was getting cheaper all the time, and it was, for somebody."
+     ]
     }
    ],
    "lessons": [
@@ -8524,7 +8641,7 @@
      "cite": "Berger and Udell (1994), *Did Risk-Based Capital Allocate Bank Credit and Cause a “Credit Crunch” in the United States?*, Journal of Money, Credit and Banking."
     }
    ],
-   "sources": "Federal Reserve (policy rate, survey of loan officers, company debt, consumer credit), US Treasury (10-year yield), Bureau of Labor Statistics (jobs, unemployment), Federal Deposit Insurance Corporation (bank failures and the insurance fund), Federal Reserve History (savings and loans). Company debt is bonds and loans of non-financial corporations. The survey figure is the share of banks tightening minus the share easing."
+   "sources": "Federal Reserve (policy rate; survey of loan officers; company debt and consumer credit; bank holdings of Treasury and agency securities, series USGSEC, and commercial and industrial loans, series BUSLOANS, which are not on the line charts), US Treasury (10-year yield), Bureau of Labor Statistics (unemployment), Federal Deposit Insurance Corporation (bank failures), Federal Reserve History (savings and loans). Calculated here: the changes in the two holdings, and the 10-year yield less the federal funds rate, in monthly averages. Agency bonds needed a little capital under the rules, and Treasuries none. Banks also cut lending on commercial property, which is not in the business loans."
   },
   {
    "kind": "case",
@@ -9107,34 +9224,34 @@
    "id": "lng-backwards",
    "tab": "oilgas",
    "kicker": "Oil & Gas",
-   "title": "They built a terminal to import gas. Then they had to turn it round.",
-   "dek": "In 2008 a company opened one of the world's biggest terminals for bringing foreign gas into America. It was the obvious thing to build, because the country was running out. Within months it was plain that the country was not running out at all. Eight years and many billions of dollars later the same dock sent its first cargo the other way.",
+   "title": "America now ships abroad a seventh of its gas. At home it costs less than before exports began",
+   "dek": "In 2008 a company opened one of the world's biggest terminals for bringing foreign gas into America. Within months it was plain that the country had plenty of its own. Eight years later the same dock sent its first cargo the other way. Many people warned that exports would make gas dear at home. That can be checked now.",
    "from": "2003-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:DHHNGSP@2008-06|usd2}",
-     "label": "price of natural gas in June 2008, the summer the import terminal was new"
+     "value": "14%",
+     "label": "of US gas output exported as liquid, 2026 (calculated)"
     },
     {
-     "value": "{v:DHHNGSP@2016-03|usd2}",
-     "label": "price in March 2016, the month after the first export"
+     "value": "61%",
+     "label": "of the extra gas produced since 2015 that wasn't exported by ship (calculated)"
     },
     {
-     "value": "{pch:EIA_GAS_PROD@2005-01..2016-02|spct0}",
-     "label": "US gas output, January 2005 to February 2016"
+     "value": "$3.70 and $3.40",
+     "label": "average price in 2015 and in 2026, in the money of 2026 (calculated)"
     },
     {
-     "value": "{pch:EIA_GAS_PROD@2016-02..2026-09|spct0}",
-     "label": "and from then to September 2026"
+     "value": "{max:DHHNGSP@2022-01..2022-12|usd2}",
+     "label": "average for {maxd:DHHNGSP@2022-01..2022-12}, the highest month since 2008"
     }
    ],
    "sections": [
     {
      "title": "Everybody knew",
      "body": [
-      "In the early 2000s American gas fields were tiring. Output had been stuck at about {v:EIA_GAS_PROD@2003-01|num0} billion cubic feet a day for years, however many wells were drilled, and the price kept rising. The experts, the government and the companies agreed on the answer: buy it from abroad, as Japan did.",
-      "Gas is awkward to ship. It has to be cooled to about −160 °C, when it turns into a liquid and takes up a six-hundredth of the space. It travels in floating flasks and is warmed up at the other end. Dozens of terminals to receive it were planned along the coasts. The one at Sabine Pass, in Louisiana, opened in 2008."
+      "In the early 2000s American gas fields were tiring. Output had been stuck for years, however many wells were drilled, and the price kept rising. The experts, the government and the companies agreed on the answer: buy it from abroad, as Japan did.",
+      "Gas has to be cooled to about −260 °F, when it turns into a liquid and takes up a six-hundredth of the space. Dozens of terminals to receive it were planned. The one at Sabine Pass, in Louisiana, opened in 2008."
      ],
      "chart": {
       "title": "The price that made imports look wise",
@@ -9151,14 +9268,10 @@
       "notes": [
        {
         "at": "2008-04",
-        "label": "Import terminal opens"
-       },
-       {
-        "at": "2016-02",
-        "label": "First export"
+        "label": "Terminal opens"
        }
       ],
-      "caption": "The terminal opened close to the top. A year later the price had fallen by about two-thirds, and it never came back. Nobody would ship gas across an ocean to sell it for that.",
+      "caption": "The terminal opened close to the top. A year later the price had fallen by about two-thirds. Nobody would ship gas across an ocean to sell it for that.",
       "link": [
        "#energy",
        "Energy: oil and gas prices"
@@ -9166,11 +9279,19 @@
      }
     },
     {
-     "title": "Meanwhile, in Pennsylvania",
+     "title": "The dock turns round",
      "body": [
-      "Drillers had worked out how to get gas from shale, a rock so tight that it had been thought worthless. Output began to climb in 2006, slowly and then very fast. By February 2016 it was {v:EIA_GAS_PROD@2016-02|num0} billion cubic feet a day.",
-      "So America had the cheapest gas in the rich world, and Sabine Pass had tanks, a dock, a deep channel and nothing to do. Its owner, Cheniere Energy, was close to ruin. It proposed to add the one thing the site lacked: a machine to turn gas into liquid. That is much the most expensive part. Many people thought it was mad twice."
+      "Drillers had worked out how to get gas from shale. So America had the cheapest gas in the rich world, and Sabine Pass had tanks, a dock, a deep channel and nothing to do. Its owner, Cheniere Energy, was close to ruin. It proposed to add a plant to turn gas into liquid, which is much the most expensive part.",
+      "On February 24, 2016 a tanker left Sabine Pass for Brazil. In September 2026 the country was sending out {v:EIA_LNG_EXP@2026-09|num1} billion cubic feet a day, more than any other."
+     ]
+    },
+    {
+     "title": "Did it make gas dear?",
+     "body": [
+      "The fear was reasonable. A buyer in Tokyo or Berlin pays several times the American price, and every cargo that leaves isn't sold at home. Factories that use gas argued against the export permits.",
+      "Look at the amounts. Between 2015 and 2026 output grew by 45 billion cubic feet a day. Exports by ship took 17 of them. The other 28, or 61%, stayed on the continent. Allowing for inflation the average price went from $3.70 to $3.40 (calculated)."
      ],
+     "quote": "Between 2015 and 2026 output grew by 45 billion cubic feet a day. Exports by ship took 17 of them.",
      "chart": {
       "title": "How much gas America produces",
       "from": "2000-01",
@@ -9186,11 +9307,11 @@
       "notes": [
        {
         "at": "2008-04",
-        "label": "Import terminal opens"
+        "label": "2008"
        },
        {
         "at": "2016-02",
-        "label": "First export"
+        "label": "2016"
        }
       ],
       "caption": "Flat for six years, and then more than doubled. The sharp dips are hurricanes in 2005 and 2008 and the Texas freeze of 2021.",
@@ -9198,21 +9319,13 @@
        "#oilgas?s=markets",
        "Oil & Gas: markets"
       ]
-     },
-     "quote": "They were wrong about the gas and right about the harbour."
+     }
     },
     {
-     "title": "The first ship out",
+     "title": "The other way to read it",
      "body": [
-      "On 24 February 2016 a tanker called the Asia Vision left Sabine Pass for Brazil with 3.3 billion cubic feet of gas. Apart from a small plant in Alaska, America had hardly exported any by sea before. In 2025 it exported 15.1 billion cubic feet every day, 26% of all the liquefied gas traded in the world and more than any other country.",
-      "In 2022 those ships turned out to matter. Russia cut off most of the gas it sent to Europe by pipe. Europe would pay almost anything, and 69% of America's cargoes went there, against 34% the year before."
-     ]
-    },
-    {
-     "title": "Whose gas is it?",
-     "body": [
-      "Not everyone was pleased. Factories and households had got used to cheap gas, and every cargo that leaves is one that isn't sold at home. In August 2022 the American price averaged {v:DHHNGSP@2022-08|usd2}, the highest month since 2008.",
-      "It didn't last. Drillers answered with more gas, and by {mind:DHHNGSP@2023-01..2024-12} the price was {min:DHHNGSP@2023-01..2024-12|usd2}. So far output has grown faster than the ships can take it away. But an American winter is no longer the only thing that moves the American price."
+      "That doesn't prove that exports cost nothing. Without them the price might have fallen further, and studies for the government have found that more exports mean somewhat higher prices at home. Then again, much of the extra gas was drilled because there was somebody to sell it to.",
+      "Prices also jump more. In 2022 Russia cut off most of the gas that it sent to Europe by pipe, and Europe would pay almost anything. The American price reached {max:DHHNGSP@2022-01..2022-12|usd2} that August. By {mind:DHHNGSP@2024-01..2024-12} it was {min:DHHNGSP@2024-01..2024-12|usd2}."
      ],
      "chart": {
       "title": "The price since exports began",
@@ -9244,10 +9357,17 @@
      }
     },
     {
-     "title": "The lesson that isn't one",
+     "title": "Who wants what",
      "body": [
-      "It would be easy to laugh at the people who built import terminals. But they read the evidence correctly. So did nearly everyone else. What saved Cheniere wasn't foresight. It had a permit, a dock and pipes in the right place, and those are useful whichever way the gas is flowing.",
-      "Now the bet is the other way round. Tens of billions of dollars are going into export plants, here and in Qatar, on the assumption that the world will want this much gas for decades. Everybody knows it will."
+      "Producers want more export plants, and so do allies in Europe who would rather not depend on Russia. Some manufacturers and consumer groups want fewer, to keep energy cheap. Some environmental groups oppose them because they extend the use of a fossil fuel. Others point to the coal that the gas replaces.",
+      "All of them can find support in the last ten years. More plants are being built, here and in Qatar, and if they take gas faster than drillers find it the next ten may look different."
+     ]
+    },
+    {
+     "title": "What everybody knows",
+     "body": [
+      "It would be easy to laugh at the people who built import terminals. They read the evidence correctly, and so did nearly everyone else. What saved Cheniere wasn't foresight. It had a permit, a dock and pipes in the right place, and those are useful whichever way the gas is flowing.",
+      "Tens of billions of dollars are now going into the opposite bet. It rests on the assumption that the world will want this much American gas for decades. The evidence for that is good. It was good the last time."
      ]
     }
    ],
@@ -9268,7 +9388,7 @@
      "cite": "Joskow (2013), *Natural Gas: From Shortages to Abundance in the United States*, American Economic Review: Papers and Proceedings."
     }
    ],
-   "sources": "EIA (Henry Hub spot price, marketed gas output, exports of liquefied gas in 2022 and 2025), Cheniere Energy (history of Sabine Pass). Prices are monthly averages."
+   "sources": "Energy Information Administration (Henry Hub spot price, marketed gas output, exports of liquefied gas), Cheniere Energy (history of Sabine Pass), Bureau of Labor Statistics (consumer prices). Prices are monthly averages. Calculated here: yearly averages of output, 78.8 billion cubic feet a day in 2015 and 123.5 in January to September 2026, and of exports by ship, 0.1 and 17.3; and the average Henry Hub price of each year, that of 2015 ($2.63) raised by consumer prices to 2026. Some of the gas that wasn't shipped went by pipe to Mexico, and export plants burn some of what they receive. The price at the wellhead isn't what households pay, which includes the cost of delivery."
   },
   {
    "kind": "case",
@@ -9822,34 +9942,34 @@
    "id": "death-of-equities",
    "tab": "markets",
    "kicker": "Markets",
-   "title": "The magazine that buried the stock market, and was nearly right",
-   "dek": "In August 1979 BusinessWeek put a headline on its cover: “The Death of Equities”. It is now the most famous wrong call in financial journalism, and people who enjoy laughing at journalists bring it up every year. They leave out two things. The magazine was describing something real, and it went on being right for three more years.",
+   "title": "The ten years after “The Death of Equities” were better for shares than four decades out of five",
+   "dek": "In August 1979 BusinessWeek put a headline on its cover: “The Death of Equities”. It is the most famous wrong call in financial journalism, and people bring it up every year. They leave out that it went on being right for three more years. They also leave out how wrong it was after that.",
    "from": "1957-01",
    "to": "2000-12",
    "stats": [
     {
-     "value": "{pch:REAL_STOCKS@1968-10..1982-07|spct0}",
+     "value": "−60%",
      "label": "US share prices after inflation, end of 1968 to summer 1982, before dividends"
     },
     {
-     "value": "{pch:REAL_STOCKS@1979-07..1982-07|spct0}",
-     "label": "and in the three years after the cover"
+     "value": "−18%",
+     "label": "in the three years after the cover (calculated)"
     },
     {
-     "value": "{v:HH_EQ_SHARE@1968-10|pct0} to {v:HH_EQ_SHARE@1982-04|pct0}",
-     "label": "stocks as a share of what households hold in financial assets, end of 1968 and spring 1982"
+     "value": "+86%",
+     "label": "in the ten years after it, or 6.4% a year (calculated)"
     },
     {
-     "value": "{pch:REAL_STOCKS@1982-07..2000-01|spct0}",
-     "label": "share prices after inflation from summer 1982 to the start of 2000"
+     "value": "79%",
+     "label": "of ten-year periods starting since 1957 that did worse (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "A thousand, again",
+     "title": "What the magazine saw",
      "body": [
-      "The Dow Jones average first touched 1,000 in January 1966. It closed above that for the first time in November 1972, and rose above it to stay only at the end of 1982. A child who was born at the first attempt could have been in high school before it held.",
-      "Even that flatters it, because the dollars were shrinking. After inflation, American share prices fell {pch:REAL_STOCKS@1968-10..1982-07|pct0a} between the end of 1968 and the summer of 1982. It didn't happen in one great crash. It went in stages over fourteen years, the worst of them in 1973 and 1974, and each recovery stopped short."
+      "The Dow Jones average first touched 1,000 in January 1966, and rose above it to stay only at the end of 1982. The dollars were shrinking meanwhile. After inflation share prices fell by 60% between the end of 1968 and the summer of 1982, in stages, and each recovery stopped short.",
+      "The full headline was “How Inflation Is Destroying the Stock Market”. At least 7 million people had given up on shares since 1970, it reported. Households had kept {v:HH_EQ_SHARE@1968-10|pct0} of their financial assets in them at the end of 1968 and kept {v:HH_EQ_SHARE@1979-07|pct0} now. The magazine called it a near-permanent condition."
      ],
      "chart": {
       "title": "Share prices after inflation",
@@ -9871,10 +9991,6 @@
        {
         "at": "1979-07",
         "label": "The cover"
-       },
-       {
-        "at": "1982-07",
-        "label": "Low"
        }
       ],
       "caption": "The cover comes near the bottom, and the line still goes lower. Dividends aren't included. They were generous in those years and made the real loss smaller than this.",
@@ -9885,53 +10001,57 @@
      }
     },
     {
-     "title": "What the magazine said",
+     "title": "Shares were supposed to like inflation",
      "body": [
-      "The full headline was “How Inflation Is Destroying the Stock Market”. At least 7 million people had given up on shares since 1970, it reported. They were putting money into things you could touch, or into the new money market funds, which paid high rates and never went down. The old habit of building a retirement on solid shares had gone. The magazine called it a near-permanent condition.",
-      "Households agreed. Shares were {v:HH_EQ_SHARE@1968-10|pct0} of their financial assets at the end of 1968 and {v:HH_EQ_SHARE@1979-07|pct0} when the cover appeared."
+      "A share is a piece of a real business. If prices double, so do sales, and in the end profits. Textbooks called shares a hedge against inflation. Houses worked that way. Shares did the opposite.",
+      "In the same year two economists, Franco Modigliani and Richard Cohn, suggested that investors were simply making a mistake. They were marking down future profits for inflation and forgetting that inflation would raise them. If so, shares were absurdly cheap. Almost nobody acted on it, and economists still argue about whether they were right."
+     ]
+    },
+    {
+     "title": "Buy on the cover",
+     "body": [
+      "Suppose that someone had read the article, disagreed, and bought. After three years they had lost another 18% of their buying power, before dividends. After five they were 8% up. After ten they had made 86% (calculated).",
+      "Is that good? There are 239 quarters since 1957 for which the next ten years are known. Rank them, and the quarter of the cover comes out ahead of 79%. The best time to buy was three years later. The day of the cover was still better than most days in seventy years."
      ],
+     "quote": "The day of the cover was still better than most days in seventy years.",
      "chart": {
-      "title": "How much of their savings Americans kept in shares",
-      "from": "1957-01",
-      "to": "2000-12",
+      "kind": "bars",
+      "title": "Share prices after inflation, % a year over the next ten years",
+      "from": "1968-10",
+      "to": "2010-01",
+      "cats": [
+       "End of 1968",
+       "The cover, 1979",
+       "Summer of 1982",
+       "Start of 2000",
+       "Typical quarter"
+      ],
       "series": [
        {
-        "id": "HH_EQ_SHARE",
-        "name": "Stocks as a share of household financial assets",
-        "fmt": "pct0",
-        "color": "var(--color-accent)"
+        "name": "% a year, before dividends",
+        "values": [
+         -7.1,
+         6.4,
+         9.3,
+         -1.5,
+         3.2
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num1"
        }
       ],
-      "notes": [
-       {
-        "at": "1968-10",
-        "label": "Peak"
-       },
-       {
-        "at": "1982-04",
-        "label": "Low"
-       }
-      ],
-      "caption": "Much of the fall is just falling prices, since a share that halves becomes a smaller part of what you own. But not many people were buying more.",
+      "src": "OECD share price index and Bureau of Labor Statistics (calculated)",
+      "caption": "The two worst starting points here were times when nearly everybody was confident.",
       "link": [
-       "#markets?s=longrun",
-       "Global markets: long-run stock returns"
+       "#markets?s=equities",
+       "Global markets: equities"
       ]
      }
     },
     {
-     "title": "Inflation was supposed to be good for shares",
+     "title": "Good evidence, wrong conclusion",
      "body": [
-      "In theory it should have been. A share is a piece of a real business. If prices double, so do sales, and in the end profits. Textbooks called shares a hedge against inflation. A house worked that way: prices of homes rose {pch:REAL_HOMES@1970-01..1979-07|pct0} more than other prices between the start of 1970 and the summer of 1979.",
-      "Shares did the opposite, and economists have argued about it ever since. In the same year as the cover, Franco Modigliani and Richard Cohn suggested that investors were simply making a mistake. They were marking down future profits for inflation and forgetting that inflation would raise those profits. If so, shares were absurdly cheap. Almost nobody acted on it."
-     ],
-     "quote": "Everyone who had read the evidence was out of the market. That was the evidence."
-    },
-    {
-     "title": "Then it rose from the dead",
-     "body": [
-      "In August 1982, with inflation falling and the Federal Reserve letting go of the brake, shares began to climb. After inflation they more than doubled in five years, and by early 2000 they were more than five times as high as at the bottom. The worst ten years in our figures end in the summer of 1982, at {v:STOCKS_10Y@1982-07|pct1} a year. The ten that started then brought {v:STOCKS_10Y@1992-07|pct1} a year.",
-      "Even so, prices after inflation didn't pass their level of 1968 until the beginning of 1993. Somebody who bought at the top at forty was sixty-four. Dividends would have got them home sooner. That is still a long time to be told to be patient."
+      "The article had the facts and explained them sensibly. Its mistake was to look at a long and miserable trend and conclude that the trend was a law. By then nearly everyone who was going to sell had sold, and it takes sellers to push a price down."
      ],
      "chart": {
       "title": "What ten years of patience paid",
@@ -9949,10 +10069,6 @@
        {
         "at": "1979-07",
         "label": "The cover"
-       },
-       {
-        "at": "1982-07",
-        "label": "Worst"
        }
       ],
       "caption": "Each point looks back over ten years. In 1979 the last ten years looked terrible, and that was all that anybody could see.",
@@ -9963,10 +10079,17 @@
      }
     },
     {
-     "title": "How to be wrong with good evidence",
+     "title": "Is gloom a signal, then?",
      "body": [
-      "The article had the facts. It explained them sensibly. Its mistake was to look at a long and miserable trend and conclude that the trend was a law. By then almost everyone who was going to sell had sold.",
-      "It is tempting to turn that into a rule, and to buy whatever a magazine buries. But anyone who bought on that cover lost another {pch:REAL_STOCKS@1979-07..1982-07|pct0a} of their buying power, before dividends, in three years. Some things on magazine covers really are dead."
+      "Some investors have made it a rule to buy whatever a magazine buries. One case doesn't support a rule. Japanese shares were buried many times after 1990 and stayed down for a generation. Plenty of things on covers really are dead.",
+      "What the record does support is weaker. Over a decade, shares have tended to do better from a low price than from a high one. It says nothing about next year, and the reader of 1979 had to wait for three."
+     ]
+    },
+    {
+     "title": "Asking for how long",
+     "body": [
+      "Was the magazine wrong? On a horizon of three years it was right. On ten it was badly wrong. On twenty, share prices after inflation had more than quadrupled.",
+      "Forecasts are remembered as right or wrong, as if they were answers in a test. Most of them leave out the date by which they want to be judged. When someone says that something is finished, or that it always comes back, the polite thing to ask is by when."
      ]
     }
    ],
@@ -9987,7 +10110,7 @@
      "cite": "Fama and Schwert (1977), *Asset Returns and Inflation*, Journal of Financial Economics."
     }
    ],
-   "sources": "OECD share price index and BLS consumer prices through FRED (share prices after inflation, calculated), Federal Reserve financial accounts (household holdings, including funds and pensions), BIS (home prices), S&P Dow Jones Indices, and BusinessWeek of August 13, 1979. Share figures are quarterly averages without dividends."
+   "sources": "OECD share price index and Bureau of Labor Statistics consumer prices through the Federal Reserve Bank of St. Louis (share prices after inflation, calculated by this site), Federal Reserve financial accounts (household holdings, including funds and pensions), S&P Dow Jones Indices, and BusinessWeek of August 13, 1979. Share figures are quarterly averages without dividends. Dividends added several points a year in 1979, more than in later decades, so the full return from the cover was higher and its rank probably higher too. Calculated here: the yearly growth of real share prices over the ten years after each quarter from 1957 to 2016. The periods overlap heavily, so there are only a handful of truly separate decades. This is history, not investment advice."
   },
   {
    "kind": "case",
@@ -10573,34 +10696,34 @@
    "id": "paid-on-time-2020",
    "tab": "banking",
    "kicker": "Banking",
-   "title": "Twenty million people lost their jobs, and card bills were paid on time",
-   "dek": "In the spring of 2020 American banks put aside tens of billions of dollars for the loans that were about to go bad. It was the sensible thing to do. In every recession people lose their jobs and then stop paying their credit cards. This time they lost their jobs and paid their credit cards off.",
+   "title": "Card bills go unpaid when the cash runs out, not when the job does. Three episodes show it",
+   "dek": "In the spring of 2020 American banks put aside tens of billions of dollars for loans that were about to go bad. In every recession people lose their jobs and then stop paying their credit cards. This time they lost their jobs and paid their cards off. Later, with nearly everyone at work, late payments doubled. The old rule had been missing a step.",
    "from": "1991-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:UNRATE@2020-04|pct1}",
-     "label": "unemployment in April 2020"
+     "value": "7.9%",
+     "label": "card debt that would have been late in spring 2020 by the rule of 2008 (calculated)"
     },
     {
-     "value": "{v:DRCCLACBS@2020-01|pct1} to {v:DRCCLACBS@2021-07|pct1}",
-     "label": "card debt at least 30 days late, early 2020 and summer 2021"
+     "value": "{v:DRCCLACBS@2020-04|pct1}",
+     "label": "what was late, Q2 2020"
     },
     {
-     "value": "{max:DRCCLACBS@2008-01..2010-12|pct1}",
-     "label": "the worst of the recession before, in {maxd:DRCCLACBS@2008-01..2010-12|q}"
+     "value": "{v:DRCCLACBS@2021-07|pct1} to {v:DRCCLACBS@2024-04|pct1}",
+     "label": "late payments, summer 2021 to spring 2024"
     },
     {
-     "value": "{max:DRCCLACBS@2022-01..2026-07|pct1}",
-     "label": "the peak once the help had ended, in {maxd:DRCCLACBS@2022-01..2026-07|q}"
+     "value": "4% to 5%",
+     "label": "unemployment at both of those dates"
     }
    ],
    "sections": [
     {
      "title": "The rule",
      "body": [
-      "A credit card is one of the first things people stop paying. Nobody can take back the dinner. So when unemployment goes up, late payments follow. In the recession of 2008 unemployment reached {max:UNRATE@2008-01..2010-12|pct1}, and {max:DRCCLACBS@2008-01..2010-12|pct1} of all card debt at banks was more than a month late.",
-      "In April 2020 unemployment was {v:UNRATE@2020-04|pct1}. Bankers can do sums."
+      "A credit card is one of the first things people stop paying. Nobody can take back the dinner. Between the spring of 2007 and that of 2009 unemployment rose by almost five points, and the share of card debt at least 30 days late went from {v:DRCCLACBS@2007-04|pct1} to {v:DRCCLACBS@2009-04|pct1}. That is about 0.6 points for each point of unemployment (calculated).",
+      "In the second quarter of 2020 unemployment averaged 13%. By the same rule almost 8% of card debt should have been late. Banks set aside money accordingly."
      ],
      "chart": {
       "title": "Jobs lost, and cards unpaid",
@@ -10624,14 +10747,14 @@
       "notes": [
        {
         "at": "2009-04",
-        "label": "The rule"
+        "label": "2009"
        },
        {
         "at": "2020-04",
-        "label": "The exception"
+        "label": "2020"
        }
       ],
-      "caption": "In 2008 and 2009 the two lines climb together. In 2020 blue goes up like a rocket and orange goes down.",
+      "caption": "In 2008 and 2009 the two lines climb together. In 2020 unemployment goes up like a rocket and late payments go down.",
       "link": [
        "#banking?s=cards",
        "Banking: credit cards"
@@ -10639,10 +10762,10 @@
      }
     },
     {
-     "title": "A cheque and a pause",
+     "title": "The first exception",
      "body": [
-      "Two things happened on a scale that nobody had seen before. The first was money. Congress sent out three rounds of cheques and, for a time, added $600 a week to unemployment pay. The personal saving rate went from {v:PSAVERT@2020-02|pct1} in February to {v:PSAVERT@2020-04|pct1} in April, the highest ever recorded. There was nowhere to spend it.",
-      "The second was permission. Lenders let people skip payments on mortgages, student loans, cars and cards without marking them as late. By May 2021 more than 70 million people had used this, on loans worth $2.3 trillion."
+      "Late payments fell to {v:DRCCLACBS@2020-04|pct1} and went on falling. Congress sent out three rounds of checks and for a time added $600 a week to unemployment benefits. Lenders let people skip payments without marking them as late. The saving rate reached {v:PSAVERT@2020-04|pct0}, the highest ever recorded, because there was nowhere to spend.",
+      "The New York Fed asked what people had done with the first check. They spent 29% of it, saved 36% and used 35% to pay off debt. Card balances fell from $927 billion at the end of 2019 to $770 billion in early 2021."
      ],
      "chart": {
       "title": "Saving more, falling behind less",
@@ -10666,14 +10789,14 @@
       "notes": [
        {
         "at": "2020-04",
-        "label": "First cheques"
+        "label": "2020"
        },
        {
         "at": "2021-03",
-        "label": "Third cheques"
+        "label": "2021"
        }
       ],
-      "caption": "Each spike in the green line is a round of cheques. Orange reaches its lowest point a few months after the last one, and starts to rise when saving falls below its old level.",
+      "caption": "Each spike in saving is a round of checks. Late payments reach their lowest point a few months after the last one, and start to rise when saving falls below its old level.",
       "link": [
        "#economy?s=consumer",
        "Economy: consumer"
@@ -10681,25 +10804,64 @@
      }
     },
     {
-     "title": "What people did with the money",
+     "title": "The second exception",
      "body": [
-      "The New York Fed asked. Of the first cheque people spent 29% by the end of June 2020. They saved 36%, and used 35% to pay off debt. The next two went much the same way. Politicians had called it a stimulus. A good part of it was used to stimulate Visa. Card balances fell from $927 billion at the end of 2019 to $770 billion in early 2021.",
-      "By the summer of 2021 only {v:DRCCLACBS@2021-07|pct2} of card debt was late, the least since these figures begin in 1991."
-     ],
-     "quote": "It turns out that a great many people who don't pay their debts would like to."
-    },
-    {
-     "title": "The bill arrives",
-     "body": [
-      "Then it ran out. The cheques stopped, prices rose, and by June 2022 people were saving {v:PSAVERT@2022-06|pct1} of their income, less than before the pandemic. Card balances passed their old record at the end of that year. The Fed raised rates, and the interest on a card goes up with them.",
-      "Late payments doubled, from {v:DRCCLACBS@2021-07|pct1} to {max:DRCCLACBS@2022-01..2026-07|pct1} by {maxd:DRCCLACBS@2022-01..2026-07|q}. That happened with unemployment at about {v:UNRATE@2024-04|pct0}. The old rule had been broken a second time, in the other direction."
+      "Then it ran out. The checks stopped, prices rose, and by June 2022 people were saving only {v:PSAVERT@2022-06|pct1} of their income. The Fed raised rates, and the interest on a card goes up with them.",
+      "Late payments doubled, from {v:DRCCLACBS@2021-07|pct1} to {v:DRCCLACBS@2024-04|pct1}. Unemployment was about 5% at the start and 4% at the end. On the old rule nothing should have happened, or things should have got a little better."
      ]
     },
     {
-     "title": "What it showed",
+     "title": "The missing step",
      "body": [
-      "Some of the good behaviour was borrowed. Banks lent more freely in 2021 to people whose records looked clean, partly because nobody had been allowed to spoil them. When normal rules came back, so did the late payments.",
-      "But the main point stands. In 2009 people who lost their jobs were largely left to sort it out, and more than one dollar in fifteen of card debt was late. In 2020 they were given far more money. It cost trillions, and probably some of the inflation that followed. It is also good evidence in an old argument about whether people who fall behind are careless or short of cash. By {maxd:DRCCLACBS@2026-07..2026-07|q} the late share had come down to {v:DRCCLACBS@2026-07|pct1}, close to where it was before any of this began."
+      "Losing a job doesn't stop anyone from paying a bill. Running out of money does. For most of history one led to the other so reliably that nobody needed to keep them apart.",
+      "In 2020 millions lost the job and kept the cash. In 2022 and 2023 millions kept the job and lost the cash. Put the three episodes side by side and unemployment gives the right answer once. How much money households had left gives it every time."
+     ],
+     "quote": "In 2020 millions lost the job and kept the cash. In 2022 and 2023 millions kept the job and lost the cash.",
+     "chart": {
+      "kind": "bars",
+      "title": "Change in the share of card debt that is late, points",
+      "from": "2007-04",
+      "to": "2024-06",
+      "cats": [
+       "2007 to 2009",
+       "2020 to 2021",
+       "2021 to 2024"
+      ],
+      "series": [
+       {
+        "name": "Implied by unemployment, at the rate of 2007–09",
+        "values": [
+         2.7,
+         0.8,
+         -0.6
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num1"
+       },
+       {
+        "name": "What happened",
+        "values": [
+         2.7,
+         -1.2,
+         1.7
+        ],
+        "color": "var(--color-accent)",
+        "fmt": "num1"
+       }
+      ],
+      "src": "Federal Reserve and Bureau of Labor Statistics (calculated)",
+      "caption": "The rule fits the first episode because it is taken from it. In the other two it has the wrong sign.",
+      "link": [
+       "#economy?s=consumer",
+       "Economy: consumer"
+      ]
+     }
+    },
+    {
+     "title": "Help or habit?",
+     "body": [
+      "Supporters of the aid say that it prevented a wave of defaults which would have hurt families for years and banks as well. Critics say that much of it went to people who hadn't lost anything, and that it fed the inflation that emptied their accounts later.",
+      "Some of the good behavior was borrowed, too. Banks lent more freely in 2021 to people whose records looked clean, partly because nobody had been allowed to spoil them. When the normal rules came back, so did the late payments. By the third quarter of 2026 the figure was {v:DRCCLACBS@2026-07|pct1}, close to where it was before the pandemic."
      ],
      "chart": {
       "title": "Two recessions, two endings",
@@ -10716,19 +10878,26 @@
       "notes": [
        {
         "at": "2009-04",
-        "label": "No cheques"
+        "label": "No checks"
        },
        {
         "at": "2021-07",
-        "label": "Cheques"
+        "label": "Checks"
        }
       ],
-      "caption": "The low point of 2021 is less than a quarter of the peak of 2009. The rise afterwards stops at about half of it.",
+      "caption": "The first recession ends in a peak and the second in a hollow. The rise comes later, when almost everyone is at work.",
       "link": [
        "#banking?s=cards",
        "Banking: credit cards"
       ]
      }
+    },
+    {
+     "title": "A cause with a stand-in",
+     "body": [
+      "Banks weren't foolish to watch unemployment. It is published every month, and nobody publishes how many people will run out of money on the 20th. When a cause can't be seen we follow something that usually goes with it.",
+      "It works for as long as the two travel together. The people in charge of a bank's reserves found out in 2020 that they had been following the stand-in. So did the ones who relaxed in 2022."
+     ]
     }
    ],
    "lessons": [
@@ -10748,7 +10917,7 @@
      "cite": "Agarwal, Chomsisengphet, Mahoney and Stroebel (2018), *Do Banks Pass Through Credit Expansions to Consumers Who Want to Borrow?*, Quarterly Journal of Economics."
     }
    ],
-   "sources": "Federal Reserve (late payments on cards at commercial banks, by quarter), BLS (unemployment), BEA (saving rate), Federal Reserve Bank of New York (survey of October 2020, card balances), and the study by Cherry and others (skipped payments)."
+   "sources": "Federal Reserve (credit card debt at least 30 days late at all commercial banks, seasonally adjusted), Bureau of Labor Statistics (unemployment, average of the quarter), Bureau of Economic Analysis (saving rate), Federal Reserve Bank of New York (use of the first checks, survey of June 2020; card balances). Calculated here: the change in late payments divided by the change in unemployment from the second quarter of 2007 to the second of 2009, 0.57, applied to later changes in unemployment. For spring 2020 it is added to the 2.7% that was late in the first quarter. The chart does the same for the first quarter of 2020 to the third of 2021, and from then to the second of 2024. It is one episode and not a law; over the whole period since 1991 unemployment by itself explains less than a tenth of the movement in late payments. Payments skipped by agreement were not counted as late."
   },
   {
    "kind": "case",
@@ -11328,34 +11497,33 @@
    "id": "gulf-war-oil-1991",
    "tab": "oilgas",
    "kicker": "Oil & Gas",
-   "title": "The bombs fell on Baghdad, and the price of oil fell by a third",
-   "dek": "In January 1991 everybody who traded oil knew what would happen when the war began. The price would go to $50, perhaps more. The war began. By the end of the next day oil had had the biggest one-day fall anyone had seen. The market had spent five months paying for a disaster and was asking for its money back.",
+   "title": "On the eve of the Gulf War the oil price put the chance of disaster at about one in three",
+   "dek": "In January 1991 everybody who traded oil knew what would happen when the war began. The price would go to $50, perhaps more. The war began, and by the end of the next day oil had had the biggest one-day fall anyone had seen. Nothing had happened to the supply. What vanished was a possibility, and the fall tells you how seriously it had been taken.",
    "from": "1990-01",
    "to": "1991-12",
    "stats": [
     {
-     "value": "{v:DCOILWTICO@1990-07|usd0} to {v:DCOILWTICO@1990-10|usd0}",
-     "label": "a barrel of oil, July and October 1990 (monthly averages)"
+     "value": "$32 to $21.44",
+     "label": "a barrel of oil, January 16 and 17, 1991"
     },
     {
-     "value": "{v:DCOILWTICO@1991-02|usd0}",
-     "label": "a barrel in February 1991, with the war still on"
+     "value": "24% to 37%",
+     "label": "chance of disaster implied by the price the day before, if disaster meant $65 or $50 (calculated)"
+    },
+    {
+     "value": "{v:DCOILWTICO@1990-07|usd0} to {v:DCOILWTICO@1990-10|usd0}",
+     "label": "monthly averages, July and October 1990"
     },
     {
      "value": "{v:UMCSENT@1990-07|num0} to {v:UMCSENT@1990-10|num0}",
-     "label": "consumer confidence, July and October 1990"
-    },
-    {
-     "value": "{pch:EIA_CRUDE_IMP@1990-07..1990-10|spct0}",
-     "label": "America's crude oil imports over the same months"
+     "label": "consumer confidence over the same months"
     }
    ],
    "sections": [
     {
      "title": "August",
      "body": [
-      "On August 2, 1990, Iraq invaded Kuwait. Within days the world had stopped buying oil from either. About 4.3 million barrels a day went missing, roughly 8% of the world's supply. Iraq's army was now next door to Saudi Arabia, which had the largest fields of all.",
-      "Oil had averaged {v:DCOILWTICO@1990-07|usd0} a barrel in July. In October it averaged {v:DCOILWTICO@1990-10|usd0}."
+      "On August 2, 1990 Iraq invaded Kuwait. Within days the world had stopped buying oil from either. About 4.3 million barrels a day went missing, and Iraq's army was next door to Saudi Arabia, which had the largest fields of all. Oil had averaged {v:DCOILWTICO@1990-07|usd0} in July. In October it averaged {v:DCOILWTICO@1990-10|usd0}."
      ],
      "chart": {
       "title": "Up in August, down in January",
@@ -11372,11 +11540,11 @@
       "notes": [
        {
         "at": "1990-08",
-        "label": "Iraq invades Kuwait"
+        "label": "August"
        },
        {
         "at": "1991-01",
-        "label": "War begins"
+        "label": "War"
        }
       ],
       "caption": "The price peaks in October, three months before the first bomb. By February, the only full month of the war, it is most of the way back.",
@@ -11389,8 +11557,8 @@
     {
      "title": "Where was the shortage?",
      "body": [
-      "It was hard to find one. Other producers had wells standing idle, and they opened them. Saudi Arabia raised its capacity from about 5.5 to 8.5 million barrels a day between August and December. By the end of the year most of the missing oil had been replaced.",
-      "What people were paying for was the oil that might go missing next. If you run a refinery and think that Saudi Arabia may be on fire by Christmas, you fill every tank you own. So does everyone else. The price goes up as if there were a shortage, which there is, because the oil is in your tank."
+      "It was hard to find one. Other producers had wells standing idle, and they opened them. By the end of the year most of the missing oil had been replaced.",
+      "What people were paying for was the oil that might go missing next. If you run a refinery and think that Saudi Arabia may be on fire by Christmas, you fill every tank you own. So does everyone else. There is a shortage then, because the oil is in your tank."
      ],
      "chart": {
       "title": "America buys less abroad",
@@ -11410,19 +11578,62 @@
         "label": "Iraq invades Kuwait"
        }
       ],
-      "caption": "Imports fall by about a quarter between July and October. They stay low through the winter.",
+      "caption": "Imports fall by about a quarter between July and October, and stay low through the winter.",
       "link": [
        "#oilgas?s=trade",
        "Oil and gas: trade"
       ]
-     },
-     "quote": "They were paying in October for a fire that never started."
+     }
     },
     {
-     "title": "At the petrol station",
+     "title": "January 17",
      "body": [
-      "Fear costs the same as scarcity when you are filling a car. Petrol went from {v:GASREGW@1990-08|usd2} a gallon in August to {v:GASREGW@1990-12|usd2} in December. The University of Michigan's index of consumer confidence went from {v:UMCSENT@1990-07|num1} to {v:UMCSENT@1990-10|num1} in three months.",
-      "The economy was already in trouble. The recession is dated from July 1990, the month before the invasion, and banks had stopped lending freely. But a country that was slipping was now pushed as well."
+      "The air attack started on the evening of January 16 in Washington. In the first hours the price did jump. Then the reports came in. The Saudi fields hadn't been touched. Washington and its allies said that they would sell oil from their reserves. At the close on the 17th a barrel cost $21.44, down from about $32."
+     ]
+    },
+    {
+     "title": "Reading the odds",
+     "body": [
+      "A price before a big event is an average of what may follow, weighted by how likely each outcome seems. Here there were roughly two. Either the oil kept flowing, and it was worth about what it cost the next day, or the fields were hit and it went much higher.",
+      "People were talking of $50 to $65. If disaster meant $50, a price of $32 the day before implies a chance of 37%. If it meant $65, the chance was 24%. So traders behaved as if there were something like one chance in three (calculated).",
+      "It was the same on the day before and the day after: no oil was missing. A third of the price had been riding on a thing that didn't occur."
+     ],
+     "quote": "A third of the price had been riding on a thing that didn't occur.",
+     "chart": {
+      "kind": "bars",
+      "title": "Chance of disaster implied by a price of $32, %",
+      "from": "1991-01",
+      "to": "1991-01",
+      "cats": [
+       "If it meant $50",
+       "If it meant $60",
+       "If it meant $65"
+      ],
+      "series": [
+       {
+        "name": "% (calculated)",
+        "values": [
+         37,
+         27,
+         24
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num0"
+       }
+      ],
+      "src": "Prices of January 16 and 17, 1991 as reported (calculated)",
+      "caption": "The worse the disaster people had in mind, the smaller the chance they must have given it.",
+      "link": [
+       "#energy?s=prices",
+       "Energy: prices"
+      ]
+     }
+    },
+    {
+     "title": "Was the fear foolish?",
+     "body": [
+      "It has been called a panic, and drivers who paid for it were entitled to be angry. Gasoline and gloom rose together through the fall, in an economy that was already slipping into recession. But in October 1990 nobody could know that the Saudi fields would be safe. In the 1970s the supply really had been cut.",
+      "Those who sold oil at $36 made a fortune out of other people's fear. They were also the ones who had put aside something to sell."
      ],
      "chart": {
       "title": "Dear oil and gloomy people",
@@ -11446,14 +11657,14 @@
       "notes": [
        {
         "at": "1990-08",
-        "label": "Iraq invades Kuwait"
+        "label": "August"
        },
        {
         "at": "1991-01",
-        "label": "War begins"
+        "label": "War"
        }
       ],
-      "caption": "The two lines are close to mirror images. Confidence comes back in March 1991, when the war has been won and petrol is cheap again.",
+      "caption": "The two lines are close to mirror images. Confidence comes back in March 1991, when the war has been won and gasoline is cheap again.",
       "link": [
        "#economy?s=consumer",
        "Economy: consumer"
@@ -11461,17 +11672,10 @@
      }
     },
     {
-     "title": "January 17",
+     "title": "Paying for what doesn't happen",
      "body": [
-      "The air attack started on the evening of January 16 in Washington. In the first hours the price did jump. Then the reports came in. The Saudi fields hadn't been touched. Iraq's air force was hardly to be seen. Washington said that it would sell oil from its emergency reserve, and other rich countries said they would do the same.",
-      "At the close of trading on January 17 a barrel cost $21.44, down from about $32 the day before. Nothing had happened to the supply of oil. What had gone was the worst case, and a third of the price had been riding on it."
-     ]
-    },
-    {
-     "title": "It keeps happening",
-     "body": [
-      "Something similar happened in 2022. Oil was at {v:DCOILWTICO@2022-01|usd0} in January, Russia invaded Ukraine in February, and by June the price averaged {v:DCOILWTICO@2022-06|usd0}. In December it was {v:DCOILWTICO@2022-12|usd0}. Russia's oil had found other buyers, and the world economy was slowing.",
-      "It would be wrong to say that the fear was silly. In October 1990 nobody could know that the Saudi fields would be safe, and in the 1970s the supply really had been cut for longer. A price like that is insurance. It looks like a waste of money in every year when the house doesn't burn down."
+      "It keeps happening. Oil went from {v:DCOILWTICO@2022-01|usd0} in January 2022 to {v:DCOILWTICO@2022-06|usd0} in June after Russia invaded Ukraine, and was {v:DCOILWTICO@2022-12|usd0} by December.",
+      "When a feared thing doesn't come we say that the market was wrong. A chance of one in three that fails to come up is what one expects two times out of three. To know whether the price was right you would need to run that January a hundred times. We had it once, and it came out well."
      ],
      "chart": {
       "title": "Another invasion, another hump",
@@ -11516,7 +11720,7 @@
      "cite": "Hamilton (2003), *What Is an Oil Shock?*, Journal of Econometrics."
     }
    ],
-   "sources": "EIA (oil prices, petrol prices, imports, and the supply lost in 1990), University of Michigan (consumer confidence), NBER (recession dates), Oil & Gas Journal (prices on January 17, 1991, and Saudi output), and US Department of Energy (the emergency reserve)."
+   "sources": "Energy Information Administration (monthly oil prices, imports, and the supply lost in 1990), University of Michigan (consumer confidence), National Bureau of Economic Research (recession dates), Oil & Gas Journal (prices on January 17, 1991), and US Department of Energy (the emergency reserve). Calculated here: the price of January 16 less that of January 17, divided by the price in a disaster less that of January 17. It supposes only two outcomes, takes the price after the attack as the price without a disaster, and uses round figures for the disaster that people spoke of at the time. Prices also contain a reward for bearing risk, so the true odds that people had in mind were probably somewhat lower."
   },
   {
    "kind": "case",
