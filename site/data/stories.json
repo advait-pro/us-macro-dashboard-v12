@@ -84,7 +84,8 @@
      "title": "How big a warning was it?",
      "body": [
       "At its deepest, in {mind:T10Y2Y@2005-06..2007-12}, the inversion was {min:T10Y2Y@2005-06..2007-12|pp2a}. That month the Fed's rate was {v:FEDFUNDS@2006-11|pct2} and the 2-year yield was {v:DGS2@2006-11|pct2}. Read as a forecast, it says that short rates would average about half a point less over the next two years than they were then.",
-      "They averaged 3.69% (calculated), and by December 2008 the rate was {v:FEDFUNDS@2008-12|pct2}. So the curve was right about the direction and badly wrong about the size. Investors expected the Fed to trim. They did not expect a banking crisis, and the price they were paying said so."
+      "They averaged 3.69% (calculated), and by December 2008 the rate was {v:FEDFUNDS@2008-12|pct2}. So the curve was right about the direction and badly wrong about the size. Investors expected the Fed to trim. They did not expect a banking crisis, and the price they were paying said so.",
+      "The Fed read it in much the same way. In March 2006 its chairman, Ben Bernanke, said that he would not take the flat curve as a sign of a significant slowdown to come. His reasons were sensible: interest rates were still low by past standards, investors seemed to want less extra for holding long bonds, and corporate bonds showed no strain. All three were true. The economy went on growing for another 21 months."
      ],
      "quote": "The curve was right about the direction and badly wrong about the size."
     },
@@ -176,7 +177,7 @@
      ]
     }
    ],
-   "sources": "Federal Reserve (H.15 yields and the federal funds rate), US Census Bureau (housing starts), S&P Cotality Case-Shiller national index (home prices), Moody's via the Federal Reserve Bank of St. Louis (Baa yield), S&P 500 at the end of each month via Yahoo Finance without dividends, and the National Bureau of Economic Research (recession dates). Yields are monthly averages, so a dip of a few days can be missed. Calculated here: the average federal funds rate over the 24 months after November 2006, set against that month's 2-year yield. The comparison is rough, because a yield also includes a reward for holding the bond. The record of the curve before 1990 is from the research below.",
+   "sources": "Federal Reserve (H.15 yields and the federal funds rate), US Census Bureau (housing starts), S&P Cotality Case-Shiller national index (home prices), Moody's via the Federal Reserve Bank of St. Louis (Baa yield), S&P 500 at the end of each month via Yahoo Finance without dividends, and the National Bureau of Economic Research (recession dates). Yields are monthly averages, so a dip of a few days can be missed. Calculated here: the average federal funds rate over the 24 months after November 2006, set against that month's 2-year yield. The comparison is rough, because a yield also includes a reward for holding the bond. The record of the curve before 1990 is from the research below. Mr. Bernanke's remarks are from his speech of March 20, 2006, on the Federal Reserve's website.",
    "lessons": [
     {
      "title": "An inverted curve is one of the most reliable recession signals we have",
@@ -611,6 +612,7 @@
      "title": "The same four, by work lost",
      "body": [
       "By this count the slump after 2007 cost 29 million years of work: as if everyone employed in Texas and Florida had been idle for more than a year. The pandemic cost 17 million. The slump after 2001 cost 6 million and that after 1990 fewer than 3 million (calculated).",
+      "Divide by the number of months and you can see why the two rankings differ. In an average month after the start of the pandemic the country was 7.4 million jobs short. After 2007 it was 4.6 million short. The typical month was easier, but there were nearly three times as many of them (calculated).",
       "The surprise is in the milder ones as well. In 2001 output hardly fell, and had passed its old peak within a year. Jobs took four years. So a recession that economists call mild cost more than twice as much work as that of 1990, which was deeper in output.",
       "The method has a limit. It asks only when the old number of jobs came back. The population was growing all the time, so the real shortfall was larger in every case, and most of all in the long ones."
      ],
@@ -704,7 +706,7 @@
      ]
     }
    ],
-   "sources": "Bureau of Labor Statistics (payrolls, unemployment, consumer prices), Bureau of Economic Analysis (real disposable income, output) and the National Bureau of Economic Research (recession dates). Years of work are calculated here: for each month from the peak in payrolls until payrolls passed that peak again, the shortfall in jobs is added up and divided by twelve. The peaks used are June 1990, February 2001, December 2007 and February 2020. The figures have been revised since each slump and may be revised again. The sum ignores growth in the population and changes in hours. The comparison with Texas and Florida uses payrolls of about 24 million in the two states together.",
+   "sources": "Bureau of Labor Statistics (payrolls, unemployment, consumer prices), Bureau of Economic Analysis (real disposable income, output) and the National Bureau of Economic Research (recession dates). Years of work are calculated here: for each month from the peak in payrolls until payrolls passed that peak again, the shortfall in jobs is added up and divided by twelve. The average month is the same sum divided by the number of months short, 76 after 2007 and 27 after 2020. The peaks used are June 1990, February 2001, December 2007 and February 2020. The figures have been revised since each slump and may be revised again. The sum ignores growth in the population and changes in hours. The comparison with Texas and Florida uses payrolls of about 24 million in the two states together.",
    "lessons": [
     {
      "title": "Recessions after credit booms are deeper and longer",
@@ -763,6 +765,7 @@
      "body": [
       "The Bureau of Labor Statistics publishes the rate for each age group. Take the population of 2025, with the number of people it had at each age, and give each group the participation rate that it had in 2005. The overall rate comes out at 61.6% (calculated).",
       "That is a fall of 4.5 points from aging alone, more than the whole fall that took place. The actual rate, 62.4%, is higher. In other words, once age is allowed for, Americans were slightly more likely to be in the labor force in 2025 than twenty years before.",
+      "In people, aging took about 12 million out of the labor force, compared with what it would have been. Changes in behavior put a little over 2 million back (calculated). Headlines about vanishing workers were counting mostly retirements.",
       "Every group over 25 is up. Among people aged 65 to 74 the rate went from 22.9% to 26.7%, and among those aged 55 to 64 from 62.9% to 66.6%. The exception is the young. Between 16 and 24 it fell from 60.8% to 55.6%, partly because more of them stay in school."
      ],
      "quote": "Before asking why people stopped working, it is worth checking whether they did.",
@@ -1276,7 +1279,8 @@
      "title": "Where the change came from",
      "body": [
       "Put each box beside the size of the economy, so that growth and inflation drop out. Between 2013 and 2025 the whole deficit grew by 1.9 points of GDP. The goods deficit went from 4.15% to 4.08%, which is a tiny improvement. The surplus in services shrank by half a point, and transfers cost a little more.",
-      "The largest move was in primary income. In 2013 it brought in 1.2% of GDP. In 2025 it cost 0.15%. That swing of 1.3 points is 69% of the whole change (calculated)."
+      "The largest move was in primary income. In 2013 it brought in 1.2% of GDP. In 2025 it cost 0.15%. That swing of 1.3 points is 69% of the whole change (calculated).",
+      "Turn it round. If primary income had still brought in what it did in 2013, and nothing else were different, the deficit of 2025 would have been 2.5% of GDP and not 3.8% (calculated). Few people would have called that alarming. Nothing about the country's factories or ports would have had to change to get there."
      ],
      "quote": "The goods deficit was the same share of the economy in 2013 and in 2025."
     },
@@ -1437,7 +1441,8 @@
      "body": [
       "In 2000 it was about 80 cents. In 2026 it averaged about $1.54, nearly twice as much. But almost everything costs nearly twice as much as in 2000. In the money of November 2026 the two figures are $1.58 and $1.59 (calculated).",
       "It has moved in between. It fell to about $1.31 in 2011 and rose to $1.79 in 2022, when refineries were running flat out and Europe was replacing Russian fuel. Those are swings of 25 to 50 cents. Over the same years the oil in a gallon swung between less than 75 cents and about $3, more than once.",
-      "So nearly all of the big moves come from crude, and there is no long rise in the rest. If refiners or gas stations had slowly learned to charge more, it would show here, and it doesn't."
+      "So nearly all of the big moves come from crude, and there is no long rise in the rest. If refiners or gas stations had slowly learned to charge more, it would show here, and it doesn't.",
+      "The spring of 2026 shows the pattern on a small scale. Between November 2025 and May 2026 crude explains 72% of the rise at the pump, and the rest came from fuel being scarcer than oil. By November 2026 the extra had gone. Over the full year crude explains 98% (calculated). A squeeze on refining can last for months. So far none has lasted for good."
      ],
      "quote": "If refiners or gas stations had slowly learned to charge more, it would show here, and it doesn't."
     },
