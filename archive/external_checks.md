@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-30T22:55+00:00 UTC. 697 numbers compared: 324 with an independent source, 281 with the publisher's own figure, 92 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-30T23:09+00:00 UTC. 697 numbers compared: 324 with an independent source, 281 with the publisher's own figure, 92 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -269,7 +269,7 @@ None.
 | India sector mix | Market value of all listed companies, since 2018 | 4.3875 | 4.3401 | $T | 2023 | World Bank (World Federation of Exchanges) | 1 | ok |
 | India sector mix | Market value of all listed companies, before 2018 | 1.5177 | 1.7452 | $T | 2015 | World Bank (World Federation of Exchanges) | 1 | ok |
 | Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.2958 | 100.0 | % of Fed rate | BRL 2025-12-30 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1076 | 0 | % | 2026-12-30 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
+| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.107 | 0 | % | 2026-12-30 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7651.2628 | 7651.54 | points | 2026-09-30 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7483.352 | 7483.23 | points | 2026-07-01 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6896.2845 | 6896.24 | points | 2025-12-30 | SP500 via FRED (index owner) | 2 | ok |

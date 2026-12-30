@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-30T22:55+00:00",
+"generated": "2026-12-30T23:09+00:00",
 "counts": {
 "checked": 697,
 "independent": 324,
@@ -2558,9 +2558,9 @@
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1076,
+"ours": 0.107,
 "theirs": 0,
-"gap": 0.1076,
+"gap": 0.107,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
