@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-30T13:55+00:00 UTC. 587 numbers compared: 268 with an independent source, 241 with the publisher's own figure, 78 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-30T14:11+00:00 UTC. 599 numbers compared: 279 with an independent source, 242 with the publisher's own figure, 78 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -251,8 +251,8 @@ None.
 | US sector mix | Real estate, share of market value 2025 | 2.438 | 2.0 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Utilities, share of market value 2025 | 2.3174 | 2.4 | % | 2025-06-30 | S&P 500 index fund report to the SEC, 0001104659-25-083923 | 1 | ok |
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.2952 | 100.0 | % of Fed rate | BRL 2025-12-30 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1078 | 0 | % | 2026-12-29 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.2954 | 100.0 | % of Fed rate | BRL 2025-12-30 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1068 | 0 | % | 2026-12-29 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7671.0936 | 7670.84 | points | 2026-09-29 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7499.1378 | 7499.36 | points | 2026-06-30 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6905.8472 | 6905.74 | points | 2025-12-29 | SP500 via FRED (index owner) | 2 | ok |
@@ -314,9 +314,9 @@ None.
 | Global markets | Booking: market value against its reported public float | 111.0 | 187.4 | $bn | 2026-12-29 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 75.0 | 145.3 | $bn | 2026-12-29 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | WTI crude: price a year ago | 57.9507 | 57.79 | $ | 2025-12-30 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 61.9203 | 62.3 | $ | 2025-12-30 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 61.9221 | 62.3 | $ | 2025-12-30 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 6016.8048 | 5814.8569 | $/tonne | 2025-12-30 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 6016.9972 | 5814.8569 | $/tonne | 2025-12-30 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
@@ -552,6 +552,18 @@ None.
 | Germany | Fuel exports by country, total of 12 months | 25.778 | 25.7781 | Mt | 2026-09-01 | Eurostat, monthly balance | 1 | ok |
 | Germany | Gas put into store, a month | 12.0662 | 12.0661 | TWh | 2026-09-01 | Eurostat, stock change in the monthly balance | 2 | ok |
 | Germany | Gas output, a year | 51.0062 | 53.308 | TWh | 2019-01-01 | Energy Institute, via Our World in Data | 2 | ok |
+| Germany | Real output on a year earlier, industry and energy | -1.45 | -1.5 | % | 2023-10-01 | Eurostat, its own growth rate | 1 | ok |
+| Germany | Real output on a year earlier, construction | -7.2474 | -7.2 | % | 2021-01-01 | Eurostat, its own growth rate | 1 | ok |
+| Germany | Real output on a year earlier, shops, transport and hotels | 7.0551 | 7.1 | % | 2022-04-01 | Eurostat, its own growth rate | 1 | ok |
+| Germany | Real output on a year earlier, information and communication | 0.3547 | 0.4 | % | 2024-04-01 | Eurostat, its own growth rate | 1 | ok |
+| Germany | Real output on a year earlier, finance and insurance | -2.2474 | -2.2 | % | 2024-01-01 | Eurostat, its own growth rate | 1 | ok |
+| Germany | Real output on a year earlier, real estate | 2.1464 | 2.1 | % | 2021-07-01 | Eurostat, its own growth rate | 1 | ok |
+| Germany | Real output on a year earlier, professional and support services | 0.0541 | 0.1 | % | 2026-01-01 | Eurostat, its own growth rate | 1 | ok |
+| Germany | Real output on a year earlier, public services, schools and health | 1.1511 | 1.2 | % | 2025-07-01 | Eurostat, its own growth rate | 1 | ok |
+| Germany | Real output on a year earlier, all industries | 1.0499 | 1.0 | % | 2026-04-01 | Eurostat, its own growth rate | 1 | ok |
+| Germany | Shares of the economy: the ten industries added up | 100.0 | 100 | % | 2025 | Eurostat, its own total | 1 | ok |
+| Germany | People in work: the industries added up | 45.935 | 45.935 | million | 2023 | Eurostat, its own total | 1 | ok |
+| Germany | Current account, share of GDP | 4.0527 | 4.092 | % | 2022-01-01 | International Monetary Fund, via the World Bank | 2 | ok |
 | India | Net profit of banks, by year | -324.38 | -324.38 | ₹bn | 2018-03-31 | Reserve Bank of India, its summary table | 1 | ok |
 | India | Net profit, sum of the types of bank | 109.1 | 109.11 | ₹bn | 2020-03-31 | Reserve Bank of India, its total for all banks | 1 | ok |
 | India | Bank income less interest, costs and provisions | 4011.79 | 4011.8 | ₹bn | 2025-03-31 | recomputed from the income and spending lines | 3 | ok |
