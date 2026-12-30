@@ -248,15 +248,11 @@
       "notes": [
        {
         "at": "2015-12",
-        "label": "First hike"
+        "label": "2015"
        },
        {
         "at": "2022-03",
-        "label": "Hikes begin"
-       },
-       {
-        "at": "2023-05",
-        "label": "Lines cross"
+        "label": "2022"
        }
       ],
       "caption": "The space between the lines is the real rate. It is widest, with the Fed's rate far below inflation, in early 2022.",
@@ -310,10 +306,6 @@
        {
         "at": "2022-03",
         "label": "First hike"
-       },
-       {
-        "at": "2023-07",
-        "label": "Last hike"
        },
        {
         "at": "2026-09",
@@ -1934,11 +1926,7 @@
        },
        {
         "at": "2015-12",
-        "label": "Export ban ends"
-       },
-       {
-        "at": "2020-05",
-        "label": "Pandemic"
+        "label": "Ban ends"
        }
       ],
       "caption": "Orange passes blue in 2013. Blue falls until about 2020 and then stops falling, while green goes on rising.",
@@ -2311,15 +2299,7 @@
       "notes": [
        {
         "at": "2009-01",
-        "label": "First surge"
-       },
-       {
-        "at": "2021-02",
-        "label": "M2 peaks"
-       },
-       {
-        "at": "2022-06",
-        "label": "Inflation peaks"
+        "label": "2009"
        }
       ],
       "caption": "The surges of 2009 and 2012 leave no mark on prices. The one of 2020 is more than twice as large, and inflation peaks sixteen months after it.",
@@ -2425,20 +2405,12 @@
       ],
       "notes": [
        {
-        "at": "2009-02",
-        "label": "They part"
-       },
-       {
         "at": "2012-04",
-        "label": "April 2012"
-       },
-       {
-        "at": "2022-08",
-        "label": "War in Ukraine"
+        "label": "2012"
        },
        {
         "at": "2026-05",
-        "label": "May 2026"
+        "label": "2026"
        }
       ],
       "caption": "Until 2008 orange is jumpier, but it goes where blue goes. After 2009 blue climbs back and orange stays down.",
@@ -2593,12 +2565,8 @@
       ],
       "notes": [
        {
-        "at": "2007-01",
-        "label": "Before the crash"
-       },
-       {
         "at": "2009-06",
-        "label": "GM bankrupt"
+        "label": "2009"
        }
       ],
       "caption": "From 1999 to 2007 blue moves sideways and orange falls. After 2009 blue recovers and orange doesn't.",
@@ -2636,15 +2604,11 @@
       "notes": [
        {
         "at": "2009-06",
-        "label": "Low point"
-       },
-       {
-        "at": "2015-07",
-        "label": "Above the old level"
+        "label": "2009"
        },
        {
         "at": "2020-04",
-        "label": "Plants closed"
+        "label": "2020"
        }
       ],
       "caption": "Green falls by half and comes all the way back. Orange falls with it, levels off and then drifts down.",
@@ -3582,7 +3546,7 @@
    "tab": "external",
    "kicker": "Trade",
    "title": "Half of America's best year for trade was the price of oil",
-   "dek": "Between the third quarter of 2008 and the second quarter of 2009 the US deficit in goods shrank by {pch:IEABCG@2008-07..2009-04|pct0}. It is the largest fall over nine months in this record, which starts in 1999. Unemployment was heading for 10% at the time. If a smaller deficit is good news, this was the best news in a generation, and it is worth asking what it was made of.",
+   "dek": "Between the third quarter of 2008 and the second quarter of 2009 the US deficit in goods shrank by {pch:IEABCG@2008-07..2009-04|pct0a}. It is the largest fall over nine months in this record, which starts in 1999. Unemployment was heading for 10% at the time. If a smaller deficit is good news, this was the best news in a generation, and it is worth asking what it was made of.",
    "from": "2005-01",
    "to": "2012-12",
    "stats": [
@@ -3632,12 +3596,8 @@
       ],
       "notes": [
        {
-        "at": "2008-07",
-        "label": "Q3 2008"
-       },
-       {
         "at": "2009-04",
-        "label": "Q2 2009"
+        "label": "Mid-2009"
        }
       ],
       "caption": "Blue is below zero because it is a deficit, so up means smaller. It leaps in the same months as red.",
@@ -3788,19 +3748,15 @@
       "notes": [
        {
         "at": "2000-04",
-        "label": "Record: April 2000"
+        "label": "2000"
        },
        {
         "at": "2009-12",
-        "label": "After the crisis"
+        "label": "2009"
        },
        {
         "at": "2020-04",
-        "label": "Lockdown"
-       },
-       {
-        "at": "2023-07",
-        "label": "July 2023"
+        "label": "2020"
        }
       ],
       "caption": "Compare the peaks. Each is lower than the one of 2000, and the last is the closest.",
@@ -4162,10 +4118,6 @@
        {
         "at": "2004-06",
         "label": "2004"
-       },
-       {
-        "at": "2006-06",
-        "label": "Last hike"
        }
       ],
       "caption": "In 1994 orange jumps as soon as blue starts to climb. In 2004 blue climbs like a staircase and orange stays nearly level.",
@@ -4690,16 +4642,8 @@
       ],
       "notes": [
        {
-        "at": "2020-04",
-        "label": "Plants close"
-       },
-       {
-        "at": "2021-09",
-        "label": "Chips run short"
-       },
-       {
         "at": "2022-02",
-        "label": "Prices peak"
+        "label": "Peak"
        }
       ],
       "caption": "Ignore the plunge of 2020 and look at 2021. Green sags as chips run out while orange is still climbing.",
@@ -5270,11 +5214,11 @@
       "notes": [
        {
         "at": "2023-07",
-        "label": "Middle at its best"
+        "label": "2023"
        },
        {
         "at": "2025-11",
-        "label": "November 2025"
+        "label": "2025"
        }
       ],
       "caption": "Green has stayed close to its high since 2023. Blue turns down from late 2025.",
