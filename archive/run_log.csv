@@ -19338,3 +19338,7 @@ time,kind,name,status,note
 2026-12-30T19:23:47+00:00,India,in.json,partial,"265 series; refreshed weekly, markets, releases, oecd, policy, rbi, industry, homes, newprices, auctions, cga, jobs, cag, vehicles, national, bulletins, nbfc, world, prices, external, states; failed: KL, deposits, credit"
 2026-12-30T19:23:52+00:00,Timetable,releases.json,ok,"92 releases; 56 from official calendars; no date yet: Existing home sales, Consumer sentiment, Factory survey: Dallas"
 2026-12-30T19:27:20+00:00,Checks,external_checks,ok,"  [ok     ] Checks    external_checks        638 compared, 0 outside tolerance, 0 not run"
+2026-12-30T21:15:01+00:00,Treasury,mts_table_1,ok,"3180 rows, latest 2026-11-30"
+2026-12-30T21:15:02+00:00,Treasury,debt_to_penny,ok,"3260 rows, latest 2026-12-28"
+2026-12-30T21:15:03+00:00,Treasury,dts_cash,ok,"5683 rows, latest 2026-12-29"
+2026-12-30T21:15:04+00:00,Treasury,MTS table 9,ok,141 months
