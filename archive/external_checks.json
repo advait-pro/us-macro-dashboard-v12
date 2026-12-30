@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-29T23:42+00:00",
+"generated": "2026-12-30T00:00+00:00",
 "counts": {
-"checked": 562,
+"checked": 559,
 "independent": 253,
 "published": 232,
-"recalculated": 77,
+"recalculated": 74,
 "review": 0,
-"not_run": 0
+"not_run": 1
 },
 "checks": [
 {
@@ -1898,48 +1898,6 @@
 "note": "Ours is read between two weekly surveys.; worst of 6 dates to 202609"
 },
 {
-"area": "Commodities",
-"name": "World corn left over at the end of the season",
-"ours": 314965,
-"theirs": 314965.0,
-"gap": 0.0,
-"tol": 629.93,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
-"area": "Commodities",
-"name": "World wheat left over at the end of the season",
-"ours": 298612,
-"theirs": 298612.0,
-"gap": 0.0,
-"tol": 597.224,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
-"area": "Commodities",
-"name": "World soybeans left over at the end of the season",
-"ours": 95214,
-"theirs": 95214.0,
-"gap": 0.0,
-"tol": 190.428,
-"source": "USDA PSD, rebuilt from opening stocks, crop, trade and use",
-"level": 3,
-"status": "ok",
-"asof": "2019",
-"unit": "k tonnes",
-"note": "worst of 8 dates to 2026"
-},
-{
 "area": "Global markets",
 "name": "Country risk: total premium less country premium is the mature market premium",
 "ours": 0,
@@ -2516,9 +2474,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 99.2534,
+"ours": 99.2624,
 "theirs": 100.0,
-"gap": -0.7466,
+"gap": -0.7376,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2530,9 +2488,9 @@
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1008,
+"ours": 0.1009,
 "theirs": 0,
-"gap": 0.1008,
+"gap": 0.1009,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
@@ -3384,9 +3342,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.08,
+"ours": 58.0783,
 "theirs": 57.89,
-"gap": 0.19,
+"gap": 0.1883,
 "tol": 6.9468,
 "source": "EIA spot price",
 "level": 1,
@@ -3398,9 +3356,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 61.9414,
+"ours": 61.9408,
 "theirs": 63.1,
-"gap": -1.1586,
+"gap": -1.1592,
 "tol": 7.572,
 "source": "EIA spot price",
 "level": 1,
@@ -7890,7 +7848,13 @@
 "note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
 }
 ],
-"not_run": [],
+"not_run": [
+[
+"inventories",
+"crops",
+"URLError: <urlopen error timed out>"
+]
+],
 "uncovered": [
 [
 "India",
