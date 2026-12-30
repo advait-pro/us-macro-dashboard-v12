@@ -30,6 +30,7 @@ import * as ineconomy from './views/ineconomy.js';
 import { in_home, in_markets, indemographics, instates, infiscal, inexternal, inrates, inliquidity } from './views/inpages.js';
 import * as inbanking from './views/inbanking.js';
 import * as ukbanking from './views/ukbanking.js';
+import { de_home, deindustries } from './views/dehome.js';
 import * as deoilgas from './views/deoilgas.js';
 import * as deenergy from './views/deenergy.js';
 import * as deliquidity from './views/deliquidity.js';
@@ -52,7 +53,7 @@ const FLUID = new Set(['banking']); // trial of the smoother, more presented lay
 const PLACES = [['nav-us', 'US'], ['nav-uk', 'UK'], ['nav-de', 'Germany'], ['nav-in', 'India']]; // country menus
 const VIEWS = { overview, outlook, econhome, usmarkets, globalmarkets, industries, economy, fiscal, states, demographics, energy, energyflows, sectormix, rates, liquidity, markets, worldtrade, external, banking, oilgas, overlay, guide, sources,
   'uk-home': uk_home, 'uk-economy': ukeconomy, 'uk-demographics': ukdemographics, 'uk-regions': ukregions, 'uk-fiscal': ukfiscal, 'uk-external': ukexternal, 'uk-markets': uk_markets, 'uk-rates': ukrates, 'uk-industries': ukindustries, 'uk-banking': ukbanking, 'uk-energyflows': ukenergy, 'uk-oilgas': ukoilgas, 'uk-liquidity': ukliquidity,
-  'de-economy': deeconomy, 'de-demographics': dedemographics, 'de-states': destates, 'de-fiscal': defiscal, 'de-external': detrade, 'de-markets': demarkets, 'de-rates': derates, 'de-liquidity': deliquidity, 'de-banking': debanking, 'de-energyflows': deenergy, 'de-oilgas': deoilgas,
+  'de-home': de_home, 'de-industries': deindustries, 'de-economy': deeconomy, 'de-demographics': dedemographics, 'de-states': destates, 'de-fiscal': defiscal, 'de-external': detrade, 'de-markets': demarkets, 'de-rates': derates, 'de-liquidity': deliquidity, 'de-banking': debanking, 'de-energyflows': deenergy, 'de-oilgas': deoilgas,
   'in-home': in_home, 'in-economy': ineconomy, 'in-demographics': indemographics, 'in-states': instates, 'in-fiscal': infiscal, 'in-external': inexternal, 'in-markets': in_markets, 'in-rates': inrates, 'in-industries': inindustries, 'in-banking': inbanking, 'in-energyflows': inenergy, 'in-oilgas': inoilgas, 'in-liquidity': inliquidity };
 const main = document.getElementById('main');
 

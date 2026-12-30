@@ -31,8 +31,8 @@ const minus = (a, b) => combine(a, [b], (x, y) => x - y);
 const since = (p, y) => { const b = p.find(([t]) => t >= Date.UTC(y, 0, 1)); return b ? p.map(([t, v]) => [t, (v / b[1]) * 100]) : []; };
 
 const ES = 'Eurostat', BB = 'Bundesbank', EC = 'European Commission survey, via Eurostat';
-const SEC = { 'B-E': 'Industry and energy', 'O-Q': 'Public services, schools and health', 'G-I': 'Shops, transport and hotels', M_N: 'Professional and support services', L: 'Real estate', F: 'Construction', J: 'Information and communication', K: 'Finance and insurance', 'R-U': 'Arts, leisure and other services', A: 'Farming, forestry and fishing' };
-const BRANCH = { C29: 'Cars and parts', C28: 'Machinery', C25: 'Metal products', 'C10-C12': 'Food, drink and tobacco', C26: 'Computers and electronics', C20: 'Chemicals', C27: 'Electrical equipment', C21: 'Medicines', C24: 'Basic metals' };
+export const SEC = { 'B-E': 'Industry and energy', 'O-Q': 'Public services, schools and health', 'G-I': 'Shops, transport and hotels', M_N: 'Professional and support services', L: 'Real estate', F: 'Construction', J: 'Information and communication', K: 'Finance and insurance', 'R-U': 'Arts, leisure and other services', A: 'Farming, forestry and fishing' };
+export const BRANCH = { C29: 'Cars and parts', C28: 'Machinery', C25: 'Metal products', 'C10-C12': 'Food, drink and tobacco', C26: 'Computers and electronics', C20: 'Chemicals', C27: 'Electrical equipment', C21: 'Medicines', C24: 'Basic metals' };
 const SPEND = { CP04: 'Housing, water and energy', CP07: 'Transport', CP12: 'Insurance, finance and other', CP01: 'Food and soft drinks', CP09: 'Recreation and culture', CP05: 'Furnishing and upkeep', CP11: 'Restaurants and hotels', CP06: 'Health', CP03: 'Clothing and shoes', CP02: 'Alcohol and tobacco', CP08: 'Phone and internet', CP10: 'Education' };
 const HUES = [C.s1, C.accent, C.ok, C.s4, C.s3, C.s2, C.bad, 'var(--color-rule-2)', 'var(--series-ref)', 'var(--color-accent-soft)'];
 

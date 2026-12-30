@@ -1088,6 +1088,37 @@ def german_oilgas():
     yield others
 
 
+def german_overview():
+    """The figures the two German overview pages work out for themselves"""
+    import de
+    D, B, R = J('de.json'), J('de_trade.json'), J('de_states.json')
+    names = {'B-E': 'industry and energy', 'F': 'construction', 'G-I': 'shops, transport and hotels', 'J': 'information and communication', 'K': 'finance and insurance', 'L': 'real estate', 'M_N': 'professional and support services', 'O-Q': 'public services, schools and health', 'TOTAL': 'all industries'}
+
+    def growth():
+        pub = {k[0]: v for k, v in de.euro('namq_10_a10', since='2014', unit='CLV_PCH_SM', s_adj='SCA', na_item='B1G', nace_r2=list(names)).items()}
+        for k, n in names.items():
+            lv = dict(D['real'][k])
+            series('Germany', f'Real output on a year earlier, {n}', {d: (v / b - 1) * 100 for d, v in lv.items() if (b := lv.get(f'{int(d[:4]) - 1}{d[4:]}'))}, pub[k], 'Eurostat, its own growth rate', 1, 0.06, n=24)
+    yield growth
+
+    def shares():
+        W = D['sectors']
+        y = max(W['TOTAL'])
+        add('Germany', 'Shares of the economy: the ten industries added up', sum(W[k][y] for k in ('A', 'B-E', 'F', 'G-I', 'J', 'K', 'L', 'M_N', 'O-Q', 'R-U')) / W['TOTAL'][y] * 100, 100, 'Eurostat, its own total', 1, 0.05, asof=y)
+        j = R['jobs']['DE']
+        y = max(j)
+        add('Germany', 'People in work: the industries added up', sum(j[y].values()) / 1000, R['jobstotal']['DE'][y] / 1000, 'Eurostat, its own total', 1, 0.02, 'million', y)
+    yield shares
+
+    def account():
+        def four(p):
+            return {d: sum(x[1] for x in p[i - 3:i + 1]) for i, (d, _) in enumerate(p) if i > 2}
+        ca, gdp = four(B['bop']['CA']), four(B['gdp'])
+        ours = {d[:4] + '-01-01': v / gdp[d] * 100 for d, v in ca.items() if d[5:7] == '10' and d in gdp}
+        series('Germany', 'Current account, share of GDP', ours, {y + '-01-01' if len(y) == 4 else y: v for y, v in wb('BN.CAB.XOKA.GD.ZS', 'DEU').items()}, 'International Monetary Fund, via the World Bank', 2, 0.5, n=8)
+    yield account
+
+
 def germany():
     import de
     D = J('de.json')
@@ -1916,7 +1947,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (world_trade, ()), (united_kingdom, ()), (germany, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_overview, ()), (india, ())]
     for g, a in groups:
         try:
             for fn in g(*a):
