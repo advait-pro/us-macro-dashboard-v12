@@ -11770,6 +11770,198 @@
   },
   {
    "kind": "case",
+   "id": "cancelled-and-uncancelled",
+   "tab": "fiscal",
+   "kicker": "Federal fiscal and debt",
+   "title": "In 2023 the American deficit doubled, and the official figures never showed it",
+   "dek": "In September 2022 the government wrote down the whole cost of forgiving student loans, on one day, before a single loan had been forgiven. The next summer the Supreme Court said it couldn't, and the cost was taken off again. No money moved either time. It was enough to hide a deficit that had about doubled in a year without a recession.",
+   "from": "2015-01",
+   "to": "2024-09",
+   "stats": [
+    {
+     "value": "{v:FYFSD@2022-10|tm1a}",
+     "label": "the deficit as published for fiscal 2022"
+    },
+    {
+     "value": "{v:FYFSD@2023-10|tm1a}",
+     "label": "the deficit as published for fiscal 2023"
+    },
+    {
+     "value": "{pch:FYFSD@2022-10..2023-10|pct0a}",
+     "label": "the rise between the two. Without the loan entries the Congressional Budget Office made it about double"
+    },
+    {
+     "value": "{v:UNRATE@2023-09|pct1}",
+     "label": "unemployment in September 2023, when deficits are usually small"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A very expensive afternoon",
+     "body": [
+      "The federal government's year ends on 30 September. In the last weeks of the 2022 year it had announced that it would cancel up to $10,000 of student debt for most borrowers, and $20,000 for some. The Education Department put the cost at about $380 billion. Under the rules, that went into the accounts at once.",
+      "It was the largest single thing in the budget that month and nothing happened. Nobody was sent a check. No loan was forgiven. A row in a ledger was changed to say that some money lent out years before was not going to come back."
+     ]
+    },
+    {
+     "title": "Why it was written down before it happened",
+     "body": [
+      "This looks like a trick, and it isn't one. It is there to prevent a trick. Until the early 1990s a government loan was counted like a gift: all of it was spending when it went out, and all of it was income when it came home. A guarantee cost nothing until the day it went wrong. Politicians could see at once which of those to prefer.",
+      "So Congress changed the rule. When a loan is made, the budget records what it is expected to lose over its whole life. When the terms change, it records the change in that loss straight away. It is what a careful bank would do. The bank, however, doesn't usually have its terms changed by a court."
+     ]
+    },
+    {
+     "title": "The year it was taken back",
+     "body": [
+      "On 30 June 2023 the Supreme Court ruled that the plan had no basis in the law it relied on. In August the Treasury took about $330 billion off that month's spending. That month's spending looked wonderfully low. The saving came from not doing something that had never been done.",
+      "So the published figures say this. The deficit was {v:FYFSD@2022-10|tm1a} in 2022 and {v:FYFSD@2023-10|tm1a} in 2023, a rise of {pch:FYFSD@2022-10..2023-10|pct0a}. Take the entry out of the first year and the reversal out of the second, and the Congressional Budget Office had it going from about one trillion to about two."
+     ],
+     "quote": "The cost was added in one year and removed in the next, and both years were wrong in opposite directions.",
+     "chart": {
+      "title": "What the published figures show",
+      "from": "2015-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "FYFSD",
+        "name": "Federal balance in the fiscal year, $ trillions",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 1e-06
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-09",
+        "label": "Pandemic"
+       },
+       {
+        "at": "2022-09",
+        "label": "Loan plan booked"
+       },
+       {
+        "at": "2023-09",
+        "label": "Loan plan reversed"
+       }
+      ],
+      "caption": "The step down from 2022 to 2023 looks gentle. Lift the 2022 point by nearly 0.4 and lower the 2023 point by about 0.3, and it is a drop.",
+      "link": [
+       "#fiscal?s=budget",
+       "Federal fiscal: the budget"
+      ]
+     }
+    },
+    {
+     "title": "What had really happened",
+     "body": [
+      "Something quite large had. Income tax receipts fell by about $450 billion. People had sold a great many shares at good prices in 2021 and paid the tax in the spring of 2022. Then the S&P 500 lost {pch:SPX@2021-12..2022-12|pct0a} of its value over 2022, and by the spring of 2023 there were fewer gains to tax.",
+      "Two other things came from the Federal Reserve. It had raised its rate from {v:FEDFUNDS@2022-02|pct1} to {v:FEDFUNDS@2023-08|pct1}. The government's interest payments went from {v:A091RC1Q027SBEA@2022-01|usd0} billion a year at the start of 2022 to {v:A091RC1Q027SBEA@2023-07|usd0} billion by the summer of 2023. And the Fed itself, which usually hands its profits to the Treasury, had stopped making any."
+     ],
+     "chart": {
+      "title": "The bill that did move",
+      "from": "2015-01",
+      "to": "2024-09",
+      "series": [
+       {
+        "id": "A091RC1Q027SBEA",
+        "name": "Federal interest payments, $ billions a year",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct1",
+        "color": "var(--color-ok)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-03",
+        "label": "Fed starts raising"
+       }
+      ],
+      "caption": "In 2020 and 2021 the government borrowed enormously and the interest bill hardly moved. It turns up within months of the first rise and keeps climbing after rates have stopped, as old debt is replaced.",
+      "link": [
+       "#fiscal?s=debt",
+       "Federal fiscal: debt and interest"
+      ]
+     }
+    },
+    {
+     "title": "Try the other gauge",
+     "body": [
+      "The sensible thing would be to ignore the deficit and look at the debt. Debt is money that has actually been borrowed. No forecast gets into it. In fiscal 2022 it rose by {d:GFDEBTN@2021-09..2022-09|tm1}, and in fiscal 2023 by {d:GFDEBTN@2022-09..2023-09|tm1}. On that evidence the second year was the better one.",
+      "It wasn't. The debt has a quirk of its own, which is a legal ceiling. In the first half of 2023 the government had reached it and lived on its cash and on delays, so that debt hardly moved from January to the start of June. Then the ceiling was suspended and it caught up. The same thing had happened in 2021, which pushed some of that year's borrowing into fiscal 2022. A debt can't be fudged, but its calendar can."
+     ],
+     "chart": {
+      "title": "A debt with a lid on it",
+      "from": "2021-01",
+      "to": "2024-09",
+      "series": [
+       {
+        "id": "GFDEBTN",
+        "name": "Federal debt at the end of the quarter, $ trillions",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 1e-06
+       },
+       {
+        "id": "WTREGEN",
+        "name": "The Treasury's cash at the Fed, $ trillions",
+        "fmt": "num1",
+        "color": "var(--color-accent)",
+        "right": true,
+        "scale": 1e-06
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-01",
+        "label": "Ceiling reached"
+       },
+       {
+        "at": "2023-06",
+        "label": "Ceiling suspended"
+       }
+      ],
+      "caption": "Blue goes flat in early 2023 while orange, the cash, is run down. Neither tells you what the government was really spending that spring.",
+      "link": [
+       "#fiscal?s=debt",
+       "Federal fiscal: debt"
+      ]
+     }
+    },
+    {
+     "title": "The number and the thing",
+     "body": [
+      "Was the forgiveness a good idea? People disagree about that for reasons of fairness which no ledger will settle: who had borrowed, who had already paid, and who had never gone. What the accounts could settle was much smaller. They got the plan's cost roughly right and its year badly wrong, because they had to assume that it would happen.",
+      "The missing headline mattered more than it seemed. A deficit of two trillion dollars with unemployment at {v:UNRATE@2023-09|pct1} is very unusual. In good times more tax comes in and less help goes out, and the gap ought to close. The published figure for 2024 was {v:FYFSD@2024-10|tm1a}, with no entries to blame. When an official number jumps, or when it should have and doesn't, find out what was counted before deciding what was done."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A deficit depends on what you call things",
+     "body": "The authors argue that a measured deficit rests on how payments are labelled, so that no single version is the true one. They propose asking what each generation will pay and receive over its life instead. That needs a good many assumptions of its own.",
+     "cite": "Auerbach, Gokhale and Kotlikoff (1994), *Generational Accounting: A Meaningful Way to Evaluate Fiscal Policy*, Journal of Economic Perspectives."
+    },
+    {
+     "title": "Lending is spending in a different coat",
+     "body": "Government loans and guarantees helped the American economy in 2010 by about as much as that year's share of the famous stimulus act, on this estimate, though the budget hardly showed it. Costed as a private lender would, they were also dearer than the books said.",
+     "cite": "Lucas (2016), *Credit Policy as Fiscal Policy*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "Who was in trouble with student loans",
+     "body": "By 2014 Americans owed more than a trillion dollars in federal student debt. The rise in defaults came mostly from people who had gone to for-profit colleges and, to a lesser degree, two-year ones. Many of them did badly in the job market afterwards.",
+     "cite": "Looney and Yannelis (2015), *A Crisis in Student Loans? How Changes in the Characteristics of Borrowers and in the Institutions They Attended Contributed to Rising Loan Defaults*, Brookings Papers on Economic Activity."
+    }
+   ],
+   "sources": "The deficit is from the Office of Management and Budget, by fiscal year ending 30 September. Debt and cash are from the Treasury and the Federal Reserve, interest payments from the Bureau of Economic Analysis, shares from S&P Dow Jones Indices by way of Yahoo Finance. The cost of the loan plan is the Education Department's estimate; the amount taken back and the deficits without the two entries are from the Congressional Budget Office's monthly reviews of August and September 2023; the fall in income tax is from the Treasury's statement for the year. Those are fixed. The debt here is all federal debt, including what the government owes its own trust funds, so its rise is larger than the deficit."
+  },
+  {
+   "kind": "case",
    "id": "gulf-war-oil-1991",
    "tab": "oilgas",
    "kicker": "Oil & Gas",
