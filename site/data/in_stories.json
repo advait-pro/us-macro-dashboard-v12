@@ -173,8 +173,8 @@
    "id": "taper-tantrum-2013",
    "tab": "in-external",
    "kicker": "India · Balance of payments",
-   "title": "A sentence in Washington cost the rupee a seventh of its value",
-   "dek": "On 22 May 2013 Ben Bernanke told Congress that the Federal Reserve might, at one of its next few meetings, start to buy fewer bonds. He wasn't talking about India and it is unlikely that he was thinking about it. By September a dollar cost Indians {pch:USDM@2013-05..2013-09|pct0} more.",
+   "title": "In 2013 India paid for a decision that America hadn't yet made",
+   "dek": "On 22 May 2013 Ben Bernanke told Congress that the Federal Reserve might, at one of its next few meetings, start to buy fewer bonds. By September a dollar cost Indians {pch:USDM@2013-05..2013-09|pct0} more. In December the Fed really did it, and the rupee hardly moved. The news had been the same. What had changed in between was India.",
    "from": "2012-01",
    "to": "2014-12",
    "stats": [
@@ -199,8 +199,8 @@
     {
      "title": "Living on other people's dollars",
      "body": [
-      "For four years American interest rates had been close to nothing, and money had gone looking for something better. A good deal of it went to India. That was handy, because India was buying far more from the world than it sold. The gap is called the current account deficit, and somebody has to lend you the difference.",
-      "In the last quarter of 2012 the gap was ${min:BOPCAN@2012-01..2013-12|num0a} billion, a record at the time. Oil was dear. Indians had also been buying gold by the hundred tonnes, because inflation was high and gold felt safer than a bank. For the year to March 2013 the deficit was 4.8% of GDP. It had been about the most comfortable way possible to become dependent on strangers."
+      "For four years American interest rates had been close to nothing, and money had gone looking for something better. A good deal of it went to India, which was buying far more from the world than it sold. The gap is called the current account deficit, and somebody abroad has to lend the difference.",
+      "In the last quarter of 2012 it was ${min:BOPCAN@2012-01..2013-12|num0a} billion, a record at the time. Oil was dear, and with inflation high many families had bought gold because it kept its value better than a bank deposit. For the year to March 2013 the deficit came to 4.8% of GDP. While the lenders were willing, nothing about this hurt. That is what makes it hard to correct in time."
      ],
      "chart": {
       "title": "The gap that somebody else has to fill",
@@ -224,7 +224,7 @@
         "label": "Bernanke speaks"
        }
       ],
-      "caption": "It gets worse for years and nobody minds. Then, in the summer of 2013, most of it closes in a single quarter. That is what running out of lenders looks like.",
+      "caption": "It gets worse for years while money is easy to find. Then most of it closes within a single quarter, in the summer of 2013.",
       "link": [
        "#in-external?s=bop",
        "India: balance of payments"
@@ -234,8 +234,8 @@
     {
      "title": "The summer",
      "body": [
-      "The money left first from places that needed it most and were easy to leave. A bank gave the group a name, the Fragile Five: India, Brazil, Indonesia, South Africa and Turkey. The rupee averaged {v:USDM@2013-05|num1} to the dollar in May, {v:USDM@2013-06|num1} in June and {v:USDM@2013-08|num1} in August.",
-      "The Reserve Bank sold dollars, ${v:RBIUSD@2013-07|num1a} billion of them in July. Its reserves fell from ${v:FXRES@2013-04|num0} billion in April to ${v:FXRES@2013-08|num0} billion in August. That is a lot of money, but the bigger problem with selling your reserves is that everybody can read the total."
+      "When American rates looked like rising, the money left first from the countries that depended on it most. A bank called five of them fragile: India, Brazil, Indonesia, South Africa and Turkey. The rupee averaged {v:USDM@2013-05|num1} to the dollar in May and {v:USDM@2013-08|num1} in August.",
+      "The Reserve Bank sold dollars to slow the fall, ${v:RBIUSD@2013-07|num1a} billion of them in July. Its reserves went from ${v:FXRES@2013-04|num0} billion in April to ${v:FXRES@2013-08|num0} billion in August. That was a loss of only {pch:FXRES@2013-04..2013-08|pct0a}, and it wasn't the size that worried people. They were watching the direction. A reserve that is being used starts to look like a countdown."
      ],
      "chart": {
       "title": "The price of a dollar, and the pile of them",
@@ -274,10 +274,10 @@
      }
     },
     {
-     "title": "Pulling every lever",
+     "title": "When each remedy raises a question",
      "body": [
-      "On 15 July the Reserve Bank raised the rate at which it lends to banks in a hurry from {v:MSF@2013-07-14|pct2} to {v:MSF@2013-07-15|pct2} in one go. It wanted to make rupees expensive to bet against. It also made them expensive to run a business with. The three-month rate went from {v:RATE3M@2013-06|pct1} in June to {v:RATE3M@2013-08|pct1} in August.",
-      "In August the government put the duty on gold up to 10%, the third rise in eight months. Indians have been getting gold past customs officers since there were customs officers, but imports did fall. None of it calmed anybody down. Each new measure told the market that the last one hadn't worked."
+      "On 15 July the Reserve Bank raised its emergency lending rate from {v:MSF@2013-07-14|pct2} to {v:MSF@2013-07-15|pct2} in one step. That made it expensive to bet against the rupee, and expensive to run a business as well. The three-month rate went from {v:RATE3M@2013-06|pct1} in June to {v:RATE3M@2013-08|pct1} in August. In the same month the duty on gold went up to 10%, the third rise in eight months.",
+      "Each step was reasonable. Taken one after another, they also told investors that the last one hadn't been enough. A government in this position is always sending two messages, that it is acting and that it needs to."
      ],
      "chart": {
       "title": "Money gets dear in a hurry",
@@ -303,7 +303,7 @@
         "label": "Emergency rate up"
        }
       ],
-      "caption": "Short money normally costs about the same as long money or less. In August 2013 it cost three points more. That is what an emergency looks like.",
+      "caption": "Short money normally costs about the same as long money or less. In August 2013 it cost about three points more, which happens when a central bank is defending its currency.",
       "link": [
        "#in-rates?s=history",
        "India rates: policy and credit"
@@ -311,25 +311,26 @@
      }
     },
     {
-     "title": "Ask the relatives",
+     "title": "Buying time",
      "body": [
-      "Raghuram Rajan took over the Reserve Bank on 4 September. On his first day he announced, among other things, an offer to the banks. If they could get Indians living abroad to deposit dollars for three years or more, the Reserve Bank would insure the banks against the rupee falling, at a cut price of 3.5% a year.",
-      "It was a subsidy, and it worked like one. Banks were expected to raise about $10 billion. They raised $34 billion by the end of November, counting a second offer that let the banks themselves borrow abroad. Some lent wealthy customers the money to deposit. Deposits from Indians abroad rose from ${v:NRI@2013-08|num0} billion in August to ${v:NRI@2013-12|num0} billion in December. In November alone the Reserve Bank took in ${v:RBIUSD@2013-11|num0} billion.",
-      "There was some luck as well. On 18 September the Fed met, and decided to carry on buying bonds as before."
+      "Raghuram Rajan took over the Reserve Bank on 4 September. The bank then made an offer. If Indian banks could persuade Indians living abroad to deposit dollars for three years or more, it would insure the banks against a fall in the rupee for 3.5% a year, well below the market price.",
+      "It was a subsidy, and it worked. Together with a second offer for banks' own borrowing abroad it brought in $34 billion by the end of November. Deposits from Indians abroad rose from ${v:NRI@2013-08|num0} billion in August to ${v:NRI@2013-12|num0} billion in December. The luck was good too: on 18 September the Fed decided to go on buying bonds as before.",
+      "The dollars were borrowed, not earned. Three years later they were due, and between September and December 2016 the same deposits fell by ${d:NRI@2016-09..2016-12|num0a} billion. By then the Reserve Bank had ${v:FXRES@2016-09|num0} billion, had said well ahead that it was coming, and the month passed without alarm. A loan had been turned into time, and the time had been used."
      ],
-     "quote": "The rupee was knocked over by something that the Fed might do, and helped up when the Fed did not do it."
+     "quote": "A loan had been turned into time, and the time had been used."
     },
     {
-     "title": "The real thing",
+     "title": "The same news, twice",
      "body": [
-      "The Fed did start to cut its purchases, in December 2013. The rupee went from {v:USDM@2013-12|num1} to the dollar that month to {v:USDM@2014-01|num1} in January. Not much happened, because by then there wasn't much to be afraid of. The current account deficit was down to ${v:BOPCAN@2014-01|num1a} billion in the first quarter of 2014.",
-      "India drew a simple conclusion, which was to own a great many dollars. Its reserves were ${v:FXRES@2013-08|num0} billion at the low point and ${v:FXRES@2026-05|num0} billion in May 2026. The rupee has gone on losing value, to {v:USDM@2026-11|num1} in November 2026. But it has taken its time about it, and people can plan for slow."
+      "The Fed did start to buy less in December 2013. The rupee went from {v:USDM@2013-12|num1} to the dollar that month to {v:USDM@2014-01|num1} in January. The current account deficit, ${v:BOPCAN@2013-04|num0a} billion in the spring, was ${v:BOPCAN@2014-01|num1a} billion in the first quarter of 2014. India no longer needed much from anybody. Two years of living beyond its means had ended in about six months, partly by choice, and partly because high interest rates and a cheap rupee left people little choice.",
+      "That puts the blame, and the comfort, in an awkward place. India didn't cause the shock, and it wasn't consulted. But the shock did most harm where there was a gap to be filled, and the gap had been visible for years.",
+      "Since then the country has kept a very large store of dollars, ${v:FXRES@2026-11|num0} billion in November 2026. The rupee has gone on losing value all the same, to {v:USDM@2026-11|num1}. The store doesn't stop that and isn't meant to. It buys the right to let it happen slowly, and to hear a sentence from Washington as news about America."
      ]
     }
    ],
    "lessons": [
     {
-     "title": "The easiest place to leave gets left first",
+     "title": "Investors sell what they can sell",
      "body": "The authors ask why some countries were hit harder. It helped little to have sound budgets or high growth. Countries suffered more if money had poured in before, pushing up the currency and the deficit, and if their markets were large. Investors sell what they can sell.",
      "cite": "Eichengreen and Gupta (2014), *Tapering Talk: The Impact of Expectations of Reduced Federal Reserve Security Purchases on Emerging Markets*, World Bank Policy Research Working Paper 6754."
     },
@@ -340,7 +341,7 @@
     },
     {
      "title": "A floating currency does not make you independent",
-     "body": "Textbooks say a country that lets its currency float can set its own interest rates. The author finds that credit and capital move with a worldwide cycle that American policy helps to drive, whatever the currency does. India in the summer of 2013 had a floating rupee, and an interest rate chosen with Washington in mind.",
+     "body": "Textbooks say that a country that lets its currency float can set its own interest rates. The author finds that credit and capital move with a worldwide cycle that American policy helps to drive, whatever the currency does. In the summer of 2013 the rupee floated, and Indian interest rates still followed events in Washington.",
      "cite": "Rey (2015), *Dilemma not Trilemma: The Global Financial Cycle and Monetary Policy Independence*, NBER Working Paper 21162."
     }
    ],
@@ -351,8 +352,8 @@
    "id": "bad-loans-2018",
    "tab": "in-banking",
    "kicker": "India · Banking",
-   "title": "The day India's banks were told to count their bad loans",
-   "dek": "In 2015 Indian banks reported that {v:NPA@2015-03-31|pct1} of their loans had gone bad. The central bank thought this was optimistic and sent inspectors to look at the books. Three years later the figure was {v:NPA@2018-03-31|pct1}. Most of those loans had not suddenly got worse. People had stopped pretending.",
+   "title": "India's bad loans nearly tripled in three years, mostly because somebody counted them",
+   "dek": "In March 2015 Indian banks reported that {v:NPA@2015-03-31|pct1} of their loans had gone bad. Three years later it was {v:NPA@2018-03-31|pct1}. In March 2025 it was {v:NPA@2025-03-31|pct1}. It looks like an illness and a recovery. The illness had begun long before the first figure, and the last one flatters the cure.",
    "from": "2004-03",
    "to": "2025-03",
    "stats": [
@@ -375,10 +376,10 @@
    ],
    "sections": [
     {
-     "title": "The party",
+     "title": "When everybody agrees",
      "body": [
-      "In the middle of the 2000s India was growing fast, and everybody could see that it needed power stations, steel mills and roads. The banks lent. In the year to March 2006 bank loans grew by {v:BKLOANY:yoy@2006-03-31|pct0}. The government owned most of the banking system and was in favour of power stations.",
-      "Then the world economy fell over, permits took years, and some of the power stations turned out to have no coal. Companies that had borrowed to build things had half-built things and whole debts."
+      "In the middle of the 2000s India was growing fast and needed power stations, steel mills and roads. The banks lent. In the year to March 2006 their loans grew by {v:BKLOANY:yoy@2006-03-31|pct0}. Governments wanted it, companies wanted it, and for a time the growth seemed to prove it right.",
+      "Then the world economy fell, permits took years, courts cancelled coal licences and some power stations had no fuel. Some of the lending had been careless, and in some cases there was fraud. Much of it had only been hopeful at the same moment as everybody else's."
      ],
      "chart": {
       "title": "Lending, year by year",
@@ -411,18 +412,17 @@
      }
     },
     {
-     "title": "Extend and pretend",
+     "title": "Giving it time",
      "body": [
-      "When a borrower cannot pay, a bank has two choices. It can say so, set money aside for the loss and explain itself to its shareholders. Or it can give the borrower longer to pay, perhaps with a new loan to cover the interest on the old one, and call the whole thing healthy.",
-      "After 2008 the Reserve Bank allowed the second one, for a while, to help firms through the crisis. It was meant to be a bridge. A good many people moved in and lived on it. In March 2014 the banks were reporting {v:NPA@2014-03-31|pct1} of loans as bad."
-     ],
-     "quote": "A bad loan is embarrassing on the day you admit it, and expensive on every day that you don't."
+      "When a borrower can't pay, a bank can say so and take the loss. Or it can give more time, perhaps with a new loan to cover the interest on the old one, and go on calling the loan healthy. After 2008 the Reserve Bank allowed the second for a while, to carry sound firms through a crisis that wasn't their fault.",
+      "The trouble is that from outside a firm that needs time and a firm that is finished look alike, and the banker who has to tell them apart is the one who made the loan. In March 2014 banks were reporting {v:NPA@2014-03-31|pct1} of loans as bad. Every person in the chain had a reason to wait for next year."
+     ]
     },
     {
-     "title": "The inspectors",
+     "title": "The count",
      "body": [
-      "In 2015 the Reserve Bank, then run by Raghuram Rajan, ended the special treatment and began what it called an asset quality review. Its inspectors went through the banks' large loans and told them which ones to call bad.",
-      "The figure went from {v:NPA@2015-03-31|pct1} in March 2015 to {v:NPA@2016-03-31|pct1} a year later and {v:NPA@2018-03-31|pct1} in March 2018. At the government's banks it was {v:NPAPUB@2018-03-31|pct1}, about one rupee in seven."
+      "In 2015 the Reserve Bank, then under Raghuram Rajan, sent its inspectors through the banks' large loans and told them which to call bad. The share went from {v:NPA@2015-03-31|pct1} in March 2015 to {v:NPA@2016-03-31|pct1} a year later and {v:NPA@2018-03-31|pct1} in March 2018. At the government's banks it reached {v:NPAPUB@2018-03-31|pct1}, about one rupee in seven, and at private ones {v:NPAPRIV@2018-03-31|pct1}.",
+      "Critics said that counting so strictly made things worse, because frightened banks stopped lending to anybody. There is something in it. Supporters said that the loans were just as bad before they were counted. That is true as well, and it is why the figure for 2014 should be read as a measure of what was being said and not of what was there."
      ],
      "chart": {
       "title": "Bad loans come out of hiding",
@@ -452,7 +452,7 @@
         "label": "The peak"
        }
       ],
-      "caption": "Orange nearly doubles in a single year. That is how long it takes to change a label. Paying for it takes most of a decade.",
+      "caption": "The share at the government's banks nearly doubles in one year, after the review. The loans hadn't changed that quickly. The description of them had.",
       "link": [
        "#in-banking?s=banks",
        "India banking: banks"
@@ -462,9 +462,8 @@
     {
      "title": "The bill",
      "body": [
-      "A bank that admits a loss must cover it. India's banks as a group lost money in the years to March 2018 and March 2019, and the government's banks lost {v:ROAPUB@2018-03-31|pct2a} of their assets in the first of them. They needed ₹3.2 trillion of new capital over five years, and most of it came from the government, which owned them. Taxpayers had paid for the power stations after all.",
-      "There was a new weapon too. A bankruptcy law passed in 2016 meant that the owners of a company that didn't pay could lose it. Indian tycoons had not generally thought of this as one of the risks.",
-      "Not much of the money came back. In the five years to March 2025 the government's banks wrote off loans of ₹{s:OFF5|num1} trillion and recovered ₹{s:BACK5|num1} trillion from loans that had been written off. A good part of the fall in bad loans is simply that they were crossed out."
+      "The government's banks lost {v:ROAPUB@2018-03-31|pct2a} of their assets in the year to March 2018. They needed ₹3.2 trillion of new capital over five years, most of it from the government. A bankruptcy law of 2016 also meant, for the first time, that owners who didn't pay could lose their company.",
+      "Why did the government's banks suffer more? They had made more of the long loans for big projects, often because governments of every colour had asked them to do what private banks wouldn't. That is one of the reasons for having them, and one of the costs."
      ],
      "chart": {
       "title": "Who made money and who didn't",
@@ -490,7 +489,7 @@
         "label": "After the review"
        }
       ],
-      "caption": "The lines start close together. Orange is sliding for years before the inspectors arrive, which is a hint that something was wrong. The table this comes from stops giving the split after 2020.",
+      "caption": "The lines start close together. The government's banks were earning less for years before the inspectors came. The table this comes from stops giving the split after 2020.",
       "link": [
        "#in-banking?s=profit",
        "India banking: profit"
@@ -498,11 +497,13 @@
      }
     },
     {
-     "title": "Clean",
+     "title": "What brought it down",
      "body": [
-      "By March 2025 bad loans were {v:NPA@2025-03-31|pct1} of the total, and government banks at {v:NPAPUB@2025-03-31|pct1} were not far behind private ones at {v:NPAPRIV@2025-03-31|pct1}. Banks as a whole earned {v:ROA@2025-03-31|pct1} on their assets, more than before the trouble started.",
-      "It had taken ten years. In the meantime a lot of ordinary firms had found it hard to borrow, because their bank was busy. The numbers of 2014 looked much better than those of 2018. They described a much worse banking system."
-     ]
+      "It is natural to suppose that the borrowers paid in the end. Some did. But in the five years to March 2025 the government's banks wrote off ₹{s:OFF5|num1} trillion and recovered ₹{s:BACK5|num1} trillion of loans written off. A loan that is written off is still owed, but it leaves the count.",
+      "There is a quieter reason. The figure is a share, and a share falls when the total grows. Between March 2018 and March 2025 bank loans went from ₹{v:BKLOANY@2018-03-31|num0} trillion to ₹{v:BKLOANY@2025-03-31|num0} trillion. If not one rupee of bad loans had been repaid or written off, and no new ones had been made, their share would still have dropped from {v:NPA@2018-03-31|pct1} to about 5.3%. Roughly two-thirds of the improvement would have come from lending more.",
+      "The banks are sound now by most measures, earning {v:ROA@2025-03-31|pct1} on their assets. But new loans are always good, because they haven't had time to be anything else. The figure looked best, last time, just after a long run of fast lending. In the year to March 2026 loans grew by {v:BKLOANY:yoy@2026-03-31|pct0}. That proves nothing. It is only the point in the story at which nobody asked before."
+     ],
+     "quote": "New loans are always good, because they haven't had time to be anything else."
     }
    ],
    "lessons": [
@@ -517,12 +518,12 @@
      "cite": "Chopra, Subramanian and Tantri (2021), *Bank Cleanups, Capitalization, and Lending: Evidence from India*, Review of Financial Studies."
     },
     {
-     "title": "Japan had tried it first",
+     "title": "Japan had met it earlier",
      "body": "In the 1990s large Japanese banks kept lending to firms that could not pay. The authors call them zombies. Industries full of them created fewer jobs and became less productive, and healthy firms there invested less, because they had to compete with rivals that did not need to make a profit.",
      "cite": "Caballero, Hoshi and Kashyap (2008), *Zombie Lending and Depressed Restructuring in Japan*, American Economic Review."
     }
    ],
-   "sources": "Bad loans, profits and lending: Reserve Bank of India, at the end of March each year. Bad loans are what the Reserve Bank calls gross non-performing assets. The new capital for government-owned banks, ₹3.19 trillion in the five years to March 2019, is from the Finance Ministry; loans written off and recovered are from its answers to parliament, added up here. One trillion rupees is one lakh crore."
+   "sources": "Bad loans, profits and lending: Reserve Bank of India, at the end of March each year. Bad loans are what the Reserve Bank calls gross non-performing assets. The new capital for government-owned banks, ₹3.19 trillion in the five years to March 2019, is from the Finance Ministry; loans written off and recovered are from its answers to parliament, added up here. One trillion rupees is one lakh crore. The share that would have remained if nothing had been repaid is calculated here: the bad loans of March 2018 divided by the total loans of March 2025. It is approximate, because the two tables cover slightly different loans and a merger added a large home lender's loans in 2023-24."
   },
   {
    "kind": "case",
@@ -1376,8 +1377,8 @@
    "id": "savers-paid-2020",
    "tab": "in-rates",
    "kicker": "India · Rates and credit",
-   "title": "For three years Indians who lent money had to pay for the privilege",
-   "dek": "From November 2019 to October 2022 the three-month interest rate in India was below inflation in every single month. In October 2020 it was {v:RATE3M@2020-10|pct1} while prices were rising by {v:CPIY@2020-10|pct1}. It was hard on savers. The government, which was borrowing more than it ever had, bore it well.",
+   "title": "For three years the reward for saving in India was less than nothing",
+   "dek": "From November 2019 to October 2022 the three-month interest rate in India was below inflation in every single month. In October 2020 it was {v:RATE3M@2020-10|pct1} while prices were rising by {v:CPIY@2020-10|pct1}. Low rates helped to hold up an economy in a pandemic, and helped a government to borrow. Somebody was on the other side of that help, and the sum is worth doing with care, because it is smaller than it looks and fell on people who could least avoid it.",
    "from": "2014-01",
    "to": "2026-11",
    "stats": [
@@ -1400,17 +1401,17 @@
    ],
    "sections": [
     {
-     "title": "How it is supposed to work",
+     "title": "What a saver expects",
      "body": [
-      "Lend somebody a hundred rupees for a year and you expect to get back enough to buy what a hundred would have bought, and a little more for your trouble. The little more is the real interest rate. For most of the five years before the pandemic India paid a generous one. In June 2017 the three-month rate was {v:RATE3M@2017-06|pct1} and inflation {v:CPIY@2017-06|pct1}.",
-      "In 2019 the price of onions went up, followed by that of everything else one eats, and inflation passed 7% in December. The Reserve Bank had been cutting rates because the economy was slowing. It was an awkward moment for a pandemic."
+      "Lend somebody a hundred rupees for a year and you expect to get back enough to buy what a hundred would have bought, and a little more for waiting. The little more is the real interest rate. In June 2017 India's was generous: the three-month rate was {v:RATE3M@2017-06|pct1} and inflation {v:CPIY@2017-06|pct1}.",
+      "In 2019 the price of onions rose, then that of most food, and inflation passed 7% in December. The Reserve Bank had been cutting rates because the economy was slowing. So savers were already losing a little when the virus came."
      ]
     },
     {
-     "title": "The largest loan in Indian history",
+     "title": "Borrowing twice as much for less",
      "body": [
-      "When it came the Reserve Bank cut again, and by May 2020 its rate was {v:REPO@2020-05-22|pct0}. The central government's deficit doubled to {v:DEFICIT@2020-10|pct1} of GDP. Normally, when somebody wants to borrow twice as much while prices are rising, lenders ask for more. The government found that it could borrow more cheaply than before. The average rate on the bonds it sold in 2020-21 was 5.79%, the lowest for seventeen years.",
-      "There were several reasons. Banks were full of deposits, since nobody could go out and spend, and few firms wanted a loan. By law banks have to keep 18% of their deposits in government bonds and suchlike, and they keep more. And the Reserve Bank was in the market itself."
+      "By May 2020 the Reserve Bank's rate was {v:REPO@2020-05-22|pct0}. The central government's deficit doubled to {v:DEFICIT@2020-10|pct1} of GDP. Usually, when somebody wants to borrow twice as much while prices are rising, lenders ask for more. The average rate on the bonds sold in 2020-21 was 5.79%, the lowest for seventeen years.",
+      "There were several reasons. Banks were full of deposits, because people couldn't go out and spend, and few firms wanted a loan. By law banks had to keep 18% of their deposits in government bonds and similar assets, and they kept more. And the Reserve Bank was buying bonds itself."
      ],
      "chart": {
       "title": "What lenders got, and what prices did",
@@ -1436,7 +1437,7 @@
         "label": "Lockdown"
        }
       ],
-      "caption": "Blue ought to be on top. From late 2019 to late 2022 it isn't.",
+      "caption": "In ordinary times the interest rate is the higher line. From late 2019 to late 2022 it is the lower one.",
       "link": [
        "#in-rates?s=history",
        "India: policy, spreads and credit"
@@ -1444,19 +1445,18 @@
      }
     },
     {
-     "title": "A public good",
+     "title": "Two things at once",
      "body": [
-      "In October 2020 the Reserve Bank described the orderly evolution of the yield curve as a public good, for which it and the market had a shared responsibility. The market understood this to mean that the ten-year rate ought to stay near 6%. In April 2021 the bank went further. It announced in advance how many bonds it would buy, beginning with ₹1 trillion in three months.",
-      "It did not call this keeping rates down for the government, and it had a respectable case. The economy had shrunk, and high rates would have made it worse. But the effect was the same. The ten-year rate stayed between {min:Y10M@2020-06..2021-12|pct1} and {max:Y10M@2020-06..2021-12|pct1} until the end of 2021, whatever prices did."
+      "In October 2020 the Reserve Bank called the orderly evolution of the yield curve a public good. In April 2021 it announced in advance how many bonds it would buy, beginning with ₹1 trillion in three months. Until the end of that year the ten-year rate stayed between {min:Y10M@2020-06..2021-12|pct1} and {max:Y10M@2020-06..2021-12|pct1}.",
+      "Was this support for the economy or cheap money for the government? It was both, and the two can't be separated by looking at the bank's actions, because they would have been the same. The economy had shrunk by nearly a quarter in one season. Higher rates would have cost jobs, among them the jobs of savers. The case for low rates was strong. It is just that the case doesn't say who should pay for them."
      ]
     },
     {
-     "title": "Who paid",
+     "title": "The size of it",
      "body": [
-      "In March 2021 fixed deposits in Indian banks paid {v:DEPRATE@2021-03-31|pct1} on average. Over the next twelve months prices rose by {v:CPIY@2022-03|pct1}. Anybody who left ₹100,000 in the bank for the year could buy less at the end of it than at the beginning, and might owe tax on the interest as well.",
-      "Deposits are where the careful keep their money, and the old. Nobody sent them a bill. Parliament did not vote on it. That is the beauty of the arrangement as a way of raising money, and also what is wrong with it."
+      "Take ₹100,000 in fixed deposits in March 2020, renewed each year at the average rate that banks were paying. Three years later it had grown to about ₹117,600. The things that had cost ₹100,000 now cost about ₹119,200. The loss was a little over 1%. For somebody who paid tax on the interest at 20% it was more than 4%.",
+      "That is no ruin, and headlines about a war on savers claimed too much. But compare it with what was expected. In ordinary years the same deposit might have gained 2% a year, and retired people live on that. And those with shares did very well in the same three years. The loss fell on people who had chosen safety, usually because they couldn't afford anything else."
      ],
-     "quote": "A tax that nobody votes for and nobody notices is the finance minister's idea of heaven.",
      "chart": {
       "title": "The three-month rate after inflation",
       "from": "2014-01",
@@ -1479,7 +1479,7 @@
         "label": "First rise"
        }
       ],
-      "caption": "Below zero, the lender is paying the borrower. It stayed there for three years, went a long way back up, and has just slipped under again.",
+      "caption": "Below zero, a lender gets back less than was lent, measured in what it buys. It stayed there for three years, rose well above, and has just slipped under again.",
       "link": [
        "#in-rates?s=history",
        "India: policy, spreads and credit"
@@ -1487,11 +1487,13 @@
      }
     },
     {
-     "title": "The end of it",
+     "title": "A tax without a vote",
      "body": [
-      "In 2022 oil and wheat jumped after Russia invaded Ukraine, and in April inflation reached {v:CPIY@2022-04|pct1}. On 4 May, a month before its next meeting was due, the Reserve Bank raised its rate. By February 2023 it had gone from 4% to {v:REPO@2023-02-08|pct1}. In between it had missed its inflation target for so long that the law obliged it to write to the government and explain. The letter was not published.",
-      "Savers got their own back in the end. In October 2025 inflation was {v:CPIY@2025-10|pct1}, and the three-month rate was {v:REAL3M@2025-10|num1} points above it. By November 2026 prices were rising by {v:CPIY@2026-11|pct1} again and the three-month rate was {v:RATE3M@2026-11|pct1}. Lenders are paying for the privilege once more."
-     ]
+      "In April 2022 inflation reached {v:CPIY@2022-04|pct1}. On 4 May, a month before its next meeting was due, the Reserve Bank raised its rate, and by February 2023 it was {v:REPO@2023-02-08|pct1}. Inflation had been above the target's upper limit for so long that the law obliged the bank to write to the government and explain. The letter wasn't published.",
+      "Savers had better years after that. In October 2025 the three-month rate was {v:REAL3M@2025-10|num1} points above inflation. By November 2026 prices were rising by {v:CPIY@2026-11|pct1} against a rate of {v:RATE3M@2026-11|pct1}, and the sign had turned again.",
+      "If the government had asked every depositor for 1% to help pay for the pandemic, there would have been a debate, and exemptions for the old and the poor. Many people would have agreed to it. Nothing of the kind was needed, because it happened by itself. A cost that nobody decides on is also one that nobody thinks of sharing out."
+     ],
+     "quote": "A cost that nobody decides on is also one that nobody thinks of sharing out."
     }
    ],
    "lessons": [
@@ -1506,12 +1508,12 @@
      "cite": "Chari, Dovis and Kehoe (2020), *On the Optimality of Financial Repression*, Journal of Political Economy."
     },
     {
-     "title": "Why there is so much gold in the cupboard",
-     "body": "Indian families keep most of their wealth in land, buildings and gold, and not much in financial assets. They hold far more gold than Chinese families do. Differences in age, wealth and income don't account for it. Three years like these can't have helped.",
+     "title": "Why so much is kept in gold",
+     "body": "Indian families keep most of their wealth in land, buildings and gold, and little in financial assets. They hold far more gold than Chinese families do, and differences in age, wealth and income don't account for it. Years in which deposits lose to prices give one possible reason.",
      "cite": "Badarinza, Balasubramaniam and Ramadorai (2017), *The Indian Household Finance Landscape*, India Policy Forum."
     }
    ],
-   "sources": "Interest rates: OECD monthly averages. The repo rate and the average rate on deposits: Reserve Bank of India. Consumer prices: Ministry of Statistics and Programme Implementation. Deficit: Controller General of Accounts and budget papers. Rates after inflation are calculated here by taking away the inflation of the past year; savers care about the inflation to come, which nobody knew. The bank's words of October 2020 are from its own policy documents. The average cost of government borrowing in 2020-21 is from the Reserve Bank's annual report."
+   "sources": "Interest rates: OECD monthly averages. The repo rate and the average rate on deposits: Reserve Bank of India. Consumer prices: Ministry of Statistics and Programme Implementation. Deficit: Controller General of Accounts and budget papers. Rates after inflation are calculated here by taking away the inflation of the past year; savers care about the inflation to come, which nobody knew. The bank's words of October 2020 are from its own policy documents. The average cost of government borrowing in 2020-21 is from the Reserve Bank's annual report. The example of the ₹100,000 deposit is calculated here from the average deposit rates of March 2020, 2021 and 2022 (6.38%, 5.28% and 5.03%) and the rise in prices over the year to March 2021, 2022 and 2023. The rate one could get at a particular bank was different."
   },
   {
    "kind": "case",

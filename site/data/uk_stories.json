@@ -5,8 +5,8 @@
    "id": "gilt-crisis-2022",
    "tab": "uk-rates",
    "kicker": "UK · Rates and credit",
-   "title": "The safest pensions in Britain nearly broke the bond market",
-   "dek": "In September 2022 the British government announced tax cuts and did not say how it would pay for them. Lenders were unimpressed. That should have been bad news for the government. It turned out to be worse news for pension funds, which had bought insurance against exactly the wrong thing.",
+   "title": "In September 2022 Britain's pension funds were getting richer and running out of money",
+   "dek": "The government announced large tax cuts, to be paid for by borrowing, and long-term interest rates jumped. Rising rates are good for an old pension scheme. By the end of that month the schemes as a group had the healthiest accounts in their history. In the same week some of their funds were close to collapse, and the Bank of England had to step in. Both facts have the same cause.",
    "from": "2022-01",
    "to": "2026-12",
    "stats": [
@@ -31,8 +31,8 @@
     {
      "title": "Three trading days",
      "body": [
-      "On Friday 23 September the new chancellor, Kwasi Kwarteng, announced the biggest tax cuts in fifty years. They were to be paid for by borrowing. The government borrows by selling bonds, which in Britain are called gilts. When people don't want them, the price falls and the interest rate goes up.",
-      "They didn't want them. The rate on 30-year gilts was {v:SPOT30_D@2022-09-22|pct2} on the Thursday. By Friday night it was {v:SPOT30_D@2022-09-23|pct2}, on Monday {v:SPOT30_D@2022-09-26|pct2} and on Tuesday {v:SPOT30_D@2022-09-27|pct2}. It often takes that rate a year or more to move so far. The pound went from ${v:GBPUSD_D@2022-09-22|num2} to ${v:GBPUSD_D@2022-09-28|num2}, and for a few minutes early on the Monday it was the cheapest it had ever been."
+      "On Friday 23 September the new chancellor, Kwasi Kwarteng, announced the biggest tax cuts in fifty years. The aim was faster growth. The government borrows by selling bonds, called gilts, and when investors want fewer of them the price falls and the interest rate rises.",
+      "The rate on 30-year gilts was {v:SPOT30_D@2022-09-22|pct2} on the Thursday, {v:SPOT30_D@2022-09-23|pct2} by Friday night, {v:SPOT30_D@2022-09-26|pct2} on Monday and {v:SPOT30_D@2022-09-27|pct2} on Tuesday. It often takes a year or more to move so far. Rates were rising across the world that month, and investors had doubts about the plan, which came without the usual independent forecast. Neither explains why the calmest part of the market moved the most."
      ],
      "chart": {
       "title": "Up in three days, down in one, and up again",
@@ -66,7 +66,7 @@
         "label": "Bank stops"
        }
       ],
-      "caption": "The orange line is usually the calm one. In the last week of September it moves further than the blue one, in both directions. That is the sign that somebody in the 30-year market has to sell.",
+      "caption": "The 30-year rate is usually the calmer of the two. In the last week of September it moves further than the 10-year, in both directions, which is a sign that somebody in that market had to sell.",
       "link": [
        "#uk-rates?s=yields",
        "UK rates: yields and the curve"
@@ -74,27 +74,25 @@
      }
     },
     {
-     "title": "The insurance",
+     "title": "Richer and out of cash",
      "body": [
-      "An old company pension scheme owes money for the next fifty years. When interest rates fall, those promises get more expensive. So the schemes had bought protection: funds that gain when rates fall and lose when rates rise. The name is liability-driven investment, or LDI. The funds borrowed to buy more gilts than the schemes could pay for, and put up some of their gilts as security.",
-      "Rising rates should be wonderful for a pension scheme. What it owes shrinks faster than what it owns. But the gain is on paper and arrives over decades, while the lender wants more security by this afternoon. The schemes were getting richer and running out of cash.",
-      "To raise the cash they sold what they had. They had gilts."
-     ],
-     "quote": "Selling pushed the price down, and the lower price brought a bigger demand for cash. Each fund was being prudent."
+      "An old company pension scheme owes money for the next fifty years. When rates fall those promises cost more, so schemes had bought protection: funds that gain when rates fall and lose when they rise. The funds borrowed, so that a scheme could be protected without tying up all its money.",
+      "Suppose that a fund has £100 of its own, borrows £200 and buys £300 of gilts. The gilts fall by a fifth. They are worth £240, the £200 is still owed, and the fund's £100 has become £40. The lender wants more security, today. Meanwhile the pensions it protects have become much cheaper to provide, which is worth more than the loss, and arrives over fifty years.",
+      "At the end of August the schemes in the national index had £125 for every £100 they would need by its measure. At the end of September they had £135. It was the best figure on record at the time, reached in the month when some of the funds nearly failed. To raise cash they sold what they had, which was gilts. That pushed the price down and brought new demands."
+     ]
     },
     {
      "title": "The Bank buys",
      "body": [
-      "On Wednesday 28 September the Bank of England said it would buy long gilts, up to £5 billion a day, for thirteen working days. The 30-year rate fell from {v:SPOT30_D@2022-09-27|pct2} to {v:SPOT30_D@2022-09-28|pct2} before the day was out.",
-      "The Bank had a problem of its own. It was trying to bring down inflation of {v:CPIY@2022-09|pct1}, and buying bonds is what central banks do to push inflation up. So it gave an end date and stuck to it. Rates crept back to {v:SPOT30_D@2022-10-12|pct2} by 12 October. The governor, Andrew Bailey, told the funds that they had three days left to sort themselves out.",
-      "They managed. The Bank had offered to buy up to £65 billion of gilts and in the end bought £19.3 billion. By the middle of January it had sold them all, for £23.1 billion. It had been trying to stop a panic and had accidentally made a very good trade."
+      "On Wednesday 28 September the Bank of England offered to buy long gilts, up to £5 billion a day, for thirteen working days. The 30-year rate fell from {v:SPOT30_D@2022-09-27|pct2} to {v:SPOT30_D@2022-09-28|pct2} before the day was out.",
+      "The Bank was in an awkward position. With inflation at {v:CPIY@2022-09|pct1} it was about to start selling bonds, and here it was buying them. So it set an end date and kept to it. It bought £19.3 billion, much less than it had offered, and by January had sold them all for £23.1 billion. An economist's study later put about half of the fall in gilt prices that autumn down to the forced sales. The rest was a judgement about the economy and the plan. In the week itself nobody could tell the two apart."
      ]
     },
     {
      "title": "Who paid",
      "body": [
-      "Mr Kwarteng lost his job on 14 October, the day the Bank stopped buying. His successor cancelled nearly all of the tax cuts the following Monday, and the 30-year rate fell to {v:SPOT30_D@2022-10-17|pct2} that evening. Liz Truss announced that she was going the same week.",
-      "The other bill went to people buying houses. Lenders set the price of a fixed mortgage from gilt rates, and some simply took theirs off sale. A two-year fix cost {v:MORT2@2022-08|pct2} in August and {v:MORT2@2022-10|pct2} in October. The Bank's own rate was going up anyway, so some of that rise was coming. But by {mind:MORT2@2022-11..2023-06} the same mortgage was down to {min:MORT2@2022-11..2023-06|pct2}, although Bank Rate had gone up from {v:BANKRATE@2022-10|pct2} to over 4%. Banks approved {v:APPROVALS@2022-08|num0} mortgages in August and {v:APPROVALS@2023-01|num0} in January."
+      "Mr Kwarteng left his post on 14 October, and his successor withdrew nearly all of the tax cuts the following Monday. Liz Truss announced her resignation as prime minister that week. Their supporters say that the Bank and the regulators had let a weakness build up in the pension system. Their critics say that the plan was launched without preparing anybody for it. The evidence leaves room for both.",
+      "People buying houses had no part in it and paid some of the cost. A two-year fixed mortgage was {v:MORT2@2022-08|pct2} in August and {v:MORT2@2022-10|pct2} in October. Rates were going up anyway. But by {mind:MORT2@2022-11..2023-06} the same mortgage was down to {min:MORT2@2022-11..2023-06|pct2}, although Bank Rate had gone from {v:BANKRATE@2022-10|pct2} to over 4%. That difference is roughly what the crisis cost those who had to sign in those weeks."
      ],
      "chart": {
       "title": "The mortgage bill came early",
@@ -128,10 +126,11 @@
      }
     },
     {
-     "title": "The strange part",
+     "title": "Speed",
      "body": [
-      "In the week everyone remembers, the government paid less than 5% to borrow for thirty years. By {maxd:SPOT30@2023-01..2026-12} it was paying {max:SPOT30@2023-01..2026-12|pct1} on average, and no pension fund had to be rescued.",
-      "Some of the reason is that regulators had made the funds hold much more cash. The rest is speed. A rate that rises by a point in three years is a problem for the Treasury. A rate that rises by a point in three working days is a problem for everybody who has promised to pay by the evening."
+      "In the week that everyone remembers, the government could borrow for thirty years at less than 5%. By {maxd:SPOT30@2023-01..2026-12} it was paying {max:SPOT30@2023-01..2026-12|pct1} on average, and no pension fund had to be rescued.",
+      "One reason is that regulators made the funds hold much more cash. The other is that it took three years. A higher rate reached slowly is a burden on the Treasury and on every household with a mortgage, and it can be planned for. The same rise in three days breaks whoever has promised to pay by the evening.",
+      "The funds had been bought to make pensions safer, and on their own terms they did. They had been tested against the danger that rates would fall too low. Nobody had thought to ask what would happen if good news came too fast. It is worth asking of anything that is described as insurance: what does it need from us on the day that it isn't needed?"
      ],
      "chart": {
       "title": "Higher since, and quieter",
@@ -156,7 +155,8 @@
        "#uk-rates?s=yields",
        "UK rates: yields and the curve"
       ]
-     }
+     },
+     "quote": "What does it need from us on the day that it isn't needed?"
     }
    ],
    "lessons": [
@@ -167,7 +167,7 @@
     },
     {
      "title": "Cash problems and price problems feed each other",
-     "body": "When lenders ask for more security, traders sell. Selling moves prices, and lenders see the move and ask for more. The authors call this a liquidity spiral. They described it thirteen years before British pension funds tried it out.",
+     "body": "When lenders ask for more security, traders sell. Selling moves prices, and lenders see the move and ask for more. The authors call this a liquidity spiral. They described it thirteen years before it reached British pension funds.",
      "cite": "Brunnermeier and Pedersen (2009), *Market Liquidity and Funding Liquidity*, Review of Financial Studies."
     },
     {
@@ -176,7 +176,7 @@
      "cite": "Chen and Kemp (2023), *Putting Out the NBFire: Lessons from the UK's Liability-Driven Investment (LDI) Crisis*, IMF Working Paper 2023/210."
     }
    ],
-   "sources": "Gilt yields, Bank Rate, the pound and mortgage rates: Bank of England; inflation: Office for National Statistics. Yields are end-of-day figures from the Bank's fitted curve, so they differ a little from the prices quoted in the news at the time. The size and dates of the Bank's purchases and sales, and the quotation from the governor, are from the Bank's own statements and press reports from October 2022 and January 2023."
+   "sources": "Gilt yields, Bank Rate, the pound and mortgage rates: Bank of England; inflation: Office for National Statistics. Yields are end-of-day figures from the Bank's fitted curve, so they differ a little from the prices quoted in the news at the time. The size and dates of the Bank's purchases and sales, and the quotation from the governor, are from the Bank's own statements and press reports from October 2022 and January 2023. The funding of pension schemes is from the Pension Protection Fund's PPF 7800 index, which measures schemes against the cost of the compensation the Fund would pay: 125.1% at the end of August 2022 and 134.8% at the end of September. The share of the price fall put down to forced sales is from Pinter and others, Fire sales of safe assets, Bank of England Staff Working Paper, 2024. The fund with £100 is an example."
   },
   {
    "kind": "case",
@@ -560,8 +560,8 @@
    "id": "productivity-stopped-2008",
    "tab": "uk-economy",
    "kicker": "UK · Economy",
-   "title": "In 2008 Britain nearly stopped getting better at work, and nobody is sure why",
-   "dek": "For as long as anyone had kept count, British workers had made a little more in an hour in almost every year than in the year before. It paid for everything: higher wages, shorter weeks, the health service. In 2008 it slowed to a crawl. The banks recovered. The jobs came back. The old speed didn't.",
+   "title": "Britain kept working and nearly stopped getting better at it",
+   "dek": "For as long as anyone had kept count, British workers had made a little more in an hour in almost every year than in the year before. It paid for higher wages, shorter weeks and the health service. After 2008 it slowed to a crawl. The banks recovered and the jobs came back. The old speed didn't, and nobody can say for certain why.",
    "from": "2000-01",
    "to": "2026-09",
    "stats": [
@@ -586,15 +586,15 @@
     {
      "title": "The engine",
      "body": [
-      "There are two ways for a country to make more. It can work more hours, or it can make more in each hour. The first has a limit, which is called being tired. The second has none that anyone has found, and nearly all of the difference between now and 1900 comes from it.",
-      "From 2000 to 2007 output per hour in Britain grew by {s:OLDPACE|pct1} a year. It doesn't sound like much. At that speed it doubles in about forty years, so that each generation ends up twice as well off as its parents without working any harder."
+      "A country can make more by working more hours, or by making more in each hour. The first has a limit. From 2000 to 2007 the economy grew by about 2.5% a year, and about seven-tenths of that came from the second. Output per hour rose by {s:OLDPACE|pct1} a year.",
+      "It doesn't sound like much. At that speed it doubles in about forty years, so that each generation ends up twice as well off as its parents for the same amount of work. Almost every promise that politicians of any party have made since the war has rested on it, usually without saying so."
      ]
     },
     {
-     "title": "The crash",
+     "title": "The rebound that didn't come",
      "body": [
-      "Then the banks fell over. Between the start of 2008 and the spring of 2009 the economy shrank by {pch:GDPREAL@2008-01..2009-04|pct1a}. Output per hour fell too, which is normal. In a slump firms keep more people than they need, because they expect to need them again.",
-      "What is supposed to happen next is a rebound. After a year or two the work comes back, the spare people get busy and the old path is reached again. Everybody waited for it. In the eight years to the start of 2016 output per hour grew by {pch:OPH@2008-01..2016-01|pct0}, in total."
+      "Between the start of 2008 and the spring of 2009 the economy shrank by {pch:GDPREAL@2008-01..2009-04|pct1a}. Output per hour fell too, which is normal, because firms keep people they expect to need again.",
+      "What should follow is a rebound, when the spare people get busy. In the eight years to the start of 2016 output per hour grew by {pch:OPH@2008-01..2016-01|pct0} in total. Year after year the official forecast showed the old speed returning soon, and year after year it was moved back. It is easy to see why. A slowdown looks like a delay until enough time has passed, and nobody can say in advance how much is enough."
      ],
      "chart": {
       "title": "The path not taken",
@@ -620,7 +620,7 @@
         "label": "The crash"
        }
       ],
-      "caption": "Up to 2008 you can hardly tell the lines apart. The distance between them now is the most expensive thing that has happened to Britain this century. The bump in 2020 is the pandemic, when low-output work such as restaurants shut.",
+      "caption": "Up to 2008 you can hardly tell the lines apart. The space between them now is what has gone missing. The bump in 2020 is the pandemic, when low-output work such as restaurants shut.",
       "link": [
        "#uk-economy?s=growth",
        "UK economy: growth"
@@ -628,12 +628,11 @@
      }
     },
     {
-     "title": "Plenty of jobs",
+     "title": "The good news that hid it",
      "body": [
-      "The strange thing was the jobs. After a fall like that unemployment ought to have been dreadful. It rose from {v:UNRATE@2008-01|pct1} to {max:UNRATE@2009-01..2013-12|pct1} and then came down. By the start of 2020 {v:EMPRATE@2020-01|pct1} of people between 16 and 64 had a job.",
-      "They were paid for it in a way that took some noticing. From 2010 to 2014 prices rose faster than pay almost without a break. In the summer of 2011 pay was falling behind by {v:REALPAY@2011-07|pct1a} a year. Workers were cheap, so firms hired workers. They did not buy machines: business investment was {pch:BUSINV@2008-01..2010-01|pct0a} lower at the start of 2010 than two years before."
+      "After such a fall unemployment ought to have been dreadful. It rose from {v:UNRATE@2008-01|pct1} to {max:UNRATE@2009-01..2013-12|pct1} and came down again. By the start of 2020 {v:EMPRATE@2020-01|pct1} of people between 16 and 64 had a job.",
+      "The price was pay. From 2010 to 2014 prices rose faster than wages almost without a break. In effect the country shared out the loss by letting nearly everybody earn a little less, where earlier slumps had left millions with nothing. Many people would choose that. But when workers cost less every year, a firm has less reason to buy a machine, and business investment was {pch:BUSINV@2008-01..2010-01|pct0a} lower at the start of 2010 than two years before. The thing that made the slump kinder may have made it longer."
      ],
-     "quote": "Give a firm the choice between a new machine and a person who costs less every year, and it will hire the person.",
      "chart": {
       "title": "Working more, for less",
       "from": "2005-01",
@@ -664,20 +663,22 @@
        "#uk-economy?s=labour",
        "UK economy: labour"
       ]
-     }
+     },
+     "quote": "The thing that made the slump kinder may have made it longer."
     },
     {
      "title": "The suspects",
      "body": [
-      "Everybody has a favourite culprit. The two industries that shone before 2008 were finance and North Sea oil. Some of the banks' brilliance turned out not to exist, and the oil was running out. Banks nursed weak firms along at low interest rates when they might have closed. Investment stalled again after the vote to leave the European Union in 2016.",
-      "Each of these explains a slice. Economists have weighed the slices, and they don't add up to the cake. Most rich countries slowed down at about the same time, which suggests that part of it is not British at all. Britain just did it with more commitment."
+      "Finance and North Sea oil had shone before 2008. Some of the banks' output turned out to be risk that hadn't gone wrong yet, and the oil was running down. Weak firms were kept going at low interest rates. Public investment was cut. Business investment stalled after the vote to leave the European Union in 2016, and economists still argue about how much of that was the vote.",
+      "Each explains a slice, and researchers who add up the slices don't get the whole. Most rich countries slowed at about the same time, so part of it isn't British at all. Britain slowed more than most, so part of it is. Anybody who offers one cause has usually chosen it before looking."
      ]
     },
     {
-     "title": "What it costs",
+     "title": "What a missing increase looks like",
      "body": [
-      "By the summer of 2026 output per hour was {v:OPHGAP@2026-07|pct0a} below the old path. Turn that round, and if the path had held, each hour of work would now produce {s:MISSED|pct0} more. That is roughly the size of the argument that Britain has been having ever since about who should go without.",
-      "The rate has picked up a little of late: output per hour in the third quarter of 2026 was {v:OPH:yoy@2026-07|pct1} higher than a year before. People have announced the end of the puzzle before. It is worth checking again in ten years."
+      "By the summer of 2026 output per hour was {v:OPHGAP@2026-07|pct0a} below the old path. Had the path held, each hour of work would now produce {s:MISSED|pct0} more. Of course, the years before 2008 may have been too good to last, and then the true loss is smaller.",
+      "In November 2025 the official forecaster stopped expecting the old speed to come back, and settled on 1% a year. At 1.8% a year output per hour doubles in about forty years. At 1% it takes seventy. That is the difference between something that happens in a working life and something that happens in a whole one.",
+      "So much of what Britain has argued about since, from tuition fees to waiting lists to who should pay for care, has been about how to share. Such arguments were always there. When there was a little more every year they could be settled by giving most of the increase to one side and some to the other. It is much harder to be generous out of a total that doesn't grow, and it would be a mistake to think that people have simply become less so."
      ]
     }
    ],
@@ -698,7 +699,7 @@
      "cite": "Pessoa and Van Reenen (2014), *The UK Productivity and Jobs Puzzle: Does the Answer Lie in Wage Flexibility?*, Economic Journal."
     }
    ],
-   "sources": "Everything here is from the Office for National Statistics. The old path is calculated: output per hour is carried forward from its 2007 average at the yearly rate between the averages of 2000 and 2007. A different choice of years gives a different line and a different gap. Pay is regular pay without bonuses, less the change in consumer prices."
+   "sources": "Everything here is from the Office for National Statistics. The old path is calculated: output per hour is carried forward from its 2007 average at the yearly rate between the averages of 2000 and 2007. A different choice of years gives a different line and a different gap. Pay is regular pay without bonuses, less the change in consumer prices. The split of growth into hours and output per hour is calculated here from GDP and output per hour, comparing the averages of 2000 and 2007. The official forecaster is the Office for Budget Responsibility; its forecast of 1% a year is from November 2025."
   },
   {
    "kind": "case",
@@ -1042,8 +1043,8 @@
    "id": "bank-lends-it-back",
    "tab": "uk-liquidity",
    "kicker": "UK · Liquidity",
-   "title": "The Bank of England is taking its money back and lending it out again",
-   "dek": "Between 2009 and 2021 the Bank of England created nearly £900 billion and bought bonds with it, almost all of them the government's. Since 2022 it has been putting the money away. It turns out that the banks had got used to having it around. By November 2026 they were borrowing £{v:BANKLOANS@2026-11|num0} billion of it back.",
+   "title": "The Bank of England is taking its money back and lending more than half of it out again",
+   "dek": "Between 2009 and 2021 the Bank of England created nearly £900 billion and bought bonds with it, almost all of them the government's. Since 2022 it has been putting the money away. In November 2026 commercial banks were borrowing £{v:BANKLOANS@2026-11|num0} billion of it back. It is an experiment in finding out how much money a banking system needs, by taking it away and seeing who asks.",
    "from": "2006-05",
    "to": "2026-11",
    "stats": [
@@ -1066,17 +1067,17 @@
    ],
    "sections": [
     {
-     "title": "What a bank keeps in the bank",
+     "title": "The banks' own bank",
      "body": [
-      "Banks have a bank. When you pay your landlord and he uses a different one from yours, the two settle up by moving money between their accounts at the Bank of England. These balances are called reserves. No customer ever sees them, and nothing works without them.",
-      "In July 2007 the whole British banking system managed on £{v:RESERVES@2007-07|num0} billion. It was like running a restaurant with one spare plate. It is very efficient, and you find out about the drawback all at once."
+      "When you pay your rent and your landlord uses a different bank from yours, the two banks settle by moving money between their accounts at the Bank of England. These balances are called reserves. Customers never see them, and nothing works without them.",
+      "In July 2007 the whole British banking system managed on £{v:RESERVES@2007-07|num0} billion. It was thought efficient. Within weeks it became plain that each bank had been counting on borrowing from the others, and that this works only while nobody needs to."
      ]
     },
     {
      "title": "Filling the tank",
      "body": [
-      "In March 2009, with interest rates close to nothing and the economy still falling, the Bank began to buy government bonds. It paid by adding to the balances of the banks. That is all that creating money means these days. Somebody in Threadneedle Street types a number.",
-      "It bought more in 2011, 2016 and 2020. At the start of 2022 it held £{max:APF@2009-03..2022-12|num0} billion of bonds, and the banks held £{max:RESERVES@2019-01..2022-12|num0} billion of reserves, about forty times as much as in 2007."
+      "In March 2009, with interest rates close to nothing and the economy still falling, the Bank began to buy government bonds and paid by adding to the banks' balances. That is what creating money means here. No notes are printed.",
+      "It bought more in 2011, 2016 and 2020. At the start of 2022 it held £{max:APF@2009-03..2022-12|num0} billion of bonds and the banks held £{max:RESERVES@2019-01..2022-12|num0} billion of reserves, about forty times as much as in 2007. The purpose was to bring down long-term interest rates. The flood of reserves was a by-product, and the banks built their habits around it."
      ],
      "chart": {
       "title": "The Bank's bonds and the banks' money",
@@ -1106,7 +1107,7 @@
         "label": "Into reverse"
        }
       ],
-      "caption": "The lines go up together, because one pays for the other. On the way down orange keeps falling and blue stops.",
+      "caption": "The lines rise together, because one pays for the other. On the way down the bonds keep falling, and the reserves nearly stop.",
       "link": [
        "#uk-liquidity",
        "UK: liquidity"
@@ -1114,19 +1115,18 @@
      }
     },
     {
-     "title": "Letting it out",
+     "title": "How low can it go?",
      "body": [
-      "In 2022 inflation was heading for ten per cent and the Bank went into reverse. It stopped replacing bonds that fell due and, from the autumn, sold some too. When it sells a bond the money that comes in ceases to exist. The banks had also begun to repay the cheap loans that they had been given in the pandemic, which took out more.",
-      "By November 2023 reserves were down to £{v:RESERVES@2023-11|num0} billion. The question that nobody could answer was how low they could go. The Americans had tried this in 2019 and found out in one bad week in September, when the overnight rate more than doubled in a day."
+      "In 2022, with inflation heading for ten per cent, the Bank stopped replacing bonds that fell due and then began to sell. When it is paid for a bond, that money ceases to exist. Banks were also repaying the cheap loans of the pandemic, which removed more.",
+      "Nobody knew how far this could go. The banks themselves couldn't say, because what each one needs depends on how safe it thinks the others are. In America they found out by accident in September 2019, when the overnight rate more than doubled in a day."
      ]
     },
     {
-     "title": "A standing offer",
+     "title": "Let them ask",
      "body": [
-      "The Bank of England decided not to guess. Every week it offers to lend banks as much as they want, at Bank Rate, against government bonds. There is a six-month version as well. Banks that are short can top up, and the total finds its own level. The Bank told them that using it was normal and nothing to be ashamed of, which matters more to a banker than one might think.",
-      "At first hardly anybody came. In November 2023 the weekly loan stood at £{v:STREPO@2023-11|num1} billion. A year later it was £{v:STREPO@2024-11|num0} billion, then £{v:STREPO@2025-11|num0} billion, and in November 2026 it was £{v:STREPO@2026-11|num0} billion. The six-month loans came to £{v:ILTR@2026-11|num0} billion on top."
+      "The Bank of England decided not to guess. Every week it lends banks as much as they want, at Bank Rate, against government bonds, and there is a six-month loan as well. It has told them that using these is normal. That needed saying, because for a century a bank that borrowed from the central bank had been thought to be in trouble.",
+      "In November 2023 the weekly loans stood at £{v:STREPO@2023-11|num1} billion. Three years later they were £{v:STREPO@2026-11|num0} billion, and the six-month loans £{v:ILTR@2026-11|num0} billion. Add it up. In those three years the Bank's bonds came down by £{d:APF@2023-11..2026-11|num0a} billion and the pandemic loans by £{d:TFSME@2023-11..2026-11|num0a} billion. That took out £390 billion. The new loans put back £{d:BANKLOANS@2023-11..2026-11|num0} billion. So reserves fell by only £{d:RESERVES@2023-11..2026-11|num0a} billion, and the banks had asked for nearly three-fifths of the rest to be returned."
      ],
-     "quote": "Reserves have stopped falling. The Bank goes on selling bonds, and the banks go on borrowing back what they lose.",
      "chart": {
       "title": "Borrowing it back",
       "from": "2022-01",
@@ -1157,7 +1157,7 @@
         "label": "Bond sales begin"
        }
       ],
-      "caption": "Blue runs down as the old loans are repaid. Orange and green come up from nothing to take its place, and then some.",
+      "caption": "The pandemic loans run down as they are repaid. The weekly and six-month loans come up from nothing and more than replace them.",
       "link": [
        "#uk-liquidity",
        "UK: liquidity"
@@ -1165,11 +1165,13 @@
      }
     },
     {
-     "title": "What it costs",
+     "title": "Whose money, and for how long?",
      "body": [
-      "There is a bill, and it goes to the taxpayer. The Bank bought its bonds when they were dear and is selling them when they are cheap, and in the meantime it pays the banks more interest on reserves than the bonds bring in. While rates were low the scheme made £124 billion, all of which was sent to the Treasury and spent. Since late 2022 the money has gone the other way. The Institute for Fiscal Studies puts the payment for 2026-27 alone at £19 billion.",
-      "Whether the banks really need £{v:RESERVES@2026-11|num0} billion is another matter. In 2007 they thought they needed £{v:RESERVES@2007-07|num0} billion, and they were wrong. They may be wrong in the other direction now, but it is a cheaper mistake."
-     ]
+      "It may look as if nothing has been achieved. Something has. Reserves that came from bond-buying were there whether the banks wanted them or not, and stayed for years. These are borrowed by choice and run out in a week or six months. The Bank has gone from filling the tank to leaving the tap within reach.",
+      "There is a cost, and it falls on the public finances. The Bank bought its bonds when they were dear and is selling when they are cheap, and it pays more interest on reserves than the old bonds bring in. While rates were low the scheme sent £124 billion to the Treasury. Since late 2022 the money has gone the other way, and the Institute for Fiscal Studies puts the payment for 2026-27 at £19 billion. Some would sell more slowly or pay banks less. Others answer that the losses are the bill for help already received, and that putting it off doesn't shrink it.",
+      "Do the banks really need £{v:RESERVES@2026-11|num0} billion? In 2007 they were sure that £{v:RESERVES@2007-07|num0} billion was enough. The amount was never a fact about banks. It was a fact about how much they trusted one another, and nobody has yet found a way of measuring that except by letting it run short."
+     ],
+     "quote": "The Bank has gone from filling the tank to leaving the tap within reach."
     }
    ],
    "lessons": [
@@ -1184,12 +1186,12 @@
      "cite": "Joyce, Lasaosa, Stevens and Tong (2011), *The Financial Market Impact of Quantitative Easing in the United Kingdom*, International Journal of Central Banking."
     },
     {
-     "title": "Ask who is marking the homework",
-     "body": "Another team compared dozens of studies of bond buying. Papers written inside central banks found larger effects than papers by university economists. Authors at central banks who found large effects also had better careers afterwards. The study above was written inside a central bank.",
+     "title": "Ask who did the study",
+     "body": "Another team compared dozens of studies of bond buying. Papers written inside central banks found larger effects than papers by university economists, and authors at central banks who found large effects had better careers afterwards. The study above was written inside a central bank, which is a reason for care and not a reason to dismiss it.",
      "cite": "Fabo, Jančoková, Kempf and Pástor (2021), *Fifty Shades of QE: Comparing Findings of Central Bankers and Academics*, Journal of Monetary Economics."
     }
    ],
-   "sources": "Reserves, loans to banks and bonds held: Bank of England, monthly averages of its weekly figures. Bonds are counted at the price the Bank paid. The two kinds of loan are added up here. The profits sent to the Treasury up to the third quarter of 2022 and the payment for 2026-27 are estimates published by the Institute for Fiscal Studies."
+   "sources": "Reserves, loans to banks and bonds held: Bank of England, monthly averages of its weekly figures. Bonds are counted at the price the Bank paid. The two kinds of loan are added up here. The profits sent to the Treasury up to the third quarter of 2022 and the payment for 2026-27 are estimates published by the Institute for Fiscal Studies. The sums for November 2023 to November 2026 are added up here."
   },
   {
    "kind": "case",
