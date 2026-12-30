@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-30T04:18+00:00",
+"generated": "2026-12-30T09:21+00:00",
 "counts": {
 "checked": 587,
 "independent": 268,
@@ -2516,9 +2516,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 101.2938,
+"ours": 101.2954,
 "theirs": 100.0,
-"gap": 1.2938,
+"gap": 1.2954,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2530,9 +2530,9 @@
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1076,
+"ours": 0.1073,
 "theirs": 0,
-"gap": 0.1076,
+"gap": 0.1073,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
@@ -2586,9 +2586,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 3 months change",
-"ours": 66753.2078,
+"ours": 66754.6299,
 "theirs": 66753.72,
-"gap": -0.5122,
+"gap": 0.9099,
 "tol": 133.5074,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2600,9 +2600,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 6 months change",
-"ours": 70472.0065,
+"ours": 70476.0619,
 "theirs": 70474.96,
-"gap": -2.9535,
+"gap": 1.1019,
 "tol": 140.9499,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2614,9 +2614,9 @@
 {
 "area": "Global markets",
 "name": "Nikkei 225: level at the start of the 12 months change",
-"ours": 50340.4723,
+"ours": 50338.3842,
 "theirs": 50339.48,
-"gap": 0.9923,
+"gap": -1.0958,
 "tol": 100.679,
 "source": "NIKKEI225 via FRED (index owner)",
 "level": 2,
@@ -2637,7 +2637,7 @@
 "status": "ok",
 "asof": "2026-09-29",
 "unit": "points",
-"note": "FRED has data to 2026-12-28"
+"note": "FRED has data to 2026-12-29"
 },
 {
 "area": "Global markets",
@@ -2651,7 +2651,7 @@
 "status": "ok",
 "asof": "2026-06-30",
 "unit": "points",
-"note": "FRED has data to 2026-12-28"
+"note": "FRED has data to 2026-12-29"
 },
 {
 "area": "Global markets",
@@ -2665,7 +2665,7 @@
 "status": "ok",
 "asof": "2025-12-29",
 "unit": "points",
-"note": "FRED has data to 2026-12-28"
+"note": "FRED has data to 2026-12-29"
 },
 {
 "area": "Global markets",
@@ -3384,28 +3384,28 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 58.0779,
-"theirs": 57.89,
-"gap": 0.1879,
-"tol": 6.9468,
+"ours": 57.9506,
+"theirs": 57.79,
+"gap": 0.1606,
+"tol": 6.9348,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
-"asof": "2025-12-29",
+"asof": "2025-12-30",
 "unit": "$",
 "note": "futures against spot; 2026-12-30"
 },
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 61.9403,
-"theirs": 63.1,
-"gap": -1.1597,
-"tol": 7.572,
+"ours": 61.9201,
+"theirs": 62.3,
+"gap": -0.3799,
+"tol": 7.476,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
-"asof": "2025-12-29",
+"asof": "2025-12-30",
 "unit": "$",
 "note": "futures against spot; 2026-12-30"
 },
@@ -3421,14 +3421,14 @@
 "status": "ok",
 "asof": "2025-12",
 "unit": "$",
-"note": "front-month futures in both; the page shows the price on 2025-12-29"
+"note": "front-month futures in both; the page shows the price on 2025-12-30"
 },
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 6160.0629,
+"ours": 6131.6827,
 "theirs": 5814.8569,
-"gap": 345.2059,
+"gap": 316.8258,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
@@ -6361,7 +6361,7 @@
 "status": "ok",
 "asof": "2026-04-01",
 "unit": "%",
-"note": "worst of 24 dates to 2026-10-01"
+"note": "worst of 24 dates to 2026-11-01"
 },
 {
 "area": "Germany",
@@ -6375,7 +6375,7 @@
 "status": "ok",
 "asof": "2025-12-01",
 "unit": "%",
-"note": "worst of 24 dates to 2026-10-01"
+"note": "worst of 24 dates to 2026-11-01"
 },
 {
 "area": "Germany",
