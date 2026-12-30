@@ -2934,34 +2934,34 @@
    "id": "everyone-in-one-asset",
    "tab": "markets",
    "kicker": "Global markets",
-   "title": "When everyone owns the same thing",
-   "dek": "American households now keep {v:HH_EQ_SHARE@2026-07|pct0} of their financial assets in stocks, more than at the top of the dot-com boom. Crowding like this has come before some of the worst decades investors have known. It has also been wrong for years at a time, and the current boom is the best example.",
+   "title": "If stocks fell as they did after 2000, households would lose seventeen months of income",
+   "dek": "Americans keep {v:HH_EQ_SHARE@2026-07|pct0} of their financial assets in stocks, more than at the top of the dot-com boom. That share is often quoted as a sign that a crash is near. It has a poor record at that. It is much better at a different question, which is how much a crash would hurt.",
    "from": "1952-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{max:HH_EQ_SHARE@1995-01..2002-12|pct0}",
-     "label": "of financial assets in stocks at the dot-com peak, {maxd:HH_EQ_SHARE@1995-01..2002-12|q}"
+     "value": "{v:HH_EQ_SHARE@2000-01|pct0} and {v:HH_EQ_SHARE@2026-07|pct0}",
+     "label": "of household financial assets in stocks, Q1 2000 and Q3 2026"
     },
     {
-     "value": "{max:HH_RE_SHARE@1952-01..2026-12|pct0}",
-     "label": "of all household assets in real estate at the housing peak, {maxd:HH_RE_SHARE@1952-01..2026-12|q}"
+     "value": "1.9 and 3.1 years",
+     "label": "of after-tax income: what those stocks were worth (calculated)"
     },
     {
-     "value": "{s:WL_S68|pct0}",
-     "label": "real fall in share prices after the 1968 peak in stock ownership, to {s:WL_S68_LOW|y0}"
+     "value": "10 and 17 months",
+     "label": "of income lost in a fall of 46%, the size of that after 2000 (calculated)"
     },
     {
-     "value": "{v:HH_EQ_SHARE@2026-07|pct0}",
-     "label": "of financial assets in stocks in Q3 2026"
+     "value": "−33%",
+     "label": "fall in stock prices that would bring the share back to its peak of 2000 (calculated)"
     }
    ],
    "sections": [
     {
      "title": "Three crowds",
      "body": [
-      "Since 1952 households have piled into one asset three times. Stocks reached {v:HH_EQ_SHARE@1968-10|pct0} of financial assets at the end of 1968, then {max:HH_EQ_SHARE@1995-01..2002-12|pct0} in {maxd:HH_EQ_SHARE@1995-01..2002-12|q}. After that crash the money and the mood moved to houses, and real estate climbed to {max:HH_RE_SHARE@2002-01..2010-12|pct0} of everything households owned in {maxd:HH_RE_SHARE@2002-01..2010-12|q}.",
-      "Each time the case for the crowded asset sounded sensible: growth companies in the 1960s, the internet in the 1990s, and the idea in the 2000s that house prices do not fall nationwide."
+      "Households have filled up with one asset three times since 1952. Stocks reached {v:HH_EQ_SHARE@1968-10|pct0} of financial assets at the end of 1968 and {v:HH_EQ_SHARE@2000-01|pct0} in early 2000. In between came a turn to houses, and another after it, which peaked at {max:HH_RE_SHARE@2000-01..2010-12|pct0} of everything that households owned in {maxd:HH_RE_SHARE@2000-01..2010-12|q}.",
+      "What followed was grim. After inflation, share prices lost 60% after 1968, 35% after 2000 and 49% after 2007. Home prices lost 39% after 2006."
      ],
      "chart": {
       "title": "What households crowded into, 1952–2026",
@@ -3003,44 +3003,48 @@
      }
     },
     {
-     "title": "What came next",
+     "title": "Why it makes a poor alarm",
      "body": [
-      "After the 1968 peak, share prices lost {s:WL_S68|pct0a} of their value after inflation, a slide that did not end until {s:WL_S68_LOW|y0}. After 2000 they lost {s:WL_S00|pct0a}, and after 2007 {s:WL_S07|pct0a}. After the housing peak, home prices fell {s:WL_H05|pct0a} after inflation by {s:WL_H05_LOW|y0}.",
-      "Not every crowd ended that way. Real estate was also a large share of household wealth in the late 1980s, at about {max:HH_RE_SHARE@1986-01..1990-12|pct0}, and home prices then slipped {s:WL_H89|pct0a} after inflation by {s:WL_H89_LOW|y0}. That was a slow leak, not a crash. So a crowded asset is a warning about the odds. It does not tell you the outcome."
+      "It would be natural to sell when the crowd is this large. But look at what moves the share. When prices double, stocks become a larger part of everyone's wealth even if nobody buys a single one. The share is mostly the price, seen from another side.",
+      "And prices can keep going. The share passed its high of 2007 in 2017. Real share prices have risen by half since. In 2016 it stood at {v:HH_EQ_SHARE@2016-07|pct0}, about where it was before the crash of 2008, and in the next ten years prices grew by 62% after inflation (calculated). Anyone who had obeyed the signal would have missed all of it.",
+      "It isn't worthless. Over the decades since 1957, high shares have tended to be followed by weaker growth. But the ten-year periods overlap, so there are really only a handful of them, and the last one broke the rule."
+     ],
+     "quote": "The share is mostly the price, seen from another side."
+    },
+    {
+     "title": "What it does measure",
+     "body": [
+      "Now set it against income. In early 2000 households' stocks were worth 1.9 years of their after-tax income. In the third quarter of 2026 they were worth 3.1 years (calculated).",
+      "After the peak of 2000 the S&P 500 fell by 46%. At the time that came to about ten months of income. The same percentage today would come to seventeen. The fall needn't be deeper to do more damage, because there is more to lose."
      ],
      "chart": {
-      "title": "Prices after inflation (first quarter of 2000 = 100)",
-      "from": "1957-01",
-      "to": "2026-12",
+      "kind": "bars",
+      "title": "What a 46% fall in stocks would cost, months of after-tax income",
+      "from": "1968-10",
+      "to": "2026-09",
+      "cats": [
+       "1968",
+       "2000",
+       "2007",
+       "2009",
+       "2026"
+      ],
       "series": [
        {
-        "id": "REAL_STOCKS",
-        "name": "Share prices after inflation",
-        "fmt": "num0",
-        "color": "var(--color-cool)"
-       },
-       {
-        "id": "REAL_HOMES",
-        "name": "Home prices after inflation",
-        "fmt": "num0",
-        "color": "var(--color-accent)"
+        "name": "Months of income (calculated)",
+        "values": [
+         7.1,
+         10.5,
+         9.4,
+         4.5,
+         17.1
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num0"
        }
       ],
-      "notes": [
-       {
-        "at": "1968-10",
-        "label": "1968"
-       },
-       {
-        "at": "2000-01",
-        "label": "Dot-com"
-       },
-       {
-        "at": "2005-10",
-        "label": "Housing"
-       }
-      ],
-      "caption": "Share prices went nowhere for decades after 1968. Home prices took from the mid-2000s until about 2021 to get back to their old high after inflation.",
+      "src": "Federal Reserve and Bureau of Economic Analysis: stocks held by households, directly and through funds and pensions, divided by after-tax income, times 46% (calculated)",
+      "caption": "The same fall at five dates. The bar for 2009 is small because prices had already fallen by half.",
       "link": [
        "#markets?s=equities",
        "Global markets: equities"
@@ -3048,109 +3052,24 @@
      }
     },
     {
-     "title": "Which causes which?",
+     "title": "Everyone can't leave",
      "body": [
-      "It is tempting to say that crowding causes the bubble. The arithmetic runs mostly the other way. When share prices double, stocks become a bigger part of everyone's wealth even if nobody buys a single share. A record share is largely the bubble's footprint.",
-      "The crowd still matters, because rising prices draw in people who expect more of the same, and their buying pushes prices higher. And once most households already own plenty, there are fewer new buyers left, while a fall in price hurts far more people."
-     ],
-     "quote": "Concentration doesn't light the fire. It tells you how much of the house is made of wood."
-    },
-    {
-     "title": "Test it: the crowd today, the next ten years",
-     "body": [
-      "Take the share in each quarter and compare it with how prices did over the following ten years, after inflation. For stocks since 1957, each extra 10 points of ownership went with about {s:WL_S_SLOPE10|num1} points a year less growth. That explains {s:WL_S_R2|pct0} of the differences between decades, and {s:WL_S_R2_90|pct0} if you count only starting points since 1990. For homes since 1970 it explains {s:WL_H_R2|pct0}."
-     ],
-     "chart": {
-      "title": "Ownership share and the ten years that followed",
-      "kind": "lab",
-      "from": "1957-01",
-      "to": "2026-12",
-      "x": "HH_EQ_SHARE",
-      "y": "STOCKS_10Y",
-      "lag": 40,
-      "series": [
-       {
-        "id": "HH_EQ_SHARE",
-        "name": "Stocks, share of financial assets",
-        "fmt": "pct1",
-        "color": "var(--color-cool)"
-       },
-       {
-        "id": "HH_RE_SHARE",
-        "name": "Real estate, share of all assets",
-        "fmt": "pct1",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "REAL_STOCKS",
-        "name": "Share prices after inflation",
-        "fmt": "num0",
-        "color": "var(--color-cool)"
-       },
-       {
-        "id": "REAL_HOMES",
-        "name": "Home prices after inflation",
-        "fmt": "num0",
-        "color": "var(--color-accent)"
-       }
-      ],
-      "pairs": [
-       {
-        "name": "Stocks",
-        "x": "HH_EQ_SHARE",
-        "y": "STOCKS_10Y",
-        "xName": "Stocks as a share of financial assets",
-        "xRow": "Stocks’ share",
-        "each": "Each extra point in stocks went with"
-       },
-       {
-        "name": "Homes",
-        "x": "HH_RE_SHARE",
-        "y": "HOMES_10Y",
-        "xName": "Real estate as a share of all assets",
-        "xRow": "Real estate’s share",
-        "each": "Each extra point in real estate went with"
-       }
-      ],
-      "lab": {
-       "fixed": true,
-       "pastOnly": true,
-       "cut": "1990-01",
-       "pick": "Starting points",
-       "eras": [
-        "All",
-        "Before 1990",
-        "Since 1990"
-       ],
-       "dots": [
-        "Started before 1990",
-        "Started since 1990"
-       ],
-       "at": "Start:",
-       "yRow": "Growth a year to",
-       "what": "percentage points a year in real price growth over the next ten years",
-       "scatter": "Real price growth a year over the next ten years, against the share at the start",
-       "time": "Predicted against actual, real price growth a year over the past ten years"
-      },
-      "caption": "Dots further right start from a more crowded market and mostly sit lower. In the bottom chart, look at the last few years for stocks: actual growth ran far above the prediction. It also missed how bad the 1970s were.",
-      "link": [
-       "#banking?s=households",
-       "Banking: household wealth"
-      ]
-     }
-    },
-    {
-     "title": "The boom that broke the rule",
-     "body": [
-      "Stock ownership passed its 2007 high in {s:WL_PASS07|y0}. Anyone who sold then because of this signal missed a further {pch:REAL_STOCKS@2017-07..2026-07|pct0} after inflation. It passed the dot-com record in {s:WL_PASS00|y0}, and prices are up {pch:REAL_STOCKS@2021-01..2026-07|pct0} since the start of that year, even counting the 2022 slump.",
-      "Ten years ago the share was {v:HH_EQ_SHARE@2016-07|pct0}, close to its 2007 level. The rule pointed to a weak decade. Real share prices instead grew {v:STOCKS_10Y@2026-07|pct1} a year. There are fair reasons the normal level may have risen, such as workplace retirement plans that buy shares every month and cheap index funds. People also had reasons in 1968 and 2000."
+      "One investor can cut back by selling. All of them can't, because each sale needs a buyer. Unless foreigners or companies take the shares, households as a group stay as invested as before, whatever each decides. The share comes down only if prices do, or if everything else that people own grows faster.",
+      "To bring it back just to its peak of 2000, stock prices would have to fall by a third while nothing else changed. To reach the level of 1968 they would have to fall by 55% (calculated). That isn't a forecast. It shows how far the present is from what used to count as extreme."
      ]
     },
     {
-     "title": "Where the crowd is now",
+     "title": "Whose loss?",
      "body": [
-      "The latest reading of {v:HH_EQ_SHARE@2026-07|pct0} is well above any starting point we can test, so no line fitted to the past can say much about it. Real estate, at {v:HH_RE_SHARE@2026-07|pct0} of all assets, is far below its 2005 peak.",
-      "What the number does show is exposure. In early 2009, stocks were {v:HH_EQ_SHARE@2009-01|pct0} of household financial assets. A fall of the same size today would reach far more of what people own."
+      "The average hides a great deal. The richest tenth of households hold about 87% of the stocks and stock funds that people own directly. For most families a crash would come through their pension, or not through their wealth at all.",
+      "That doesn't make it someone else's problem. The well-off do a large part of the country's spending, and jobs depend on it. In 2001 the losses spread out through business investment more than through shops. Whether it would be the same again is not known, since the ratio of stocks to incomes has never been here before."
+     ]
+    },
+    {
+     "title": "Is it different now?",
+     "body": [
+      "There are honest reasons for a higher normal level. Retirement plans buy shares every month without being asked. Index funds have made it cheap to own the whole market. Companies earn a larger part of their profits abroad. People had reasons in 1968 and 2000 as well, and some of those were true too.",
+      "Both camps could be right, about different things. The hopeful may be right about the price and the careful right about the exposure. A person can think that the ice will hold and still want to know how deep the water is."
      ]
     }
    ],
@@ -3171,41 +3090,41 @@
      "cite": "Barberis, Greenwood, Jin and Shleifer (2018), *Extrapolation and Bubbles*, Journal of Financial Economics."
     }
    ],
-   "sources": "Federal Reserve Financial Accounts of the United States (Z.1), households and nonprofit organizations; shares calculated by this site. Stocks include those held through mutual funds, pensions and insurance, and are a share of financial assets; real estate is a share of all assets, so the two lines are not parts of one total. Share prices are the OECD index for the US, quarterly averages, adjusted with the CPI (BLS); home prices are the BIS real index, both via FRED. Neither counts dividends or rent, so an investor's full return was higher. The ten-year periods overlap heavily, so there are only a handful of truly separate decades behind the fit. This is history, not investment advice."
+   "sources": "Federal Reserve, Financial Accounts of the United States (Z.1), households and nonprofit organizations. Stocks include those held through mutual funds, pensions and insurance and are a share of financial assets; real estate is a share of all assets. Total financial assets (series TFAABSHNO) and after-tax income (Bureau of Economic Analysis, DSPI) are not on the charts. Real share prices are the OECD index adjusted with the CPI, and real home prices are from the Bank for International Settlements; neither counts dividends or rent. The holdings of the richest tenth are from the Federal Reserve's Distributional Financial Accounts for 2026, as reported, and leave out pensions. Calculated here: the value of stocks divided by a year's after-tax income; the loss from a fall of 46%; and the fall that would bring the share to a given level with other assets unchanged. This is history and arithmetic, not investment advice."
   },
   {
    "kind": "case",
    "id": "outgrew-the-debt",
    "tab": "banking",
    "kicker": "Banking",
-   "title": "Households barely paid down their debt. They outgrew it.",
-   "dek": "In early 2009 American households owed {max:HH_DEBT_ASSETS@1952-01..2026-12|pct1} of everything they owned, the most since records began in 1952. Today it is {v:HH_DEBT_ASSETS@2026-07|pct1}, close to the lowest since the early 1960s. It looks like a great national repayment. The dollars tell a different story.",
+   "title": "About three-fifths of America's household debt repair is real. The rest is prices",
+   "dek": "In early 2009 American households owed {v:HH_DEBT_ASSETS@2009-01|pct1} of everything they owned, the most on record. In 2026 it was {v:HH_DEBT_ASSETS@2026-07|pct1}, close to the lowest since the early 1960s. It looks like a great repayment. But the debt has grown by half. Something else did the work, and it matters what.",
    "from": "1952-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{max:HH_DEBT_ASSETS@1952-01..2026-12|pct1}",
-     "label": "debt as a share of household assets at the peak, {maxd:HH_DEBT_ASSETS@1952-01..2026-12|q}"
-    },
-    {
-     "value": "{v:HH_DEBT_ASSETS@2026-07|pct1}",
-     "label": "in Q3 2026"
+     "value": "{v:HH_DEBT_ASSETS@2009-01|pct1} to {v:HH_DEBT_ASSETS@2026-07|pct1}",
+     "label": "debt as a share of what households own, Q1 2009 and Q3 2026"
     },
     {
      "value": "{pch:HH_DEBT@2009-01..2026-07|spct0}",
-     "label": "change in the debt itself since that peak"
+     "label": "change in the debt itself"
     },
     {
-     "value": "{pch:HH_ASSETS@2009-01..2026-07|spct0}",
-     "label": "change in what households own"
+     "value": "+124%",
+     "label": "change in after-tax income over the same time (calculated)"
+    },
+    {
+     "value": "57% to 64%",
+     "label": "of the improvement comes from incomes growing faster than debt (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "Fifty years of borrowing a little more",
+     "title": "How it got so high",
      "body": [
-      "The ratio is simple: everything households owe divided by everything they own. In 1952 it was {v:HH_DEBT_ASSETS@1952-01|pct1}. Mortgages, car loans and credit cards spread, and by 1990 it was {v:HH_DEBT_ASSETS@1990-01|pct1}. Then it stayed near there for a decade.",
-      "The housing boom broke that calm. From early 2001 to the third quarter of 2007 debt grew {pch:HH_DEBT@2001-01..2007-07|pct0} while assets grew {pch:HH_ASSETS@2001-01..2007-07|pct0}. House prices were soaring, and households were still borrowing faster than they were getting richer."
+      "In 1952 households owed about 6% of what they owned. Mortgages, car loans and credit cards spread, and by 1990 it was {v:HH_DEBT_ASSETS@1990-01|pct1}. Then came the housing boom, and between 2001 and 2007 debt nearly doubled.",
+      "The last jump involved no borrowing at all. From the end of 2007 to early 2009 the ratio went from {v:HH_DEBT_ASSETS@2007-10|pct1} to {v:HH_DEBT_ASSETS@2009-01|pct1} while debt fell slightly. What people owned had lost {pch:HH_ASSETS@2007-10..2009-01|pct0a} of its value. A house can lose value in a month. The mortgage stays the same."
      ],
      "chart": {
       "title": "Household debt as a share of assets, 1952–2026",
@@ -3237,58 +3156,20 @@
      }
     },
     {
-     "title": "The worst came without new borrowing",
+     "title": "Hardly anything was paid back",
      "body": [
-      "From the end of 2007 to early 2009 the ratio jumped from {v:HH_DEBT_ASSETS@2007-10|pct1} to {v:HH_DEBT_ASSETS@2009-01|pct1}. Households did not borrow their way there. Their debt changed by {pch:HH_DEBT@2007-10..2009-01|spct0}. The value of their assets changed by {pch:HH_ASSETS@2007-10..2009-01|spct0}.",
-      "That is how debt does its damage. What you own can lose value in a week. What you owe stays the same. So the ratio peaks in the middle of a crisis, which makes it a poor alarm bell. It is better at showing how much of a shock households could take before one arrives."
-     ],
-     "quote": "Prices fall. Debts don’t."
+      "After the crash total debt went from {v:HH_DEBT@2007-10|tb1} to about $13.7 trillion at the lowest, and part of that was default. Then it began to grow again. It is now {v:HH_DEBT@2026-07|tb1}.",
+      "What changed was the other side. Assets went from {v:HH_ASSETS@2009-01|tb0} to {v:HH_ASSETS@2026-07|tb0}. If you owe a dollar against five, and the five becomes ten, you look half as indebted and have done nothing."
+     ]
     },
     {
-     "title": "How the ratio really fell",
+     "title": "Sound growth or good prices?",
      "body": [
-      "After the crash households did cut back, but not by much: total debt went from {max:HH_DEBT@2007-01..2009-12|tb1} to a low of {min:HH_DEBT@2009-01..2015-12|tb1}. Some of that was default, not repayment. Then it began to grow again, and it now stands at {v:HH_DEBT@2026-07|tb1}.",
-      "Assets did the rest. They went from {v:HH_ASSETS@2009-01|tb0} to {v:HH_ASSETS@2026-07|tb0} as stocks and homes rose in price. The ratio fell by almost half while the debt grew by half."
+      "There are two ways for assets to grow. People can earn more, save some of it and buy things. Or the things they already own can go up in price. The first is hard to undo. The second can go in a year.",
+      "A test is to ask what would have happened if assets had grown only as fast as incomes. After-tax income has risen by 124% since early 2009, and debt by 54%. With assets growing at the pace of income, the ratio would have come down to about 13.5%. It came down to 10.1%. So incomes account for 64% of the improvement, and asset prices running ahead of incomes for 36% (calculated).",
+      "Do the sum in a different order and the first figure is 57%. Either way the larger part of the repair is the solid kind, and a good part of it is not."
      ],
-     "chart": {
-      "title": "What households own and owe, $ trillions",
-      "from": "1995-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "HH_ASSETS",
-        "name": "Assets, $ trillions",
-        "fmt": "num0",
-        "color": "var(--color-ok)",
-        "scale": 0.001
-       },
-       {
-        "id": "HH_DEBT",
-        "name": "Debt, $ trillions",
-        "fmt": "num1",
-        "color": "var(--color-bad)",
-        "scale": 0.001
-       }
-      ],
-      "notes": [
-       {
-        "at": "2009-01",
-        "label": "Ratio peaks"
-       }
-      ],
-      "caption": "The gap between the lines is net worth. Almost all of the improvement since 2009 comes from the green line going up, not the red one going down.",
-      "link": [
-       "#banking?s=households",
-       "Banking: household wealth"
-      ]
-     }
-    },
-    {
-     "title": "A second opinion: income",
-     "body": [
-      "If only asset prices had improved, the comfort would be thin. So check debt against income, which does not swing with the stock market. That ratio also fell, from {max:HH_DEBT_INCOME@2000-01..2012-12|pct0} of a year's disposable income in {maxd:HH_DEBT_INCOME@2000-01..2012-12|q} to {v:HH_DEBT_INCOME@2026-07|pct0} now.",
-      "So part of the repair is real: pay packets grew faster than debt. But debt is still much larger against income than in 1980, when it was {v:HH_DEBT_INCOME@1980-01|pct0}, even though the asset ratio is lower than it was then."
-     ],
+     "quote": "If you owe a dollar against five, and the five becomes ten, you look half as indebted and have done nothing.",
      "chart": {
       "title": "Debt against assets and against income",
       "from": "1980-01",
@@ -3322,9 +3203,9 @@
      }
     },
     {
-     "title": "Try it: what a fall would do",
+     "title": "Try a fall",
      "body": [
-      "Debt stays put when prices drop, so you can work out the effect directly. Asset values would have to fall {s:WL_FALL_TO_PEAK|pct0} from here to bring the ratio back to its 2009 peak. In that crisis they fell {pch:HH_ASSETS@2007-07..2009-01|pct0a} from the third quarter of 2007."
+      "Debt stays put when prices drop, so the effect can be worked out. In the crisis what households owned lost about 13%. The same again would take the ratio from 10.1% to about 11.6%. To get back to the peak of 2009, asset values would have to fall by 48%."
      ],
      "chart": {
       "title": "If asset values fell and debts did not",
@@ -3349,10 +3230,17 @@
      }
     },
     {
-     "title": "What the average hides",
+     "title": "Whose balance sheet?",
      "body": [
-      "This is one number for a whole country. Most stocks belong to better-off households, while people with little wealth hold much of the consumer debt and few of the assets that have soared. A family with a car loan and no shares gained nothing from the rise that made the average look safe.",
-      "Read it as a measure of cushion. It says the household sector as a whole has more room than at any time in about sixty years. It also says that most of the cushion is made of prices."
+      "This is one figure for 130 million households, and they are not alike. Most stocks belong to a small part of them. Many families with a car loan and a credit card own little that has gone up in price. The average can improve for years without anything happening to them.",
+      "Some economists see the figure as the main reason why the economy stood up to the fastest rate increases in forty years: most owners had cheap mortgages and a great deal of equity. Others point out that rising late payments on cards and car loans in 2023 and 2024 came from people whom the average doesn't describe. Both are looking at the same country."
+     ]
+    },
+    {
+     "title": "Two ways to be safe",
+     "body": [
+      "A family can become less indebted by paying down what it owes, by earning more, or by owning a house on a street that has become fashionable. A bank will treat all three the same. On the day they are needed they are not the same at all.",
+      "The household sector as a whole is in better shape than in 2007, and that holds even without the high prices. How much better is a question that prices will answer, and they usually answer it at a bad moment."
      ]
     }
    ],
@@ -3373,7 +3261,7 @@
      "cite": "Geanakoplos (2010), *The Leverage Cycle*, NBER Macroeconomics Annual 2009."
     }
    ],
-   "sources": "Federal Reserve Financial Accounts of the United States (Z.1), households and nonprofit organizations, end of quarter, not adjusted for inflation. Ratios are calculated by this site; debt against income uses the Fed's own ratio of net worth to disposable income. Assets include homes, cars and other durable goods, deposits, securities, pensions and private businesses. Nonprofit organizations are included because the Fed does not separate them in this table. The calculator holds debt constant and lowers every asset by the same percentage, which no real crisis does. Quarterly data are dated to the start of the quarter."
+   "sources": "Federal Reserve, Financial Accounts of the United States (Z.1), households and nonprofit organizations, end of quarter, not adjusted for inflation. Debt against income uses the Fed's own ratio of net worth to after-tax income. Calculated here: the ratio of debt to assets if assets had grown since early 2009 at the pace of after-tax income, set against the actual ratio. The first split (64%) takes the change in points; the second (57%) takes it in logarithms, which does not depend on the order. The calculator holds debt constant and lowers every asset by the same percentage, which no real crisis does. Quarterly data are dated to the start of the quarter. Nonprofit organizations are included because the Fed does not separate them in this table."
   },
   {
    "kind": "case",
@@ -3862,92 +3750,55 @@
    "id": "export-ban",
    "tab": "oilgas",
    "kicker": "Oil and gas",
-   "title": "For forty years it was illegal to export most American oil. Ending the ban changed little, at first.",
-   "dek": "In 1975 Congress all but banned exports of American crude, and for decades nobody minded, because there was none to spare. Then shale arrived, oil piled up in Oklahoma, and the law looked like the culprit. It was repealed in December 2015. A year later exports were still tiny. Today America ships more than four million barrels a day. The missing piece was not a law.",
+   "title": "The discount on American oil was bigger three years after the export ban than on the day it ended",
+   "dek": "From 1975 it was illegal to export most American crude oil. By 2011 a gap had opened between the price in Oklahoma and the world price, and the ban was blamed for it. Congress lifted it in December 2015. By then the gap had closed. A few years later, with exports booming, it was back, and this time it was a sign that things were working.",
    "from": "2005-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:EIA_CRUDE_EXP@2015-12|mb1}",
-     "label": "barrels of crude exported a day in December 2015, when the ban ended"
+     "value": "$13.80",
+     "label": "average gap between Brent and WTI, 2011 to mid-2014, with the ban in force (calculated)"
     },
     {
-     "value": "{v:EIA_CRUDE_EXP@2016-12|mb1}",
-     "label": "a year later"
+     "value": "$0.80",
+     "label": "gap in December 2015, the month the ban ended (calculated)"
     },
     {
-     "value": "{v:EIA_CRUDE_EXP@2019-12|mb1}",
-     "label": "in December 2019"
+     "value": "$6.70",
+     "label": "average gap in 2018 and 2019, with exports booming (calculated)"
     },
     {
-     "value": "{max:EIA_CRUDE_EXP@2015-12..2026-09|mb1}",
-     "label": "the record month, {maxd:EIA_CRUDE_EXP@2015-12..2026-09}"
+     "value": "{v:EIA_CRUDE_EXP@2015-12|mb1} to {v:EIA_CRUDE_EXP@2019-12|mb1}",
+     "label": "barrels exported a day, December 2015 and December 2019"
     }
    ],
    "sections": [
     {
-     "title": "A law written for shortage",
+     "title": "A law nobody noticed",
      "body": [
-      "The ban was a child of the 1973 Arab oil embargo, which had drivers queuing for fuel. The Energy Policy and Conservation Act of 1975 told the president to keep American crude at home, with a few exceptions. The one that mattered most was Canada.",
-      "For a generation it cost nothing. Production was falling and refineries took every barrel. In June 2008 the country pumped {v:EIA_CRUDE_PROD@2008-06|mb1} barrels a day and imported {v:EIA_CRUDE_IMP@2008-06|mb1}."
-     ],
-     "chart": {
-      "title": "US crude production and exports",
-      "from": "2005-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "EIA_CRUDE_PROD",
-        "name": "Production, million barrels a day",
-        "fmt": "num1",
-        "color": "var(--color-accent)",
-        "scale": 0.001
-       },
-       {
-        "id": "EIA_CRUDE_EXP",
-        "name": "Exports, million barrels a day",
-        "fmt": "num1",
-        "color": "var(--color-cool)",
-        "scale": 0.001
-       }
-      ],
-      "notes": [
-       {
-        "at": "2011-01",
-        "label": "Shale boom"
-       },
-       {
-        "at": "2015-12",
-        "label": "Export ban ends"
-       }
-      ],
-      "caption": "Both lines are on the same axis. Orange turns up around 2011, and blue stays near zero until well after the ban goes. The blue line's real climb starts in 2017, and it follows orange.",
-      "link": [
-       "#oilgas?s=trade",
-       "Oil and gas: trade"
-      ]
-     }
+      "The ban came out of the oil embargo of 1973, when drivers lined up for fuel. It had a few exceptions, chiefly Canada. For a generation it cost nothing, because there was no oil to spare. In June 2008 the country produced {v:EIA_CRUDE_PROD@2008-06|mb1} barrels a day and imported {v:EIA_CRUDE_IMP@2008-06|mb1}."
+     ]
     },
     {
-     "title": "The glut in Oklahoma",
+     "title": "The first gap",
      "body": [
-      "WTI, the American benchmark, is priced at Cushing, a small Oklahoma town full of storage tanks. Brent, from the North Sea, is the world's. The two oils are similar and used to cost about the same. In December 2010 WTI averaged {v:DCOILWTICO@2010-12|usd0} and Brent {v:DCOILBRENTEU@2010-12|usd0}.",
-      "By September 2011 WTI was {v:DCOILWTICO@2011-09|usd0} and Brent {v:DCOILBRENTEU@2011-09|usd0}. New oil from North Dakota and Texas, and more from Canada, was pouring into Cushing. The pipelines had been built to bring oil in from the coast, not to take it out. Trains and trucks filled some of the gap, at a price. In May 2012 the Seaway pipeline was turned round to carry oil from Cushing down to the coast, and more capacity followed."
+      "Then shale oil arrived. American crude is priced at Cushing, a small town in Oklahoma full of storage tanks. New oil from North Dakota and Texas poured in. The pipelines had been built to bring oil from the coast and couldn't take it back. By September 2011 a barrel cost {v:DCOILWTICO@2011-09|usd0} in Oklahoma and {v:DCOILBRENTEU@2011-09|usd0} on the North Sea.",
+      "It was easy to conclude that the law was trapping the oil. But it was also trapped by geography. As pipelines were turned round and new ones built, the gap shrank. By the second half of 2014 it was about $4, with the ban still in force."
      ],
      "chart": {
-      "title": "American and world oil prices",
-      "from": "2008-01",
-      "to": "2016-12",
+      "title": "Two prices for oil",
+      "from": "2009-01",
+      "to": "2020-01",
       "series": [
        {
         "id": "DCOILBRENTEU",
-        "name": "Brent crude, $ a barrel",
+        "name": "Brent, $ a barrel",
         "fmt": "usd0",
         "color": "var(--color-cool)"
        },
        {
         "id": "DCOILWTICO",
-        "name": "WTI crude, $ a barrel",
+        "name": "WTI, $ a barrel",
         "fmt": "usd0",
         "color": "var(--color-accent)"
        }
@@ -3955,18 +3806,18 @@
       "notes": [
        {
         "at": "2011-09",
-        "label": "Widest gap"
-       },
-       {
-        "at": "2012-05",
-        "label": "Seaway pipeline reversed"
+        "label": "Widest"
        },
        {
         "at": "2015-12",
-        "label": "Export ban ends"
+        "label": "Ban ends"
+       },
+       {
+        "at": "2019-05",
+        "label": "2019"
        }
       ],
-      "caption": "The gap between the lines opens in early 2011 and is mostly closed by the middle of 2014. That is well over a year before the ban was lifted. By the third dotted line there is almost no discount left to remove.",
+      "caption": "The wide gap closes well before the second line. After 2017 a smaller one opens and stays.",
       "link": [
        "#energy?s=prices",
        "Energy: prices"
@@ -3974,68 +3825,64 @@
      }
     },
     {
-     "title": "Who pocketed the difference",
+     "title": "The law goes and nothing happens",
      "body": [
-      "Cheap crude in the Midwest should have meant cheap gasoline in the Midwest. It didn't. The region still needed some fuel from the Gulf Coast, made from oil at world prices, and that last expensive gallon set the price for all of them.",
-      "So the discount went to refiners who could buy at the Oklahoma price and sell at the national one. The ban covered crude but not refined products. A barrel couldn't legally leave as oil, but it could leave as diesel."
-     ]
-    },
-    {
-     "title": "The law goes, and little happens",
-     "body": [
-      "Oil producers wanted the ban gone. Many refiners wanted it kept. In December 2015 Congress ended it as part of a spending deal, and President Obama signed it on the 18th.",
-      "Exports were {v:EIA_CRUDE_EXP@2015-12|mb1} barrels a day that month and {v:EIA_CRUDE_EXP@2016-12|mb1} a year later, and never more than {max:EIA_CRUDE_EXP@2016-01..2016-12|mb1} in between. What did change was the destination: cargoes no longer had to go to Canada. The timing was poor. Prices had collapsed, WTI averaged {v:DCOILWTICO@2016-02|usd0} in February 2016, and production was shrinking. The Oklahoma glut had already found its way to the coast, so WTI cost almost as much as Brent and there was little profit in shipping it abroad."
+      "Producers had wanted it gone. Many refiners, who were buying cheaply, had wanted it kept. A year after repeal exports had gone from 0.4 to only {v:EIA_CRUDE_EXP@2016-12|mb1} barrels a day. Over 2016 the gap averaged 40 cents.",
+      "That is the clue. It costs a few dollars to move a barrel from Oklahoma to the coast, load it and ship it across an ocean. If the price abroad is only 40 cents higher, nobody will bother. With no gap, the door was open and there was no reason to go through it."
      ],
-     "quote": "The ban said American oil could not leave. For a while the pipelines said it more firmly."
+     "quote": "With no gap, the door was open and there was no reason to go through it."
     },
     {
-     "title": "Then the pipes and ports caught up",
+     "title": "The second gap",
      "body": [
-      "What changed after 2016 was oil and steel. Output in the Permian basin of West Texas took off, new pipelines ran from there to Corpus Christi and Houston, and Gulf ports were adapted to load big tankers. Exports went from {v:EIA_CRUDE_EXP@2017-06|mb1} barrels a day in June 2017 to {v:EIA_CRUDE_EXP@2018-06|mb1} a year later and {v:EIA_CRUDE_EXP@2019-06|mb1} the year after that.",
-      "Hardly any of it would have been legal under the old law. That is the fair verdict: ending the ban was necessary, but it was not enough. It opened a door that took another two years to reach."
+      "In 2017 production in West Texas took off. Oil had to leave, and for that it had to be cheap enough to pay for the journey. The gap opened again, to an average of $6.70 in 2018 and 2019, and exports went to {v:EIA_CRUDE_EXP@2018-12|mb1} and then {v:EIA_CRUDE_EXP@2019-12|mb1} barrels a day.",
+      "So the same sign had two meanings. In 2011 a wide gap meant that oil couldn't get out. In 2019 much of it was the fare for getting out, though full pipelines added to it in some months. The price alone couldn't tell you which."
      ],
      "chart": {
-      "title": "US crude exports and imports",
-      "from": "2005-01",
+      "title": "Produced and exported",
+      "from": "2009-01",
       "to": "2026-12",
       "series": [
        {
-        "id": "EIA_CRUDE_EXP",
-        "name": "Exports, million barrels a day",
+        "id": "EIA_CRUDE_PROD",
+        "name": "US crude production, million barrels a day",
         "fmt": "num1",
-        "color": "var(--color-cool)",
+        "color": "var(--color-accent)",
         "scale": 0.001
        },
        {
-        "id": "EIA_CRUDE_IMP",
-        "name": "Imports, million barrels a day",
+        "id": "EIA_CRUDE_EXP",
+        "name": "Crude exports, million barrels a day",
         "fmt": "num1",
-        "color": "var(--color-bad)",
+        "color": "var(--color-cool)",
         "scale": 0.001
        }
       ],
       "notes": [
        {
         "at": "2015-12",
-        "label": "Export ban ends"
-       },
-       {
-        "at": "2026-05",
-        "label": "Record exports"
+        "label": "Ban ends"
        }
       ],
-      "caption": "Imports fall by more than a third from their level in 2005 but never disappear. America now does both at once: it sells light shale oil and buys the heavier kind many of its refineries were built for.",
+      "caption": "Orange dips after the ban ends and blue barely stirs. Both take off together from 2017.",
       "link": [
        "#oilgas?s=trade",
-       "Oil and gas: trade"
+       "Oil & Gas: trade"
       ]
      }
     },
     {
-     "title": "What it means now",
+     "title": "Who gained, who paid",
      "body": [
-      "In 2026, with Brent above $100 a barrel, exports jumped to {max:EIA_CRUDE_EXP@2026-01..2026-09|mb1} barrels a day in {maxd:EIA_CRUDE_EXP@2026-01..2026-09}. They were {v:EIA_CRUDE_EXP@2026-09|mb1} in September. When oil is dear, somebody usually asks whether America should stop selling it.",
-      "The years before 2015 are the best evidence on that. Keeping crude at home made it cheaper for refiners. The evidence from the Midwest is that it did little for drivers, because gasoline was still priced off world oil."
+      "While oil was cheap in the Midwest, gasoline there wasn't. The last gallons still came from the Gulf Coast at world prices, and they set the price for the rest. Researchers found that refiners kept the difference.",
+      "That matters when oil is dear and someone proposes a new ban, as happens under presidents of both parties. Supporters say that a country should look after its own drivers first in an emergency. Opponents say that drivers would see little of it, that producers would drill less, and that allies would be let down. The years before 2015 speak to the first of those objections. They can't settle what is owed to allies."
+     ]
+    },
+    {
+     "title": "Reading a price difference",
+     "body": [
+      "When the same thing costs less in one place than another, the first thought is that something is in the way. Often it is. But some difference has to be there for anyone to carry goods between the two. A gap of nothing can mean a perfect market, or one in which nobody is trading.",
+      "The way to tell is to look at the quantity as well. A large gap with nothing moving is a wall. A modest gap with a great deal moving is a road, and the gap is the toll."
      ]
     }
    ],
@@ -4052,11 +3899,11 @@
     },
     {
      "title": "Even so, ending it made the market work better",
-     "body": "Economists at the Kansas City Fed find that the ban, together with the shale boom, distorted where oil went and what it cost, with most exports forced towards Canada. After the repeal, trade increased and the market became more efficient, even with production falling and price gaps small.",
+     "body": "Economists at the Kansas City Fed find that the ban, together with the shale boom, distorted where oil went and what it cost, with most exports forced toward Canada. After the repeal, trade increased and the market became more efficient, even with production falling and price gaps small.",
      "cite": "Çakır Melek and Ojeda (2017), *Lifting the U.S. Crude Oil Export Ban: Prospects for Increasing Oil Market Efficiency*, Federal Reserve Bank of Kansas City Economic Review."
     }
    ],
-   "sources": "EIA (crude oil production, exports and imports; WTI and Brent spot prices), Energy Policy and Conservation Act of 1975, Consolidated Appropriations Act of 2016. Prices are monthly averages of daily figures, calculated here. Exports are crude oil only and leave out refined products such as gasoline and diesel."
+   "sources": "Energy Information Administration (crude oil production, exports and imports; WTI and Brent spot prices, monthly averages), Energy Policy and Conservation Act of 1975, Consolidated Appropriations Act of 2016. Calculated here: the gap is the price of Brent less that of WTI, averaged over January 2011 to June 2014, over 2016, and over 2018 and 2019. The two oils differ slightly in quality, and events that affect Brent alone also move the gap. The exports are crude only. Refined products such as gasoline were never banned."
   },
   {
    "kind": "case",
@@ -6370,34 +6217,34 @@
    "id": "golden-handcuffs",
    "tab": "economy",
    "kicker": "Economy",
-   "title": "Mortgage rates more than doubled. House prices barely noticed.",
-   "dek": "Anyone with a calculator could see what was coming in 2022. The mortgage rate had gone from below three per cent to nearly seven, the monthly cost of a typical loan was up by more than half, and house prices would have to fall. They slipped {pch:CSUSHPINSA@2022-06..2023-01|pct0a} in seven months and then went back up. What collapsed was something else. People stopped moving.",
+   "title": "A cheap mortgage is worth $90,000 to its owner. Moving house throws it away",
+   "dek": "When mortgage rates more than doubled in 2022, home prices were supposed to fall. The national index slipped by 5% and then went on to new highs. What fell was the number of people who moved. To see why, treat the old mortgage as something that its owner possesses, and work out what it would sell for.",
    "from": "2019-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:MORTGAGE30US@2021-01|pct2}",
-     "label": "30-year mortgage rate, January 2021"
+     "value": "$91,000",
+     "label": "value of having a $300,000 loan from January 2021 instead of one at the rate of November 2026 (calculated)"
     },
     {
-     "value": "{v:MORTGAGE30US@2023-10|pct2}",
-     "label": "October 2023, the peak"
+     "value": "{v:MORTGAGE30US@2021-01|pct2} and {v:MORTGAGE30US@2026-11|pct2}",
+     "label": "30-year mortgage rate, January 2021 and November 2026"
+    },
+    {
+     "value": "$536 a month",
+     "label": "extra cost of borrowing the same balance again today (calculated)"
     },
     {
      "value": "{pch:CSUSHPINSA@2022-06..2026-09|spct0}",
-     "label": "national home prices, June 2022 to September 2026, before inflation"
-    },
-    {
-     "value": "{pch:MSPNHSUS@2022-10..2026-10|spct0}",
-     "label": "price of the typical new home, October 2022 to October 2026"
+     "label": "national home prices, June 2022 to September 2026"
     }
    ],
    "sections": [
     {
-     "title": "The sum that didn't work",
+     "title": "The forecast that failed",
      "body": [
-      "In January 2021 a 30-year mortgage cost {v:MORTGAGE30US@2021-01|pct2} a year. In October 2022 it cost {v:MORTGAGE30US@2022-10|pct2}. For the same loan that adds about 60 per cent to the monthly payment. Prices had also risen by {pch:CSUSHPINSA@2021-01..2022-06|pct0} in between.",
-      "The memory of 2008 was fresh, and many forecasters pencilled in falls of ten per cent or more. The national index peaked in {maxd:CSUSHPINSA@2022-01..2022-12} and lost {pch:CSUSHPINSA@2022-06..2023-01|pct1a} by January 2023, part of it the dip that comes every winter. By that June it was within {pch:CSUSHPINSA@2022-06..2023-06|pct1a} of the old peak, and it went on to new highs."
+      "In January 2021 a 30-year mortgage cost {v:MORTGAGE30US@2021-01|pct2}. By October 2022 it cost {v:MORTGAGE30US@2022-10|pct2}. For the same loan the monthly payment goes up by 62% (calculated). Buyers could afford far less, so prices ought to drop. Many forecasters expected 10% or more.",
+      "The index lost {pch:CSUSHPINSA@2022-06..2023-01|pct0a} by January 2023, and by that summer it had it back."
      ],
      "chart": {
       "title": "Mortgage rates and home prices",
@@ -6412,7 +6259,7 @@
        },
        {
         "id": "CSUSHPINSA",
-        "name": "National home prices, index",
+        "name": "National home price index",
         "fmt": "num0",
         "color": "var(--color-accent)",
         "right": true
@@ -6420,11 +6267,19 @@
       ],
       "notes": [
        {
+        "at": "2021-01",
+        "label": "2021"
+       },
+       {
         "at": "2022-06",
-        "label": "Prices peak"
+        "label": "2022"
+       },
+       {
+        "at": "2023-10",
+        "label": "Rate peak"
        }
       ],
-      "caption": "Blue goes almost straight up through 2022. Orange stumbles, once, and then carries on climbing at a gentler pace. In a textbook the two would move in opposite directions.",
+      "caption": "Blue goes almost straight up in 2022. Orange stumbles once and carries on at a gentler pace.",
       "link": [
        "#economy?s=housing",
        "Economy: housing"
@@ -6432,22 +6287,27 @@
      }
     },
     {
-     "title": "Handcuffs made of gold",
+     "title": "What an old loan is worth",
      "body": [
-      "An American mortgage is an odd contract. The rate is fixed for thirty years, and if rates fall you can swap it for a cheaper one. In 2020 and 2021 millions did. When rates rose again they were sitting on loans at about three per cent that no bank would offer them today.",
-      "There is a catch. You can't take the loan with you. Sell the house and the three per cent mortgage disappears, and the next one costs six or seven. So people stayed. They put off the bigger house, the smaller house and the job in another city.",
-      "That is why the sum didn't work. High rates drove away buyers, as expected. But most sellers are also buyers, and high rates drove them away too. Demand fell and so did supply, and the price was left standing in the middle."
+      "An American mortgage is fixed for thirty years, and it can't be taken to another house. Someone who borrowed $300,000 in January 2021 pays $1,222 a month and by November 2026 still owes $259,000. To borrow that today would cost $1,758 a month, or $536 more.",
+      "Now ask what those old payments are worth at today's rate. The answer is about $168,000. In other words the owner owes $259,000 on paper and $168,000 in effect. The difference, $91,000, is a gift from the bond market of 2021, and it disappears on the day the house is sold (calculated)."
      ],
-     "quote": "The rise in rates was supposed to bring out desperate sellers. It nailed them to the floor."
+     "quote": "The owner owes $259,000 on paper and $168,000 in effect."
     },
     {
-     "title": "Two markets for the same thing",
+     "title": "Why prices held",
      "body": [
-      "Builders don't live in the houses they sell, so nothing held them back. The market for new homes behaved much more like the textbook. Unsold new homes piled up, from {v:MSACSR@2020-10|num1} months' worth in October 2020 to {v:MSACSR@2022-07|num1} in July 2022. Builders cut prices, built smaller, and paid part of the buyer's interest themselves.",
-      "The typical new home sold for {v:MSPNHSUS@2022-10|usd0} in October 2022. In October 2026 it was {v:MSPNHSUS@2026-10|usd0}. Existing homes went on getting dearer over most of that time. It isn't a perfect comparison, since new homes have been getting smaller and more of them are built in cheaper places."
+      "Someone who gives up $91,000 to move needs a good reason. A bigger kitchen won't do. A job elsewhere has to pay about $6,400 a year more, after tax, just to cover the new payment.",
+      "Most people who sell a house also buy one. So high rates removed a buyer and a seller at the same time, and the price was left about where it was. In 2008 owners had to sell because they couldn't pay. This time they could pay easily, provided that they stayed."
+     ]
+    },
+    {
+     "title": "Where the textbook worked",
+     "body": [
+      "Builders have no old mortgage to protect, and they have to sell. Unsold new homes went from {v:MSACSR@2020-10|num1} months' supply in October 2020 to {v:MSACSR@2022-07|num1} in July 2022. Builders cut prices, built smaller, and paid part of the buyer's interest. The typical new home sold for ${v:MSPNHSUS@2022-10|num0} in October 2022 and ${v:MSPNHSUS@2026-10|num0} four years later. Part of that is smaller houses in cheaper places."
      ],
      "chart": {
-      "title": "New homes: more to choose from, for less",
+      "title": "New homes: price and unsold stock",
       "from": "2019-01",
       "to": "2026-12",
       "series": [
@@ -6460,19 +6320,23 @@
        },
        {
         "id": "MSACSR",
-        "name": "Months of new homes on the market",
-        "fmt": "num0",
+        "name": "Months of supply",
+        "fmt": "num1",
         "color": "var(--color-ok)",
         "right": true
        }
       ],
       "notes": [
        {
-        "at": "2022-10",
-        "label": "New-home peak"
+        "at": "2020-10",
+        "label": "2020"
+       },
+       {
+        "at": "2022-07",
+        "label": "2022"
        }
       ],
-      "caption": "Green is how long it would take to sell every new home on the market. It triples between late 2020 and the summer of 2022. Orange, the price, turns down a few months later and hasn't been back.",
+      "caption": "Green triples in less than two years. Orange turns down a few months later.",
       "link": [
        "#economy?s=housing",
        "Economy: housing"
@@ -6480,51 +6344,17 @@
      }
     },
     {
-     "title": "A slow leak",
+     "title": "Who holds the key",
      "body": [
-      "Standing still is not the same as holding value. Prices in general kept rising. After inflation, home prices were {v:REAL_HOMES@2022-01|num0} on this index at the start of 2022, {v:REAL_HOMES@2024-10|num0} at the end of 2024 and {v:REAL_HOMES@2026-04|num0} in the spring of 2026. That is {pch:REAL_HOMES@2024-10..2026-04|pct0a} cheaper in a year and a half, and hardly anyone had to sell at a loss to bring it about."
-     ],
-     "chart": {
-      "title": "Home prices, with and without inflation",
-      "from": "2005-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "CSUSHPINSA",
-        "name": "National home prices, index",
-        "fmt": "num0",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "REAL_HOMES",
-        "name": "Home prices after inflation, index",
-        "fmt": "num0",
-        "color": "var(--color-cool)",
-        "right": true
-       }
-      ],
-      "notes": [
-       {
-        "at": "2006-07",
-        "label": "2006 peak"
-       },
-       {
-        "at": "2022-06",
-        "label": "2022 peak"
-       }
-      ],
-      "caption": "After 2006 both lines fell, and blue lost more than a third of its height. This time orange has kept edging up while blue went flat and then, from the end of 2024, began to slip.",
-      "link": [
-       "#economy?s=housing",
-       "Economy: housing"
-      ]
-     }
+      "Those who own with a cheap loan have been protected from the fight against inflation. Those who rent, are young or had to move have borne more of it. Some economists think that owners should be able to take a loan with them or pass it to a buyer, as in some other countries. Others warn that lenders would charge everyone more for it.",
+      "Prices have also slipped quietly. After inflation homes were about 4% cheaper in the spring of 2026 than at the end of 2024, and hardly anyone sold at a loss."
+     ]
     },
     {
-     "title": "The thaw that keeps not coming",
+     "title": "Frozen isn't the same as calm",
      "body": [
-      "Each year some people have to move, because of a baby, a divorce or a job, and give up their old loan. That slowly loosens the handcuffs. In 2025 and early 2026 mortgage rates also eased, to {v:MORTGAGE30US@2026-01|pct2} in January. Then they turned up again and averaged {v:MORTGAGE30US@2026-11|pct2} in November.",
-      "Sales of existing homes ran at a yearly pace of about three and a half million that month, the slowest since 2010, when the country was in a foreclosure crisis. The typical price was slightly lower than a year before. There is no foreclosure crisis this time. It is a market in which most owners are fine, provided they never want to leave."
+      "Each year the handcuffs loosen a little, as loans are paid down and lives change. The sum shows how slowly. If rates stayed where they are, the gift would still be worth tens of thousands of dollars in the 2030s.",
+      "Economists usually judge a market by its price. This one had a steady price and few sales, which is to say that the people who disagreed with the price stayed at home. When hardly anyone trades, a price is less a verdict than an opinion that nobody has been forced to test."
      ]
     }
    ],
@@ -6541,78 +6371,84 @@
     },
     {
      "title": "Sellers hate a loss more than they like a sale",
-     "body": "In Boston's property slump of the 1990s, owners who stood to get less than they had paid asked for more than their neighbours and waited longer to sell. That is one reason why house sales usually fall before house prices do, with or without a cheap mortgage.",
+     "body": "In Boston's property slump of the 1990s, owners who stood to get less than they had paid asked for more than their neighbors and waited longer to sell. That is one reason why house sales usually fall before house prices do, with or without a cheap mortgage.",
      "cite": "Genesove and Mayer (2001), *Loss Aversion and Seller Behavior: Evidence from the Housing Market*, Quarterly Journal of Economics."
     }
    ],
-   "sources": "Freddie Mac (30-year mortgage rate, monthly average of weekly figures), S&P Cotality Case-Shiller national index (existing homes, not seasonally adjusted, so part of any move within a year is the season), Census Bureau (new homes: median price and months of supply), National Association of Realtors (existing home sales and prices, November 2026), BLS (consumer prices). The change in the monthly payment is worked out here for a 30-year loan of the same size. Home prices after inflation are the Bank for International Settlements' series, set by this site to 100 in the first quarter of 2000."
+   "sources": "Freddie Mac (30-year mortgage rate, monthly average), S&P Cotality Case-Shiller national index (existing homes, not seasonally adjusted, so part of any move within a year is the season), Census Bureau (new homes: median price and months of supply), Bank for International Settlements (home prices after inflation). Calculated here: a $300,000 loan over 30 years at 2.735%, paid for 70 months, leaves $259,000 and 290 payments of $1,222. Discounted at 7.195% those payments are worth $168,000. The $1,758 is the payment on a new 30-year loan of $259,000. Taxes, fees and the chance that rates fall, which would let a new borrower refinance and so make the old loan worth less, are left out."
   },
   {
    "kind": "case",
    "id": "repo-spike-2019",
    "tab": "liquidity",
    "kicker": "Liquidity",
-   "title": "The Tuesday when the safest loan in the world cost ten per cent",
-   "dek": "On Monday 16 September 2019 big American firms paid their quarterly taxes. The Treasury borrowed some money the same day. Neither was a surprise. By Tuesday morning borrowers with government bonds to pledge were being asked for interest of up to ten per cent to get through a single night. There had been $1.4 trillion in the banks' accounts at the Fed. Everyone had thought that was plenty.",
+   "title": "Why banks left easy money on the table in September 2019: it was worth $87,500 per billion",
+   "dek": "On September 17, 2019 the rate on the safest loan in the world, one night against US government bonds, went above 5%. Banks were earning 2.1% on $1.4 trillion of cash at the Federal Reserve. They could have moved some of it and more than doubled their return. Most of them didn't, and a short sum shows why that wasn't foolish.",
    "from": "2014-01",
    "to": "2020-02",
    "stats": [
     {
-     "value": "{v:WRESBAL@2014-10|tm2}",
-     "label": "bank reserves at the Fed, October 2014"
+     "value": "2.43% to 5.25%",
+     "label": "average rate on overnight loans against Treasuries, September 16 and 17, 2019"
     },
     {
-     "value": "{v:WRESBAL@2019-09|tm2}",
-     "label": "bank reserves, September 2019"
+     "value": "$87,500",
+     "label": "extra income from lending $1 billion for that night instead of leaving it at the Fed (calculated)"
     },
     {
-     "value": "{v:SOFR@2019-09|pct2}",
-     "label": "average cost of borrowing overnight against Treasuries that month, with the Fed's own rate at {v:FEDFUNDS@2019-09|pct2}"
+     "value": "{v:WRESBAL@2014-10|tm1} to {v:WRESBAL@2019-09|tm1}",
+     "label": "bank reserves, October 2014 and September 2019"
     },
     {
      "value": "{d:WALCL@2019-08..2019-12|bm0}",
-     "label": "growth in the Fed's balance sheet by December"
+     "label": "growth in the Fed's holdings in the four months that followed"
     }
    ],
    "sections": [
     {
-     "title": "A pawnshop for government bonds",
+     "title": "A dull loan",
      "body": [
-      "Every day financial firms borrow about a trillion dollars until tomorrow. They hand over Treasury bonds as security and buy them back the next morning for a little more. It's called repo, short for repurchase agreement. With the best security there is, it should be about the dullest loan in the world.",
-      "The money comes from funds and banks with cash to spare. For a bank, spare cash means its account at the Federal Reserve, known as reserves. The Fed had created enormous amounts of them by buying bonds after the 2008 crisis. In 2017 it began to let those bonds run off, and the reserves went with them, from {v:WRESBAL@2017-10|tm2} in October 2017 to {v:WRESBAL@2019-08|tm2} in August 2019."
+      "Every day financial firms borrow about a trillion dollars until the next morning. They hand over Treasury bonds as security and buy them back a day later for slightly more. The loan is called a repo, short for repurchase agreement. Funds and banks supply the cash.",
+      "Banks keep spare cash in accounts at the Federal Reserve, known as reserves. The Fed had created trillions of them by buying bonds after 2008. From October 2017 it let its holdings shrink, and reserves shrank too."
+     ]
+    },
+    {
+     "title": "Two ordinary things on a Monday",
+     "body": [
+      "On September 16 companies paid their quarterly taxes, and buyers paid for $54 billion of new government bonds. Both dates had been known for weeks. Together they took about $120 billion out of the banks in two days.",
+      "By Tuesday the average rate was 5.25%, and some borrowers paid as much as 10%. The Fed's own rate was supposed to be no higher than 2.25%."
      ],
      "chart": {
-      "title": "The long drain",
+      "title": "Bank reserves and everything the Fed owns, $ trillion",
       "from": "2014-01",
-      "to": "2020-02",
+      "to": "2020-01",
       "series": [
        {
-        "id": "WRESBAL",
-        "name": "Bank reserves, $ trillion",
+        "id": "WALCL",
+        "name": "Fed total assets",
         "fmt": "num1",
-        "color": "var(--color-cool)",
+        "color": "var(--color-accent)",
         "scale": 1e-06
        },
        {
-        "id": "WALCL",
-        "name": "Fed's total assets, $ trillion",
+        "id": "WRESBAL",
+        "name": "Bank reserves",
         "fmt": "num1",
-        "color": "var(--color-accent)",
-        "right": true,
+        "color": "var(--color-cool)",
         "scale": 1e-06
        }
       ],
       "notes": [
        {
         "at": "2017-10",
-        "label": "Fed starts to shrink"
+        "label": "Shrinking starts"
        },
        {
         "at": "2019-09",
-        "label": "Squeeze"
+        "label": "The spike"
        }
       ],
-      "caption": "Blue begins to fall well before orange does, because notes and coins and the Treasury's own account were taking up more of the Fed's balance sheet. By the summer of 2019 blue has lost more than two-fifths of its height.",
+      "caption": "Blue had been falling for years before orange began to, because banknotes and the Treasury's account were taking up more of the total.",
       "link": [
        "#liquidity",
        "Liquidity: the Fed's balance sheet"
@@ -6620,19 +6456,28 @@
      }
     },
     {
-     "title": "Two ordinary things on one Monday",
+     "title": "The money on the table",
      "body": [
-      "Company taxes were due on 16 September. Firms took cash out of banks and money funds and sent it to the Treasury. The same day buyers had to pay for $54 billion of newly issued government bonds. About $120 billion of reserves left the banks in two days.",
-      "Dealers holding all those new bonds needed to borrow against them, and the lenders had just been drained. The average rate on overnight loans backed by Treasuries went from 2.2% on Friday to 5.25% on Tuesday. Some borrowers paid close to ten."
+      "A bank with a billion dollars to spare was earning 2.10% on it at the Fed. At 5.25% it would have made 3.15 points more. That is a yearly rate, though, and the loan was for one night. Divide by 360, as money markets do, and the prize is $87,500 (calculated).",
+      "For a person that is a great deal of money. For a bank that earns $80 million or more every day before tax, it's a rounding error. Lending $10 billion would have brought in less than $1 million.",
+      "Now the other side. A large bank had to show its supervisors that it could survive a sudden run. If it dipped below the cash it had promised to keep, someone would have to explain it, perhaps for months. No treasurer would do that for $87,500."
+     ],
+     "quote": "No treasurer would do that for $87,500."
+    },
+    {
+     "title": "The cost of being nearly full",
+     "body": [
+      "So the reserves were there and couldn't be used, a little like the last seat on a bus that must always be left free. The $1.4 trillion looked enormous. What counted was the amount above each bank's own minimum, and nobody outside knew how small that was. The banks may not have known it about each other.",
+      "At half past nine that morning the Fed offered to lend cash against bonds, and rates fell at once. In October it began to buy Treasury bills. By December its holdings were up by {d:WALCL@2019-08..2019-12|bm0}."
      ],
      "chart": {
-      "title": "What it cost to borrow until tomorrow",
+      "title": "Overnight rates, monthly averages",
       "from": "2018-06",
       "to": "2020-02",
       "series": [
        {
         "id": "SOFR",
-        "name": "Overnight loans backed by Treasuries (SOFR)",
+        "name": "Loans against Treasuries (SOFR)",
         "fmt": "pct2",
         "color": "var(--color-accent)"
        },
@@ -6646,10 +6491,10 @@
       "notes": [
        {
         "at": "2019-09",
-        "label": "Squeeze"
+        "label": "September 2019"
        }
       ],
-      "caption": "These are monthly averages, so a few wild days show up only as a gap. For most of the time the lines are nearly on top of each other. In September 2019 blue falls, because the Fed cut its rate, and orange goes up.",
+      "caption": "A wild day or two becomes a small bump in a month's average. Even so orange rises in September 2019 while blue is falling.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
@@ -6657,56 +6502,18 @@
      }
     },
     {
-     "title": "Why didn't the banks step in?",
+     "title": "Whose fault?",
      "body": [
-      "This was the real puzzle. A bank with money at the Fed was earning about two per cent on it. It could have lent it out overnight, against the safest security in the world, for five or more. Such chances are supposed to last for minutes.",
-      "Several things held them back. After 2008 regulators had told large banks to keep enough cash for a bad day, and many preferred reserves to anything else. Much of the total sat with a handful of banks. Some had set themselves a minimum for the day and did not want to be seen going below it. The $1.4 trillion was there, but most of it was spoken for."
-     ],
-     "quote": "A lake can be a metre deep on average and still leave the boats at one end sitting on mud."
-    },
-    {
-     "title": "The Fed finds the floor",
-     "body": [
-      "At half past nine on Tuesday the New York Fed offered to lend cash against bonds, something it hadn't needed to do on this scale in ten years. Rates came down at once. It went on lending every morning, and in October it said that it would buy $60 billion of Treasury bills a month.",
-      "The balance sheet it had spent two years shrinking began to grow again, from {v:WALCL@2019-08|tm2} in August to {v:WALCL@2019-12|tm2} in December. Officials insisted that this was plumbing and not a new round of stimulus. They had been trying to learn how low reserves could go. Now they knew. In 2021 they made the lending permanent, so that a squeeze would have a ceiling."
+      "Some blame the rules made after 2008, which tell banks to hoard cash that is then no use to anyone. Others reply that those rules are why no bank was in danger that week, and that cash which can be lent out at the first temptation isn't a safeguard. A third view is that the Fed simply let reserves fall too far, because it had no way to see the edge.",
+      "They agree on more than it seems. In 2021 the Fed made its lending permanent, so that a bank or dealer with good security can always turn to it. When it shrank its holdings again, it stopped at the end of 2025 with reserves at {v:WRESBAL@2025-11|tm1}, twice those of September 2019."
      ]
     },
     {
-     "title": "A gentler replay",
+     "title": "A rule and a price",
      "body": [
-      "The Fed shrank its holdings again from 2022, this time watching for the same signs. They came in the autumn of 2025. Overnight loans had cost about the same as the Fed's own rate all summer. In November they averaged {v:SOFR@2025-11|pct2}, against {v:FEDFUNDS@2025-11|pct2}.",
-      "There was no Tuesday like the one in 2019. The Fed stopped shrinking at the start of December and soon began buying bills. Reserves were {v:WRESBAL@2025-11|tm2} that November, about twice as many as in September 2019. The floor had moved up, because the banks and the markets that rely on them had grown."
-     ],
-     "chart": {
-      "title": "The second time round",
-      "from": "2024-06",
-      "to": "2026-11",
-      "series": [
-       {
-        "id": "SOFR",
-        "name": "Overnight loans backed by Treasuries (SOFR)",
-        "fmt": "pct2",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "FEDFUNDS",
-        "name": "Fed funds rate",
-        "fmt": "pct2",
-        "color": "var(--color-cool)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2025-12",
-        "label": "Fed stops shrinking"
-       }
-      ],
-      "caption": "Both lines step down whenever the Fed cuts. Look at the gap. Orange pulls away from blue in the autumn of 2025 and comes back to it in the first months of 2026.",
-      "link": [
-       "#rates?s=yields",
-       "Rates: live yields and the curve"
-      ]
-     }
+      "Economics teaches that a high enough price brings out supply. It did here, but the price had to rise much further than anyone expected, because the sum on the other side wasn't about money. It was about trouble.",
+      "It is a useful thing to check wherever a market seems to be ignoring an obvious profit. Work out what the profit comes to in dollars, for the person who would have to act, on the day. It is often surprisingly small, and there is usually somebody it would annoy."
+     ]
     }
    ],
    "lessons": [
@@ -6722,60 +6529,60 @@
     },
     {
      "title": "Enough is a moving target",
-     "body": "A study of daily data from 2010 to 2024 finds that banks stop caring about extra reserves once these reach roughly 12 to 13 per cent of their assets. Below that the price of overnight money starts to react. The exact point shifts over time, so it has to be watched and can't be looked up.",
+     "body": "A study of daily data from 2010 to 2024 finds that banks stop caring about extra reserves once these reach roughly 12 to 13 percent of their assets. Below that the price of overnight money starts to react. The exact point shifts over time, so it has to be watched and can't be looked up.",
      "cite": "Afonso, Giannone, La Spada and Williams (2022, revised), *Scarce, Abundant, or Ample? A Time-Varying Model of the Reserve Demand Curve*, Federal Reserve Bank of New York Staff Report."
     }
    ],
-   "sources": "Federal Reserve (reserves and total assets, monthly averages of weekly figures; fed funds rate), Federal Reserve Bank of New York (SOFR, monthly average here and daily for 13 and 17 September 2019; repo operations), Federal Reserve Board staff note *What Happened in Money Markets in September 2019?* (tax payments, bond settlement and the fall in reserves). The ten per cent refers to individual trades reported at the time and not to an average."
+   "sources": "Federal Reserve Bank of New York (SOFR, daily for September 16 and 17, 2019 and monthly averages on the chart), Federal Reserve (reserves and total assets, monthly averages of weekly figures; interest on excess reserves, 2.10% until September 18, 2019; staff note *What Happened in Money Markets in September 2019?* for tax payments, bond settlement and the fall in reserves), Office of Financial Research (rates of up to 10% within the day). Calculated here: $1 billion times 3.15% divided by 360. A bank able to lend at the highest rate of the day would have earned more, up to about $220,000 per billion. The daily profit of a large bank is a round figure for one that earns about $30 billion a year before tax."
   },
   {
    "kind": "case",
    "id": "katrina-louisiana",
    "tab": "states",
    "kicker": "States",
-   "title": "The year of the hurricane, Louisiana's share of the economy went up",
-   "dek": "On 29 August 2005 Hurricane Katrina put most of New Orleans under water. More than a thousand people died and hundreds of thousands left. Open the national accounts for that year and Louisiana's slice of the American economy is bigger than the year before, by the most in this data. The numbers aren't wrong. They are answering a different question from the one you would ask.",
+   "title": "The accounts gave Louisiana $17 billion for the year of Katrina, and had no line for the $125 billion",
+   "dek": "On August 29, 2005 Hurricane Katrina put most of New Orleans under water. More than a thousand people died. In the national accounts for that year Louisiana's share of the American economy is larger than the year before. The figure isn't wrong. It is worth knowing exactly what it counts.",
    "from": "1997-01",
    "to": "2025-12",
    "stats": [
     {
-     "value": "{v:LA_GDP_SHARE@2004-01|pct2}",
-     "label": "Louisiana's share of US GDP in 2004"
+     "value": "{v:LA_GDP_SHARE@2004-01|pct2} to {v:LA_GDP_SHARE@2005-01|pct2}",
+     "label": "Louisiana's share of US output, 2004 and 2005"
     },
     {
-     "value": "{v:LA_GDP_SHARE@2005-01|pct2}",
-     "label": "its share in 2005, the year of Katrina"
+     "value": "$17 billion",
+     "label": "more output than if it had grown at the national pace (calculated)"
     },
     {
-     "value": "{v:DHHNGSP@2005-10|usd2}",
-     "label": "price of natural gas in October 2005, against {v:DHHNGSP@2004-10|usd2} a year before"
+     "value": "$125 billion",
+     "label": "damage done by Katrina in all states, as estimated by the government"
     },
     {
-     "value": "{v:LA_GDP_SHARE@2025-01|pct2}",
-     "label": "Louisiana's share in 2025"
+     "value": "−162,000",
+     "label": "jobs in Louisiana, July to November 2005"
     }
    ],
    "sections": [
     {
-     "title": "What the accounts say, and what happened",
+     "title": "Two sets of facts",
      "body": [
-      "Louisiana lost about 160,000 jobs, one in twelve, between July and November 2005. Unemployment went from about five per cent to nearly twelve. By the middle of 2006 the state had some 270,000 fewer people.",
-      "In the same accounts, its share of US GDP goes from {v:LA_GDP_SHARE@2004-01|pct2} in 2004 to {v:LA_GDP_SHARE@2005-01|pct2} in 2005. That is a rise of {pch:LA_GDP_SHARE@2004-01..2005-01|pct0}, in a year when a city was emptied. Mississippi was hit by the same storm. Its share slipped from {v:MS_GDP_SHARE@2004-01|pct2} to {v:MS_GDP_SHARE@2005-01|pct2}."
+      "Between July and November 2005 Louisiana lost 162,000 jobs, one in twelve. By the next summer it had about 270,000 fewer people.",
+      "Over the same year the value of what the state produced rose by 17%, against 7% for the country. Had it grown at the national pace it would have been $17 billion lower (calculated)."
      ],
      "chart": {
-      "title": "Two states, one storm",
+      "title": "Two states hit by the same storm, share of US output",
       "from": "1997-01",
       "to": "2025-12",
       "series": [
        {
         "id": "LA_GDP_SHARE",
-        "name": "Louisiana, % of US GDP",
+        "name": "Louisiana",
         "fmt": "pct2",
         "color": "var(--color-accent)"
        },
        {
         "id": "MS_GDP_SHARE",
-        "name": "Mississippi, % of US GDP",
+        "name": "Mississippi",
         "fmt": "pct2",
         "color": "var(--color-cool)"
        }
@@ -6783,10 +6590,10 @@
       "notes": [
        {
         "at": "2005-01",
-        "label": "Katrina's year"
+        "label": "2005"
        }
       ],
-      "caption": "Orange has its peak exactly where you would expect a hole. Blue does nothing much. After the peak orange goes down in steps for two decades, and that is the part of the chart that ought to worry people.",
+      "caption": "Orange has its peak exactly where you would expect a hole. Blue does nothing much.",
       "link": [
        "#states?s=gdp",
        "States: share of US GDP"
@@ -6794,27 +6601,27 @@
      }
     },
     {
-     "title": "The refinery on the hill",
+     "title": "Where the $17 billion came from",
      "body": [
-      "GDP adds up the value of what is produced, at the prices of the day. Louisiana turns oil into gasoline and gas into chemicals, and it pumps a good deal of both. When the storms shut wells and refineries along the Gulf, everything still running became far more valuable.",
-      "Natural gas averaged {v:DHHNGSP@2005-10|usd2} in October 2005, up from {v:DHHNGSP@2005-07|usd2} in July. A gallon of gasoline went from {v:GASREGW@2005-07|usd2} to {v:GASREGW@2005-09|usd2} by September. In the accounts the value added by Louisiana's factories, refineries included, rose by about half in a year. That one line is most of the state's growth. Restaurants, hospitals and schools closed across New Orleans, and on paper the refineries outweighed them."
+      "Output is measured at the prices of the day. Louisiana turns oil into gasoline and gas into chemicals, and pumps a good deal of both. When the storms shut wells and refineries along the Gulf, whatever was still running became more valuable. Natural gas went from {v:DHHNGSP@2005-07|usd2} in July to {v:DHHNGSP@2005-10|usd2} in October.",
+      "On paper the refineries that stayed open outweighed the restaurants, hospitals and schools that closed. Prices had been rising before the storm too, so it can't take all the credit."
      ],
      "chart": {
-      "title": "What the storm did to prices",
+      "title": "Fuel prices in 2005",
       "from": "2004-01",
-      "to": "2007-12",
+      "to": "2006-12",
       "series": [
        {
         "id": "DHHNGSP",
-        "name": "Natural gas, $ per million Btu",
-        "fmt": "usd0",
+        "name": "Natural gas, $ per million BTU",
+        "fmt": "usd2",
         "color": "var(--color-accent)"
        },
        {
         "id": "GASREGW",
-        "name": "Regular gasoline, $ a gallon",
+        "name": "Gasoline, $ a gallon",
         "fmt": "usd2",
-        "color": "var(--color-ok)",
+        "color": "var(--color-cool)",
         "right": true
        }
       ],
@@ -6824,69 +6631,40 @@
         "label": "Katrina"
        }
       ],
-      "caption": "Both jump in the autumn of 2005. Orange stays high until the end of the year and then falls back. Prices were already rising before the storm, so not all of the increase belongs to it.",
+      "caption": "Both jump in the fall of 2005. Orange stays high until the end of the year and then falls back.",
       "link": [
        "#energy?s=prices",
        "Energy: prices"
       ]
-     },
-     "quote": "GDP counted the gasoline that was made. It had no line for the city that wasn't there."
-    },
-    {
-     "title": "Three things GDP doesn't see",
-     "body": [
-      "It doesn't count what was destroyed. A flooded house is a loss of wealth, and GDP measures only new production. If the house is rebuilt, the rebuilding is added.",
-      "It doesn't say who gets the money. Profit made in a refinery on the Mississippi may belong to shareholders in Texas or the Netherlands.",
-      "And it changes its mind. The first official estimates said that Louisiana was the only state whose economy shrank in 2005, after inflation. Today's version of the same figure shows a rise. Both were honest attempts to measure a place that was changing by the week."
-     ]
-    },
-    {
-     "title": "The slow storm",
-     "body": [
-      "Look past 2005. Louisiana's share was {v:LA_GDP_SHARE@2010-01|pct2} in 2010 and {v:LA_GDP_SHARE@2025-01|pct2} in 2025, a fall of {pch:LA_GDP_SHARE@2010-01..2025-01|pct0a}. Texas, next door and just as fond of oil, went from {v:TX_GDP_SHARE@2010-01|pct2} to {v:TX_GDP_SHARE@2025-01|pct2}.",
-      "Oil and gas have become cheaper compared with other things, and most of the new shale oil is on the other side of the state line. Texas also added banks, technology and a great many people. Louisiana's population is about what it was the summer before Katrina. In the same twenty years the United States gained tens of millions."
-     ],
-     "chart": {
-      "title": "Neighbours",
-      "from": "1997-01",
-      "to": "2025-12",
-      "series": [
-       {
-        "id": "LA_GDP_SHARE",
-        "name": "Louisiana, % of US GDP",
-        "fmt": "pct2",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "TX_GDP_SHARE",
-        "name": "Texas, % of US GDP",
-        "fmt": "pct1",
-        "color": "var(--color-cool)",
-        "right": true
-       }
-      ],
-      "notes": [
-       {
-        "at": "2005-01",
-        "label": "Katrina's year"
-       },
-       {
-        "at": "2014-01",
-        "label": "Oil peak"
-       }
-      ],
-      "caption": "Both dip in 2009 and again in 2015 and 2016, when the oil price fell. After each dip blue goes on to a new high. Orange has never been back to where it was in 2005.",
-      "link": [
-       "#states?s=gdp",
-       "States: share of US GDP"
-      ]
      }
     },
     {
-     "title": "Which number to ask for",
+     "title": "The line that isn't there",
      "body": [
-      "None of this makes GDP a bad measure. It is a good answer to how much was produced and what it sold for. It is a poor answer to how people are doing, and at no time is it poorer than after a disaster.",
-      "If you want to know that, look at jobs, at how many people have come back, and at what they earn. In Louisiana those told the story straight away."
+      "The government puts the damage at about $125 billion, most of it in Louisiana and Mississippi. Louisiana's output in a whole year was about $200 billion. None of the damage was subtracted from it, and that isn't an oversight. Output measures what is made in a year. A house that is lost was made in some other year.",
+      "When it is rebuilt, the rebuilding counts. So a flood takes nothing away and then adds something. If the accounts of a family worked like that, a fire would show up as a good year for the builder and no loss to anyone."
+     ],
+     "quote": "Output measures what is made in a year. A house that is lost was made in some other year."
+    },
+    {
+     "title": "Should it be changed?",
+     "body": [
+      "Some economists would like every report on growth to carry a second figure for what a nation owns, including its buildings, roads and wetlands. The Bureau of Economic Analysis does record what disasters destroy, in a separate table that few people look at. Others say that a single measure can't do every job, that wealth is much harder to value, and that output does well the thing it was designed for, which is to show how busy an economy is.",
+      "Louisiana's jobs figure needed no change. It told the story within weeks."
+     ]
+    },
+    {
+     "title": "The slower loss",
+     "body": [
+      "In 2025 Louisiana's share was {v:LA_GDP_SHARE@2025-01|pct2}, against {v:LA_GDP_SHARE@2005-01|pct2} in 2005. Allowing for inflation the state produced 6% more than twenty years before. The country produced 50% more (calculated). Its population is about what it was before the storm, while the nation's has grown by 16%.",
+      "The storm is only part of the reason. New Orleans had been losing people for decades, oil and gas became a smaller part of the economy, and much of the new shale oil is on the Texas side of the line. Many who left for other cities did better there, on average, than similar people elsewhere. A state can lose while its people gain, which is one more thing that a share doesn't show."
+     ]
+    },
+    {
+     "title": "Busy and well",
+     "body": [
+      "After a disaster nearly everything that people do is counted as output: clearing mud, burying cables, driving to a job two hours away. It is work and it is needed, and it's right to count it.",
+      "But being busy and being well are different, and most of the time they go together closely enough for one to stand in for the other. The year of Katrina is where they came apart. The measure didn't fail. It went on answering its own question."
      ]
     }
    ],
@@ -6907,7 +6685,7 @@
      "cite": "Vigdor (2008), *The Economic Aftermath of Hurricane Katrina*, Journal of Economic Perspectives."
     }
    ],
-   "sources": "BEA (state GDP in current dollars, as revised; Louisiana manufacturing value added; first estimates for 2005 as reported by the Commerce Department), EIA (Henry Hub natural gas and retail gasoline, monthly averages), BLS (Louisiana jobs and unemployment), Census Bureau (state population). Each state's share is of the total of the 50 states and DC, calculated here; shares are yearly and dated to January. Hurricane Rita struck western Louisiana in September 2005, and the figures can't separate the two storms."
+   "sources": "Bureau of Economic Analysis (state GDP in current dollars and after inflation, as revised; US GDP), Energy Information Administration (natural gas and gasoline prices, monthly averages), Bureau of Labor Statistics (jobs in Louisiana), Census Bureau (population), National Oceanic and Atmospheric Administration (damage of $125 billion in 2005 dollars, as reported; its earlier estimates were lower, $81 billion and $108 billion). Calculated here: Louisiana's output of $199 billion in 2005 against $171 billion in 2004 increased by the national rate of 6.7%. State output after inflation and jobs are not on the charts. The first official estimates, since revised, showed Louisiana's output falling in 2005 after inflation. Hurricane Rita struck the west of the state that September, and the figures can't separate the two storms."
   },
   {
    "kind": "case",
@@ -7269,86 +7047,133 @@
    "id": "wage-illusion-2020",
    "tab": "demographics",
    "kicker": "Demographics",
-   "title": "Twenty million jobs vanished, and the average wage went up",
-   "dek": "In April 2020 America lost more jobs than in any month on record. The same report said that average pay had risen by more than a dollar an hour. Both numbers were right. But people's raises hadn't got any bigger. The workers at the bottom of the pay scale had simply dropped out of the sum.",
+   "title": "The jobs that vanished in the spring of 2020 paid about $21 an hour. You can work it out from the average",
+   "dek": "In April 2020 America lost more jobs than in any month on record, and average pay jumped. Both figures were right, and nobody had been given a raise worth the name. The average had moved because of who was missing. That makes it possible to turn the puzzle round, and use the average to find out who they were.",
    "from": "2019-01",
    "to": "2022-12",
    "stats": [
     {
-     "value": "{d:PAYEMS@2020-03..2020-04|mb1}",
-     "label": "change in the number of jobs, March to April 2020"
+     "value": "$28.54 to $30.04",
+     "label": "average hourly pay in private companies, February and April 2020"
     },
     {
-     "value": "{pch:CES0500000003@2020-03..2020-04|spct1}",
-     "label": "change in average hourly pay in the same month"
+     "value": "$20.76",
+     "label": "average pay of the jobs lost, if everyone else's pay had stood still (calculated)"
+    },
+    {
+     "value": "{d:PAYEMS@2020-02..2020-04|mb1}",
+     "label": "change in the number of jobs in those two months"
     },
     {
      "value": "{v:FRBATLWGT3MMAUMHWGO@2020-04|pct1}",
-     "label": "typical raise for the same person over a year, April 2020, against {v:FRBATLWGT3MMAUMHWGO@2020-02|pct1} in February"
-    },
-    {
-     "value": "{v:CES0500000003:yoy@2021-04|pct1}",
-     "label": "growth in average pay a year later, when the sum ran backwards"
+     "label": "typical raise over a year for the same person, April 2020"
     }
    ],
    "sections": [
     {
-     "title": "The strangest line in the report",
+     "title": "An odd line in the report",
      "body": [
-      "In February 2020 the average hour of work in an American company paid {v:CES0500000003@2020-02|usd2}. In April it paid {v:CES0500000003@2020-04|usd2}. Pay was up {v:CES0500000003:yoy@2020-04|pct1} on the year, more than double the usual pace.",
-      "Over those two months {d:PAYEMS@2020-02..2020-04|mb1a} jobs disappeared and unemployment went from {v:UNRATE@2020-02|pct1} to {v:UNRATE@2020-04|pct1}. Employers with a queue of applicants outside don't usually hand out the biggest raises in a generation. The Bureau of Labor Statistics said so in the report itself: the average had gone up because so many lower-paid workers were no longer in it."
+      "In February 2020 the average hour of work in a private company paid $28.54. In April it paid $30.04. That is a rise of 5% in two months, in the worst job market since the 1930s. Employers with lines of applicants outside don't hand out raises like that.",
+      "The Bureau of Labor Statistics said so in the report. So many lower-paid workers had dropped out of the count that the average of the rest was higher."
      ],
      "chart": {
-      "title": "Jobs fall off a cliff. The average wage jumps.",
-      "from": "2019-06",
+      "title": "Average pay and jobs",
+      "from": "2019-01",
       "to": "2021-12",
       "series": [
        {
-        "id": "PAYEMS",
-        "name": "Jobs, millions",
-        "fmt": "num0",
-        "color": "var(--color-cool)",
-        "scale": 0.001
+        "id": "CES0500000003",
+        "name": "Average hourly pay, % on a year earlier",
+        "fmt": "pct1",
+        "color": "var(--color-accent)",
+        "t": "yoy"
        },
        {
-        "id": "CES0500000003",
-        "name": "Average hourly pay, $",
-        "fmt": "usd2",
-        "color": "var(--color-accent)",
-        "right": true
+        "id": "PAYEMS",
+        "name": "Jobs, million",
+        "fmt": "num0",
+        "color": "var(--color-cool)",
+        "right": true,
+        "scale": 0.001
        }
       ],
       "notes": [
        {
         "at": "2020-04",
         "label": "April 2020"
+       },
+       {
+        "at": "2021-04",
+        "label": "April 2021"
        }
       ],
-      "caption": "Two lines that ought to have little to do with each other, and in one month they jump in opposite directions. As jobs come back over the summer, the average wage slips.",
+      "caption": "Orange leaps in the month in which blue collapses. A year later it dives, because it is being compared with that leap.",
       "link": [
-       "#demographics",
-       "Demographics: who works, and who will"
+       "#economy?s=labour",
+       "Economy: labor"
       ]
      }
     },
     {
      "title": "Five people in a room",
      "body": [
-      "Take five workers. Three earn $15 an hour and two earn $45. The average is $27. Now send two of the $15 workers home. The average of the three who are left is $35. It has gone up by almost a third, and nobody in the room has an extra cent.",
-      "That is close to what happened. Hotels, restaurants, bars and theatres had the lowest pay of any big industry, about $17 an hour, and between February and April they lost nearly half their jobs. People who could work from a laptop mostly kept theirs, and they earned more to begin with."
+      "Three earn $15 an hour and two earn $45. The average is $27. Send two of the $15 workers home and the average of those who are left is $35. Nobody has a cent more."
+     ]
+    },
+    {
+     "title": "Running it backwards",
+     "body": [
+      "If you know the average before and after, and how many left, you can find what the people who left were paid. Private companies had 129.4 million workers in February and 108.5 million in April. Suppose that those who stayed were paid the same as before. Then the 20.9 million who had gone must have averaged $20.76 an hour (calculated).",
+      "That is 27% below the average of everyone in February, and nearly $10 below those who kept their jobs. No one was asked and no names were needed. The gap was in the average all along.",
+      "It is a rough figure. A few people did get raises, and some had their pay cut. Hotels, restaurants and theaters, which lost nearly half their jobs, paid about $17. Shops, clinics and offices lost jobs as well, and paid more."
      ],
-     "quote": "An average can rise without anybody in it getting richer. It only takes the poorest to leave."
+     "quote": "No one was asked and no names were needed. The gap was in the average all along.",
+     "chart": {
+      "kind": "bars",
+      "title": "Average hourly pay, February to April 2020, $",
+      "from": "2020-02",
+      "to": "2020-04",
+      "cats": [
+       "Everyone, February",
+       "Those who stayed",
+       "Those who left"
+      ],
+      "series": [
+       {
+        "name": "$ an hour",
+        "values": [
+         28.54,
+         30.04,
+         20.76
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "usd2"
+       }
+      ],
+      "src": "Bureau of Labor Statistics; the last bar is calculated, supposing that those who stayed were paid the same in both months",
+      "caption": "The first two bars are published. The third is what it takes to make them agree.",
+      "link": [
+       "#economy?s=labour",
+       "Economy: labor"
+      ]
+     }
     },
     {
      "title": "Asking the same person twice",
      "body": [
-      "There is a way round the problem. Instead of comparing everyone working this year with everyone working last year, find the same people and ask what happened to their own pay. The Atlanta Fed does this every month and reports the middle answer. It was {v:FRBATLWGT3MMAUMHWGO@2020-02|pct1} in February 2020, {v:FRBATLWGT3MMAUMHWGO@2020-04|pct1} in April and {v:FRBATLWGT3MMAUMHWGO@2020-06|pct1} in June.",
-      "So a typical person who kept a job got a typical raise. Even that is a little kind, because it leaves out everyone who had no pay to report. A study of payroll records found that companies cut the pay of almost seven million workers that spring and put off raises for many more."
+      "There is a better way to measure raises. The Atlanta Fed finds the same people a year apart and reports the middle one. It was {v:FRBATLWGT3MMAUMHWGO@2020-02|pct1} in February 2020 and {v:FRBATLWGT3MMAUMHWGO@2020-04|pct1} in April. Nothing had happened, for those who still had a job to ask about."
+     ]
+    },
+    {
+     "title": "The trick in reverse",
+     "body": [
+      "In April 2021 average pay was up only {v:CES0500000003:yoy@2021-04|pct1} on the year. Businesses were complaining that they couldn't find staff, and pay seemed to have stalled. It hadn't. Lower-paid workers were coming back into the count.",
+      "The average misled in both years, and each time it had a ready audience. In 2020 it could be used to say that workers were doing well. In 2021 it could be used to say that they had gained nothing from being scarce. Economists of every view warned against both. By June 2022, when the same-person figure reached {v:FRBATLWGT3MMAUMHWGO@2022-06|pct1}, employers really were bidding."
      ],
      "chart": {
-      "title": "The average, and the same people followed",
+      "title": "The average, and the same person",
       "from": "2019-01",
-      "to": "2022-12",
+      "to": "2024-12",
       "series": [
        {
         "id": "CES0500000003",
@@ -7359,7 +7184,7 @@
        },
        {
         "id": "FRBATLWGT3MMAUMHWGO",
-        "name": "Typical raise for the same person, %",
+        "name": "Same person, typical raise over a year",
         "fmt": "pct1",
         "color": "var(--color-ok)"
        }
@@ -7367,57 +7192,30 @@
       "notes": [
        {
         "at": "2020-04",
-        "label": "Low-paid jobs vanish"
+        "label": "2020"
        },
        {
         "at": "2021-04",
-        "label": "One year on"
+        "label": "2021"
+       },
+       {
+        "at": "2022-06",
+        "label": "2022"
        }
       ],
-      "caption": "Orange leaps in April 2020 and dives in April 2021. Green, which follows individuals, does neither. It starts to climb only in the summer of 2021, when employers really were bidding for workers.",
+      "caption": "Orange swings up and down and tells you who is in the count. Green tells you about raises, and moves only from the middle of 2021.",
       "link": [
-       "#economy",
-       "Economy: growth, jobs and prices"
+       "#economy?s=labour",
+       "Economy: labor"
       ]
      }
     },
     {
-     "title": "The trick in reverse",
+     "title": "Who joined and who left",
      "body": [
-      "A year later the report was just as odd the other way. In April 2021 average pay was up only {v:CES0500000003:yoy@2021-04|pct1} on the year. Businesses were reopening and complaining that they couldn't find staff. Pay hadn't stalled. It was being compared with the swollen average of the April before, and lower-paid workers were coming back into the sum.",
-      "Later on the average was hiding something real. In June 2022 it was up {v:CES0500000003:yoy@2022-06|pct1}, while the typical person followed by the Atlanta Fed had a raise of {v:FRBATLWGT3MMAUMHWGO@2022-06|pct1}. Some gap is normal, since people who stay in work tend to get raises and are gradually replaced by younger, cheaper ones. This one was much wider than the year before the pandemic."
+      "This happens with every average. A school's results improve when weak pupils leave. A fund's record improves when its failures are closed and dropped. A city gets richer on paper when poorer people can no longer afford it.",
+      "The usual advice is to distrust averages. It would be better to question them. A sudden jump holds information about the people who aren't there any more, and with one subtraction and one division it can be got out."
      ]
-    },
-    {
-     "title": "Not only wages",
-     "body": [
-      "Output per hour of work did the same thing. It rose {pch:OPHNFB@2020-01..2020-04|pct1} in a single quarter, which in normal times would take two or three years. A Bureau of Labor Statistics economist worked out that about two-thirds of the jump in that quarter was the same arithmetic. A restaurant sells less per hour of work than a software firm, so when restaurants close the national average improves.",
-      "By the middle of 2022 output per hour had slipped {pch:OPHNFB@2021-10..2022-04|pct1a} in half a year, and people worried that Americans had grown lazy. Whenever an average moves suddenly, it's worth asking who joined and who left before asking what changed."
-     ],
-     "chart": {
-      "title": "Output per hour of work",
-      "from": "2018-01",
-      "to": "2023-12",
-      "series": [
-       {
-        "id": "OPHNFB",
-        "name": "Output per hour, businesses outside farming, index",
-        "fmt": "num0",
-        "color": "var(--color-cool)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2020-04",
-        "label": "Restaurants close"
-       }
-      ],
-      "caption": "A leap in the spring of 2020, a flat stretch, and a dip in 2022. A smooth line drawn through 2019 and 2023 would miss most of the drama.",
-      "link": [
-       "#economy",
-       "Economy: growth, jobs and prices"
-      ]
-     }
     }
    ],
    "lessons": [
@@ -7437,7 +7235,7 @@
      "cite": "Solon, Barsky and Parker (1994), *Measuring the Cyclicality of Real Wages: How Important Is Composition Bias?*, Quarterly Journal of Economics."
     }
    ],
-   "sources": "Bureau of Labor Statistics (jobs, average hourly earnings of private-sector employees, unemployment, output per hour; pay and jobs in leisure and hospitality, February and April 2020), Federal Reserve Bank of Atlanta (Wage Growth Tracker: median 12-month raise, three-month average). The five workers are an invented example."
+   "sources": "Bureau of Labor Statistics (average hourly earnings and number of employees in the private sector, all jobs, pay and jobs in leisure and hospitality), Federal Reserve Bank of Atlanta (Wage Growth Tracker: median 12-month raise, three-month average). Private-sector jobs (series USPRIV) are not on the charts. Calculated here: 129.436 million jobs times $28.54, less 108.517 million times $30.04, divided by the 20.919 million lost. It counts jobs and not hours, so it is approximate. The five workers are an invented example."
   },
   {
    "kind": "case",
@@ -7819,64 +7617,60 @@
    "id": "bond-massacre-1994",
    "tab": "rates",
    "kicker": "Rates",
-   "title": "A quarter of a point, and the bond market fell apart",
-   "dek": "On 4 February 1994 the Federal Reserve raised its interest rate from 3% to 3.25%. It was a small step, and the first upwards in five years. Bonds, the investment people buy to sleep at night, then had one of their worst years on record. A rich Californian county went bankrupt. The inflation that everyone was afraid of never came.",
+   "title": "The bond crash of 1994 healed in sixteen months. The one after 2021 still hasn't",
+   "dek": "On February 4, 1994 the Federal Reserve raised its rate by a quarter of a point, and bonds had one of their worst years on record. Funds failed and a rich California county went bankrupt. It became a byword for what rising rates can do. For someone who simply held on it was over by the following spring, and the reason says a lot about what came later.",
    "from": "1992-01",
    "to": "1996-12",
    "stats": [
     {
-     "value": "{v:FEDFUNDS@1994-01|pct1} to {v:FEDFUNDS@1995-04|pct1}",
-     "label": "the Fed's policy rate, January 1994 to April 1995"
+     "value": "−9%",
+     "label": "worst total loss on a 10-year Treasury bought in January 1994, coupons included (calculated)"
     },
     {
-     "value": "{d:DGS10@1994-01..1994-11|pp1}",
-     "label": "change in the 10-year Treasury yield, January to November 1994"
+     "value": "16 months",
+     "label": "until it was back in profit (calculated)"
     },
     {
-     "value": "{v:MORTGAGE30US@1994-12|pct1}",
-     "label": "30-year mortgage rate in December 1994, against {v:MORTGAGE30US@1993-10|pct1} in October 1993"
+     "value": "−20%",
+     "label": "worst total loss on one bought in December 2021 (calculated)"
     },
     {
-     "value": "{max:CPIAUCSL:yoy@1994-01..1995-12|pct1}",
-     "label": "highest inflation reached in 1994 and 1995"
+     "value": "−7%",
+     "label": "where that one stood in November 2026, almost five years later (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "Ninety-nine words",
+     "title": "The surprise",
      "body": [
-      "Money had been cheap since the recession of the early 1990s. The Fed's rate had sat at about 3% for more than a year, while the 10-year Treasury paid close to 6%. It was easy to borrow at one and lend at the other, and a great many people did.",
-      "In those days the Fed didn't announce its decisions. Traders had to guess from what it did in the market. On 4 February it put out a statement for the first time, 99 words long, saying that rates were going up a little. The 10-year yield rose 0.14 points that day. It didn't stop there."
+      "The Fed's rate had been about 3% for more than a year. A ten-year Treasury paid close to 6%, so it was profitable to borrow at the first rate and lend at the second, and many did. The Fed didn't announce its decisions then. That day it put out a statement for the first time, 99 words long.",
+      "The ten-year yield went from {v:DGS10@1994-01|pct2} in January to {v:DGS10@1994-11|pct2} in November. When new bonds pay more, old ones are worth less. A Treasury bought in January had lost about 14% of its price."
      ],
      "chart": {
       "title": "The Fed's rate and the 10-year yield",
-      "from": "1992-01",
-      "to": "1996-12",
+      "from": "1993-01",
+      "to": "1996-06",
       "series": [
        {
         "id": "FEDFUNDS",
-        "name": "Fed's policy rate",
-        "fmt": "pct0",
+        "name": "Fed funds rate",
+        "fmt": "pct1",
         "color": "var(--color-accent)"
        },
        {
         "id": "DGS10",
         "name": "10-year Treasury yield",
-        "fmt": "pct0",
+        "fmt": "pct1",
         "color": "var(--color-cool)"
        }
       ],
       "notes": [
        {
         "at": "1994-02",
-        "label": "First rise"
-       },
-       {
-        "at": "1995-02",
-        "label": "Last rise"
+        "label": "First hike"
        }
       ],
-      "caption": "Blue starts to climb at almost the same moment as orange, and through the spring it climbs faster. It peaks while the Fed is still going. By the end of 1995 it is back where it started.",
+      "caption": "Blue climbs faster than orange, peaks while the Fed is still raising rates, and by the end of 1995 is back where it started.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
@@ -7884,96 +7678,78 @@
      }
     },
     {
-     "title": "How a safe thing loses money",
+     "title": "Why it was violent",
      "body": [
-      "A bond pays a fixed amount. If new bonds start paying more, nobody will give full price for an old one. A 10-year Treasury bought in January 1994, when the yield was {v:DGS10@1994-01|pct2}, had lost about 14% of its price by November, when the yield was {v:DGS10@1994-11|pct2}.",
-      "Anyone who held it to the end would still get every dollar back. But funds have to show a price every day, and people who had borrowed to buy had to answer the phone. By one widely quoted estimate bondholders around the world lost about $1.5 trillion on paper. The fall spread to Europe, where central banks were still cutting."
+      "Part of it came from houses. When rates fall Americans refinance their mortgages, and whoever owns the old loan is paid back early. When rates rise nobody does. Bonds made of mortgages that had looked set to last a few years suddenly looked set to last ten. Their owners sold Treasuries to reduce the risk, which pushed yields up and stretched the mortgages further.",
+      "Borrowed money did the rest. The treasurer of Orange County had bought $12.6 billion of securities with loans. In December the county filed for bankruptcy after losing about $1.6 billion. The securities were nearly all sound. It was the loans that couldn't wait."
      ]
     },
     {
-     "title": "The mortgage machine",
+     "title": "Why it healed",
      "body": [
-      "Part of the answer was in American houses. When rates fall, homeowners refinance, and whoever holds the old mortgage gets the money back early. When rates rise, nobody refinances. A bond made of mortgages that was expected to last a few years suddenly looks set to last ten or more.",
-      "The banks and funds that held those bonds found themselves with far more long-term risk than they had planned. To get rid of it they sold Treasuries. That pushed yields up, which stretched the mortgages further, which meant more selling. The mortgage rate went from {v:MORTGAGE30US@1994-01|pct1} in January to {v:MORTGAGE30US@1994-05|pct1} in May, a rise of {d:MORTGAGE30US@1994-01..1994-05|pp1a}. The Fed's own rate had gone up {d:FEDFUNDS@1994-01..1994-05|pp1a} in the same months."
+      "Now take someone who had borrowed nothing. A Treasury bought in January 1994 paid 5.75% a year whatever its price did. By November the interest had made up about a third of the loss, so the total was down 9%. Then yields fell a little. By May 1995 the holder was ahead (calculated).",
+      "The coupon is what does this. A bond's price can only go down once for a given rise in yields, and the interest comes every six months."
      ],
-     "chart": {
-      "title": "The 30-year mortgage rate",
-      "from": "1992-01",
-      "to": "1996-12",
-      "series": [
-       {
-        "id": "MORTGAGE30US",
-        "name": "30-year fixed mortgage",
-        "fmt": "pct0",
-        "color": "var(--color-ok)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "1993-10",
-        "label": "Low"
-       },
-       {
-        "at": "1994-12",
-        "label": "High"
-       }
-      ],
-      "caption": "The low in the autumn of 1993 set off a rush to refinance. The people who did it were happy to hold on to their cheap loans for years. The people who had lent the money were not.",
-      "link": [
-       "#rates",
-       "Rates"
-      ]
-     }
+     "quote": "A bond's price can only go down once for a given rise in yields, and the interest comes every six months."
     },
     {
-     "title": "Orange County",
+     "title": "The one that didn't",
      "body": [
-      "Robert Citron was the treasurer of Orange County in California, and for years he had earned more on the public's money than most treasurers in the state. He did it by borrowing. In June 1994 his fund held $19.8 billion of securities, of which $12.6 billion was bought with borrowed money. It would work for as long as rates stayed low.",
-      "On 6 December the county filed for bankruptcy, the largest by a local government in America at that time. The losses came to about $1.6 billion, belonging to schools, cities and water boards. The securities themselves were mostly bonds from government-backed agencies, not the kind that fail to pay."
-     ],
-     "quote": "There was nothing wrong with the bonds. There was something wrong with needing them not to move."
-    },
-    {
-     "title": "The enemy that didn't come",
-     "body": [
-      "The Fed raised rates seven times in twelve months, to 6%. It was worried about inflation, and it wanted to act before there was any. Inflation, which was {v:CPIAUCSL:yoy@1994-01|pct1} when it began, never got above {max:CPIAUCSL:yoy@1994-01..1995-12|pct1} in those two years.",
-      "You can read that as a waste or as a success, and people have done both. Growth slowed but there was no recession, and unemployment ended 1995 at {v:UNRATE@1995-12|pct1}, lower than when the Fed had started. In July 1995 the Fed cut. By December the 10-year yield was {v:DGS10@1995-12|pct2}. A saver who had bought in January 1994 and not looked at the price for two years would have wondered what the fuss was about."
+      "In December 2021 a ten-year Treasury paid {v:DGS10@2021-12|pct2}. By October 2023 yields had risen to {v:DGS10@2023-10|pct2}, by 3.3 points. That is half as much again as in 1994, and the loss was more than twice as large: 20%, coupons included.",
+      "The larger difference came later. With 1.5% a year to live on, there was almost nothing to climb back with. In November 2026, almost five years on, that bond and all its interest were still worth 7% less than was paid for it (calculated). Prices in the shops had gone up by 20% in the meantime."
      ],
      "chart": {
-      "title": "What investors feared, and what they got",
-      "from": "1992-01",
-      "to": "1996-12",
+      "kind": "bars",
+      "title": "A 10-year Treasury bought at the start: value with interest, 100 = price paid",
+      "from": "1994-01",
+      "to": "2026-11",
+      "cats": [
+       "At the worst",
+       "After 16 months",
+       "After 59 months"
+      ],
       "series": [
        {
-        "id": "DGS30",
-        "name": "30-year Treasury yield",
-        "fmt": "pct0",
-        "color": "var(--color-cool)"
+        "name": "Bought January 1994",
+        "values": [
+         91,
+         102,
+         138
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num0"
        },
        {
-        "id": "CPIAUCSL",
-        "name": "Inflation, % on a year earlier",
-        "fmt": "pct0",
+        "name": "Bought December 2021",
+        "values": [
+         80,
+         87,
+         93
+        ],
         "color": "var(--color-accent)",
-        "t": "yoy"
+        "fmt": "num0"
        }
       ],
-      "notes": [
-       {
-        "at": "1994-02",
-        "label": "First rise"
-       },
-       {
-        "at": "1995-07",
-        "label": "First cut"
-       }
-      ],
-      "caption": "Lending for thirty years means guessing at thirty years of inflation. The gap between the lines widens all through 1994, although orange hardly moves. By late 1995 most of the extra has gone.",
+      "src": "US Treasury yields; value of the bond plus interest received (calculated)",
+      "caption": "The blue bars pass 100 within sixteen months. The orange ones were still below it at the end of 2026.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
       ]
      }
+    },
+    {
+     "title": "Was the Fed right in 1994?",
+     "body": [
+      "It raised rates seven times in twelve months, to 6%, to stop inflation that hadn't arrived. Inflation was 2.5% at the start and never passed {max:CPIAUCSL:yoy@1994-01..1995-12|pct1} in those two years. Some say that this proves the increases were needless, and that people were put out of work or business for nothing. Others say that it proves they worked. Growth slowed without a recession, and unemployment ended 1995 lower than when it began. It can't be settled, because nobody can see the inflation that didn't happen."
+     ]
+    },
+    {
+     "title": "What made bonds safe",
+     "body": [
+      "The generation that learned about bonds after 1994 was told that they fall now and then and soon recover. That was true of bonds that paid 6%. It was taken for a fact about bonds, when it was a fact about the 6%.",
+      "By 2021 the name, the borrower and the promise were all the same as before. What was missing was the part that had always done the repairing. An investment can keep its reputation for a long while after losing the thing that earned it."
+     ]
     }
    ],
    "lessons": [
@@ -7993,7 +7769,7 @@
      "cite": "Borio and McCauley (1996), *The Economics of Recent Bond Yield Volatility*, BIS Economic Papers 45."
     }
    ],
-   "sources": "Federal Reserve (policy rate, a monthly average; statement of 4 February 1994 and a 2015 staff note on it), US Treasury (yields), Freddie Mac (mortgage rate), Bureau of Labor Statistics (prices, unemployment), Securities and Exchange Commission (Orange County's fund), California State Treasurer (its losses). The 14% price fall is worked out here from the two monthly average yields for a bond sold at face value in January, and leaves out the interest received."
+   "sources": "Federal Reserve (policy rate; statement of February 4, 1994 and a 2015 staff note on it), US Treasury (yields), Bureau of Labor Statistics (prices, unemployment), Securities and Exchange Commission (Orange County's fund), California State Treasurer (its losses). Calculated here: a 10-year Treasury bought at par at the average yield of the month, priced each month at the yield for its remaining life (read between the published maturities), plus the interest received, reinvested at the Fed's rate. The last pair of bars is November 2026 for the bond of December 2021, and the same number of months after purchase for the other. Someone who holds either bond to the end gets every dollar back that was promised."
   },
   {
    "kind": "case",
