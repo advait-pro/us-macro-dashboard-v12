@@ -62,7 +62,11 @@
       "notes": [
        {
         "at": "2004-06",
-        "label": "Hikes begin"
+        "label": "Hikes"
+       },
+       {
+        "at": "2006-02",
+        "label": "Inverts"
        },
        {
         "at": "2007-09",
@@ -896,7 +900,7 @@
     {
      "title": "The crossing",
      "body": [
-      "Texas passed New York in 2006 and has been ahead ever since. By 2025 Texas produced {v:TX_GDP_SHARE@2025-01|pct2} of the total and New York {v:NY_GDP_SHARE@2025-01|pct2}. Florida's share went from {v:FL_GDP_SHARE@2000-01|pct1} to {v:FL_GDP_SHARE@2025-01|pct1}.",
+      "Texas passed New York in 2006 and has been ahead ever since. In 2025 its share was {v:TX_GDP_SHARE@2025-01|pct2}, against {v:NY_GDP_SHARE@2025-01|pct2} for New York. Florida's share went from {v:FL_GDP_SHARE@2000-01|pct1} to {v:FL_GDP_SHARE@2025-01|pct1}.",
       "These are shares of everything produced in the 50 states and DC. A state's share can rise for two reasons. It can have a larger part of the nation's people, or each of its people can produce more, compared with other Americans. The two feel very different to live in."
      ],
      "chart": {
