@@ -1369,6 +1369,536 @@
     }
    ],
    "sources": "Savings, the rates paid on them, bank profits and the number of banks are from the Bundesbank; the ECB's deposit rate is from the European Central Bank. The gap in euros is calculated here: the savings that can be drawn at any time, times the difference between the two rates in that month. It is a yardstick, not a measure of what banks earned. Bank profits cover all banks in Germany by year."
+  },
+  {
+   "kind": "case",
+   "id": "nuclear-exit",
+   "tab": "de-energyflows",
+   "kicker": "Germany · Energy",
+   "title": "Germany shut all its reactors, and its coal power fell by more than half. That still doesn't settle the argument",
+   "dek": "When Germany decided in 2011 to close its nuclear power stations, one side said it would have to burn more coal. The other said that wind and sun would do the job. The last reactor stopped in April 2023. The figures are in, and each side can point at them and say it was right.",
+   "from": "2000-01",
+   "to": "2025-12",
+   "stats": [
+    {
+     "value": "{v:NUCLEAR@2010-01|num0} TWh",
+     "label": "electricity from nuclear power in 2010, the last full year before the decision"
+    },
+    {
+     "value": "{v:NUCLEAR@2024-01|num0}",
+     "label": "the same in 2024"
+    },
+    {
+     "value": "{pch:COAL@2010-01..2025-01|pct0a}",
+     "label": "fall in electricity from coal, 2010 to 2025"
+    },
+    {
+     "value": "{v:WINDSUN@2025-01|num0} TWh",
+     "label": "from wind and sun in 2025, against {v:WINDSUN@2010-01|num0} in 2010"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A decision in a hurry",
+     "body": [
+      "In the autumn of 2010 the German government gave its reactors longer to live. In March 2011 an earthquake and a wave wrecked the plant at Fukushima in Japan. Within days eight German reactors were off, and by the summer parliament had voted to close the rest by the end of 2022. The same chancellor did both.",
+      "It was less sudden than it looks. A quarrel about nuclear power had been going on in Germany since the 1970s, and an earlier government had already set an end date. What Fukushima changed was which side most people were on."
+     ]
+    },
+    {
+     "title": "The first answer: more coal",
+     "body": [
+      "For two years the pessimists were right. Nuclear output fell by {d:NUCLEAR@2010-01..2013-01|num0a} terawatt-hours between 2010 and 2013. Coal rose from {v:COAL@2010-01|num0} to {v:COAL@2013-01|num0}. Wind and sun were growing quickly but they had started from very little.",
+      "Coal was cheap in those years and so was the permit to burn it. A country that had just closed clean power stations out of fear was making up part of the gap with brown coal, the dirtiest fuel there is. This didn't escape the neighbours."
+     ],
+     "chart": {
+      "title": "Three ways to make electricity",
+      "from": "2000-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "COAL",
+        "name": "Coal, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "NUCLEAR",
+        "name": "Nuclear, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "WINDSUN",
+        "name": "Wind and sun, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-01",
+        "label": "The decision"
+       },
+       {
+        "at": "2023-01",
+        "label": "Last reactor stops"
+       }
+      ],
+      "caption": "Look at red after 2011: it goes up for two years before it goes down. Green passes blue in 2015. It first passes red in 2020, falls back when gas got dear, and has been above it since 2023.",
+      "link": [
+       "#de-energyflows",
+       "Germany energy flows"
+      ]
+     }
+    },
+    {
+     "title": "The second answer: much less",
+     "body": [
+      "Then the optimists were. Burning coal in Europe needs a permit, and from 2018 permits got dear. Wind and sun went on being built. By 2025 coal made {v:COAL@2025-01|num0} terawatt-hours, less than half of what it had made in 2010.",
+      "Do the sum from 2010 to 2025. Nuclear is down by {d:NUCLEAR@2010-01..2025-01|num0a} terawatt-hours and coal by {d:COAL@2010-01..2025-01|num0a}. Wind and sun are up by {d:WINDSUN@2010-01..2025-01|num0a}. That doesn't add up, and it isn't meant to. Germany makes {pch:POWERALL@2010-01..2025-01|pct0a} less electricity altogether. It uses less, and since 2023 it has bought more from its neighbours than it sold them. It used to be the other way round."
+     ],
+     "chart": {
+      "title": "Making less of it",
+      "from": "2000-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "POWERALL",
+        "name": "All electricity made in Germany, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "GASPOWER",
+        "name": "Made from gas, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-01",
+        "label": "The decision"
+       },
+       {
+        "at": "2023-01",
+        "label": "Last reactor stops"
+       }
+      ],
+      "caption": "The blue line has lost about a sixth since 2010. The orange one has hardly changed. Gas did not replace the reactors; wind, sun, lower use and the neighbours did.",
+      "link": [
+       "#de-energyflows",
+       "Germany energy flows"
+      ]
+     }
+    },
+    {
+     "title": "The question the chart can not answer",
+     "body": [
+      "Coal fell although the reactors closed. That is a fact. It doesn't mean that closing them cost nothing. With the reactors still running, all that new wind and sun would have pushed out coal instead, and coal might have been nearly gone by now.",
+      "To know what a decision did you have to compare what happened with what would have happened, and nobody has a chart of that. People have worked it out as well as they can. One careful study of the first years found that coal and imports filled most of the gap, and that the largest cost was dirtier air and the deaths that come from it, spread thinly over a great many people who never knew."
+     ],
+     "quote": "A thing can go well and still have gone worse than it might."
+    },
+    {
+     "title": "What the other side says",
+     "body": [
+      "Those who wanted the reactors shut have a case too. The plants were old and would have needed money spent on them. Nobody has yet found a place in Germany to bury the waste. An accident is very unlikely and would be very bad, and it isn't foolish for a crowded country to dislike that kind of bet. Some also argue that wind and sun would never have been built so fast if there had been reactors to lean on. That can't be proved either way.",
+      "What can be said is that order matters. A country that wants to be rid of both coal and nuclear power has to choose which goes first. Germany chose the one with the rare, frightening risk ahead of the one with the constant, quiet one. Most people would do the same with their own fears. It is worth knowing that it has a price."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Counting what the exit cost",
+     "body": "The authors use hourly records from power stations to work out what would have run otherwise. In the years after 2011 the lost nuclear power was replaced mainly by coal and imports. They put the cost at three to eight billion euros a year, most of it from deaths linked to dirtier air.",
+     "cite": "Jarvis, Deschenes and Jha (2022), *The Private and External Costs of Germany's Nuclear Phase-Out*, Journal of the European Economic Association."
+    },
+    {
+     "title": "A disaster far away changed minds at home",
+     "body": "After Fukushima people in Germany worried more about the environment and support for the Greens rose across the country. In Switzerland and Britain it rose only among those living close to a reactor.",
+     "cite": "Goebel, Krekel, Tiefenbach and Ziebarth (2015), *How Natural Disasters Can Affect Environmental Concerns, Risk Aversion, and Even Politics: Evidence from Fukushima and Three European Countries*, Journal of Population Economics."
+    },
+    {
+     "title": "Wind and sun make power cheaper, and the bill dearer",
+     "body": "When it is windy or sunny, the dearest power stations aren't needed and the wholesale price falls. The authors measure this for Germany. Households paid for the building of it through a charge on their bills, from which much heavy industry was excused.",
+     "cite": "Cludius, Hermann, Matthes and Graichen (2014), *The Merit Order Effect of Wind and Photovoltaic Electricity Generation in Germany 2008–2016: Estimation and Distributional Implications*, Energy Economics."
+    }
+   ],
+   "sources": "Electricity by source is from Eurostat, by calendar year, and counts what the power stations made before their own use. Coal is brown and hard coal together, and wind and sun are added up here. Small amounts from oil, water, waste and plants are not drawn. The dates are from the record of parliament and the plant operators."
+  },
+  {
+   "kind": "case",
+   "id": "births-and-deaths",
+   "tab": "de-demographics",
+   "kicker": "Germany · Demographics",
+   "title": "More people have died in Germany than were born there in every year since 1972. Its population has grown all the same",
+   "dek": "Fifty years of more funerals than christenings ought to leave a country with a lot of empty chairs. Germany has more people than it had at the start of the century. They came from somewhere else. That solved one problem and left another one, which is about work and not about numbers.",
+   "from": "2000-01",
+   "to": "2026-01",
+   "stats": [
+    {
+     "value": "{v:NATURALSUM@2025-01|num1a} million",
+     "label": "more deaths than births from 2000 to 2025, added up (calculated)"
+    },
+    {
+     "value": "{d:PEOPLE@2000-01..2026-01|num1} million",
+     "label": "rise in the number of people over the same years"
+    },
+    {
+     "value": "{v:OLDSHARE@2025-01|pct1}",
+     "label": "of people are 65 or over, against {v:OLDSHARE@2000-01|pct1} in 2000"
+    },
+    {
+     "value": "{v:WORKRATE@2025-01|pct1}",
+     "label": "of those aged 20 to 64 have a job, against {v:WORKRATE@2000-01|pct1} in 2000"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The gap",
+     "body": [
+      "In 2000 there were {v:BIRTHS@2000-01|num0} thousand births in Germany and {v:DEATHS@2000-01|num0} thousand deaths. In 2025 there were {v:BIRTHS@2025-01|num0} thousand births and {v:DEATHS@2025-01|num0} thousand deaths. Add up all the years between and the country is {v:NATURALSUM@2025-01|num1a} million people short.",
+      "None of this is a surprise. Women in Germany have had fewer than two children each, on average, since about 1970. The deaths come later, because the large generation born between the wars and after had to grow old first. A birth rate is a letter that takes seventy years to arrive."
+     ],
+     "chart": {
+      "title": "Births and deaths",
+      "from": "2000-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "DEATHS",
+        "name": "Deaths, thousands a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "BIRTHS",
+        "name": "Births, thousands a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2016-01",
+        "label": "Births pick up"
+       },
+       {
+        "at": "2020-01",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "The space between the lines is the yearly loss. It narrowed a little when births rose in the 2010s, and has been wide since 2021.",
+      "link": [
+       "#de-demographics?s=age",
+       "Germany demographics: age and births"
+      ]
+     }
+    },
+    {
+     "title": "The people who came",
+     "body": [
+      "And yet there were {v:PEOPLE@2000-01|num1} million people in Germany at the start of 2000 and {v:PEOPLE@2026-01|num1} million at the start of 2026. The gap was filled, and a bit more, by people who moved there.",
+      "They came for different reasons and at different times. After 2011 it was mostly Europeans looking for work, when Spain and Poland had less of it. In 2015 it was people escaping the war in Syria, and in 2022 people escaping the one in Ukraine. Some went home again."
+     ],
+     "chart": {
+      "title": "Fewer by nature, more in fact",
+      "from": "2000-01",
+      "to": "2026-01",
+      "series": [
+       {
+        "id": "PEOPLE",
+        "name": "People living in Germany, millions",
+        "fmt": "num1",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "NATURALSUM",
+        "name": "Births less deaths since 2000, added up, millions (calculated)",
+        "fmt": "num1",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-01",
+        "label": "Census recount"
+       },
+       {
+        "at": "2015-01",
+        "label": "Refugees from Syria"
+       },
+       {
+        "at": "2022-01",
+        "label": "Refugees from Ukraine"
+       }
+      ],
+      "caption": "Orange only ever goes down. Green goes its own way, driven by arrivals. The drop in 2011 isn't people leaving: a census found that there had been over a million fewer than everybody thought.",
+      "link": [
+       "#de-demographics?s=population",
+       "Germany demographics: population"
+      ]
+     }
+    },
+    {
+     "title": "What moving can and can not do",
+     "body": [
+      "Newcomers are younger than the people they join, on the whole. The median age rose from {v:MEDAGE@2000-01|num1} to {v:MEDAGE@2019-01|num1} between 2000 and 2019, and then stopped. In 2025 it was {v:MEDAGE@2025-01|num1}.",
+      "But they get older at the same speed as everyone else, and the wave they are set against is very large. The people born around 1964, the biggest year on record, are reaching pension age now. The share aged 65 or over has gone from {v:OLDSHARE@2000-01|pct1} to {v:OLDSHARE@2025-01|pct1} and will go on rising. Arrivals bend that line. They don't turn it round."
+     ]
+    },
+    {
+     "title": "The number that moved more",
+     "body": [
+      "There is something else, and it gets less attention. In 2000 about {v:WORKRATE@2000-01|pct0} of people between 20 and 64 had a job. In 2025 it was {v:WORKRATE@2025-01|pct0}. Many of them were women and people in their early sixties, who a generation before would not have been counted in or would have been sent home with a clock.",
+      "So Germany got older and at the same time had more people at work: {v:ALLJOBS@2000-01|num1} million in early 2000 and {v:ALLJOBS@2026-07|num1} million in the summer of 2026. For a pension system that is what counts. It isn't paid for by the young. It is paid for by whoever is working."
+     ],
+     "quote": "Pensions are not paid by the young. They are paid by whoever is at work.",
+     "chart": {
+      "title": "Older, and busier",
+      "from": "2000-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "WORKRATE",
+        "name": "People aged 20 to 64 in work",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "OLDSHARE",
+        "name": "Aged 65 or over, share of everybody",
+        "fmt": "pct0",
+        "color": "var(--color-accent)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2005-01",
+        "label": "Labour reforms"
+       },
+       {
+        "at": "2020-01",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Both lines have climbed for most of the century. The blue one has been flat since 2023 while the orange one goes on, which is why the question has come back.",
+      "link": [
+       "#de-demographics?s=income",
+       "Germany demographics: income and work"
+      ]
+     }
+    },
+    {
+     "title": "What is left to try",
+     "body": [
+      "That trick can't be done twice at the same size. At over eighty per cent there aren't so many people left to bring in, though many women work shorter hours than they say they would like. The other ways are to work until later, to pay more in, to pay less out, to welcome more people, or to get more done in an hour. Each has somebody who would rather it were one of the others.",
+      "How many newcomers a country should have is a question about what its people want, and no chart answers it. The chart does say what goes with each choice. Without the arrivals since 2000 there would be several million fewer people here, and fewer hands on the wards. With them there are schools and flats to be found. Either way there is work to do, and it is better to know which work."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "When a career and a family fit together",
+     "body": "It used to be that where more women worked, fewer children were born. Across rich countries this has turned round. The authors argue that what matters most now is whether a job and children can be combined: childcare, fathers who share, fair customs and flexible work.",
+     "cite": "Doepke, Hannusch, Kindermann and Tertilt (2023), *The Economics of Fertility: A New Era*, Handbook of the Economics of the Family."
+    },
+    {
+     "title": "Money can shift births a little",
+     "body": "In 2007 Germany tied parental pay to what a mother had earned. The author finds more births among better-paid and better-educated women over the next five years, compared with others. It narrowed a gap. It did not bring the birth rate back to two.",
+     "cite": "Raute (2019), *Can Financial Incentives Reduce the Baby Gap? Evidence from a Reform in Maternity Leave Benefits*, Journal of Public Economics."
+    },
+    {
+     "title": "Refugees and other migrants start in different places",
+     "body": "Refugees find work more slowly than people who moved for a job. The gap narrows over ten or twenty years, more in having a job than in pay. The authors say that help in the first years matters most.",
+     "cite": "Brell, Dustmann and Preston (2020), *The Labor Market Integration of Refugee Migrants in High-Income Countries*, Journal of Economic Perspectives."
+    }
+   ],
+   "sources": "Population, births, deaths, ages and employment are from Eurostat. The running total of births less deaths is calculated here from 2000. The line for people in Germany has breaks, the largest in 2011, when a census corrected the count downwards. The figure for work covers people aged 20 to 64. That deaths have been above births in every year since 1972 is from the Federal Statistical Office; our own figures begin in 2000."
+  },
+  {
+   "kind": "case",
+   "id": "east-catching-up",
+   "tab": "de-states",
+   "kicker": "Germany · States",
+   "title": "Eastern Germany has been catching up with the west. Nearly all of it came from having fewer people",
+   "dek": "In 2000, ten years after reunification, output per person in the east of Germany was about three-fifths of what it was in the west. Now it is over seven-tenths. That is real progress, and it is usually put down to investment. Look at the two halves of the fraction one at a time and something else appears.",
+   "from": "2000-01",
+   "to": "2024-12",
+   "stats": [
+    {
+     "value": "{v:HEADRATIO@2000-01|pct0} to {v:HEADRATIO@2024-01|pct0}",
+     "label": "GDP per person in the east as a share of the west, 2000 and 2024 (calculated)"
+    },
+    {
+     "value": "{d:GDPEAST@2000-01..2024-01|num0}% and {d:GDPWEST@2000-01..2024-01|num0}%",
+     "label": "growth of the whole economy in the east and in the west over those years"
+    },
+    {
+     "value": "{pch:POPEAST@2000-01..2024-01|pct0a}",
+     "label": "fall in the number of people in the east"
+    },
+    {
+     "value": "{max:JOBLESSEAST@2000-01..2025-01|pct1} to {v:JOBLESSEAST@2025-01|pct1}",
+     "label": "unemployment in the east, from its worst year to 2025"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The promise",
+     "body": [
+      "In 1990 the chancellor, Helmut Kohl, told the east that it would soon be a land of flowering landscapes. The money that followed was real. Well over a trillion euros went into roads, telephones, town centres, pensions and works that might or might not reopen.",
+      "So did the shock. Thousands of state firms were sold or shut in four years by one agency. Whole towns had worked for one of them. People who were fifty in 1990 often never had a proper job again, and it wasn't through any fault of theirs."
+     ]
+    },
+    {
+     "title": "The good news",
+     "body": [
+      "Some of the promise came, slowly. In 2004 unemployment in the east was {v:JOBLESSEAST@2004-01|pct1}, more than twice the rate in the west. In 2025 it was {v:JOBLESSEAST@2025-01|pct1}, and in the west {v:JOBLESSWEST@2025-01|pct1}. That is a gap you could miss.",
+      "Income after taxes and benefits is closer than output: {v:INCRATIO@2023-01|pct0} of the western level per person in 2023, up from {v:INCRATIO@2012-01|pct0} in 2012. Rents are lower too. For most people, most days, the difference is a good deal smaller than the one between their grandparents."
+     ],
+     "chart": {
+      "title": "Looking for work",
+      "from": "2000-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "JOBLESSEAST",
+        "name": "Unemployment in the east",
+        "fmt": "pct0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "JOBLESSWEST",
+        "name": "Unemployment in the west",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2004-01",
+        "label": "The worst year"
+       }
+      ],
+      "caption": "In the early 2000s the lines are more than ten points apart. Now they are less than one.",
+      "link": [
+       "#de-states?s=eastwest",
+       "Germany states: east and west"
+      ]
+     }
+    },
+    {
+     "title": "The fraction",
+     "body": [
+      "Output per person is one number divided by another. The top is everything the east makes. The bottom is everyone who lives there. When the result goes up, it is natural to look at the top.",
+      "The top has done nothing special. From 2000 to 2024 the whole economy of the east grew by {d:GDPEAST@2000-01..2024-01|num0}%, in the euros of the day. The west grew by {d:GDPWEST@2000-01..2024-01|num0}%. That is almost the same. But the east lost {pch:POPEAST@2000-01..2024-01|pct0a} of its people while the west gained {pch:POPWEST@2000-01..2024-01|pct0a}. Nearly all of the catching up was done by the bottom."
+     ],
+     "quote": "A cake that grows at the same speed as next door's gives bigger slices when people leave the table.",
+     "chart": {
+      "title": "Same growth, fewer people",
+      "from": "2000-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "GDPEAST",
+        "name": "GDP, east",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "GDPWEST",
+        "name": "GDP, west",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "POPEAST",
+        "name": "People, east",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "POPWEST",
+        "name": "People, west",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2011-01",
+        "label": "Census recount"
+       }
+      ],
+      "caption": "All four start at 100. The two upper lines can hardly be told apart. The two lower ones part from the first year.",
+      "link": [
+       "#de-states?s=eastwest",
+       "Germany states: east and west"
+      ]
+     }
+    },
+    {
+     "title": "Who left",
+     "body": [
+      "The people who went were mostly young, and more of them were women. It was a sensible thing to do. The jobs were in Stuttgart and Munich. Each move made somebody better off, and the average in the east looked better for it as well.",
+      "What it doesn't show is the village they left, with a school that closed and a doctor who retired. In 2025 {v:PEOPLEEAST@2025-01|num1} million people lived in the eastern states without Berlin, against {v:PEOPLEEAST@2000-01|num1} million in 2000. The leaving stopped some time ago. Since about 2012 more people have moved in than out. But the children who would have been born there grew up somewhere else."
+     ],
+     "chart": {
+      "title": "The number that everyone quotes",
+      "from": "2000-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "HEADRATIO",
+        "name": "GDP per person in the east, share of the west (calculated)",
+        "fmt": "pct0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2012-01",
+        "label": "More arrive than leave"
+       }
+      ],
+      "caption": "It climbs quickly until about 2010, while people were leaving, and slowly since they stopped. The slowing down is usually called a disappointment. It is partly good news.",
+      "link": [
+       "#de-states?s=eastwest",
+       "Germany states: east and west"
+      ]
+     }
+    },
+    {
+     "title": "Will it close?",
+     "body": [
+      "The case for hope is that new factories for chips and batteries have gone to Saxony and Brandenburg, land is cheap, and Leipzig and Dresden are places that people now move to. The case for patience is that few big companies have their head office in the east, so the best paid work is done elsewhere. A region of small towns and branch plants may simply settle at a lower level, as parts of the west have.",
+      "It is also fair to ask whether the average of the west is the right thing to measure by. It contains Hamburg and Munich. Much of the countryside in the west would fall short of it too. When a gap closes, look at how. A fraction can rise because there is more to share or because there are fewer to share it, and the people in the two stories have led quite different lives."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "They said that it would be slow",
+     "body": "Writing in 1991, the authors found that poorer regions of America and Europe close about 2% of the gap to richer ones each year. They applied it to eastern Germany and called the result not very encouraging. Since 2000 the gap has closed a little more slowly even than that.",
+     "cite": "Barro and Sala-i-Martin (1991), *Convergence across States and Regions*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "Fast at first, then stuck",
+     "body": "After the first collapse output per person in the east rose quickly to about two-thirds of the western level by the middle of the 1990s, and then nearly stopped. The authors add up workers, machines and efficiency over the first ten years to see where it came from.",
+     "cite": "Burda and Hunt (2001), *From Reunification to Economic Integration: Productivity and the Labor Market in Eastern Germany*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "Staying put has a cost that is hard to see",
+     "body": "The authors compare pay in both parts of the country, firm by firm. People don't move freely between regions even for much better wages. That shelters weak firms from having to compete for workers, and it holds down what the whole region produces.",
+     "cite": "Heise and Porzio (2022), *Labor Misallocation across Firms and Regions*, NBER Working Paper 30298."
+    }
+   ],
+   "sources": "Everything in figures is from Eurostat's regional accounts and labour force survey. East means the five eastern states without Berlin, and west the ten western ones; the totals, shares and lines set to 100 are calculated here. GDP is in the euros of each year and not corrected for prices, which are lower in the east. The census of 2011 corrected the population downwards in both parts, by about 2%, which accounts for some of the step in that year. Income by region begins in 2012."
   }
  ]
 }

@@ -152,6 +152,42 @@ def build(offline=False):
         add(sid, [[d, round(v / 1000, 2)] for d, v in banks[k]], f'{title}, by year', '€ billion', BUBA)
     add('BANKCOUNT', [[d, v] for d, v in banks['YCOUNT']], 'Banks in Germany', 'number', BUBA)
 
+    # people: births, deaths and moves by year, and what they add up to from 2000 on
+    states = C.read_json('de_states.json')
+    whole = {k: {y: v for y, v in states[k]['DE'].items() if y >= '2000'} for k in ('population', 'births', 'deaths', 'old', 'medage', 'emprate')}
+    line = lambda by, k=1, nd=3, at='01-01': [[f'{y}-{at}', round(v / k, nd)] for y, v in sorted(by.items())]  # noqa: E731
+    add('PEOPLE', line(whole['population'], 1e6), 'People living in Germany, 1 January', 'million', EURO)
+    add('BIRTHS', line(whole['births'], 1e3), 'Births in the year', 'thousand', EURO)
+    add('DEATHS', line(whole['deaths'], 1e3), 'Deaths in the year', 'thousand', EURO)
+    add('OLDSHARE', line(whole['old']), 'People aged 65 or over, share of everybody', '%', EURO)
+    add('MEDAGE', line(whole['medage']), 'Median age', 'years', EURO)
+    add('WORKRATE', line(whole['emprate']), 'People aged 20 to 64 in work', '%', EURO)
+    add('FERTILITY', [[d, v] for d, v in de['FERTILITY']], 'Children per woman', 'number', EURO)
+    total, sums = 0, []
+    for y, v in sorted(whole['births'].items()):
+        if y in whole['deaths']:
+            total += v - whole['deaths'][y]
+            sums.append([f'{y}-01-01', round(total / 1e6, 3)])
+    add('NATURALSUM', sums, 'Births less deaths since the start of 2000, added up (calculated)', 'million', EURO)
+
+    # east and west without Berlin: output in all, people, and output for each of them
+    east, west = states['sides']['east'], states['sides']['west']
+    for sid, side, name in (('EAST', east, 'the eastern states'), ('WEST', west, 'the western states')):
+        add(f'GDP{sid}', line({y: v / side['gdp']['2000'] * 100 for y, v in side['gdp'].items()}), f'GDP of {name} without Berlin, 2000 = 100 (calculated)', 'index', EURO)
+        add(f'POP{sid}', line({y: v / side['population']['2000'] * 100 for y, v in side['population'].items()}), f'People in {name} without Berlin, 2000 = 100 (calculated)', 'index', EURO)
+        add(f'HEAD{sid}', line(side['gdphead'], 1000, 2), f'GDP per person in {name} without Berlin (calculated)', '€ thousand', EURO)
+        add(f'JOBLESS{sid}', line(side['unemp']), f'Unemployment in {name} without Berlin (calculated)', '%', EURO)
+    add('PEOPLEEAST', line(east['population'], 1e6), 'People in the eastern states without Berlin', 'million', EURO)
+    for sid, k, title in (('HEADRATIO', 'gdphead', 'GDP per person'), ('INCRATIO', 'income', 'Household income per person')):
+        add(sid, line({y: v / west[k][y] * 100 for y, v in east[k].items() if y in west[k]}), f'{title} in the east as a share of the west, without Berlin (calculated)', '%', EURO)
+
+    # electricity by source and year
+    power = read('de_energy.json')
+    for sid, ks, title in (('NUCLEAR', ('PNUC',), 'Electricity from nuclear power'), ('COAL', ('PLIG', 'PCOAL'), 'Electricity from coal, brown and hard (added up)'), ('WINDSUN', ('PWIND', 'PSUN'), 'Electricity from wind and sun (added up)'),
+                           ('GASPOWER', ('PGAS',), 'Electricity from gas'), ('POWERALL', ('PALL',), 'All electricity made in Germany')):
+        rows = [dict(map(tuple, power[k])) for k in ks]
+        add(sid, [[d, round(sum(r[d] for r in rows), 3)] for d in sorted(rows[0]) if all(d in r for r in rows)], f'{title}, by year', 'TWh a year', EURO)
+
     last = '2026-11-01'  # the last full month when the story was written
     a, b = dict(map(tuple, series['DAX13'])), dict(map(tuple, series['PRICE13']))
     stats = {'DIVSHARE': round((a[last] - b[last]) / (a[last] - 100) * 100, 2),
