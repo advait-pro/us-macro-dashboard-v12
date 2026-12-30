@@ -693,22 +693,22 @@
    "id": "capex-after-covid",
    "tab": "in-fiscal",
    "kicker": "India · Public finances and debt",
-   "title": "India came out of the pandemic with a huge deficit and spent it on roads",
-   "dek": "In 2020-21 India's central government borrowed {v:DEFICIT@2020-10|pct1} of GDP. After a year like that finance ministers usually cut the things that take longest to complain, which are roads and railways. This one did the reverse. Four years later the deficit had nearly halved and spending on building things had more than doubled.",
+   "title": "India halved its deficit and doubled what it builds. The two are not at odds",
+   "dek": "In 2020-21, the pandemic year, India's central government borrowed {v:DEFICIT@2020-10|pct1} of GDP. Governments that need to borrow less usually stop building first. India's did both at once: five years later the deficit had halved and investment had more than doubled. The way to understand it is to ask what each borrowed rupee was for.",
    "from": "2012-04",
    "to": "2026-03",
    "stats": [
-    {
-     "value": "₹{v:CAPEX@2019-10|num1} to ₹{v:CAPEX@2024-10|num1} trillion",
-     "label": "central government investment, 2019-20 and 2024-25"
-    },
     {
      "value": "{v:DEFICIT@2020-10|pct1} to {v:DEFICIT@2025-10|pct1}",
      "label": "deficit as a share of GDP, 2020-21 and 2025-26"
     },
     {
-     "value": "{pch:RAIL@2019-10..2024-10|spct0}",
-     "label": "freight carried by the railways, 2019-20 to 2024-25"
+     "value": "₹{v:CAPEX@2019-10|num1} to ₹{v:CAPEX@2025-10|num1} trillion",
+     "label": "central government investment, 2019-20 and 2025-26"
+    },
+    {
+     "value": "7.0% to 1.3%",
+     "label": "of GDP borrowed for everything except investment, 2020-21 and 2025-26 (calculated)"
     },
     {
      "value": "{v:INTREV@2025-10|pct0}",
@@ -717,17 +717,17 @@
    ],
    "sections": [
     {
-     "title": "The usual way out",
+     "title": "Why bridges go first",
      "body": [
-      "A government that has borrowed too much has three choices. It can raise taxes, cut spending or wait. Cutting is the popular one, and it is easiest to cut what has not been built yet. A pension that is not paid produces a riot. A bridge that is not started produces nothing at all.",
-      "In the eight years to March 2020 India's central government put between {min:CAPEXGDP@2012-10..2019-10|pct1} and {max:CAPEXGDP@2012-10..2019-10|pct1} of GDP a year into investment. Then came the lockdown. Receipts fell, spending rose by {pch:GOVEXP@2019-10..2020-10|pct0}, and the deficit went to {v:DEFICIT@2020-10|pct1} of GDP."
+      "A government that has borrowed too much can raise taxes, cut spending or wait for growth. When it cuts, it tends to cut what has not been built. Somebody notices the day a pension is late. A bridge that was never started has no users to complain, and its cost arrives years later, as journeys that take too long and factories that open somewhere else.",
+      "So the test for any repair of the public finances is what got cut. In the eight years to March 2020 India's central government put between {min:CAPEXGDP@2012-10..2019-10|pct1} and {max:CAPEXGDP@2012-10..2019-10|pct1} of GDP a year into investment. Then the lockdown came. Spending rose {pch:GOVEXP@2019-10..2020-10|pct0}, receipts fell, and the deficit reached {v:DEFICIT@2020-10|pct1} of GDP. On past form, investment was next in line."
      ]
     },
     {
-     "title": "The other way",
+     "title": "Two kinds of borrowing",
      "body": [
-      "In 2021 the finance minister, Nirmala Sitharaman, said that the money would go into roads, railways and the like, and that the deficit would come down slowly, to less than 4.5% of GDP by 2025-26. Finance ministers say this kind of thing. It is rarer for the numbers to follow. In 2025-26 it was {v:DEFICIT@2025-10|pct1}.",
-      "Investment by the central government was ₹{v:CAPEX@2020-10|num1} trillion in 2020-21, ₹{v:CAPEX@2022-10|num1} trillion two years later and ₹{v:CAPEX@2024-10|num1} trillion two years after that. As a share of GDP it went from {v:CAPEXGDP@2019-10|pct1} to {v:CAPEXGDP@2024-10|pct1}. From 2020-21 the deficit fell every single year."
+      "In 2021 the finance minister, Nirmala Sitharaman, chose otherwise. The money would go to roads and railways, and the deficit would come down slowly, to below 4.5% of GDP by 2025-26. It reached {v:DEFICIT@2025-10|pct1}, while investment rose from {v:CAPEXGDP@2019-10|pct1} of GDP before the pandemic to {v:CAPEXGDP@2025-10|pct1}.",
+      "Take investment away from the deficit and what is left is money borrowed to pay for the year itself: salaries, subsidies, pensions, interest. That part was about 7.0% of GDP in 2020-21 and 1.3% in 2025-26. It fell by more than four-fifths, a far larger change than the headline shows. In 2020-21 most of the borrowing bought relief, which is what a pandemic calls for. In 2025-26 most of it bought something that will still be there in twenty years."
      ],
      "chart": {
       "title": "Less borrowing, more building",
@@ -753,21 +753,22 @@
         "label": "Pandemic year"
        }
       ],
-      "caption": "Orange comes down like a normal repair job. The odd part is that blue goes up while it happens.",
+      "caption": "Watch the gap between the lines. It is the borrowing that pays for the year itself, and by the end it has almost closed.",
       "link": [
        "#in-fiscal?s=budget",
        "India public finances: budget"
       ]
-     }
+     },
+     "quote": "Ask what a government borrows for before asking how much."
     },
     {
-     "title": "How it was paid for",
+     "title": "Who made room",
      "body": [
-      "Something else had to give, and it was subsidies. In the pandemic the government handed out free grain and settled old bills for food and fertiliser. Subsidies reached ₹{v:SUBSIDY@2020-10|num1} trillion in 2020-21 and were down to ₹{v:SUBSIDY@2024-10|num1} trillion by 2024-25. Taxes did well too, as the economy recovered and prices rose.",
-      "Some of the building boom is bookkeeping. The highways authority and the railways used to borrow a good deal on their own account, where it was harder to see. They were told to stop, and the money now comes from the budget. So the true rise is smaller than the chart makes it look, although it is still large."
+      "Set against the size of the economy, receipts rose by about one point of GDP between 2020-21 and 2025-26, and all spending together fell by about four. Subsidies did much of that work. They had jumped to ₹{v:SUBSIDY@2020-10|num1} trillion in the pandemic, when free grain was handed out and old food and fertiliser bills were settled, and were down to ₹{v:SUBSIDY@2024-10|num1} trillion by 2024-25.",
+      "Emergency spending that ends when the emergency does is the easiest saving there is. That helped, and it can only happen once. Some of the building is also a change of label. The highways authority and the railways used to borrow on their own account, where it was harder to see, and their spending has moved onto the budget. The true rise in building is smaller than the chart suggests, though still large."
      ],
      "chart": {
-      "title": "Handouts down, concrete up",
+      "title": "Subsidies down, investment up",
       "from": "2012-04",
       "to": "2025-03",
       "series": [
@@ -790,7 +791,7 @@
         "label": "Pandemic year"
        }
       ],
-      "caption": "Green leaps over blue for one year, then falls back under it and stays there. It is unusual to be able to see a government change its mind on a chart.",
+      "caption": "Subsidies pass investment for one year of emergency, then settle back below it. The lines had never been this far apart in this direction.",
       "link": [
        "#in-fiscal?s=mix",
        "India public finances: where it goes"
@@ -798,12 +799,11 @@
      }
     },
     {
-     "title": "What came of it",
+     "title": "Did it work?",
      "body": [
-      "The trains filled up. For six years before the pandemic Indian railways had carried between {min:RAIL@2014-10..2019-10|num0} and {max:RAIL@2014-10..2019-10|num0} million tonnes of freight a year. In 2024-25 they carried {v:RAIL@2024-10|num0}. Tolls on the national highways went from ₹{v:TOLL@2020-10|num0} billion in the pandemic year to ₹{v:TOLL@2024-10|num0} billion, partly because electronic tags made them harder to dodge.",
-      "The hope was that private firms would see the new roads and build factories next to them. That is harder to see. Investment by everybody went from {v:GFCFSH@2019-07|pct1} of GDP in the summer of 2019 to {v:GFCFSH@2024-07|pct1} in the summer of 2024, but the central government's own spending accounts for a good part of the rise."
+      "A road is worth what travels on it. For six years before the pandemic the railways carried between {min:RAIL@2014-10..2019-10|num0} and {max:RAIL@2014-10..2019-10|num0} million tonnes of freight a year. In 2024-25 they carried {v:RAIL@2024-10|num0} million. Highway tolls more than doubled from the pandemic year, to ₹{v:TOLL@2024-10|num0} billion, partly because electronic tags made them harder to avoid.",
+      "The larger hope was that private firms would build beside the new roads. Here the evidence is thinner. Investment by everybody went from {v:GFCFSH@2019-07|pct1} of GDP in the summer of 2019 to {v:GFCFSH@2024-07|pct1} five years later, a gain of about three and a half points. The central government's own rise accounts for a little under half of that. The rest came from states, state-owned companies, private firms and families building homes, and the figure doesn't say in what proportion. Supporters say that private money follows after a delay. Doubters say that five years is a long delay. Both would accept the same evidence: private investment that keeps rising after public investment stops."
      ],
-     "quote": "It is easier to build a road than to make somebody want to go down it.",
      "chart": {
       "title": "Freight on the railways",
       "from": "2014-04",
@@ -822,7 +822,7 @@
         "label": "Pandemic year"
        }
       ],
-      "caption": "Slow growth for six years, and then a third more in five. Coal is a large part of it.",
+      "caption": "Slow growth for six years, then about a third more in five. Coal is a large part of it, so this is partly a story about power stations.",
       "link": [
        "#in-economy?s=travel",
        "India economy: transport and travel"
@@ -830,10 +830,10 @@
      }
     },
     {
-     "title": "The catch",
+     "title": "The part that does not shrink",
      "body": [
-      "The debt from 2020 did not go away. In 2025-26 interest took {v:INTREV@2025-10|pct0} of everything the central government collected, against {v:INTREV@2017-10|pct0} in 2017-18. More than a third of the money is spent before anyone has decided what to spend it on.",
-      "In 2025-26 the building slowed down. Investment was ₹{v:CAPEX@2025-10|num1} trillion, hardly more than the year before, and smaller as a share of GDP. A road also needs repairing every few years, and nobody has ever cut a ribbon on a pothole."
+      "Paying for the year is now nearly covered. Paying for the past is not. Interest took {v:INTREV@2025-10|pct0} of everything the central government collected in 2025-26, against {v:INTREV@2017-10|pct0} in 2017-18. The debt of 2020 stays on the books after the deficit that made it is gone.",
+      "And the building has leveled off. Investment in 2025-26 was ₹{v:CAPEX@2025-10|num1} trillion, hardly more than the year before and smaller as a share of GDP. This is the test that was coming. The plan was for the state to start the work and for private firms to carry it on. Whether the state stepped back because its part was done, or because there was no more room to borrow, is something that the next few years of factories will answer better than any budget speech."
      ]
     }
    ],
@@ -854,7 +854,7 @@
      "cite": "Donaldson (2018), *Railroads of the Raj: Estimating the Impact of Transportation Infrastructure*, American Economic Review."
     }
    ],
-   "sources": "Spending, receipts, interest and the deficit: Controller General of Accounts, with years before 2017-18 and all subsidies from the Reserve Bank of India's Handbook; GDP and total investment: Ministry of Statistics and Programme Implementation; freight and tolls: the railway and road ministries, via data.gov.in. Investment spending is the central government's capital account, which includes loans to the states for the same purpose. Shares of GDP and of receipts are calculated. One trillion rupees is one lakh crore. A financial year runs from April to March."
+   "sources": "Spending, receipts, interest and the deficit: Controller General of Accounts, with years before 2017-18 and all subsidies from the Reserve Bank of India's Handbook; GDP and total investment: Ministry of Statistics and Programme Implementation; freight and tolls: the railway and road ministries, via data.gov.in. Investment spending is the central government's capital account, which includes loans to the states for the same purpose. Shares of GDP and of receipts are calculated. One trillion rupees is one lakh crore. A financial year runs from April to March. Borrowing for everything except investment is the deficit less investment spending, both as shares of GDP; receipts and spending as shares of GDP use the same GDP. These sums are made here."
   },
   {
    "kind": "case",
@@ -1520,15 +1520,11 @@
    "id": "neighbours-bought",
    "tab": "in-markets",
    "kicker": "India · Market overview",
-   "title": "The foreigners sold and the neighbours bought",
-   "dek": "Between January and 23 March 2020 the Nifty 50 lost {pch:NIFTY50_D@2020-01-14..2020-03-23|pct0a} of its value. Indian share prices had always been set by what people in New York and Singapore felt about them. This time a large number of Indians opened an account instead. In 2025 foreigners sold more Indian shares than in any year before, and it made remarkably little difference.",
+   "title": "When foreigners sold a record amount of Indian shares, households were the buyers. At what price?",
+   "dek": "For years the rule in the Indian market was simple: when foreign investors left, prices fell. In 2025 they sold more than ever before, and the Nifty 50 ended the year higher than it began. Millions of Indian savers, paying in every month, had taken the other side. That is a real change in who sets the price. It says less than it seems to about whether the price is right.",
    "from": "2017-01",
    "to": "2026-11",
    "stats": [
-    {
-     "value": "{v:NIFTY50_D@2020-01-14|num0} to {v:NIFTY50_D@2020-03-23|num0}",
-     "label": "Nifty 50, 14 January and 23 March 2020"
-    },
     {
      "value": "₹{v:AUM@2020-03-31|num0} to ₹{v:AUM@2026-03-31|num0} trillion",
      "label": "managed by Indian mutual funds, March 2020 and March 2026"
@@ -1539,15 +1535,19 @@
     },
     {
      "value": "₹{v:PUTEQUITY@2025-10|num1a} trillion",
-     "label": "of shares held directly that they sold in the same year"
+     "label": "more shares held directly that they sold than bought in the same year"
+    },
+    {
+     "value": "{v:NIFTY50@2024-09|num0} to {v:NIFTY50@2026-11|num0}",
+     "label": "Nifty 50, monthly averages, September 2024 and November 2026"
     }
    ],
    "sections": [
     {
-     "title": "Ten weeks",
+     "title": "The fright that brought them in",
      "body": [
-      "On 14 January 2020 the Nifty closed at {v:NIFTY50_D@2020-01-14|num0}. On 23 March, as the country was about to be told to stay at home, it closed at {v:NIFTY50_D@2020-03-23|num0}. The India VIX, which measures what people pay for insurance against the next month's moves, had gone from {v:VIX_D@2020-01-14|num0} to {max:VIX_D@2020-03-01..2020-03-31|num0}.",
-      "Then it turned round. The economy went on getting worse for months and shares went on getting dearer. By 9 November the Nifty was above its January level. Those who had waited for the situation to become clearer had missed it."
+      "On 14 January 2020 the Nifty closed at {v:NIFTY50_D@2020-01-14|num0}. On 23 March, with the country about to be told to stay at home, it closed at {v:NIFTY50_D@2020-03-23|num0}, a fall of {pch:NIFTY50_D@2020-01-14..2020-03-23|pct0a}. The India VIX, which measures what people pay for insurance against big moves, went from {v:VIX_D@2020-01-14|num0} to {max:VIX_D@2020-03-01..2020-03-31|num0}.",
+      "Then prices turned while the news was still getting worse. By 9 November the Nifty was above its January level. Many people had time at home, bank deposits that paid less than inflation, and an app that opened an account in minutes. There were 41 million share accounts in March 2020 and about 244 million in October 2026, though many people hold several and many lie unused. A generation of new investors had its first lesson, and the lesson was that falls are brief."
      ],
      "chart": {
       "title": "The year of the crash",
@@ -1574,7 +1574,7 @@
         "label": "Lockdown"
        }
       ],
-      "caption": "The cost of insurance went up sixfold as prices fell. By December shares were at a record, and the insurance still cost more than it had in January.",
+      "caption": "The whole fall and recovery fits in ten months. Most of the share accounts open in India today were opened after it.",
       "link": [
        "#in-markets",
        "India: market overview"
@@ -1582,10 +1582,10 @@
      }
     },
     {
-     "title": "Something to do at home",
+     "title": "Every share sold was bought",
      "body": [
-      "With the cricket cancelled and bank deposits paying less than inflation, millions of people looked at their phones. Opening an account to trade shares had once needed a form, a photograph and a patient nature. It now took a few minutes. There were 41 million such accounts in March 2020 and about 244 million in October 2026. Many people have two or three and most are asleep, but it is a great many all the same.",
-      "The larger change was duller. People began to have a fixed sum taken from their bank account each month and put into a mutual fund. In March 2020 the funds managed ₹{v:AUM@2020-03-31|num0} trillion. Six years later it was ₹{v:AUM@2026-03-31|num0} trillion."
+      "In 2025 foreigners sold about ₹1.6 trillion more of Indian shares than they bought, the most on record. Dear prices, a weaker rupee and American tariffs were the usual explanations. By the middle of 2026 they owned about 15% of the companies on the National Stock Exchange, the least in seventeen years.",
+      "It is easy to say that the money left India. But a share can't be sold unless somebody buys it. What an exit changes is the price at which the buyer appears. In earlier exits the buyers had to be tempted by a lower one. This time they were already standing there. In 2025-26 households put ₹{v:PUTFUNDS@2025-10|num1} trillion into mutual funds of all kinds, more than three times what the foreigners took out in 2025. Not all of it goes into shares, but much of it arrives by standing order, on a fixed day, whatever the news. The Nifty averaged {v:NIFTY50@2024-12|num0} in December 2024 and {v:NIFTY50@2025-12|num0} a year later."
      ],
      "chart": {
       "title": "Money managed by mutual funds",
@@ -1605,7 +1605,7 @@
         "label": "Lockdown"
        }
       ],
-      "caption": "It took ten years to add the first 16 trillion and six to add the next 51. Some of it is companies' cash and some of it is the rise in shares.",
+      "caption": "Ten years to add the first ₹16 trillion, six to add the next ₹51 trillion. Some is companies' cash, and some is the rise in prices.",
       "link": [
        "#in-banking?s=funds",
        "India banking: mutual funds"
@@ -1613,10 +1613,10 @@
      }
     },
     {
-     "title": "Learning the hard way",
+     "title": "Saved, or merely grown?",
      "body": [
-      "Not everybody went for the monthly sum. Some discovered options, which are cheap to buy and usually worth nothing by the end of the week. The regulator went through the accounts. In the three years to March 2024 93% of the individuals who had traded them lost money, ₹1.8 trillion between them. The following year they lost another ₹1.1 trillion. The gains had gone to large firms with fast computers.",
-      "It may have taught people something. In 2025-26 households sold ₹{v:PUTEQUITY@2025-10|num1a} trillion more of shares held directly than they bought, and put ₹{v:PUTFUNDS@2025-10|num1} trillion into funds."
+      "Between June 2022 and March 2026 what households own in funds went from ₹{v:HHFUNDS@2022-06|num0} trillion to ₹{v:HHFUNDS@2026-03|num0} trillion. Over the four financial years to March 2026 they paid in about ₹15.6 trillion. So roughly half of the gain is money that people put aside, and half is the market.",
+      "Shares held directly tell another story. They went from ₹{v:HHEQUITY@2022-06|num0} trillion to ₹{v:HHEQUITY@2026-03|num0} trillion, although households sold slightly more than they bought. All of that gain is price. It is wealth on paper, and between September 2024 and March 2025, ₹18 trillion of it went away."
      ],
      "chart": {
       "title": "What households own",
@@ -1637,26 +1637,26 @@
        }
       ],
       "notes": [],
-      "caption": "The funds have more than doubled in under four years. The shares have gone up and down with the market.",
+      "caption": "Orange climbs because people keep adding to it. Blue goes where the market takes it.",
       "link": [
        "#in-banking?s=households",
        "India banking: household wealth"
       ]
-     }
+     },
+     "quote": "A standing order doesn't ask what the price is. That steadies a market, and it is also the risk."
     },
     {
-     "title": "The test",
+     "title": "The strength is also the risk",
      "body": [
-      "The old rule was that when foreigners left, prices fell. In 2025 they left. They sold about ₹1.6 trillion more than they bought, the most on record, over dear prices, a weak rupee and American tariffs. By the middle of 2026 they owned about 15% of the companies on the National Stock Exchange, the least for seventeen years.",
-      "The Nifty averaged {v:NIFTY50@2024-12|num0} in December 2024 and {v:NIFTY50@2025-12|num0} in December 2025. The funds had bought what the foreigners sold, because the monthly money kept coming in and had to go somewhere."
-     ],
-     "quote": "Foreigners used to leave and take the price with them. Now they only take the money."
+      "A buyer who comes every month without looking at the price is a gift to a market in a fright. There is a good case for being that buyer, too. Nobody reliably knows when to get in, costs are low, and the habit protects savers from their own nerves. India's savers are better off with it than with single shares or, worse, options, on which nine in ten individuals who traded them in the three years to March 2024 lost money.",
+      "The case for care is about the same fact. If a large buyer never asks the price, somebody else has to. Foreign funds that compare India with twenty other countries were doing that job, and in 2025 they said it was dear. They may have been wrong. But a price that holds because the buying is steady is different from a price that holds because the companies are worth it, and from the outside the two look the same."
+     ]
     },
     {
-     "title": "What hasn't been tested",
+     "title": "The test that hasn't come",
      "body": [
-      "It would be nice to stop there. But the new owners have never been through a long bad market. The crash that brought them in was over in weeks. Since September 2024 the Nifty has gone from {v:NIFTY50@2024-09|num0} to {v:NIFTY50@2026-11|num0}, which after more than two years is less than nothing once inflation is counted. So far they have kept paying in.",
-      "A monthly payment is a habit, and habits are strong until they aren't. American savers kept theirs up through the 1990s and learned something about it in 2002."
+      "What tells them apart is a long, dull, bad market. From September 2024 to November 2026 the Nifty went from {v:NIFTY50@2024-09|num0} to {v:NIFTY50@2026-11|num0}. Before dividends, and after more than two years of inflation, that is a loss. The monthly payments have carried on, which is the most encouraging thing in this story.",
+      "American savers were steady all through the 1990s. In 2002, the third bad year in a row, they took more out of share funds than they put in. It was a poor moment to stop, as it usually is. Whether India's new owners will do better depends less on their courage than on what they were told in 2020: that shares always come back quickly, or only that they have tended to come back."
      ]
     }
    ],
@@ -1677,7 +1677,7 @@
      "cite": "Campbell, Ramadorai and Ranish (2019), *Do the Rich Get Richer in the Stock Market? Evidence from India*, American Economic Review: Insights."
     }
    ],
-   "sources": "Share prices and the India VIX: National Stock Exchange of India, via Yahoo Finance, before dividends. Money managed by funds and what households own and buy: Reserve Bank of India; the household figures begin in June 2022. The number of accounts and the losses on options are from the Securities and Exchange Board of India, foreign ownership from the National Stock Exchange, and foreign sales in 2025 from depository figures, all as reported in the press."
+   "sources": "Share prices and the India VIX: National Stock Exchange of India, via Yahoo Finance, before dividends. Money managed by funds and what households own and buy: Reserve Bank of India; the household figures begin in June 2022. The number of accounts and the losses on options are from the Securities and Exchange Board of India, foreign ownership from the National Stock Exchange, and foreign sales in 2025 from depository figures, all as reported in the press. The ₹15.6 trillion is the sum of the Reserve Bank's yearly figures for net purchases of funds, 2022-23 to 2025-26; the first of those years begins two months before the first figure for what households own. It covers funds of every kind. Foreign sales are for the calendar year. American fund flows in 2002 are from the Investment Company Institute."
   },
   {
    "kind": "case",
@@ -1827,8 +1827,8 @@
    "id": "oil-pledge-2015",
    "tab": "in-oilgas",
    "kicker": "India · Oil and gas",
-   "title": "India promised to import less of its oil, and then imported more",
-   "dek": "In March 2015 the prime minister, Narendra Modi, said that India would cut its dependence on foreign oil by ten percentage points by 2022. At the time {v:OILSHARE@2014-10|pct0} of its crude came from abroad. In 2022-23 it was {v:OILSHARE@2022-10|pct0} and in 2025-26 {v:OILSHARE@2025-10|pct0}. It is hard to give something up when you keep needing more of it.",
+   "title": "To keep its oil promise, India would have had to pump almost twice what it ever has",
+   "dek": "In March 2015 the prime minister, Narendra Modi, said that India would cut its dependence on imported oil by ten percentage points by 2022. The share of its crude that came from abroad was {v:OILSHARE@2014-10|pct0} then. In 2022-23 it was {v:OILSHARE@2022-10|pct0}, and in 2025-26 {v:OILSHARE@2025-10|pct0}. The aim was one that few would quarrel with. The difficulty was in the arithmetic of a share.",
    "from": "1998-04",
    "to": "2026-09",
    "stats": [
@@ -1837,12 +1837,12 @@
      "label": "share of India's crude oil that is imported, 1998-99 and 2025-26 (calculated)"
     },
     {
-     "value": "{v:PUMPED@2011-10|num0} to {v:PUMPED@2025-10|num0} million tonnes",
-     "label": "crude oil produced in India, 2011-12 and 2025-26"
+     "value": "68 against {v:PUMPED@2022-10|num0}",
+     "label": "million tonnes: what India needed to pump in 2022-23 to meet the pledge, and what it pumped (calculated)"
     },
     {
-     "value": "{v:BOUGHT@1998-10|num0} to {v:BOUGHT@2025-10|num0} million tonnes",
-     "label": "crude oil imported, 1998-99 and 2025-26"
+     "value": "{v:BOUGHT@2014-10|num0} to {v:BOUGHT@2025-10|num0} million tonnes",
+     "label": "crude oil imported, 2014-15 and 2025-26"
     },
     {
      "value": "${v:CRUDEPX@2026-09|num0}",
@@ -1851,16 +1851,10 @@
    ],
    "sections": [
     {
-     "title": "The rig that found oil",
+     "title": "A share has two halves",
      "body": [
-      "In February 1974 a drilling rig working off Bombay struck the largest oilfield that India has ever had. The timing was superb. The Arab embargo had just quadrupled the price. By the end of the 1980s Bombay High was giving nearly half a million barrels a day, and it was possible to imagine a country that looked after itself.",
-      "Nothing on that scale has turned up again. There have been finds since, in the desert of Rajasthan and in deep water off the east coast, and each was announced as the turn of the tide. In 1998-99 India pumped {v:PUMPED@1998-10|num0} million tonnes of crude. In its best years since, just after 2010, it managed {v:PUMPED@2011-10|num0}."
-     ]
-    },
-    {
-     "title": "The other line",
-     "body": [
-      "Meanwhile a billion people were buying motorcycles, and then cars, and lorries to bring them things. India also discovered that it was very good at refining, and now sells about a quarter of what it makes to other countries. Imports of crude went from {v:BOUGHT@1998-10|num0} million tonnes in 1998-99 to {v:BOUGHT@2014-10|num0} million in 2014-15."
+      "Dependence is a fraction. On top is what a country buys abroad, and underneath is everything it uses. A pledge to shrink the fraction sounds like a pledge about oil wells. It is just as much a pledge about lorries, scooters and refineries, and that half was hardly mentioned.",
+      "In 2014-15 India pumped {v:PUMPED@2014-10|num0} million tonnes of crude and imported {v:BOUGHT@2014-10|num0} million. By 2022-23 it was pumping {v:PUMPED@2022-10|num0} million and importing {v:BOUGHT@2022-10|num0} million. To have met the pledge with that much crude going through its refineries, it would have needed to pump about 68 million tonnes. Its best years, just after 2010, gave {v:PUMPED@2011-10|num0} million."
      ],
      "chart": {
       "title": "Pumped at home, bought abroad",
@@ -1886,7 +1880,7 @@
         "label": "The pledge"
        }
       ],
-      "caption": "One line goes up by six times. The other has been trying to for a quarter of a century.",
+      "caption": "The pledge was read as a promise about the blue line. The orange line decided it.",
       "link": [
        "#in-oilgas?s=trade",
        "India oil and gas: imports and exports"
@@ -1894,10 +1888,10 @@
      }
     },
     {
-     "title": "Ten points in seven years",
+     "title": "What was tried",
      "body": [
-      "The pledge came at an energy conference in Delhi, and was tied to 2022, the seventy-fifth year of independence. The plan was sensible. Companies would get freer terms for drilling and better prices for what they found. More ethanol would go into the petrol. As late as 2019 the oil minister told parliament that it was very much on track.",
-      "The ethanol worked. The sugar growers saw to that, and by 2025 a fifth of a litre of petrol was made of something that had been a plant. The drilling didn't. Foreign oil companies looked at the geology and at India's record of taxing them years afterwards, and mostly stayed at home. Output from the old fields fell nearly every year."
+      "The plan had sense in it. Companies would get simpler terms for drilling and freer prices for what they found, and more ethanol would go into petrol. The ethanol went ahead of schedule. By 2025 about a fifth of a litre of petrol was made from plants, which pleased sugar growers and worried some of those who watch water and food prices.",
+      "The drilling did not follow. Large foreign companies looked at the geology, and at a past in which India had changed its tax rules after the fact, and mostly stayed away. Output fell in nearly every year."
      ],
      "chart": {
       "title": "The share that comes from abroad",
@@ -1917,7 +1911,7 @@
         "label": "The pledge"
        }
       ],
-      "caption": "The aim was to be ten points lower by 2022. It has gone up in every year but one since, and that was the pandemic.",
+      "caption": "The aim was ten points lower by 2022. It has risen in every year but one since, and that year was the pandemic.",
       "link": [
        "#in-oilgas?s=output",
        "India oil and gas: output at home"
@@ -1925,18 +1919,19 @@
      }
     },
     {
-     "title": "Why old wells don't answer",
+     "title": "Which half did the damage?",
      "body": [
-      "An oilfield isn't a tap. It works by pressure, and as the oil comes out the pressure falls. A great deal of money and water has to go down merely to slow the decline, which India's state company has done rather well. What it can't do is make an old field young. For that you need a new one, and nobody has found one.",
-      "The government has now opened vast areas of sea that used to be closed for reasons of defence and is paying for surveys itself. It may work. Oil that is found this year will be on sale in about ten years' time."
+      "It is tempting to blame the wells. So run the sum again with one half held still. If output had stayed at its 2014-15 level, the share in 2022-23 would have been about 86%, against the {v:OILSHARE@2022-10|pct0} it was. Stopping the decline would have saved three points. It would still have been a rise, not a fall of ten.",
+      "Now hold the other half still. If India had used no more crude in 2022-23 than in 2014-15, the falling wells alone would have taken the share to about 88%. Neither half could have delivered the pledge by itself.",
+      "An oilfield is not a tap. It works by pressure, and pressure falls as oil comes out. India's largest field, off Mumbai, was found in 1974. Much of the money spent on it now goes to slow its decline, and that is an achievement which never shows up as growth. Only a new field on that scale would change the picture, and none has been found. The government has opened large areas of sea that had been closed and is paying for surveys. Offshore, a find often takes ten years to become fuel."
      ],
-     "quote": "Governments can set targets for the use of oil. They can't set targets for where it is."
+     "quote": "Governments can set targets for how much oil a country uses. They can't set targets for where it is."
     },
     {
-     "title": "What it costs",
+     "title": "Is dependence the right worry?",
      "body": [
-      "For most of the time none of this matters. Oil can be bought, and India has refineries that will take almost any kind and a gift for shopping. In 2022 it found a great deal of it going cheap in Russia.",
-      "Then in 2026 came the war with Iran and the trouble in the Strait of Hormuz, through which much of its supply passes. The average imported barrel cost ${v:CRUDEPX@2026-02|num0} in February and ${v:CRUDEPX@2026-05|num0} in May. The bill for all imported oil went from {v:OILM@2026-03|usd0} billion a month to {v:OILM@2026-05|usd0} billion, for much the same amount. That is what the ten points were for."
+      "There is a fair argument that the share never mattered much. Japan and South Korea import nearly all their oil and grew rich. India has turned its imports into a business: its refineries can handle almost any kind of crude, and it sells a good part of the fuel they make to other countries. Those exports push the import share up while earning money. In 2022, when Russian oil became cheap, being a flexible buyer was worth more than another tired field.",
+      "The argument on the other side arrived in 2026, with the war with Iran and trouble in the Strait of Hormuz, through which much of India's supply passes. The average imported barrel cost ${v:CRUDEPX@2026-02|num0} in February and ${v:CRUDEPX@2026-05|num0} in May. The bill for imported oil went from {v:OILM@2026-03|usd0} billion a month to {v:OILM@2026-05|usd0} billion, for much the same amount."
      ],
      "chart": {
       "title": "The price of an imported barrel",
@@ -1956,12 +1951,19 @@
         "label": "Hormuz"
        }
       ],
-      "caption": "It nearly doubled between January and May 2026, and India had no say in the matter.",
+      "caption": "It nearly doubled between January and May 2026. Oil pumped at home would have cost the economy less, but it sells at the world price too.",
       "link": [
        "#in-oilgas?s=trade",
        "India oil and gas: imports and exports"
       ]
      }
+    },
+    {
+     "title": "A better question",
+     "body": [
+      "Even a country that pumps all its own oil pays the world price at the pump, unless its government pays the difference. What protects it is needing less oil for each thing it does. On that view the useful target is the half of the fraction that a government can reach: how goods move, what cities run on, how much of the freight goes by electric train.",
+      "That is harder to announce than a number of percentage points, and it takes longer than a term in office. But it has one advantage over the pledge of 2015. It doesn't depend on what is under the sea."
+     ]
     }
    ],
    "lessons": [
@@ -1981,7 +1983,7 @@
      "cite": "Blanchard and Galí (2010), *The Macroeconomic Effects of Oil Price Shocks: Why Are the 2000s So Different from the 1970s?*, in International Dimensions of Monetary Policy, University of Chicago Press."
     }
    ],
-   "sources": "Crude oil produced and imported: Reserve Bank of India, by financial year, in whole millions of tonnes. The share is imports over imports and output together. The government's own measure, which allows for fuel that is sold abroad, was 77% to 78% at the time of the pledge and is now close to 89%, so it has moved the same way. The price of a barrel is worked out from the value and weight of imports. Monthly import bill: Ministry of Commerce, crude and products together. Discoveries, the pledge and events are from official statements and press reports."
+   "sources": "Crude oil produced and imported: Reserve Bank of India, by financial year, in whole millions of tonnes. The share is imports over imports and output together. The government's own measure, which allows for fuel that is sold abroad, was 77% to 78% at the time of the pledge and is now close to 89%, so it has moved the same way. The price of a barrel is worked out from the value and weight of imports. Monthly import bill: Ministry of Commerce, crude and products together. Discoveries, the pledge and events are from official statements and press reports. The sums on what India would have needed to pump, and on holding output or use at the level of 2014-15, are made here from the same whole-tonne figures, so they are rounded."
   },
   {
    "kind": "case",
@@ -2613,22 +2615,22 @@
    "id": "deficit-law-2003",
    "tab": "in-fiscal",
    "kicker": "India · Public finances and debt",
-   "title": "India passed a law against big deficits and obeyed it for one year",
-   "dek": "In 2003 the Indian parliament made it the law that the central government should get its deficit down to 3% of GDP. In 2007-08 it was {v:DEFICIT@2007-10|pct1}. It hasn't been under 3% since. The government has never repealed the target. It has only kept changing the date.",
+   "title": "India's deficit law was met once in more than twenty years. It may still have worked",
+   "dek": "In 2003 India's parliament made it law that the central government's deficit should come down to 3% of GDP. In 2007-08 it was {v:DEFICIT@2007-10|pct1}. It has not been below 3% since, and the date has been moved again and again. That looks like a plain failure. To judge a rule, though, you have to ask what would have happened without it.",
    "from": "1990-04",
    "to": "2026-03",
    "stats": [
     {
      "value": "{v:DEFICIT@2007-10|pct1}",
-     "label": "deficit as a share of GDP in 2007-08, the only year under 3%"
+     "label": "deficit in 2007-08, the only year under 3% of GDP"
     },
     {
      "value": "{v:DEFICIT@2008-10|pct1}",
      "label": "the year after"
     },
     {
-     "value": "{min:DEFICIT@2008-10..2025-10|pct1}",
-     "label": "the lowest since, in 2018-19"
+     "value": "5.6% to 4.3%",
+     "label": "average deficit in the ten years before the law, and from 2004-05 to 2019-20 (calculated)"
     },
     {
      "value": "{v:DEFICIT@2025-10|pct1}",
@@ -2637,10 +2639,10 @@
    ],
    "sections": [
     {
-     "title": "A law to stop ourselves",
+     "title": "A promise to oneself",
      "body": [
-      "A government that wants a smaller deficit can just have one. But India's had been saying so since 1991, and in the ten years to 2002-03 the deficit was between {min:DEFICIT@1993-10..2002-10|pct1} and {max:DEFICIT@1993-10..2002-10|pct1} of GDP. Interest alone took {v:INTSPENT@2001-10|pct0} of all the money that was spent in 2001-02.",
-      "So it tried what people do with cigarettes, and made a public vow. The Fiscal Responsibility and Budget Management Act was passed in 2003. The deficit was to come down a little every year, to 3% by 2008. If it didn't, the finance minister would have to explain to parliament why not. That was the whole of the punishment."
+      "A government that wants a smaller deficit can simply have one. The reason to write it into law is that every government expects to be tempted: by elections, by bad harvests, by its own supporters. A law is a way of making tomorrow's ministers pay a price for breaking today's promise.",
+      "India had cause to try. In the ten years to 2002-03 the deficit ran between {min:DEFICIT@1993-10..2002-10|pct1} and {max:DEFICIT@1993-10..2002-10|pct1} of GDP, and in 2001-02 interest took {v:INTSPENT@2001-10|pct0} of all spending. The Fiscal Responsibility and Budget Management Act of 2003 set a yearly path down to 3% by 2008. If the government missed it, the finance minister had to explain why to parliament. So the price of breaking the promise was a speech. That detail matters for everything that followed."
      ],
      "chart": {
       "title": "The deficit and the law",
@@ -2668,7 +2670,7 @@
         "label": "Pandemic"
        }
       ],
-      "caption": "It goes under 3% once. Each time after that the line gets most of the way back, and something happens.",
+      "caption": "Under 3% once. But look at the ordinary years on either side of 2003: the later ones are lower.",
       "link": [
        "#in-fiscal?s=budget",
        "India public finances: budget"
@@ -2678,15 +2680,15 @@
     {
      "title": "The good year",
      "body": [
-      "It worked beautifully. The economy grew by about 8% a year, companies made money and paid tax on it, and the deficit went from {v:DEFICIT@2003-10|pct1} in 2003-04 to {v:DEFICIT@2007-10|pct1} in 2007-08. It is much easier to keep a promise to drink less when somebody has moved the pub.",
-      "There was also some help from the bookkeeping. Oil was expensive, and the government wouldn't let the oil companies charge for it. It paid them in bonds instead of money, and did the same for fertiliser. The bonds had to be repaid one day like any others. But they weren't in the deficit. In 2007-08 they came to about 1% of GDP, and with them the good year wasn't under 3% either."
+      "At first it went well. The economy grew by about 8% a year, companies earned more and paid more tax, and the deficit fell from {v:DEFICIT@2003-10|pct1} in 2003-04 to {v:DEFICIT@2007-10|pct1} in 2007-08. Growth did much of the work, as it does whenever a deficit falls quickly.",
+      "The bookkeeping did some too. Oil was expensive, and the government asked oil companies to sell fuel below cost. It made up their losses in bonds instead of cash, and did the same for fertiliser. The bonds had to be repaid like any other debt, but the deficit left them out. In 2007-08 they came to about 1% of GDP. Count them, and even the good year missed the target. A rule about a number is also an incentive to change what the number counts."
      ]
     },
     {
-     "title": "The bad one",
+     "title": "The hard year",
      "body": [
-      "In 2008-09 there was a financial crisis abroad and an election coming at home. The government cancelled the debts of small farmers, gave its employees a large pay rise and cut taxes. Subsidies went from ₹{v:SUBSIDY@2007-10|num2} trillion to ₹{v:SUBSIDY@2008-10|num2} trillion in one year. The deficit more than doubled, to {v:DEFICIT@2008-10|pct1}.",
-      "The farmers and the pay rise had been arranged before Lehman Brothers failed. The targets were put off all the same, and the crisis got the blame."
+      "In 2008-09 the government cancelled debts of small farmers, raised its employees' pay after a long-scheduled review, and cut taxes as the world economy sank. Subsidies went from ₹{v:SUBSIDY@2007-10|num2} trillion to ₹{v:SUBSIDY@2008-10|num2} trillion in a year. The deficit more than doubled, to {v:DEFICIT@2008-10|pct1}.",
+      "There is a case for all of it. Many farmers were in distress, and in a slump a government that cuts spending makes things worse. There is also a case against: the farm and pay decisions were made before the crash, so the crisis explains only part of the overshoot. The law had no way to tell the two apart. It had one number for good years and bad, and no rule for returning to it."
      ],
      "chart": {
       "title": "Subsidies",
@@ -2706,7 +2708,7 @@
         "label": "2008-09"
        }
       ],
-      "caption": "Food, fertiliser and fuel. It takes four years after 2008 to double again, and then a fall in the price of oil does what the law couldn't.",
+      "caption": "Food, fertiliser and fuel. The step up in 2008-09 was not reversed the year after, which is how an emergency becomes a habit.",
       "link": [
        "#in-fiscal?s=mix",
        "India public finances: where it goes"
@@ -2714,18 +2716,20 @@
      }
     },
     {
-     "title": "The date moves",
+     "title": "Compared with what?",
      "body": [
-      "Parliament amended the act. In 2015 the date for 3% was put back to March 2018, and in 2018 to March 2021. In 2018-19 the deficit was {v:DEFICIT@2018-10|pct1}, which was nearly there. In 2020-21, the year in which the target finally fell due, it was {v:DEFICIT@2020-10|pct1}.",
-      "Nobody can blame them for the pandemic. But part of that figure was a confession. For some years the government's grain company had been told to borrow the money for cheap food, where it didn't show. In 2021 the finance minister, Nirmala Sitharaman, stopped this and put it all in the budget. It made the number look worse, and it was the most honest thing that had happened to the law since it was passed."
+      "The date for 3% was moved to March 2018, then to March 2021. In 2018-19 the deficit got to {v:DEFICIT@2018-10|pct1}. In 2020-21, when the target at last fell due, the pandemic took it to {v:DEFICIT@2020-10|pct1}.",
+      "Now set the misses aside and compare averages. In the ten years before the law the deficit averaged 5.6% of GDP. From 2004-05 to 2019-20, with the global crash included, it averaged 4.3%. The target was missed nearly every year and the deficit was still more than a point lower. That does not prove the law did it, because the economy was also growing faster. But it is what a goal that is always slightly out of reach can look like when it works.",
+      "The bookkeeping improved as well. For years the public grain company had been told to borrow for the cost of cheap food, where it did not show in the deficit. In 2021 the finance minister, Nirmala Sitharaman, moved that cost onto the budget. The number got worse and the accounts got better."
      ],
-     "quote": "It is a remarkable target. In more than twenty years nobody has said that it is wrong, and almost nobody has met it."
+     "quote": "A rule about a number is also an incentive to change what the number counts."
     },
     {
-     "title": "The new vow",
+     "title": "From 3% to 50%",
      "body": [
-      "The next promise was to get below 4.5% by 2025-26. It was kept: {v:DEFICIT@2025-10|pct1}. It may have helped that it was a promise about something that was going to be possible.",
-      "The government has now stopped talking so much about the deficit. The new aim is a debt of about 50% of GDP by March 2031, give or take a point, and it was expected to be near 56% in 2026. That may be more sensible, as debt is what the interest is paid on. Interest took {v:INTSPENT@2025-10|pct0} of spending in 2025-26, against {v:INTSPENT@2001-10|pct0} before the law. The 3% is still in the act. It is just that people have become too polite to bring it up."
+      "The next promise was a deficit below 4.5% by 2025-26, and it was kept, at {v:DEFICIT@2025-10|pct1}. The government now steers by something else: a debt of about 50% of GDP by March 2031, give or take a point, from about 56% in 2026.",
+      "The two numbers are closer than they look. If the economy grows by 10% a year before inflation is taken out, a government that borrows 4.5% of GDP every year ends up, in time, with a debt of about 50% of GDP. One that borrows 3% ends up near 33%. So the new target allows, for good, roughly the deficit India has today. Put another way, the 3% has been replaced without anyone having to repeal it.",
+      "Whether that is wise depends on a figure that no law can set. At 8% growth the same 4.5% leads to a debt of about 60%. India has traded a promise about its own behavior for a promise that also depends on its luck. Interest took {v:INTSPENT@2025-10|pct0} of spending in 2025-26, less than the {v:INTSPENT@2001-10|pct0} of 2001-02, and that is the number to watch to see how the bargain is going."
      ],
      "chart": {
       "title": "What the past costs",
@@ -2749,7 +2753,7 @@
         "label": "Pandemic"
        }
       ],
-      "caption": "It falls after the law, when rates were low and growth was high. In the pandemic it falls because everything else went up.",
+      "caption": "It falls for years after the law. In 2020-21 it dips because other spending jumped, and it has been climbing back since.",
       "link": [
        "#in-fiscal?s=budget",
        "India public finances: budget"
@@ -2774,15 +2778,15 @@
      "cite": "Pathak (2023), *Do Subnational Fiscal Rules Reduce Public Investment? The Case of Fiscal Responsibility Laws in India*, Public Finance Review."
     }
    ],
-   "sources": "Deficit, spending, interest and subsidies: Ministry of Finance (Controller General of Accounts) and Reserve Bank of India, for years from April to March. The deficit is measured against today's estimates of GDP, so it can differ a little from the figure announced at the time. Interest as a share of spending is calculated here. The dates in the law, the bonds and the debt target are from the government's own statements and reports on the act."
+   "sources": "Deficit, spending, interest and subsidies: Ministry of Finance (Controller General of Accounts) and Reserve Bank of India, for years from April to March. The deficit is measured against today's estimates of GDP, so it can differ a little from the figure announced at the time. Interest as a share of spending is calculated here. The dates in the law, the bonds and the debt target are from the government's own statements and reports on the act. The averages are simple averages of the yearly figures. The debt a steady deficit leads to is the deficit times one plus growth, divided by growth, where growth includes inflation; it ignores borrowing outside the budget."
   },
   {
    "kind": "case",
    "id": "inflation-target-2016",
    "tab": "in-rates",
    "kicker": "India · Interest rates",
-   "title": "India gave its central bank an inflation target and the onions paid no attention",
-   "dek": "Since August 2016 the Reserve Bank of India has been under a legal duty to keep inflation at 4%, give or take two points. In October 2020 it was {v:CPIY@2020-10|pct1}. In October 2025 it was {v:CPIY@2025-10|pct2}. In November 2026 it was {v:CPIY@2026-11|pct1}. The target has just been renewed for five years, and quite rightly.",
+   "title": "India's central bank must hit an inflation target it only half controls. It has mostly managed",
+   "dek": "Since August 2016 the Reserve Bank of India has had a legal duty to keep inflation at 4%, give or take two points. In October 2020 it was {v:CPIY@2020-10|pct1}. In October 2025 it was {v:CPIY@2025-10|pct2}. In November 2026 it was {v:CPIY@2026-11|pct1}. Most of that movement was food, and food depends on rain. So what exactly is the bank being asked to do?",
    "from": "2014-01",
    "to": "2026-12",
    "stats": [
@@ -2791,24 +2795,24 @@
      "label": "the target, with a band from 2% to 6%"
     },
     {
-     "value": "{max:CPIY@2016-08..2026-11|pct1}",
-     "label": "highest inflation since it was set, in {maxd:CPIY@2016-08..2026-11}"
-    },
-    {
-     "value": "{min:CPIY@2016-08..2026-11|pct2}",
-     "label": "lowest, in {mind:CPIY@2016-08..2026-11}"
+     "value": "{min:CPIY@2016-08..2026-11|pct2} to {max:CPIY@2016-08..2026-11|pct1}",
+     "label": "lowest and highest inflation since the target was set"
     },
     {
      "value": "{min:FOODY@2016-08..2026-11|pct0} to {max:FOODY@2016-08..2026-11|spct0}",
      "label": "range of food prices, change over a year, in the same time"
+    },
+    {
+     "value": "4.6%",
+     "label": "average inflation from August 2016 to November 2026 (calculated)"
     }
    ],
    "sections": [
     {
      "title": "A number to be judged by",
      "body": [
-      "Until 2016 the Reserve Bank looked at a great many things and then did what the governor thought best. There was something to be said for this. But in 2013 prices were rising by about 10% a year, and Indians were buying gold, as they do when they don't trust the money.",
-      "So the law was changed. Six people would vote on the interest rate, three from the bank and three from outside. The government would set a target, and set it at 4%. If inflation was outside the band from 2% to 6% for three quarters running, the bank had failed, and would have to write the government a letter saying why."
+      "Until 2016 the Reserve Bank weighed many aims and the governor decided. That had its defenders, since a poor and fast-changing economy needs judgment. But around 2013 prices were rising by about 10% a year, and people were buying gold because they did not expect the rupee to hold its value.",
+      "So the law was changed. Six people vote on the interest rate, three from the bank and three from outside. The government sets the target. If inflation stays outside the band for three quarters in a row, the bank has formally failed, and must write to the government to explain why and what it will do."
      ],
      "chart": {
       "title": "The target and the prices",
@@ -2836,7 +2840,7 @@
         "label": "Renewed"
        }
       ],
-      "caption": "The band runs from 2% to 6%. The line is inside it about seven months in ten, and seldom sits still in the middle.",
+      "caption": "The band is 2% to 6%. Inflation has been inside it in seven months out of ten, and within half a point of 4% in only two out of ten.",
       "link": [
        "#in-economy?s=inflation",
        "India economy: inflation"
@@ -2844,12 +2848,11 @@
      }
     },
     {
-     "title": "The trouble with lunch",
+     "title": "The part no committee can reach",
      "body": [
-      "In Britain or America food at home is about a tenth of what people spend. In India's index food and drink were 46%. A central bank can make a mortgage dearer. It can't make it rain.",
-      "So a good part of inflation in India is the weather, some months late. In December 2019 onions had been ruined by rain, and food cost {v:FOODY@2019-12|pct0} more than a year before. In October 2025, after two good harvests, it cost {v:FOODY@2025-10|pct0a} less. Neither had anything to do with the interest rate, which the committee was solemnly discussing."
+      "An interest rate works by making borrowing dearer or cheaper, so that people buy fewer or more houses, cars and machines. It has very little to say to an onion. In India's index food and drink had a weight of 46%, several times what they have in America's or Britain's.",
+      "In December 2019, after rain ruined the onion crop, food cost {v:FOODY@2019-12|pct0} more than a year before. In October 2025, after two good harvests, it cost {v:FOODY@2025-10|pct0a} less. Take food out of the index and those two months look much alike: other prices were up by about 3.0% and 3.6%. The headline had gone from {v:CPIY@2019-12|pct1} to {v:CPIY@2025-10|pct2}, and nearly all of the difference was the harvest."
      ],
-     "quote": "Six people vote on the interest rate. The monsoon doesn't have a vote, but it has a veto.",
      "chart": {
       "title": "It is the food",
       "from": "2014-01",
@@ -2874,28 +2877,30 @@
         "label": "Target set"
        }
       ],
-      "caption": "Orange is a quieter copy of green. When green goes below zero, orange has a holiday.",
+      "caption": "Orange is a quieter copy of green. Food has swung about three times as widely as everything else.",
       "link": [
        "#in-economy?s=inflation",
        "India economy: inflation"
       ]
-     }
+     },
+     "quote": "The bank can't stop the price of onions from rising. Its job is to stop everything else from following."
     },
     {
-     "title": "The letter",
+     "title": "Why aim at it, then?",
      "body": [
-      "In 2020 inflation averaged more than 6% for three quarters. This ought to have been a failure. But in the lockdown nobody had been able to go round and collect the prices, and the figures for April and May were partly guessed. The committee decided that they didn't count, and so the three quarters hadn't been three.",
-      "In 2022 there was no way out. Oil and wheat went up with the war in Ukraine, and inflation was above 6% from January to October. In November the committee held a special meeting and wrote the letter. The governor, Shaktikanta Das, declined to publish it, as it was addressed to somebody else. He thought that it would come out one day. The law had made the bank accountable, and hadn't said to whom."
+      "The obvious answer is to leave food out and aim at the rest. The government's own economists proposed it. The bank was against it, and its argument is the heart of this story.",
+      "A jump in food prices happens once. It turns into inflation only if people expect it to go on, and ask for higher wages and set higher prices because of it. In a country where food is the largest thing a family buys, its price is what people judge inflation by. A bank that said food did not count would be telling families that the prices they see every day were none of its business. So it aims at the whole index and tries to prevent the second round. It cannot stop the shock, and it can stop the echo.",
+      "The other side has a point as well. If the bank raises rates every time vegetables get dear, builders and small firms pay for bad weather. The skill is in telling a shock from an echo, and it has to be done before anybody can be sure."
      ]
     },
     {
-     "title": "Too good",
+     "title": "Two kinds of failure",
      "body": [
-      "Then it went wrong on the other side. By the second half of 2025 inflation was below 2%, and in October it was {v:CPIY@2025-10|pct2}, close to nothing. That was two quarters outside the band. One more, and the bank would have had to write to the government to apologise for things being cheap.",
-      "It had cut its rate from {v:REPO@2023-02-08|pct2} to {v:REPO@2025-12-31|pct2} during the year. In 2026 the monsoon was the weakest for more than ten years, 13% short. In November food was up by {v:FOODY@2026-11|pct0}, and on 4 December the rate went back up to {v:REPO@2026-12-31|pct0}."
+      "In 2020 inflation averaged above 6% for three quarters. The committee decided that it did not count, since in the lockdown officials could not visit shops and the April and May figures were partly estimated. In 2022 there was no such reason. Oil and wheat rose with the war in Ukraine, and inflation was above 6% from January to October. The bank wrote its letter, and the governor, Shaktikanta Das, said that it was for the government and would not be published at that time. The law had made the bank answerable to the government. It had not said anything about the public.",
+      "In 2025 the bank came close to failing in the other direction. Inflation was below 2% for two quarters. It had cut its rate from {v:REPO@2023-02-08|pct2} to {v:REPO@2025-12-31|pct2} during the year. Then the monsoon of 2026 was the weakest in more than ten years, 13% short. By November food was up by {v:FOODY@2026-11|pct0}, and on 4 December the rate went back up to {v:REPO@2026-12-31|pct0}. The weather had moved, and with it the case for cutting."
      ],
      "chart": {
-      "title": "Chasing the rain",
+      "title": "The rate and the prices",
       "from": "2014-01",
       "to": "2026-12",
       "series": [
@@ -2926,7 +2931,7 @@
         "label": "Up again"
        }
       ],
-      "caption": "Blue goes after orange like a man following a dog, a good way behind and not always in the same field.",
+      "caption": "Blue moves in long steps while orange jumps about. A bank that chased every jump would do more harm than the jumps.",
       "link": [
        "#in-rates?s=history",
        "India: policy, spreads and credit"
@@ -2934,10 +2939,10 @@
      }
     },
     {
-     "title": "Was it any use?",
+     "title": "Judging the judge",
      "body": [
-      "It looks like a silly arrangement, and it has worked rather well. In the ten years before the target prices rose by about 8% a year, and since then by under 5%. People expect less inflation than they did. The bank has been able to say no to finance ministers, or at least to say that it would love to help but there is this law.",
-      "In March 2026 the government renewed the target until 2031, at the same 4%. There had been a proposal to leave out food. That would have made the bank's life much easier. The bank was against it, on the grounds that people eat. In the meantime the statisticians had found that Indians now spend a smaller part of their money on food, and cut its weight in the index from 46% to 37%. It is the only way so far in which anybody has managed to make food matter less."
+      "Since August 2016 inflation has averaged 4.6%. In the ten years before, it was about 8%. The target helped, and so did cheap oil after 2014 and larger public grain stocks. Nobody can say how much belongs to each. Countries without a target saw inflation fall too.",
+      "In March 2026 the government renewed the target to 2031 at the same 4%, food included. Meanwhile the statisticians found that Indian families now spend a smaller part of their budget on food, as families do when they get richer, and cut the weight of food and drink in the index from 46% to 37%. Each point that comes off that weight gives the committee a little more say over the number it is judged by. In the long run, what will make India's inflation easier to control is India getting richer."
      ]
     }
    ],
@@ -2958,15 +2963,15 @@
      "cite": "Anand, Prasad and Zhang (2015), *What Measure of Inflation Should a Developing Country Central Bank Target?*, Journal of Monetary Economics."
     }
    ],
-   "sources": "Consumer and food prices: Ministry of Statistics and Programme Implementation. From January 2026 they are on a new basis, with 2024 as the base year. The Reserve Bank's rate: Reserve Bank of India. The history of the target, the letter and the monsoon is from the Reserve Bank, the India Meteorological Department and press reports."
+   "sources": "Consumer and food prices: Ministry of Statistics and Programme Implementation. From January 2026 they are on a new basis, with 2024 as the base year. The Reserve Bank's rate: Reserve Bank of India. The history of the target, the letter and the monsoon is from the Reserve Bank, the India Meteorological Department and press reports. Prices other than food are worked out here from the two published figures, using the weight of 39.06% that the consumer food price index had until the end of 2025; drinks and meals out stay in the rest. Averages are of the monthly figures."
   },
   {
    "kind": "case",
    "id": "free-payments-upi",
    "tab": "in-liquidity",
    "kicker": "India · Liquidity",
-   "title": "India built the best payment system in the world and forgot to charge for it",
-   "dek": "You can buy a banana in India with a telephone. It takes a few seconds, and neither you nor the man with the bananas pays anything for it. In September 2026 this was done {v:UPIN@2026-09|num0} billion times, counting everything and not only bananas. In the same month the government announced a small charge for shops. Then it thought about it, and the charge is waiting for a better moment.",
+   "title": "Paying by phone in India is free. The bill has gone to people who don't see it",
+   "dek": "In September 2026 Indians made {v:UPIN@2026-09|num0} billion payments from one bank account to another through a public system called UPI. Neither side of a sale pays for it. It is one of the most successful things that any government has built, and it has never had a settled answer to a dull question: who pays for the wires?",
    "from": "2019-11",
    "to": "2026-09",
    "stats": [
@@ -2983,19 +2988,19 @@
      "label": "change in what is paid with debit cards, over the same time"
     },
     {
-     "value": "₹{v:CURRENCY@2026-03-31|num1} trillion",
-     "label": "cash in circulation in March 2026, a record at the end of any March"
+     "value": "{v:CASHGDP@2020-03-31|pct1} to {v:CASHGDP@2026-03-31|pct1}",
+     "label": "cash in circulation as a share of GDP, March 2020 and March 2026"
     }
    ],
    "sections": [
     {
-     "title": "A printed square",
+     "title": "A road, not a shop",
      "body": [
-      "In most countries paying by card is a private business. Two American companies run the rails, and a shop pays them and the banks between a half and three per cent. The shop puts it on the price and nobody mentions it.",
-      "India did it differently. In 2016 a company owned by the banks, with the Reserve Bank behind it, opened a system called UPI. It moves money from one bank account to another at once, whichever banks they are and whatever app you use. The shop needs no machine. It needs a bank account and a piece of paper with a square on it, stuck to the onions."
+      "In most countries paying by card is a private business. A shop hands over a slice of each sale, often between half a percent and three percent, and folds it into its prices. Customers rarely know, and people who pay cash help to cover the cost of people who don't.",
+      "India treated payment as something closer to a road. In 2016 a company owned by the banks, with the Reserve Bank behind it, opened UPI. It moves money between any two bank accounts at once, whichever bank or app each side uses. A shop needs an account and a printed square, and no machine. That took away the cost that had kept small sellers out of electronic payment everywhere else."
      ],
      "chart": {
-      "title": "Payments by telephone",
+      "title": "Payments by phone",
       "from": "2019-11",
       "to": "2026-09",
       "series": [
@@ -3016,7 +3021,7 @@
         "label": "Lockdown"
        }
       ],
-      "caption": "It has grown nearly twentyfold in seven years. The line has hardly paused, although it is growing a little more slowly now.",
+      "caption": "Nearly twentyfold in seven years. The growth was {pch:UPIN@2024-09..2025-09|pct0} in the year to September 2025 and {pch:UPIN@2025-09..2026-09|pct0} in the year after.",
       "link": [
        "#in-liquidity",
        "India liquidity"
@@ -3024,13 +3029,13 @@
      }
     },
     {
-     "title": "Free",
+     "title": "What a price of zero does",
      "body": [
-      "At first shops paid a small fee. From January 2020 the law forbade it. The idea was to get everybody to join, and everybody did. Then came the pandemic, when people didn't want to touch money that had been in somebody else's pocket.",
-      "It is used for smaller and smaller things. The average payment was ₹{v:UPIAVG@2019-11|num0} in November 2019, and it is ₹{v:UPIAVG@2026-09|num0} now, in spite of seven years of rising prices. Debit cards were what the government had hoped that people would use. In a month they now pay ₹{v:DEBITV@2026-09|num2} trillion with them, against ₹{v:DEBITV@2019-11|num2} trillion then. Something free had killed something that was nearly free."
+      "Shops paid a small fee at first. From January 2020 the law forbade it. The step from a little to nothing is larger than it looks, because a fee of any size makes a seller ask whether a small sale is worth it. With no fee the question goes away, and people began to pay by phone for tea.",
+      "The figures show it. The average payment fell from ₹{v:UPIAVG@2019-11|num0} to ₹{v:UPIAVG@2026-09|num0} through seven years of rising prices. And debit cards, which had been the plan before UPI, went into decline: ₹{v:DEBITV@2019-11|num2} trillion a month in November 2019, ₹{v:DEBITV@2026-09|num2} trillion now. They did the same job for nearly nothing, and nearly nothing could not compete. Credit cards held on because they offer something that UPI from a bank account doesn't, which is a loan."
      ],
      "chart": {
-      "title": "The plastic",
+      "title": "What happened to cards",
       "from": "2019-11",
       "to": "2026-09",
       "series": [
@@ -3053,7 +3058,7 @@
         "label": "UPI made free"
        }
       ],
-      "caption": "Credit cards went on growing, because a phone doesn't lend you the money. Debit cards had nothing left to offer. On this chart UPI would be about fourteen times as high as credit cards.",
+      "caption": "Credit cards tripled and have flattened in the last year. Debit cards halved. On this chart UPI would be about fourteen times as high as credit cards.",
       "link": [
        "#in-liquidity",
        "India liquidity"
@@ -3063,26 +3068,28 @@
     {
      "title": "Somebody pays",
      "body": [
-      "It isn't free, of course. There are computers, and people to look after them, and fraud. A committee of parliament worked out that what the government gives the banks towards it covers about a ninth of the cost. The banks pay the rest and are not happy.",
-      "The apps don't charge either. Two of them handle three-quarters of the payments. One is Google's and the other, PhonePe, was built up with Walmart's money, so a public system that was meant to depend less on American companies is mostly entered through two doors that they paid for. In 2020 it was decided that no app should have more than 30%. They were given until the end of 2022, then 2024, then 2026. In November 2026 they had 45% and 31%."
+      "Computers, staff and the cost of fraud do not disappear when the price does. A committee of parliament found that what the government gives banks and apps towards it covers about a ninth of the cost. The banks carry most of the rest, which means that their other customers do, in slightly worse terms on something else.",
+      "A price of zero also shapes who can compete. If nobody can earn from payments, the business suits companies that can afford to lose money on them because they want something else, such as customers for loans or advertising. Two apps, PhonePe and Google Pay, handle about three-quarters of the payments. A limit of 30% for any one app was set in 2020, and its deadline has been moved twice, to the end of 2026. In November 2026 they had about 45% and 31%. The system belongs to the public, and most people enter it through two private doors."
      ],
-     "quote": "Everybody agrees that the cost should be borne by somebody else, and so far it has been."
+     "quote": "Free is a price like any other. Somebody has chosen it, and somebody else is paying the difference."
     },
     {
-     "title": "The charge",
+     "title": "The argument over 0.4%",
      "body": [
-      "In September 2026 it was announced that shops would pay 0.4% from 15 October. It was a very careful charge. It was only on payments of more than ₹2,000, which are fewer than one in twenty, and small shops were let off altogether. Customers would pay nothing.",
-      "Two days before it was due it was put off until after Diwali. Diwali came and went. On 22 December a minister told parliament that the plan was settled and there was no date. People who have had something for nothing for seven years think of it as theirs, and there are a great many of them, and they vote."
+      "In September 2026 a charge was announced: 0.4%, paid by larger shops, on payments above ₹2,000. Fewer than one payment in twenty would have been touched, and customers would have paid nothing. Two days before it was due, in October, it was put off. On 22 December a minister told parliament that the plan stood and had no date.",
+      "Both sides have a case. Those in favor say that a system nobody is paid to look after will one day be looked after badly, and that a payment system that breaks takes the shops with it. Those against say that the gains are spread so widely, in time saved, tax paid and loans that small sellers can now get, that it should be funded as roads are, from taxes. They add that a small charge seldom stays small.",
+      "What neither side can defend for long is the present arrangement, in which the cost is real and nobody has been given it. The choice is between shops, taxpayers and bank customers. Zero was never on the list."
      ]
     },
     {
-     "title": "And the cash?",
+     "title": "And yet the cash stays",
      "body": [
-      "This is the odd part. When everybody pays by phone, a country ought to need less cash. India had ₹{v:CURRENCY@2020-03-31|num1} trillion of it in March 2020 and ₹{v:CURRENCY@2026-03-31|num1} trillion six years later. It has just about kept pace with the economy, at {v:CASHGDP@2026-03-31|pct1} of GDP against {v:CASHGDP@2020-03-31|pct1}.",
-      "People have stopped spending it and gone on keeping it. A banknote is no longer for buying bananas. It is for weddings, hospitals, land, and not having to explain. Those are the things that cash was always best at. The phone has only taken away the part of its work that was dull."
+      "Here is the puzzle. If people pay by phone for tea, the country should need fewer banknotes. India had ₹{v:CURRENCY@2020-03-31|num1} trillion of them in March 2020 and ₹{v:CURRENCY@2026-03-31|num1} trillion in March 2026, which is {v:CASHGDP@2026-03-31|pct1} of GDP against {v:CASHGDP@2020-03-31|pct1}. Six years in which phones took over everyday payment hardly show.",
+      "The likely reason is that cash does two jobs. One is paying, and phones have taken much of it. The other is keeping: for emergencies, for weddings, for times when the network or the bank can't be relied on, and in some cases for keeping income out of sight. UPI competes with the first job only. So a country can pay almost entirely by phone and still want its notes.",
+      "That is worth remembering when anybody predicts the end of cash, in India or elsewhere. Count what people do with money before counting how they pay."
      ],
      "chart": {
-      "title": "Cash hasn't noticed",
+      "title": "Cash holds its place",
       "from": "2012-03",
       "to": "2026-04",
       "series": [
@@ -3096,10 +3103,10 @@
       "notes": [
        {
         "at": "2016-11",
-        "label": "Notes abolished"
+        "label": "Notes withdrawn"
        }
       ],
-      "caption": "The hole is from 2016, when most of the notes were withdrawn overnight. The hump is the pandemic. UPI ought to be on this chart somewhere, and it isn't.",
+      "caption": "The dip is the withdrawal of most notes in November 2016, and the hump is the pandemic. The years of UPI's growth leave no mark that you could find without being told.",
       "link": [
        "#in-liquidity",
        "India liquidity"
