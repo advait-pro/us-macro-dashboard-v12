@@ -73,3 +73,4 @@ saved,release,released,minutes_after,files,series
 2026-12-30T01:06Z,"Futures curves for oil and gas",2026-12-29T23:00Z,126,futures-brent.json futures-ng.json futures-wti.json markets.json,brent copper crude dxy gold kospi n225 natgas silver
 2026-12-30T02:05Z,"Futures curves for oil and gas",2026-12-29T23:00Z,185,futures-brent.json futures-ng.json futures-wti.json markets.json,aluminium brent copper crude dxy gold kospi n225 natgas silver usdinr wheat
 2026-12-30T04:06Z,"Futures curves for oil and gas",2026-12-29T23:00Z,307,futures-brent.json futures-ng.json futures-wti.json markets.json,brent corn crude dxy gold kospi n225 natgas silver usdinr wheat
+2026-12-30T09:34Z,"Mortgages, lending, deposits and money",2026-12-30T09:30Z,4,uk.json uk_fx.json uk_history.json,BANKRATE GBPEUR GBPUSD SONIA STERLING
