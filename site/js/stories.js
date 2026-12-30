@@ -17,10 +17,11 @@ import { section, note, seg, control, select, failed } from './ui.js';
 
 // sections with a Stories sub-tab
 export const TAB_NAMES = { economy: 'Economy', demographics: 'Demographics', states: 'States', fiscal: 'Federal fiscal and debt', external: 'Balance of payments and trade', rates: 'Rates and credit', liquidity: 'Liquidity', energy: 'Energy', markets: 'Global markets', banking: 'Banking and financial services', oilgas: 'Oil and gas',
-  'uk-economy': 'Economy', 'uk-regions': 'Nations and regions', 'uk-demographics': 'Demographics', 'uk-fiscal': 'Public finances and debt', 'uk-external': 'Balance of payments and trade', 'uk-rates': 'Rates and credit', 'uk-banking': 'Banking', 'uk-liquidity': 'Liquidity', 'uk-markets': 'Market overview', 'uk-oilgas': 'Oil and gas', 'in-economy': 'Economy', 'in-states': 'States', 'in-rates': 'Rates and credit', 'in-demographics': 'Demographics', 'in-fiscal': 'Public finances and debt', 'in-external': 'Balance of payments and trade', 'in-banking': 'Banking', 'in-liquidity': 'Liquidity', 'in-markets': 'Market overview', 'in-oilgas': 'Oil and gas' };
-export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas', 'uk-economy', 'uk-demographics', 'uk-regions', 'uk-fiscal', 'uk-external', 'uk-rates', 'uk-banking', 'uk-liquidity', 'uk-markets', 'uk-oilgas', 'in-economy', 'in-demographics', 'in-states', 'in-rates', 'in-fiscal', 'in-external', 'in-banking', 'in-liquidity', 'in-markets', 'in-oilgas'];
+  'uk-economy': 'Economy', 'uk-regions': 'Nations and regions', 'uk-demographics': 'Demographics', 'uk-fiscal': 'Public finances and debt', 'uk-external': 'Balance of payments and trade', 'uk-rates': 'Rates and credit', 'uk-banking': 'Banking', 'uk-liquidity': 'Liquidity', 'uk-markets': 'Market overview', 'uk-oilgas': 'Oil and gas', 'in-economy': 'Economy', 'in-states': 'States', 'in-rates': 'Rates and credit', 'in-demographics': 'Demographics', 'in-fiscal': 'Public finances and debt', 'in-external': 'Balance of payments and trade', 'in-banking': 'Banking', 'in-liquidity': 'Liquidity', 'in-markets': 'Market overview', 'in-oilgas': 'Oil and gas',
+  'de-rates': 'Rates and credit', 'de-liquidity': 'Liquidity', 'de-markets': 'Market overview', 'de-oilgas': 'Oil and gas' };
+export const STORY_TABS = ['economy', 'demographics', 'states', 'fiscal', 'external', 'rates', 'liquidity', 'energy', 'markets', 'banking', 'oilgas', 'uk-economy', 'uk-demographics', 'uk-regions', 'uk-fiscal', 'uk-external', 'uk-rates', 'uk-banking', 'uk-liquidity', 'uk-markets', 'uk-oilgas', 'in-economy', 'in-demographics', 'in-states', 'in-rates', 'in-fiscal', 'in-external', 'in-banking', 'in-liquidity', 'in-markets', 'in-oilgas', 'de-rates', 'de-liquidity', 'de-markets', 'de-oilgas'];
 // a country's stories have their own two files: the text, and the series it quotes. The rest are about the United States
-const FILES = { uk: ['uk_history.json', 'uk_stories.json'], in: ['in_history.json', 'in_stories.json'] };
+const FILES = { uk: ['uk_history.json', 'uk_stories.json'], in: ['in_history.json', 'in_stories.json'], de: ['de_history.json', 'de_stories.json'] };
 const filesFor = (view) => FILES[/^([a-z]{2})-/.exec(view)?.[1]] || ['history.json', 'stories.json'];
 const COLORS = ['var(--color-cool)', 'var(--color-accent)', 'var(--color-ok)', 'var(--color-bad)', 'var(--series-4)', 'var(--series-3)'];
 
@@ -343,7 +344,7 @@ function lagChart(c, hist, onMissing) {
 
 // a stat's number big, any words after it (points, years, a day) smaller
 function statValue(v) {
-  const m = /^([−+\-]?[$£₹]?[\d.,]+(?:[%×]|[kKMBT]\b)?)\s+(.+)$/.exec(v);
+  const m = /^([−+\-]?[$£₹€]?[\d.,]+(?:[%×]|[kKMBT]\b)?)\s+(.+)$/.exec(v);
   return h('span', { class: 'case-stat-v' }, ...(m ? [m[1], h('span', { class: 'case-stat-u' }, m[2])] : [v]));
 }
 

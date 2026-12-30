@@ -6,7 +6,7 @@ import { load, S, T, fmt } from './data.js';
 
 const SKIP = new Set(['overlay', 'guide', 'sources', 'overview', 'outlook', 'econhome', 'usmarkets', 'globalmarkets', 'industries']); // tools, forecasts, and overviews that repeat other pages
 const skip = (v) => SKIP.has(v) || /-(home|markets|industries)$/.test(v);
-const LONG = { 'nav-us': ['US', 'history.json'], 'nav-uk': ['UK', 'uk_history.json'], 'nav-in': ['IN', 'in_history.json'] }; // the longer histories the case studies use
+const LONG = { 'nav-us': ['US', 'history.json'], 'nav-uk': ['UK', 'uk_history.json'], 'nav-in': ['IN', 'in_history.json'], 'nav-de': ['DE', 'de_history.json'] }; // the longer histories the case studies use
 
 // ---- formats ----
 const n = (d) => (v) => `${v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
@@ -16,12 +16,12 @@ const usd = cash('$', 1, 'B');
 // a unit given in words, as in the data files' own notes on each series
 function byUnit(u = '') {
   if (/^%/.test(u)) return P(2);
-  const m = /^([$£₹]) ?(thousand|million|billion|bn|trillion)/.exec(u); // money in the unit it is stored in, shown in thousands, millions, billions or trillions
+  const m = /^([$£₹€]) ?(thousand|million|billion|bn|trillion)/.exec(u); // money in the unit it is stored in, shown in thousands, millions, billions or trillions
   if (m) {
     const x = { thousand: 1e3, million: 1e6, billion: 1e9, bn: 1e9, trillion: 1e12 }[m[2]];
     return (v) => { const a = Math.abs(v * x), [k, s] = a >= 1e12 ? [1e12, 'T'] : a >= 1e9 ? [1e9, 'B'] : a >= 1e6 ? [1e6, 'M'] : [1e3, 'K']; return `${v < 0 ? '−' : ''}${m[1]}${(a / k).toFixed(a / k < 10 ? 2 : a / k < 100 ? 1 : 0)}${s}`; };
   }
-  if (/^[$£₹]/.test(u)) return (v) => `${v < 0 ? '−' : ''}${u[0]}${Math.abs(v) < 100 ? Math.abs(v).toFixed(2) : fmt.num(Math.abs(v))}`;
+  if (/^[$£₹€]/.test(u)) return (v) => `${v < 0 ? '−' : ''}${u[0]}${Math.abs(v) < 100 ? Math.abs(v).toFixed(2) : fmt.num(Math.abs(v))}`;
   return (v) => (Math.abs(v) < 100 ? n(2)(v) : fmt.num(v));
 }
 

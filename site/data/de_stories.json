@@ -1,0 +1,700 @@
+{
+ "stories": [
+  {
+   "kind": "case",
+   "id": "gas-cutoff-2022",
+   "tab": "de-oilgas",
+   "kicker": "Germany · Oil and gas",
+   "title": "Germany lost its biggest gas supplier. Much of the missing gas had never been for Germany",
+   "dek": "In 2021 Russia supplied more than half of the gas that Germany imported. By September 2022 it supplied none through the main pipe. Industry had warned of ruin and a group of economists had forecast a bad year instead. The answer turned on a question that hardly anybody was asking: how much of all that gas did Germany use?",
+   "from": "2019-01",
+   "to": "2026-10",
+   "stats": [
+    {
+     "value": "{pch:GASIN_Y@2021-01..2023-01|pct0a}",
+     "label": "fall in the gas brought into Germany, 2021 to 2023"
+    },
+    {
+     "value": "{pch:GASOUT_Y@2021-01..2023-01|pct0a}",
+     "label": "fall in the gas sent on to other countries"
+    },
+    {
+     "value": "{pch:GASUSE_Y@2021-01..2023-01|pct0a}",
+     "label": "fall in the gas Germany used"
+    },
+    {
+     "value": "{pch:GDP@2022-07..2023-01|pct1a}",
+     "label": "fall in GDP from the third quarter of 2022 to the first of 2023"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Two forecasts",
+     "body": [
+      "In March 2022, less than two weeks into the war in Ukraine, a group of economists put a number on something that ministers and company heads had called unthinkable. If Russian energy stopped at once, they wrote, Germany would lose between half a per cent and three per cent of its output. That was a recession. It was not a collapse.",
+      "The other side had a serious case, made by people who ran the plants. Gas was in everything. It heated half the homes, and it was both the fuel and the raw material of the chemical industry. You can't run a glass furnace on goodwill. Stop the gas, they said, and one factory after another would stop behind it, because each needs what the last one makes."
+     ]
+    },
+    {
+     "title": "The stop",
+     "body": [
+      "Then it happened, in steps. In June 2022 the flow through Nord Stream, the pipe under the Baltic, was cut by more than half. In July it was cut again. From the start of September nothing came through at all.",
+      "Gas arriving in Germany fell from {v:GASIN@2022-04|num0} terawatt-hours in April to {v:GASIN@2022-09|num0} in September. Over the whole of 2023 the country brought in {pch:GASIN_Y@2021-01..2023-01|pct0a} less than in 2021. If each unit of gas were worth a fixed amount of output, that would have been the end of the argument."
+     ],
+     "chart": {
+      "title": "In, and out again",
+      "from": "2020-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "GASIN",
+        "name": "Gas brought in, TWh a month",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "GASOUT",
+        "name": "Gas sent on to other countries, TWh a month",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-06",
+        "label": "Pipe cut back"
+       },
+       {
+        "at": "2022-09",
+        "label": "Pipe stops"
+       }
+      ],
+      "caption": "Both lines fall, and by similar amounts. The gap between them is what Germany kept, and it changes far less than either line does.",
+      "link": [
+       "#de-oilgas?s=trade",
+       "Germany oil and gas: trade"
+      ]
+     }
+    },
+    {
+     "title": "The gas that was only passing through",
+     "body": [
+      "Look at the second line. Germany is the crossroads of Europe's pipes, and in 2021 it sent on {v:GASOUT_Y@2021-01|num0} terawatt-hours to its neighbours, not far short of half of what came in. In 2023 it sent on {v:GASOUT_Y@2023-01|num0}. So imports fell by {d:GASIN_Y@2021-01..2023-01|num0a} terawatt-hours, and {d:GASOUT_Y@2021-01..2023-01|num0a} of those had been on their way to somebody else.",
+      "What Germany kept fell by {pch:GASKEPT_Y@2021-01..2023-01|pct0a}. That is still a great deal of gas. But it is only about a fifth of the terawatt-hours that went missing at the border. The neighbours had to find their own replacements, and those who lay at the far end of the pipes did not think of it as an accounting effect."
+     ],
+     "quote": "A crossroads looks very busy until you ask how many people live there."
+    },
+    {
+     "title": "Filling the tank",
+     "body": [
+      "The rest came from other places and from doing without. Norway, the Netherlands and Belgium sent more. The first floating terminal for liquefied gas opened at Wilhelmshaven in December 2022, but it came too late to fill the stores for that winter. Those had gone from {v:GASSTORE@2022-03|num0} terawatt-hours in March to {v:GASSTORE@2022-10|num0} in October, bought at some of the highest prices ever paid.",
+      "People also used less: {pch:GASUSE_Y@2021-01..2023-01|pct0a} less in 2023 than in 2021. Some of that was a mild winter. Researchers who took out the weather still found large savings, by factories first and by homes from the spring of 2022. The price helped. A home paid {v:GASPRICE@2021-07|num1} cents for a unit at the end of 2021 and {v:GASPRICE@2023-01|num1} at the start of 2023, even with help from the state."
+     ],
+     "chart": {
+      "title": "The tank",
+      "from": "2019-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "GASSTORE",
+        "name": "Gas in store at the end of the month, TWh",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "GASUSE",
+        "name": "Gas used in the month, TWh",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-10",
+        "label": "Full"
+       }
+      ],
+      "caption": "Green is the stock and orange is what was used that month. At the end of October 2022 there were more than two winter months of use in store. By October 2026 there was a good deal less.",
+      "link": [
+       "#de-oilgas?s=storage",
+       "Germany oil and gas: storage"
+      ]
+     }
+    },
+    {
+     "title": "Who was right",
+     "body": [
+      "GDP fell by {pch:GDP@2022-07..2023-01|pct1a} over that winter. That is inside the range the economists had given, and near the mild end of it. Strictly, their range was measured against a winter in which the gas kept coming, and nobody can observe that one. But no homes went cold by order, and the rationing plans stayed in the drawer.",
+      "The people who ran the plants were not wrong about their plants, though. Output of chemicals was {pch:CHEM@2022-01..2023-01|pct0a} lower in January 2023 than a year before, and in October 2026 it was {pch:CHEM@2022-01..2026-10|pct0a} lower than at the start of 2022. The country managed partly by buying from abroad the things that take most gas to make. Seen from Berlin that is flexibility. Seen from a works that has shut, it is a different word."
+     ],
+     "chart": {
+      "title": "The country and the chemical works",
+      "from": "2019-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "CHEM",
+        "name": "Output of the chemical industry, index",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "PROD",
+        "name": "Output of all industry, index",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-04",
+        "label": "Pandemic"
+       },
+       {
+        "at": "2022-09",
+        "label": "Pipe stops"
+       }
+      ],
+      "caption": "Chemicals drop in 2022 and stay down. Industry as a whole has slid as well, more slowly and for more reasons than gas.",
+      "link": [
+       "#de-economy?s=factories",
+       "Germany economy: factories"
+      ]
+     }
+    },
+    {
+     "title": "What the sum teaches",
+     "body": [
+      "Both sides had the same facts. One asked what each user needed, and added up the needs. The other asked what each user would do if gas cost several times as much, and got a smaller number. Even a little room to change, spread over millions of users and a few months, takes most of the force out of a shock.",
+      "It is not a law that shocks always shrink like this. The winter was warm, the stores were full, and Germany could pay more for a cargo than poorer countries could. Nobody can say how a cold winter would have gone. In 2025 the gas sent on had risen to {v:GASOUT_Y@2025-01|num0} terawatt-hours, so the crossroads is getting busier again."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "A small amount of give goes a long way",
+     "body": "Looking back, three economists find that gas use fell by about a fifth, more in industry than in homes, while the economy as a whole shrank only a little. When almost nothing can be swapped for gas the damage is still far smaller than when nothing can be.",
+     "cite": "Moll, Schularick and Zachmann (2023), *The Power of Substitution: The Great German Gas Debate in Retrospect*, Brookings Papers on Economic Activity."
+    },
+    {
+     "title": "The forecast that started the row",
+     "body": "The authors put the short-run loss from a full stop of Russian energy at between half a per cent and three per cent of GDP. They called it substantial but manageable. Much of the range was a margin for what their model left out.",
+     "cite": "Bachmann, Baqaee, Bayer, Kuhn, Löschel, Moll, Peichl, Pittel and Schularick (2024), *What If? The Macroeconomic and Distributional Effects for Germany of a Stop of Energy Imports from Russia*, Economica."
+    },
+    {
+     "title": "It was not only the weather",
+     "body": "After allowing for temperature, the authors find gas use 23% below normal in the second half of 2022. Industry had begun to cut back in the autumn of 2021, when prices rose. Homes and small firms followed only from March 2022.",
+     "cite": "Ruhnau, Stiewe, Muessel and Hirth (2023), *Natural Gas Savings in Germany during the 2022 Energy Crisis*, Nature Energy."
+    }
+   ],
+   "sources": "Gas brought in, sent on, used and stored, prices for homes, industrial output and GDP are from Eurostat. What Germany kept is calculated here as gas in less gas out; it was used, or put into store. Russia's share of imports and the dates of the cuts are from the Bundesnetzagentur, the network regulator. Gas is counted in terawatt-hours, a measure of the energy in it."
+  },
+  {
+   "kind": "case",
+   "id": "paid-to-borrow-2019",
+   "tab": "de-rates",
+   "kicker": "Germany · Rates and credit",
+   "title": "In 2019 people paid Germany to borrow their money for thirty years",
+   "dek": "On 21 August 2019 the German government offered a bond that paid no interest at all, ever, until the summer of 2050. Investors gave it a little more than they would get back. It was as safe as a promise can be. It has since lost more than half of its price.",
+   "from": "2011-01",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{min:BUND10_D@2019-07-01..2020-12-31|pct2}",
+     "label": "lowest yield on the ten-year bond, in March 2020"
+    },
+    {
+     "value": "€{s:ZEROSOLD|num1}",
+     "label": "what a promise of €100 in August 2050 was worth on the day of the sale (calculated)"
+    },
+    {
+     "value": "€{v:ZERO50@2026-11|num0}",
+     "label": "what the same promise was worth in November 2026 (calculated)"
+    },
+    {
+     "value": "€{v:GOVINT@2021-01|num0} billion",
+     "label": "interest paid by all of German government in 2021, against €{v:GOVINT@2008-01|num0} billion in 2008"
+    }
+   ],
+   "sections": [
+    {
+     "title": "A bond with nothing on it",
+     "body": [
+      "A bond usually pays you something each year and returns your money at the end. This one skipped the first part. You handed over a bit more than a hundred euros and in 2050 you would get a hundred back. The yield was a little below zero.",
+      "It was not a rush. The state had offered two billion euros of it and sold less than half. Still, it sold hundreds of millions of euros' worth, to grown-ups. That summer every German government bond on the market, from the shortest to the longest, had a yield below nothing."
+     ],
+     "chart": {
+      "title": "Under the line",
+      "from": "2011-01",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "BUND30",
+        "name": "30-year bond",
+        "fmt": "pct1",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "BUND10",
+        "name": "10-year bond",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "BUND2",
+        "name": "2-year bond",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2014-06",
+        "label": "ECB rate below zero"
+       },
+       {
+        "at": "2019-08",
+        "label": "The zero bond"
+       },
+       {
+        "at": "2022-07",
+        "label": "ECB raises rates"
+       }
+      ],
+      "caption": "The two-year yield goes under first and stays there for most of eight years. The thirty-year yield doesn't dip below until 2019. All three come back up together in 2022.",
+      "link": [
+       "#de-rates?s=yields",
+       "Germany rates: live yields"
+      ]
+     }
+    },
+    {
+     "title": "Why anyone would",
+     "body": [
+      "There were at least three sorts of buyer, and none of them was mad. A bank with spare money had to leave it at the central bank, which from June 2014 charged for the privilege: {v:DEPOSIT@2020-01|pct1a} a year by the end of 2019. Next to that, a bond that lost less was a bargain. You can't put ten billion euros under a mattress.",
+      "Some had no choice. An insurer or a pension fund with promises due in 2050 is pushed, by its rules and by good sense, towards something certain to pay out in 2050. And some hoped to sell the bond to somebody else at a higher price, which works for as long as yields keep falling. They had been falling for the better part of forty years."
+     ]
+    },
+    {
+     "title": "The other side of the counter",
+     "body": [
+      "For the borrower it was lovely. All of German government paid €{v:GOVINT@2008-01|num0} billion in interest in 2008. In 2021 it paid €{v:GOVINT@2021-01|num0} billion, on a bigger debt. Families did well too: a new home loan cost {v:MORTGAGE@2011-04|pct1} in the spring of 2011 and {min:MORTGAGE@2019-01..2021-12|pct1} at the lowest.",
+      "Savers saw it the other way, and said so. Economists asked why a state that was being paid to borrow did not borrow more and mend its bridges. The government's answer was that debt outlives the low rates it was taken on at, and that Germany was getting older. Both had a point, and the next few years gave each side something to quote."
+     ],
+     "chart": {
+      "title": "The cheapest years to be in debt",
+      "from": "2000-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "GOVINT",
+        "name": "Interest paid by all of government in the year, € billion",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-01",
+        "label": "Banking crisis"
+       },
+       {
+        "at": "2021-01",
+        "label": "The low point"
+       }
+      ],
+      "caption": "Old bonds with high interest ran out and were replaced by bonds with none, so the bill went on falling for years after yields did. It is rising now for the same reason the other way round.",
+      "link": [
+       "#de-fiscal?s=debt",
+       "Germany public finances: debt"
+      ]
+     }
+    },
+    {
+     "title": "Safe",
+     "body": [
+      "Then prices rose, the European Central Bank raised rates, and new bonds paid interest again. By November 2026 the thirty-year yield was {v:BUND30@2026-11|pct1}. Nobody will give you a hundred euros for a piece of paper that pays nothing when the one beside it pays that every year.",
+      "So the promise of a hundred euros in 2050 was worth about €{v:ZERO50@2026-11|num0}. Prices in the shops have risen by {pch:CPI@2019-08..2026-11|pct0} since the sale, so in the money of 2019 it was worth about €{v:ZEROREAL@2026-11|num0}. The state has not missed anything. It will pay the hundred euros on the day. The holders bought the safest thing in Europe and it did exactly what it said."
+     ],
+     "quote": "The bond was certain to pay. Nobody had promised what it would be worth while you waited.",
+     "chart": {
+      "title": "What a hundred euros in 2050 has been worth",
+      "from": "2019-08",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "ZERO50",
+        "name": "Worth today, €",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "ZEROREAL",
+        "name": "The same in 2019 prices, €",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-12",
+        "label": "Highest"
+       },
+       {
+        "at": "2022-07",
+        "label": "ECB raises rates"
+       }
+      ],
+      "caption": "Most of the fall came in 2022, when yields rose fastest. The line has to come back to a hundred by August 2050, whatever happens on the way.",
+      "link": [
+       "#de-rates?s=history",
+       "Germany rates: history"
+      ]
+     }
+    },
+    {
+     "title": "Two kinds of risk",
+     "body": [
+      "The usual question about a bond is whether you will get your money back. With Germany the answer is so plainly yes that people stopped asking the other one, which is what happens if you need it early, or if a hundred euros buys less by then. The longer the bond and the lower its interest, the bigger that second risk, and this bond was as long and as low as they come.",
+      "It isn't settled that the buyers were foolish. Had there been another long slump, yields could have gone lower still and they would have looked clever; the same promise was worth €{max:ZERO50@2019-08..2021-12|num0} at the end of 2020. A price of a hundred and something for a hundred euros in thirty years was a forecast, that nothing much would happen for a very long time."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "People pay extra for safety",
+     "body": "Two economists measured how much less the American government pays because its debt is safe and easy to sell. From 1926 to 2008 it came to about 0.7 percentage points a year. When there is more such debt about, the discount shrinks.",
+     "cite": "Krishnamurthy and Vissing-Jorgensen (2012), *The Aggregate Demand for Treasury Debt*, Journal of Political Economy."
+    },
+    {
+     "title": "Too few safe places for the money",
+     "body": "The world's savings have grown faster than the few rich countries that issue safe debt. The authors argue that the price of such debt has been pushed up, and safe interest rates down, for decades. Yields near zero are what the end of that road looks like.",
+     "cite": "Caballero, Farhi and Gourinchas (2017), *The Safe Assets Shortage Conundrum*, Journal of Economic Perspectives."
+    },
+    {
+     "title": "Below zero, banks behave differently",
+     "body": "Banks did not like to charge ordinary savers, so the negative rate ate into the earnings of those with most deposits. In one market for large loans, these banks lent less than others after 2014, and to riskier firms.",
+     "cite": "Heider, Saidi and Schepens (2019), *Life below Zero: Bank Lending under Negative Policy Rates*, Review of Financial Studies."
+    }
+   ],
+   "sources": "Yields, the yield curve and mortgage rates are from the Bundesbank, the deposit rate from the European Central Bank, interest payments and consumer prices from Eurostat. The worth of the 2050 bond is calculated here from the Bundesbank's curve for the years still to run. It is close to the market price, not equal to it. The size and terms of the sale are from the German Finance Agency and the Bundesbank. Lines are monthly averages."
+  },
+  {
+   "kind": "case",
+   "id": "target-trillion",
+   "tab": "de-liquidity",
+   "kicker": "Germany · Liquidity",
+   "title": "The euro owes Germany a trillion euros, and it is not clear that anyone borrowed it",
+   "dek": "In the books of the Bundesbank there is a claim of about a trillion euros on the rest of the euro area. It pays for no weapons and buys no bridges, and no parliament voted for it. It grew twice, for two quite different reasons, and the number looks the same both times.",
+   "from": "2008-05",
+   "to": "2026-10",
+   "stats": [
+    {
+     "value": "€{v:TARGET@2008-05|num0} billion",
+     "label": "owed to the Bundesbank through TARGET in May 2008"
+    },
+    {
+     "value": "€{max:TARGET@2011-01..2013-12|num0} billion",
+     "label": "at the height of the euro crisis, in {maxd:TARGET@2011-01..2013-12}"
+    },
+    {
+     "value": "€{max:TARGET@2008-05..2026-10|num0} billion",
+     "label": "the most so far, in {maxd:TARGET@2008-05..2026-10}"
+    },
+    {
+     "value": "€{v:TARGET@2026-10|num0} billion",
+     "label": "in October 2026"
+    }
+   ],
+   "sections": [
+    {
+     "title": "How to be owed money by accident",
+     "body": [
+      "Suppose a firm in Milan buys a machine from Stuttgart. Its bank sends the euros. The Italian bank's account at the Banca d'Italia goes down, the German bank's account at the Bundesbank goes up, and the machine goes over the Alps on a lorry.",
+      "The two central banks now have a loose end. The Bundesbank owes a German bank money that it never received from anyone. So the system that carries the payment, which is called TARGET, writes down a claim for the Bundesbank and a debt for the Banca d'Italia, and moves both to the European Central Bank. If a payment goes the other way tomorrow it cancels out. For the first years of the euro it mostly did."
+     ]
+    },
+    {
+     "title": "The first climb: money running home",
+     "body": [
+      "Then the payments stopped cancelling. From 2008 banks in Germany and elsewhere no longer wanted to lend to banks in Spain, Italy, Greece, Ireland and Portugal. Savers there moved money north to be on the safe side. Every euro that moved added to the Bundesbank's claim. It went from €{v:TARGET@2008-05|num0} billion to €{max:TARGET@2011-01..2013-12|num0} billion by {maxd:TARGET@2011-01..2013-12}.",
+      "You could see the fear in another place. Italy paid {max:ITGAP@2011-01..2012-12|pp1a} more than Germany to borrow for ten years at the worst moment. When the head of the European Central Bank said in July 2012 that it would do whatever it took to keep the euro, both lines turned round within weeks."
+     ],
+     "chart": {
+      "title": "One claim, and the fear that came with it",
+      "from": "2008-05",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "TARGET",
+        "name": "Owed to the Bundesbank, € billion",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "ITGAP",
+        "name": "Italy pays more than Germany by, % points",
+        "fmt": "num1",
+        "color": "var(--color-bad)",
+        "right": true
+       }
+      ],
+      "notes": [
+       {
+        "at": "2012-08",
+        "label": "Crisis peak"
+       },
+       {
+        "at": "2015-03",
+        "label": "Bond buying starts"
+       },
+       {
+        "at": "2022-12",
+        "label": "Highest"
+       }
+      ],
+      "caption": "Up to 2014 the two lines rise and fall together. After 2015 the blue one climbs well past its old peak while the red one stays far below its own. Whatever drove the second climb, it wasn't the same panic.",
+      "link": [
+       "#de-liquidity",
+       "Germany liquidity"
+      ]
+     }
+    },
+    {
+     "title": "The second climb: a big shopper with a German account",
+     "body": [
+      "From March 2015 the euro area's central banks bought bonds, until they held €{max:EUROBONDS@2015-01..2023-12|num0} billion of them. The Banca d'Italia bought Italian bonds. But the people it bought them from were often investment houses in London or New York, and those kept their euros at a bank in Frankfurt.",
+      "So an Italian purchase of an Italian bond ended up as money in Germany, and the Bundesbank's claim went up. Nobody had run from anywhere. By the end of 2017 it stood at €{v:TARGET@2017-12|num0} billion, more than at the height of the crisis, while Italy's extra cost was {v:ITGAP@2017-12|pp1a}."
+     ],
+     "chart": {
+      "title": "What stood behind each climb",
+      "from": "2008-05",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "EUROLOANS",
+        "name": "Lent to banks by euro area central banks, € billion",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "EUROBONDS",
+        "name": "Bonds they held, € billion",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       },
+       {
+        "id": "TARGET",
+        "name": "Owed to the Bundesbank, € billion",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2012-03",
+        "label": "Loans to banks"
+       },
+       {
+        "at": "2015-03",
+        "label": "Bond buying starts"
+       }
+      ],
+      "caption": "In the first climb central banks were replacing loans that private banks had called in: orange goes up. In the second they were buying bonds: green goes up. The second orange hump, from 2020 to 2022, is cheap pandemic lending. The blue line can't tell you which.",
+      "link": [
+       "#de-liquidity",
+       "Germany liquidity"
+      ]
+     }
+    },
+    {
+     "title": "Is it a loan?",
+     "body": [
+      "Some German economists said that it was, and a frightening one. The Bundesbank had been made to lend hundreds of billions to its neighbours, with no limit, no date for repayment and no vote. If a country left the euro, who would pay? The claim is real, it is in the accounts, and in the years when interest rates were nothing it earned nothing.",
+      "The reply is that the claim is on the whole system and not on Italy or Spain. If a country left and did not settle, the loss would be shared by all who stayed, each in line with its stake in the European Central Bank. Germany's stake is the largest, a little over a quarter. And if the euro itself broke up, this would be one item on a long list. Which of these comforts you depends on how likely you think that is, and the data can't tell you."
+     ],
+     "quote": "It is less like a loan than like the high-water mark that shows where the money came to rest."
+    },
+    {
+     "title": "Reading the number",
+     "body": [
+      "The bonds are now being allowed to run out. The euro area's central banks hold {pch:EUROBONDS@2022-12..2026-10|pct0a} fewer than at the end of 2022. The claim has come down by {pch:TARGET@2022-12..2026-10|pct0a}, to €{v:TARGET@2026-10|num0} billion in October 2026. Money that has settled in Frankfurt seems to be in no hurry to leave.",
+      "It is tempting to treat a large number as a thermometer. This one was a fairly good thermometer in 2011. By 2017 it was measuring where investment houses do their banking. When the same reading can come from two causes, look for a second instrument before calling the doctor."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "The case for alarm",
+     "body": "The authors were among the first to put these balances in front of the public. They argue that the claims were a hidden rescue: they stood in for private money that had stopped flowing, and paid for a large part of the deficits of Greece and Portugal and the flight of money from Ireland.",
+     "cite": "Sinn and Wollmershäuser (2012), *Target Loans, Current Account Balances and Capital Flows: The ECB's Rescue Facility*, International Tax and Public Finance."
+    },
+    {
+     "title": "The case for calm",
+     "body": "This paper takes the balances through the books of the central banks one step at a time, and looks at the risk to Germany if the euro broke up. An early version found the cost from losing this income to be fairly small.",
+     "cite": "Whelan (2014), *TARGET2 and Central Bank Balance Sheets*, Economic Policy."
+    },
+    {
+     "title": "The second climb had other causes",
+     "body": "Economists at the European Central Bank link the rise after 2015 closely to the way the bond purchases were carried out. What counts is where the seller keeps its account, not where the bond comes from. They speak for themselves and not for the bank.",
+     "cite": "Eisenschmidt, Kedan, Schmitz, Adalid and Papsdorf (2017), *The Eurosystem's Asset Purchase Programme and TARGET Balances*, ECB Occasional Paper 196."
+    }
+   ],
+   "sources": "The Bundesbank's claim, loans to banks and bond holdings are from the European Central Bank; ten-year yields are from Eurostat. The claim is as it stood at the end of each month. Loans and bonds are averages of the weeks in each month and cover all euro area central banks together. The gap between Italy and Germany is calculated here from monthly average yields."
+  },
+  {
+   "kind": "case",
+   "id": "dax-dividends",
+   "tab": "de-markets",
+   "kicker": "Germany · Market overview",
+   "title": "The DAX looks taller than the others because it is standing on its dividends",
+   "dek": "Every evening the news gives the DAX, the S&P 500 and the FTSE 100 one after another, as if they were the same sort of thing. They aren't. The DAX quietly adds in every dividend its companies have paid. The other two leave them out. Take them away and nearly half of the DAX's rise since 2013 goes with them.",
+   "from": "2013-03",
+   "to": "2026-12",
+   "stats": [
+    {
+     "value": "{pch:DAX13@2013-03..2026-11|spct0}",
+     "label": "the DAX as quoted, March 2013 to November 2026"
+    },
+    {
+     "value": "{pch:PRICE13@2013-03..2026-11|spct0}",
+     "label": "the same companies by share price alone"
+    },
+    {
+     "value": "{s:DIVPACE|pct1} a year",
+     "label": "what the dividends added (calculated)"
+    },
+    {
+     "value": "{pch:SPX13@2013-03..2026-11|spct0}",
+     "label": "the S&P 500, also by share price alone, in dollars"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Two ways to keep score",
+     "body": [
+      "When a company pays a dividend its share price falls by about as much. That is fair enough: the money was inside the company and now it isn't. An index of share prices simply records the fall. By that way of counting, a company that hands its owners a pile of cash has made them poorer.",
+      "The other way is to pretend that each dividend is used at once to buy more shares. Then nothing is lost, and the index shows what an owner would have had. The DAX has been quoted like that since it began in 1988. The index people put in the headlines for New York, London and Tokyo is the first kind."
+     ]
+    },
+    {
+     "title": "The same forty companies, twice",
+     "body": [
+      "There is also a DAX without dividends. Hardly anyone mentions it. The figures here begin in March 2013, so put both at a hundred in that month and let them run.",
+      "By November 2026 the famous one was at {v:DAX13@2026-11|num0} and the plain one was at {v:PRICE13@2026-11|num0}. Same companies, same days, same prices. The whole gap is dividends, and dividends on dividends. It makes up {s:DIVSHARE|pct0} of the rise that people think of as the DAX."
+     ],
+     "chart": {
+      "title": "One index, counted twice",
+      "from": "2013-03",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "DAX13",
+        "name": "DAX as quoted, with dividends",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "PRICE13",
+        "name": "DAX by share prices alone",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
+       },
+       {
+        "at": "2022-09",
+        "label": "Energy crisis"
+       }
+      ],
+      "caption": "In any one week you can't tell them apart. The gap opens so slowly that you would never notice it happening, which is how most of the money in shares has ever been made.",
+      "link": [
+       "#de-markets",
+       "Germany market overview"
+      ]
+     }
+    },
+    {
+     "title": "A record is a matter of definition",
+     "body": [
+      "This matters most on the days when the news is excited. After the fall of 2022 the DAX as quoted passed its old monthly high in June 2023, and there were headlines. The plain one took until February 2024. For eight months Germany had a record or did not have one, according to whether you counted the cash.",
+      "It works against Germany as well as for it. In a year when share prices go nowhere the DAX still creeps up by the dividend, {min:PAYOUT@2014-03..2026-11|pct1} to {max:PAYOUT@2014-03..2026-11|pct1} in the years since 2013. A flat DAX is really a small fall."
+     ],
+     "quote": "If your index can't go sideways without rising, be careful what you call a record."
+    },
+    {
+     "title": "The fair race",
+     "body": [
+      "People like to put the DAX beside the S&P 500 and say that Germany hasn't kept up, or has. Do it with like and like, by share price alone, and the plain DAX rose {pch:PRICE13@2013-03..2026-11|pct0} while the American index rose {pch:SPX13@2013-03..2026-11|pct0}.",
+      "The usual comparison sets the DAX with its dividends against America without. That makes the gap look smaller than it was. It doesn't make it vanish. American companies also pay out less as dividends and spend more on buying back their own shares, which pushes the price up instead. So even the fair race isn't perfectly fair: part of what a German company posts to its owners, an American one leaves in the price."
+     ],
+     "chart": {
+      "title": "Like with like",
+      "from": "2013-03",
+      "to": "2026-12",
+      "series": [
+       {
+        "id": "SPX13",
+        "name": "S&P 500, prices alone, in dollars",
+        "fmt": "num0",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "DAX13",
+        "name": "DAX with dividends",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "PRICE13",
+        "name": "DAX, prices alone",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "Red and orange are the pair to compare. Blue and red is the pair you are usually shown. The two markets are in different currencies, which moves the picture from year to year.",
+      "link": [
+       "#markets?s=equities",
+       "Global markets: equities"
+      ]
+     }
+    },
+    {
+     "title": "Which one is true",
+     "body": [
+      "The best case for the DAX is that it has it right and everybody else has it wrong. Owners do get the dividends. An index that leaves them out is measuring something that nobody owns, and over a working life the difference is most of a pension. If one of these numbers ought to carry a warning, it is the S&P 500 on the evening news.",
+      "The case against is that no real person gets the DAX either. They pay tax on the dividend, and many of them spend it. Both numbers are honest answers, to different questions. Before asking how a thing has done, ask what has been put in and what has been left out. It is a good question for house prices, too, which leave out the rent."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "The missing dividends mislead people",
+     "body": "The authors find that papers write more gloomily about the market on days when many companies pay dividends, because the index drops. Funds draw money by beating an index that leaves the dividends out. They would like returns shown with dividends as a matter of course.",
+     "cite": "Hartzmark and Solomon (2022), *Reconsidering Returns*, Review of Financial Studies."
+    },
+    {
+     "title": "Two pockets for the same money",
+     "body": "In theory a euro of dividend and a euro of price gain are the same euro. In practice many investors, including professionals, keep them in separate pockets and judge a share by its price alone.",
+     "cite": "Hartzmark and Solomon (2019), *The Dividend Disconnect*, Journal of Finance."
+    },
+    {
+     "title": "Count the income and the ranking changes",
+     "body": "This study gathers returns in 16 rich countries since 1870 with the income put in: dividends for shares, rent for homes. Counted like that, homes did about as well as shares over the whole period, with fewer frights. Prices alone would never have shown it.",
+     "cite": "Jordà, Knoll, Kuvshinov, Schularick and Taylor (2019), *The Rate of Return on Everything, 1870–2015*, Quarterly Journal of Economics."
+    }
+   ],
+   "sources": "Both versions of the DAX are STOXX's, by way of Yahoo Finance, as monthly averages of the daily closes; the index grew from 30 companies to 40 in September 2021. The S&P 500 is its close at the end of each month, in dollars. Everything is set to 100 in March 2013, when our figures for the plain DAX begin. The DAX assumes that dividends are put back in full, with no tax or fees."
+  }
+ ]
+}

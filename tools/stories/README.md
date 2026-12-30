@@ -144,4 +144,5 @@ The UK's stories are in `site/data/uk_stories.json` and quote `site/data/uk_hist
 builds from the UK pages' own files. The tab is the page's name in the address (`uk-rates`). Check them with
 `python3 tools/stories/check.py uk`. Money is written with the pound sign outside the placeholder (`£{v:...|num1}`).
 India's are `in_stories.json` and `in_history.json` (`scripts/india_history.py`), checked with `check.py in`.
+Germany's are `de_stories.json` and `de_history.json` (`scripts/german_history.py`), checked with `check.py de`.
 A placeholder or a chart can name a single day (`@2022-09-27`), for a series kept day by day (`..._D`).

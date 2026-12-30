@@ -1,12 +1,12 @@
 """Render site/data/stories.json with site/data/history.json exactly as site/js/stories.js does, so every
 figure in a story can be read and checked before it is published. Usage: python3 tools/stories/check.py [tab]
-For a country's stories (uk_stories.json with uk_history.json): python3 tools/stories/check.py uk, or uk-rates; the same with in for India
+For a country's stories (uk_stories.json with uk_history.json): python3 tools/stories/check.py uk, or uk-rates; the same with in for India and de for Germany
 Exits 1 if any placeholder has no value or a story names a series history.json lacks."""
 from decimal import ROUND_HALF_UP, Decimal
 import json, os, re, sys, datetime as dt
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'site', 'data') + os.sep
 TAB = sys.argv[1] if len(sys.argv) > 1 else ''
-PRE = TAB[:2] + '_' if re.match(r'(uk|in)(-|$)', TAB) else ''
+PRE = TAB[:2] + '_' if re.match(r'(uk|in|de)(-|$)', TAB) else ''
 if len(TAB) == 2: TAB = ''
 H = json.load(open(f'{SITE}{PRE}history.json'))
 def T(s): return dt.date(int(s[:4]), int(s[5:7]), 1 if len(s) <= 7 else int(s[8:10]))
@@ -85,10 +85,10 @@ def routes():
     code = {f: open(os.path.join(js, 'views', f)).read() for f in os.listdir(os.path.join(js, 'views')) if f.endswith('.js')}
     for v, name in re.findall(r"'([a-z]{2}-[a-z]+)': (\w+)", re.search(r'const VIEWS = \{(.*?)\};', app, re.S).group(1)):
         src = code.get(name + '.js', '')
-        m = re.search(r'export const SUBS = \[(.*?)\];', src, re.S) or next((m for m in (re.search(r'export const ' + name + r' = \{ SUBS: (?:\[(.*?)\]\],|(\w+),)', c, re.S) for c in code.values()) if m), None)
+        m = re.search(r'export const SUBS = \[(.*?)\];', src, re.S) or next((m for m in (re.search(r'export const ' + name + r' = \{ (?:SUBS: (?:\[(.*?)\]\],|(\w+),)|(SUBS),)', c, re.S) for c in code.values()) if m), None)
         text = (m.group(1) or '') if m else ''
-        if m and m.lastindex == 2 and m.group(2):  # the list is kept under a name of its own in the same file
-            text = next((x.group(1) for x in (re.search(r'const ' + m.group(2) + r' = \[(.*?)\];', c, re.S) for c in code.values() if c == m.string) if x), '')
+        if m and (m.lastindex or 0) >= 2:  # the list is kept under a name of its own in the same file
+            text = next((x.group(1) for x in (re.search(r'const ' + m.group(m.lastindex) + r' = \[(.*?)\];', c, re.S) for c in code.values() if c == m.string) if x), '')
         out[v] = set(re.findall(r"\['([a-z0-9-]+)',", text))
         out[v].add('stories')
     return out
