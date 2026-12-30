@@ -2321,18 +2321,18 @@
    "id": "mortgage-time-bomb",
    "tab": "uk-banking",
    "kicker": "UK · Banking",
-   "title": "The mortgage time bomb that ticked and didn't go off",
-   "dek": "In 2021 a British homebuyer could borrow for two years at {v:MORT2@2021-10|pct1}. A year later the same loan cost {v:MORT2@2022-10|pct1}. The newspapers predicted ruin, and not without reason. Banks went on to lose £{v:LOSTHOME@2023-07|num0} million on home loans in 2023, out of £{v:MORTOWED@2023-10|num0} billion. They lost more than that on credit cards every month.",
-   "from": "2006-01",
+   "title": "Why Britain's mortgage time bomb didn't go off",
+   "dek": "In October 2021 a British homebuyer could borrow for two years at {v:MORT2@2021-10|pct1}. A year later the same loan cost {v:MORT2@2022-10|pct1}, and well over a million households were about to renew. Many people expected a wave of lost homes. The interest bill did double. The losses hardly moved. What everybody called the fuse turned out to be the protection.",
+   "from": "2000-01",
    "to": "2026-10",
    "stats": [
     {
-     "value": "{v:MORT2@2021-10|pct2} to {v:MORT2@2022-10|pct2}",
-     "label": "rate on a new two-year fixed mortgage, October 2021 and October 2022"
-    },
-    {
      "value": "£{v:MORTBILL@2021-12|num0} to £{v:MORTBILL@2026-10|num0} billion",
      "label": "a year's interest on all home loans, December 2021 and October 2026 (calculated)"
+    },
+    {
+     "value": "£63 billion",
+     "label": "what borrowers were spared from December 2021 to October 2026 because rates reached them slowly (calculated)"
     },
     {
      "value": "£{v:LOSTHOME@2025-07|num0} million",
@@ -2340,22 +2340,24 @@
     },
     {
      "value": "£{v:LOSTHOME@2009-07|num0} million",
-     "label": "the same in 2009"
+     "label": "the same in 2009, on a smaller total of loans"
     }
    ],
    "sections": [
     {
-     "title": "A very cheap loan",
+     "title": "A loan that waits",
      "body": [
-      "Hardly any country borrows for a house the way that Britain does. An American fixes the rate for thirty years. A Briton fixes it for two or five and then finds out. For ten years after the banking crisis this was a pleasant surprise every time.",
-      "By the end of 2021 the average rate on all the country's mortgages was {v:RMORT@2021-12|pct1}. People owed £{v:MORTOWED@2021-12|num0} billion and paid about £{v:MORTBILL@2021-12|num0} billion a year in interest on it. In 2008 they had owed a good deal less and paid more than twice as much."
+      "Most British borrowers fix their rate for two or five years. When the deal ends they take another at whatever the rate is by then. An American can fix for thirty years and never have to renew.",
+      "At the end of 2021 people owed £{v:MORTOWED@2021-12|num0} billion on their homes, at an average rate of {v:RMORT@2021-12|pct1}. Then the Bank of England began to raise rates, and in the autumn of 2022 a badly received budget pushed them up further. The statistics office counted 1.4 million households whose fixed deals would end in 2023, most of them on less than 2%.",
+      "People called it a time bomb. The picture is of something that does no harm until a certain day and then does all of it at once. That is worth testing."
      ]
     },
     {
-     "title": "The fuse",
+     "title": "How slowly it burned",
      "body": [
-      "In the autumn of 2022, between a rising Bank Rate and a budget that frightened everybody, the price of a new two-year loan reached {v:MORT2@2022-10|pct1}. The Office for National Statistics counted 1.4 million households whose fixed rates would run out in 2023, most of them on less than 2%. The phrase was mortgage time bomb, and it was used by nearly everyone.",
-      "It is a fair description of how it works. When rates rise in Britain nothing happens to most people at first. Then a letter comes. The average rate on all loans has crept up by less than a point a year, long after the rate on new ones jumped."
+      "New loans reached {v:RMORTNEW@2023-10|pct2} in October 2023. The average on all loans that month was {v:RMORT@2023-10|pct2}. By October 2026 it had crept up to {v:RMORT@2026-10|pct2}. In no year since 2021 has the average moved by more than about one point.",
+      "How much did the delay matter? Suppose that every loan in the country had moved to the new rate at once. The interest bill in October 2023 would have run at £85 billion a year. It ran at £{v:MORTBILL@2023-10|num0} billion. Add up that difference for every month from December 2021 to October 2026 and it comes to £63 billion that borrowers did not have to find (calculated).",
+      "Some of it was never paid at all. By the time many of the five-year deals ran out, new loans had become cheaper than they were at the peak. Waiting moved the bill to a later year, and it also made it smaller."
      ],
      "chart": {
       "title": "New loans and old ones",
@@ -2364,7 +2366,7 @@
       "series": [
        {
         "id": "MORT2",
-        "name": "New two-year fixed rate",
+        "name": "New two-year fixed rate, 25% deposit",
         "fmt": "pct1",
         "color": "var(--color-accent)"
        },
@@ -2381,7 +2383,7 @@
         "label": "The budget"
        }
       ],
-      "caption": "Orange jumps in weeks. Blue took three years to catch up, and by then orange was off again.",
+      "caption": "The new rate jumps in weeks. The average takes four years to climb two points, and by then the new rate has come down and started up again.",
       "link": [
        "#uk-banking?s=rates",
        "UK banking: what banks charge and pay"
@@ -2389,10 +2391,10 @@
      }
     },
     {
-     "title": "Nothing happens",
+     "title": "What happened to the losses",
      "body": [
-      "And then nothing went off. Banks wrote off £{v:LOSTHOME@2022-07|num0} million of home loans in 2022, £{v:LOSTHOME@2023-07|num0} million in 2023 and £{v:LOSTHOME@2024-07|num0} million in 2024. In 2009 it had been £{v:LOSTHOME@2009-07|num0} million, on a smaller pile. In 2009, 48,900 homes were repossessed, and in 1991 there were 75,500. In the third quarter of 2026 it was about 1,150 owner-occupied homes, and the number of loans in arrears had been falling for two and a half years.",
-      "People complained, spent less on other things and paid."
+      "Banks wrote off £{v:LOSTHOME@2022-07|num0} million of home loans in 2022, £{v:LOSTHOME@2023-07|num0} million in 2023 and £{v:LOSTHOME@2024-07|num0} million in 2024. In 2025 it was £{v:LOSTHOME@2025-07|num0} million. That is less than 1p for every £100 owed. In 2009 it was about 8p (calculated). Losses on credit cards, on a far smaller amount of debt, were £{v:LOSTCARD@2025-07|num0} million.",
+      "Homes tell the same story. Lenders took back 75,500 in 1991 and 48,900 in 2009. In the middle of 2026 it was about 1,150 owner-occupied homes in a quarter. Each of those is a household losing its home, and the number matters to them more than the average does. But it was not a wave."
      ],
      "chart": {
       "title": "What the banks gave up as lost",
@@ -2414,11 +2416,11 @@
       ],
       "notes": [
        {
-        "at": "2008-09",
-        "label": "Lehman"
+        "at": "2009-01",
+        "label": "2009"
        }
       ],
-      "caption": "People owe about twenty times as much on their homes as on their cards. The losses are the other way about.",
+      "caption": "Losses on home loans rise in 2009 and take years to fade. After 2021, when interest rates rose steeply, the line stays near the bottom.",
       "link": [
        "#uk-banking",
        "UK banking"
@@ -2426,20 +2428,55 @@
      }
     },
     {
-     "title": "Why not",
+     "title": "Why people went on paying",
      "body": [
-      "The main reason is jobs. People stop paying the mortgage when they lose their income, and unemployment stayed between {min:UNRATE@2022-06..2024-12|pct1} and {max:UNRATE@2022-06..2024-12|pct1} from the summer of 2022 to the end of 2024. In 2009 it had been close to 8%. It has crept up since, to {v:UNRATE@2026-06|pct1} in the middle of 2026, which bears watching.",
-      "The second is a dull rule from 2014. Before lending to anybody, banks had to check that the borrower could still pay at about three points above the lender's usual rate, which typically meant 6% or 7%. For years this seemed pointless, since nobody paid anything of the kind. Then new loans went to 6%. The Bank of England had withdrawn the rule in August 2022, a few weeks before it would have looked clever.",
-      "The third is patience. In the summer of 2023 the big lenders agreed with the government to let people stretch the loan or pay only the interest for six months. Banks remember 1991, when they took back the houses and then had to sell them."
+      "The main reason is work. People stop paying a mortgage when they lose the income that pays it, far more often than because the loan has become dear. Unemployment stayed between {min:UNRATE@2022-06..2024-12|pct1} and {max:UNRATE@2022-06..2024-12|pct1} from the summer of 2022 to the end of 2024. In 2009 it was close to 8%.",
+      "Time did the rest. In the five years to October 2026 the interest bill more than doubled, but average pay rose by about 30%, and the amount owed by only {pch:MORTOWED@2021-10..2026-10|pct0}. The bill in cash is now about what it was at the end of 2007. Average pay is about three-quarters higher (calculated). A shock that would have been hard to carry in one year was spread over several years of rising wages.",
+      "Rules helped as well. From 2014 lenders had to check that a borrower could still pay if rates were about three points higher than the deal on offer. Many people thought it too strict, and it did keep some buyers out. The Bank of England withdrew it in August 2022, judging that its limit on very large loans did most of the work. And in June 2023 the main lenders agreed with the government to let people pay only the interest for six months, or stretch the loan."
      ],
-     "quote": "A bank does not want your house. It wants you to go on wanting it."
+     "quote": "A shock that would have been hard to carry in one year was spread over several years of rising wages."
     },
     {
-     "title": "Still ticking",
+     "title": "Who did pay",
      "body": [
-      "It would be wrong to say that it did no harm. The country's interest bill has more than doubled, to about £{v:MORTBILL@2026-10|num0} billion a year, and that money would have been spent on something else. Those who rent paid as well when their landlords' loans ran out, and nobody counts them in these figures.",
-      "It isn't over either. In October 2026 a new two-year loan was back up at {v:MORT2@2026-10|pct1}. In November the Bank of England expected 6.5 million homeowners to pay more by the end of 2029, as their present deals run out. The bomb turns out to be a slow leak. The house is still standing, and everyone in it is a bit colder."
+      "None of this means that it was painless. About £{d:MORTBILL@2021-12..2026-10|num0} billion a year more goes on interest than in 2021, and it comes out of what those families would have spent on other things. Research on Britain and America finds that households with a mortgage cut back hardest when rates rise, while people who own outright change very little. Tenants felt it too, when landlords' loans ran out, and they appear in none of these figures.",
+      "One reading of all this is that the system worked. Another is that it was lucky: jobs held up, and with 8% unemployment the same rates might have ended very differently. Both can be true. The years since 2021 have tested what happens when borrowing gets dearer. They have not tested what happens when that comes together with a loss of jobs."
      ]
+    },
+    {
+     "title": "The part still to come",
+     "body": [
+      "In October 2026 a new two-year loan was back at {v:MORT2@2026-10|pct1}. The Bank of England expected in November that about 6.5 million of the 9 million owner-occupiers' mortgages would cost more by the end of 2029. So the same slow process has several years to run.",
+      "Protection of this kind has a price of its own. If a rise in rates takes four years to reach most people, the Bank has to wait longer to see it work, and may raise rates further than it needs to while it waits. A country can shield its borrowers from sudden changes or have a central bank whose decisions bite quickly. It is hard to have both, and Britain has chosen something in between."
+     ],
+     "chart": {
+      "title": "The interest bill",
+      "from": "2000-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "MORTBILL",
+        "name": "Interest on all home loans, £ billion a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2007-12",
+        "label": "End of 2007"
+       },
+       {
+        "at": "2021-12",
+        "label": "End of 2021"
+       }
+      ],
+      "caption": "Back at its old peak in pounds, after a climb of nearly five years. In 2008 and 2009 it fell faster than it has ever risen, because many loans then followed Bank Rate directly.",
+      "link": [
+       "#uk-banking?s=rates",
+       "UK banking: what banks charge and pay"
+      ]
+     }
     }
    ],
    "lessons": [
@@ -2450,7 +2487,7 @@
     },
     {
      "title": "The squeeze shows in the shops",
-     "body": "When interest rates move, it is households with a mortgage who change what they spend, in Britain and America alike. People who own outright hardly notice. Families with a mortgage own a house and very little cash, so there is nothing to draw on.",
+     "body": "When interest rates move, it is mainly households with a mortgage who change what they spend, in Britain and America alike. Tenants adjust less, and people who own outright hardly at all. Families with a mortgage own a house and very little cash, so there is little to draw on.",
      "cite": "Cloyne, Ferreira and Surico (2020), *Monetary Policy when Households have Debt: New Evidence on the Transmission Mechanism*, Review of Economic Studies."
     },
     {
@@ -2459,44 +2496,44 @@
      "cite": "Peydró, Rodriguez-Tous, Tripathy and Uluc (2024), *Macroprudential Policy, Mortgage Cycles and Distributional Effects: Evidence from the UK*, Review of Financial Studies."
     }
    ],
-   "sources": "Rates, loans and write-offs: Bank of England. The new two-year rate is for borrowers with a 25% deposit. The interest bill is calculated here as home loans owed times the average rate, and leaves out repayments of the loan itself. Write-offs are for UK banks and building societies, in the money of the time. Unemployment: Office for National Statistics. Repossessions and arrears are figures of the lenders' trade bodies as published or reported in the press; those for 2026 are for owner-occupiers only."
+   "sources": "Rates, loans and write-offs: Bank of England. Pay and unemployment: Office for National Statistics. Calculated here: the interest bill, which is home loans owed times the average rate and leaves out repayments of the loan itself; the saving from delay, which is home loans owed times the difference between the average rate on new loans and on all loans, added up month by month; losses as a share of loans; and the rise in pay, built up from yearly changes in regular pay. Write-offs are for UK banks and building societies. The 1.4 million is from the Office for National Statistics, January 2023. Repossessions are the lenders' trade bodies' figures; the one for 2009 covers all mortgaged homes and the one for 2026 owner-occupiers only. The affordability test and the outlook to 2029 are from the Bank of England, and the agreement of June 2023 is the government's Mortgage Charter."
   },
   {
    "kind": "case",
    "id": "north-sea-oil",
    "tab": "uk-oilgas",
    "kicker": "UK · Oil and gas",
-   "title": "Britain won the lottery in the North Sea and spent it on the housekeeping",
-   "dek": "In 1974 Britain imported {v:OILBOUGHT@1974-01|num0} million tonnes of crude oil and produced less than half a million. Eleven years later it was producing {v:OILPUMPED@1985-01|num0} million and selling most of it. By 2025 it was down to {v:OILPUMPED@2025-01|num0} million and buying more than it sold. The money had come and gone as well, and there is a neighbour across the water who makes this hard to forget.",
+   "title": "Where Britain's North Sea money went, and what it would be worth if it had been saved",
+   "dek": "Norway saved its oil revenue and has a fund worth about $2.2 trillion. Britain spent its own and has none. The comparison is made whenever the North Sea is in the news. The tax records make it possible to do the sum properly: every pound the British government collected from oil and gas since 1968, in today's money, put into a fund and left there. The answer is large. It is also a good deal smaller than most people would guess.",
    "from": "1970-01",
    "to": "2025-12",
    "stats": [
     {
-     "value": "{v:OILPUMPED@1999-01|num0} million tonnes",
-     "label": "crude oil produced in 1999, the most in any year"
+     "value": "£484 billion",
+     "label": "all government revenue from UK oil and gas since 1968, in the money of 2025-26 (calculated)"
     },
     {
-     "value": "{v:OILPUMPED@2025-01|num0} million tonnes",
-     "label": "produced in 2025"
+     "value": "£1.3 trillion",
+     "label": "what it might be worth if saved and invested at 3% a year above inflation (calculated)"
     },
     {
-     "value": "{v:OILNET@1974-01|num0} to {v:OILNET@1984-01|num0} million tonnes",
-     "label": "exports less imports of crude, 1974 and 1984 (calculated)"
+     "value": "£18,000",
+     "label": "that fund for each person in the UK (calculated)"
     },
     {
-     "value": "{v:OILNET@2025-01|num0} million tonnes",
-     "label": "the same in 2025"
+     "value": "{v:OILPUMPED@1999-01|num0} to {v:OILPUMPED@2025-01|num0} million tonnes",
+     "label": "crude oil produced in the peak year, 1999, and in 2025"
     }
    ],
    "sections": [
     {
-     "title": "A bad time to need oil",
+     "title": "From nothing to more than enough",
      "body": [
-      "In the winter of 1973 the price of oil quadrupled and Britain, which had almost none, went on to a three-day week. The International Monetary Fund had to be called in three years later. By then there was oil on its way ashore. It had been found in 1969 and 1970 under some of the worst weather in Europe, and nobody had ever pumped any from water like it.",
-      "It took ten years and a great many lives. Output went from nothing worth counting in 1974 to {v:OILPUMPED@1980-01|num0} million tonnes in 1980. That year the country was nearly self-sufficient. The next it was selling more crude than it bought, for the first time ever."
+      "In 1974 Britain imported {v:OILBOUGHT@1974-01|num0} million tonnes of crude oil and produced less than half a million. Oil prices had just quadrupled. The first big fields had been found in 1969 and 1970, in deep and stormy water.",
+      "By 1980 output was {v:OILPUMPED@1980-01|num0} million tonnes, and in 1981 the country sold more crude than it bought for the first time. It was dangerous work. In July 1988 a fire on the Piper Alpha platform killed 167 men, and the safety rules were rewritten afterwards. Output recovered to a second and higher peak of {v:OILPUMPED@1999-01|num0} million tonnes in 1999."
      ],
      "chart": {
-      "title": "Up, down, up and down",
+      "title": "Two peaks",
       "from": "1970-01",
       "to": "2025-12",
       "series": [
@@ -2523,7 +2560,7 @@
         "label": "Peak"
        }
       ],
-      "caption": "Two humps. The dip between them follows a fire on a platform that killed 167 men, and the rebuilding for safety that it led to.",
+      "caption": "The two peaks are close in height. The money they brought in was not close at all, as the next section shows.",
       "link": [
        "#uk-oilgas",
        "UK oil and gas"
@@ -2531,19 +2568,73 @@
      }
     },
     {
-     "title": "What it did to the rest",
+     "title": "The money did not follow the oil",
      "body": [
-      "Oil makes a currency strong, and a strong currency makes everything else harder to sell. Between the middle of 1979 and the start of 1981 the pound went up by about 35% against other currencies, once inflation is allowed for. Interest rates went up too, for reasons of their own, and something like a fifth of the jobs in British factories went in a few years. Economists had a name for this, borrowed from what gas had done to the Dutch.",
-      "How much was the oil and how much was the policy has been argued over ever since. It is fair to say that they pulled the same way."
+      "It would be natural to expect the revenue to look like the chart above. It doesn't. In 1984-85 the government collected £12.0 billion from oil and gas, equal to £42 billion in today's money and about 3% of everything the country produced. In 1999-2000, with more oil coming ashore than ever, it collected £2.5 billion, or about £5 billion today (calculated).",
+      "Two things had changed. Oil was much cheaper, and tax rates had been cut, partly to keep companies investing. So half of all the revenue Britain has ever had from the North Sea, in today's money, came in the eleven years from 1979-80 to 1989-90 (calculated).",
+      "That matters for the argument about saving. A country doesn't choose once whether to save its oil money. It chooses in the few years when the money is there. For Britain those were years of deep recession and three million unemployed."
+     ],
+     "chart": {
+      "kind": "bars",
+      "title": "Government revenue from oil and gas in five years, £ billion",
+      "from": "1984-04",
+      "to": "2026-03",
+      "cats": [
+       "1984-85",
+       "1999-00",
+       "2008-09",
+       "2022-23",
+       "2025-26"
+      ],
+      "series": [
+       {
+        "name": "As collected",
+        "color": "var(--color-cool)",
+        "fmt": "num1",
+        "values": [
+         12.0,
+         2.5,
+         12.4,
+         9.0,
+         4.3
+        ]
+       },
+       {
+        "name": "In the money of 2025-26",
+        "color": "var(--color-accent)",
+        "fmt": "num1",
+        "values": [
+         41.6,
+         4.8,
+         19.0,
+         10.2,
+         4.3
+        ]
+       }
+      ],
+      "src": "HM Revenue and Customs, October 2026, turned into the money of 2025-26 with HM Treasury's GDP deflators (calculated)",
+      "caption": "The year with the most oil, 1999-2000, brought in about a ninth of what 1984-85 did after inflation. High prices in 2008 and 2022 brought some of it back.",
+      "link": [
+       "#uk-oilgas",
+       "UK oil and gas"
+      ]
+     }
+    },
+    {
+     "title": "What did it pay for?",
+     "body": [
+      "The money went into general spending with every other tax, so there is no list. Supporters of the governments of the day say that it allowed lower taxes and helped the country through a painful change of direction. Critics say that it paid for the cost of unemployment and hid how weak the rest of the economy was. Both are claims about what would have happened without it, and the accounts can't settle them.",
+      "There was a side effect. When a country sells a lot of oil its currency tends to rise, and that makes its other exports dearer. The pound rose sharply around 1980 and many factories closed. High interest rates were pushing the same way, and economists still disagree about how much of it was oil."
      ]
     },
     {
-     "title": "Where the money went",
+     "title": "The fund that never was",
      "body": [
-      "At the peak, in 1984-85, the Treasury collected about £12 billion from the North Sea, or some 3% of everything the country produced. There was talk of putting it aside. It went into the general pot instead, where it helped to pay for three million unemployed and for lower taxes, depending on whom you ask. In 2025-26 the North Sea brought in £4.3 billion, out of more than £1,200 billion.",
-      "Norway shares the same sea, has pumped a broadly similar amount of oil and gas, and has 5.6 million people. In 1990 it decided to save the government's share. The fund was worth about $2.3 trillion in the autumn of 2026, or some $400,000 for each Norwegian. Divided among 69 million Britons it would be a good deal less, but it would still be something."
+      "Now the sum. Take each year's revenue, turn it into the money of 2025-26, and add it up. It comes to £484 billion. Had all of it been invested and earned 3% a year above inflation, with nothing ever taken out, the fund would now hold about £1.3 trillion. At 5% it would hold £2.5 trillion (calculated).",
+      "Norway's fund held about $2.2 trillion at the end of 2025. So Britain's could have been of the same order. The difference is in how many people would share it. At 3% it is about £18,000 for each person in the UK. In Norway, with 5.6 million people, it is about $390,000. Most of that gap would exist even if Britain had saved every penny, because there are twelve Britons for every Norwegian.",
+      "And there is a cost that the sum leaves out. To save that money, governments would have had to raise other taxes, spend less or borrow more. Had they borrowed, Britain would now own a large fund and owe a larger debt. A fund makes a country richer only by as much as it earns above the interest on what was borrowed, or as much as people went without at the time."
      ],
-     "quote": "Norway put the money in the bank. Britain put it in the budget, which is also a place, but not one you can go back to.",
+     "quote": "A country doesn't choose once whether to save its oil money. It chooses in the few years when the money is there.",
      "chart": {
       "title": "Sold less bought",
       "from": "1970-01",
@@ -2553,7 +2644,7 @@
         "id": "OILNET",
         "name": "Crude oil exports less imports, million tonnes a year",
         "fmt": "num0",
-        "color": "var(--color-ok)"
+        "color": "var(--color-accent)"
        }
       ],
       "notes": [
@@ -2566,7 +2657,7 @@
         "label": "2005"
        }
       ],
-      "caption": "Above zero, Britain sold more crude than it bought. That lasted from 1981 to 2004, with a wobble in the early 1990s, and came back by a hair in 2020.",
+      "caption": "Above zero, Britain sold more crude than it bought. That lasted from 1981 to 2004, apart from two years in the early 1990s, and for a moment in 2020.",
       "link": [
        "#uk-oilgas",
        "UK oil and gas"
@@ -2574,38 +2665,38 @@
      }
     },
     {
-     "title": "In fairness",
+     "title": "What remains",
      "body": [
-      "It isn't quite the scandal that it looks. A fund doesn't make a country richer by itself. If Britain had saved the oil money and spent as much as it did, it would have had to borrow the difference, and would now have a large fund and a large debt to set against it. Saving means having less at the time. In 1981, with factories closing, few people were asking for that.",
-      "What can be said is that it was hardly ever put as a choice. The money went in with all the rest, so few people noticed that they were spending it. A family that inherits a house and sells it to pay the grocer has usually had a conversation about it first."
+      "More than four-fifths of all the oil produced up to 2025 was out of the ground by 2010 (calculated). Output is down by {pch:OILPUMPED@1999-01..2025-01|pct0a} since 1999. In 2025-26 oil and gas brought in £4.3 billion, less than half a per cent of all government revenue, even though taxes on profits were raised after 2022.",
+      "The argument now is about the fields that are left. Those who want to develop them say that Britain will use oil for decades, that buying it abroad saves no emissions, and that jobs in Aberdeen depend on it. Those who don't say that the oil is sold at the world price and will not make fuel cheaper, and that new fields don't fit with the country's climate targets. These are disagreements about jobs, energy and climate. They are no longer mainly about money, because the money is mostly gone."
      ]
     },
     {
-     "title": "The last of it",
+     "title": "The choice nobody was asked to make",
      "body": [
-      "Output has fallen by {pch:OILPUMPED@1999-01..2025-01|pct0a} since 1999. The big fields are nearly empty and what is left is small and costly. Taxes on it were raised to 78% of profits after 2022. The argument now is over a few last fields. The companies say that stopping them only means buying the oil from somebody else, and they have a point. Others say that a few more fields won't bring prices down, because the oil is sold at the world price, and they have a point as well.",
-      "Both sides are talking about a rounding error in the world's oil. The time for a big decision about the North Sea was 1980."
+      "Norway set up its fund in 1990 and made the first payment into it in 1996. The fund stood empty for its first six years, Norway had far fewer people to provide for, and its output went on rising after Britain's first boom was over. That does not make its decision less impressive. It does make it easier.",
+      "What strikes a reader of the British record is less the choice than the lack of one. Revenue from something that can be sold only once was entered in the accounts as if it were like income tax, which comes back every year. Any government with a windfall faces the same temptation, whether it comes from oil, from selling public companies or from a few very good years for tax. The figures look identical in the year they arrive. The difference shows only later, when one kind of money turns up again and the other doesn't."
      ]
     }
    ],
    "lessons": [
     {
      "title": "One boom can crowd out another",
-     "body": "Two economists worked out what happens when one export suddenly does very well. It pulls in workers and pushes up wages and the currency. The other exporters, who have done nothing wrong, shrink. They wrote it with British oil and Dutch gas in mind.",
+     "body": "Two economists worked out what happens when one export suddenly does very well. It pulls in workers, and the money it brings pushes up prices at home. The other exporters, whose own business has not changed, shrink. The name for this, Dutch disease, came from what gas had done to the Netherlands.",
      "cite": "Corden and Neary (1982), *Booming Sector and De-Industrialisation in a Small Open Economy*, Economic Journal."
     },
     {
      "title": "It need not",
-     "body": "Others followed American counties through fifty years of oil and gas booms. Wages went up, and manufacturing grew as well, because the drillers needed things made. Firms that sold to the wider world did shrink a little, but recovered. The disease seems to depend on the patient.",
+     "body": "Others followed American counties through oil and gas booms since the 1960s. Wages went up, and manufacturing as a whole grew too, partly because the drillers needed things made. Factories that sold to the wider world did shrink during the booms, but they did not become less productive.",
      "cite": "Allcott and Keniston (2018), *Dutch Disease or Agglomeration? The Local Economic Effects of Natural Resource Booms in Modern America*, Review of Economic Studies."
     },
     {
      "title": "A fund isn't always the answer",
-     "body": "Should a country that finds oil do as Norway did? If it is poor, the authors say, mostly not. It should use more of the money soon and put it into roads, schools and firms at home, where it earns more than foreign shares do. What it shouldn't do is fritter it.",
+     "body": "Should a country that finds oil do as Norway did? If it is poor and short of capital, the authors say, mostly not. More of the money should go to people alive now, and the savings into investment at home rather than into foreign assets. Britain in 1980 was not a poor country, so the argument applies to it only in part.",
      "cite": "van der Ploeg and Venables (2011), *Harnessing Windfall Revenues: Optimal Policies for Resource-Rich Developing Economies*, Economic Journal."
     }
    ],
-   "sources": "Oil produced, imported and exported: Digest of UK Energy Statistics, Department for Energy Security and Net Zero, by calendar year. The figures are for crude oil and the light liquids that come up with gas; refined fuel is not counted. Exports less imports is calculated here. Tax from the North Sea is from HM Revenue and Customs and, for the 1980s, published histories. The value of Norway's fund is its manager's figure for September 2026 as reported. The pound and factory jobs are from published histories."
+   "sources": "Oil produced, imported and exported: Digest of UK Energy Statistics, Department for Energy Security and Net Zero, by calendar year, for crude oil and the light liquids that come up with gas. Government revenue: HM Revenue and Customs, Government revenues from oil and gas production, October 2026, financial years from 1968-69, net of repayments. It is turned into the money of 2025-26 with HM Treasury's GDP deflators of October 2026. The fund is calculated here: each year's revenue in that money is added to the total, which then grows by the stated rate, with nothing withdrawn, and is divided by the population in the middle of 2025. The rate is an assumption; at 2% the fund would be £0.9 trillion and at 4% £1.8 trillion. The share of GDP in 1984-85 is from the Office for Budget Responsibility. The value of Norway's fund is for the end of 2025, as reported in the press."
   },
   {
    "kind": "case",
@@ -2779,8 +2870,8 @@
    "id": "selling-advice",
    "tab": "uk-external",
    "kicker": "UK · Balance of payments and trade",
-   "title": "Britain stopped making things for the world and started telling it what to do",
-   "dek": "In 2000 two-thirds of what Britain sold abroad could be dropped on your foot. In 2025 services were {v:SERVSHARE@2025-07|pct0} of its exports, and the largest part of them was advice. It is the second-largest seller of services in the world. This is a success, though hardly anybody in the country has noticed, and those who have are not sure whether to be proud.",
+   "title": "Britain now sells more services than goods abroad, and the City is not the main reason",
+   "dek": "In 2000 about a third of what Britain sold abroad was services. In 2025 it was {v:SERVSHARE@2025-07|pct0}. Most people would guess that banks did it. They were not even the largest part. The change was led by consultants, engineers, lawyers and accountants, and it went on after both the banking crisis and Brexit. It has been a real success. It has also not closed the gap that it is often said to close.",
    "from": "2000-01",
    "to": "2025-12",
    "stats": [
@@ -2789,27 +2880,27 @@
      "label": "services as a share of exports, 2000 and 2025 (calculated)"
     },
     {
-     "value": "£{v:SOLDSERV@2025-07|num0} billion",
-     "label": "services sold abroad in 2025"
-    },
-    {
-     "value": "£{v:SOLDGOODS@2025-07|num0} billion",
-     "label": "goods sold abroad in 2025"
+     "value": "+187% and +10%",
+     "label": "growth in exports of services and of goods since 2000, after inflation (calculated)"
     },
     {
      "value": "£{v:SOLDBIZ@2025-07|num0} billion",
-     "label": "business services sold abroad in 2025, against £{v:SOLDBIZ@2000-07|num0} billion in 2000"
+     "label": "business services sold abroad in 2025, against £{v:SOLDFIN@2025-07|num0} billion of financial services"
+    },
+    {
+     "value": "82p",
+     "label": "of every £1 of the goods deficit covered by the surplus in services in 2025, against 66p in 2000 (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "What is in the box",
+     "title": "What counts as an export",
      "body": [
-      "An export used to be a thing in a crate. When a law firm in London sends its opinion to a client in Houston it is an export as well, and so is a night in a hotel in Edinburgh, if the guest is Japanese. So is a university place, a reinsurance policy, the design of an airport and the rights to a football match.",
-      "In 2000 Britain sold £{v:SOLDSERV@2000-07|num0} billion of this and £{v:SOLDGOODS@2000-07|num0} billion of goods. In 2023 services passed goods for the first time in these figures. By 2025 they were £{v:SOLDSERV@2025-07|num0} billion against £{v:SOLDGOODS@2025-07|num0} billion."
+      "When a law firm in London writes an opinion for a client in Houston, that is an export. So is a night in an Edinburgh hotel paid for by a visitor from Japan, a university place taken by a student from India, a reinsurance policy, the design of an airport, or the rights to show a football match.",
+      "In 2000 Britain sold £{v:SOLDSERV@2000-07|num0} billion of this and £{v:SOLDGOODS@2000-07|num0} billion of goods. In 2025 it was £{v:SOLDSERV@2025-07|num0} billion of services and £{v:SOLDGOODS@2025-07|num0} billion of goods. Much of that is inflation. Take it off, using consumer prices as a rough guide, and services have nearly tripled while goods are up by about 10% in twenty-five years (calculated)."
      ],
      "chart": {
-      "title": "Things and advice",
+      "title": "Services pass goods",
       "from": "2000-01",
       "to": "2025-12",
       "series": [
@@ -2836,7 +2927,7 @@
         "label": "Pandemic"
        }
       ],
-      "caption": "The lines cross in 2023. They are in the money of the time, so part of the rise is inflation.",
+      "caption": "The lines cross in 2023. That happens because services keep climbing and also because goods fall back after 2022. Both are in the money of the time.",
       "link": [
        "#uk-external",
        "UK: balance of payments"
@@ -2844,10 +2935,11 @@
      }
     },
     {
-     "title": "It isn't the bankers",
+     "title": "It was not mainly the banks",
      "body": [
-      "Everybody assumes that this is the City. For a moment it was. Between 2000 and 2007 sales of financial services nearly tripled, to £{v:SOLDFIN@2007-07|num0} billion, and passed every other kind. Then came the crash, and in the eight years to 2015 they grew by £{d:SOLDFIN@2007-07..2015-07|num0} billion.",
-      "What won was a category with the dullest name in economics. Business services covers consultants, lawyers, accountants, engineers, architects, advertising people and whatever head offices charge one another. It went from £{v:SOLDBIZ@2000-07|num0} billion in 2000 to £{v:SOLDBIZ@2025-07|num0} billion in 2025. A country that is said to have forgotten how to manage anything makes its living by telling others how."
+      "For a while it was. Sales of financial services nearly tripled between 2000 and 2007 and became the largest kind. In the eight years after that they grew by £{d:SOLDFIN@2007-07..2015-07|num0} billion in all.",
+      "Business services went on growing. The name covers consultants, lawyers, accountants, engineers, architects, researchers, advertising firms and the work that a head office does for its branches abroad. Sales went from £{v:SOLDBIZ@2000-07|num0} billion to £{v:SOLDBIZ@2025-07|num0} billion. Of all the growth in services since 2000, they account for 35% and finance for 19% (calculated).",
+      "So a country often described as living off the City has in fact been relying more and more on a wide range of professional work, much of it done by firms few people have heard of."
      ],
      "chart": {
       "title": "Four kinds of service",
@@ -2883,9 +2975,13 @@
        {
         "at": "2008-09",
         "label": "Lehman"
+       },
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
        }
       ],
-      "caption": "Finance noses ahead in 2007 and has fallen behind by 2010. In the pandemic it was the visitors who stopped coming. The consultants did it by video.",
+      "caption": "Finance edges ahead in 2007 and is behind again by 2010. In the pandemic visitors stop coming, while business services dip only slightly.",
       "link": [
        "#uk-external",
        "UK: balance of payments"
@@ -2893,25 +2989,63 @@
      }
     },
     {
-     "title": "Why here",
+     "title": "Why Britain?",
      "body": [
-      "Some of it is luck. The world does business in English, and a working day in London overlaps with one in Asia and one in America. A great many contracts between people who have never been to England are written under English law, because both sides expect to get a boring judge.",
-      "Some of it is failure. When factories closed, bright people went into offices, and a pound pushed up by the City did the factories no good. Goods exports in 2025 were {pch:SOLDGOODS@2000-07..2025-07|pct0} higher than in 2000, and most of that, or all of it, was inflation."
-     ],
-     "quote": "Other countries have an export surplus in cars. Britain has one in meetings."
-    },
-    {
-     "title": "Brexit, again",
-     "body": [
-      "Leaving the European Union was supposed to be bad for goods and worse for services, since a lawyer's licence stops at the border and a cheese at least only has to queue. And yet services went on growing. Ministers have pointed this out.",
-      "The answer depends on what you compare it with. Services were growing everywhere. Economists at the London School of Economics who looked trade by trade think that sales to the EU of the services that met new barriers are 16% lower than they would have been, and Britain's sales of services as a whole 4% to 5% lower. More than a quarter now go to the United States, which is one customer, and has lately been moody."
+      "Some advantages were inherited. The world does business in English. A working day in London overlaps with Asia in the morning and America in the afternoon. English law is used in many contracts between companies from other countries, because both sides trust the courts to be predictable.",
+      "Others were built, in universities and in firms that learned to sell abroad. There may also be a less comfortable link. If a country is very good at one thing, its currency and its most skilled people are drawn towards it, and other exporters find life harder. The weakness of goods and the strength of services may be partly the same story. That is an argument and not something these figures can prove."
      ]
     },
     {
-     "title": "The catch",
+     "title": "Did leaving the EU matter?",
      "body": [
-      "In 2025 the surplus in services was £{v:SERVLEFT@2025-07|num0} billion. It doesn't cover the gap in goods, which was larger, so the country still lives a little beyond its means. But without it the arithmetic would be impossible.",
-      "The other catch is where it happens. A car plant can be in Sunderland. Advice is mostly given in London and the towns around it, by people with degrees, to other people with degrees. Then there is the newest worry. A good deal of what Britain sells is documents, and there are now machines that write documents. They are not very good yet at the lunch."
+      "After Britain left the single market, many expected services to suffer, since a professional licence often stops at the border. Yet sales grew faster after 2016 than in the eight years from 2007, even after inflation. Supporters of leaving point to that.",
+      "Economists at the London School of Economics ask a different question: compared with what? Trade in services was growing across the world. Comparing like with like, they estimate that British sales to the EU of the services that met new barriers are 16% lower than they would have been, and sales of all services 4% to 5% lower. Five per cent of the total for 2025 would be about £25 billion a year (calculated).",
+      "Both statements can be right at once. Something can grow quickly and still be smaller than it might have been. The estimate depends on how well other countries stand in for a Britain that stayed, which is a judgement, though a careful one."
+     ]
+    },
+    {
+     "title": "The gap it doesn't close",
+     "body": [
+      "In 2025 Britain sold £{v:SERVLEFT@2025-07|num0} billion more services than it bought. It is often said that this pays for the goods the country imports. It pays for most of them, and more than it used to. In 2000 the surplus in services covered 66p of every £1 of the deficit in goods, and in 2025 it covered 82p.",
+      "But the deficit in goods grew too, from £40 billion to £234 billion. So although a larger share is covered, the part left over has gone from about £14 billion to about £42 billion (calculated). After inflation it has gone up by more than half. Success in one column has been matched, and slightly more, by the growth of the other."
+     ],
+     "quote": "Something can grow quickly and still be smaller than it might have been.",
+     "chart": {
+      "title": "The surplus in services",
+      "from": "2000-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "SERVLEFT",
+        "name": "Services sold abroad less those bought, £ billion a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "BOUGHTSERV",
+        "name": "Services bought from abroad",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2020-03",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "The surplus rises through the pandemic because Britons stopped travelling and bought fewer services abroad. Purchases have since climbed to a new high, and so has the surplus.",
+      "link": [
+       "#uk-external",
+       "UK: balance of payments"
+      ]
+     }
+    },
+    {
+     "title": "Where the work is",
+     "body": [
+      "There is one more difference between a car and an opinion. The car plant can be in Sunderland. Professional services gather where clients and colleagues are. In 2023 London alone sold £213 billion of services abroad, more than two-fifths of the national total. The gains from this trade have been large and they have been concentrated, in one city and among people with degrees.",
+      "Those people are now watching the software that writes documents. Much of what Britain sells is text, analysis and judgement, and the first two have become cheap. That could shrink the market or widen it, since a cheaper service often finds more buyers. When machines took over spinning, the price of cloth fell and Lancashire sold more of it than ever, for about a century. Nobody at the start could have said whether that would happen, or how long it would last."
      ]
     }
    ],
@@ -2923,24 +3057,24 @@
     },
     {
      "title": "A few firms do most of it",
-     "body": "Only a small part of British firms sell any service abroad, and those that do are larger and more productive than the rest. In this, two economists found, selling advice turns out to be much like selling machine tools.",
+     "body": "Only a small part of British firms sell any service abroad, and those that do differ from the rest in size and productivity. The authors conclude that the theories built to explain which firms sell goods abroad are a good starting point for services too.",
      "cite": "Breinlich and Criscuolo (2011), *International Trade in Services: A Portrait of Importers and Exporters*, Journal of International Economics."
     },
     {
-     "title": "With goods it was the small ones who gave up",
-     "body": "The same border had a different effect on goods. British exports fell by about 6% in the short run. The large firms filled in the forms and carried on. The fall came from the small ones.",
+     "title": "With goods, large firms coped better",
+     "body": "The same border had a different effect on goods. The authors estimate that leaving the single market and customs union cut British goods exports to the world by about 6% in the first two years. Many firms stopped selling to the EU altogether. Large firms were less affected.",
      "cite": "Freeman, Garofalo, Longoni, Manova, Mari, Prayer and Sampson (2024), *Deep Integration and Trade: UK Firms in the Wake of Brexit*, CEP Discussion Paper 2066."
     }
    ],
-   "sources": "Office for National Statistics, balance of payments, in the money of the time. Yearly figures add up four quarters and are calculated here. Goods exports jump about because of gold passing through London. Britain's place in the world and the American share are from the government's trade statistics."
+   "sources": "Office for National Statistics, balance of payments, in the money of the time. Yearly figures add up four quarters. Calculated here: shares of exports; growth after inflation, which uses the consumer prices index because it is simple, although export prices moved differently; each kind's share of the growth in services from 2000 to 2025; and the share of the goods deficit covered by services, from the same accounts. Goods exports are affected by gold passing through London. London's sales are from the Office for National Statistics' figures for nations, regions and cities in 2023, set against the national total for that year. The estimates of the effect of Brexit are from the first paper below."
   },
   {
    "kind": "case",
    "id": "emergency-rate-2009",
    "tab": "uk-rates",
    "kicker": "UK · Interest rates",
-   "title": "The Bank of England cut rates for an emergency and forgot to put them back",
-   "dek": "In March 2009 the Bank of England lowered its interest rate to 0.5%, the lowest since it was founded in 1694. It was an emergency, and nobody thought it would last. The next time the rate was above 0.5% was in August 2018. By then there were people paying mortgages who had been at school when it started.",
+   "title": "Nine years at half a per cent: who gained, who paid, and why it lasted so long",
+   "dek": "In March 2009 the Bank of England cut its interest rate to 0.5%, the lowest since it was founded in 1694. It was meant for an emergency. The next time the rate was above 0.5% was in August 2018. People with mortgages were better off by tens of billions of pounds a year, and people with savings were worse off. Was the emergency allowed to go on too long, or was it never quite over?",
    "from": "2007-01",
    "to": "2021-12",
    "stats": [
@@ -2949,27 +3083,27 @@
      "label": "Bank Rate, September 2008 and April 2009"
     },
     {
-     "value": "{max:CPIY@2009-03..2018-07|pct1}",
-     "label": "highest inflation while it was no more than 0.5%, in {maxd:CPIY@2009-03..2018-07}"
+     "value": "£33 billion",
+     "label": "a year: what mortgage borrowers were spared, on average, March 2009 to July 2018 (calculated)"
     },
     {
-     "value": "{v:MORTALL@2008-09|pct1} to {v:MORTALL@2018-07|pct1}",
-     "label": "average rate on all mortgages, September 2008 and July 2018"
+     "value": "£13 billion",
+     "label": "a year: what easy-access savers went without over the same time (calculated)"
     },
     {
-     "value": "{v:SIGHTRATE@2008-09|pct1} to {v:SIGHTRATE@2018-07|pct1}",
-     "label": "interest on instant-access savings, the same months"
+     "value": "£87",
+     "label": "what £100 left in an instant-access account in March 2009 would buy in July 2018, interest included (calculated)"
     }
    ],
    "sections": [
     {
      "title": "Six cuts in six months",
      "body": [
-      "In more than three hundred years Bank Rate had never been below 2%. It was 2% through most of the 1930s and nearly the whole of the Second World War. This was felt to be the bottom.",
-      "Then Lehman Brothers went bankrupt. Between October 2008 and March 2009 the rate was cut six times, from 5% to 0.5%. On the day of the last cut the Bank also announced that it would create money and buy bonds with it. It said that this was unusual."
+      "In more than three hundred years Bank Rate had never been below 2%. It stayed at 2% for most of the 1930s and nearly all of the Second World War.",
+      "Then came the banking crisis. Between October 2008 and March 2009 the rate was cut six times, from 5% to 0.5%. On the day of the last cut the Bank said that it would also create money to buy bonds. The aim was to stop a deep recession from turning into something worse, by making it cheaper to borrow and less attractive to hold on to cash."
      ],
      "chart": {
-      "title": "The emergency",
+      "title": "Bank Rate and what borrowers paid",
       "from": "2007-01",
       "to": "2021-12",
       "series": [
@@ -3000,62 +3134,57 @@
         "label": "0.1%"
        }
       ],
-      "caption": "The long flat part is the emergency. After ten years of recovery the blue line has got to 0.75%, and then there is another emergency.",
+      "caption": "Bank Rate falls by 4.5 points in six months. The mortgage rate falls by half as much at first, and then goes on drifting down for ten years while Bank Rate hardly moves.",
       "link": [
        "#uk-rates?s=history",
-       "UK rates: Bank Rate"
+       "UK rates: policy, spreads and credit"
       ]
      }
     },
     {
-     "title": "Always next year",
+     "title": "The transfer",
      "body": [
-      "At first everybody expected it to be over soon. Investors bet on a rise in 2010, and then on one in 2011. In 2011 there was even a reason. Inflation reached {max:CPIY@2011-01..2011-12|pct1}, against a target of 2%, and three of the Bank's nine rate-setters voted for a rise. The other six thought that it would pass. It did pass.",
-      "By 2015 inflation was nothing at all, so there was no reason to do anything then either. This is the trouble with a rate that is meant to be temporary. There is always something wrong with this year."
-     ]
-    },
-    {
-     "title": "A promise with a number in it",
-     "body": [
-      "In August 2013 a new governor, Mark Carney, tried to be helpful. The Bank promised not to think about raising the rate until unemployment had come down to 7%. It was {v:UNRATE@2013-08|pct1}, and the Bank reckoned that this would take about three years.",
-      "It took five months. In January 2014 unemployment was {v:UNRATE@2014-01|pct1}. The Bank explained that 7% had never been a trigger, and that the thing to look at was now a number of other things. That June Carney hinted that rates might go up sooner than people thought, and then seemed to take it back. An MP, Pat McFadden, told him that he was behaving like an unreliable boyfriend, one day hot and one day cold. The next change, two years later, was a cut."
+      "A lower rate moves money from people who lend to people who borrow. How much? Take the average rate on mortgages in September 2008, {v:MORTALL@2008-09|pct1}, and suppose that it had never fallen. Between March 2009 and July 2018 borrowers would have paid £313 billion more than they did, or £33 billion a year (calculated).",
+      "Do the same for easy-access savings, which paid {v:SIGHTRATE@2008-09|pct1} before the cuts. Savers would have received £119 billion more, or £13 billion a year. Fixed-term savings would add to that. So the two sides are not equal, and as far as these accounts go, households as a whole came out ahead.",
+      "But they are not the same households. Borrowers are often in the middle of their working lives, and people with large savings are more often older. For somebody who had put money aside for retirement, it was no comfort that a younger family had gained more than they had lost."
      ],
-     "quote": "The Bank had promised to wait for three years. It was then embarrassed to be kept waiting for only five months.",
      "chart": {
-      "title": "Seven per cent",
-      "from": "2012-01",
-      "to": "2016-12",
+      "title": "The interest bill on mortgages",
+      "from": "2006-01",
+      "to": "2019-12",
       "series": [
        {
-        "id": "UNRATE",
-        "name": "Unemployment rate",
-        "fmt": "pct1",
+        "id": "MORTBILL",
+        "name": "Interest on all home loans, £ billion a year",
+        "fmt": "num0",
         "color": "var(--color-accent)"
        }
       ],
       "notes": [
        {
-        "at": "2013-08",
-        "label": "The promise"
+        "at": "2008-10",
+        "label": "First cut"
        },
        {
-        "at": "2014-01",
-        "label": "Below 7%"
+        "at": "2009-03",
+        "label": "0.5%"
        }
       ],
-      "caption": "It had been stuck at about 8% for years. It started to fall almost as soon as the Bank had said that it wouldn't.",
+      "caption": "Two-fifths of the bill disappears in about a year. It then stays near £40 billion, even as the amount owed grows, because the average rate keeps falling.",
       "link": [
-       "#uk-economy?s=labour",
-       "UK economy: jobs"
+       "#uk-banking?s=rates",
+       "UK banking: what banks charge and pay"
       ]
      }
     },
     {
-     "title": "Who it was good for",
+     "title": "What the saver lost",
      "body": [
-      "It was good for people with debts. Many of those whose mortgages followed Bank Rate had their interest cut by most of what they had been paying, which must have been like finding a second salary in a coat. Unemployment went no higher than {max:UNRATE@2009-03..2018-07|pct1}. In the recession of the early 1980s it had gone to nearly 12%.",
-      "It was bad for people with savings, and they wrote letters. In July 2018 an instant-access account paid {v:SIGHTRATE@2018-07|pct1} while prices were rising by {v:CPIY@2018-07|pct1}. On the other hand low rates pushed up the price of houses, and the people who wrote the letters mostly owned one."
+      "The interest forgone is only part of it. Prices went on rising. In {maxd:CPIY@2009-03..2018-07} inflation reached {max:CPIY@2009-03..2018-07|pct1}, while instant-access savings paid {v:SIGHTRATE@2011-09|pct1}.",
+      "Someone who put £100 into such an account in March 2009, and left the interest in, had £107 in July 2018. Prices had gone up by 23%. The money would buy what £87 had bought at the start. In the eight and a half years before the crisis the same account had gained about 5% on prices (calculated).",
+      "Many savers owned a home as well, and low rates helped to raise its value. The Bank's own economists found that the gains in pounds went mostly to those who already had the most, although as a percentage they were similar across the board. That helped people who owned things. Someone with only a savings account got the cost without the benefit."
      ],
+     "quote": "Someone with only a savings account got the cost without the benefit.",
      "chart": {
       "title": "What the saver got",
       "from": "2007-01",
@@ -3080,7 +3209,7 @@
         "label": "0.5%"
        }
       ],
-      "caption": "Wherever red is above green, money in the bank was shrinking. It is above for most of the ten years. The saver only came out ahead around 2015, when prices stopped rising.",
+      "caption": "Where the red line is above the green one, money in the account was losing value. That is so for 92 of the 113 months from March 2009 to July 2018. The main exception is around 2015, when prices stopped rising.",
       "link": [
        "#uk-banking?s=rates",
        "UK banking: what banks charge and pay"
@@ -3088,10 +3217,54 @@
      }
     },
     {
-     "title": "The second emergency",
+     "title": "Why didn't it go back up?",
      "body": [
-      "In August 2018 the rate went to 0.75%. In March 2020 it was cut twice in eight days, to 0.1%. This is the case for having put it up sooner. A central bank likes to have something to cut, and there wasn't much.",
-      "Then inflation came back, and between December 2021 and August 2023 the rate went from 0.1% to 5.25%. In December 2026 it is {v:BANKRATE@2026-12|pct2}. Anybody who took out a first mortgage in the 2010s thinks that this is terribly high. In 2000, when it was {v:BANKRATE@2000-07|pct2}, it would have been thought terribly low."
+      "There was a moment when it nearly did. In March 2011, with inflation far above the 2% target, three of the nine members of the rate-setting committee voted for a rise. The other six thought that the jump in prices would pass. It did, though it took more than a year.",
+      "In August 2013 the Bank tried to make its plans clearer. It said that it did not intend to raise the rate until unemployment had come down to 7%, from {v:UNRATE@2013-08|pct1}, and it judged that there was about an even chance of that happening within three years. It happened in five months. By the end of 2015 unemployment was {v:UNRATE@2015-12|pct1}, and the rate was still 0.5%.",
+      "It would be easy to call that a broken promise. The Bank had said that 7% was a point at which to think again, not a trigger. What it found was that so many people could be in work without wages speeding up, and that inflation had fallen to zero. The old link between low unemployment and rising prices had become too weak to act on."
+     ],
+     "chart": {
+      "title": "Seven per cent",
+      "from": "2012-01",
+      "to": "2016-12",
+      "series": [
+       {
+        "id": "UNRATE",
+        "name": "Unemployment rate",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2013-08",
+        "label": "The guidance"
+       },
+       {
+        "at": "2014-01",
+        "label": "Below 7%"
+       }
+      ],
+      "caption": "It had been close to 8% for years. It crosses 7% within five months of the guidance and keeps falling for three more years.",
+      "link": [
+       "#uk-economy?s=labour",
+       "UK economy: jobs"
+      ]
+     }
+    },
+    {
+     "title": "Was it a mistake?",
+     "body": [
+      "Critics say yes. Rates so low for so long pushed up the price of homes, kept weak firms alive, hurt savers, and left little to cut when the next emergency came. In March 2020 the Bank could go only from 0.75% to 0.1%. In their view, small rises in 2014 or 2015 would have done little harm.",
+      "Defenders answer that interest rates were very low in America, the euro area and Japan too, for reasons that no central bank controls: older populations that save more, and companies that invest less. On this view the Bank was following the economy down and not holding it there. The euro area did raise its rate in 2011, and reversed the rise within months. And unemployment in Britain, which had gone to nearly 12% in the 1980s, peaked at {max:UNRATE@2009-03..2018-07|pct1}.",
+      "The evidence that would settle it is what the economy would have done with a higher rate, and there is no such economy to look at."
+     ]
+    },
+    {
+     "title": "How an exception becomes normal",
+     "body": [
+      "By December 2026 the rate was {v:BANKRATE@2026-12|pct2}. To anyone who took out a first mortgage in the 2010s that seems high. In 2000 it was {v:BANKRATE@2000-07|pct2}, and hardly anyone thought it remarkable.",
+      "Nine years is long enough for a generation to buy homes, plan pensions and price companies on the idea that money costs almost nothing. Each of those decisions was sensible on the day. Together they made a return to 4% feel like a shock, although by the standards of three centuries 4% is ordinary. A temporary measure is easiest to end before people have arranged their lives around it, and that is usually the time when ending it looks least urgent."
      ]
     }
    ],
@@ -3102,17 +3275,17 @@
      "cite": "Cloyne, Ferreira and Surico (2020), *Monetary Policy when Households have Debt: New Evidence on the Transmission Mechanism*, Review of Economic Studies."
     },
     {
-     "title": "The rich got more pounds, though not a bigger share",
-     "body": "Bank of England economists worked out who had gained from the low rates and the bond-buying up to 2014. In pounds the gains went mostly to people who had a lot already. In percentages they were much alike, and inequality hardly changed. The Bank was in this case marking its own work.",
+     "title": "Gains in pounds went to those who had more",
+     "body": "Bank of England economists worked out who had gained from low rates and bond-buying up to 2014. Measured in the usual way, inequality of income and wealth hardly changed. In pounds, the effect differed a good deal from one household to another, because they had started from very different positions. The authors worked for the institution they were assessing.",
      "cite": "Bunn, Pugh and Yeates (2018), *The Distributional Impact of Monetary Policy Easing in the UK between 2008 and 2014*, Bank of England Staff Working Paper 720."
     },
     {
      "title": "Promises are weaker than the model says",
-     "body": "In the usual models of the economy a promise to keep rates low for years has an enormous effect. In life it has a modest one. The authors studied America's central bank and put it down partly to people not living, or not planning, for ever.",
+     "body": "In the usual models of the economy a promise to keep rates low for years has an enormous effect. In life it has a much smaller one. The authors studied America's central bank, and suggest that part of the reason is that in reality people do not plan for ever.",
      "cite": "Del Negro, Giannoni and Patterson (2023), *The Forward Guidance Puzzle*, Journal of Political Economy Macroeconomics."
     }
    ],
-   "sources": "Bank Rate, mortgage and savings rates: Bank of England, monthly averages. Inflation and unemployment: Office for National Statistics, as revised since. Unemployment is a three-month average. The votes, promises and remarks are from the Bank's minutes and press reports of the time."
+   "sources": "Bank Rate, mortgage and savings rates and balances: Bank of England, monthly averages. Inflation and unemployment: Office for National Statistics, as revised since; unemployment is a three-month average. Calculated here, for each month from March 2009 to July 2018: home loans owed times the fall in the average mortgage rate since September 2008; and household easy-access balances times the fall in the rate they were paid. The sums hold everything else still, and leave out fixed-term savings, tax-free accounts and accounts that pay nothing. The £100 grows at the instant-access rate of each month and is compared with consumer prices. The votes of March 2011 and the guidance of August 2013 are from the Bank's minutes and Inflation Report."
   },
   {
    "kind": "case",
@@ -3325,14 +3498,14 @@
    "id": "northern-rock-2007",
    "tab": "uk-liquidity",
    "kicker": "UK · Liquidity",
-   "title": "The people queuing outside Northern Rock were the last to hear about it",
-   "dek": "On 14 September 2007 there were queues in British streets of people who wanted their money out of a bank. It hadn't happened since 1866. The papers called it a panic, and it was photographed all over the world. The real run had taken place a month before, by computer, and nobody had taken a picture of it.",
+   "title": "The run on Northern Rock began a month before the queues",
+   "dek": "On 14 September 2007 people queued in British streets to take their money out of a bank. It is remembered as a panic by savers. The evidence suggests something else. Professional lenders had already stopped lending to the bank five weeks before, out of public view, and by the time the queues formed the people in them were making a reasonable decision. What followed for the country's housing market happened mostly before the crisis that gets the blame.",
    "from": "2004-01",
    "to": "2012-12",
    "stats": [
     {
      "value": "£{v:RES07_D@2007-09-12|num0} to £{v:RES07_D@2007-09-19|num0} billion",
-     "label": "what all the banks kept at the Bank of England, the Wednesdays before and after"
+     "label": "what all the banks kept at the Bank of England, the Wednesdays before and after the queues"
     },
     {
      "value": "{v:APPROVALS@2007-08|num0}",
@@ -3343,27 +3516,27 @@
      "label": "the lowest month after it, {mind:APPROVALS@2008-01..2009-12}"
     },
     {
-     "value": "{max:M4Y@2004-01..2009-12|pct0} to {min:M4Y@2010-01..2013-12|pct0}",
-     "label": "growth of money in the economy, highest and lowest in the years around it"
+     "value": "92%",
+     "label": "share of that fall that came before Lehman Brothers failed (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "A clever idea in Newcastle",
+     "title": "A bank that depended on strangers",
      "body": [
-      "Northern Rock had been a building society. It took in savings from people in the north-east of England and lent them out again to other people in the north-east of England. Then it became a bank, and somebody noticed how slow this was.",
-      "It is much quicker to borrow from other banks and investors for a few months, lend it as mortgages for twenty-five years, bundle up the mortgages, sell them, and start again. By the summer of 2007 savers provided less than a quarter of the money. In the first half of that year Northern Rock made nearly a fifth of all new mortgage lending in Britain. One of its loans was for up to 125% of the value of the house. It was admired."
+      "Northern Rock had been a building society in the north-east of England. It took in savings and lent them out as mortgages. After it became a bank in 1997 it found a faster way to grow. It borrowed from other banks and investors, lent the money as mortgages, sold bundles of the mortgages on, and began again.",
+      "By the summer of 2007 savers supplied only about 23% of its money. The rest came from people who had no branch, no passbook and no loyalty, and most of whom had to be asked again every few weeks or months. The loans it made were mostly sound. The weakness was in how they were paid for."
      ]
     },
     {
      "title": "9 August",
      "body": [
-      "The loans were mostly sound, and there was hardly an American mortgage in the place. But on 9 August 2007 a French bank announced that it couldn't put a value on some funds that held American mortgages. Everybody who lent money for a few months looked at everybody who borrowed it, and stopped.",
-      "Nobody had anything against Northern Rock in particular. It just needed to borrow every few weeks and there was no one to borrow from. That was the run. The people who ran wore suits and sat down to do it.",
-      "In normal times there was not much slack to help. The whole banking system kept £{v:RES07_D@2007-09-12|num0} billion at the Bank of England. The governor, Mervyn King, wrote to parliament on 12 September that rescuing banks which had been careless would only encourage the others. He was quite right, and it lasted for about a day and a half."
+      "On 9 August 2007 a French bank said that it could no longer put a value on some funds that held American mortgages. Lenders everywhere asked themselves who else might have such problems, and since they couldn't tell, many stopped lending for more than a few days.",
+      "Northern Rock held few American mortgages. It simply needed to borrow all the time, and now there was no one to borrow from. That was the run. It was done by institutions, by not renewing loans, and no one could photograph it.",
+      "There was little slack to absorb it. All the banks together kept £{v:RES07_D@2007-09-12|num0} billion at the Bank of England. Each had counted on borrowing from the others if it ran short, which works for one bank at a time."
      ],
      "chart": {
-      "title": "Money in the bank's bank",
+      "title": "Money in the banks' own bank",
       "from": "2007-07-11",
       "to": "2008-12-31",
       "series": [
@@ -3371,7 +3544,7 @@
         "id": "RES07_D",
         "name": "Reserves at the Bank of England, £ billion",
         "fmt": "num0",
-        "color": "var(--color-cool)"
+        "color": "var(--color-accent)"
        }
       ],
       "notes": [
@@ -3388,7 +3561,7 @@
         "label": "Lehman"
        }
       ],
-      "caption": "After the queues it steps up by half in a week, and only part of that goes back. After Lehman it goes up again and stays there. Today it is more than ten times the top of this chart.",
+      "caption": "In the week of the queues reserves jump by nearly half, as banks hold on to cash. Most of that is gone by October. After Lehman Brothers fails the line rises again, and does not come back to where it was.",
       "link": [
        "#uk-liquidity",
        "UK liquidity"
@@ -3396,18 +3569,19 @@
      }
     },
     {
-     "title": "The queue",
+     "title": "Were the savers foolish?",
      "body": [
-      "On the evening of the 13th the BBC reported that Northern Rock had asked the Bank of England for help. The Bank confirmed it the next morning, and added that the bank was solvent. It is a word that people look up.",
-      "The queues have been laughed at, but the people in them could do sums. Deposits were insured in full only up to £2,000. After that it was 90%, and above £35,000 nothing. The website had seized up and the branches were small. If there is a chance of losing a tenth of your savings and it costs a morning to avoid it, then you take a folding chair. About £4.6 billion went in a few days. On Monday the 17th the chancellor, Alistair Darling, promised that everybody would be paid in full, and they went home."
+      "On the evening of 13 September the BBC reported that Northern Rock had asked the Bank of England for help. The Bank confirmed it the next morning and said that it believed the bank to be solvent.",
+      "Put yourself in the queue with £35,000, a lifetime's savings for many. Deposit insurance at the time covered the first £2,000 in full and 90% of the next £33,000. If the bank failed and nothing more was recovered, £3,300 would be gone. Suppose that a morning in a queue costs you £100 of trouble. Then it pays to go if you think there is even a 3% chance of that (calculated). Nobody outside could be sure that the chance was lower.",
+      "The authorities had reasons of their own for not promising more at once. The governor had written to parliament the day before the news that rescuing banks from their mistakes encourages more mistakes. That is a real danger, and it was a principle that Britain had followed for a long time. It is a hard one to hold to while people are queuing. Just over £4.6 billion was withdrawn in a few days. On Monday 17 September the chancellor said that the government would guarantee the deposits, and the queues went away."
      ],
-     "quote": "It is only silly to join a run on a bank if nobody else does."
+     "quote": "By the time the queues formed, the people in them were making a reasonable decision."
     },
     {
-     "title": "What it stopped",
+     "title": "What it did to lending",
      "body": [
-      "The bank that had been making nearly a fifth of the new loans had stopped, and the others were frightened. In August 2007 lenders approved {v:APPROVALS@2007-08|num0} mortgages for buying a home. A year later it was {v:APPROVALS@2008-08|num0}. Northern Rock was nationalised in February 2008, and in the autumn much larger banks followed it.",
-      "The supply of money went on growing for a while, partly because financial firms were doing a lot of business with one another. Then it stopped, and from late 2010 it shrank. In 2012 there was at one point {min:M4Y@2012-01..2012-12|pct0a} less of it than a year before, although the Bank of England had been creating it as fast as it decently could."
+      "Most accounts of the British crisis start with Lehman Brothers in September 2008. The mortgage figures don't. In August 2007 lenders approved {v:APPROVALS@2007-08|num0} loans for buying a home. A year later it was {v:APPROVALS@2008-08|num0}, and the lowest month, {mind:APPROVALS@2008-01..2009-12}, had {min:APPROVALS@2008-01..2009-12|num0}. So 92% of the fall came before Lehman failed (calculated).",
+      "It is the same mechanism as Northern Rock's, on a larger scale. Several big lenders had paid for part of their mortgages with money from investors. When that stopped, they could lend only what savers brought in. Other things were pushing the same way, including high prices and worried buyers, and these figures can't separate them. What they do show is the order of events. The credit had already gone a year before the collapse that is said to have taken it."
      ],
      "chart": {
       "title": "Mortgages approved",
@@ -3418,6 +3592,48 @@
         "id": "APPROVALS",
         "name": "For buying a home, a month",
         "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2007-09",
+        "label": "Queues"
+       },
+       {
+        "at": "2008-09",
+        "label": "Lehman"
+       }
+      ],
+      "caption": "The steep part of the fall lies between the two lines, not after the second. At the end of 2012 approvals were still at less than half of their level in 2006.",
+      "link": [
+       "#uk-banking?s=lending",
+       "UK banking: lending"
+      ]
+     }
+    },
+    {
+     "title": "What it cost, and what was kept",
+     "body": [
+      "The government took the bank over in February 2008. In 2012 the National Audit Office estimated that the rescue would cost taxpayers about £2 billion, once the time that their money was tied up was counted. The savers and branches were sold to Virgin Money. In 2016 the government completed the sale of £13 billion of the old mortgages, for £280 million more than their value in the books.",
+      "That last figure says a good deal. Most of the borrowers had gone on paying. A bank can hold good loans and still fail, if the people who lend to it want their money back sooner than the borrowers have promised to repay."
+     ]
+    },
+    {
+     "title": "The rule that changed",
+     "body": [
+      "Afterwards the rules were rewritten around that idea. Savers are now covered in full, up to a far higher limit. Banks must hold enough cash and government bonds to last for a month of heavy withdrawals. The Bank of England lends to them every week and tells them that using it is normal.",
+      "Each of these has a cost. Full insurance means that savers no longer need to ask how a bank behaves, so someone else has to. The Bank's supervisors now do that for them. And the test of the rules was set by a run that took weeks. In March 2023 depositors took more than $40 billion out of Silicon Valley Bank in California in a single day, with hardly a queue to be seen. The lesson of 2007 may be less about savers than about speed: the money that leaves first is the money nobody sees leaving."
+     ],
+     "chart": {
+      "title": "Money in the economy",
+      "from": "2004-01",
+      "to": "2012-12",
+      "series": [
+       {
+        "id": "M4Y",
+        "name": "M4, change over a year",
+        "fmt": "pct0",
         "color": "var(--color-accent)"
        }
       ],
@@ -3431,38 +3647,7 @@
         "label": "Lehman"
        }
       ],
-      "caption": "Most of the fall comes before Lehman Brothers failed. At the end of 2012 it was still at about half the old level.",
-      "link": [
-       "#uk-banking?s=lending",
-       "UK banking: lending"
-      ]
-     }
-    },
-    {
-     "title": "The end of it",
-     "body": [
-      "Everything changed afterwards. Deposits are insured in full to a much higher limit. Banks have to hold enough cash and government bonds to last for a month of trouble. The Bank of England lends to them every week and asks them please not to be embarrassed.",
-      "In 2012 the auditors thought that the rescue would cost the taxpayer about £2 billion. The branches and the savers were sold to Virgin Money for £747 million. The mortgages were kept, and in 2016 most of them went to an American fund for slightly more than was owed on them. People had gone on paying. It had been a bad bank with good loans, which is rarer than the other way round."
-     ],
-     "chart": {
-      "title": "Money in the economy",
-      "from": "2004-01",
-      "to": "2012-12",
-      "series": [
-       {
-        "id": "M4Y",
-        "name": "M4, change over a year",
-        "fmt": "pct0",
-        "color": "var(--color-ok)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2007-09",
-        "label": "Queues"
-       }
-      ],
-      "caption": "It was growing by more than 12% a year when the queues formed. Three years later it was shrinking. A part of the hump is financial firms dealing with one another.",
+      "caption": "The money supply was growing by about 13% a year when the queues formed. By 2011 it was shrinking. Part of the peak in 2009 is financial firms dealing with one another.",
       "link": [
        "#uk-liquidity",
        "UK liquidity"
@@ -3478,24 +3663,24 @@
     },
     {
      "title": "A run can be sensible",
-     "body": "A bank promises to pay everybody at once and has lent the money out. If each saver believes that the others will wait, he waits too. If not, he had better be first. Both are reasonable, and the bank may be perfectly good in either case. Insurance removes the second possibility.",
+     "body": "A bank promises to pay everybody on demand and has lent the money out. If each saver believes that the others will wait, waiting is sensible. If not, it is better to be first. Either belief can prove itself right, and the bank may be perfectly sound in both cases. Insurance removes the reason to run.",
      "cite": "Diamond and Dybvig (1983), *Bank Runs, Deposit Insurance, and Liquidity*, Journal of Political Economy."
     },
     {
      "title": "Old customers stay",
-     "body": "When an Indian bank had a run, two economists were able to see who took their money out. People whose savings weren't fully insured ran the most. Those who had been with the bank for a long time, or had a loan from it, ran less. Those who left didn't come back.",
+     "body": "When a bank in the Indian state of Gujarat had a run, two economists could see who took their money out. People whose savings weren't fully insured were the most likely to run. Those who had been with the bank for a long time, or had a loan from it, were less likely to. Most of those who left did not come back.",
      "cite": "Iyer and Puri (2012), *Understanding Bank Runs: The Importance of Depositor-Bank Relationships and Networks*, American Economic Review."
     }
    ],
-   "sources": "Reserves (weekly), mortgage approvals and M4: Bank of England. The rest is from reports of the National Audit Office, the House of Commons Library, academic studies of the rescue and the press of the time."
+   "sources": "Reserves (weekly), mortgage approvals and M4: Bank of England. Calculated here: the share of the fall in approvals, from August 2007 to the lowest month, that had happened by August 2008; and the saver's sum, which takes a deposit of £35,000 and assumes that nothing is recovered beyond the insurance. The £100 is an example. The amount withdrawn and the estimated cost are from the National Audit Office; the share of money from savers is from Shin, below; the sale of the mortgages is from HM Treasury, May 2016; and the withdrawals from Silicon Valley Bank are from the Federal Reserve's review of April 2023."
   },
   {
    "kind": "case",
    "id": "ten-thousand-2026",
    "tab": "uk-markets",
    "kicker": "UK · Market overview",
-   "title": "The FTSE 100 reached ten thousand and Britain hardly looked up",
-   "dek": "On 5 January 2026 the FTSE 100 closed above 10,000 for the first time. Between September 2021 and November 2026 it rose by {pch:BIG21@2021-09..2026-11|pct0}. The FTSE 250, where the more British companies are, went up by {pch:MID21@2021-09..2026-11|pct0} in the same time, and a good many of its members were bought and taken away.",
+   "title": "What ten thousand on the FTSE 100 does and doesn't say about Britain",
+   "dek": "On 5 January 2026 the FTSE 100 closed above 10,000 for the first time. The companies that depend more on the British economy, in the FTSE 250, were still well below where they had been in 2021 once prices are taken into account. It is tempting to read that as two Britains drifting apart. The figures show something more precise: nearly all of the gap opened in two years, as interest rates rose, and then it stopped widening.",
    "from": "2019-01",
    "to": "2026-11",
    "stats": [
@@ -3508,61 +3693,48 @@
      "label": "FTSE 250, the same"
     },
     {
-     "value": "{pch:CPILEVEL@2021-09..2026-11|spct0}",
-     "label": "consumer prices, the same"
+     "value": "+18% and −20%",
+     "label": "the same two after inflation (calculated)"
     },
     {
-     "value": "{v:MID21@2023-10|num0}",
-     "label": "FTSE 250 in October 2023, with September 2021 as 100"
+     "value": "{pch:BIG21@2023-10..2026-11|spct0} and {pch:MID21@2023-10..2026-11|spct0}",
+     "label": "the two since October 2023"
     }
    ],
    "sections": [
     {
-     "title": "Two hundred and fifty also-rans",
+     "title": "A number that had to come",
      "body": [
-      "The FTSE 100 is the hundred largest companies on the London stock exchange. The FTSE 250 is the next two hundred and fifty. The evening news gives the first one, and people suppose that it says something about Britain.",
-      "It says rather little. Its companies make about two-thirds of their sales abroad. They dig copper in Chile, sell pills to Americans and lend money in Hong Kong. The smaller ones build houses in Leicester and run pubs, and more than half of what they sell is sold at home."
-     ]
-    },
-    {
-     "title": "The parting",
-     "body": [
-      "Until 2021 the smaller companies had been the better investment for most of twenty years. Then inflation came, and interest rates went from 0.1% to 5.25%. That is hard on people with mortgages, and so on housebuilders, shops and restaurants. By October 2023 the FTSE 250 had lost {pch:MID21@2021-09..2023-10|pct0a}.",
-      "The large companies sat through it. Banks do better when rates are high. Miners and oil companies like inflation, since they are where it comes from. After Russia invaded Ukraine governments remembered that they needed shells, and arms makers had the best years since the last ones."
+      "The FTSE 100 began in January 1984 at 1,000. Reaching 10,000 took 42 years, which works out at about 5.6% a year. An index that rises with prices and profits passes every round number sooner or later. The larger the number, the smaller the step: from 1,000 to 2,000 is a doubling, and from 9,000 to 10,000 is 11%.",
+      "So the date says little. How it got there says more, and so does what was left behind."
      ],
      "chart": {
-      "title": "Large and middling",
-      "from": "2019-01",
+      "title": "The long way to ten thousand",
+      "from": "2000-01",
       "to": "2026-11",
       "series": [
        {
-        "id": "BIG21",
-        "name": "FTSE 100, September 2021 = 100",
-        "fmt": "num0",
-        "color": "var(--color-cool)"
-       },
-       {
-        "id": "MID21",
-        "name": "FTSE 250",
+        "id": "FTSE100",
+        "name": "FTSE 100, monthly average",
         "fmt": "num0",
         "color": "var(--color-accent)"
        }
       ],
       "notes": [
        {
-        "at": "2020-03",
-        "label": "Pandemic"
+        "at": "2009-03",
+        "label": "2009"
        },
        {
-        "at": "2021-12",
-        "label": "Rates rise"
+        "at": "2020-03",
+        "label": "Pandemic"
        },
        {
         "at": "2026-01",
         "label": "10,000"
        }
       ],
-      "caption": "The same country and the same stock exchange. They part company at the end of 2021 and have not met since.",
+      "caption": "For twenty years the index moves between about 3,600 and 7,700. The last quarter of the climb comes in 2025 and 2026.",
       "link": [
        "#uk-markets",
        "UK market overview"
@@ -3570,28 +3742,63 @@
      }
     },
     {
-     "title": "Ten thousand",
+     "title": "Two indices, one exchange",
      "body": [
-      "It is only a number, and it means that some multiplication begun in 1984 with 1,000 has reached 10,000. But newspapers like it, and in 2026 it kept going. In November the index averaged {v:FTSE100@2026-11|num0}.",
-      "Part of the reason was dullness. For years London had been laughed at for having no technology companies. In 2026 investors began to worry that they owned too many of them, and looked for something that would still be there afterwards. London had soap, tobacco, gold and Shell. It had been unfashionable for so long that it had come round again, like a corduroy jacket."
-     ],
-     "quote": "The London market has been cheap for years. In the end somebody noticed, and bought it."
-    },
-    {
-     "title": "Taken away",
-     "body": [
-      "A cheap company is a bargain for anybody who wants to own all of it. Takeovers have removed about 166 companies from the London market since 2023. By one broker's count nearly two-thirds of the bidders came from abroad. Schroders, which has managed money in London since 1804, was bought by an American firm for £9.9 billion in 2026.",
-      "Few new ones arrive. There were about 2,400 companies on the exchange in 2015 and about 1,500 in the spring of 2026. The government has let newly listed companies off the tax on share dealing for three years, which is kind, although it is a tax on buying the shares and not on wanting to be there."
+      "The FTSE 100 holds the hundred largest companies listed in London. They include miners, oil companies, drug makers and banks with customers in Asia, and only about 30% of their sales are in Britain. The FTSE 250 holds the next 250. For them it is about 55%, and among them are housebuilders, shops and pub chains.",
+      "Neither one is the British economy. But if you want to know how investors feel about business at home, the second is closer."
      ]
     },
     {
-     "title": "Does it matter",
+     "title": "When did they part?",
      "body": [
-      "Rather less than the City says. A company that is bought still has its factory and its staff, and the shareholders were paid. People in Britain can buy shares in any country from a telephone, and mostly do. An index is not a national team.",
-      "But a company that wants to grow has to get money from somebody, and it is easier to get it from people who have heard of it. If the middling ones are sold as soon as they are any good, the head office goes, with the lawyers and accountants who lived off it. And after inflation the FTSE 250 is still worth a good deal less than in 2021. That is the index of what is going on in Britain. It isn't on the news."
+      "From September 2021 to November 2026 the FTSE 100 rose by {pch:BIG21@2021-09..2026-11|pct0} and the FTSE 250 by {pch:MID21@2021-09..2026-11|pct0}. Put like that, it sounds like five years of steady divergence. Split it in two.",
+      "By October 2023 the FTSE 250 had fallen by {pch:MID21@2021-09..2023-10|pct0a}, while the FTSE 100 had gained {pch:BIG21@2021-09..2023-10|pct0}. In the three years since then the FTSE 100 has risen by {pch:BIG21@2023-10..2026-11|pct0} and the FTSE 250 by {pch:MID21@2023-10..2026-11|pct0}. There is almost nothing between them. Nearly all of the gap opened in the first two years.",
+      "Those were the years in which the Bank of England raised its rate from 0.1% to 5.25%. Higher rates are hard on companies that borrow at home or sell to people with mortgages. They help banks, which weigh heavily in the FTSE 100. High energy prices helped the oil companies, and after the invasion of Ukraine governments ordered more from arms makers. The timing fits, although it doesn't prove which of these mattered most."
+     ],
+     "quote": "Nearly all of the gap opened in the first two years.",
+     "chart": {
+      "title": "Two years apart, three years together",
+      "from": "2021-09",
+      "to": "2026-11",
+      "series": [
+       {
+        "id": "BIG21",
+        "name": "FTSE 100, September 2021 = 100",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "MID21",
+        "name": "FTSE 250",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-10",
+        "label": "October 2023"
+       },
+       {
+        "at": "2026-01",
+        "label": "10,000"
+       }
+      ],
+      "caption": "The lines pull apart until October 2023. After that both rise by about two-fifths. The distance on the chart still grows a little, because the same percentage of a larger number is more points.",
+      "link": [
+       "#uk-markets",
+       "UK market overview"
+      ]
+     }
+    },
+    {
+     "title": "What five years did to the money",
+     "body": [
+      "Prices in the shops rose by {pch:CPILEVEL@2021-09..2026-11|pct0} over the same time. After that, the FTSE 100 is up by 18% and the FTSE 250 is down by 20% (calculated). Dividends would add something to both.",
+      "A loss of a fifth in five years is a poor result. It is also a measure from a particular month: September 2021 was the FTSE 250's peak, just before rates rose. Someone who bought in October 2023 has done well."
      ],
      "chart": {
-      "title": "What it is worth",
+      "title": "The FTSE 250 against prices",
       "from": "2019-01",
       "to": "2026-11",
       "series": [
@@ -3605,7 +3812,7 @@
         "id": "MID21",
         "name": "FTSE 250, September 2021 = 100",
         "fmt": "num0",
-        "color": "var(--color-accent)"
+        "color": "var(--color-ok)"
        }
       ],
       "notes": [
@@ -3614,32 +3821,47 @@
         "label": "Rates rise"
        }
       ],
-      "caption": "Orange has only just got back to where it was. Blue is what it would have had to do to stand still.",
+      "caption": "The FTSE 250 regained its old level in the summer of 2026. Prices had moved up by more than a quarter in the meantime.",
       "link": [
        "#uk-markets",
        "UK market overview"
       ]
      }
+    },
+    {
+     "title": "The companies that left",
+     "body": [
+      "In 2026 Schroders, a fund manager founded in London in 1804, agreed to be bought by an American firm for £9.9 billion. It was one of many. About 2,400 companies were listed on the London Stock Exchange in 2015 and about 1,500 in May 2026. In the first half of 2026, by one broker's count, takeover bids for British listed companies were worth 27 times as much as new listings.",
+      "Shareholders usually do well out of a bid, because the buyer has to pay more than the market price, and that lifts the index too. So part of the FTSE 250's rise since 2023 comes from companies on their way out of it.",
+      "Is that a problem? One view is that ownership doesn't matter much. The offices and the staff are still there, the sellers have cash to invest again, and British savers can buy shares anywhere. The other is that a company bought from abroad may move its head office, its research and its next listing, and that young firms will find it harder to raise money where there are fewer investors who know them. The government has taken the second view seriously enough to drop the tax on buying shares in newly listed companies for their first three years. It is too early to say whether it will help."
+     ]
+    },
+    {
+     "title": "What would a better number be?",
+     "body": [
+      "The record of January 2026 was real, and people with pensions in large companies are better off for it. As a guide to Britain it measures the wrong thing. If the question is how business at home is doing, investment, pay and the number of new firms say more than either index.",
+      "Share prices answer a narrower question: what investors will pay today for profits they expect later. That price can rise because the profits look better, because interest rates have fallen, or because somebody wants to buy the whole company. The headline is the same in all three cases, and only one of them is about the country."
+     ]
     }
    ],
    "lessons": [
     {
      "title": "A growing country isn't a rising market",
-     "body": "Over the whole twentieth century the countries whose economies grew fastest per person did not have the best shares. If anything it was the reverse. The growth goes to customers and workers, and to new companies that the old shareholders don't own.",
+     "body": "Over the whole twentieth century the countries whose economies grew fastest per person did not have the best returns on shares. If anything it was the reverse. The author argues that growth often benefits customers and workers, and new companies that today's shareholders don't own.",
      "cite": "Ritter (2005), *Economic Growth and Equity Returns*, Pacific-Basin Finance Journal."
     },
     {
      "title": "America lost its companies first",
-     "body": "In 2012 the United States had 14% fewer listed companies than in 1975. More had left, mostly by being bought, and fewer had come. Others have answered that when a listed company buys one the business is still on the market, which closes much of the gap. In London the buyer is often somewhere else.",
+     "body": "In 2012 the United States had 14% fewer listed companies than in 1975. More had left, mostly by being bought, and fewer had come. Others have answered that when a listed company buys one the business is still on the market, which closes much of the gap. That argument is weaker when the buyer is listed in another country.",
      "cite": "Doidge, Karolyi and Stulz (2017), *The U.S. Listing Gap*, Journal of Financial Economics."
     },
     {
      "title": "People used to stay at home",
-     "body": "Around 1990 investors in America, Japan and Britain kept nearly all their shares in their own country. The authors found that nothing much prevented them from doing otherwise. They just thought that their own would do better. The British have since got over it.",
+     "body": "Around 1990 investors in America, Japan and Britain kept most of their shares in their own country, although spreading them would have lowered the risk. The authors concluded that this was the investors' choice and not the result of rules that prevented them.",
      "cite": "French and Poterba (1991), *Investor Diversification and International Equity Markets*, American Economic Review."
     }
    ],
-   "sources": "FTSE 100 and FTSE 250: FTSE Russell, via Yahoo Finance, monthly averages without dividends, set to 100 in September 2021 here. Consumer prices: Office for National Statistics. Where companies make their sales is from FTSE Russell. The numbers of companies, takeovers and bidders are from press reports of 2026, and different people count them differently."
+   "sources": "FTSE 100 and FTSE 250: FTSE Russell, via Yahoo Finance, monthly averages without dividends, set to 100 in September 2021 here. Consumer prices: Office for National Statistics. Calculated here: the yearly rate from 1,000 to 10,000, and both indices after inflation from September 2021 to November 2026. Where companies make their sales is from FTSE Russell, September 2026. The first close above 10,000, the bid for Schroders, the number of listed companies (London Stock Exchange figures collected by Statista) and the comparison of bids with new listings (Peel Hunt) are from press reports of 2026. Different people count listed companies differently."
   },
   {
    "kind": "case",
