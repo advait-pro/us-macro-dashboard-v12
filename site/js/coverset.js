@@ -182,6 +182,15 @@ export const COVERSET = {
     refining: { title: ['From crude oil ', 'to the filling station'], scene: 'refinery', seed: 99, sub: 'What refineries make, what is burned and what is in the tanks.' },
     gas: { title: ['Who burns ', 'the gas'], scene: 'pipeline', seed: 100, sub: 'Homes, power stations and industry, and how much comes from abroad.' },
   },
+  'uk-power': {
+    made: { title: ['From coal ', 'to the wind'], scene: 'windsolar', seed: 181, sub: 'Where the UK\'s electricity comes from, by the quarter and by the year.' },
+    plants: { title: ['Every power station ', 'on one map'], scene: 'power', seed: 182, sub: 'What each runs on, how big it is and who runs it.' },
+    capacity: { title: ['What the UK ', 'has built'], scene: 'blueprint', seed: 183, sub: 'Turbines, panels, gas plants and batteries, and how hard each kind works.' },
+    coming: { title: ['What is on ', 'the drawing board'], scene: 'framing', seed: 184, sub: 'Wind farms, solar farms and batteries, from first plans to building sites.' },
+    links: { title: ['Power under ', 'the sea'], scene: 'harbor', seed: 185, sub: 'The cables to six neighbours, and which way the power flows.' },
+    use: { title: ['Who uses ', 'the power'], scene: 'skyline', seed: 186, sub: 'Homes, offices, factories and cars since 1970.' },
+    prices: { title: ['What a unit ', 'of power costs'], scene: 'ledger', seed: 187, sub: 'Bills for homes and prices for firms, region by region and against the EU.' },
+  },
   'uk-banking': {
     lending: { title: ['Who owes what ', 'in the UK'], scene: 'market', seed: 91, sub: 'Mortgages, cards, personal loans and business loans.' },
     deposits: { title: ['Where the UK ', 'keeps its money'], scene: 'vault', seed: 92, sub: 'Household and company deposits, by type.' },
@@ -267,7 +276,7 @@ export const COVERSET = {
   },
 };
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
-  'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-liquidity': 'UK · Liquidity',
+  'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-power': 'UK · Power and utilities', 'uk-liquidity': 'UK · Liquidity',
   'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States', 'de-fiscal': 'Germany · Public finances and debt', 'de-external': 'Germany · Balance of payments and trade', 'de-rates': 'Germany · Rates and credit', 'de-liquidity': 'Germany · Liquidity', 'de-banking': 'Germany · Banking', 'de-energyflows': 'Germany · Energy flows', 'de-oilgas': 'Germany · Oil and gas', 'de-power': 'Germany · Power and utilities',
   'jp-economy': 'Japan · Economy',
   'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-energyflows': 'India · Energy flows', 'in-oilgas': 'India · Oil and gas', 'in-liquidity': 'India · Liquidity' };
