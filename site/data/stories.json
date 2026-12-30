@@ -6823,7 +6823,7 @@
    "id": "texas-freeze",
    "tab": "energy",
    "kicker": "Energy",
-   "title": "One power plant could have earned $300 million in the Texas freeze. Protecting all of them might have cost $95 million",
+   "title": "One power plant could have sold $324 million of electricity in the Texas freeze. Protecting all of them might have cost $95 million",
    "dek": "In February 2021 it got very cold in the state that produces the most natural gas, and millions of Texans sat in the dark, many of them because power stations couldn't get gas. The Texas market is built on the idea that a high enough price brings out supply. The price went as high as the law allowed. It is worth asking why that hadn't been enough.",
    "from": "2020-06",
    "to": "2021-12",
@@ -6895,9 +6895,9 @@
      "title": "The prize for staying on",
      "body": [
       "Texas pays power plants only for what they sell. In return the price is free to go very high when power is short, so that owners have a reason to be ready. In that week it was $9,000 a megawatt-hour for about four days.",
-      "A gas plant of ordinary size, 500 megawatts, running for three of them would have sold $324 million of electricity (calculated). Economists at the Dallas Fed estimated that fitting all 162 gas-fired plants in the state against frost would cost $95 million at most, once. The reward for one was more than three times the cost for all."
+      "A gas plant of ordinary size, 500 megawatts, running for three of them would have sold $324 million of electricity (calculated). Economists at the Dallas Fed estimated that fitting all 162 gas-fired plants in the state against frost would cost $95 million at most, once. The sales of one were more than three times the cost for all."
      ],
-     "quote": "The reward for one was more than three times the cost for all."
+     "quote": "The sales of one were more than three times the cost for all."
     },
     {
      "title": "Then why weren't they ready?",
@@ -9577,8 +9577,8 @@
    "id": "great-resignation",
    "tab": "demographics",
    "kicker": "People and work",
-   "title": "Five in six of the people who quit in the Great Resignation would have quit in a normal year",
-   "dek": "In 2021 Americans left their jobs in record numbers. There were essays about burnout, and about people who had looked at death and thought again about spreadsheets. More than 47 million resignations were counted that year. It is a huge number, and the first thing to ask about a huge number is what it usually is.",
+   "title": "Five in six resignations in the Great Resignation would have happened in a normal year",
+   "dek": "In 2021 Americans left their jobs in record numbers. There were essays about burnout, and about people whom the pandemic had made think again about their work. More than 47 million resignations were counted that year. It is a huge number, and the first thing to ask about a huge number is what it usually is.",
    "from": "2000-12",
    "to": "2026-12",
    "stats": [
@@ -9611,9 +9611,9 @@
      "title": "The usual number",
      "body": [
       "Americans quit all the time. In 2019, which nobody wrote essays about, they did it 42 million times. With the same rate and the jobs of 2021, there would have been 40.7 million. There were 47.6 million, so the extra was 6.9 million. In 2022 it was about 8 million (calculated).",
-      "In other words roughly five out of six of those who quit were doing what people do in an ordinary year. The part that was new is about one in six, and it needs a smaller explanation than a change in the meaning of work."
+      "In other words roughly five out of six of those resignations were of the kind that happens in an ordinary year. The part that was new is about one in six, and it needs a smaller explanation than a change in the meaning of work."
      ],
-     "quote": "Five out of six of those who quit were doing what people do in an ordinary year.",
+     "quote": "Roughly five out of six of those resignations were of the kind that happens in an ordinary year.",
      "chart": {
       "kind": "bars",
       "title": "Americans who quit a job, millions a year",
