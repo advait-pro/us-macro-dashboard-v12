@@ -77,3 +77,4 @@ saved,release,released,minutes_after,files,series
 2026-12-30T10:42Z,"Mortgages, lending, deposits and money",2026-12-30T09:30Z,72,uk.json,APFGILTS CBPS
 2026-12-30T14:31Z,"Gilt yields",2026-12-30T12:30Z,121,history.json macro.json,BAMLC0A0CM BAMLC0A1CAAA BAMLC0A4CBBB BAMLH0A0HYM2
 2026-12-30T14:31Z,"Overnight rates (SOFR and the Fed funds rate)",2026-12-30T14:00Z,31,history.json macro.json,BAMLC0A0CM BAMLC0A1CAAA BAMLC0A4CBBB BAMLH0A0HYM2
+2026-12-30T19:03Z,"Overnight rates (SOFR and the Fed funds rate)",2026-12-30T14:00Z,303,history.json macro.json,DCOILBRENTEU DCOILWTICO DHHNGSP
