@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-30T22:34+00:00 UTC. 686 numbers compared: 320 with an independent source, 280 with the publisher's own figure, 86 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-30T22:55+00:00 UTC. 697 numbers compared: 324 with an independent source, 281 with the publisher's own figure, 92 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -12,6 +12,8 @@ None.
 
 ## No outside figure exists
 
+- Japan: Projection of people, births and deaths to 2070. copied from the national population institute; other projections, such as the United Nations one, make their own assumptions
+- Japan: Income per person, minimum wage, jobs open, degrees and studying on, by prefecture. copied as published; no second source breaks them down by prefecture
 - India: Listed companies: revenue, net profit and each sector's share. one yearly source; the exchanges and the Reserve Bank publish totals only for samples of companies. The sectors must add up to the source's own totals or the update stops, and total market value is checked against the World Bank
 - India: Reservoirs: level against usual, and by river basin. the usual level is this site's own average, and the bulletins print basins on another list
 - India: Rural jobs scheme: wages per day, work by state, and years after 2023-24. added up from the ministry's district file; its own totals are on a site that refuses automated downloads. National days, homes and people are checked up to 2023-24
@@ -267,7 +269,7 @@ None.
 | India sector mix | Market value of all listed companies, since 2018 | 4.3875 | 4.3401 | $T | 2023 | World Bank (World Federation of Exchanges) | 1 | ok |
 | India sector mix | Market value of all listed companies, before 2018 | 1.5177 | 1.7452 | $T | 2015 | World Bank (World Federation of Exchanges) | 1 | ok |
 | Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.2958 | 100.0 | % of Fed rate | BRL 2025-12-30 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.106 | 0 | % | 2026-12-30 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
+| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1076 | 0 | % | 2026-12-30 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7651.2628 | 7651.54 | points | 2026-09-30 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7483.352 | 7483.23 | points | 2026-07-01 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6896.2845 | 6896.24 | points | 2025-12-30 | SP500 via FRED (index owner) | 2 | ok |
@@ -564,6 +566,17 @@ None.
 | Japan | Unemployment rate | 2.5 | 2.5 | % | 2024-11-01 | OECD via FRED (LRUNTTTTJPM156S) | 2 | ok |
 | Japan | Real GDP | 605.5555 | 599.5988 | ¥T | 2026-04-01 | Cabinet Office via FRED (JPNRGDPEXP) | 2 | ok |
 | Japan | 10-year government bond, last of the month | 2.71 | 2.64 | % | 2026-11-01 | OECD via FRED (IRLTLT01JPM156N) | 2 | ok |
+| Japan | Population: 47 prefectures added up | 125.5 | 125.502 | m | 2021-01-01 | the national figure | 3 | ok |
+| Japan | Births: 47 prefectures added up | 977.177 | 977.242 | k | 2016-01-01 | the national figure | 3 | ok |
+| Japan | Deaths: 47 prefectures added up | 1306.941 | 1308.158 | k | 2016-01-01 | the national figure | 3 | ok |
+| Japan | Residents with another nationality: 47 prefectures added up | 3067.354 | 3075.213 | k | 2022-01-01 | the national figure | 3 | ok |
+| Japan | Output of the 47 prefectures added up, against GDP | 585.4774 | 569.9711 | ¥T | 2018-01-01 | Cabinet Office, quarterly GDP of the same twelve months | 2 | ok |
+| Japan | People aged 65 and over | 29.4 | 29.9941 | pts | 2025-01-01 | World Bank, from the United Nations | 1 | ok |
+| Japan | Children per woman | 1.43 | 1.43 |  | 2017-01-01 | World Bank | 1 | ok |
+| Japan | Life expectancy, women | 86.3 | 86.3 | years | 2010-01-01 | World Bank | 1 | ok |
+| Japan | Life expectancy, men | 79.55 | 79.55 | years | 2010-01-01 | World Bank | 1 | ok |
+| Japan | People aged 65 and over, from the census age groups | 29.4791 | 29.4 | pts | 2025-01-01 | the Statistics Bureau's own share | 3 | ok |
+| Japan | People working in factories: 47 prefectures added up | 9626.21 | 9626.18 | k | 2010-01-01 | the national figure | 3 | ok |
 | Germany | Real yield of the inflation-linked bond due in 2030 | 1.192 | 1.1886 | % | 2026-12-30 | worked out from the bond's price (Bundesbank) | 3 | ok |
 | Germany | Real yield of the inflation-linked bond due in 2033 | 1.179 | 1.1764 | % | 2026-12-23 | worked out from the bond's price (Bundesbank) | 3 | ok |
 | Germany | Real yield of the inflation-linked bond due in 2046 | 1.323 | 1.3217 | % | 2026-04-30 | worked out from the bond's price (Bundesbank) | 3 | ok |
