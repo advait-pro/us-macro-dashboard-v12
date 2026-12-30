@@ -5976,8 +5976,8 @@
    "id": "promise-of-750-billion",
    "tab": "markets",
    "kicker": "Markets",
-   "title": "A promise that cost $14 billion moved bond prices by about 25 times as much",
-   "dek": "In March 2020 the market where American companies borrow stopped working. The Federal Reserve said that it would do something it had never done and buy company bonds, up to $750 billion. The panic began to ease the same day. When it was over the Fed had spent $14 billion. It looks like the cheapest rescue in history, and the question is who else was paying.",
+   "title": "The Fed spent $14 billion on company bonds in 2020. Before it bought any, their value had already risen by about $360 billion",
+   "dek": "In March 2020 the market where American companies borrow stopped working. The Federal Reserve said that it would do something it had never done and buy company bonds, up to $750 billion. The panic began to ease the same day. When it was over the Fed had spent $14 billion. It looks like the cheapest rescue in history. But Congress was spending $2 trillion in the same weeks, and a promise can have a cost that doesn't show at first.",
    "from": "2019-01",
    "to": "2021-12",
    "stats": [
@@ -7543,8 +7543,8 @@
    "id": "income-went-up-2020",
    "tab": "fiscal",
    "kicker": "Fiscal",
-   "title": "Pandemic aid replaced half of what the economy lost in 2020, and more than twice what it lost in 2021",
-   "dek": "In the spring of 2020 the American economy shrank faster than at any time on record, and the income of American households went up. Was the help too small, too large, or about right? Added up over two years it matches the loss almost to the dollar. Taken a year at a time, it doesn't match at all.",
+   "title": "Household income rose by half of what the economy lost in 2020, and by more than twice what it lost in 2021",
+   "dek": "In the spring of 2020 the American economy shrank faster than at any time on record, and the income of American households went up. Was the help too small, too large, or about right? Added up over two years, what households gained matches what the economy lost almost to the dollar. Taken a year at a time, it doesn't match at all.",
    "from": "2019-01",
    "to": "2023-12",
    "stats": [
@@ -7619,7 +7619,7 @@
     {
      "title": "Adding it up",
      "body": [
-      "How large was the help beside the hole? Suppose that without the pandemic output and incomes had both gone on growing as they had in the five years before. From March 2020 to the end of 2021 the economy produced about $1.34 trillion less than that. Households received $1.32 trillion more (calculated). It is a remarkable match, and nobody planned it.",
+      "How large was the gain in household income beside the hole? Most of that gain was aid, though not all of it. Suppose that without the pandemic output and incomes had both gone on growing as they had in the five years before. From March 2020 to the end of 2021 the economy produced about $1.34 trillion less than that. Households received $1.32 trillion more (calculated). It is a remarkable match, and nobody planned it.",
       "It hides a mismatch in time. In 2020 the economy lost about $1 trillion and household income gained $0.55 trillion, or 53 cents on the dollar. In 2021 most of the hole had closed, with a loss of $0.31 trillion, and the gain in income was $0.77 trillion. That is $2.50 for each dollar."
      ],
      "quote": "It is a remarkable match, and nobody planned it.",
@@ -7902,7 +7902,7 @@
    "id": "ltcm-1998",
    "tab": "markets",
    "kicker": "Markets",
-   "title": "The fund with two Nobel laureates lost 44% of its money because what it owned fell by less than 2%",
+   "title": "The fund with two Nobel laureates lost 44% of its money, a sum worth less than 2% of what it owned",
    "dek": "In 1998 a hedge fund called Long-Term Capital Management had some of the best minds in finance, about $5 billion of its own and some $125 billion of other people's. It made small, careful bets that prices would return to normal. That summer they went a little the other way. Within six weeks its competitors were in a room at the Federal Reserve Bank of New York, buying it so that it wouldn't fall on them.",
    "from": "1997-06",
    "to": "1999-12",
@@ -7936,7 +7936,7 @@
      "title": "What borrowing does to a small number",
      "body": [
       "Suppose that you have $1 of your own and borrow $25. You own $26 of bonds. If they rise by 1%, you make 26 cents, a return of 26%. If they fall by 4%, you have lost more than your dollar.",
-      "In August 1998 the fund lost 44% of its capital. Set that against everything that it owned, and the loss is about 1.6% (calculated). A saver whose bonds slipped by that much in a month might not notice.",
+      "In August 1998 the fund lost 44% of its capital. Set that against everything that it owned, and the loss is about 1.6% (calculated). Much of it was made on contracts that don't appear among those assets, so the true bets were larger still. A saver whose bonds slipped by that much in a month might not notice.",
       "It gets worse by itself. The debt stays the same while the capital shrinks, so 25 to 1 becomes nearly 50 to 1 without anyone borrowing another cent (calculated). The next small loss counts double."
      ],
      "quote": "A saver whose bonds slipped by that much in a month might not notice."
@@ -8411,8 +8411,8 @@
    "id": "credit-crunch-1990",
    "tab": "banking",
    "kicker": "Banking",
-   "title": "After 1990 America's banks lent $286 billion more to the government and $58 billion less to business",
-   "dek": "Between the summer of 1990 and the end of 1992 the Federal Reserve cut its rate by five points, and lending to companies shrank. It became known as the credit crunch, a time when banks wouldn't lend. They were lending a great deal. They had found a borrower who gave no trouble, and in a roundabout way that is what the Fed's cuts were for.",
+   "title": "After 1990 America's banks bought $286 billion more of government-backed bonds and lent $58 billion less to business",
+   "dek": "Between the summer of 1990 and the end of 1992 the Federal Reserve cut its rate by five points, and lending to companies shrank. It became known as the credit crunch, a time when banks wouldn't lend. They were lending a great deal. They had found bonds that the government stood behind, and in a roundabout way that is what the Fed's cuts were for.",
    "from": "1990-01",
    "to": "1995-12",
    "stats": [
@@ -8487,7 +8487,7 @@
      "body": [
       "The new rules measured capital against risk. A loan to a company needed the full amount. A Treasury bond needed none.",
       "At the same time the Fed's cuts made Treasuries more and more profitable to hold. In June 1990 a ten-year bond paid only 0.2 points more than overnight money. By December 1992 it paid 3.9 points more. A banker could take deposits at about 3%, buy a government bond at almost 7% and go home early.",
-      "So they did. From June 1990 to the end of 1993 banks' holdings of Treasury and agency bonds went from $444 billion to $730 billion. Business loans went from $641 billion to $584 billion (calculated)."
+      "So they did, and bought bonds from the government's housing agencies as well. From June 1990 to the end of 1993 banks' holdings of Treasury and agency bonds went from $444 billion to $730 billion. Business loans went from $641 billion to $584 billion (calculated)."
      ],
      "quote": "A loan to a company needed the full amount. A Treasury bond needed none.",
      "chart": {
@@ -8526,7 +8526,7 @@
        }
       ],
       "src": "Federal Reserve, all commercial banks",
-      "caption": "By the end of 1992 banks had lent more to the government than to business.",
+      "caption": "By the end of 1992 banks held more in government-backed bonds than in business loans.",
       "link": [
        "#rates?s=history",
        "Rates: policy, spreads and credit"
@@ -8641,7 +8641,7 @@
      "cite": "Berger and Udell (1994), *Did Risk-Based Capital Allocate Bank Credit and Cause a “Credit Crunch” in the United States?*, Journal of Money, Credit and Banking."
     }
    ],
-   "sources": "Federal Reserve (policy rate; survey of loan officers; company debt and consumer credit; bank holdings of Treasury and agency securities, series USGSEC, and commercial and industrial loans, series BUSLOANS, which are not on the line charts), US Treasury (10-year yield), Bureau of Labor Statistics (unemployment), Federal Deposit Insurance Corporation (bank failures), Federal Reserve History (savings and loans). Calculated here: the changes in the two holdings, and the 10-year yield less the federal funds rate, in monthly averages. Agency bonds needed a little capital under the rules, and Treasuries none. Banks also cut lending on commercial property, which is not in the business loans."
+   "sources": "Federal Reserve (policy rate; survey of loan officers; company debt and consumer credit; bank holdings of Treasury and agency securities, series USGSEC, and commercial and industrial loans, series BUSLOANS, which are not on the line charts), US Treasury (10-year yield), Bureau of Labor Statistics (unemployment), Federal Deposit Insurance Corporation (bank failures), Federal Reserve History (savings and loans). Calculated here: the changes in the two holdings, and the 10-year yield less the federal funds rate, in monthly averages. Agency bonds needed a little capital under the rules, and Treasuries none. Many agency bonds are backed by home mortgages, so part of this money went to home buyers and not to the government. Banks also cut lending on commercial property, which is not in the business loans."
   },
   {
    "kind": "case",
@@ -9511,7 +9511,7 @@
       "The headlines since then say that visitors' spending has passed its old record. In dollars it has. But hotels and meals cost much more than they did. In the money of 2019, visitors spent $48.6 billion in the third quarter of that year and $38.7 billion in the third quarter of 2026. That is a fifth less.",
       "Americans did the opposite. In the same money they went from $32.4 billion to $37.5 billion, 16% more (calculated). So the surplus was squeezed from both sides, and a larger part of it was lost on the side that is described as a recovery."
      ],
-     "quote": "The surplus was squeezed from both sides"
+     "quote": "The surplus was squeezed from both sides."
     },
     {
      "title": "Why fewer, why more?",
