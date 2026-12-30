@@ -65,10 +65,6 @@
         "label": "Hikes begin"
        },
        {
-        "at": "2006-02",
-        "label": "Curve inverts"
-       },
-       {
         "at": "2007-09",
         "label": "First cut"
        }
@@ -461,7 +457,7 @@
     {
      "title": "Why not go further?",
      "body": [
-      "It was tried once. From October 2017 the Fed let its holdings run down, and reserves fell to {min:WRESBAL@2017-10..2019-09|tm2} in {mind:WRESBAL@2017-10..2019-09}. In the middle of that month the rate on overnight loans jumped to around 10% for a short time. Banks had more reserves than in 2008 by a factor of more than a hundred, and it wasn't enough. New rules require them to hold cash against a sudden run, and they had come to rely on it.",
+      "It was tried once. From October 2017 the Fed let its holdings run down, and reserves fell to {min:WRESBAL@2017-10..2019-09|tm2} in {mind:WRESBAL@2017-10..2019-09}. On September 17 the average rate on overnight loans backed by Treasuries more than doubled in a day, from 2.43% to 5.25%. Banks had more reserves than in 2008 by a factor of more than a hundred, and it wasn't enough. New rules require them to hold cash against a sudden run, and they had come to rely on it.",
       "The Fed had already decided, that January, to keep reserves ample for good. After September it started buying Treasury bills to make sure that they were. At the end of 2025 it stopped shrinking before the same thing could happen again, and it has gone back to buying bills."
      ],
      "chart": {
@@ -518,7 +514,7 @@
      ]
     }
    ],
-   "sources": "Federal Reserve H.4.1 (total assets, reserve balances, the Treasury's general account and currency in circulation), Federal Reserve Bank of New York (overnight reverse repo), as monthly averages. Currency in circulation, $0.83 trillion in July 2008 and $2.50 trillion in November 2026, is the Fed's series WCURCIR, which is not on the charts. Calculated here: currency plus the Treasury's account, which make up 44% of the growth since July 2008; and the fall in overnight deposits from money funds as a share of the fall in total assets, both from May 2022 to November 2026. Reserves, currency and other items also moved in that time, and partly offset each other. The jump in overnight rates in September 2019 is smoothed out in monthly figures.",
+   "sources": "Federal Reserve H.4.1 (total assets, reserve balances, the Treasury's general account and currency in circulation), Federal Reserve Bank of New York (overnight reverse repo), as monthly averages. Currency in circulation, $0.83 trillion in July 2008 and $2.50 trillion in November 2026, is the Fed's series WCURCIR, which is not on the charts. Calculated here: currency plus the Treasury's account, which make up 44% of the growth since July 2008; and the fall in overnight deposits from money funds as a share of the fall in total assets, both from May 2022 to November 2026. Reserves, currency and other items also moved in that time, and partly offset each other. The jump in overnight rates in September 2019 is the New York Fed's SOFR for September 16 and 17; monthly figures smooth it out.",
    "lessons": [
     {
      "title": "Bond buying lowers long-term interest rates",
@@ -907,7 +903,7 @@
     {
      "title": "The crossing",
      "body": [
-      "Texas passed New York in 2006 and has been ahead ever since. By 2025 the gap was {v:TX_GDP_SHARE@2025-01|pct2} against {v:NY_GDP_SHARE@2025-01|pct2}. Florida's share went from {v:FL_GDP_SHARE@2000-01|pct1} to {v:FL_GDP_SHARE@2025-01|pct1}.",
+      "Texas passed New York in 2006 and has been ahead ever since. By 2025 Texas produced {v:TX_GDP_SHARE@2025-01|pct2} of the total and New York {v:NY_GDP_SHARE@2025-01|pct2}. Florida's share went from {v:FL_GDP_SHARE@2000-01|pct1} to {v:FL_GDP_SHARE@2025-01|pct1}.",
       "These are shares of everything produced in the 50 states and DC. A state's share can rise for two reasons. It can have a larger part of the nation's people, or each of its people can produce more, compared with other Americans. The two feel very different to live in."
      ],
      "chart": {
