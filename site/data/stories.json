@@ -197,82 +197,69 @@
    "id": "fed-cycles-2006",
    "tab": "rates",
    "kicker": "Rates",
-   "title": "Zero for seven years, then the fastest hikes in forty",
-   "dek": "For most of the 2010s the Fed's policy rate was zero, and a generation of borrowers, investors and governments came to treat cheap money as normal. In 2022 the Fed raised rates faster than at any time since the early 1980s. This is what that turn did to mortgages, bonds and the shape of the yield curve.",
+   "title": "The Fed's money was cheapest just after it began to raise rates",
+   "dek": "The years after 2008 are remembered as the age of free money, and 2022 as the year it ended. Allow for inflation and the dates shift. The Fed's rate was lower in real terms in March 2022, the month of the first increase, than at any point in the years at zero.",
    "from": "2008-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:FEDFUNDS@2022-02|pct2}",
-     "label": "Fed funds rate, February 2022"
+     "value": "−8.4 points",
+     "label": "Fed funds rate less inflation, March 2022, the lowest since at least 1990 (calculated)"
     },
     {
-     "value": "{max:FEDFUNDS@2022-01..2024-12|pct2}",
-     "label": "eighteen months later, {maxd:FEDFUNDS@2022-01..2024-12}"
+     "value": "−1.3 points",
+     "label": "the same, average of 2009 to November 2015 (calculated)"
     },
     {
-     "value": "{max:MORTGAGE30US@2022-01..2024-12|pct2}",
-     "label": "30-year mortgage rate at its peak, {maxd:MORTGAGE30US@2022-01..2024-12}, from {v:MORTGAGE30US@2021-01|pct2} in January 2021"
+     "value": "{v:FEDFUNDS@2022-02|pct2} to {v:FEDFUNDS@2023-08|pct2}",
+     "label": "Fed funds rate, February 2022 to August 2023"
     },
     {
-     "value": "{v:FEDFUNDS@2026-11|pct2}",
-     "label": "Fed funds, November 2026"
+     "value": "14 months",
+     "label": "from the first increase until the rate was above inflation (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "The zero years",
+     "title": "The rate and what it costs",
      "body": [
-      "The Fed cut its rate to near zero in December 2008 and kept it there until December 2015, then raised it slowly to about 2.4% by 2019, cut again, and returned to zero in March 2020. Over the dozen years from 2009 to early 2022, the funds rate was effectively zero for about nine.",
-      "With short rates pinned, long yields kept falling too. The 10-year Treasury bottomed at {v:DGS10@2020-07|pct2} in July 2020 and the 10-year real yield, after inflation, went as low as {min:DFII10@2020-01..2021-12|pct2} in {mind:DFII10@2020-01..2021-12}. Investors were paying the government for the privilege of lending to it, in real terms."
+      "Suppose that you borrow at 5% while prices and wages rise by 8%. You repay in dollars that are easier to earn than the ones you borrowed. The loan costs you less than nothing. At 1%, with prices standing still, it costs you something. The interest rate alone can't tell you which loan is cheap.",
+      "Economists subtract inflation and call what is left the real rate. For the Federal Reserve's own rate it is a one-line sum, and it tells the past fifteen years in a different order."
      ],
      "chart": {
-      "title": "Fed funds, 2-year and 10-year Treasury yields",
+      "title": "The Fed's rate and inflation",
       "from": "2008-01",
       "to": "2026-12",
       "series": [
        {
         "id": "FEDFUNDS",
         "name": "Fed funds rate",
-        "fmt": "pct2",
-        "color": "var(--color-ok)"
-       },
-       {
-        "id": "DGS2",
-        "name": "2-year Treasury",
-        "fmt": "pct2",
-        "color": "var(--color-bad)"
-       },
-       {
-        "id": "DGS10",
-        "name": "10-year Treasury",
-        "fmt": "pct2",
+        "fmt": "pct1",
         "color": "var(--color-cool)"
+       },
+       {
+        "id": "CPIAUCSL",
+        "name": "CPI inflation, % on a year earlier",
+        "fmt": "pct1",
+        "color": "var(--color-accent)",
+        "t": "yoy"
        }
       ],
       "notes": [
        {
-        "at": "2008-12",
-        "label": "Zero"
-       },
-       {
         "at": "2015-12",
-        "label": "Liftoff"
-       },
-       {
-        "at": "2020-03",
-        "label": "Zero again"
+        "label": "First hike"
        },
        {
         "at": "2022-03",
         "label": "Hikes begin"
        },
        {
-        "at": "2024-09",
-        "label": "First cut"
+        "at": "2023-05",
+        "label": "Lines cross"
        }
       ],
-      "caption": "The red 2-year yield is the market's guess about where the Fed is heading. It started climbing in late 2021, months before the first hike, and rose above the blue 10-year in mid-2022: an inversion that lasted more than two years.",
+      "caption": "The space between the lines is the real rate. It is widest, with the Fed's rate far below inflation, in early 2022.",
       "link": [
        "#rates?s=yields",
        "Rates: live yields and the curve"
@@ -280,35 +267,42 @@
      }
     },
     {
-     "title": "Behind the curve",
+     "title": "When was money cheapest?",
      "body": [
-      "Inflation started rising in 2021. CPI inflation was already {v:CPIAUCSL:yoy@2021-03|pct1} in March 2021, then climbed past 5% that summer. The Fed called it transitory, waited for supply chains to heal, and kept buying bonds into early 2022. The funds rate was still {v:FEDFUNDS@2022-02|pct2} in February 2022.",
-      "Then it moved fast: from March 2022 to July 2023, eleven hikes, four of them by three-quarters of a point. The effective rate reached {max:FEDFUNDS@2022-01..2024-12|pct2} by {maxd:FEDFUNDS@2022-01..2024-12}."
+      "From 2009 to late 2015 the Fed held its rate close to zero, and inflation was low as well. On average the rate was 1.3 points below inflation. That was cheap. In September 2011, the lowest month, it was 3.7 points below (calculated).",
+      "In February 2021 the gap was 1.6 points. Then inflation took off and the Fed's rate stayed where it was. By March 2022 inflation was {v:CPIAUCSL:yoy@2022-03|pct1} and the rate {v:FEDFUNDS@2022-03|pct1}, a gap of 8.4 points. The Fed had not cut once in that year. In real terms policy had become looser almost every month simply because nothing was done.",
+      "The first increases did not catch up. In June 2022 the rate was {v:FEDFUNDS@2022-06|pct1} and inflation {v:CPIAUCSL:yoy@2022-06|pct1}. It took until May 2023, after ten increases, for the rate to pass inflation."
      ],
-     "quote": "The surprise of 2022 wasn't that rates went up. It was how much of the economy had been built on the assumption that they never would."
+     "quote": "In real terms policy had become looser almost every month simply because nothing was done."
     },
     {
-     "title": "What it did to mortgages and bonds",
+     "title": "Is that a fair way to count?",
      "body": [
-      "The 30-year mortgage rate more than doubled, from {v:MORTGAGE30US@2021-01|pct2} in January 2021 to {max:MORTGAGE30US@2022-01..2024-12|pct2} in {maxd:MORTGAGE30US@2022-01..2024-12}. Millions of owners who had locked in 3% loans stopped moving, and sales of existing homes fell to their lowest in decades.",
-      "Bond prices fall when yields rise. The 10-year yield climbed to {max:DGS10@2023-01..2023-12|pct2} in {maxd:DGS10@2023-01..2023-12}, and long-dated Treasuries had their worst losses in modern history. Banks that had filled up on long bonds during the zero years carried big unrealised losses; in March 2023 that sank Silicon Valley Bank."
+      "There are two good objections. The first is that nobody borrows on last year's inflation. What counts is what people expect over the life of the loan. Households asked by the University of Michigan in March 2022 expected prices to rise by {v:MICH@2022-03|pct1} in the next year. Against that, the rate was 5.2 points too low, not 8.4. It was still the lowest reading since 1990 (calculated).",
+      "The second is stronger. Few people borrow at the Fed's rate. They take mortgages and sell bonds, and those rates look ahead. The 30-year mortgage was already at {v:MORTGAGE30US@2022-03|pct1} in March 2022 and {v:MORTGAGE30US@2022-10|pct1} by October. The ten-year real yield went from {v:DFII10@2022-03|pct1} to {v:DFII10@2022-10|pct1}. Investors believed that the Fed would act, and lenders tightened before it had done much.",
+      "Those who had fixed a long loan in time did best. Someone who took a mortgage in January 2021 at {v:MORTGAGE30US@2021-01|pct1} still makes the same monthly payment. By November 2026 prices had risen so much that the payment was worth 22% less (calculated). That gain was a side effect. Nobody had planned it."
      ],
      "chart": {
-      "title": "Mortgage rate and the 10-year real yield",
+      "title": "Long-term rates moved first",
       "from": "2019-01",
       "to": "2026-12",
       "series": [
        {
         "id": "MORTGAGE30US",
-        "name": "30-year mortgage rate",
-        "fmt": "pct2",
-        "color": "var(--color-accent)"
+        "name": "30-year mortgage",
+        "fmt": "pct1",
+        "color": "var(--color-ok)"
        },
        {
         "id": "DFII10",
-        "name": "10-year real yield (TIPS)",
-        "fmt": "pct2",
-        "right": true,
+        "name": "10-year real yield",
+        "fmt": "pct1",
+        "color": "var(--color-bad)"
+       },
+       {
+        "id": "FEDFUNDS",
+        "name": "Fed funds rate",
+        "fmt": "pct1",
         "color": "var(--color-cool)"
        }
       ],
@@ -318,15 +312,15 @@
         "label": "First hike"
        },
        {
-        "at": "2023-03",
-        "label": "SVB"
+        "at": "2023-07",
+        "label": "Last hike"
        },
        {
-        "at": "2023-10",
-        "label": "Peak"
+        "at": "2026-09",
+        "label": "Hikes resume"
        }
       ],
-      "caption": "The real yield swung by more than three and a half points, from deeply negative to near {max:DFII10@2023-01..2027-12|pct2}. Mortgage rates followed it almost point for point.",
+      "caption": "In 2022 the green and red lines do most of their climbing while the blue one is still on its way up.",
       "link": [
        "#economy?s=housing",
        "Economy: housing"
@@ -334,14 +328,21 @@
      }
     },
     {
-     "title": "Cuts, and a surprise",
+     "title": "Tightening by standing still",
      "body": [
-      "With inflation falling, the Fed began cutting in September 2024. The effective rate fell to {min:FEDFUNDS@2024-06..2026-11|pct2} by {mind:FEDFUNDS@2024-06..2026-11}. Then, with inflation stuck above target at {v:CPIAUCSL:yoy@2026-11|pct1}, it reversed course and raised the target range again in September 2026, to an upper bound of {v:DFEDTARU@2026-11|pct2}. A second increase followed in December.",
-      "Long yields went the other way during the cutting: the 10-year was {v:DGS10@2024-09|pct2} when the cuts began and {v:DGS10@2026-11|pct2} in November 2026. Whatever the Fed does at the short end, the market has decided that the zero years are not coming back."
+      "The same sum works in the other direction. The Fed's last increase of that round came in July 2023. For more than a year it did nothing. But inflation went on falling, from {v:CPIAUCSL:yoy@2023-08|pct1} in August 2023 to {v:CPIAUCSL:yoy@2024-08|pct1} a year later, and the real rate rose from 1.6 points to 2.7 (calculated). A central bank that holds its rate still is not holding policy still.",
+      "It cut from September 2024, partly for that reason. By August 2026 the rate was {v:FEDFUNDS@2026-08|pct1} and inflation was back at {v:CPIAUCSL:yoy@2026-08|pct1}. In September it began to raise the rate again. In November 2026 the two were almost level."
+     ]
+    },
+    {
+     "title": "Was the Fed late?",
+     "body": [
+      "Those who say so point to the gap of 2022, and to pandemic aid that was still being spent. The Fed was also buying bonds until that March. Its defenders say that much of the inflation came from blocked ports and a war, which no interest rate could mend, and that it did come down by 2024 without a recession. Fed officials have said since that they would have moved sooner had they known.",
+      "Both sides can use the same figures, because the real rate can only be known afterwards. In 2021 the question was whether inflation would fade by itself. If it had, a rate near zero would have been about right. What makes the job hard is that the setting changes even when nobody touches it, and by the time the change is certain it has already happened."
      ]
     }
    ],
-   "sources": "Federal Reserve H.15 (fed funds, Treasury and TIPS yields, target range), Freddie Mac (30-year mortgage rate), BLS (CPI). Daily and weekly series are shown as monthly averages calculated here; CPI inflation is calculated as the change on a year earlier.",
+   "sources": "Federal Reserve H.15 (federal funds rate, 10-year inflation-protected Treasury yield), Freddie Mac (30-year mortgage rate), Bureau of Labor Statistics (CPI), University of Michigan (households' expected inflation over the next year). Monthly averages. Calculated here: the federal funds rate less CPI inflation over the previous twelve months, and less expected inflation, in points. On core inflation, which leaves out food and energy, the gap in March 2022 was 6.3 points. There is no CPI for October 2025.",
    "lessons": [
     {
      "title": "Monetary policy works with long and variable lags",
@@ -1524,72 +1525,137 @@
    "id": "stocks-and-rates",
    "tab": "markets",
    "kicker": "Markets",
-   "title": "Three bear markets, three different causes",
-   "dek": "Since 1995 the S&P 500 has been cut nearly in half twice, crashed by a third in five weeks, and fallen a quarter in a year with no recession at all. Each time the explanation was different: a bubble, a banking crisis, a virus, and interest rates. Lining them up shows what stocks are really sensitive to.",
+   "title": "Since 1994 stocks have risen in every round of Fed rate increases. They fell in half of the cuts",
+   "dek": "Everyone who follows markets knows that higher interest rates are bad for shares and lower ones are good. The reasoning is sound. Set the S&P 500 against each round of Fed increases and cuts since 1994, and the record comes out close to the opposite.",
    "from": "1995-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{pch:SPX@2000-08..2002-09|pct0}",
-     "label": "dot-com bust, August 2000 to September 2002"
+     "value": "5 out of 5",
+     "label": "rounds of Fed increases from 1994 to 2023 in which the S&P 500 rose (calculated)"
     },
     {
-     "value": "{pch:SPX@2007-10..2009-02|pct0}",
-     "label": "financial crisis, October 2007 to February 2009"
+     "value": "3 out of 6",
+     "label": "rounds of cuts from 1995 to 2025 in which it fell (calculated)"
     },
     {
-     "value": "{pch:SPX@2021-12..2022-09|pct0}",
-     "label": "the 2022 rate shock"
+     "value": "−26% and −39%",
+     "label": "S&P 500 during the cuts of 2001–03 and 2007–08 (calculated)"
     },
     {
-     "value": "{v:SPX@2026-12|num0}",
-     "label": "S&P 500, December 2026, from {v:SPX@1995-01|num0} in January 1995"
+     "value": "+13% and +20%",
+     "label": "during the increases of 2004–06 and 2015–18 (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "The long view",
+     "title": "The theory",
      "body": [
-      "At month-end prices, the S&P 500 went from {v:SPX@1995-01|num0} in January 1995 to {v:SPX@2026-12|num0} in December 2026. Two of the falls along the way took about half off the index; the recoveries took years. The chart is on a normal scale, so the recent moves look bigger than the early ones; in percentage terms the dot-com bust and the financial crisis were the deep ones."
+      "A share is a claim on profits that will arrive over many years. When interest rates go up, money that arrives later is worth less today, because you could earn more by waiting in a safe bond. So share prices should fall. When rates go down they should rise.",
+      "There is nothing wrong with this. In 2022 the Fed raised rates faster than it had for forty years, the ten-year real yield went from {v:DFII10@2021-12|pct1} to {v:DFII10@2022-10|pct1}, and by {mind:SPX@2022-01..2022-12} the index was 25% below its level of December 2021. No recession was needed."
+     ]
+    },
+    {
+     "title": "The record",
+     "body": [
+      "Take the last month-end before each round began, and the month in which it finished. Over the increases of 1994–95 the index gained 1%. In 1999–2000 it gained 9%, in 2004–06 13%, in 2015–18 20%, and from February 2022 to July 2023 5%, even though it had first fallen by a quarter.",
+      "Now the cuts. In three rounds shares rose by about a fifth: 1995, 1998 and 2024–25. In the other three they fell. While the Fed took its rate from 6.4% to 1.2% between 2001 and 2003 the index lost 26%. While it went from 5.0% to nearly nothing in 2007 and 2008, the loss was 39%. It fell by 12% in the cuts of 2019 and early 2020 (calculated)."
      ],
      "chart": {
-      "title": "S&P 500 and the Fed funds rate",
+      "kind": "bars",
+      "title": "S&P 500 during each round of Fed increases and cuts, %",
+      "cats": [
+       "Up 94",
+       "Up 99",
+       "Up 04",
+       "Up 15",
+       "Up 22",
+       "Cut 95",
+       "Cut 98",
+       "Cut 01",
+       "Cut 07",
+       "Cut 19",
+       "Cut 24"
+      ],
+      "series": [
+       {
+        "name": "Change in the S&P 500, % (calculated)",
+        "values": [
+         1,
+         9,
+         13,
+         20,
+         5,
+         17,
+         22,
+         -26,
+         -39,
+         -12,
+         21
+        ],
+        "color": "var(--color-cool)",
+        "fmt": "num0"
+       }
+      ],
+      "src": "S&P 500 month-end closes via Yahoo Finance; rounds dated from the federal funds rate (calculated)",
+      "caption": "The first five bars are rounds of increases, named by the year they began, and none is below zero. The three deep falls all came while the Fed was cutting.",
+      "link": [
+       "#rates?s=yields",
+       "Rates: live yields and the curve"
+      ],
+      "from": "1994-01",
+      "to": "2025-12"
+     }
+    },
+    {
+     "title": "Why it comes out backwards",
+     "body": [
+      "The Fed doesn't choose its moments at random. It raises rates when the economy is strong, and in a strong economy profits grow. It cuts when something has gone wrong. The cut helps, but the thing that went wrong is usually bigger.",
+      "A fire engine is often seen near burning houses. It would be a mistake to conclude that fire engines cause fires, and just as great a mistake to think that calling one means the house will be fine.",
+      "The three happy rounds of cuts have something in common. In each the economy kept growing. The Fed was heading off a danger, or it had room because inflation was calm. A cut with a recession and a cut without one are different events that share a name."
+     ],
+     "quote": "A cut with a recession and a cut without one are different events that share a name."
+    },
+    {
+     "title": "Same fall, different wait",
+     "body": [
+      "How long a fall lasts also depends on what caused it. In 2000 the price of technology shares had run far ahead of any profits they could earn. The index lost 46% by {mind:SPX@2001-01..2003-06}. Allowing for inflation it first got back to its level of August 2000 in February 2015. After the fall of 2022 that took until June 2024 (calculated).",
+      "Dividends would shorten the first of those waits by some years, because this index leaves them out. The contrast would remain. When a change in rates knocks prices down, the profits are still there. When the profits were never going to come, there is nothing to return to."
+     ],
+     "chart": {
+      "title": "The S&P 500 and the Fed's rate",
       "from": "1995-01",
       "to": "2026-12",
       "series": [
        {
         "id": "SPX",
-        "name": "S&P 500, month-end",
+        "name": "S&P 500",
         "fmt": "num0",
         "color": "var(--color-cool)"
        },
        {
         "id": "FEDFUNDS",
         "name": "Fed funds rate",
-        "fmt": "pct2",
-        "right": true,
-        "color": "var(--color-ok)"
+        "fmt": "pct1",
+        "color": "var(--color-ok)",
+        "right": true
        }
       ],
       "notes": [
        {
         "at": "2000-08",
-        "label": "Dot-com peak"
+        "label": "2000 peak"
        },
        {
         "at": "2007-10",
         "label": "2007 peak"
        },
        {
-        "at": "2020-03",
-        "label": "Covid"
-       },
-       {
-        "at": "2022-09",
-        "label": "Rate shock"
+        "at": "2021-12",
+        "label": "2021 peak"
        }
       ],
-      "caption": "The two deepest bear markets ended only after the green line, the Fed funds rate, had been cut deeply. The 2022 fall is the opposite case: the Fed was raising rates, and stocks fell because of it.",
+      "caption": "In 2001–02 and in 2008 both lines go down together. In 2004–06 and 2016–18 both go up.",
       "link": [
        "#markets?s=equities",
        "Global markets: equities"
@@ -1597,71 +1663,21 @@
      }
     },
     {
-     "title": "Bubble: 1995–2002",
+     "title": "How far to trust it",
      "body": [
-      "Internet stocks drove the index up {pch:SPX@1995-01..2000-08|pct0a} between January 1995 and August 2000, to a month-end close of {max:SPX@1995-01..2000-12|num0}. The Fed raised rates to {max:FEDFUNDS@1999-01..2000-12|pct2} in 2000 to cool the economy.",
-      "Profits never caught up with prices. The index fell to {min:SPX@2000-09..2003-03|num0} at its lowest month-end close, in {mind:SPX@2000-09..2003-03}, even as the Fed cut to {min:FEDFUNDS@2001-01..2004-06|pct2}. Lower rates couldn't rescue stocks that had been priced for a future that never came."
+      "Eleven rounds are a small sample, and the dates matter. Choose the first six months after an increase instead of the whole round and shares have often struggled. Before 1994 there were harsher episodes: in the 1970s and early 1980s rates rose to fight high inflation, and shares did badly. The Fed began another round of increases in September 2026. By December the index was 5% below its level of August.",
+      "Those who worry about that can point to 2022, and to prices that are high compared with profits. Those who don't can point to the record above. Neither has a rule to rely on."
      ]
     },
     {
-     "title": "Banking crisis: 2007–2009",
+     "title": "The wrong question",
      "body": [
-      "From its October 2007 high of {v:SPX@2007-10|num0}, the index fell to {min:SPX@2007-10..2009-12|num0} in {mind:SPX@2007-10..2009-12}, a loss of {pch:SPX@2007-10..2009-02|pct0a} at month-end prices. Banks were at the centre of the crisis, and their shares fell the most.",
-      "Then came the longest bull market on record. With rates near zero and the Fed buying bonds, the index rose {pch:SPX@2009-02..2020-01|pct0a} from February 2009 to January 2020, led by large technology companies."
-     ],
-     "quote": "Stocks are a claim on profits, discounted by interest rates. A bubble is a bet on the profits. A rate shock is a change in the discount. 2022 was the first big bear market in decades caused purely by the second."
-    },
-    {
-     "title": "Rates: 2022",
-     "body": [
-      "The pandemic crash of early 2020 was over almost before it began: the index lost a third in five weeks, but zero rates and stimulus carried it to {v:SPX@2021-12|num0} by December 2021.",
-      "Then inflation forced the Fed's hand. As it raised rates and the 10-year yield climbed from {v:DGS10@2021-12|pct2} to {v:DGS10@2022-10|pct2}, the index fell to {min:SPX@2022-01..2022-12|num0} in {mind:SPX@2022-01..2022-12}, {pch:SPX@2021-12..2022-09|pct0a} below December 2021. There was no recession. The biggest losers were the companies whose profits lay furthest in the future, which a higher discount rate hurts most."
-     ],
-     "chart": {
-      "title": "S&P 500 and the 10-year real yield, 2019–2026",
-      "from": "2019-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "SPX",
-        "name": "S&P 500, month-end",
-        "fmt": "num0",
-        "color": "var(--color-cool)"
-       },
-       {
-        "id": "DFII10",
-        "name": "10-year real yield (TIPS)",
-        "fmt": "pct2",
-        "right": true,
-        "color": "var(--color-bad)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2022-01",
-        "label": "Real yields turn up"
-       },
-       {
-        "at": "2023-10",
-        "label": "Real yield high"
-       }
-      ],
-      "caption": "In 2022 the two lines move in mirror image: the real yield goes from {min:DFII10@2021-01..2021-12|pct2} to above 1.5% and stocks fall. After 2023 the link breaks: real yields stayed high, near {max:DFII10@2023-01..2027-12|pct2} at their peak, and stocks rose anyway on AI-driven profits.",
-      "link": [
-       "#rates?s=yields",
-       "Rates: live yields and the curve"
-      ]
-     }
-    },
-    {
-     "title": "AI and the new highs",
-     "body": [
-      "Spending on artificial intelligence lifted the largest technology companies, and the index more than doubled from the 2022 low. Its highest month-end close here was {max:SPX@2023-01..2026-12|num0} in {maxd:SPX@2023-01..2026-12}, with the 10-year Treasury yield at {v:DGS10@2026-10|pct2} in October 2026, higher than at any point in the 2010s.",
-      "Rising profits beat rising rates this time. Whether that lasts depends on the profits, which is exactly the question the dot-com bust answered the hard way."
+      "People ask what a rate decision will do to shares. The record suggests asking why it was made. An increase because business is booming and one because inflation is out of hand look the same on the day. So do a cut made in comfort and a cut made in fear.",
+      "This is a common trap with anything that is done in response to trouble. Before deciding what a remedy does, it helps to know when it is used."
      ]
     }
    ],
-   "sources": "S&P Dow Jones Indices via Yahoo Finance (S&P 500 month-end closes), Federal Reserve H.15 (fed funds, 10-year Treasury and 10-year TIPS yields). Percentage changes are calculated here from month-end closes, so they differ slightly from peak-to-trough figures using daily prices.",
+   "sources": "S&P Dow Jones Indices via Yahoo Finance (S&P 500 month-end closes, without dividends), Federal Reserve H.15 (federal funds rate, 10-year inflation-protected Treasury yield), Bureau of Labor Statistics (CPI). Calculated here: the change in the index from the month-end before the first move of each round to the month of the last. Increases: February 1994 to February 1995, June 1999 to May 2000, June 2004 to June 2006, December 2015 to December 2018, March 2022 to July 2023. Cuts: July 1995 to January 1996, September to November 1998, January 2001 to June 2003, September 2007 to December 2008, July 2019 to March 2020, September 2024 to December 2025. The single increase of March 1997 is left out. Falls and recoveries use month-ends, so they differ a little from figures based on daily prices.",
    "lessons": [
     {
      "title": "Most market swings are changes in the discount rate",
@@ -1685,73 +1701,73 @@
    "id": "credit-cycle",
    "tab": "banking",
    "kicker": "Banking",
-   "title": "When banks say no",
-   "dek": "Every quarter the Fed sends a short questionnaire to senior loan officers at about 80 banks: are you making it harder or easier to borrow? Their answers are one of the most reliable early warnings in economics. When banks tighten, businesses and households feel it a few quarters later, and the delinquency data shows exactly how much.",
+   "title": "Banks say they have tightened, on balance, for thirty-six years. They can't have",
+   "dek": "Every quarter the Federal Reserve asks loan officers whether it has become harder to get a business loan from their bank. The answers are followed closely as an early warning of recession. Add them all up and they say something that can't be true, which is a good way to learn what the survey is for.",
    "from": "1991-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{max:DRTSCILM@2008-01..2009-12|num0}%",
-     "label": "net share of banks tightening business lending, {maxd:DRTSCILM@2008-01..2009-12|q}"
+     "value": "+6.6 points",
+     "label": "average answer since 1990: more banks tightening than easing (calculated)"
     },
     {
-     "value": "{max:DRTSCILM@2020-01..2020-12|num0}%",
-     "label": "in the 2020 pandemic"
+     "value": "{max:DRTSCILM@2008-01..2008-12|pct0}",
+     "label": "net share of banks tightening in {maxd:DRTSCILM@2008-01..2008-12|q}, the highest"
     },
     {
-     "value": "{max:DRCCLACBS@2007-07..2011-12|pct2}",
-     "label": "credit card delinquency peak, {maxd:DRCCLACBS@2007-07..2011-12|q}"
+     "value": "4 of 6",
+     "label": "episodes of widespread tightening that went with a recession (calculated)"
     },
     {
      "value": "{v:DRCCLACBS@2026-07|pct2}",
-     "label": "card delinquency, Q3 2026"
+     "label": "credit card payments overdue, Q3 2026"
     }
    ],
    "sections": [
     {
-     "title": "How to read the survey",
+     "title": "What is asked",
      "body": [
-      "The number shown is the share of banks tightening standards on loans to large and mid-sized companies, minus the share easing. Above zero, credit is getting harder to get; below zero, easier. It is a judgement by the people who sign off on the loans, made before any losses show up in the accounts.",
-      "Every recession since 1990 was preceded or accompanied by a jump in this line. Not every jump was followed by a recession."
+      "The survey covers about 80 large banks. The main figure is the share that made business loans harder to get in the past three months, less the share that made them easier. If 50% tightened and 10% eased, it is 40.",
+      "So it describes a change and not a level. A reading of zero doesn't mean that credit is easy. It means that nothing much has moved since the last time. After a year of tightening, zero says that banks are still as strict as they became."
      ],
      "chart": {
-      "title": "Banks tightening business-loan standards (net %) and card delinquency",
+      "title": "Banks tightening business loans, and overdue cards",
       "from": "1991-01",
       "to": "2026-12",
       "series": [
        {
         "id": "DRTSCILM",
-        "name": "Net % of banks tightening, large and mid-sized firms",
-        "fmt": "num0",
+        "name": "Net share of banks tightening, %",
+        "fmt": "pct0",
         "color": "var(--color-cool)"
        },
        {
         "id": "DRCCLACBS",
-        "name": "Credit card delinquency rate",
-        "fmt": "pct2",
-        "right": true,
-        "color": "var(--color-bad)"
+        "name": "Credit card payments overdue, %",
+        "fmt": "pct1",
+        "color": "var(--color-bad)",
+        "right": true
        }
       ],
       "notes": [
        {
-        "at": "2000-10",
-        "label": "Dot-com"
+        "at": "2001-01",
+        "label": "2001"
        },
        {
         "at": "2008-10",
-        "label": "Credit crunch"
+        "label": "2008"
        },
        {
-        "at": "2020-04",
-        "label": "Pandemic"
+        "at": "2020-07",
+        "label": "2020"
        },
        {
-        "at": "2023-04",
-        "label": "SVB"
+        "at": "2023-07",
+        "label": "2023"
        }
       ],
-      "caption": "The blue spikes come first; the red delinquency line follows with a lag, except in 2020, when it fell instead of rising. Stimulus broke the usual link.",
+      "caption": "Blue spikes and then drops back to zero or below. Red moves slowly and usually later. In 2020 it went the other way.",
       "link": [
        "#economy?s=consumer",
        "Economy: consumer"
@@ -1759,64 +1775,79 @@
      }
     },
     {
-     "title": "Easy credit, then the crunch",
+     "title": "Add it up",
      "body": [
-      "During the housing boom banks eased standards for business loans in almost every quarter, with a net {min:DRTSCILM@2004-01..2007-06|num0a}% easing at the extreme. Card delinquency was {v:DRCCLACBS@2006-07|pct2}, low by past standards.",
-      "Losses on mortgages then forced banks to rebuild capital. A net {max:DRTSCILM@2007-07..2010-06|num0}% tightened business lending standards in {maxd:DRTSCILM@2007-07..2010-06|q}, and card delinquency peaked at {max:DRCCLACBS@2007-07..2011-12|pct2} in {maxd:DRCCLACBS@2007-07..2011-12|q} as unemployment reached 10%."
+      "Since changes accumulate, it should be possible to add them. Over 147 quarters the average is 6.6 points on the side of tightening (calculated). If the answers meant what they say, business credit would now be harder to get than at any time since the survey began, harder than at the bottom of 2009.",
+      "The banks themselves say otherwise. Once a year the Fed also asks about the level: where do your standards stand in the range that they have covered since 2005? In July 2026 they said that for most business loans they were on the easier side of the middle.",
+      "Both answers come from the same people. One likely reason is human. Tightening is a decision that a loan officer remembers, taken in a meeting with a memo. Easing tends to happen quietly, one exception at a time, when competitors are lending and nothing is going wrong. Another is that the survey counts banks and not the size of the step, so one large easing can undo several small tightenings and be counted once."
      ],
-     "quote": "Credit is easiest to get when you need it least, and hardest when you need it most. The loan officer survey measures how wide that gap is getting."
+     "quote": "Tightening is a decision that a loan officer remembers. Easing tends to happen quietly."
     },
     {
-     "title": "2020: tight standards, healthy borrowers",
+     "title": "How good is the warning?",
      "body": [
-      "Banks tightened sharply in 2020, a net {max:DRTSCILM@2020-01..2020-12|num0}%, almost as much as in 2008. But stimulus payments let households pay down their cards, and delinquency fell to {min:DRCCLACBS@2020-01..2022-12|pct2} in {mind:DRCCLACBS@2020-01..2022-12|q}, the lowest in this data.",
-      "It's the one episode where the two lines in the chart moved in opposite directions, and a reminder that delinquencies depend on incomes as much as on credit."
+      "Count the times when the figure went above 20. There have been six: 1990, 1998, 2000, 2008, 2020 and 2022. Four went with a recession. In 1998 and 2022 none came (calculated).",
+      "Now look at the timing. In 2000 the figure passed 20 in the spring, almost a year before the recession. That was a true warning. In 2008 it did so in January, a month after the recession had started. In 2020 it followed the lockdowns. In 1990 it was high in the first quarter that we have, three months before the recession, so nobody can say when it rose. In thirty-six years there has been one clear case of advance notice."
      ]
     },
     {
-     "title": "2023–2026: higher rates and a slow squeeze",
+     "title": "Then why do people watch it?",
      "body": [
-      "After Silicon Valley Bank failed in March 2023, a net {max:DRTSCILM@2023-01..2023-12|num0}% of banks tightened. With the funds rate above 5%, card delinquency climbed to {max:DRCCLACBS@2023-01..2026-07|pct2} in {maxd:DRCCLACBS@2023-01..2026-07|q}, above its pre-pandemic level, and was {v:DRCCLACBS@2026-07|pct2} in the third quarter of 2026.",
-      "Banks have since stopped tightening: the net share was {v:DRTSCILM@2026-10|num0}% in the latest survey. This time the squeeze on households came less from banks saying no and more from the price of saying yes: credit card rates above 20%."
+      "Because it is good at something else. Studies find that after banks tighten, lending and output are weaker for several quarters, even allowing for what was already known about the economy. It tells you less about whether a slump is coming than about how bad it may become once it has begun.",
+      "That is a matter of mechanism. A firm that can't renew its credit cuts its orders. Its supplier has a worse year and looks riskier to its own bank. In 2008 a net {v:DRTSCILM@2008-10|pct0} of banks were tightening, and overdue card payments went from {v:DRCCLACBS@2007-01|pct1} in early 2007 to {max:DRCCLACBS@2009-01..2009-12|pct1} in 2009."
+     ]
+    },
+    {
+     "title": "When the link broke",
+     "body": [
+      "In 2020 a net {v:DRTSCILM@2020-07|pct0} of banks tightened, nearly as many as in 2008, and card payments got better. Overdue balances fell to {min:DRCCLACBS@2020-01..2022-12|pct1} in {mind:DRCCLACBS@2020-01..2022-12|q}, the lowest on record here. Government payments had reached households while there was little to spend them on.",
+      "In 2022 and 2023 banks tightened again and the economy grew anyway. Many firms had borrowed cheaply for years ahead, and some large ones had stopped depending on banks at all. Private lending funds are not in the survey."
      ],
      "chart": {
-      "title": "Card delinquency and the Fed funds rate, 2019–2026",
+      "title": "Overdue cards and the Fed's rate",
       "from": "2019-01",
       "to": "2026-12",
       "series": [
        {
         "id": "DRCCLACBS",
-        "name": "Credit card delinquency rate",
-        "fmt": "pct2",
+        "name": "Credit card payments overdue, %",
+        "fmt": "pct1",
         "color": "var(--color-bad)"
        },
        {
         "id": "FEDFUNDS",
-        "name": "Fed funds rate",
-        "fmt": "pct2",
-        "right": true,
-        "color": "var(--color-ok)"
+        "name": "Fed funds rate, %",
+        "fmt": "pct1",
+        "color": "var(--color-cool)",
+        "right": true
        }
       ],
       "notes": [
        {
-        "at": "2022-03",
-        "label": "Hikes begin"
+        "at": "2021-07",
+        "label": "Lowest"
        },
        {
-        "at": "2023-03",
-        "label": "SVB"
+        "at": "2024-04",
+        "label": "Peak"
        }
       ],
-      "caption": "Delinquencies bottomed in mid-2021, as pandemic savings started to run down, and then climbed through two years of higher rates, levelling off only after the Fed began cutting. Card rates reprice quickly; the strain shows up with a lag.",
+      "caption": "Red begins to climb before the Fed raises rates and levels off in 2024, before the first cut.",
       "link": [
        "#economy?s=consumer",
        "Economy: consumer"
       ]
      }
+    },
+    {
+     "title": "Reading a survey of opinion",
+     "body": [
+      "The latest reading is {v:DRTSCILM@2026-10|pct0}. Taken with the average of the past, that is a mild sign of ease, though the number is above zero.",
+      "Many surveys have a tilt of this kind. Most drivers rate themselves above average, and most firms say that finding staff is hard. The tilt does no harm once you know it. What misleads is to treat zero as neutral because it looks like the middle. With people's answers, the middle has to be measured."
+     ]
     }
    ],
-   "sources": "Federal Reserve Senior Loan Officer Opinion Survey (net percentage of domestic banks tightening standards for C&I loans to large and middle-market firms), Federal Reserve (delinquency rate on credit card loans, all commercial banks, seasonally adjusted), Federal Reserve H.15 (fed funds). Quarterly survey data are dated to the start of the quarter.",
+   "sources": "Federal Reserve, Senior Loan Officer Opinion Survey: net percentage of domestic banks tightening standards on commercial and industrial loans to large and middle-market firms, second quarter of 1990 to fourth quarter of 2026, and the yearly question on the level of standards, July 2026. Federal Reserve, overdue rate on credit card loans at all commercial banks, seasonally adjusted. National Bureau of Economic Research (recession dates). Quarterly figures are dated to the start of the quarter. Calculated here: the average of 147 quarters, the running total, and the episodes in which the net share reached 20%. The running total is a rough test, because banks are counted equally and a small change counts as much as a large one.",
    "lessons": [
     {
      "title": "When loan officers tighten, lending and output follow",
@@ -1840,76 +1871,77 @@
    "id": "shale-revolution",
    "tab": "oilgas",
    "kicker": "Oil & Gas",
-   "title": "From importer to the world's biggest producer",
-   "dek": "In 2008 US oil production was at its lowest since 1946 and the country imported most of what it used. Energy policy was built around managing decline. Then a few mid-sized companies in Texas and North Dakota combined two old techniques, and within a decade the US was the largest oil and gas producer on earth.",
+   "title": "Half of America's extra oil goes abroad",
+   "dek": "American oil wells produce {v:EIA_CRUDE_PROD@2026-09|mb1} barrels a day, almost three times as much as in 2008. It is often said that this freed the country from foreign oil. Follow the extra barrels and you find that only some of them did that. The largest part left the country.",
    "from": "2000-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{v:EIA_CRUDE_PROD@2008-06|mb1}",
-     "label": "barrels a day of crude produced in mid-2008"
+     "value": "+8.6 million",
+     "label": "barrels a day: rise in US crude production, 2005 to 2026 (calculated)"
     },
     {
-     "value": "{v:EIA_CRUDE_PROD@2026-09|mb1}",
-     "label": "September 2026"
+     "value": "51%",
+     "label": "of the rise matched by higher exports (calculated)"
     },
     {
-     "value": "{v:EIA_CRUDE_EXP@2026-09|mb1}",
-     "label": "barrels a day exported, a trade that was banned until 2015"
+     "value": "44%",
+     "label": "matched by lower imports; the other 5% went to more use at home (calculated)"
     },
     {
-     "value": "{pch:EIA_CRUDE_IMP@2006-01..2026-09|pct0}",
-     "label": "change in crude imports, January 2006 to September 2026"
+     "value": "{v:EIA_CRUDE_IMP@2026-09|mb1}",
+     "label": "barrels of crude a day still imported, September 2026"
     }
    ],
    "sections": [
     {
-     "title": "Decline and dependence",
+     "title": "Two old ideas",
      "body": [
-      "Conventional fields were running down. Production slid from {v:EIA_CRUDE_PROD@2000-01|mb2} barrels a day in 2000 to {v:EIA_CRUDE_PROD@2008-06|mb2} in mid-2008, while imports peaked at {max:EIA_CRUDE_IMP@2000-01..2008-12|mb2} a day. Oil above $100 made expensive new techniques worth trying."
+      "In 2008 US production was the lowest since the 1940s, and energy policy was mostly about managing the decline. In Texas and North Dakota a few middling companies were trying something. They drilled down and then sideways, for a mile or two, through rock that was known to hold oil and wouldn't release it. Then they cracked the rock with water, sand and chemicals under pressure.",
+      "Neither idea was new. Oil at $100 a barrel paid for the experiments. By November 2014 production had gone from {v:EIA_CRUDE_PROD@2008-06|mb1} to {v:EIA_CRUDE_PROD@2014-11|mb1} barrels a day."
      ],
      "chart": {
-      "title": "US crude production, imports and exports, million barrels a day",
+      "title": "US crude oil, million barrels a day",
       "from": "2000-01",
       "to": "2026-12",
       "series": [
        {
         "id": "EIA_CRUDE_PROD",
-        "name": "Production",
-        "fmt": "num2",
-        "scale": 0.001,
-        "color": "var(--color-accent)"
+        "name": "Produced",
+        "fmt": "num1",
+        "color": "var(--color-accent)",
+        "scale": 0.001
        },
        {
         "id": "EIA_CRUDE_IMP",
-        "name": "Imports",
-        "fmt": "num2",
-        "scale": 0.001,
-        "color": "var(--color-cool)"
+        "name": "Imported",
+        "fmt": "num1",
+        "color": "var(--color-cool)",
+        "scale": 0.001
        },
        {
         "id": "EIA_CRUDE_EXP",
-        "name": "Exports",
-        "fmt": "num2",
-        "scale": 0.001,
-        "color": "var(--color-ok)"
+        "name": "Exported",
+        "fmt": "num1",
+        "color": "var(--color-ok)",
+        "scale": 0.001
        }
       ],
       "notes": [
        {
-        "at": "2008-06",
-        "label": "Production low"
+        "at": "2008-09",
+        "label": "Low point"
        },
        {
         "at": "2015-12",
-        "label": "Export ban lifted"
+        "label": "Export ban ends"
        },
        {
-        "at": "2020-04",
+        "at": "2020-05",
         "label": "Pandemic"
        }
       ],
-      "caption": "Production passes imports in late 2013 and never falls back below them. Exports, a flat line at zero until 2015, climb to about two-thirds of imports.",
+      "caption": "Orange passes blue in 2013. Blue falls until about 2020 and then stops falling, while green goes on rising.",
       "link": [
        "#oilgas?s=trade",
        "Oil & Gas: trade"
@@ -1917,55 +1949,62 @@
      }
     },
     {
-     "title": "The boom",
+     "title": "Follow the barrels",
      "body": [
-      "Horizontal drilling lets a single well run sideways for two miles through a thin layer of oil-bearing shale. Hydraulic fracturing cracks the rock so the oil can flow. Neither was new; using them together, at scale, was. Drillers in North Dakota's Bakken and Texas's Eagle Ford and Permian took output from {v:EIA_CRUDE_PROD@2010-01|mb1} to {v:EIA_CRUDE_PROD@2014-11|mb1} barrels a day by November 2014, and imports fell to {v:EIA_CRUDE_IMP@2014-11|mb1}."
+      "Every barrel of crude that is produced or imported is either exported or used, mostly by refineries. So the extra oil can be traced. Between 2005 and the first nine months of 2026 production rose by 8.6 million barrels a day. Exports rose by 4.4 million. Imports fell by 3.8 million. What was used at home went up by 0.4 million (calculated).",
+      "In other words the country refines about as much as it did in 2005, and a barrel pumped in Texas is slightly more likely to have been added to a tanker than to have replaced one."
      ],
-     "quote": "The shale revolution was not a discovery. Everyone knew the oil was there. It was a manufacturing breakthrough: drilling became a repeatable, factory-like process."
+     "quote": "A country can be the world's largest oil producer and still buy six million barrels a day from others."
     },
     {
-     "title": "A price war and the end of the export ban",
+     "title": "Why buy and sell at once?",
      "body": [
-      "OPEC kept pumping to defend market share and WTI fell below $30 in early 2016. Production dipped to {min:EIA_CRUDE_PROD@2015-06..2016-12|mb2} in {mind:EIA_CRUDE_PROD@2015-06..2016-12} as rigs were idled. In December 2015 Congress lifted the 40-year ban on crude exports, passed after the 1973 embargo.",
-      "Shale survived the price war by getting cheaper. Cheaper, faster drilling in the Permian lifted output to {max:EIA_CRUDE_PROD@2017-01..2020-03|mb2} barrels a day in {maxd:EIA_CRUDE_PROD@2017-01..2020-03}, a record at the time, and exports grew to {v:EIA_CRUDE_EXP@2020-02|mb2} a day."
+      "Oil isn't one substance. Shale gives light oil, which flows easily. Many refineries on the Gulf Coast were rebuilt at great cost, before anyone expected shale, to handle heavy oil from places such as Venezuela, Mexico and Canada. Heavy oil sells for less, so a refinery that can use it does well by doing so.",
+      "It pays to sell the light oil to refineries elsewhere and go on buying the heavy kind, most of it from Canada. Until the end of 2015 most exports of crude were banned. When Congress lifted the ban the two trades grew side by side."
      ]
     },
     {
-     "title": "Gas: the bigger revolution",
+     "title": "What independence means",
      "body": [
-      "The same techniques worked on natural gas, with even bigger effects. Marketed gas production rose from {v:EIA_GAS_PROD@2005-01|num1} billion cubic feet a day in 2005 to {v:EIA_GAS_PROD@2026-09|num1} in September 2026. The Henry Hub price, which averaged {max:DHHNGSP@2005-01..2008-12|usd2} per million BTU at its {maxd:DHHNGSP@2005-01..2008-12} peak, has spent most of the years since between $2 and $4.",
-      "Cheap gas pushed coal out of power generation, and the US went from planning import terminals for liquefied natural gas to becoming the world's largest LNG exporter."
+      "Counting fuels as well as crude, the United States has sold more oil than it bought in most years since 2020. That is a real change. A rise in the world price used to send money abroad. Now it moves money from American drivers to American producers, and the country as a whole hardly gains or loses.",
+      "It doesn't protect those drivers. When conflict in the Middle East pushed crude above $100 in the spring of 2026, prices went up in Texas as they did in Japan. Those who want more drilling say that every extra barrel holds down the world price and weakens governments that use oil as a weapon. Those who want less say that the surest protection is to need less oil, and that burning it warms the climate wherever it is sold. The two can agree that being a large producer is not the same as being cut off from the market."
+     ]
+    },
+    {
+     "title": "Gas went further",
+     "body": [
+      "The same methods worked on natural gas. Production went from 52 billion cubic feet a day in 2005 to 123 billion in 2026. Gas is hard to ship, so for years most of the extra stayed at home and the price collapsed: from an average of $8.69 in 2005 to $2.56 in 2019. Cheap gas replaced coal in power stations, which cut both bills and emissions. The leaks of methane from wells and pipes take back part of the second gain, and how much is disputed."
      ],
      "chart": {
-      "title": "Natural gas production and price",
+      "title": "Natural gas: production and price",
       "from": "2000-01",
       "to": "2026-12",
       "series": [
        {
         "id": "EIA_GAS_PROD",
-        "name": "Marketed production, billion cu ft a day",
-        "fmt": "num1",
-        "color": "var(--color-accent)"
+        "name": "Production, billion cubic feet a day",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
        },
        {
         "id": "DHHNGSP",
-        "name": "Henry Hub, $ per million BTU",
+        "name": "Henry Hub price, $ per million BTU",
         "fmt": "usd2",
-        "right": true,
-        "color": "var(--color-cool)"
+        "color": "var(--color-accent)",
+        "right": true
        }
       ],
       "notes": [
        {
         "at": "2005-10",
-        "label": "Katrina"
+        "label": "Peak price"
        },
        {
         "at": "2022-08",
-        "label": "Europe crisis"
+        "label": "War in Ukraine"
        }
       ],
-      "caption": "Production more than doubles while the price falls and stays low, apart from short spikes in 2008 and 2022. Supply growth this fast usually crushes prices, and here it did.",
+      "caption": "Green more than doubles. Orange falls after 2008 and has spent most of the time since between $2 and $4.",
       "link": [
        "#oilgas?s=markets",
        "Oil & Gas: markets"
@@ -1973,14 +2012,14 @@
      }
     },
     {
-     "title": "Discipline, and new records anyway",
+     "title": "Slower now",
      "body": [
-      "The pandemic cut oil output to {min:EIA_CRUDE_PROD@2020-04..2021-12|mb2} in {mind:EIA_CRUDE_PROD@2020-04..2021-12}. Producers then put paying shareholders ahead of growth, yet output still reached {max:EIA_CRUDE_PROD@2022-01..2026-09|mb2} in {maxd:EIA_CRUDE_PROD@2022-01..2026-09}, {pch:EIA_CRUDE_PROD@2008-06..2026-09|pct0a} above mid-2008. Imports were {v:EIA_CRUDE_IMP@2026-09|mb2} a day in September 2026.",
-      "The US still imports crude, mostly heavy grades from Canada that its Gulf Coast refineries were built to process, and exports the light shale oil they weren't. Counting all petroleum products, the country has been a net exporter since 2020."
+      "From 2010 to 2019 crude production grew by 0.76 million barrels a day each year. From 2019 to 2026 it grew by 0.21 million, at much the same average price (calculated). Investors who lost money in the rush now want dividends more than growth, and the best rock is drilled first.",
+      "In 2005 hardly anyone forecast this boom. The experts were not foolish. They counted the oil that could be got out with the methods of the day, and the methods changed. It is a reason for care with any figure for how much is left, and with any promise about how long it will last."
      ]
     }
    ],
-   "sources": "EIA (crude oil production, imports and exports, monthly; marketed natural gas production; Henry Hub spot price). Daily prices are shown as monthly averages calculated here.",
+   "sources": "Energy Information Administration (crude oil production, imports and exports; marketed natural gas production; Henry Hub price; WTI crude). Monthly figures; 2026 is the average of January to September, except for prices. Calculated here: the changes between the averages of 2005 and 2026. Use at home is production plus imports less exports, so it includes changes in stocks and in the official adjustment for barrels unaccounted for. The split is arithmetic. It doesn't say what would have happened without shale. The figures for exports of crude leave out gasoline, diesel and other products.",
    "lessons": [
     {
      "title": "Shale responds to prices faster than conventional oil",
@@ -2004,37 +2043,44 @@
    "id": "soft-landing-vacancies",
    "tab": "economy",
    "kicker": "Economy",
-   "title": "Nearly six million job openings vanished. The jobs didn't.",
-   "dek": "In 2022 America had more unfilled jobs than at any time on record, and prices were rising at the fastest pace in four decades. Leading economists warned that the openings could not be cut without a jump in unemployment, because in the data it had never happened. In less than four years nearly half of the openings disappeared. Unemployment rose by less than a point.",
+   "title": "The first four million job openings vanished for free. The next two did not",
+   "dek": "In 2022 leading economists warned that America's record number of job openings could not be cut without a jump in unemployment, because it had never happened. Then nearly half of them went and unemployment rose by less than a point. The usual verdict is that the warning was wrong. Split the period in two and it looks more like a warning that came early.",
    "from": "2000-12",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{max:JTSJOL@2001-01..2026-12|mb1}",
-     "label": "job openings at the peak, {maxd:JTSJOL@2001-01..2026-12}"
+     "value": "{max:JTSJOL@2021-01..2023-01|mb1}",
+     "label": "job openings at the peak, {maxd:JTSJOL@2021-01..2023-01}"
     },
     {
-     "value": "{pch:JTSJOL@2022-03..2025-12}",
-     "label": "change in openings, March 2022 to December 2025"
+     "value": "+0.1 points",
+     "label": "rise in unemployment while openings fell by 3.8 million, March 2022 to December 2023 (calculated)"
     },
     {
-     "value": "{d:UNRATE@2022-03..2025-12|pp1}",
-     "label": "change in the unemployment rate over the same months"
+     "value": "+0.6 points",
+     "label": "rise while they fell by a further 2.0 million, to December 2025 (calculated)"
     },
     {
-     "value": "{d:UNRATE@2007-03..2009-07|pp1}",
-     "label": "change in unemployment when openings fell {pch:JTSJOL@2007-03..2009-07|pct0a} in 2007–09"
+     "value": "2.0 and 0.9",
+     "label": "openings for each unemployed person, March 2022 and December 2025 (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "The rule: fewer openings, more unemployment",
+     "title": "A curve with a bend",
      "body": [
-      "Job openings and unemployment are two sides of the same market. When business is good, firms post more jobs and fewer people are looking. When business turns, the postings go first and the layoffs follow. Economists call the link between the two the Beveridge curve, after the British economist William Beveridge.",
-      "The two recessions before the pandemic followed the script. From December 2000 to September 2003 openings fell {pch:JTSJOL@2000-12..2003-09|pct0a} and unemployment rose from {v:UNRATE@2000-12|pct1} to {v:UNRATE@2003-09|pct1}. From March 2007 to July 2009 openings fell {pch:JTSJOL@2007-03..2009-07|pct0a} and unemployment went from {v:UNRATE@2007-03|pct1} to {v:UNRATE@2009-07|pct1}."
+      "When business is good, firms post more jobs and fewer people are out of work. When it turns, the reverse. Plot one against the other and you get a line that economists call the Beveridge curve, after William Beveridge.",
+      "It isn't straight. If an employer has one opening and closes it, somebody doesn't get a job. If it has ten openings that it can't fill and closes five, nobody may notice, because there weren't enough applicants to fill them anyway. So the cost of losing openings should be small when they are plentiful, and grow as they become scarce."
+     ]
+    },
+    {
+     "title": "The argument of 2022",
+     "body": [
+      "In March 2022 there were {v:JTSJOL@2022-03|mb1} openings, two for every unemployed person. Inflation was above 8% and the Fed was raising rates. Olivier Blanchard, Alex Domash and Lawrence Summers went through the record since the 1950s and found that openings had never come down far without a clear rise in unemployment.",
+      "Andrew Figura and Christopher Waller, a Fed governor, answered that openings had never been so high either. The country was on the steep part of the curve, they said, where openings can fall a long way with little change in unemployment. Both arguments used the same history. They differed about where on the curve the country was standing."
      ],
      "chart": {
-      "title": "Job openings and the unemployment rate",
+      "title": "Job openings and unemployment",
       "from": "2000-12",
       "to": "2026-12",
       "series": [
@@ -2055,79 +2101,39 @@
       ],
       "notes": [
        {
-        "at": "2009-07",
-        "label": "Openings hit bottom"
+        "at": "2007-03",
+        "label": "2007"
        },
        {
         "at": "2022-03",
-        "label": "Peak"
+        "label": "Openings peak"
        }
       ],
-      "caption": "For twenty years the two lines are mirror images: when blue falls, red rises. Now look to the right of the 2022 peak. Blue drops by {d:JTSJOL@2022-03..2025-12|mb1a} openings, and red barely lifts.",
+      "caption": "In 2001 and 2008 blue falls and red rises at once. After 2022 blue falls a long way before red begins to move.",
       "link": [
        "#economy?s=labour",
-       "Economy: labour"
+       "Economy: labor"
       ]
      }
     },
     {
-     "title": "2021–22: a labour market running hot",
+     "title": "The test, in two halves",
      "body": [
-      "When the economy reopened, employers all tried to hire at once. Openings went from {v:JTSJOL@2020-12|mb1} at the end of 2020 to {v:JTSJOL@2022-03|mb1} in March 2022, against {v:JTSJOL@2020-02|mb1} just before the pandemic. Workers noticed. The share quitting each month, usually to take another job, reached {max:JTSQUR@2021-01..2022-12|pct1} in {maxd:JTSQUR@2021-01..2022-12}, the highest since the survey began in December 2000.",
-      "Bargaining power showed up in pay. The Atlanta Fed's tracker, which follows the same workers over time, had wages growing {max:FRBATLWGT3MMAUMHWGO@2021-01..2023-12|pct1} a year in {maxd:FRBATLWGT3MMAUMHWGO@2021-01..2023-12}. That was good for workers. It worried a central bank facing inflation of {max:CPIAUCSL:yoy@2022-01..2022-12|pct1}."
+      "By December 2023 openings were down to {v:JTSJOL@2023-12|mb1}, a loss of 3.8 million. Unemployment had gone from {v:UNRATE@2022-03|pct1} to {v:UNRATE@2023-12|pct1}. That is as close to free as a survey can show.",
+      "In the next two years openings fell by another 2.0 million, and unemployment went up to {v:UNRATE@2025-12|pct1}. Measured for each point off the vacancy rate, the second half cost about twelve times as much as the first. It still cost far less than in 2007 to 2009, when each point came with almost three points of unemployment (calculated).",
+      "Put it as a forecast. Had the rule of 2007 to 2009 applied to the whole fall, unemployment would have gone up by about ten points. It went up by 0.7 (calculated).",
+      "The bend was where the theory said that it would be. Openings became costlier to lose as their number came down toward one for each person looking."
      ],
-     "chart": {
-      "title": "The quits rate and wage growth",
-      "from": "2015-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "JTSQUR",
-        "name": "Quits, % of employment each month",
-        "fmt": "pct1",
-        "color": "var(--color-accent)"
-       },
-       {
-        "id": "FRBATLWGT3MMAUMHWGO",
-        "name": "Wage growth, same workers, % a year",
-        "fmt": "pct1",
-        "color": "var(--color-cool)",
-        "right": true
-       }
-      ],
-      "notes": [
-       {
-        "at": "2021-11",
-        "label": "Quits peak"
-       },
-       {
-        "at": "2022-06",
-        "label": "Wage growth peaks"
-       }
-      ],
-      "caption": "Quits turn first and wages follow. Quits peaked in {maxd:JTSQUR@2021-01..2022-12}, wage growth in {maxd:FRBATLWGT3MMAUMHWGO@2021-01..2023-12}. The quits rate has since dropped below where it stood in 2019, which tells you how completely the rush to switch jobs has ended.",
-      "link": [
-       "#economy?s=labour",
-       "Economy: labour"
-      ]
-     }
+     "quote": "Openings became costlier to lose as their number came down toward one for each person looking."
     },
     {
-     "title": "The argument of 2022",
+     "title": "Who paid",
      "body": [
-      "To cool prices, the Fed raised rates from near zero to above 5% in sixteen months. In July 2022 Olivier Blanchard, Alex Domash and Lawrence Summers looked at past peaks in the vacancy rate since the 1950s and found that every large fall from one had come with a clear rise in unemployment. On that record, a painless landing was wishful thinking.",
-      "Later that month Andrew Figura and Christopher Waller, a Fed governor, replied that this time could differ. When openings are extremely plentiful, they argued, the curve is steep. A firm with ten vacancies can give up five of them without firing anybody."
-     ],
-     "quote": "A cancelled job advert hurts far less than a cancelled job. The whole bet on a soft landing was that the first could stand in for the second."
-    },
-    {
-     "title": "What happened: hiring slowed, firing didn't start",
-     "body": [
-      "By December 2025 openings had fallen to {v:JTSJOL@2025-12|mb1}, down {pch:JTSJOL@2022-03..2025-12|pct0a}. Unemployment had gone from {v:UNRATE@2022-03|pct1} to {v:UNRATE@2025-12|pct1}, and its highest reading along the way was {max:UNRATE@2022-03..2026-11|pct1}. Payrolls grew by {d:PAYEMS@2022-03..2025-12|mb1} over the same stretch.",
-      "The reason is in the layoffs. New claims for unemployment benefits averaged {v:ICSA@2022-03|num0} a week in March 2022 and {v:ICSA@2025-12|num0} in December 2025. Companies slowed their hiring. For the most part they did not start laying people off."
+      "Layoffs hardly rose. Employers let go of about 1.4 million people in March 2022, an unusually low figure, and 1.7 million in December 2025, which is fewer than before the pandemic. New claims for benefits stayed near {v:ICSA@2025-12|k0} a week.",
+      "What changed was hiring. It fell from 6.6 million a month to 5.3 million. That is comfortable for those who have a job and hard on those who don't: people leaving school, coming back after having children, or let go by a firm that closed. An economy can have few layoffs and be a bad place to look for work, and the unemployment rate shows it only slowly."
      ],
      "chart": {
-      "title": "Job openings and new jobless claims",
+      "title": "Openings and layoffs",
       "from": "2022-01",
       "to": "2026-12",
       "series": [
@@ -2143,63 +2149,38 @@
         "name": "New jobless claims, thousands a week",
         "fmt": "num0",
         "color": "var(--color-bad)",
-        "scale": 0.001,
-        "right": true
+        "right": true,
+        "scale": 0.001
        }
       ],
       "notes": [
        {
         "at": "2022-03",
-        "label": "Fed starts raising rates"
+        "label": "Openings peak"
        },
        {
-        "at": "2024-09",
-        "label": "Fed starts cutting"
+        "at": "2025-12",
+        "label": "End of 2025"
        }
       ],
-      "caption": "The blue line slides for more than two years. The red line moves in a narrow band, never above {max:ICSA@2022-01..2026-12|num0} a week as a monthly average. In a normal downturn red climbs as blue falls. Here it wobbled but never broke out.",
+      "caption": "Blue falls by nearly half before it steadies. Red wanders between about 185,000 and 250,000 a week and has no trend.",
       "link": [
        "#economy?s=labour",
-       "Economy: labour"
-      ]
-     }
-    },
-    {
-     "title": "The alarm that rang anyway",
-     "body": [
-      "It was not entirely painless. Unemployment drifted up from {v:UNRATE@2023-04|pct1} in April 2023, and in the summer of 2024 it tripped a well-known alarm. The Sahm rule says a recession has probably begun when the three-month average of unemployment rises half a point above its low of the previous year. The real-time reading reached {v:SAHMREALTIME@2024-07|num2} in July 2024 and {max:SAHMREALTIME@2023-01..2025-12|num2} in {maxd:SAHMREALTIME@2023-01..2025-12}.",
-      "No recession has been declared for that period. Claudia Sahm, who devised the rule, had cautioned that a fast-growing supply of workers could set it off without a slump. That is a different kind of rise: more people looking for work rather than more people losing it. It still left a market that is harder to get into, because low layoffs protect those with jobs, not those searching for one."
-     ],
-     "chart": {
-      "title": "The Sahm rule, real-time reading",
-      "from": "2021-06",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "SAHMREALTIME",
-        "name": "Rise in 3-month average unemployment from its 12-month low, points",
-        "fmt": "num2",
-        "color": "var(--color-bad)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2024-08",
-        "label": "False alarm"
-       }
-      ],
-      "caption": "The trigger is 0.5. The reading crossed it in July 2024, topped out at {max:SAHMREALTIME@2023-01..2025-12|num2} and then slid back, with no grey recession band. A second bump in late 2025 stopped short. Compare the real thing: it reached {max:SAHMREALTIME@2001-01..2002-12|num1} around the 2001 recession, {max:SAHMREALTIME@2008-01..2010-12|num1} in the 2008–09 one and {max:SAHMREALTIME@2020-01..2020-12|num1} in 2020.",
-      "link": [
-       "#economy?s=labour",
-       "Economy: labour"
+       "Economy: labor"
       ]
      }
     },
     {
      "title": "Was it a soft landing?",
      "body": [
-      "On jobs, yes. On prices, only partly. CPI inflation came down from {max:CPIAUCSL:yoy@2022-01..2022-12|pct1} to {min:CPIAUCSL:yoy@2025-01..2025-12|pct1} in {mind:CPIAUCSL:yoy@2025-01..2025-12} without a recession, which is what the sceptics had doubted. But it has not settled at the Fed's target: it was {v:CPIAUCSL:yoy@2026-11|pct1} in November 2026.",
-      "There is a second caution. The trick can't be repeated from here. Openings recovered to {v:JTSJOL@2026-10|mb1} by October 2026, but that is not far above the level before the pandemic. Unemployment was {v:UNRATE@2026-11|pct1} in November. Most of the cushion of surplus vacancies that absorbed the last round of rate rises has gone. If demand for workers falls again, the old rule has a better chance of applying."
+      "For jobs it was softer than nearly anyone had forecast. Inflation came down from {max:CPIAUCSL:yoy@2022-01..2022-12|pct1} to {v:CPIAUCSL:yoy@2025-04|pct1} in April 2025 with no recession. How far higher rates deserve the credit is disputed, since ports cleared and energy got cheaper at the same time. Nor did it last. Inflation was {v:CPIAUCSL:yoy@2026-11|pct1} in November 2026, and the Fed has begun to raise rates again."
+     ]
+    },
+    {
+     "title": "The cushion next time",
+     "body": [
+      "In October 2026 there were {v:JTSJOL@2026-10|mb1} openings, about one for each unemployed person. That is much the same as before the pandemic and half of what it was in March 2022.",
+      "So the two camps of 2022 may both be proved right, one after the other. A fall in demand was cheap because there was a surplus to lose. The surplus has gone. Anyone who takes the painless years as evidence of what higher rates cost is reading one end of a curve and expecting the other to be the same."
      ]
     }
    ],
@@ -2220,41 +2201,41 @@
      "cite": "Shimer (2012), *Reassessing the Ins and Outs of Unemployment*, Review of Economic Dynamics; Elsby, Michaels and Solon (2009), *The Ins and Outs of Cyclical Unemployment*, American Economic Journal: Macroeconomics."
     }
    ],
-   "sources": "BLS (job openings and quits from the JOLTS survey, unemployment, payrolls, CPI), Department of Labor (initial jobless claims), Federal Reserve Bank of Atlanta (wage growth tracker), Federal Reserve Bank of St. Louis (real-time Sahm rule), Federal Reserve (policy dates), NBER (recession dates). Claims are monthly averages of weekly figures. Percentage changes and inflation rates are calculated from the published series."
+   "sources": "Bureau of Labor Statistics (job openings, hires, layoffs, unemployment, payrolls, CPI) and Department of Labor (new claims). Calculated here: openings divided by the number of unemployed people, and the vacancy rate, which is openings as a share of openings plus payrolls. It fell by 2.4 points from March 2022 to December 2023 while unemployment rose by 0.1, then by 1.2 points to December 2025 while unemployment rose by 0.6. From March 2007 to July 2009 it fell by 1.8 points and unemployment rose by 5.1. A change of 0.1 in monthly unemployment is within the survey's margin of error, so the first figure means little or nothing and the ratio between the halves is rough. Hires and layoffs, from the same survey as openings, are not on the charts."
   },
   {
    "kind": "case",
    "id": "money-that-woke-up",
    "tab": "liquidity",
    "kicker": "Liquidity",
-   "title": "The money that slept, and the money that didn't",
-   "dek": "After 2008 the Fed created reserves by the trillion and inflation did nothing. After 2020 it did so again and prices rose faster than at any time in four decades. Same central bank, same tool, opposite result. The difference is in a number most people had stopped watching: how much of the money reached ordinary bank accounts.",
+   "title": "Two floods of money. One was hoarded and one was spent",
+   "dek": "Between 2007 and 2019 the amount of money Americans held doubled, and inflation stayed low. After 2019 it rose by another half, and prices jumped. Many people learned from the first episode that money doesn't matter, and from the second that it does. One sum fits both.",
    "from": "2006-01",
    "to": "2026-12",
    "stats": [
     {
-     "value": "{max:M2SL:yoy@2020-01..2021-12|pct1}",
-     "label": "fastest yearly growth in M2, {maxd:M2SL:yoy@2020-01..2021-12}"
+     "value": "+105% and +49%",
+     "label": "growth in M2 and in national spending, late 2007 to late 2019 (calculated)"
     },
     {
-     "value": "{max:M2SL:yoy@2008-01..2014-12|pct1}",
-     "label": "fastest in the years of crisis bond-buying, 2008–14"
+     "value": "+52% and +51%",
+     "label": "the same, late 2019 to the third quarter of 2026 (calculated)"
     },
     {
-     "value": "{max:CPIAUCSL:yoy@2021-01..2022-12|pct1}",
-     "label": "peak CPI inflation, {maxd:CPIAUCSL:yoy@2021-01..2022-12}"
+     "value": "{max:M2SL:yoy@2020-01..2022-12|pct1}",
+     "label": "fastest yearly growth in M2, {maxd:M2SL:yoy@2020-01..2022-12}"
     },
     {
      "value": "{min:M2SL:yoy@2022-01..2024-12|pct1}",
-     "label": "deepest yearly fall in M2, {mind:M2SL:yoy@2022-01..2024-12}"
+     "label": "deepest yearly fall, {mind:M2SL:yoy@2022-01..2024-12}"
     }
    ],
    "sections": [
     {
      "title": "Two kinds of money",
      "body": [
-      "**Reserves** are what banks hold in their accounts at the Fed. They settle payments between banks and never leave that system. **M2** is what the rest of us hold: cash, checking and savings accounts, small time deposits and retail money market funds. You can spend M2. You can't spend a reserve.",
-      "When the Fed buys a bond, it always creates reserves. Whether it also creates M2 depends on who sold the bond and on what banks and the government do next. That gap is the whole story."
+      "When the Federal Reserve buys a bond it pays with **reserves**. These are balances that banks hold at the Fed, and nobody else can own them. What the rest of us have is **M2**: cash, bank accounts, small savings deposits and shares in money market funds.",
+      "Buying bonds always creates reserves. It adds to M2 only if the seller was a household, a fund or a firm, and what happens next depends on whether banks lend and governments borrow. So the first question is how much of the money reached people. The second is what they did with it."
      ],
      "chart": {
       "title": "Bank reserves and M2, $ trillion",
@@ -2263,30 +2244,30 @@
       "series": [
        {
         "id": "M2SL",
-        "name": "M2, what households and firms hold, $ trillion",
+        "name": "M2: money held by the public",
         "fmt": "num1",
         "color": "var(--color-accent)",
         "scale": 0.001
        },
        {
         "id": "WRESBAL",
-        "name": "Bank reserves at the Fed, $ trillion",
-        "fmt": "num2",
+        "name": "Reserves: money held by banks at the Fed",
+        "fmt": "num1",
         "color": "var(--color-cool)",
         "scale": 1e-06
        }
       ],
       "notes": [
        {
-        "at": "2008-10",
-        "label": "Crisis lending and QE"
+        "at": "2008-11",
+        "label": "Fed starts buying bonds"
        },
        {
-        "at": "2020-04",
-        "label": "Pandemic"
+        "at": "2020-03",
+        "label": "Pandemic buying"
        }
       ],
-      "caption": "Both lines are in trillions of dollars on one axis. From 2008 to 2014 the blue line lifts off zero but the orange line keeps its old slope. In 2020 the orange line itself bends sharply upward. That bend is what was missing the first time.",
+      "caption": "After 2008 the blue line leaves zero and the orange one keeps its slope. In 2020 the orange line itself bends upward.",
       "link": [
        "#liquidity",
        "Liquidity: the Fed's balance sheet"
@@ -2294,80 +2275,34 @@
      }
     },
     {
-     "title": "2008–2014: the money that slept",
+     "title": "The money that was held",
      "body": [
-      "Bank reserves went from {v:WRESBAL@2008-06|bm0} in June 2008 to {v:WRESBAL@2014-08|tm2} in August 2014. In 2010 a group of economists and investors warned in an open letter to the Fed that its purchases risked currency debasement and inflation.",
-      "It didn't come. M2 grew at {max:M2SL:yoy@2008-01..2014-12|pct1} a year at its fastest, and at {v:M2SL:yoy@2010-04|pct1} in April 2010. CPI inflation was {v:CPIAUCSL:yoy@2014-10|pct1} when the buying ended in October 2014. Banks were rebuilding capital, households were paying down debt, and few people wanted to borrow. The reserves stayed where they were created."
-     ]
+      "From the end of 2007 to the end of 2019 M2 grew by 105%. National spending, which is the same thing as GDP in dollars, grew by 49% (calculated). Every dollar of yearly spending had 51 cents of money behind it at the start and 70 cents at the end.",
+      "In other words people kept it. Interest rates were close to zero, so there was little to lose by leaving money in the bank. Households had been frightened and were paying off debts. In 2010 a group of economists and investors warned in an open letter that the Fed's purchases risked inflation. They were right that there was a great deal more money. They had not allowed for a public that wanted to hold it."
+     ],
+     "quote": "Every dollar of yearly spending had 51 cents of money behind it at the start and 70 cents at the end."
     },
     {
-     "title": "2020–2021: the money that didn't",
+     "title": "The money that was spent",
      "body": [
-      "In the pandemic the Fed bought bonds again, but this time Congress was sending money to households and firms at the same moment. The Treasury borrowed, the Fed bought Treasuries in the market, and relief payments landed directly in bank accounts. In the spring of 2020 companies also drew on their credit lines and took government-backed loans, which created deposits too.",
-      "M2 went from {v:M2SL@2020-02|tb1} in February 2020 to {v:M2SL@2021-12|tb1} by December 2021, up {pch:M2SL@2020-02..2021-12|pct0}. The saving rate shows the money piling up, with relief payments coming in and much of the economy closed: {v:PSAVERT@2020-04|pct1} of after-tax income in April 2020 and {v:PSAVERT@2021-03|pct1} in March 2021, when the third round of cheques went out, against {v:PSAVERT@2020-02|pct1} before the pandemic."
+      "In 2020 the government borrowed heavily and sent the money straight to households and firms. The Fed bought bonds on a similar scale. By the end of 2021 M2 was up by 39% in two years, and spending by 13%. For a moment it looked like the first episode again, only faster.",
+      "This time the gap closed. By the third quarter of 2026 M2 was 52% above its level of late 2019 and spending was 51% above. The money behind each dollar of spending, which had reached 89 cents in the spring of 2020, was back to about 70. Spending can grow because more is produced or because prices are higher. Output was up by 17% and prices by 28% (calculated)."
      ],
      "chart": {
-      "title": "The personal saving rate and M2 growth",
-      "from": "2018-01",
-      "to": "2024-12",
-      "series": [
-       {
-        "id": "PSAVERT",
-        "name": "Saving rate, % of after-tax income",
-        "fmt": "pct1",
-        "color": "var(--color-ok)"
-       },
-       {
-        "id": "M2SL",
-        "name": "M2, % change on a year earlier",
-        "fmt": "pct1",
-        "color": "var(--color-accent)",
-        "t": "yoy"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2020-04",
-        "label": "First cheques"
-       },
-       {
-        "at": "2021-03",
-        "label": "Third round"
-       },
-       {
-        "at": "2022-06",
-        "label": "Saving rate low"
-       }
-      ],
-      "caption": "The green spikes are relief payments landing when there was little to spend them on. By {mind:PSAVERT@2021-06..2023-12} the saving rate was down to {min:PSAVERT@2021-06..2023-12|pct1}: households were spending nearly everything they earned and had savings to draw on as well.",
-      "link": [
-       "#economy?s=consumer",
-       "Economy: consumer"
-      ]
-     }
-    },
-    {
-     "title": "Sixteen months later",
-     "body": [
-      "M2 growth peaked in {maxd:M2SL:yoy@2020-01..2021-12}, when inflation was still {v:CPIAUCSL:yoy@2021-02|pct1}. Inflation peaked in {maxd:CPIAUCSL:yoy@2021-01..2022-12}, sixteen months later, at {max:CPIAUCSL:yoy@2021-01..2022-12|pct1}.",
-      "It would be easy to stop there and declare the case closed. But money was not acting alone. Factories and ports were jammed, chips were short, and Russia's invasion of Ukraine in February 2022 pushed up food and energy prices. Inflation rose in many countries whose money supply had grown far less. More money gave people the means to pay higher prices; shortages helped decide which prices went up first."
-     ],
-     "quote": "The Fed can fill the reservoir. Prices move when somebody opens the pipe to the houses.",
-     "chart": {
-      "title": "M2 growth and CPI inflation",
+      "title": "M2 growth and inflation, % on a year earlier",
       "from": "2006-01",
       "to": "2026-12",
       "series": [
        {
         "id": "M2SL",
-        "name": "M2, % change on a year earlier",
+        "name": "M2",
         "fmt": "pct1",
         "color": "var(--color-accent)",
         "t": "yoy"
        },
        {
         "id": "CPIAUCSL",
-        "name": "CPI inflation, % on a year earlier",
+        "name": "CPI inflation",
         "fmt": "pct1",
         "color": "var(--color-bad)",
         "t": "yoy"
@@ -2375,19 +2310,19 @@
       ],
       "notes": [
        {
-        "at": "2012-01",
-        "label": "M2 up, prices calm"
+        "at": "2009-01",
+        "label": "First surge"
        },
        {
         "at": "2021-02",
-        "label": "M2 growth peaks"
+        "label": "M2 peaks"
        },
        {
         "at": "2022-06",
         "label": "Inflation peaks"
        }
       ],
-      "caption": "The orange line reached about 10% in early 2009 and again in early 2012, and inflation stayed below 4% from then until 2021. The 2020–21 surge was more than twice as large and the red line followed. Small moves in money told you little; the giant one did not.",
+      "caption": "The surges of 2009 and 2012 leave no mark on prices. The one of 2020 is more than twice as large, and inflation peaks sixteen months after it.",
       "link": [
        "#liquidity",
        "Liquidity: the Fed's balance sheet"
@@ -2395,17 +2330,24 @@
      }
     },
     {
-     "title": "Then money shrank, and prices still didn't fall",
+     "title": "What the sum doesn't prove",
      "body": [
-      "From December 2022 M2 was lower than a year earlier, the first yearly fall in the official series, which starts in 1959. The decline reached {min:M2SL:yoy@2022-01..2024-12|pct1a} in {mind:M2SL:yoy@2022-01..2024-12}. The Fed was letting bonds run off, loan growth was slowing, and savers were moving deposits into higher-paying assets, some of which M2 does not count.",
-      "A simple money rule would have pointed to falling prices or a slump. Inflation did drop, from {max:CPIAUCSL:yoy@2022-01..2022-12|pct1} to {v:CPIAUCSL:yoy@2023-06|pct1} by June 2023, but prices never fell on a yearly basis and real GDP kept growing: at {v:A191RL1Q225SBEA@2023-07|pct1} a year in the third quarter of 2023. The stock of money was still {pch:M2SL@2020-02..2023-10|pct0} larger than before the pandemic, so there was plenty left to spend."
+      "It is an accounting identity, true by definition, and it doesn't say what pushed what. The money may have driven spending. Or prices may have risen for other reasons, such as blocked ports, scarce chips and the war in Ukraine, while the money merely allowed people to pay them. Inflation also rose in countries where money had grown much less.",
+      "Economists who stress money say that no shortage could have raised the general level of prices by so much if people had not had the means. Those who stress supply point out that inflation came down in 2023 while plenty of the extra money was still there. The two may be parts of one story. Without the money the shortages would have made some things dearer and others cheaper."
      ]
     },
     {
-     "title": "What to watch now",
+     "title": "Then it shrank",
      "body": [
-      "M2 grew {v:M2SL:yoy@2026-10|pct1} in the year to October 2026, and CPI inflation was {v:CPIAUCSL:yoy@2026-11|pct1} in November. Growth of about 6% a year was also normal in the mid-2010s, when inflation was below 2%, so on its own it proves nothing.",
-      "The better habit is to ask three questions whenever someone says the Fed is printing money. Did the money reach households and firms, or stop at the banks? Was it a few per cent or a quarter of the total? And could the economy produce more when they tried to spend it? In 2010 the answers were no, small and yes. In 2021 they were yes, huge and not fast enough."
+      "From December 2022 M2 was lower than a year before, for the first time in a record that starts in 1959. The fall reached {min:M2SL:yoy@2022-01..2024-12|pct1a}. By simple arithmetic prices or output should have dropped. Neither did, because people were still running down what they had put aside.",
+      "In October 2026 M2 was growing by {v:M2SL:yoy@2026-10|pct1} a year. That is close to its pace in the mid-2010s, when inflation was under 2%. The growth rate alone is therefore no guide."
+     ]
+    },
+    {
+     "title": "The thing that moved",
+     "body": [
+      "For fifty years economists have looked for a steady link between money and prices, and for most of that time they have been disappointed. This is why. The link runs through a decision that people make: how much money they are comfortable holding. After 2008 they wanted more of it. After 2020 they were given more than they wanted and got rid of it.",
+      "No statistic measures that wish in advance. A central bank knows how much money there is to the nearest billion dollars. It finds out what people meant to do with it at about the same time as everyone else."
      ]
     }
    ],
@@ -2426,7 +2368,7 @@
      "cite": "Bernanke and Blanchard (2025), *What Caused the US Pandemic-Era Inflation?*, American Economic Journal: Macroeconomics; Jordà, Liu, Nechio and Rivera-Reyes (2022), *Why Is U.S. Inflation Higher than in Other Countries?*, FRBSF Economic Letter."
     }
    ],
-   "sources": "Federal Reserve (H.6 money stock, H.4.1 bank reserves), BLS (CPI), BEA (personal saving rate, real GDP). M2 is seasonally adjusted. Reserves are monthly averages of weekly figures. Yearly growth and inflation rates are calculated from the published levels."
+   "sources": "Federal Reserve (H.6 money stock, H.4.1 bank reserves), Bureau of Labor Statistics (CPI), Bureau of Economic Analysis (GDP and real GDP). M2 is seasonally adjusted. Calculated here: the growth of M2 (average of each quarter), of GDP in dollars and of real GDP between the fourth quarter of 2007, the fourth quarter of 2019 and the third quarter of 2026. The rise in prices is that of the GDP price index; consumer prices rose by 30% in the last period. Money behind a dollar of spending is M2 divided by GDP at a yearly rate."
   },
   {
    "kind": "case",
@@ -2669,72 +2611,65 @@
    "id": "michigan-comeback",
    "tab": "states",
    "kicker": "States",
-   "title": "The car industry came back. Michigan's place in the economy didn't.",
-   "dek": "In 2009 General Motors and Chrysler went bankrupt and American car output fell by half. Six years later the factories were busier than before the crash. You would expect the home of the car industry to have bounced back with them. Its share of the US economy never did, and most of the damage was done before the crisis began.",
+   "title": "American car plants make a fifth more than in 1999, with a quarter fewer people",
+   "dek": "In 2009 General Motors and Chrysler went bankrupt and the output of American car plants fell by more than half. Six years later the plants were busier than before the crash. The industry had recovered, and the state that built it had not. To see why, count the workers as well as the cars.",
    "from": "1997-01",
    "to": "2025-12",
    "stats": [
     {
-     "value": "{v:MI_GDP_SHARE@1999-01|pct1}",
-     "label": "Michigan's share of US GDP in 1999"
+     "value": "+20%",
+     "label": "output of US vehicle and parts makers, 1999 to 2025, allowing for quality (calculated)"
     },
     {
-     "value": "{v:MI_GDP_SHARE@2025-01|pct1}",
-     "label": "its share in 2025"
+     "value": "−26%",
+     "label": "number of people they employ, 1999 to 2025 (calculated)"
     },
     {
-     "value": "{pch:IPG3361T3S@2009-06..2015-07}",
-     "label": "change in US motor vehicle and parts output, June 2009 to July 2015"
+     "value": "{v:MI_GDP_SHARE@1999-01|pct2} to {v:MI_GDP_SHARE@2025-01|pct2}",
+     "label": "Michigan's share of US output"
     },
     {
-     "value": "{min:TOTALSA@2008-01..2010-12|num1} million",
-     "label": "yearly pace of car and light truck sales in {mind:TOTALSA@2008-01..2010-12}, the low of the crisis"
+     "value": "−34%",
+     "label": "manufacturing jobs in Michigan, 1999 to 2025 (calculated)"
     }
    ],
    "sections": [
     {
-     "title": "The high point",
+     "title": "The loss that came before the crash",
      "body": [
-      "In the late 1990s Detroit was rich. Gasoline was cheap, pickups and SUVs were selling as fast as they could be built, and they earned far more per vehicle than small cars. Americans bought cars and light trucks at a yearly pace of {v:TOTALSA@2000-01|num1} million in January 2000.",
-      "Michigan produced {v:MI_GDP_SHARE@1999-01|pct2} of US GDP in 1999. For comparison, Washington state, with Boeing and Microsoft, produced {v:WA_GDP_SHARE@1999-01|pct2}."
-     ]
-    },
-    {
-     "title": "The decline that came first",
-     "body": [
-      "It is easy to blame what followed on the financial crisis. The dates don't fit. By 2007, before the recession, Michigan's share had already fallen to {v:MI_GDP_SHARE@2007-01|pct2}. That is {d:MI_GDP_SHARE@1999-01..2007-01|pp2a} lost in eight years, against {d:MI_GDP_SHARE@2007-01..2009-01|pp2a} in the two years of the crash.",
-      "Americans had not stopped buying cars. They were buying them from other companies. Toyota, Honda and others took customers from Detroit's three carmakers, and foreign-owned firms built nearly all their US plants outside Michigan, many of them in the South: Nissan in Tennessee and Mississippi, BMW in South Carolina, Mercedes, Honda and Hyundai in Alabama."
+      "The bankruptcies made the headlines, but they are not when most of the damage was done. Michigan produced {v:MI_GDP_SHARE@1999-01|pct2} of the nation's output in 1999. By 2007, before the recession, it was {v:MI_GDP_SHARE@2007-01|pct2}. That is a fall of 0.67 points in eight years. The two years of the crash took off another 0.27.",
+      "Nor had Americans stopped buying cars. They bought almost as many in 2007 as in 1999. More of them came from Toyota, Honda and other foreign companies, which built nearly all of their American plants in other states, many in the South."
      ],
      "chart": {
-      "title": "Michigan's share of US GDP and US car sales",
+      "title": "Michigan's share of the economy, and car sales",
       "from": "1997-01",
       "to": "2025-12",
       "series": [
        {
         "id": "MI_GDP_SHARE",
-        "name": "Michigan, share of US GDP, % (yearly)",
-        "fmt": "pct2",
+        "name": "Michigan, share of US output",
+        "fmt": "pct1",
         "color": "var(--color-accent)"
        },
        {
         "id": "TOTALSA",
         "name": "Car and light truck sales, millions a year",
-        "fmt": "num1",
+        "fmt": "num0",
         "color": "var(--color-cool)",
         "right": true
        }
       ],
       "notes": [
        {
-        "at": "1999-01",
-        "label": "Michigan's peak"
+        "at": "2007-01",
+        "label": "Before the crash"
        },
        {
-        "at": "2009-02",
-        "label": "Sales hit bottom"
+        "at": "2009-06",
+        "label": "GM bankrupt"
        }
       ],
-      "caption": "Compare the lines from 1999 to 2007. Blue is bumpy but level: the country is buying as many cars as ever. Orange slides almost without a break. Then compare them after 2009. Blue recovers and orange doesn't.",
+      "caption": "From 1999 to 2007 blue moves sideways and orange falls. After 2009 blue recovers and orange doesn't.",
       "link": [
        "#states?s=gdp",
        "States: share of US GDP"
@@ -2742,34 +2677,26 @@
      }
     },
     {
-     "title": "2009: the floor gives way",
+     "title": "What came back",
      "body": [
-      "Then the buyers vanished too. Sales fell from a pace of {v:TOTALSA@2007-01|num1} million in January 2007 to {v:TOTALSA@2009-02|num1} million in February 2009. Output of vehicles and parts dropped {pch:IPG3361T3S@2007-07..2009-06|pct0a} between July 2007 and June 2009. Chrysler filed for bankruptcy in April 2009 and General Motors in June, both with government loans to keep them running while they shed debts, brands, plants and jobs.",
-      "By 2009 Michigan's share of the economy was {v:MI_GDP_SHARE@2009-01|pct2}."
-     ],
-     "quote": "A rescue can save the companies. It can't bring back the years when one state was the industry."
-    },
-    {
-     "title": "A comeback that didn't come home",
-     "body": [
-      "The industry did recover. Output was back above its July 2007 level by 2014 and stood {pch:IPG3361T3S@2007-07..2015-07|pct0a} above it in July 2015. Sales reached a pace of {v:TOTALSA@2015-07|num1} million.",
-      "Michigan stopped falling, which was no small thing. Its share was {v:MI_GDP_SHARE@2016-01|pct2} in 2016, a touch higher than in 2009. But the lost ground was not regained, and then the slide resumed, more gently, to {v:MI_GDP_SHARE@2025-01|pct2} in 2025. The recovery was shared with plants in other states, and the rest of the US economy was growing too."
+      "Then buyers vanished as well. Sales fell to a yearly pace of {min:TOTALSA@2009-01..2009-12|num1} million in {mind:TOTALSA@2009-01..2009-12}, and output fell by 54% from July 2007 to June 2009. The federal government lent the two companies money to keep going while they shed debts, brands, plants and jobs.",
+      "Output did return. By 2015 it was 17% higher than in 2007 (calculated). Michigan's share of the economy went from {v:MI_GDP_SHARE@2009-01|pct2} in 2009 to {v:MI_GDP_SHARE@2016-01|pct2} in 2016, and has since slipped to {v:MI_GDP_SHARE@2025-01|pct2}."
      ],
      "chart": {
-      "title": "US vehicle output and Michigan's share of GDP",
-      "from": "2005-01",
+      "title": "Vehicle output, and Michigan",
+      "from": "1997-01",
       "to": "2025-12",
       "series": [
        {
         "id": "IPG3361T3S",
-        "name": "US motor vehicle and parts output, index",
+        "name": "US output of vehicles and parts, index",
         "fmt": "num0",
         "color": "var(--color-ok)"
        },
        {
         "id": "MI_GDP_SHARE",
-        "name": "Michigan, share of US GDP, % (yearly)",
-        "fmt": "pct2",
+        "name": "Michigan, share of US output",
+        "fmt": "pct1",
         "color": "var(--color-accent)",
         "right": true
        }
@@ -2777,14 +2704,18 @@
       "notes": [
        {
         "at": "2009-06",
-        "label": "GM files for bankruptcy"
+        "label": "Low point"
+       },
+       {
+        "at": "2015-07",
+        "label": "Above the old level"
        },
        {
         "at": "2020-04",
-        "label": "Pandemic shutdown"
+        "label": "Plants closed"
        }
       ],
-      "caption": "The green line falls by half and comes all the way back by 2014. The orange line falls with it, levels off for a few years and then drifts lower. In April 2020 the plants nearly all closed, and output was back within months.",
+      "caption": "Green falls by half and comes all the way back. Orange falls with it, levels off and then drifts down.",
       "link": [
        "#economy?s=autos",
        "Economy: autos"
@@ -2792,48 +2723,65 @@
      }
     },
     {
+     "title": "Count the people",
+     "body": [
+      "In 1999 the country's vehicle and parts makers employed 1.31 million people. In 2025 they employed 0.97 million and produced 20% more. Each worker turned out over 60% more than a quarter of a century before (calculated).",
+      "Turn that round. To build what they build now at the pace of 1999, the plants would need almost 1.6 million people. No fall in orders explains the missing 600,000, because there was none.",
+      "Some of that is better machinery and robots. Some is a change in what a car plant does, since more parts are now made abroad and put together here. The figures also count a better car as more output. All of it has the same effect on a town that depends on the plant. The orders can come back without the jobs.",
+      "It didn't fall evenly. Michigan had 888,000 factory jobs of every kind in 1999 and 586,000 in 2025, a loss of 34%."
+     ],
+     "quote": "The orders can come back without the jobs."
+    },
+    {
+     "title": "Was the rescue worth it?",
+     "body": [
+      "Supporters say that without it the two companies might have been broken up at the worst moment since the 1930s, taking their suppliers with them, and that Michigan would have lost far more. Critics say that taxpayers lost several billion dollars, that some creditors were treated unfairly, and that a firm that knows it will be saved has less reason to be careful. It was begun under President Bush and carried through under President Obama.",
+      "Both arguments are about the companies. Saving an employer and saving a place turn out to be different things, and the second was never quite on offer."
+     ]
+    },
+    {
      "title": "Not every car state lost",
      "body": [
-      "Michigan's neighbours slipped as well, but by less. Ohio's share of the economy fell {pch:OH_GDP_SHARE@1999-01..2025-01|pct0a} between 1999 and 2025 and Indiana's {pch:IN_GDP_SHARE@1999-01..2025-01|pct0a}. Michigan's fell {pch:MI_GDP_SHARE@1999-01..2025-01|pct0a}. Tennessee, which won a good part of the new car plants and grew in other ways too, went up {pch:TN_GDP_SHARE@1999-01..2025-01|pct0a}.",
-      "The lesson is about eggs and baskets. All four states make cars. Michigan was the one that leaned hardest on the same three companies, for its head offices and engineers as well as its factories."
+      "Between 1999 and 2025 Ohio's share of the nation's output fell by 19% and Indiana's by 13%. Michigan's fell by 32%. Tennessee's, which gained several of the new plants and much else, went up by 4% (calculated). All four make cars. Michigan had the head offices, the engineers and the factories of the same three companies.",
+      "A smaller share is not a smaller economy. In dollars Michigan's more than doubled, before allowing for inflation. It grew more slowly than the rest."
      ],
      "chart": {
-      "title": "Four car-making states, share of US GDP",
+      "title": "Four car-making states, share of US output",
       "from": "1997-01",
       "to": "2025-12",
       "series": [
        {
-        "id": "MI_GDP_SHARE",
-        "name": "Michigan",
-        "fmt": "pct2",
-        "color": "var(--color-accent)"
-       },
-       {
         "id": "OH_GDP_SHARE",
         "name": "Ohio",
-        "fmt": "pct2",
+        "fmt": "pct1",
         "color": "var(--color-cool)"
+       },
+       {
+        "id": "MI_GDP_SHARE",
+        "name": "Michigan",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
        },
        {
         "id": "IN_GDP_SHARE",
         "name": "Indiana",
-        "fmt": "pct2",
-        "color": "var(--color-ok)"
+        "fmt": "pct1",
+        "color": "var(--series-4)"
        },
        {
         "id": "TN_GDP_SHARE",
         "name": "Tennessee",
-        "fmt": "pct2",
-        "color": "var(--color-bad)"
+        "fmt": "pct1",
+        "color": "var(--color-ok)"
        }
       ],
       "notes": [
        {
         "at": "2009-06",
-        "label": "GM files for bankruptcy"
+        "label": "GM bankrupt"
        }
       ],
-      "caption": "Michigan starts close to Ohio and ends closer to Tennessee. In 1997 it was {v:MI_GDP_SHARE@1997-01|pct2} against Ohio's {v:OH_GDP_SHARE@1997-01|pct2}. In 2025 it was {v:MI_GDP_SHARE@2025-01|pct2} against {v:OH_GDP_SHARE@2025-01|pct2}.",
+      "caption": "Michigan starts not far below Ohio and ends closer to Tennessee.",
       "link": [
        "#states?s=gdp",
        "States: share of US GDP"
@@ -2841,10 +2789,10 @@
      }
     },
     {
-     "title": "What a falling share does and doesn't mean",
+     "title": "What success looks like from the factory gate",
      "body": [
-      "A smaller share is not a smaller economy. The whole country's output more than tripled in dollars between 1999 and 2025, before adjusting for inflation, so Michigan's still more than doubled. It grew, but others grew faster.",
-      "The slow version of decline is also the one that is easiest to miss. The crash of 2009 had bailouts, hearings and headlines. The larger loss came in the years before it, when car sales were strong and nothing looked like an emergency."
+      "Making more with fewer people is how countries get rich. It is what happened to farming, and nobody would want to go back to an economy in which most people worked the land. The gain goes to buyers, in better and safer cars, and to those who still have the jobs and the shares.",
+      "The cost stays where the jobs used to be. When economists say that an industry has recovered they mean its output, and they are right. People who live near a plant mean something else by the word, and they are right too."
      ]
     }
    ],
@@ -2861,11 +2809,11 @@
     },
     {
      "title": "A rescue can work and still leave the old problem",
-     "body": "Two economists who took part in the decision looked back six years later and judged the outcome of the car rescue favourably: both companies had survived and rebounded. They were insiders, so read it as informed testimony. The study is about the companies and the industry, not about restoring any one state's position.",
+     "body": "Two economists who took part in the decision looked back six years later and judged the outcome of the car rescue favorably: both companies had survived and rebounded. They were insiders, so read it as informed testimony. The study is about the companies and the industry, not about restoring any one state's position.",
      "cite": "Goolsbee and Krueger (2015), *A Retrospective Look at Rescuing and Restructuring General Motors and Chrysler*, Journal of Economic Perspectives."
     }
    ],
-   "sources": "BEA (state GDP in current dollars; national GDP; light vehicle sales), Federal Reserve (industrial production, motor vehicles and parts), Federal Reserve Bank of Chicago (research on where car plants are built). Each state's share is of the total of the 50 states and DC, calculated here; shares are yearly and dated to January. Vehicle output counts all US plants, foreign-owned ones included, and is adjusted for quality, so it is not a count of cars."
+   "sources": "Bureau of Economic Analysis (state and national GDP in current dollars, light vehicle sales), Federal Reserve (industrial production of motor vehicles and parts), Bureau of Labor Statistics (jobs in motor vehicles and parts, series CES3133600101, and manufacturing jobs in Michigan, which are not on the charts). Each state's share is of the total of the 50 states and DC, calculated here by calendar year. Calculated here from yearly averages: the changes in output and jobs, and output for each worker. Vehicle output counts every plant in the country, foreign-owned ones included, and is adjusted for quality, so it is not a count of cars."
   },
   {
    "kind": "case",
@@ -3915,66 +3863,66 @@
    "id": "april-2000",
    "tab": "demographics",
    "kicker": "Demographics",
-   "title": "In April 2000 a bigger share of prime-age Americans had a job than ever before. Or since.",
-   "dek": "Take everyone aged 25 to 54, old enough to have finished school and too young to retire, and ask one question: do they have a job? In April 2000 the answer was yes for {v:LNS12300060@2000-04|pct1}. A quarter of a century, three recessions and two long booms later, that number still hasn't been matched. The unemployment rate would never have told you.",
+   "title": "Women have already beaten the jobs record of 2000. Men never came close",
+   "dek": "In April 2000, 81.9% of Americans aged 25 to 54 had a job. It is the highest figure ever recorded, and a quarter of a century of growth has not matched it. That sounds like one long disappointment. It is really two histories that happen to be averaged together.",
    "from": "1990-01",
    "to": "2026-12",
    "stats": [
     {
      "value": "{v:LNS12300060@2000-04|pct1}",
-     "label": "of 25 to 54-year-olds had a job in April 2000, the record"
+     "label": "of people aged 25 to 54 had a job in April 2000, the record"
     },
     {
-     "value": "{min:LNS12300060@2008-01..2012-12|pct1}",
-     "label": "at the low after the financial crisis, first reached in {mind:LNS12300060@2008-01..2012-12}"
+     "value": "75.0% to 75.7%",
+     "label": "women: April 2000, and the record set in May 2024"
     },
     {
-     "value": "{max:LNS12300060@2021-01..2026-11|pct1}",
-     "label": "best reading since the pandemic, {maxd:LNS12300060@2021-01..2026-11}"
+     "value": "89.2% to 86.4%",
+     "label": "men: April 2000 and September 2025"
     },
     {
      "value": "{v:LNS12300060@2026-11|pct1}",
-     "label": "in November 2026"
+     "label": "everyone aged 25 to 54, November 2026"
     }
    ],
    "sections": [
     {
-     "title": "A better question than unemployment",
+     "title": "A number with few excuses",
      "body": [
-      "The unemployment rate counts only people who are looking for work. Someone who gives up looking drops out of it, and the rate can fall because of that. The share of people with a job has no such loophole. You have one or you don't.",
-      "Counting only ages 25 to 54 also removes the most common excuse. The share of all adults in work has been falling for years partly because the country is getting older. That can't explain much about people in the middle of their working lives."
+      "The unemployment rate leaves out people who have stopped looking. The share with a job does not. You have one or you don't. Counting only people aged 25 to 54 removes most students and pensioners as well, so an aging country can't explain much of a fall.",
+      "By that measure the job market of April 2000 has never been equaled. The boom of the 2000s got to {max:LNS12300060@2002-01..2007-12|pct1}. The next took until 2019 to do as well as that. The best month since the pandemic was {max:LNS12300060@2021-01..2026-11|pct1}, in {maxd:LNS12300060@2021-01..2026-11}."
      ],
      "chart": {
-      "title": "Share of 25 to 54-year-olds with a job",
+      "title": "Share of people aged 25 to 54 with a job",
       "from": "1990-01",
       "to": "2026-12",
       "series": [
        {
         "id": "LNS12300060",
-        "name": "Employed, % of people aged 25 to 54",
+        "name": "Employed, % of age group",
         "fmt": "pct1",
-        "color": "var(--color-accent)"
+        "color": "var(--color-cool)"
        }
       ],
       "notes": [
        {
         "at": "2000-04",
-        "label": "The record"
-       },
-       {
-        "at": "2007-01",
-        "label": "2007 peak"
+        "label": "Record: April 2000"
        },
        {
         "at": "2009-12",
-        "label": "Low"
+        "label": "After the crisis"
        },
        {
         "at": "2020-04",
-        "label": "Pandemic"
+        "label": "Lockdown"
+       },
+       {
+        "at": "2023-07",
+        "label": "July 2023"
        }
       ],
-      "caption": "Look at the peaks, not the falls. The recovery of the 2000s stopped well short of the old record. The next one took more than a decade. The peak on the left is still the highest point on the chart.",
+      "caption": "Compare the peaks. Each is lower than the one of 2000, and the last is the closest.",
       "link": [
        "#demographics?s=income",
        "Demographics: work and income"
@@ -3982,27 +3930,41 @@
      }
     },
     {
-     "title": "The recovery that stopped short",
+     "title": "Split it",
      "body": [
-      "The recession of 2001 was mild. The unemployment rate never went above {max:UNRATE@2001-01..2004-12|pct1}. But the share of prime-age people in work fell to {min:LNS12300060@2001-01..2004-12|pct1} by {mind:LNS12300060@2001-01..2004-12}, and the best it managed in the boom that followed was {max:LNS12300060@2004-01..2008-06|pct1} in {maxd:LNS12300060@2004-01..2008-06}.",
-      "Those were the years when millions of factory jobs disappeared. A review of the research puts competition from Chinese imports and the spread of robots at the top of the list of measurable causes. Construction hired many workers during the housing boom, and that was about to end."
+      "Among women, 75.0% had a job in April 2000. It fell to about 69% after the financial crisis. In March 2023 it passed the old record, and in May 2024 it reached 75.7%.",
+      "Among men it was 89.2% in April 2000 and it has not been above 88% since 2001. In September 2025 it was 86.4%. That is nearly three points lower, which comes to a little under two million men (calculated).",
+      "So for half the population the record has been broken. The average hasn't, because the other half fell by more than the first half rose."
+     ],
+     "quote": "For half the population the record has been broken. The average hasn't, because the other half fell by more than the first half rose."
+    },
+    {
+     "title": "Why the men?",
+     "body": [
+      "This began long before 2000. In the late 1970s about 91% of men in this age group had a job. Each recession pushed the figure down and each recovery brought only part of it back.",
+      "A review of the evidence puts weaker demand first. Competition from Chinese imports and the use of robots took factory jobs, which were mostly men's and often the best paid in their towns. Disability benefits played a smaller part. Poor health, opioid use and time in prison are linked with being out of work, though it is hard to say which came first. Men who left education after high school have fallen furthest."
      ]
     },
     {
-     "title": "Twelve years to get back to second best",
+     "title": "Why the women?",
      "body": [
-      "The financial crisis took the share down to {min:LNS12300060@2008-01..2012-12|pct1}. What came next was long rather than deep. The economy was growing again by the middle of 2009, yet the share was still {v:LNS12300060@2013-04|pct1} in April 2013. It took until October 2019 to equal the {v:LNS12300060@2007-01|pct1} of January 2007.",
-      "The unemployment rate told a happier story. In April 2015 it was {v:UNRATE@2015-04|pct1}, a little lower than in April 1996, when it was {v:UNRATE@1996-04|pct1}. By that measure the two job markets were equally good. But {v:LNS12300060@1996-04|pct1} of prime-age people had jobs in 1996 and only {v:LNS12300060@2015-04|pct1} in 2015. There are well over a hundred million Americans in this age group, so each percentage point is more than a million people."
+      "Women in this age group are now more likely than men to have a degree, and the jobs that have grown fastest, in health care and education, are ones where many women work. Since 2020 working from home has made it easier for some to combine a job with small children, and mothers of young children have joined in unusual numbers. How much is due to each is still being studied.",
+      "It is worth asking whether 75.7% is high. In many rich countries it is higher. Some people think that the United States would get there with cheaper child care and paid leave, as other countries have. Others say that a parent at home is a choice to be respected and not a loss to be made good. The figure can't tell a mother who would like a job from one who is glad not to have one."
+     ]
+    },
+    {
+     "title": "The two rates don't agree either",
+     "body": [
+      "In April 1996 unemployment was {v:UNRATE@1996-04|pct1}, and in April 2015 {v:UNRATE@2015-04|pct1}. By that measure the two markets were equally good. But {v:LNS12300060@1996-04|pct1} of this age group had a job in the first and {v:LNS12300060@2015-04|pct1} in the second. The gap is made up of people who were neither working nor looking, and it has since mostly closed."
      ],
-     "quote": "The unemployment rate asks who is looking. The better question is who is working.",
      "chart": {
       "title": "Two measures of the same job market",
-      "from": "1994-01",
-      "to": "2019-12",
+      "from": "1990-01",
+      "to": "2026-12",
       "series": [
        {
         "id": "LNS12300060",
-        "name": "Employed, % of people aged 25 to 54",
+        "name": "Employed, % of ages 25 to 54",
         "fmt": "pct1",
         "color": "var(--color-accent)"
        },
@@ -4024,57 +3986,18 @@
         "label": "April 2015"
        }
       ],
-      "caption": "Compare the two dotted lines. The blue line is at about the same height at both dates. The orange line is almost three points lower at the second. The difference is people who were neither working nor looking, whom the unemployment rate leaves out.",
+      "caption": "At the two dotted lines blue is at almost the same height. Orange is nearly three points lower at the second.",
       "link": [
        "#economy?s=labour",
-       "Economy: labour"
+       "Economy: labor"
       ]
      }
     },
     {
-     "title": "The fast one",
+     "title": "What would count as a record?",
      "body": [
-      "In April 2020 the share fell to {v:LNS12300060@2020-04|pct1}, lower than at any point after the financial crisis. Had it taken as long as the last one, the recovery would have run into the 2030s. Instead it took about two years to get back to 80%, and by {maxd:LNS12300060@2021-01..2026-11} it was {max:LNS12300060@2021-01..2026-11|pct1}, the highest since 2001.",
-      "Two things were different. Most of the jobs lost in the spring of 2020 were suspended rather than destroyed, so people could be called back. And government support kept households spending. Demand for workers returned before people had time to drift away from work for good."
-     ],
-     "chart": {
-      "title": "After the crisis and after the pandemic",
-      "from": "2007-01",
-      "to": "2026-12",
-      "series": [
-       {
-        "id": "LNS12300060",
-        "name": "Employed, % of people aged 25 to 54",
-        "fmt": "pct1",
-        "color": "var(--color-accent)"
-       }
-      ],
-      "notes": [
-       {
-        "at": "2009-12",
-        "label": "Low"
-       },
-       {
-        "at": "2019-10",
-        "label": "Back to the 2007 peak"
-       },
-       {
-        "at": "2020-04",
-        "label": "Pandemic low"
-       }
-      ],
-      "caption": "The first dip is half as deep and takes a decade to climb out of. The second is a deep, narrow V. How long people stay out of work can matter more than how many lose it at first.",
-      "link": [
-       "#demographics?s=income",
-       "Demographics: work and income"
-      ]
-     }
-    },
-    {
-     "title": "Close, and stuck",
-     "body": [
-      "The share was {v:LNS12300060@2026-11|pct1} in November 2026. It has stayed between {min:LNS12300060@2023-04..2026-11|pct1} and {max:LNS12300060@2023-04..2026-11|pct1} since the spring of 2023. That is a strong job market by the standards of the past twenty years, and still {d:LNS12300060@2000-04..2026-11|pp1a} short of April 2000.",
-      "Is the old record the right target? Perhaps not. The boom of 2000 was unusually hot, and some people have good reasons not to work, such as study, illness or caring for family. But the gap is a useful check on any claim that everyone who wants a job already has one."
+      "If the share for men were what it was in 2000 and the share for women what it is today, the total would be a little above 82%. Nothing in recent history suggests that it is about to happen. The women's figure has been moving up with interruptions for sixty years, and the men's down.",
+      "April 2000 was the month when a rising line and a falling line added up to the most. It has been treated since as the mark of a healthy job market, something to get back to. A record made that way may never be broken, even if most people who want a job have one."
      ]
     }
    ],
@@ -4091,11 +4014,11 @@
     },
     {
      "title": "Health is part of the story, but cause and effect are hard to untangle",
-     "body": "Nearly half of prime-age men outside the labour force reported taking pain medication every day, and participation fell more in counties where more opioids were prescribed. That is a link, not proof: poor health and poor job prospects can each lead to the other. The same study puts most of the overall decline since 2007 down to ageing and older trends.",
+     "body": "Nearly half of prime-age men outside the labor force reported taking pain medication every day, and participation fell more in counties where more opioids were prescribed. That is a link, not proof: poor health and poor job prospects can each lead to the other. The same study puts most of the overall decline since 2007 down to aging and older trends.",
      "cite": "Krueger (2017), *Where Have All the Workers Gone? An Inquiry into the Decline of the U.S. Labor Force Participation Rate*, Brookings Papers on Economic Activity."
     }
    ],
-   "sources": "BLS (employment-population ratio for ages 25 to 54 and unemployment rate, both monthly and seasonally adjusted), NBER (recession dates). The record is for this BLS series, which begins in 1948; the charts here start in 1990. The survey has a margin of error, so moves of a tenth or two from month to month mean little."
+   "sources": "Bureau of Labor Statistics (share employed at ages 25 to 54, from 1948, and unemployment). The figures for men and women are the same survey's, as published by the OECD through the Federal Reserve Bank of St. Louis, seasonally adjusted, from 1977 to September 2025; they are not on the charts. Calculated here: the fall for men since April 2000, applied to about 65 million men aged 25 to 54; and the total if men had their rate of April 2000 and women that of September 2025, with equal numbers of each. The survey has a margin of error, so moves of a tenth or two mean little."
   },
   {
    "kind": "case",
