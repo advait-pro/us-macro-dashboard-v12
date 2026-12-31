@@ -2294,6 +2294,23 @@ def united_kingdom():
         series('UK', 'Bank costs, staff plus other costs', total('YSTAFF', 'YOTHER'), total('YCOST'), boe, 1, 0.005, '£bn', n=5, rel=True)
     yield banking
 
+    def mortgages():
+        import uk
+        D = J('uk_mortgages.json')
+        s, K, A = {k: dict(map(tuple, v)) for k, v in D['series'].items()}, D['courts'], D['afford']
+        pub_ = {c: {d.replace(day=1).isoformat(): v for d, v in x.items()} for c, x in uk.boe_csv(['LPMB3C8', 'LPMB4B5']).items()}
+        series('UK', 'Mortgages agreed: the purposes added up', {d: sum(s[k][d] for k in ('NBUY', 'NREMO', 'NOTHER')) for d in s['NREMO']}, pub_['LPMB3C8'], 'Bank of England, published total', 1, 0.002, 'loans', n=24, rel=True)
+        for k, nm in (('claims', 'Court cases by mortgage lenders'), ('taken', 'Homes taken back by bailiffs')):
+            q = K['quarter'][k]
+            four = {y: [v for d, v in q.items() if d[:4] == y] for y in K['year'][k]}
+            series('UK', f'{nm}: four quarters added up', {y: sum(v) for y, v in four.items() if len(v) == 4}, K['year'][k], 'Ministry of Justice, its own yearly table', 1, 0.005, 'cases', n=26, rel=True)
+            add('UK', f'{nm}: the regions added up', sum(a[k] for a in K['area'].values()), sum(list(q.values())[-4:]), 'Ministry of Justice, England and Wales', 1, 0.04, 'cases', K['areafrom'], rel=True, note='a few cases have no address to place them by')
+        y = max(A['ratio']['EW'])
+        series('UK', f'House price over yearly pay by region, {y}', {a: A['price'][a][y] / A['pay'][a][y] for a in A['price']}, {a: v[y] for a, v in A['ratio'].items()}, 'Office for National Statistics, its own ratio', 1, 0.006, 'x', n=12)
+        H = J('uk_regions.json')['house']
+        series('UK', 'Middle house price by region, against the average price', {a: A['price'][a][y] for a in H if a in A['price']}, H, 'HM Land Registry, UK House Price Index', 2, 0.15, '£', n=12, rel=True, note='an average of all homes a year later, not the middle sale')
+    yield mortgages
+
     def wealth():
         W = {k: dict(map(tuple, v)) for k, v in J('uk_wealth.json')['series'].items()}
         B = dict(map(tuple, J('uk_banking.json')['series']['LMORT']))

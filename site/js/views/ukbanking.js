@@ -8,8 +8,9 @@ import { chartGrid, combinePanel } from './grid.js';
 import { pct, gbn, tileRow } from './ukeconomy.js';
 import { sg } from './regions.js';
 import { wealth } from './ukwealth.js';
+import { mortgagePage } from './ukmortgages.js';
 
-export const SUBS = [['lending', 'Lending'], ['deposits', 'Deposits'], ['rates', 'What banks charge and pay'], ['quality', 'Bad debts'], ['profit', 'Profit'], ['households', 'Household wealth']];
+export const SUBS = [['lending', 'Lending'], ['deposits', 'Deposits'], ['rates', 'What banks charge and pay'], ['mortgages', 'Mortgages'], ['quality', 'Bad debts'], ['profit', 'Profit'], ['households', 'Household wealth']];
 const BOE = 'Bank of England', P0 = pct(0), P1 = pct(1), P2 = pct(2), Y = 365 * 864e5;
 const line = (name, points, color = C.s1, more = {}) => ({ name, color, points, ...more });
 const chart = (title, src, freq, yFmt, series, more = {}) => ({ title, src, freq, yFmt, series, legend: series.length > 1, ...more });
@@ -20,6 +21,7 @@ const INTRO = {
   lending: 'What people and businesses in the UK owe to banks and other lenders: mortgages, credit cards, personal loans and business loans.',
   deposits: 'Where households and companies in the UK keep their money, how much of it earns interest, and how it is growing.',
   rates: 'What UK banks charge borrowers and pay savers, and how much of each change in Bank Rate reaches them.',
+  mortgages: 'How many home loans are agreed, at what rate, what they cost a month, how house prices compare with pay, and how many homes are taken back.',
   quality: 'Loans that UK banks have given up collecting, by type of loan, in pounds and against what they lent.',
   profit: 'What banks in the UK earn from interest and fees, what they spend, what they lose on bad loans and what is left.',
   households: 'What households in the UK own and owe: homes, pensions, deposits, shares and debts, and how much of their income they save.',
@@ -29,6 +31,7 @@ const INDUSTRY = [['IREAL', 'Real estate and business services'], ['IRETAIL', 'W
 
 // [title, subtitle, charts, extra nodes]
 const PAGES = {
+  mortgages: mortgagePage,
   lending(s) {
     const B = (k) => s(k, 1e-3), mort = B('LMORT'), card = B('LCARD'), other = B('LOTHER'), people = sum(mort, card, other), biz = B('LBIZ'), all = B('IALL');
     const t1 = last(all)[0], ten = at(B('IREAL'), t1 - 10 * Y), when = (t) => fmt.month(t);
@@ -140,14 +143,14 @@ const PAGES = {
 
 export async function render(root, params, { setParam, sub, isCurrent }) {
   if (sub === 'households') { root.append(viewHead('Banking', INTRO[sub])); await wealth(root, params, setParam, isCurrent); return; }
-  let D, u;
-  try { [D, u] = await Promise.all([load('uk_banking.json'), load('uk.json')]); } catch (e) { root.append(viewHead('Banking', INTRO[sub]), failed('UK banking', e)); return; }
+  let D, u, M;
+  try { [D, u, M] = await Promise.all([load('uk_banking.json'), load('uk.json'), sub === 'mortgages' ? load('uk_mortgages.json') : null]); } catch (e) { root.append(viewHead('Banking', INTRO[sub]), failed('UK banking', e)); return; }
   if (!isCurrent()) return;
   root.append(viewHead('Banking', INTRO[sub]));
   // Bank Rate is daily: average it by month to match the other rates
   const by = new Map(); for (const [t, v] of S(u, 'BANKRATE')) { const d = new Date(t), k = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1); (by.get(k) || by.set(k, []).get(k)).push(v); }
   const s = (id, k = 1) => S(D, id, k), end = last(s('RMORT'))[0], bank = [...by].filter(([t]) => t <= end).map(([t, v]) => [t, v.reduce(add) / v.length]);
-  const page = PAGES[sub](s, bank), grids = [];
+  const page = PAGES[sub](s, bank, u, M), grids = [];
   root.append(tileRow(page.tiles));
   const rc = rangeControl(params, setParam, (x0) => grids.forEach((g) => g.draw(x0)));
   root.append(controls(rc.node));
@@ -156,7 +159,7 @@ export async function render(root, params, { setParam, sub, isCurrent }) {
     if (g) grids.push(g);
     root.append(...section(title, about, ...[g?.node, ...(extra || [])].filter(Boolean).flatMap((n, i) => (i ? [h('div', { style: 'height:var(--space-md)' }), n] : [n]))));
   }
-  const cp = combinePanel(page.groups.flatMap((g) => g[2]), rc.x0, { pick: [0, 1] });
+  const cp = combinePanel(page.groups.flatMap((g) => g[2]), rc.x0, { pick: page.pick || [0, 1] });
   if (cp) { grids.push(cp); root.append(...section('Put them together', 'Any of the series on this page on one chart.', cp.node)); }
   root.append(note(page.note));
 }

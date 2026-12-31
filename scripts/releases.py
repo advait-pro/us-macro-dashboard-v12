@@ -90,6 +90,8 @@ R = [
     ('Business investment', 'UK', 'Economy: Business', 'Office for National Statistics', LON, '09:30', ('ons', r'^Business investment in the UK'), 'uk'),
     ('Balance of payments', 'UK', 'Balance of payments and trade', 'Office for National Statistics', LON, '07:00', ('ons', r'^Balance of payments, UK'), 'uk'),
     ('The Bank of England\'s decision', 'UK', 'Rates and credit; Economy: Bank of England', 'Bank of England', LON, '12:00', ('mpc',), 'uk,worldrates'),
+    ('Homes taken back by lenders', 'UK', 'Banking: Mortgages', 'Ministry of Justice', LON, None, ('free', 'the second week of February, May, August and November; the site looks every evening'), 'uk'),
+    ('House prices against pay', 'UK', 'Banking: Mortgages', 'Office for National Statistics', LON, None, ('free', 'once a year, in March; the site looks every evening'), 'uk'),
     ('Mortgages, lending, deposits and money', 'UK', 'Banking; Liquidity', 'Bank of England, Money and Credit', LON, '09:30', ('monthend',), 'uk'),
     ('Gilt yields', 'UK', 'Rates and credit', 'Bank of England', LON, '12:30', ('work',), 'uk'),
     ('Energy, fuel use, vehicles, benefits and tax statistics', 'UK', 'Energy flows; Oil and gas; Power and utilities; Economy: Autos, Health', 'UK government departments', LON, '09:30', ('week', THU), 'uk'),
