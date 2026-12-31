@@ -1,1168 +1,4 @@
 time,kind,name,status,note
-2026-12-25T20:03:07+00:00,FRED,CSUSHPINSA,ok,"441 obs, latest 2026-09-01"
-2026-12-25T20:03:08+00:00,FRED,MSACSR,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:03:08+00:00,FRED,CUSR0000SETA01,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:03:10+00:00,FRED,CUSR0000SETA02,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:03:11+00:00,FRED,TERMCBAUTO48NS,ok,"440 obs, latest 2026-08-01"
-2026-12-25T20:03:12+00:00,FRED,IPG3361T3S,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:03:13+00:00,FRED,PCEC96,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:03:14+00:00,FRED,DSPIC96,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:03:14+00:00,FRED,TOTALSL,ok,"442 obs, latest 2026-10-01"
-2026-12-25T20:03:15+00:00,FRED,TCU,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:03:16+00:00,FRED,DGORDER,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:03:17+00:00,FRED,NEWORDER,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:03:18+00:00,FRED,ANXAVS,ok,"419 obs, latest 2026-11-01"
-2026-12-25T20:03:18+00:00,FRED,PNFIC1,ok,"147 obs, latest 2026-07-01"
-2026-12-25T20:03:19+00:00,FRED,A008RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T20:03:20+00:00,FRED,Y033RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T20:03:21+00:00,FRED,A009RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T20:03:22+00:00,FRED,Y001RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T20:03:23+00:00,Treasury,par yield curve,ok,22 newer points than FRED
-2026-12-25T20:03:23+00:00,FRED,FEDFUNDS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:03:24+00:00,FRED,USREC,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:03:25+00:00,FRED,BAA10Y,ok,"9648 obs, latest 2026-12-23"
-2026-12-25T20:03:26+00:00,FRED,T10Y2Y,ok,"9649 obs, latest 2026-12-24"
-2026-12-25T20:03:27+00:00,FRED,SPASTT01USQ661N,ok,"279 obs, latest 2026-07-01"
-2026-12-25T20:03:28+00:00,FRED,CPIAUCNS,ok,"839 obs, latest 2026-11-01"
-2026-12-25T20:03:29+00:00,FRED,QUSR628BIS,ok,"227 obs, latest 2026-07-01"
-2026-12-25T20:03:29+00:00,History,Low scores and late mortgages,ok,4 series
-2026-12-25T20:03:29+00:00,History,"Household wealth, prices and debt",ok,10 series
-2026-12-25T20:03:29+00:00,History,S&P 500 monthly,ok,444 months
-2026-12-25T20:03:29+00:00,History,history.json,ok,197 series
-2026-12-25T20:03:30+00:00,World rates,10-year yield US,ok,"2767 readings, latest 2026-12-24"
-2026-12-25T20:03:43+00:00,World rates,10-year yield XM,ok,"2823 readings, latest 2026-12-23"
-2026-12-25T20:03:44+00:00,World rates,10-year yield DE,ok,"2807 readings, latest 2026-12-23"
-2026-12-25T20:03:44+00:00,World rates,10-year yield FR,ok,"132 readings, latest 2026-11-01"
-2026-12-25T20:03:45+00:00,World rates,10-year yield IT,ok,"131 readings, latest 2026-10-01"
-2026-12-25T20:03:45+00:00,World rates,10-year yield ES,ok,"132 readings, latest 2026-11-01"
-2026-12-25T20:03:46+00:00,World rates,10-year yield GB,ok,"2792 readings, latest 2026-12-17"
-2026-12-25T20:03:49+00:00,World rates,10-year yield JP,ok,"2703 readings, latest 2026-12-24"
-2026-12-25T20:03:49+00:00,World rates,10-year yield IN,ok,"132 readings, latest 2026-11-01"
-2026-12-25T20:03:49+00:00,World rates,10-year yield CA,ok,"2761 readings, latest 2026-12-24"
-2026-12-25T20:03:50+00:00,World rates,10-year yield AU,ok,"2781 readings, latest 2026-12-16"
-2026-12-25T20:03:51+00:00,World rates,10-year yield KR,ok,"132 readings, latest 2026-11-01"
-2026-12-25T20:03:51+00:00,World rates,10-year yield CH,ok,"132 readings, latest 2026-11-01"
-2026-12-25T20:03:51+00:00,World rates,10-year yield SE,ok,"132 readings, latest 2026-11-01"
-2026-12-25T20:03:51+00:00,World rates,10-year yield MX,ok,"102 readings, latest 2026-11-01"
-2026-12-25T20:03:51+00:00,World rates,10-year yield ZA,ok,"132 readings, latest 2026-11-01"
-2026-12-25T20:04:07+00:00,World rates,BIS policy rates,ok,"17 central banks, from the bulk file (HTTPError from the data service)"
-2026-12-25T20:04:16+00:00,World rates,ECB deposit rate,ok,
-2026-12-25T20:04:17+00:00,Neutral rate,fed,ok,
-2026-12-25T20:04:18+00:00,Neutral rate,models,ok,
-2026-12-25T20:04:29+00:00,Neutral rate,raw,ok,
-2026-12-25T20:04:30+00:00,Stock studies,crp.json,ok,"[('crp', (27, 193)), ('stocks', [2016, 2019, 2022, 2024, 2025])]"
-2026-12-25T20:04:34+00:00,IMF,world.json,ok,
-2026-12-25T20:06:12+00:00,UK,series,ok,164 downloaded
-2026-12-25T20:06:13+00:00,UK,curve,ok,
-2026-12-25T20:06:14+00:00,UK,files,ok,160 series
-2026-12-25T20:06:19+00:00,UK,banking,ok,64 of 64 series
-2026-12-25T20:06:34+00:00,UK,oilgas,ok,
-2026-12-25T20:06:34+00:00,UK,oil and gas,ok,45 series to 2026-10-01
-2026-12-25T20:06:36+00:00,UK,wealth,ok,
-2026-12-25T20:06:41+00:00,UK,energyflows,ok,
-2026-12-25T20:06:41+00:00,UK,uk_history.json,ok,101 series
-2026-12-25T20:07:19+00:00,Germany,de.json,ok,
-2026-12-25T20:12:22+00:00,India,bank profit,ok,"15 reports, to 2025-03-31"
-2026-12-25T20:12:22+00:00,India,household wealth,ok,16 quarters to 2026-03-01
-2026-12-25T20:12:22+00:00,India,energy flows,ok,"13 years to 2024-25, asked 2026-12-24"
-2026-12-25T20:12:22+00:00,India,in_oilgas.json,ok,23 refineries to 2026-11; trade by country 2013-2024
-2026-12-25T20:12:22+00:00,India,in_history.json,ok,101 series
-2026-12-25T20:12:22+00:00,India,in.json,partial,"265 series; refreshed markets, oecd, policy, rbi, industry, homes, newprices, auctions, cga, jobs, cag, vehicles, bulletins, nbfc, world, national, states, external, prices; failed: KL, deposits, credit"
-2026-12-25T20:12:23+00:00,BEA,gdp_industry.json,ok,"99 industries, latest 2026Q3"
-2026-12-25T20:12:23+00:00,SEC,sector_mix.json,kept,rebuilt weekly
-2026-12-25T20:12:23+00:00,Markets,spx,ok,"2513 closes, latest 2026-12-24"
-2026-12-25T20:12:24+00:00,Markets,ndx,ok,"2513 closes, latest 2026-12-24"
-2026-12-25T20:12:24+00:00,Markets,n225,ok,"2443 closes, latest 2026-12-25"
-2026-12-25T20:12:25+00:00,Markets,kospi,ok,"2447 closes, latest 2026-12-24"
-2026-12-25T20:12:25+00:00,Markets,vix,ok,"2516 closes, latest 2026-12-24"
-2026-12-25T20:12:26+00:00,Markets,gold,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T20:12:27+00:00,Markets,dxy,ok,"2515 closes, latest 2026-12-24"
-2026-12-25T20:12:27+00:00,Markets,usdinr,ok,"2602 closes, latest 2026-12-25"
-2026-12-25T20:12:28+00:00,Markets,silver,ok,"2513 closes, latest 2026-12-24"
-2026-12-25T20:12:28+00:00,Markets,copper,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T20:12:29+00:00,Markets,aluminium,ok,"2510 closes, latest 2026-12-24"
-2026-12-25T20:12:29+00:00,Markets,ironore,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T20:12:30+00:00,Markets,crude,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T20:12:31+00:00,Markets,wheat,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T20:12:31+00:00,Markets,corn,ok,"2512 closes, latest 2026-12-24"
-2026-12-25T20:13:24+00:00,Heatmap,FX turnover,ok,"North American FX Committee turnover survey, April 2026"
-2026-12-25T20:14:02+00:00,Treasury,mts_table_1,ok,"3180 rows, latest 2026-11-30"
-2026-12-25T20:14:03+00:00,Treasury,debt_to_penny,ok,"3258 rows, latest 2026-12-23"
-2026-12-25T20:14:03+00:00,Treasury,dts_cash,ok,"5671 rows, latest 2026-12-23"
-2026-12-25T20:14:04+00:00,Treasury,MTS table 9,ok,141 months
-2026-12-25T20:14:04+00:00,Fed,SEP,ok,no new projections
-2026-12-25T20:14:21+00:00,Futures,wti,ok,32 contracts read
-2026-12-25T20:14:38+00:00,Futures,brent,ok,19 contracts read
-2026-12-25T20:14:57+00:00,Futures,ng,ok,35 contracts read
-2026-12-25T20:15:01+00:00,EIA,wti front contracts,ok,9348 daily points
-2026-12-25T20:15:05+00:00,EIA,ng front contracts,ok,9340 daily points
-2026-12-25T20:15:05+00:00,Build,futures-wti,ok,2845 dates
-2026-12-25T20:15:05+00:00,Build,futures-brent,ok,508 dates
-2026-12-25T20:15:05+00:00,Build,futures-ng,ok,2843 dates
-2026-12-25T20:15:06+00:00,Census,state finances,ok,"51 areas, 2012-2024"
-2026-12-25T20:15:06+00:00,FRED GSP,ALNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:07+00:00,FRED GSP,AKNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:08+00:00,FRED GSP,AZNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:09+00:00,FRED GSP,ARNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:10+00:00,FRED GSP,CANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:11+00:00,FRED GSP,CONGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:12+00:00,FRED GSP,CTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:13+00:00,FRED GSP,DENGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:14+00:00,FRED GSP,DCNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:15+00:00,FRED GSP,FLNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:16+00:00,FRED GSP,GANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:17+00:00,FRED GSP,HINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:18+00:00,FRED GSP,IDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:18+00:00,FRED GSP,ILNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:20+00:00,FRED GSP,INNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:20+00:00,FRED GSP,IANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:21+00:00,FRED GSP,KSNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:22+00:00,FRED GSP,KYNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:23+00:00,FRED GSP,LANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:24+00:00,FRED GSP,MENGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:25+00:00,FRED GSP,MDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:26+00:00,FRED GSP,MANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:27+00:00,FRED GSP,MINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:27+00:00,FRED GSP,MNNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:28+00:00,FRED GSP,MSNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:29+00:00,FRED GSP,MONGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:30+00:00,FRED GSP,MTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:31+00:00,FRED GSP,NENGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:32+00:00,FRED GSP,NVNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:33+00:00,FRED GSP,NHNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:34+00:00,FRED GSP,NJNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:34+00:00,FRED GSP,NMNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:35+00:00,FRED GSP,NYNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:36+00:00,FRED GSP,NCNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:37+00:00,FRED GSP,NDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:38+00:00,FRED GSP,OHNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:39+00:00,FRED GSP,OKNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:40+00:00,FRED GSP,ORNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:41+00:00,FRED GSP,PANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:42+00:00,FRED GSP,RINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:42+00:00,FRED GSP,SCNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:43+00:00,FRED GSP,SDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:44+00:00,FRED GSP,TNNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:45+00:00,FRED GSP,TXNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:46+00:00,FRED GSP,UTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:47+00:00,FRED GSP,VTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:48+00:00,FRED GSP,VANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:49+00:00,FRED GSP,WANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:49+00:00,FRED GSP,WVNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:50+00:00,FRED GSP,WINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:15:51+00:00,FRED GSP,WYNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T20:22:01+00:00,Census,trade,ok,"latest 2026-10, 20 partners"
-2026-12-25T20:22:01+00:00,Census,US trade by partner and product,kept,latest 2026-10
-2026-12-25T20:22:08+00:00,EIA,energy flows,ok,528 values
-2026-12-25T20:22:08+00:00,Demographics,FRED state series,ok,using archive from 6 days ago
-2026-12-25T20:22:08+00:00,Demographics,nst-est2020-alldata.csv,ok,57 rows
-2026-12-25T20:22:08+00:00,Demographics,NST-EST2026-ALLDATA.csv,ok,66 rows
-2026-12-25T20:22:09+00:00,Demographics,sc-est2009-agesex-civ.csv,ok,13572 rows
-2026-12-25T20:22:09+00:00,Demographics,SC-EST2020-AGESEX-CIV.csv,ok,13572 rows
-2026-12-25T20:22:09+00:00,Demographics,sc-est2025-agesex-civ.csv,ok,13572 rows
-2026-12-25T20:22:10+00:00,Demographics,CDC life expectancy,ok,"52 areas, 2018 to 2024"
-2026-12-25T20:22:12+00:00,Banking,FDIC call reports,ok,84 quarters to 2026-09-30
-2026-12-25T20:23:37+00:00,Z.1,households.json,ok,"299 quarters, latest 2026-07-01"
-2026-12-25T20:23:38+00:00,Transport,PortWatch chokepoints,ok,28 chokepoints to 2026-12-20
-2026-12-25T20:25:29+00:00,Transport,PortWatch port calls,ok,"4 of 37 wanted months read, 63 held"
-2026-12-25T20:25:36+00:00,Transport,UNCTAD maritime tables,ok,"connectivity to 2026Q03, 940 ports"
-2026-12-25T20:25:51+00:00,Transport,Shanghai Shipping Exchange,ok,117 rates
-2026-12-25T20:25:53+00:00,Transport,Freightos FBX and FAX,ok,14 of 14 read
-2026-12-25T20:25:55+00:00,Transport,INE container futures,ok,813 days to 2026-12-25
-2026-12-25T20:25:55+00:00,Transport,Freight futures held by BWET and BDRY,ok,15 contracts
-2026-12-25T20:25:57+00:00,Transport,IATA air cargo,ok,26 months to 2026-10
-2026-12-25T20:25:57+00:00,Transport,PCU483111483111,ok,"462 obs, latest 2026-11-01"
-2026-12-25T20:25:58+00:00,Transport,PCU481112481112,ok,"276 obs, latest 2026-11-01"
-2026-12-25T20:25:59+00:00,Transport,IC131,ok,"435 obs, latest 2026-11-01"
-2026-12-25T20:26:00+00:00,Transport,AIRRTMFM,ok,"321 obs, latest 2026-09-01"
-2026-12-25T20:26:01+00:00,Transport,DJFUELUSGULF,ok,"9582 obs, latest 2026-12-22"
-2026-12-25T20:26:02+00:00,Transport,PCOALAUUSDM,ok,"467 obs, latest 2026-11-01"
-2026-12-25T20:26:03+00:00,Transport,FRGSHPUSM649NCIS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:05+00:00,Inventories,EIA weekly stocks,ok,6 series to 2026-12-18
-2026-12-25T20:26:05+00:00,Inventories,EIA Short-Term Energy Outlook,ok,published 2026-12-08
-2026-12-25T20:26:06+00:00,Inventories,EIA coal reserves,ok,88 countries
-2026-12-25T20:26:08+00:00,Inventories,Oil and gas reserves,ok,"2021, world 1659 bn barrels"
-2026-12-25T20:26:12+00:00,Inventories,JODI crude stocks,ok,75 countries to 2026-10
-2026-12-25T20:26:19+00:00,Inventories,USDA PSD,ok,"7 crops, 2026-12"
-2026-12-25T20:26:35+00:00,Inventories,USGS mineral summaries,ok,"11 metals, 2025"
-2026-12-25T20:26:35+00:00,Inventories,PCOPPUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:36+00:00,Inventories,PALUMUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:37+00:00,Inventories,PNICKUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:38+00:00,Inventories,PZINCUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:39+00:00,Inventories,PLEADUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:39+00:00,Inventories,PTINUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:40+00:00,Inventories,PIORECRUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:41+00:00,Inventories,PWHEAMTUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:42+00:00,Inventories,PMAIZMTUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:43+00:00,Inventories,PSOYBUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:43+00:00,Inventories,PRICENPQUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:44+00:00,Inventories,PCOTTINDUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:45+00:00,Inventories,PSUGAISAUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:46+00:00,Inventories,PCOFFOTMUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:47+00:00,Inventories,POILBREUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:48+00:00,Inventories,MHHNGSP,ok,"359 obs, latest 2026-11-01"
-2026-12-25T20:26:48+00:00,Inventories,PCOALAUUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:49+00:00,Inventories,CPIAUCSL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T20:26:50+00:00,Oil & gas,prod,ok,
-2026-12-25T20:26:51+00:00,Oil & gas,steo,ok,
-2026-12-25T20:26:51+00:00,Oil & gas,reserves,ok,
-2026-12-25T20:26:52+00:00,Oil & gas,refineries,ok,
-2026-12-25T20:26:54+00:00,Oil & gas,refining,ok,
-2026-12-25T20:26:54+00:00,Oil & gas,lng,ok,
-2026-12-25T20:26:56+00:00,Oil & gas,trade,ok,
-2026-12-25T20:26:59+00:00,Oil & gas,market,ok,
-2026-12-25T20:27:02+00:00,Oil & gas,padd_moves,ok,
-2026-12-25T20:27:08+00:00,Oil & gas,crude imports by origin,ok,"2 months read, 129 held"
-2026-12-25T20:27:13+00:00,Timetable,releases.json,ok,"87 releases; 55 from official calendars; no date yet: Existing home sales, Consumer sentiment"
-2026-12-25T20:29:00+00:00,Checks,external_checks,ok,"  [ok     ] Checks    external_checks        473 compared, 0 outside tolerance, 0 not run"
-2026-12-25T21:08:25+00:00,FRED,CPIAUCSL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:08:26+00:00,FRED,CPILFESL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:08:27+00:00,FRED,PCEPI,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:08:28+00:00,FRED,PCEPILFE,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:08:29+00:00,FRED,UNRATE,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:08:29+00:00,FRED,PAYEMS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:08:30+00:00,FRED,ICSA,ok,"1929 obs, latest 2026-12-19"
-2026-12-25T21:08:31+00:00,FRED,JTSJOL,ok,"311 obs, latest 2026-10-01"
-2026-12-25T21:08:32+00:00,FRED,CES0500000003,ok,"249 obs, latest 2026-11-01"
-2026-12-25T21:08:33+00:00,FRED,ECIWAG,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:08:33+00:00,FRED,FRBATLWGT3MMAUMHWGO,ok,"359 obs, latest 2026-11-01"
-2026-12-25T21:08:34+00:00,FRED,OPHNFB,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:08:35+00:00,FRED,PRS85006092,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:08:36+00:00,FRED,ULCNFB,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:08:37+00:00,FRED,EXHOSLUSM495S,ok,"14 obs, latest 2026-11-01"
-2026-12-25T21:08:37+00:00,FRED,HSN1F,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:08:38+00:00,FRED,MSPNHSUS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:08:39+00:00,FRED,TOTALSA,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:08:40+00:00,FRED,PSAVERT,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:08:41+00:00,FRED,DRCCLACBS,ok,"143 obs, latest 2026-07-01"
-2026-12-25T21:08:42+00:00,FRED,RSAFS,ok,"419 obs, latest 2026-11-01"
-2026-12-25T21:08:42+00:00,FRED,UMCSENT,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:08:43+00:00,FRED,A191RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:08:44+00:00,FRED,GDP,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:08:45+00:00,FRED,INDPRO,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:08:46+00:00,FRED,DCOILWTICO,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:08:47+00:00,FRED,DCOILBRENTEU,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:08:48+00:00,FRED,DHHNGSP,ok,"7815 obs, latest 2026-12-22"
-2026-12-25T21:08:48+00:00,FRED,GASREGW,ok,"1897 obs, latest 2026-12-21"
-2026-12-25T21:08:49+00:00,FRED,DFEDTARU,ok,"6584 obs, latest 2026-12-25"
-2026-12-25T21:08:50+00:00,FRED,DFEDTARL,ok,"6584 obs, latest 2026-12-25"
-2026-12-25T21:08:51+00:00,FRED,SOFR,ok,"2277 obs, latest 2026-12-23"
-2026-12-25T21:08:52+00:00,FRED,DGS1MO,ok,"6626 obs, latest 2026-12-22"
-2026-12-25T21:08:53+00:00,FRED,DGS3MO,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:08:54+00:00,FRED,DGS6MO,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:08:54+00:00,FRED,DGS1,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:08:55+00:00,FRED,DGS2,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:08:56+00:00,FRED,DGS3,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:08:57+00:00,FRED,DGS5,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:08:58+00:00,FRED,DGS7,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:08:58+00:00,FRED,DGS10,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:08:59+00:00,FRED,DGS20,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:09:01+00:00,FRED,DGS30,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:09:01+00:00,FRED,MORTGAGE30US,ok,"1930 obs, latest 2026-12-24"
-2026-12-25T21:09:02+00:00,FRED,DFII10,ok,"6254 obs, latest 2026-12-22"
-2026-12-25T21:09:03+00:00,FRED,T10YIE,ok,"6256 obs, latest 2026-12-24"
-2026-12-25T21:09:04+00:00,FRED,BAMLH0A0HYM2,ok,"794 obs, latest 2026-12-23"
-2026-12-25T21:09:05+00:00,FRED,BAMLC0A0CM,ok,"794 obs, latest 2026-12-23"
-2026-12-25T21:09:05+00:00,FRED,BAMLC0A1CAAA,ok,"794 obs, latest 2026-12-23"
-2026-12-25T21:09:06+00:00,FRED,BAMLC0A4CBBB,ok,"794 obs, latest 2026-12-23"
-2026-12-25T21:09:07+00:00,FRED,WALCL,ok,"1253 obs, latest 2026-12-16"
-2026-12-25T21:09:08+00:00,FRED,WTREGEN,ok,"1929 obs, latest 2026-12-16"
-2026-12-25T21:09:09+00:00,FRED,RRPONTSYD,ok,"6230 obs, latest 2026-12-24"
-2026-12-25T21:09:10+00:00,FRED,WRESBAL,ok,"1929 obs, latest 2026-12-16"
-2026-12-25T21:09:11+00:00,FRED,M2SL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:11+00:00,FRED,NFCI,ok,"1929 obs, latest 2026-12-18"
-2026-12-25T21:09:12+00:00,FRED,DTWEXBGS,ok,"5470 obs, latest 2026-12-18"
-2026-12-25T21:09:13+00:00,FRED,SP500,ok,"2608 obs, latest 2026-12-23"
-2026-12-25T21:09:14+00:00,FRED,SAHMREALTIME,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:15+00:00,FRED,TEMPHELPS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:16+00:00,FRED,THREEFYTP10,ok,"9642 obs, latest 2026-12-18"
-2026-12-25T21:09:16+00:00,FRED,DRTSCILM,ok,"147 obs, latest 2026-10-01"
-2026-12-25T21:09:17+00:00,FRED,CMDEBT,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:09:18+00:00,FRED,BCNSDODNS,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:09:19+00:00,FRED,FGSDODNS,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:09:20+00:00,FRED,NCBEILQ027S,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:09:21+00:00,FRED,GFDEBTN,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:09:21+00:00,FRED,GFDEGDQ188S,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:09:22+00:00,FRED,A091RC1Q027SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:09:23+00:00,FRED,FYFSD,ok,"37 obs, latest 2026-09-30"
-2026-12-25T21:09:24+00:00,FRED,FYFSGDA188S,ok,"36 obs, latest 2025-01-01"
-2026-12-25T21:09:24+00:00,FRED,IEABC,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:25+00:00,FRED,IEABCG,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:26+00:00,FRED,IEABCS,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:27+00:00,FRED,IEAXSTV,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:28+00:00,FRED,IEAMSTV,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:28+00:00,FRED,IEABCPI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:29+00:00,FRED,IEABCSI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:30+00:00,FRED,IEABCP,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:31+00:00,FRED,IEANLF,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:31+00:00,FRED,IEAFD,ok,"83 obs, latest 2026-07-01"
-2026-12-25T21:09:32+00:00,FRED,IEAADI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:33+00:00,FRED,IEAIDI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:34+00:00,FRED,IEAAPI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:35+00:00,FRED,IEAIPI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:36+00:00,FRED,IEAAOI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:36+00:00,FRED,IEAIOI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:37+00:00,FRED,IEAAR,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:38+00:00,FRED,IEASD,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:09:39+00:00,FRED,TRESEGUSM052N,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:39+00:00,FRED,GDPC1,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:09:40+00:00,FRED,GDPNOW,ok,"62 obs, latest 2026-10-01"
-2026-12-25T21:09:41+00:00,FRED,CFNAI,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:42+00:00,FRED,GACDFSA066MSFRBPHI,ok,"444 obs, latest 2026-12-01"
-2026-12-25T21:09:43+00:00,FRED,GACDISA066MSFRBNY,ok,"306 obs, latest 2026-12-01"
-2026-12-25T21:09:43+00:00,FRED,CIVPART,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:44+00:00,FRED,LNS12300060,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:45+00:00,FRED,JTSQUR,ok,"311 obs, latest 2026-10-01"
-2026-12-25T21:09:46+00:00,FRED,U6RATE,ok,"395 obs, latest 2026-11-01"
-2026-12-25T21:09:46+00:00,FRED,CCSA,ok,"1928 obs, latest 2026-12-12"
-2026-12-25T21:09:47+00:00,FRED,CORESTICKM159SFRBATL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:48+00:00,FRED,T5YIFR,ok,"6256 obs, latest 2026-12-24"
-2026-12-25T21:09:49+00:00,FRED,MICH,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:49+00:00,FRED,HOUST,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:50+00:00,FRED,PERMIT,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:51+00:00,FRED,CSUSHPINSA,ok,"441 obs, latest 2026-09-01"
-2026-12-25T21:09:52+00:00,FRED,MSACSR,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:53+00:00,FRED,CUSR0000SETA01,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:53+00:00,FRED,CUSR0000SETA02,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:54+00:00,FRED,TERMCBAUTO48NS,ok,"440 obs, latest 2026-08-01"
-2026-12-25T21:09:55+00:00,FRED,IPG3361T3S,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:56+00:00,FRED,PCEC96,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:57+00:00,FRED,DSPIC96,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:57+00:00,FRED,TOTALSL,ok,"442 obs, latest 2026-10-01"
-2026-12-25T21:09:58+00:00,FRED,TCU,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:09:59+00:00,FRED,DGORDER,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:10:01+00:00,FRED,NEWORDER,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:10:02+00:00,FRED,ANXAVS,ok,"419 obs, latest 2026-11-01"
-2026-12-25T21:10:02+00:00,FRED,PNFIC1,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:10:04+00:00,FRED,A008RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:10:04+00:00,FRED,Y033RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:10:05+00:00,FRED,A009RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:10:06+00:00,FRED,Y001RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:10:07+00:00,Treasury,par yield curve,ok,22 newer points than FRED
-2026-12-25T21:10:07+00:00,FRED,FEDFUNDS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:10:08+00:00,FRED,USREC,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:10:09+00:00,FRED,BAA10Y,ok,"9648 obs, latest 2026-12-23"
-2026-12-25T21:10:10+00:00,FRED,T10Y2Y,ok,"9649 obs, latest 2026-12-24"
-2026-12-25T21:10:11+00:00,FRED,SPASTT01USQ661N,ok,"279 obs, latest 2026-07-01"
-2026-12-25T21:10:12+00:00,FRED,CPIAUCNS,ok,"839 obs, latest 2026-11-01"
-2026-12-25T21:10:13+00:00,FRED,QUSR628BIS,ok,"227 obs, latest 2026-07-01"
-2026-12-25T21:10:14+00:00,History,Low scores and late mortgages,ok,4 series
-2026-12-25T21:10:14+00:00,History,"Household wealth, prices and debt",ok,10 series
-2026-12-25T21:10:14+00:00,History,S&P 500 monthly,ok,444 months
-2026-12-25T21:10:14+00:00,History,history.json,ok,197 series
-2026-12-25T21:10:14+00:00,World rates,10-year yield US,ok,"2767 readings, latest 2026-12-24"
-2026-12-25T21:10:20+00:00,World rates,10-year yield XM,ok,"2823 readings, latest 2026-12-23"
-2026-12-25T21:10:21+00:00,World rates,10-year yield DE,ok,"2807 readings, latest 2026-12-23"
-2026-12-25T21:10:21+00:00,World rates,10-year yield FR,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:10:22+00:00,World rates,10-year yield IT,ok,"131 readings, latest 2026-10-01"
-2026-12-25T21:10:22+00:00,World rates,10-year yield ES,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:10:23+00:00,World rates,10-year yield GB,ok,"2792 readings, latest 2026-12-17"
-2026-12-25T21:10:25+00:00,World rates,10-year yield JP,ok,"2703 readings, latest 2026-12-24"
-2026-12-25T21:10:26+00:00,World rates,10-year yield IN,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:10:26+00:00,World rates,10-year yield CA,ok,"2761 readings, latest 2026-12-24"
-2026-12-25T21:10:28+00:00,World rates,10-year yield AU,ok,"2781 readings, latest 2026-12-16"
-2026-12-25T21:10:29+00:00,World rates,10-year yield KR,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:10:29+00:00,World rates,10-year yield CH,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:10:29+00:00,World rates,10-year yield SE,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:10:30+00:00,World rates,10-year yield MX,ok,"102 readings, latest 2026-11-01"
-2026-12-25T21:10:30+00:00,World rates,10-year yield ZA,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:10:45+00:00,World rates,BIS policy rates,ok,"17 central banks, from the bulk file (HTTPError from the data service)"
-2026-12-25T21:10:50+00:00,World rates,ECB deposit rate,ok,
-2026-12-25T21:10:51+00:00,Neutral rate,fed,ok,
-2026-12-25T21:10:52+00:00,Neutral rate,models,ok,
-2026-12-25T21:10:59+00:00,Neutral rate,raw,ok,
-2026-12-25T21:10:59+00:00,Stock studies,crp.json,ok,"[('crp', (27, 193)), ('stocks', [2016, 2019, 2022, 2024, 2025])]"
-2026-12-25T21:11:02+00:00,IMF,world.json,ok,
-2026-12-25T21:12:42+00:00,UK,series,ok,164 downloaded
-2026-12-25T21:12:42+00:00,UK,curve,ok,
-2026-12-25T21:12:43+00:00,UK,files,ok,160 series
-2026-12-25T21:12:50+00:00,UK,banking,ok,64 of 64 series
-2026-12-25T21:13:00+00:00,UK,oilgas,ok,
-2026-12-25T21:13:00+00:00,UK,oil and gas,ok,45 series to 2026-10-01
-2026-12-25T21:13:02+00:00,UK,wealth,ok,
-2026-12-25T21:13:07+00:00,UK,energyflows,ok,
-2026-12-25T21:13:07+00:00,UK,uk_history.json,ok,106 series
-2026-12-25T21:13:42+00:00,Germany,de.json,ok,
-2026-12-25T21:18:22+00:00,India,bank profit,ok,"15 reports, to 2025-03-31"
-2026-12-25T21:18:22+00:00,India,household wealth,ok,16 quarters to 2026-03-01
-2026-12-25T21:18:22+00:00,India,energy flows,ok,"13 years to 2024-25, asked 2026-12-24"
-2026-12-25T21:18:22+00:00,India,in_oilgas.json,ok,23 refineries to 2026-11; trade by country 2013-2024
-2026-12-25T21:18:22+00:00,India,in_history.json,ok,105 series
-2026-12-25T21:18:22+00:00,India,in.json,partial,"265 series; refreshed markets, oecd, policy, rbi, industry, homes, newprices, auctions, cga, jobs, vehicles, national, cag, bulletins, nbfc, world, prices, states, external; failed: KL, deposits, credit"
-2026-12-25T21:18:22+00:00,BEA,gdp_industry.json,ok,"99 industries, latest 2026Q3"
-2026-12-25T21:18:22+00:00,SEC,sector_mix.json,kept,rebuilt weekly
-2026-12-25T21:18:23+00:00,Markets,spx,ok,"2513 closes, latest 2026-12-24"
-2026-12-25T21:18:23+00:00,Markets,ndx,ok,"2513 closes, latest 2026-12-24"
-2026-12-25T21:18:24+00:00,Markets,n225,ok,"2443 closes, latest 2026-12-25"
-2026-12-25T21:18:24+00:00,Markets,kospi,ok,"2447 closes, latest 2026-12-24"
-2026-12-25T21:18:25+00:00,Markets,vix,ok,"2516 closes, latest 2026-12-24"
-2026-12-25T21:18:25+00:00,Markets,gold,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T21:18:26+00:00,Markets,dxy,ok,"2515 closes, latest 2026-12-24"
-2026-12-25T21:18:26+00:00,Markets,usdinr,ok,"2602 closes, latest 2026-12-25"
-2026-12-25T21:18:27+00:00,Markets,silver,ok,"2513 closes, latest 2026-12-24"
-2026-12-25T21:18:27+00:00,Markets,copper,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T21:18:28+00:00,Markets,aluminium,ok,"2510 closes, latest 2026-12-24"
-2026-12-25T21:18:29+00:00,Markets,ironore,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T21:18:29+00:00,Markets,crude,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T21:18:30+00:00,Markets,wheat,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T21:18:30+00:00,Markets,corn,ok,"2512 closes, latest 2026-12-24"
-2026-12-25T21:19:13+00:00,Heatmap,FX turnover,ok,"North American FX Committee turnover survey, April 2026"
-2026-12-25T21:19:45+00:00,Treasury,mts_table_1,ok,"3180 rows, latest 2026-11-30"
-2026-12-25T21:19:45+00:00,Treasury,debt_to_penny,ok,"3258 rows, latest 2026-12-23"
-2026-12-25T21:19:46+00:00,Treasury,dts_cash,ok,"5671 rows, latest 2026-12-23"
-2026-12-25T21:19:47+00:00,Treasury,MTS table 9,ok,141 months
-2026-12-25T21:19:47+00:00,Fed,SEP,ok,no new projections
-2026-12-25T21:20:02+00:00,Futures,wti,ok,32 contracts read
-2026-12-25T21:20:17+00:00,Futures,brent,ok,19 contracts read
-2026-12-25T21:20:32+00:00,Futures,ng,ok,35 contracts read
-2026-12-25T21:20:36+00:00,EIA,wti front contracts,ok,9348 daily points
-2026-12-25T21:20:41+00:00,EIA,ng front contracts,ok,9340 daily points
-2026-12-25T21:20:41+00:00,Build,futures-wti,ok,2845 dates
-2026-12-25T21:20:41+00:00,Build,futures-brent,ok,508 dates
-2026-12-25T21:20:41+00:00,Build,futures-ng,ok,2843 dates
-2026-12-25T21:20:42+00:00,Census,state finances,ok,"51 areas, 2012-2024"
-2026-12-25T21:20:42+00:00,FRED GSP,ALNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:43+00:00,FRED GSP,AKNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:44+00:00,FRED GSP,AZNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:44+00:00,FRED GSP,ARNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:45+00:00,FRED GSP,CANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:46+00:00,FRED GSP,CONGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:47+00:00,FRED GSP,CTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:48+00:00,FRED GSP,DENGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:49+00:00,FRED GSP,DCNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:49+00:00,FRED GSP,FLNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:50+00:00,FRED GSP,GANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:51+00:00,FRED GSP,HINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:52+00:00,FRED GSP,IDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:52+00:00,FRED GSP,ILNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:53+00:00,FRED GSP,INNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:54+00:00,FRED GSP,IANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:55+00:00,FRED GSP,KSNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:56+00:00,FRED GSP,KYNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:57+00:00,FRED GSP,LANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:58+00:00,FRED GSP,MENGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:58+00:00,FRED GSP,MDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:20:59+00:00,FRED GSP,MANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:00+00:00,FRED GSP,MINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:01+00:00,FRED GSP,MNNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:02+00:00,FRED GSP,MSNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:03+00:00,FRED GSP,MONGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:04+00:00,FRED GSP,MTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:04+00:00,FRED GSP,NENGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:05+00:00,FRED GSP,NVNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:06+00:00,FRED GSP,NHNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:07+00:00,FRED GSP,NJNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:08+00:00,FRED GSP,NMNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:09+00:00,FRED GSP,NYNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:10+00:00,FRED GSP,NCNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:10+00:00,FRED GSP,NDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:11+00:00,FRED GSP,OHNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:12+00:00,FRED GSP,OKNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:13+00:00,FRED GSP,ORNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:13+00:00,FRED GSP,PANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:14+00:00,FRED GSP,RINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:15+00:00,FRED GSP,SCNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:16+00:00,FRED GSP,SDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:17+00:00,FRED GSP,TNNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:17+00:00,FRED GSP,TXNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:18+00:00,FRED GSP,UTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:19+00:00,FRED GSP,VTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:20+00:00,FRED GSP,VANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:21+00:00,FRED GSP,WANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:22+00:00,FRED GSP,WVNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:22+00:00,FRED GSP,WINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:21:23+00:00,FRED GSP,WYNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:27:35+00:00,Census,trade,ok,"latest 2026-10, 20 partners"
-2026-12-25T21:27:35+00:00,Census,US trade by partner and product,kept,latest 2026-10
-2026-12-25T21:27:43+00:00,EIA,energy flows,ok,528 values
-2026-12-25T21:27:43+00:00,Demographics,FRED state series,ok,using archive from 6 days ago
-2026-12-25T21:27:43+00:00,Demographics,nst-est2020-alldata.csv,ok,57 rows
-2026-12-25T21:27:43+00:00,Demographics,NST-EST2026-ALLDATA.csv,ok,66 rows
-2026-12-25T21:27:43+00:00,Demographics,sc-est2009-agesex-civ.csv,ok,13572 rows
-2026-12-25T21:27:43+00:00,Demographics,SC-EST2020-AGESEX-CIV.csv,ok,13572 rows
-2026-12-25T21:27:44+00:00,Demographics,sc-est2025-agesex-civ.csv,ok,13572 rows
-2026-12-25T21:27:44+00:00,Demographics,CDC life expectancy,ok,"52 areas, 2018 to 2024"
-2026-12-25T21:27:46+00:00,Banking,FDIC call reports,ok,84 quarters to 2026-09-30
-2026-12-25T21:28:50+00:00,Z.1,households.json,ok,"299 quarters, latest 2026-07-01"
-2026-12-25T21:28:52+00:00,Transport,PortWatch chokepoints,ok,28 chokepoints to 2026-12-20
-2026-12-25T21:30:34+00:00,Transport,PortWatch port calls,ok,"3 of 35 wanted months read, 64 held"
-2026-12-25T21:30:41+00:00,Transport,UNCTAD maritime tables,ok,"connectivity to 2026Q03, 940 ports"
-2026-12-25T21:30:56+00:00,Transport,Shanghai Shipping Exchange,ok,117 rates
-2026-12-25T21:30:58+00:00,Transport,Freightos FBX and FAX,ok,14 of 14 read
-2026-12-25T21:31:00+00:00,Transport,INE container futures,ok,813 days to 2026-12-25
-2026-12-25T21:31:01+00:00,Transport,Freight futures held by BWET and BDRY,ok,15 contracts
-2026-12-25T21:31:02+00:00,Transport,IATA air cargo,ok,26 months to 2026-10
-2026-12-25T21:31:02+00:00,Transport,PCU483111483111,ok,"462 obs, latest 2026-11-01"
-2026-12-25T21:31:06+00:00,Transport,PCU481112481112,ok,"276 obs, latest 2026-11-01"
-2026-12-25T21:31:08+00:00,Transport,IC131,ok,"435 obs, latest 2026-11-01"
-2026-12-25T21:31:11+00:00,Transport,AIRRTMFM,ok,"321 obs, latest 2026-09-01"
-2026-12-25T21:31:12+00:00,Transport,DJFUELUSGULF,ok,"9582 obs, latest 2026-12-22"
-2026-12-25T21:31:12+00:00,Transport,PCOALAUUSDM,ok,"467 obs, latest 2026-11-01"
-2026-12-25T21:31:13+00:00,Transport,FRGSHPUSM649NCIS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:14+00:00,Inventories,EIA weekly stocks,ok,6 series to 2026-12-18
-2026-12-25T21:31:15+00:00,Inventories,EIA Short-Term Energy Outlook,ok,published 2026-12-08
-2026-12-25T21:31:15+00:00,Inventories,EIA coal reserves,ok,88 countries
-2026-12-25T21:31:17+00:00,Inventories,Oil and gas reserves,ok,"2021, world 1659 bn barrels"
-2026-12-25T21:31:21+00:00,Inventories,JODI crude stocks,ok,75 countries to 2026-10
-2026-12-25T21:31:29+00:00,Inventories,USDA PSD,ok,"7 crops, 2026-12"
-2026-12-25T21:31:31+00:00,Inventories,USGS mineral summaries,ok,"11 metals, 2025"
-2026-12-25T21:31:32+00:00,Inventories,PCOPPUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:32+00:00,Inventories,PALUMUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:33+00:00,Inventories,PNICKUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:34+00:00,Inventories,PZINCUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:36+00:00,Inventories,PLEADUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:36+00:00,Inventories,PTINUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:37+00:00,Inventories,PIORECRUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:38+00:00,Inventories,PWHEAMTUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:39+00:00,Inventories,PMAIZMTUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:40+00:00,Inventories,PSOYBUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:41+00:00,Inventories,PRICENPQUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:42+00:00,Inventories,PCOTTINDUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:43+00:00,Inventories,PSUGAISAUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:44+00:00,Inventories,PCOFFOTMUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:45+00:00,Inventories,POILBREUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:45+00:00,Inventories,MHHNGSP,ok,"359 obs, latest 2026-11-01"
-2026-12-25T21:31:46+00:00,Inventories,PCOALAUUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:47+00:00,Inventories,CPIAUCSL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:31:48+00:00,Oil & gas,prod,ok,
-2026-12-25T21:31:48+00:00,Oil & gas,steo,ok,
-2026-12-25T21:31:49+00:00,Oil & gas,reserves,ok,
-2026-12-25T21:31:49+00:00,Oil & gas,refineries,ok,
-2026-12-25T21:31:50+00:00,Oil & gas,refining,ok,
-2026-12-25T21:31:50+00:00,Oil & gas,lng,ok,
-2026-12-25T21:31:51+00:00,Oil & gas,trade,ok,
-2026-12-25T21:31:53+00:00,Oil & gas,market,ok,
-2026-12-25T21:31:54+00:00,Oil & gas,padd_moves,ok,
-2026-12-25T21:32:00+00:00,Oil & gas,crude imports by origin,ok,"2 months read, 129 held"
-2026-12-25T21:32:03+00:00,Timetable,releases.json,ok,"87 releases; 55 from official calendars; no date yet: Existing home sales, Consumer sentiment"
-2026-12-25T21:33:44+00:00,Checks,external_checks,ok,"  [ok     ] Checks    external_checks        473 compared, 0 outside tolerance, 0 not run"
-2026-12-25T21:35:15+00:00,FRED,CPIAUCSL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:35:16+00:00,FRED,CPILFESL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:35:17+00:00,FRED,PCEPI,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:35:18+00:00,FRED,PCEPILFE,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:35:19+00:00,FRED,UNRATE,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:35:20+00:00,FRED,PAYEMS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:35:21+00:00,FRED,ICSA,ok,"1929 obs, latest 2026-12-19"
-2026-12-25T21:35:22+00:00,FRED,JTSJOL,ok,"311 obs, latest 2026-10-01"
-2026-12-25T21:35:23+00:00,FRED,CES0500000003,ok,"249 obs, latest 2026-11-01"
-2026-12-25T21:35:23+00:00,FRED,ECIWAG,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:35:24+00:00,FRED,FRBATLWGT3MMAUMHWGO,ok,"359 obs, latest 2026-11-01"
-2026-12-25T21:35:25+00:00,FRED,OPHNFB,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:35:26+00:00,FRED,PRS85006092,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:35:27+00:00,FRED,ULCNFB,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:35:28+00:00,FRED,EXHOSLUSM495S,ok,"14 obs, latest 2026-11-01"
-2026-12-25T21:35:28+00:00,FRED,HSN1F,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:35:29+00:00,FRED,MSPNHSUS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:35:30+00:00,FRED,TOTALSA,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:35:31+00:00,FRED,PSAVERT,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:35:32+00:00,FRED,DRCCLACBS,ok,"143 obs, latest 2026-07-01"
-2026-12-25T21:35:33+00:00,FRED,RSAFS,ok,"419 obs, latest 2026-11-01"
-2026-12-25T21:35:33+00:00,FRED,UMCSENT,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:35:34+00:00,FRED,A191RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:35:35+00:00,FRED,GDP,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:35:36+00:00,FRED,INDPRO,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:35:37+00:00,FRED,DCOILWTICO,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:35:38+00:00,FRED,DCOILBRENTEU,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:35:38+00:00,FRED,DHHNGSP,ok,"7815 obs, latest 2026-12-22"
-2026-12-25T21:35:39+00:00,FRED,GASREGW,ok,"1897 obs, latest 2026-12-21"
-2026-12-25T21:35:40+00:00,FRED,DFEDTARU,ok,"6584 obs, latest 2026-12-25"
-2026-12-25T21:35:41+00:00,FRED,DFEDTARL,ok,"6584 obs, latest 2026-12-25"
-2026-12-25T21:35:42+00:00,FRED,SOFR,ok,"2277 obs, latest 2026-12-23"
-2026-12-25T21:35:43+00:00,FRED,DGS1MO,ok,"6626 obs, latest 2026-12-22"
-2026-12-25T21:35:43+00:00,FRED,DGS3MO,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:35:44+00:00,FRED,DGS6MO,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:35:45+00:00,FRED,DGS1,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:35:46+00:00,FRED,DGS2,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:35:47+00:00,FRED,DGS3,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:35:48+00:00,FRED,DGS5,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:35:49+00:00,FRED,DGS7,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:35:50+00:00,FRED,DGS10,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:35:50+00:00,FRED,DGS20,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:35:51+00:00,FRED,DGS30,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T21:35:52+00:00,FRED,MORTGAGE30US,ok,"1930 obs, latest 2026-12-24"
-2026-12-25T21:35:53+00:00,FRED,DFII10,ok,"6254 obs, latest 2026-12-22"
-2026-12-25T21:35:54+00:00,FRED,T10YIE,ok,"6256 obs, latest 2026-12-24"
-2026-12-25T21:35:55+00:00,FRED,BAMLH0A0HYM2,ok,"794 obs, latest 2026-12-23"
-2026-12-25T21:35:55+00:00,FRED,BAMLC0A0CM,ok,"794 obs, latest 2026-12-23"
-2026-12-25T21:35:56+00:00,FRED,BAMLC0A1CAAA,ok,"794 obs, latest 2026-12-23"
-2026-12-25T21:35:57+00:00,FRED,BAMLC0A4CBBB,ok,"794 obs, latest 2026-12-23"
-2026-12-25T21:35:58+00:00,FRED,WALCL,ok,"1253 obs, latest 2026-12-16"
-2026-12-25T21:35:59+00:00,FRED,WTREGEN,ok,"1929 obs, latest 2026-12-16"
-2026-12-25T21:36:00+00:00,FRED,RRPONTSYD,ok,"6230 obs, latest 2026-12-24"
-2026-12-25T21:36:00+00:00,FRED,WRESBAL,ok,"1929 obs, latest 2026-12-16"
-2026-12-25T21:36:01+00:00,FRED,M2SL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:02+00:00,FRED,NFCI,ok,"1929 obs, latest 2026-12-18"
-2026-12-25T21:36:03+00:00,FRED,DTWEXBGS,ok,"5470 obs, latest 2026-12-18"
-2026-12-25T21:36:03+00:00,FRED,SP500,ok,"2608 obs, latest 2026-12-23"
-2026-12-25T21:36:04+00:00,FRED,SAHMREALTIME,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:05+00:00,FRED,TEMPHELPS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:06+00:00,FRED,THREEFYTP10,ok,"9642 obs, latest 2026-12-18"
-2026-12-25T21:36:07+00:00,FRED,DRTSCILM,ok,"147 obs, latest 2026-10-01"
-2026-12-25T21:36:07+00:00,FRED,CMDEBT,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:08+00:00,FRED,BCNSDODNS,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:09+00:00,FRED,FGSDODNS,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:10+00:00,FRED,NCBEILQ027S,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:11+00:00,FRED,GFDEBTN,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:11+00:00,FRED,GFDEGDQ188S,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:12+00:00,FRED,A091RC1Q027SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:13+00:00,FRED,FYFSD,ok,"37 obs, latest 2026-09-30"
-2026-12-25T21:36:14+00:00,FRED,FYFSGDA188S,ok,"36 obs, latest 2025-01-01"
-2026-12-25T21:36:14+00:00,FRED,IEABC,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:15+00:00,FRED,IEABCG,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:16+00:00,FRED,IEABCS,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:17+00:00,FRED,IEAXSTV,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:18+00:00,FRED,IEAMSTV,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:19+00:00,FRED,IEABCPI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:19+00:00,FRED,IEABCSI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:20+00:00,FRED,IEABCP,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:21+00:00,FRED,IEANLF,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:22+00:00,FRED,IEAFD,ok,"83 obs, latest 2026-07-01"
-2026-12-25T21:36:23+00:00,FRED,IEAADI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:23+00:00,FRED,IEAIDI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:24+00:00,FRED,IEAAPI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:25+00:00,FRED,IEAIPI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:26+00:00,FRED,IEAAOI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:27+00:00,FRED,IEAIOI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:27+00:00,FRED,IEAAR,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:28+00:00,FRED,IEASD,ok,"111 obs, latest 2026-07-01"
-2026-12-25T21:36:29+00:00,FRED,TRESEGUSM052N,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:30+00:00,FRED,GDPC1,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:31+00:00,FRED,GDPNOW,ok,"62 obs, latest 2026-10-01"
-2026-12-25T21:36:32+00:00,FRED,CFNAI,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:32+00:00,FRED,GACDFSA066MSFRBPHI,ok,"444 obs, latest 2026-12-01"
-2026-12-25T21:36:33+00:00,FRED,GACDISA066MSFRBNY,ok,"306 obs, latest 2026-12-01"
-2026-12-25T21:36:34+00:00,FRED,CIVPART,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:35+00:00,FRED,LNS12300060,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:36+00:00,FRED,JTSQUR,ok,"311 obs, latest 2026-10-01"
-2026-12-25T21:36:37+00:00,FRED,U6RATE,ok,"395 obs, latest 2026-11-01"
-2026-12-25T21:36:37+00:00,FRED,CCSA,ok,"1928 obs, latest 2026-12-12"
-2026-12-25T21:36:38+00:00,FRED,CORESTICKM159SFRBATL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:39+00:00,FRED,T5YIFR,ok,"6256 obs, latest 2026-12-24"
-2026-12-25T21:36:40+00:00,FRED,MICH,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:41+00:00,FRED,HOUST,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:41+00:00,FRED,PERMIT,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:42+00:00,FRED,CSUSHPINSA,ok,"441 obs, latest 2026-09-01"
-2026-12-25T21:36:43+00:00,FRED,MSACSR,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:44+00:00,FRED,CUSR0000SETA01,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:45+00:00,FRED,CUSR0000SETA02,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:46+00:00,FRED,TERMCBAUTO48NS,ok,"440 obs, latest 2026-08-01"
-2026-12-25T21:36:47+00:00,FRED,IPG3361T3S,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:47+00:00,FRED,PCEC96,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:48+00:00,FRED,DSPIC96,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:49+00:00,FRED,TOTALSL,ok,"442 obs, latest 2026-10-01"
-2026-12-25T21:36:50+00:00,FRED,TCU,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:51+00:00,FRED,DGORDER,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:52+00:00,FRED,NEWORDER,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:52+00:00,FRED,ANXAVS,ok,"419 obs, latest 2026-11-01"
-2026-12-25T21:36:53+00:00,FRED,PNFIC1,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:54+00:00,FRED,A008RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:55+00:00,FRED,Y033RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:56+00:00,FRED,A009RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:56+00:00,FRED,Y001RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T21:36:57+00:00,Treasury,par yield curve,ok,22 newer points than FRED
-2026-12-25T21:36:58+00:00,FRED,FEDFUNDS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:58+00:00,FRED,USREC,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:36:59+00:00,FRED,BAA10Y,ok,"9648 obs, latest 2026-12-23"
-2026-12-25T21:37:00+00:00,FRED,T10Y2Y,ok,"9649 obs, latest 2026-12-24"
-2026-12-25T21:37:02+00:00,FRED,SPASTT01USQ661N,ok,"279 obs, latest 2026-07-01"
-2026-12-25T21:37:02+00:00,FRED,CPIAUCNS,ok,"839 obs, latest 2026-11-01"
-2026-12-25T21:37:03+00:00,FRED,QUSR628BIS,ok,"227 obs, latest 2026-07-01"
-2026-12-25T21:37:04+00:00,History,Low scores and late mortgages,ok,4 series
-2026-12-25T21:37:04+00:00,History,"Household wealth, prices and debt",ok,10 series
-2026-12-25T21:37:04+00:00,History,S&P 500 monthly,ok,444 months
-2026-12-25T21:37:04+00:00,History,history.json,ok,197 series
-2026-12-25T21:37:04+00:00,World rates,10-year yield US,ok,"2767 readings, latest 2026-12-24"
-2026-12-25T21:37:09+00:00,World rates,10-year yield XM,ok,"2823 readings, latest 2026-12-23"
-2026-12-25T21:37:11+00:00,World rates,10-year yield DE,ok,"2807 readings, latest 2026-12-23"
-2026-12-25T21:37:11+00:00,World rates,10-year yield FR,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:37:12+00:00,World rates,10-year yield IT,ok,"131 readings, latest 2026-10-01"
-2026-12-25T21:37:12+00:00,World rates,10-year yield ES,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:37:13+00:00,World rates,10-year yield GB,ok,"2792 readings, latest 2026-12-17"
-2026-12-25T21:37:14+00:00,World rates,10-year yield JP,ok,"2703 readings, latest 2026-12-24"
-2026-12-25T21:37:15+00:00,World rates,10-year yield IN,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:37:16+00:00,World rates,10-year yield CA,ok,"2761 readings, latest 2026-12-24"
-2026-12-25T21:37:17+00:00,World rates,10-year yield AU,ok,"2781 readings, latest 2026-12-16"
-2026-12-25T21:37:17+00:00,World rates,10-year yield KR,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:37:17+00:00,World rates,10-year yield CH,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:37:17+00:00,World rates,10-year yield SE,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:37:18+00:00,World rates,10-year yield MX,ok,"102 readings, latest 2026-11-01"
-2026-12-25T21:37:18+00:00,World rates,10-year yield ZA,ok,"132 readings, latest 2026-11-01"
-2026-12-25T21:37:33+00:00,World rates,BIS policy rates,ok,"17 central banks, from the bulk file (HTTPError from the data service)"
-2026-12-25T21:37:37+00:00,World rates,ECB deposit rate,ok,
-2026-12-25T21:37:38+00:00,Neutral rate,fed,ok,
-2026-12-25T21:37:39+00:00,Neutral rate,models,ok,
-2026-12-25T21:37:46+00:00,Neutral rate,raw,ok,
-2026-12-25T21:37:47+00:00,Stock studies,crp.json,ok,"[('crp', (27, 193)), ('stocks', [2016, 2019, 2022, 2024, 2025])]"
-2026-12-25T21:37:51+00:00,IMF,world.json,ok,
-2026-12-25T21:39:30+00:00,UK,series,ok,164 downloaded
-2026-12-25T21:39:30+00:00,UK,curve,ok,
-2026-12-25T21:39:31+00:00,UK,files,ok,160 series
-2026-12-25T21:39:42+00:00,UK,banking,ok,64 of 64 series
-2026-12-25T21:40:00+00:00,UK,oilgas,ok,
-2026-12-25T21:40:00+00:00,UK,oil and gas,ok,45 series to 2026-10-01
-2026-12-25T21:40:02+00:00,UK,wealth,ok,
-2026-12-25T21:40:10+00:00,UK,energyflows,ok,
-2026-12-25T21:40:10+00:00,UK,uk_history.json,ok,106 series
-2026-12-25T21:41:02+00:00,Germany,de.json,ok,
-2026-12-25T21:46:22+00:00,India,bank profit,ok,"15 reports, to 2025-03-31"
-2026-12-25T21:46:22+00:00,India,household wealth,ok,16 quarters to 2026-03-01
-2026-12-25T21:46:22+00:00,India,energy flows,ok,"13 years to 2024-25, asked 2026-12-24"
-2026-12-25T21:46:22+00:00,India,in_oilgas.json,ok,23 refineries to 2026-11; trade by country 2013-2024
-2026-12-25T21:46:22+00:00,India,in_history.json,ok,105 series
-2026-12-25T21:46:22+00:00,India,in.json,partial,"265 series; refreshed markets, oecd, policy, rbi, industry, homes, newprices, auctions, cga, jobs, vehicles, cag, bulletins, nbfc, world, national, prices, external, states; failed: KL, deposits, credit"
-2026-12-25T21:46:23+00:00,BEA,gdp_industry.json,ok,"99 industries, latest 2026Q3"
-2026-12-25T21:46:23+00:00,SEC,sector_mix.json,kept,rebuilt weekly
-2026-12-25T21:46:23+00:00,Markets,spx,ok,"2513 closes, latest 2026-12-24"
-2026-12-25T21:46:24+00:00,Markets,ndx,ok,"2513 closes, latest 2026-12-24"
-2026-12-25T21:46:24+00:00,Markets,n225,ok,"2443 closes, latest 2026-12-25"
-2026-12-25T21:46:25+00:00,Markets,kospi,ok,"2447 closes, latest 2026-12-24"
-2026-12-25T21:46:25+00:00,Markets,vix,ok,"2516 closes, latest 2026-12-24"
-2026-12-25T21:46:26+00:00,Markets,gold,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T21:46:27+00:00,Markets,dxy,ok,"2515 closes, latest 2026-12-24"
-2026-12-25T21:46:27+00:00,Markets,usdinr,ok,"2602 closes, latest 2026-12-25"
-2026-12-25T21:46:28+00:00,Markets,silver,ok,"2513 closes, latest 2026-12-24"
-2026-12-25T21:46:28+00:00,Markets,copper,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T21:46:29+00:00,Markets,aluminium,ok,"2510 closes, latest 2026-12-24"
-2026-12-25T21:46:29+00:00,Markets,ironore,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T21:46:30+00:00,Markets,crude,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T21:46:30+00:00,Markets,wheat,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T21:46:31+00:00,Markets,corn,ok,"2512 closes, latest 2026-12-24"
-2026-12-25T21:47:18+00:00,Heatmap,FX turnover,ok,"North American FX Committee turnover survey, April 2026"
-2026-12-25T21:47:50+00:00,Treasury,mts_table_1,ok,"3180 rows, latest 2026-11-30"
-2026-12-25T21:47:51+00:00,Treasury,debt_to_penny,ok,"3258 rows, latest 2026-12-23"
-2026-12-25T21:47:51+00:00,Treasury,dts_cash,ok,"5671 rows, latest 2026-12-23"
-2026-12-25T21:47:52+00:00,Treasury,MTS table 9,ok,141 months
-2026-12-25T21:47:52+00:00,Fed,SEP,ok,no new projections
-2026-12-25T21:48:07+00:00,Futures,wti,ok,33 contracts read
-2026-12-25T21:48:22+00:00,Futures,brent,ok,19 contracts read
-2026-12-25T21:48:37+00:00,Futures,ng,ok,35 contracts read
-2026-12-25T21:48:39+00:00,EIA,wti front contracts,ok,9348 daily points
-2026-12-25T21:48:42+00:00,EIA,ng front contracts,ok,9340 daily points
-2026-12-25T21:48:42+00:00,Build,futures-wti,ok,2845 dates
-2026-12-25T21:48:42+00:00,Build,futures-brent,ok,508 dates
-2026-12-25T21:48:42+00:00,Build,futures-ng,ok,2843 dates
-2026-12-25T21:48:43+00:00,Census,state finances,ok,"51 areas, 2012-2024"
-2026-12-25T21:48:44+00:00,FRED GSP,ALNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:44+00:00,FRED GSP,AKNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:45+00:00,FRED GSP,AZNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:46+00:00,FRED GSP,ARNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:47+00:00,FRED GSP,CANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:47+00:00,FRED GSP,CONGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:48+00:00,FRED GSP,CTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:49+00:00,FRED GSP,DENGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:50+00:00,FRED GSP,DCNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:51+00:00,FRED GSP,FLNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:52+00:00,FRED GSP,GANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:52+00:00,FRED GSP,HINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:53+00:00,FRED GSP,IDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:54+00:00,FRED GSP,ILNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:55+00:00,FRED GSP,INNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:56+00:00,FRED GSP,IANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:56+00:00,FRED GSP,KSNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:57+00:00,FRED GSP,KYNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:58+00:00,FRED GSP,LANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:59+00:00,FRED GSP,MENGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:48:59+00:00,FRED GSP,MDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:00+00:00,FRED GSP,MANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:01+00:00,FRED GSP,MINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:02+00:00,FRED GSP,MNNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:03+00:00,FRED GSP,MSNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:03+00:00,FRED GSP,MONGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:04+00:00,FRED GSP,MTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:05+00:00,FRED GSP,NENGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:06+00:00,FRED GSP,NVNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:06+00:00,FRED GSP,NHNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:08+00:00,FRED GSP,NJNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:08+00:00,FRED GSP,NMNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:10+00:00,FRED GSP,NYNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:11+00:00,FRED GSP,NCNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:12+00:00,FRED GSP,NDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:12+00:00,FRED GSP,OHNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:13+00:00,FRED GSP,OKNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:14+00:00,FRED GSP,ORNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:15+00:00,FRED GSP,PANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:16+00:00,FRED GSP,RINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:16+00:00,FRED GSP,SCNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:17+00:00,FRED GSP,SDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:18+00:00,FRED GSP,TNNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:19+00:00,FRED GSP,TXNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:20+00:00,FRED GSP,UTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:21+00:00,FRED GSP,VTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:21+00:00,FRED GSP,VANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:22+00:00,FRED GSP,WANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:23+00:00,FRED GSP,WVNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:24+00:00,FRED GSP,WINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:49:24+00:00,FRED GSP,WYNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T21:55:51+00:00,Census,trade,ok,"latest 2026-10, 20 partners"
-2026-12-25T21:55:51+00:00,Census,US trade by partner and product,kept,latest 2026-10
-2026-12-25T21:55:59+00:00,EIA,energy flows,ok,528 values
-2026-12-25T21:55:59+00:00,Demographics,FRED state series,ok,using archive from 6 days ago
-2026-12-25T21:56:00+00:00,Demographics,nst-est2020-alldata.csv,ok,57 rows
-2026-12-25T21:56:00+00:00,Demographics,NST-EST2026-ALLDATA.csv,ok,66 rows
-2026-12-25T21:56:00+00:00,Demographics,sc-est2009-agesex-civ.csv,ok,13572 rows
-2026-12-25T21:56:01+00:00,Demographics,SC-EST2020-AGESEX-CIV.csv,ok,13572 rows
-2026-12-25T21:56:01+00:00,Demographics,sc-est2025-agesex-civ.csv,ok,13572 rows
-2026-12-25T21:56:01+00:00,Demographics,CDC life expectancy,ok,"52 areas, 2018 to 2024"
-2026-12-25T21:56:03+00:00,Banking,FDIC call reports,ok,84 quarters to 2026-09-30
-2026-12-25T21:57:20+00:00,Z.1,households.json,ok,"299 quarters, latest 2026-07-01"
-2026-12-25T21:57:22+00:00,Transport,PortWatch chokepoints,ok,28 chokepoints to 2026-12-20
-2026-12-25T21:59:06+00:00,Transport,PortWatch port calls,ok,"3 of 34 wanted months read, 65 held"
-2026-12-25T21:59:16+00:00,Transport,UNCTAD maritime tables,ok,"connectivity to 2026Q03, 940 ports"
-2026-12-25T21:59:27+00:00,Transport,Shanghai Shipping Exchange,ok,117 rates
-2026-12-25T21:59:29+00:00,Transport,Freightos FBX and FAX,ok,14 of 14 read
-2026-12-25T21:59:31+00:00,Transport,INE container futures,ok,813 days to 2026-12-25
-2026-12-25T21:59:31+00:00,Transport,Freight futures held by BWET and BDRY,ok,15 contracts
-2026-12-25T21:59:33+00:00,Transport,IATA air cargo,ok,26 months to 2026-10
-2026-12-25T21:59:34+00:00,Transport,PCU483111483111,ok,"462 obs, latest 2026-11-01"
-2026-12-25T21:59:35+00:00,Transport,PCU481112481112,ok,"276 obs, latest 2026-11-01"
-2026-12-25T21:59:35+00:00,Transport,IC131,ok,"435 obs, latest 2026-11-01"
-2026-12-25T21:59:36+00:00,Transport,AIRRTMFM,ok,"321 obs, latest 2026-09-01"
-2026-12-25T21:59:37+00:00,Transport,DJFUELUSGULF,ok,"9582 obs, latest 2026-12-22"
-2026-12-25T21:59:38+00:00,Transport,PCOALAUUSDM,ok,"467 obs, latest 2026-11-01"
-2026-12-25T21:59:38+00:00,Transport,FRGSHPUSM649NCIS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T21:59:40+00:00,Inventories,EIA weekly stocks,ok,6 series to 2026-12-18
-2026-12-25T21:59:40+00:00,Inventories,EIA Short-Term Energy Outlook,ok,published 2026-12-08
-2026-12-25T21:59:41+00:00,Inventories,EIA coal reserves,ok,88 countries
-2026-12-25T21:59:44+00:00,Inventories,Oil and gas reserves,ok,"2021, world 1659 bn barrels"
-2026-12-25T21:59:49+00:00,Inventories,JODI crude stocks,ok,75 countries to 2026-10
-2026-12-25T21:59:58+00:00,Inventories,USDA PSD,ok,"7 crops, 2026-12"
-2026-12-25T21:59:59+00:00,Inventories,USGS mineral summaries,ok,"11 metals, 2025"
-2026-12-25T22:00:00+00:00,Inventories,PCOPPUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:00:04+00:00,Inventories,PALUMUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:00:12+00:00,Inventories,PNICKUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:00:18+00:00,Inventories,PZINCUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:00:26+00:00,Inventories,PLEADUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:00:34+00:00,Inventories,PTINUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:00:42+00:00,Inventories,PIORECRUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:00:47+00:00,Inventories,PWHEAMTUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:00:49+00:00,Inventories,PMAIZMTUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:00:53+00:00,Inventories,PSOYBUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:01:01+00:00,Inventories,PRICENPQUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:01:08+00:00,Inventories,PCOTTINDUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:01:15+00:00,Inventories,PSUGAISAUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:01:16+00:00,Inventories,PCOFFOTMUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:01:17+00:00,Inventories,POILBREUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:01:19+00:00,Inventories,MHHNGSP,ok,"359 obs, latest 2026-11-01"
-2026-12-25T22:01:25+00:00,Inventories,PCOALAUUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:01:32+00:00,Inventories,CPIAUCSL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T22:01:34+00:00,Oil & gas,prod,ok,
-2026-12-25T22:01:34+00:00,Oil & gas,steo,ok,
-2026-12-25T22:01:34+00:00,Oil & gas,reserves,ok,
-2026-12-25T22:01:35+00:00,Oil & gas,refineries,ok,
-2026-12-25T22:01:37+00:00,Oil & gas,refining,ok,
-2026-12-25T22:01:37+00:00,Oil & gas,lng,ok,
-2026-12-25T22:01:38+00:00,Oil & gas,trade,ok,
-2026-12-25T22:01:42+00:00,Oil & gas,market,ok,
-2026-12-25T22:01:45+00:00,Oil & gas,padd_moves,ok,
-2026-12-25T22:01:51+00:00,Oil & gas,crude imports by origin,ok,"2 months read, 129 held"
-2026-12-25T22:01:56+00:00,Timetable,releases.json,ok,"88 releases; 55 from official calendars; no date yet: Existing home sales, Consumer sentiment"
-2026-12-25T22:04:17+00:00,Checks,external_checks,ok,"  [ok     ] Checks    external_checks        484 compared, 0 outside tolerance, 0 not run"
-2026-12-25T23:32:08+00:00,FRED,CPIAUCSL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:09+00:00,FRED,CPILFESL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:10+00:00,FRED,PCEPI,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:11+00:00,FRED,PCEPILFE,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:11+00:00,FRED,UNRATE,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:12+00:00,FRED,PAYEMS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:13+00:00,FRED,ICSA,ok,"1929 obs, latest 2026-12-19"
-2026-12-25T23:32:14+00:00,FRED,JTSJOL,ok,"311 obs, latest 2026-10-01"
-2026-12-25T23:32:14+00:00,FRED,CES0500000003,ok,"249 obs, latest 2026-11-01"
-2026-12-25T23:32:15+00:00,FRED,ECIWAG,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:32:16+00:00,FRED,FRBATLWGT3MMAUMHWGO,ok,"359 obs, latest 2026-11-01"
-2026-12-25T23:32:17+00:00,FRED,OPHNFB,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:32:17+00:00,FRED,PRS85006092,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:32:18+00:00,FRED,ULCNFB,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:32:19+00:00,FRED,EXHOSLUSM495S,ok,"14 obs, latest 2026-11-01"
-2026-12-25T23:32:20+00:00,FRED,HSN1F,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:21+00:00,FRED,MSPNHSUS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:22+00:00,FRED,TOTALSA,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:22+00:00,FRED,PSAVERT,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:23+00:00,FRED,DRCCLACBS,ok,"143 obs, latest 2026-07-01"
-2026-12-25T23:32:24+00:00,FRED,RSAFS,ok,"419 obs, latest 2026-11-01"
-2026-12-25T23:32:25+00:00,FRED,UMCSENT,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:26+00:00,FRED,A191RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:32:26+00:00,FRED,GDP,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:32:27+00:00,FRED,INDPRO,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:28+00:00,FRED,DCOILWTICO,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T23:32:29+00:00,FRED,DCOILBRENTEU,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T23:32:30+00:00,FRED,DHHNGSP,ok,"7815 obs, latest 2026-12-22"
-2026-12-25T23:32:31+00:00,FRED,GASREGW,ok,"1897 obs, latest 2026-12-21"
-2026-12-25T23:32:32+00:00,FRED,DFEDTARU,ok,"6584 obs, latest 2026-12-25"
-2026-12-25T23:32:32+00:00,FRED,DFEDTARL,ok,"6584 obs, latest 2026-12-25"
-2026-12-25T23:32:33+00:00,FRED,SOFR,ok,"2277 obs, latest 2026-12-23"
-2026-12-25T23:32:34+00:00,FRED,DGS1MO,ok,"6626 obs, latest 2026-12-22"
-2026-12-25T23:32:35+00:00,FRED,DGS3MO,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T23:32:36+00:00,FRED,DGS6MO,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T23:32:37+00:00,FRED,DGS1,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T23:32:37+00:00,FRED,DGS2,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T23:32:38+00:00,FRED,DGS3,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T23:32:39+00:00,FRED,DGS5,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T23:32:40+00:00,FRED,DGS7,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T23:32:41+00:00,FRED,DGS10,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T23:32:42+00:00,FRED,DGS20,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T23:32:43+00:00,FRED,DGS30,ok,"9647 obs, latest 2026-12-22"
-2026-12-25T23:32:44+00:00,FRED,MORTGAGE30US,ok,"1930 obs, latest 2026-12-24"
-2026-12-25T23:32:44+00:00,FRED,DFII10,ok,"6254 obs, latest 2026-12-22"
-2026-12-25T23:32:45+00:00,FRED,T10YIE,ok,"6256 obs, latest 2026-12-24"
-2026-12-25T23:32:46+00:00,FRED,BAMLH0A0HYM2,ok,"794 obs, latest 2026-12-23"
-2026-12-25T23:32:47+00:00,FRED,BAMLC0A0CM,ok,"794 obs, latest 2026-12-23"
-2026-12-25T23:32:48+00:00,FRED,BAMLC0A1CAAA,ok,"794 obs, latest 2026-12-23"
-2026-12-25T23:32:48+00:00,FRED,BAMLC0A4CBBB,ok,"794 obs, latest 2026-12-23"
-2026-12-25T23:32:49+00:00,FRED,WALCL,ok,"1253 obs, latest 2026-12-16"
-2026-12-25T23:32:50+00:00,FRED,WTREGEN,ok,"1929 obs, latest 2026-12-16"
-2026-12-25T23:32:51+00:00,FRED,RRPONTSYD,ok,"6230 obs, latest 2026-12-24"
-2026-12-25T23:32:52+00:00,FRED,WRESBAL,ok,"1929 obs, latest 2026-12-16"
-2026-12-25T23:32:53+00:00,FRED,M2SL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:53+00:00,FRED,NFCI,ok,"1929 obs, latest 2026-12-18"
-2026-12-25T23:32:54+00:00,FRED,DTWEXBGS,ok,"5470 obs, latest 2026-12-18"
-2026-12-25T23:32:55+00:00,FRED,SP500,ok,"2608 obs, latest 2026-12-23"
-2026-12-25T23:32:56+00:00,FRED,SAHMREALTIME,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:57+00:00,FRED,TEMPHELPS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:32:58+00:00,FRED,THREEFYTP10,ok,"9642 obs, latest 2026-12-18"
-2026-12-25T23:32:58+00:00,FRED,DRTSCILM,ok,"147 obs, latest 2026-10-01"
-2026-12-25T23:32:59+00:00,FRED,CMDEBT,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:00+00:00,FRED,BCNSDODNS,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:01+00:00,FRED,FGSDODNS,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:02+00:00,FRED,NCBEILQ027S,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:02+00:00,FRED,GFDEBTN,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:03+00:00,FRED,GFDEGDQ188S,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:04+00:00,FRED,A091RC1Q027SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:05+00:00,FRED,FYFSD,ok,"37 obs, latest 2026-09-30"
-2026-12-25T23:33:06+00:00,FRED,FYFSGDA188S,ok,"36 obs, latest 2025-01-01"
-2026-12-25T23:33:07+00:00,FRED,IEABC,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:07+00:00,FRED,IEABCG,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:08+00:00,FRED,IEABCS,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:09+00:00,FRED,IEAXSTV,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:10+00:00,FRED,IEAMSTV,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:11+00:00,FRED,IEABCPI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:12+00:00,FRED,IEABCSI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:12+00:00,FRED,IEABCP,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:13+00:00,FRED,IEANLF,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:14+00:00,FRED,IEAFD,ok,"83 obs, latest 2026-07-01"
-2026-12-25T23:33:15+00:00,FRED,IEAADI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:16+00:00,FRED,IEAIDI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:16+00:00,FRED,IEAAPI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:17+00:00,FRED,IEAIPI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:18+00:00,FRED,IEAAOI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:19+00:00,FRED,IEAIOI,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:19+00:00,FRED,IEAAR,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:20+00:00,FRED,IEASD,ok,"111 obs, latest 2026-07-01"
-2026-12-25T23:33:21+00:00,FRED,TRESEGUSM052N,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:22+00:00,FRED,GDPC1,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:22+00:00,FRED,GDPNOW,ok,"62 obs, latest 2026-10-01"
-2026-12-25T23:33:23+00:00,FRED,CFNAI,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:24+00:00,FRED,GACDFSA066MSFRBPHI,ok,"444 obs, latest 2026-12-01"
-2026-12-25T23:33:25+00:00,FRED,GACDISA066MSFRBNY,ok,"306 obs, latest 2026-12-01"
-2026-12-25T23:33:25+00:00,FRED,CIVPART,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:26+00:00,FRED,LNS12300060,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:27+00:00,FRED,JTSQUR,ok,"311 obs, latest 2026-10-01"
-2026-12-25T23:33:28+00:00,FRED,U6RATE,ok,"395 obs, latest 2026-11-01"
-2026-12-25T23:33:28+00:00,FRED,CCSA,ok,"1928 obs, latest 2026-12-12"
-2026-12-25T23:33:29+00:00,FRED,CORESTICKM159SFRBATL,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:30+00:00,FRED,T5YIFR,ok,"6256 obs, latest 2026-12-24"
-2026-12-25T23:33:31+00:00,FRED,MICH,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:32+00:00,FRED,HOUST,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:32+00:00,FRED,PERMIT,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:33+00:00,FRED,CSUSHPINSA,ok,"441 obs, latest 2026-09-01"
-2026-12-25T23:33:34+00:00,FRED,MSACSR,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:35+00:00,FRED,CUSR0000SETA01,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:36+00:00,FRED,CUSR0000SETA02,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:36+00:00,FRED,TERMCBAUTO48NS,ok,"440 obs, latest 2026-08-01"
-2026-12-25T23:33:37+00:00,FRED,IPG3361T3S,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:38+00:00,FRED,PCEC96,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:39+00:00,FRED,DSPIC96,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:39+00:00,FRED,TOTALSL,ok,"442 obs, latest 2026-10-01"
-2026-12-25T23:33:40+00:00,FRED,TCU,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:41+00:00,FRED,DGORDER,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:42+00:00,FRED,NEWORDER,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:43+00:00,FRED,ANXAVS,ok,"419 obs, latest 2026-11-01"
-2026-12-25T23:33:43+00:00,FRED,PNFIC1,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:44+00:00,FRED,A008RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:45+00:00,FRED,Y033RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:46+00:00,FRED,A009RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:47+00:00,FRED,Y001RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
-2026-12-25T23:33:47+00:00,Treasury,par yield curve,ok,22 newer points than FRED
-2026-12-25T23:33:48+00:00,FRED,FEDFUNDS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:49+00:00,FRED,USREC,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:33:50+00:00,FRED,BAA10Y,ok,"9648 obs, latest 2026-12-23"
-2026-12-25T23:33:50+00:00,FRED,T10Y2Y,ok,"9649 obs, latest 2026-12-24"
-2026-12-25T23:33:51+00:00,FRED,SPASTT01USQ661N,ok,"279 obs, latest 2026-07-01"
-2026-12-25T23:33:52+00:00,FRED,CPIAUCNS,ok,"839 obs, latest 2026-11-01"
-2026-12-25T23:33:53+00:00,FRED,QUSR628BIS,ok,"227 obs, latest 2026-07-01"
-2026-12-25T23:33:54+00:00,History,Low scores and late mortgages,ok,4 series
-2026-12-25T23:33:54+00:00,History,"Household wealth, prices and debt",ok,10 series
-2026-12-25T23:33:54+00:00,History,S&P 500 monthly,ok,444 months
-2026-12-25T23:33:54+00:00,History,history.json,ok,197 series
-2026-12-25T23:33:54+00:00,World rates,10-year yield US,ok,"2767 readings, latest 2026-12-24"
-2026-12-25T23:34:01+00:00,World rates,10-year yield XM,ok,"2823 readings, latest 2026-12-23"
-2026-12-25T23:34:02+00:00,World rates,10-year yield DE,ok,"2807 readings, latest 2026-12-23"
-2026-12-25T23:34:03+00:00,World rates,10-year yield FR,ok,"132 readings, latest 2026-11-01"
-2026-12-25T23:34:03+00:00,World rates,10-year yield IT,ok,"131 readings, latest 2026-10-01"
-2026-12-25T23:34:03+00:00,World rates,10-year yield ES,ok,"132 readings, latest 2026-11-01"
-2026-12-25T23:34:05+00:00,World rates,10-year yield GB,ok,"2792 readings, latest 2026-12-17"
-2026-12-25T23:34:07+00:00,World rates,10-year yield JP,ok,"2703 readings, latest 2026-12-24"
-2026-12-25T23:34:07+00:00,World rates,10-year yield IN,ok,"132 readings, latest 2026-11-01"
-2026-12-25T23:34:07+00:00,World rates,10-year yield CA,ok,"2761 readings, latest 2026-12-24"
-2026-12-25T23:34:08+00:00,World rates,10-year yield AU,ok,"2781 readings, latest 2026-12-16"
-2026-12-25T23:34:08+00:00,World rates,10-year yield KR,ok,"132 readings, latest 2026-11-01"
-2026-12-25T23:34:08+00:00,World rates,10-year yield CH,ok,"132 readings, latest 2026-11-01"
-2026-12-25T23:34:09+00:00,World rates,10-year yield SE,ok,"132 readings, latest 2026-11-01"
-2026-12-25T23:34:09+00:00,World rates,10-year yield MX,ok,"102 readings, latest 2026-11-01"
-2026-12-25T23:34:10+00:00,World rates,10-year yield ZA,ok,"132 readings, latest 2026-11-01"
-2026-12-25T23:34:25+00:00,World rates,BIS policy rates,ok,"17 central banks, from the bulk file (HTTPError from the data service)"
-2026-12-25T23:34:34+00:00,World rates,ECB deposit rate,ok,
-2026-12-25T23:34:34+00:00,Neutral rate,fed,ok,
-2026-12-25T23:34:35+00:00,Neutral rate,models,ok,
-2026-12-25T23:34:48+00:00,Neutral rate,raw,ok,
-2026-12-25T23:34:50+00:00,Stock studies,crp.json,ok,"[('crp', (27, 193)), ('stocks', [2016, 2019, 2022, 2024, 2025])]"
-2026-12-25T23:34:54+00:00,IMF,world.json,ok,
-2026-12-25T23:36:34+00:00,UK,series,ok,164 downloaded
-2026-12-25T23:36:34+00:00,UK,curve,ok,
-2026-12-25T23:36:35+00:00,UK,files,ok,160 series
-2026-12-25T23:36:40+00:00,UK,banking,ok,64 of 64 series
-2026-12-25T23:36:59+00:00,UK,oilgas,ok,
-2026-12-25T23:36:59+00:00,UK,oil and gas,ok,45 series to 2026-10-01
-2026-12-25T23:37:02+00:00,UK,wealth,ok,
-2026-12-25T23:37:08+00:00,UK,energyflows,ok,
-2026-12-25T23:37:08+00:00,UK,uk_history.json,ok,106 series
-2026-12-25T23:37:59+00:00,Germany,de.json,ok,
-2026-12-25T23:43:06+00:00,India,bank profit,ok,"15 reports, to 2025-03-31"
-2026-12-25T23:43:06+00:00,India,household wealth,ok,16 quarters to 2026-03-01
-2026-12-25T23:43:06+00:00,India,energy flows,ok,"13 years to 2024-25, asked 2026-12-24"
-2026-12-25T23:43:07+00:00,India,in_oilgas.json,ok,23 refineries to 2026-11; trade by country 2013-2024
-2026-12-25T23:43:07+00:00,India,in_history.json,ok,105 series
-2026-12-25T23:43:07+00:00,India,in.json,partial,"265 series; refreshed markets, oecd, policy, rbi, industry, homes, newprices, auctions, cga, jobs, cag, vehicles, bulletins, nbfc, world, national, prices, external, states; failed: KL, deposits, credit"
-2026-12-25T23:43:07+00:00,BEA,gdp_industry.json,ok,"99 industries, latest 2026Q3"
-2026-12-25T23:43:08+00:00,SEC,sector_mix.json,kept,rebuilt weekly
-2026-12-25T23:43:08+00:00,Markets,spx,ok,"2513 closes, latest 2026-12-24"
-2026-12-25T23:43:08+00:00,Markets,ndx,ok,"2513 closes, latest 2026-12-24"
-2026-12-25T23:43:09+00:00,Markets,n225,ok,"2443 closes, latest 2026-12-25"
-2026-12-25T23:43:10+00:00,Markets,kospi,ok,"2447 closes, latest 2026-12-24"
-2026-12-25T23:43:10+00:00,Markets,vix,ok,"2516 closes, latest 2026-12-24"
-2026-12-25T23:43:11+00:00,Markets,gold,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T23:43:11+00:00,Markets,dxy,ok,"2515 closes, latest 2026-12-24"
-2026-12-25T23:43:12+00:00,Markets,usdinr,ok,"2602 closes, latest 2026-12-25"
-2026-12-25T23:43:12+00:00,Markets,silver,ok,"2513 closes, latest 2026-12-24"
-2026-12-25T23:43:13+00:00,Markets,copper,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T23:43:13+00:00,Markets,aluminium,ok,"2510 closes, latest 2026-12-24"
-2026-12-25T23:43:14+00:00,Markets,ironore,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T23:43:15+00:00,Markets,crude,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T23:43:15+00:00,Markets,wheat,ok,"2514 closes, latest 2026-12-24"
-2026-12-25T23:43:16+00:00,Markets,corn,ok,"2512 closes, latest 2026-12-24"
-2026-12-25T23:44:02+00:00,Heatmap,FX turnover,ok,"North American FX Committee turnover survey, April 2026"
-2026-12-25T23:44:36+00:00,Treasury,mts_table_1,ok,"3180 rows, latest 2026-11-30"
-2026-12-25T23:44:37+00:00,Treasury,debt_to_penny,ok,"3258 rows, latest 2026-12-23"
-2026-12-25T23:44:37+00:00,Treasury,dts_cash,ok,"5671 rows, latest 2026-12-23"
-2026-12-25T23:44:38+00:00,Treasury,MTS table 9,ok,141 months
-2026-12-25T23:44:38+00:00,Fed,SEP,ok,no new projections
-2026-12-25T23:44:53+00:00,Futures,wti,ok,33 contracts read
-2026-12-25T23:45:08+00:00,Futures,brent,ok,19 contracts read
-2026-12-25T23:45:22+00:00,Futures,ng,ok,35 contracts read
-2026-12-25T23:45:27+00:00,EIA,wti front contracts,ok,9348 daily points
-2026-12-25T23:45:29+00:00,EIA,ng front contracts,ok,9340 daily points
-2026-12-25T23:45:29+00:00,Build,futures-wti,ok,2845 dates
-2026-12-25T23:45:29+00:00,Build,futures-brent,ok,508 dates
-2026-12-25T23:45:29+00:00,Build,futures-ng,ok,2843 dates
-2026-12-25T23:45:30+00:00,Census,state finances,ok,"51 areas, 2012-2024"
-2026-12-25T23:45:30+00:00,FRED GSP,ALNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:31+00:00,FRED GSP,AKNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:32+00:00,FRED GSP,AZNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:32+00:00,FRED GSP,ARNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:33+00:00,FRED GSP,CANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:34+00:00,FRED GSP,CONGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:35+00:00,FRED GSP,CTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:36+00:00,FRED GSP,DENGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:37+00:00,FRED GSP,DCNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:37+00:00,FRED GSP,FLNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:38+00:00,FRED GSP,GANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:39+00:00,FRED GSP,HINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:40+00:00,FRED GSP,IDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:41+00:00,FRED GSP,ILNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:42+00:00,FRED GSP,INNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:42+00:00,FRED GSP,IANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:43+00:00,FRED GSP,KSNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:44+00:00,FRED GSP,KYNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:45+00:00,FRED GSP,LANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:45+00:00,FRED GSP,MENGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:46+00:00,FRED GSP,MDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:47+00:00,FRED GSP,MANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:48+00:00,FRED GSP,MINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:48+00:00,FRED GSP,MNNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:49+00:00,FRED GSP,MSNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:50+00:00,FRED GSP,MONGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:51+00:00,FRED GSP,MTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:52+00:00,FRED GSP,NENGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:52+00:00,FRED GSP,NVNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:53+00:00,FRED GSP,NHNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:54+00:00,FRED GSP,NJNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:55+00:00,FRED GSP,NMNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:56+00:00,FRED GSP,NYNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:57+00:00,FRED GSP,NCNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:57+00:00,FRED GSP,NDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:58+00:00,FRED GSP,OHNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:45:59+00:00,FRED GSP,OKNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:00+00:00,FRED GSP,ORNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:00+00:00,FRED GSP,PANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:01+00:00,FRED GSP,RINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:02+00:00,FRED GSP,SCNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:03+00:00,FRED GSP,SDNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:03+00:00,FRED GSP,TNNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:04+00:00,FRED GSP,TXNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:05+00:00,FRED GSP,UTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:06+00:00,FRED GSP,VTNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:07+00:00,FRED GSP,VANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:07+00:00,FRED GSP,WANGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:08+00:00,FRED GSP,WVNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:09+00:00,FRED GSP,WINGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:46:10+00:00,FRED GSP,WYNGSP,ok,"29 obs, latest 2025-01-01"
-2026-12-25T23:52:41+00:00,Census,trade,ok,"latest 2026-10, 20 partners"
-2026-12-25T23:52:41+00:00,Census,US trade by partner and product,kept,latest 2026-10
-2026-12-25T23:52:47+00:00,EIA,energy flows,ok,528 values
-2026-12-25T23:52:47+00:00,Demographics,FRED state series,ok,using archive from 6 days ago
-2026-12-25T23:52:48+00:00,Demographics,nst-est2020-alldata.csv,ok,57 rows
-2026-12-25T23:52:48+00:00,Demographics,NST-EST2026-ALLDATA.csv,ok,66 rows
-2026-12-25T23:52:49+00:00,Demographics,sc-est2009-agesex-civ.csv,ok,13572 rows
-2026-12-25T23:52:49+00:00,Demographics,SC-EST2020-AGESEX-CIV.csv,ok,13572 rows
-2026-12-25T23:52:49+00:00,Demographics,sc-est2025-agesex-civ.csv,ok,13572 rows
-2026-12-25T23:52:49+00:00,Demographics,CDC life expectancy,ok,"52 areas, 2018 to 2024"
-2026-12-25T23:52:51+00:00,Banking,FDIC call reports,ok,84 quarters to 2026-09-30
-2026-12-25T23:54:04+00:00,Z.1,households.json,ok,"299 quarters, latest 2026-07-01"
-2026-12-25T23:54:06+00:00,Transport,PortWatch chokepoints,ok,28 chokepoints to 2026-12-20
-2026-12-25T23:56:03+00:00,Transport,PortWatch port calls,ok,"3 of 33 wanted months read, 66 held"
-2026-12-25T23:56:14+00:00,Transport,UNCTAD maritime tables,ok,"connectivity to 2026Q03, 940 ports"
-2026-12-25T23:57:03+00:00,Transport,Shanghai Shipping Exchange,ok,117 rates
-2026-12-25T23:57:05+00:00,Transport,Freightos FBX and FAX,ok,14 of 14 read
-2026-12-25T23:57:07+00:00,Transport,INE container futures,ok,813 days to 2026-12-25
-2026-12-25T23:57:07+00:00,Transport,Freight futures held by BWET and BDRY,ok,15 contracts
-2026-12-25T23:57:09+00:00,Transport,IATA air cargo,ok,26 months to 2026-10
-2026-12-25T23:57:10+00:00,Transport,PCU483111483111,ok,"462 obs, latest 2026-11-01"
-2026-12-25T23:57:11+00:00,Transport,PCU481112481112,ok,"276 obs, latest 2026-11-01"
-2026-12-25T23:57:12+00:00,Transport,IC131,ok,"435 obs, latest 2026-11-01"
-2026-12-25T23:57:12+00:00,Transport,AIRRTMFM,ok,"321 obs, latest 2026-09-01"
-2026-12-25T23:57:13+00:00,Transport,DJFUELUSGULF,ok,"9582 obs, latest 2026-12-22"
-2026-12-25T23:57:14+00:00,Transport,PCOALAUUSDM,ok,"467 obs, latest 2026-11-01"
-2026-12-25T23:57:15+00:00,Transport,FRGSHPUSM649NCIS,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:16+00:00,Inventories,EIA weekly stocks,ok,6 series to 2026-12-18
-2026-12-25T23:57:17+00:00,Inventories,EIA Short-Term Energy Outlook,ok,published 2026-12-08
-2026-12-25T23:57:18+00:00,Inventories,EIA coal reserves,ok,88 countries
-2026-12-25T23:57:18+00:00,Inventories,Oil and gas reserves,ok,"2021, world 1659 bn barrels"
-2026-12-25T23:57:23+00:00,Inventories,JODI crude stocks,ok,75 countries to 2026-10
-2026-12-25T23:57:32+00:00,Inventories,USDA PSD,ok,"7 crops, 2026-12"
-2026-12-25T23:57:37+00:00,Inventories,USGS mineral summaries,ok,"11 metals, 2025"
-2026-12-25T23:57:37+00:00,Inventories,PCOPPUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:38+00:00,Inventories,PALUMUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:39+00:00,Inventories,PNICKUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:39+00:00,Inventories,PZINCUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:40+00:00,Inventories,PLEADUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:41+00:00,Inventories,PTINUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:42+00:00,Inventories,PIORECRUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:42+00:00,Inventories,PWHEAMTUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:43+00:00,Inventories,PMAIZMTUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:44+00:00,Inventories,PSOYBUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:45+00:00,Inventories,PRICENPQUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:46+00:00,Inventories,PCOTTINDUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:46+00:00,Inventories,PSUGAISAUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:47+00:00,Inventories,PCOFFOTMUSDM,ok,"443 obs, latest 2026-11-01"
-2026-12-25T23:57:48+00:00,Inventories,POILBREUSDM,ok,"443 obs, latest 2026-11-01"
 2026-12-25T23:57:49+00:00,Inventories,MHHNGSP,ok,"359 obs, latest 2026-11-01"
 2026-12-25T23:57:50+00:00,Inventories,PCOALAUUSDM,ok,"443 obs, latest 2026-11-01"
 2026-12-25T23:57:50+00:00,Inventories,CPIAUCSL,ok,"443 obs, latest 2026-11-01"
@@ -19820,3 +18656,346 @@ time,kind,name,status,note
 2026-12-31T02:59:34+00:00,India,in.json,partial,"265 series; refreshed weekly, markets, releases, oecd, policy, rbi, industry, homes, newprices, auctions, cga, jobs, cag, vehicles, nbfc, bulletins, world, national, states, prices, external; failed: KL, deposits, credit"
 2026-12-31T02:59:41+00:00,Timetable,releases.json,ok,"101 releases; 56 from official calendars; no date yet: Existing home sales, Consumer sentiment, Factory survey: Dallas"
 2026-12-31T03:04:01+00:00,Checks,external_checks,ok,"  [ok     ] Checks    external_checks        709 compared, 0 outside tolerance, 0 not run"
+2026-12-31T03:05:18+00:00,Census,trade,ok,"latest 2026-10, read on 2026-12-28"
+2026-12-31T03:05:18+00:00,Census,US trade by partner and product,kept,latest 2026-10
+2026-12-31T03:05:18+00:00,Transport,PortWatch chokepoints,ok,28 chokepoints to 2026-12-27
+2026-12-31T03:05:18+00:00,Census,state finances,ok,"51 areas, 2012-2024"
+2026-12-31T03:05:18+00:00,FRED GSP,ALNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:18+00:00,FRED,CPIAUCSL,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:05:19+00:00,FRED GSP,AKNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:19+00:00,FRED,CPILFESL,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:05:19+00:00,Stock studies,crp.json,ok,"[('crp', (27, 193)), ('stocks', [2016, 2019, 2022, 2024, 2025])]"
+2026-12-31T03:05:19+00:00,India listed companies,in_mix.json,ok,"2014 to 2026, 12 years"
+2026-12-31T03:05:20+00:00,FRED GSP,AZNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:20+00:00,FRED,PCEPI,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:05:21+00:00,FRED GSP,ARNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:21+00:00,FRED,PCEPILFE,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:05:22+00:00,FRED GSP,CANGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:22+00:00,FRED,UNRATE,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:05:22+00:00,IMF,world.json,ok,
+2026-12-31T03:05:22+00:00,Companies,power,ok,72 of 72
+2026-12-31T03:05:23+00:00,FRED,PAYEMS,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:05:24+00:00,FRED GSP,CONGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:24+00:00,FRED,ICSA,ok,"1929 obs, latest 2026-12-19"
+2026-12-31T03:05:24+00:00,Companies,banking,ok,44 of 44
+2026-12-31T03:05:25+00:00,FRED GSP,CTNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:25+00:00,FRED,JTSJOL,ok,"311 obs, latest 2026-10-01"
+2026-12-31T03:05:26+00:00,Transport,PortWatch port calls,ok,"2 of 2 wanted months read, 96 held"
+2026-12-31T03:05:26+00:00,FRED GSP,DENGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:26+00:00,FRED,CES0500000003,ok,"249 obs, latest 2026-11-01"
+2026-12-31T03:05:27+00:00,FRED GSP,DCNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:27+00:00,FRED,ECIWAG,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:05:27+00:00,Companies,oilgas,ok,53 of 53
+2026-12-31T03:05:28+00:00,FRED GSP,FLNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:28+00:00,EIA,energy flows,ok,528 values
+2026-12-31T03:05:28+00:00,FRED,FRBATLWGT3MMAUMHWGO,ok,"359 obs, latest 2026-11-01"
+2026-12-31T03:05:28+00:00,BEA,gdp_industry.json,ok,"99 industries, latest 2026Q3"
+2026-12-31T03:05:28+00:00,Markets,spx,ok,"2512 closes, latest 2026-12-30"
+2026-12-31T03:05:29+00:00,FRED GSP,GANGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:29+00:00,Inventories,EIA weekly stocks,ok,6 series to 2026-12-25
+2026-12-31T03:05:29+00:00,Inventories,EIA Short-Term Energy Outlook,ok,published 2026-12-08
+2026-12-31T03:05:29+00:00,FRED,OPHNFB,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:05:29+00:00,Markets,ndx,ok,"2512 closes, latest 2026-12-30"
+2026-12-31T03:05:29+00:00,Markets,n225,ok,"2442 closes, latest 2026-12-30"
+2026-12-31T03:05:30+00:00,FRED GSP,HINGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:30+00:00,Inventories,EIA coal reserves,ok,88 countries
+2026-12-31T03:05:30+00:00,Inventories,Oil and gas reserves,ok,"2021, world 1659 bn barrels"
+2026-12-31T03:05:30+00:00,FRED,PRS85006092,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:05:30+00:00,Markets,kospi,ok,"2446 closes, latest 2026-12-30"
+2026-12-31T03:05:30+00:00,Markets,vix,ok,"2516 closes, latest 2026-12-30"
+2026-12-31T03:05:31+00:00,FRED GSP,IDNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:31+00:00,FRED,ULCNFB,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:05:31+00:00,Markets,gold,ok,"2515 closes, latest 2026-12-30"
+2026-12-31T03:05:32+00:00,FRED GSP,ILNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:32+00:00,FRED,EXHOSLUSM495S,ok,"14 obs, latest 2026-11-01"
+2026-12-31T03:05:32+00:00,Markets,dxy,ok,"2515 closes, latest 2026-12-30"
+2026-12-31T03:05:33+00:00,FRED GSP,INNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:33+00:00,Inventories,JODI crude stocks,ok,75 countries to 2026-10
+2026-12-31T03:05:33+00:00,FRED,HSN1F,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:05:33+00:00,Markets,usdinr,ok,"2600 closes, latest 2026-12-31"
+2026-12-31T03:05:33+00:00,Markets,silver,ok,"2514 closes, latest 2026-12-30"
+2026-12-31T03:05:34+00:00,FRED GSP,IANGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:34+00:00,Markets,copper,ok,"2515 closes, latest 2026-12-30"
+2026-12-31T03:05:34+00:00,Markets,aluminium,ok,"2510 closes, latest 2026-12-30"
+2026-12-31T03:05:35+00:00,Transport,UNCTAD maritime tables,ok,"connectivity to 2026Q03, 940 ports"
+2026-12-31T03:05:35+00:00,FRED GSP,KSNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:35+00:00,FRED,MSPNHSUS,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:05:35+00:00,Markets,ironore,ok,"2514 closes, latest 2026-12-30"
+2026-12-31T03:05:35+00:00,Markets,crude,ok,"2515 closes, latest 2026-12-30"
+2026-12-31T03:05:36+00:00,FRED GSP,KYNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:36+00:00,FRED,TOTALSA,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:05:36+00:00,Markets,brent,ok,"2516 closes, latest 2026-12-30"
+2026-12-31T03:05:37+00:00,FRED GSP,LANGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:37+00:00,FRED,PSAVERT,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:05:37+00:00,Markets,natgas,ok,"2516 closes, latest 2026-12-30"
+2026-12-31T03:05:37+00:00,Markets,wheat,ok,"2514 closes, latest 2026-12-30"
+2026-12-31T03:05:38+00:00,FRED GSP,MENGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:38+00:00,FRED,DRCCLACBS,ok,"143 obs, latest 2026-07-01"
+2026-12-31T03:05:38+00:00,Markets,corn,ok,"2512 closes, latest 2026-12-30"
+2026-12-31T03:05:39+00:00,FRED GSP,MDNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:39+00:00,Inventories,USDA PSD,ok,"7 crops, 2026-12"
+2026-12-31T03:05:40+00:00,FRED GSP,MANGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:40+00:00,FRED,RSAFS,ok,"419 obs, latest 2026-11-01"
+2026-12-31T03:05:41+00:00,FRED GSP,MINGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:41+00:00,FRED,UMCSENT,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:05:42+00:00,FRED GSP,MNNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:42+00:00,FRED,A191RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:05:43+00:00,FRED GSP,MSNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:43+00:00,FRED,GDP,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:05:44+00:00,FRED GSP,MONGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:44+00:00,FRED,INDPRO,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:05:45+00:00,FRED,DCOILWTICO,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:05:46+00:00,FRED GSP,MTNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:46+00:00,FRED,DCOILBRENTEU,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:05:47+00:00,FRED GSP,NENGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:47+00:00,FRED,DHHNGSP,ok,"7819 obs, latest 2026-12-29"
+2026-12-31T03:05:48+00:00,FRED GSP,NVNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:48+00:00,FRED,GASREGW,ok,"1898 obs, latest 2026-12-28"
+2026-12-31T03:05:49+00:00,FRED GSP,NHNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:49+00:00,FRED,DFEDTARU,ok,"6589 obs, latest 2026-12-30"
+2026-12-31T03:05:50+00:00,Transport,Shanghai Shipping Exchange,ok,117 rates
+2026-12-31T03:05:50+00:00,FRED GSP,NJNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:50+00:00,FRED,DFEDTARL,ok,"6589 obs, latest 2026-12-30"
+2026-12-31T03:05:51+00:00,FRED GSP,NMNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:51+00:00,FRED,SOFR,ok,"2281 obs, latest 2026-12-29"
+2026-12-31T03:05:52+00:00,Transport,Freightos FBX and FAX,ok,14 of 14 read
+2026-12-31T03:05:52+00:00,FRED GSP,NYNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:52+00:00,FRED,DGS1MO,ok,"6631 obs, latest 2026-12-29"
+2026-12-31T03:05:53+00:00,Transport,INE container futures,ok,816 days to 2026-12-30
+2026-12-31T03:05:53+00:00,FRED GSP,NCNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:54+00:00,Transport,Freight futures held by BWET and BDRY,ok,15 contracts
+2026-12-31T03:05:54+00:00,FRED GSP,NDNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:54+00:00,FRED,DGS3MO,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:05:55+00:00,FRED GSP,OHNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:55+00:00,FRED,DGS6MO,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:05:56+00:00,FRED GSP,OKNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:56+00:00,FRED,DGS1,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:05:57+00:00,Transport,IATA air cargo,ok,26 months to 2026-10
+2026-12-31T03:05:57+00:00,FRED GSP,ORNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:05:57+00:00,FRED,DGS2,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:05:58+00:00,Transport,PCU483111483111,ok,"462 obs, latest 2026-11-01"
+2026-12-31T03:05:58+00:00,FRED,DGS3,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:05:59+00:00,Transport,PCU481112481112,ok,"276 obs, latest 2026-11-01"
+2026-12-31T03:05:59+00:00,FRED GSP,PANGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:01+00:00,Transport,IC131,ok,"435 obs, latest 2026-11-01"
+2026-12-31T03:06:01+00:00,FRED GSP,RINGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:01+00:00,FRED,DGS5,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:06:01+00:00,FRED,DGS7,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:06:02+00:00,Transport,AIRRTMFM,ok,"321 obs, latest 2026-09-01"
+2026-12-31T03:06:02+00:00,FRED GSP,SCNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:03+00:00,FRED,DGS10,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:06:04+00:00,Transport,DJFUELUSGULF,ok,"9587 obs, latest 2026-12-29"
+2026-12-31T03:06:04+00:00,FRED GSP,SDNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:04+00:00,FRED,DGS20,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:06:05+00:00,FRED GSP,TNNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:06+00:00,Transport,PCOALAUUSDM,ok,"467 obs, latest 2026-11-01"
+2026-12-31T03:06:06+00:00,FRED,DGS30,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:06:07+00:00,Transport,FRGSHPUSM649NCIS,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:07+00:00,FRED GSP,TXNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:08+00:00,FRED GSP,UTNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:08+00:00,FRED,MORTGAGE30US,ok,"1930 obs, latest 2026-12-24"
+2026-12-31T03:06:09+00:00,FRED GSP,VTNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:09+00:00,FRED,DFII10,ok,"6259 obs, latest 2026-12-29"
+2026-12-31T03:06:10+00:00,FRED GSP,VANGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:10+00:00,FRED,T10YIE,ok,"6260 obs, latest 2026-12-30"
+2026-12-31T03:06:11+00:00,FRED GSP,WANGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:11+00:00,FRED,BAMLH0A0HYM2,ok,"792 obs, latest 2026-12-29"
+2026-12-31T03:06:12+00:00,FRED GSP,WVNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:12+00:00,FRED,BAMLC0A0CM,ok,"792 obs, latest 2026-12-29"
+2026-12-31T03:06:13+00:00,FRED GSP,WINGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:13+00:00,FRED,BAMLC0A1CAAA,ok,"792 obs, latest 2026-12-29"
+2026-12-31T03:06:14+00:00,FRED,BAMLC0A4CBBB,ok,"792 obs, latest 2026-12-29"
+2026-12-31T03:06:15+00:00,FRED GSP,WYNGSP,ok,"29 obs, latest 2025-01-01"
+2026-12-31T03:06:15+00:00,FRED,WALCL,ok,"1254 obs, latest 2026-12-23"
+2026-12-31T03:06:16+00:00,Demographics,FRED state series,ok,using archive from 4 days ago
+2026-12-31T03:06:16+00:00,Demographics,nst-est2020-alldata.csv,ok,57 rows
+2026-12-31T03:06:16+00:00,Demographics,NST-EST2026-ALLDATA.csv,ok,66 rows
+2026-12-31T03:06:16+00:00,FRED,WTREGEN,ok,"1930 obs, latest 2026-12-23"
+2026-12-31T03:06:17+00:00,Demographics,sc-est2009-agesex-civ.csv,ok,13572 rows
+2026-12-31T03:06:17+00:00,Demographics,SC-EST2020-AGESEX-CIV.csv,ok,13572 rows
+2026-12-31T03:06:17+00:00,Demographics,sc-est2025-agesex-civ.csv,ok,13572 rows
+2026-12-31T03:06:17+00:00,FRED,RRPONTSYD,ok,"6234 obs, latest 2026-12-30"
+2026-12-31T03:06:18+00:00,Demographics,CDC life expectancy,ok,"52 areas, 2018 to 2024"
+2026-12-31T03:06:18+00:00,FRED,WRESBAL,ok,"1930 obs, latest 2026-12-23"
+2026-12-31T03:06:18+00:00,FRED,M2SL,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:19+00:00,FRED,NFCI,ok,"1930 obs, latest 2026-12-25"
+2026-12-31T03:06:20+00:00,FRED,DTWEXBGS,ok,"5474 obs, latest 2026-12-24"
+2026-12-31T03:06:21+00:00,FRED,SP500,ok,"2608 obs, latest 2026-12-30"
+2026-12-31T03:06:22+00:00,FRED,SAHMREALTIME,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:23+00:00,FRED,TEMPHELPS,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:24+00:00,FRED,THREEFYTP10,ok,"9646 obs, latest 2026-12-24"
+2026-12-31T03:06:25+00:00,FRED,DRTSCILM,ok,"147 obs, latest 2026-10-01"
+2026-12-31T03:06:26+00:00,Inventories,USGS mineral summaries,ok,"11 metals, 2025"
+2026-12-31T03:06:26+00:00,Inventories,PCOPPUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:26+00:00,FRED,CMDEBT,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:06:27+00:00,Inventories,PALUMUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:27+00:00,FRED,BCNSDODNS,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:06:28+00:00,Inventories,PNICKUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:28+00:00,Heatmap,FX turnover,ok,"North American FX Committee turnover survey, April 2026"
+2026-12-31T03:06:29+00:00,Inventories,PZINCUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:29+00:00,FRED,FGSDODNS,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:06:30+00:00,Inventories,PLEADUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:30+00:00,FRED,NCBEILQ027S,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:06:31+00:00,Inventories,PTINUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:31+00:00,FRED,GFDEBTN,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:06:32+00:00,Inventories,PIORECRUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:32+00:00,FRED,GFDEGDQ188S,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:06:33+00:00,Inventories,PWHEAMTUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:33+00:00,FRED,A091RC1Q027SBEA,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:06:34+00:00,Inventories,PMAIZMTUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:34+00:00,FRED,FYFSD,ok,"37 obs, latest 2026-09-30"
+2026-12-31T03:06:35+00:00,Inventories,PSOYBUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:35+00:00,FRED,FYFSGDA188S,ok,"36 obs, latest 2025-01-01"
+2026-12-31T03:06:36+00:00,Inventories,PRICENPQUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:36+00:00,FRED,IEABC,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:37+00:00,Inventories,PCOTTINDUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:37+00:00,FRED,IEABCG,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:38+00:00,FRED,IEABCS,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:39+00:00,Inventories,PSUGAISAUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:39+00:00,Inventories,PCOFFOTMUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:39+00:00,FRED,IEAXSTV,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:40+00:00,FRED,IEAMSTV,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:41+00:00,Inventories,POILBREUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:41+00:00,FRED,IEABCPI,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:42+00:00,Inventories,MHHNGSP,ok,"359 obs, latest 2026-11-01"
+2026-12-31T03:06:42+00:00,FRED,IEABCSI,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:43+00:00,Inventories,PCOALAUUSDM,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:43+00:00,FRED,IEABCP,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:44+00:00,Inventories,CPIAUCSL,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:44+00:00,FRED,IEANLF,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:45+00:00,Oil & gas,prod,ok,
+2026-12-31T03:06:45+00:00,Oil & gas,steo,ok,
+2026-12-31T03:06:45+00:00,Oil & gas,reserves,ok,
+2026-12-31T03:06:45+00:00,FRED,IEAFD,ok,"83 obs, latest 2026-07-01"
+2026-12-31T03:06:46+00:00,Oil & gas,refineries,ok,
+2026-12-31T03:06:46+00:00,FRED,IEAADI,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:47+00:00,Oil & gas,refining,ok,
+2026-12-31T03:06:47+00:00,FRED,IEAIDI,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:47+00:00,FRED,IEAAPI,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:48+00:00,Oil & gas,lng,ok,
+2026-12-31T03:06:48+00:00,FRED,IEAIPI,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:49+00:00,Oil & gas,trade,ok,
+2026-12-31T03:06:49+00:00,FRED,IEAAOI,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:50+00:00,FRED,IEAIOI,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:51+00:00,FRED,IEAAR,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:52+00:00,Oil & gas,market,ok,
+2026-12-31T03:06:52+00:00,FRED,IEASD,ok,"111 obs, latest 2026-07-01"
+2026-12-31T03:06:53+00:00,FRED,TRESEGUSM052N,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:53+00:00,FRED,GDPC1,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:06:55+00:00,Oil & gas,padd_moves,ok,
+2026-12-31T03:06:55+00:00,FRED,GDPNOW,ok,"62 obs, latest 2026-10-01"
+2026-12-31T03:06:55+00:00,FRED,CFNAI,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:56+00:00,FRED,GACDFSA066MSFRBPHI,ok,"444 obs, latest 2026-12-01"
+2026-12-31T03:06:57+00:00,FRED,GACDISA066MSFRBNY,ok,"306 obs, latest 2026-12-01"
+2026-12-31T03:06:58+00:00,Oil & gas,crude imports by origin,ok,"2 months read, 129 held"
+2026-12-31T03:06:58+00:00,FRED,CIVPART,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:06:59+00:00,FRED,LNS12300060,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:00+00:00,FRED,JTSQUR,ok,"311 obs, latest 2026-10-01"
+2026-12-31T03:07:01+00:00,FRED,U6RATE,ok,"395 obs, latest 2026-11-01"
+2026-12-31T03:07:02+00:00,Japan,jp.json,ok,
+2026-12-31T03:07:02+00:00,FRED,CCSA,ok,"1928 obs, latest 2026-12-12"
+2026-12-31T03:07:03+00:00,FRED,CORESTICKM159SFRBATL,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:04+00:00,FRED,T5YIFR,ok,"6260 obs, latest 2026-12-30"
+2026-12-31T03:07:05+00:00,FRED,MICH,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:06+00:00,FRED,HOUST,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:07+00:00,FRED,PERMIT,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:08+00:00,FRED,CSUSHPINSA,ok,"442 obs, latest 2026-10-01"
+2026-12-31T03:07:08+00:00,FRED,MSACSR,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:09+00:00,FRED,CUSR0000SETA01,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:10+00:00,FRED,CUSR0000SETA02,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:11+00:00,FRED,TERMCBAUTO48NS,ok,"440 obs, latest 2026-08-01"
+2026-12-31T03:07:12+00:00,FRED,IPG3361T3S,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:13+00:00,FRED,PCEC96,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:14+00:00,FRED,DSPIC96,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:15+00:00,FRED,TOTALSL,ok,"442 obs, latest 2026-10-01"
+2026-12-31T03:07:16+00:00,FRED,TCU,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:17+00:00,FRED,DGORDER,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:17+00:00,FRED,NEWORDER,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:18+00:00,FRED,ANXAVS,ok,"419 obs, latest 2026-11-01"
+2026-12-31T03:07:19+00:00,FRED,PNFIC1,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:07:20+00:00,FRED,A008RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:07:20+00:00,Treasury,mts_table_1,ok,"3180 rows, latest 2026-11-30"
+2026-12-31T03:07:21+00:00,FRED,Y033RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:07:21+00:00,Treasury,debt_to_penny,ok,"3261 rows, latest 2026-12-29"
+2026-12-31T03:07:22+00:00,FRED,A009RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:07:22+00:00,Treasury,dts_cash,ok,"5683 rows, latest 2026-12-29"
+2026-12-31T03:07:23+00:00,FRED,Y001RL1Q225SBEA,ok,"147 obs, latest 2026-07-01"
+2026-12-31T03:07:23+00:00,Treasury,MTS table 9,ok,141 months
+2026-12-31T03:07:23+00:00,Fed,SEP,ok,no new projections
+2026-12-31T03:07:24+00:00,Treasury,par yield curve,ok,12 newer points than FRED
+2026-12-31T03:07:24+00:00,FRED,FEDFUNDS,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:25+00:00,FRED,USREC,ok,"443 obs, latest 2026-11-01"
+2026-12-31T03:07:26+00:00,FRED,BAA10Y,ok,"9652 obs, latest 2026-12-29"
+2026-12-31T03:07:27+00:00,FRED,T10Y2Y,ok,"9653 obs, latest 2026-12-30"
+2026-12-31T03:07:28+00:00,FRED,SPASTT01USQ661N,ok,"279 obs, latest 2026-07-01"
+2026-12-31T03:07:29+00:00,FRED,CPIAUCNS,ok,"839 obs, latest 2026-11-01"
+2026-12-31T03:07:30+00:00,FRED,QUSR628BIS,ok,"227 obs, latest 2026-07-01"
+2026-12-31T03:07:30+00:00,History,Low scores and late mortgages,ok,4 series
+2026-12-31T03:07:30+00:00,History,"Household wealth, prices and debt",ok,10 series
+2026-12-31T03:07:31+00:00,History,S&P 500 monthly,ok,444 months
+2026-12-31T03:07:31+00:00,History,history.json,ok,209 series
+2026-12-31T03:07:31+00:00,World rates,10-year yield US,ok,"2770 readings, latest 2026-12-30"
+2026-12-31T03:07:33+00:00,World rates,10-year yield XM,ok,"2826 readings, latest 2026-12-29"
+2026-12-31T03:07:34+00:00,World rates,10-year yield DE,ok,"2810 readings, latest 2026-12-30"
+2026-12-31T03:07:34+00:00,World rates,10-year yield FR,ok,"132 readings, latest 2026-11-01"
+2026-12-31T03:07:35+00:00,World rates,10-year yield IT,ok,"131 readings, latest 2026-10-01"
+2026-12-31T03:07:38+00:00,World rates,10-year yield ES,ok,"2835 readings, latest 2026-12-28"
+2026-12-31T03:07:39+00:00,World rates,10-year yield GB,ok,"2792 readings, latest 2026-12-17"
+2026-12-31T03:07:41+00:00,World rates,10-year yield JP,ok,"2704 readings, latest 2026-12-25"
+2026-12-31T03:07:41+00:00,World rates,10-year yield IN,ok,"132 readings, latest 2026-11-01"
+2026-12-31T03:07:41+00:00,Futures,wti,ok,32 contracts read
+2026-12-31T03:07:42+00:00,World rates,10-year yield CA,ok,"2762 readings, latest 2026-12-29"
+2026-12-31T03:07:43+00:00,World rates,10-year yield AU,ok,"2786 readings, latest 2026-12-23"
+2026-12-31T03:07:43+00:00,World rates,10-year yield KR,ok,"132 readings, latest 2026-11-01"
+2026-12-31T03:07:44+00:00,World rates,10-year yield CH,ok,"132 readings, latest 2026-11-01"
+2026-12-31T03:07:45+00:00,World rates,10-year yield SE,ok,"2783 readings, latest 2026-12-29"
+2026-12-31T03:07:45+00:00,World rates,10-year yield MX,ok,"102 readings, latest 2026-11-01"
+2026-12-31T03:07:46+00:00,World rates,10-year yield ZA,ok,"132 readings, latest 2026-11-01"
+2026-12-31T03:07:59+00:00,Futures,brent,ok,19 contracts read
+2026-12-31T03:08:02+00:00,World rates,BIS policy rates,ok,"17 central banks, from the bulk file (HTTPError from the data service)"
+2026-12-31T03:08:04+00:00,World rates,ECB deposit rate,ok,
+2026-12-31T03:08:04+00:00,World rates,"policy rate US, from its central bank",ok,latest 2026-12-30
+2026-12-31T03:08:04+00:00,World rates,"policy rate GB, from its central bank",ok,latest 2026-12-29
+2026-12-31T03:08:04+00:00,World rates,"policy rate CA, from its central bank",ok,latest 2026-12-29
+2026-12-31T03:08:05+00:00,World rates,"policy rate AU, from its central bank",ok,latest 2026-12-30
+2026-12-31T03:08:06+00:00,World rates,"policy rate BR, from its central bank",ok,latest 2026-12-31
+2026-12-31T03:08:07+00:00,World rates,"policy rate SE, from its central bank",ok,latest 2026-12-30
+2026-12-31T03:08:08+00:00,World rates,"policy rate NO, from its central bank",ok,latest 2026-12-29
+2026-12-31T03:08:09+00:00,World rates,"policy rate CH, from its central bank",ok,latest 2026-12-25
+2026-12-31T03:08:10+00:00,Neutral rate,fed,ok,
+2026-12-31T03:08:11+00:00,Neutral rate,models,ok,
+2026-12-31T03:08:15+00:00,Neutral rate,raw,ok,
+2026-12-31T03:08:16+00:00,SEC,sector_mix.json,kept,rebuilt weekly
+2026-12-31T03:08:18+00:00,Germany,de_history.json,ok,100 series
+2026-12-31T03:08:18+00:00,Germany,de.json,ok,
+2026-12-31T03:08:18+00:00,Banking,FDIC call reports,ok,84 quarters to 2026-09-30
+2026-12-31T03:08:18+00:00,Futures,ng,ok,35 contracts read
+2026-12-31T03:09:51+00:00,Z.1,households.json,ok,"299 quarters, latest 2026-07-01"
+2026-12-31T03:10:02+00:00,UK,series,ok,164 downloaded
+2026-12-31T03:10:03+00:00,UK,curve,ok,
+2026-12-31T03:10:03+00:00,UK,files,ok,160 series
+2026-12-31T03:10:21+00:00,UK,banking,ok,64 of 64 series
+2026-12-31T03:10:37+00:00,UK,oilgas,ok,
+2026-12-31T03:10:37+00:00,UK,oil and gas,ok,45 series to 2026-10-01
+2026-12-31T03:10:39+00:00,UK,wealth,ok,
+2026-12-31T03:10:44+00:00,UK,energyflows,ok,
+2026-12-31T03:11:04+00:00,EIA,wti front contracts,ok,9348 daily points
+2026-12-31T03:11:07+00:00,UK,power,ok,
+2026-12-31T03:11:07+00:00,UK,power,ok,"105 series, 1364 stations, 1984 plans"
+2026-12-31T03:11:32+00:00,UK,uk_fx.json,ok,"25 currencies to 2026-12-29, 755 months of the real rate"
+2026-12-31T03:11:32+00:00,UK,uk_history.json,ok,179 series
+2026-12-31T03:12:57+00:00,EIA,ng front contracts,ok,9340 daily points
+2026-12-31T03:12:57+00:00,Build,futures-wti,ok,2847 dates
+2026-12-31T03:12:57+00:00,Build,futures-brent,ok,510 dates
+2026-12-31T03:12:57+00:00,Build,futures-ng,ok,2845 dates
+2026-12-31T03:13:30+00:00,India,bank profit,ok,"15 reports, to 2025-03-31"
+2026-12-31T03:13:30+00:00,India,household wealth,ok,16 quarters to 2026-03-01
+2026-12-31T03:13:30+00:00,India,energy flows,ok,"13 years to 2024-25, asked 2026-12-24"
+2026-12-31T03:13:30+00:00,India,power,ok,"33 series, 477 stations to 2026-11-25"
+2026-12-31T03:13:30+00:00,India,in_oilgas.json,ok,23 refineries to 2026-11; trade by country 2013-2024
+2026-12-31T03:13:31+00:00,India,share options,ok,20 months to 2026-11
+2026-12-31T03:13:31+00:00,India,in_history.json,ok,158 series
+2026-12-31T03:13:36+00:00,India,in_fx.json,ok,"16 currencies to 2026-12-29, 395 months of the real rate"
+2026-12-31T03:13:36+00:00,India,in.json,partial,"265 series; refreshed weekly, releases, markets, oecd, policy, rbi, industry, homes, newprices, auctions, cga, jobs, cag, nbfc, bulletins, national, world, vehicles, prices, states, external; failed: KL, deposits, credit"
+2026-12-31T03:13:42+00:00,Timetable,releases.json,ok,"104 releases; 56 from official calendars; no date yet: Existing home sales, Consumer sentiment, Factory survey: Dallas"
+2026-12-31T03:16:54+00:00,Checks,external_checks,ok,"  [review ] Checks    external_checks        718 compared, 1 outside tolerance, 0 not run"

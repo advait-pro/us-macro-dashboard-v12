@@ -1,10 +1,10 @@
 # External checks
 
-Run 2026-12-31T03:04+00:00 UTC. 709 numbers compared: 329 with an independent source, 288 with the publisher's own figure, 92 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-31T03:16+00:00 UTC. 718 numbers compared: 331 with an independent source, 292 with the publisher's own figure, 95 recalculated. 1 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
-None.
+- **Japan: Government debt, % of GDP**: ours 212.7, theirs 253.652 pts (2021-01-01; International Monetary Fund via FRED (GGGDTAJPA188N); allowed gap 40). the IMF counts more: debt between parts of government, and other liabilities; worst of 6 dates to 2023-01-01
 
 ## Not run
 
@@ -12,6 +12,8 @@ None.
 
 ## No outside figure exists
 
+- Japan: Draft budget, first budgets by purpose since 1975, interest bill and average rate on the debt. copied from the Finance Ministry; nobody else publishes them. Revenue and spending must add up in every year
+- Japan: Who holds government bonds, and what government owns and owes. one source, the Bank of Japan's flow of funds; the holders are checked against its total
 - Japan: Projection of people, births and deaths to 2070. copied from the national population institute; other projections, such as the United Nations one, make their own assumptions
 - Japan: Income per person, minimum wage, jobs open, degrees and studying on, by prefecture. copied as published; no second source breaks them down by prefecture
 - India: Listed companies: revenue, net profit and each sector's share. one yearly source; the exchanges and the Reserve Bank publish totals only for samples of companies. The sectors must add up to the source's own totals or the update stops, and total market value is checked against the World Bank
@@ -268,8 +270,8 @@ None.
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
 | India sector mix | Market value of all listed companies, since 2018 | 4.3875 | 4.3401 | $T | 2023 | World Bank (World Federation of Exchanges) | 1 | ok |
 | India sector mix | Market value of all listed companies, before 2018 | 1.5177 | 1.7452 | $T | 2015 | World Bank (World Federation of Exchanges) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.039 | 100.0 | % of Fed rate | ZAR 2026-07-02 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1245 | 0 | % | 2026-12-30 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.0475 | 100.0 | % of Fed rate | ZAR 2026-07-02 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1257 | 0 | % | 2026-12-30 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7651.2628 | 7651.54 | points | 2026-09-30 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7483.352 | 7483.23 | points | 2026-07-01 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6896.2845 | 6896.24 | points | 2025-12-30 | SP500 via FRED (index owner) | 2 | ok |
@@ -577,6 +579,15 @@ None.
 | Japan | Life expectancy, men | 79.55 | 79.55 | years | 2010-01-01 | World Bank | 1 | ok |
 | Japan | People aged 65 and over, from the census age groups | 29.4791 | 29.4 | pts | 2025-01-01 | the Statistics Bureau's own share | 3 | ok |
 | Japan | People working in factories: 47 prefectures added up | 9626.21 | 9626.18 | k | 2010-01-01 | the national figure | 3 | ok |
+| Japan | Central government debt | 1276.3155 | 1276.315 | ¥T | 2023-04-01 | Ministry of Finance | 2 | ok |
+| Japan | Tax paid to the treasury over a fiscal year, against the settled budget | 73.6913 | 71.1374 | ¥T | 2022-01-01 | Ministry of Finance, budget results | 2 | ok |
+| Japan | GDP over a fiscal year | 679.39 | 677.6341 | ¥T | 2025-01-01 | Ministry of Finance, from its budget and its share of GDP | 2 | ok |
+| Japan | Government spending by purpose adds up | 208.6981 | 208.6988 | ¥T | 2015-01-01 | Cabinet Office, published total | 3 | ok |
+| Japan | Government spending, two tables of the accounts | 236.6894 | 244.4424 | ¥T | 2023-01-01 | Cabinet Office, spending by purpose | 2 | ok |
+| Japan | Deficit of all levels is the sum of the levels | -17.5129 | -17.5128 | ¥T | 2019-01-01 | Cabinet Office, published total | 3 | ok |
+| Japan | Seven kinds of holder own nearly all government bonds | 96.5793 | 100 | % | 2026-07-01 | Bank of Japan, published total | 3 | ok |
+| Japan | Government debt, % of GDP | 212.7 | 253.652 | pts | 2021-01-01 | International Monetary Fund via FRED (GGGDTAJPA188N) | 1 | REVIEW |
+| Japan | Deficit of all levels, % of GDP | -10.0324 | -9.075 | pts | 2020-01-01 | International Monetary Fund via FRED (GGNLBAJPA188N) | 1 | ok |
 | Germany | Real yield of the inflation-linked bond due in 2030 | 1.192 | 1.1886 | % | 2026-12-30 | worked out from the bond's price (Bundesbank) | 3 | ok |
 | Germany | Real yield of the inflation-linked bond due in 2033 | 1.179 | 1.1764 | % | 2026-12-23 | worked out from the bond's price (Bundesbank) | 3 | ok |
 | Germany | Real yield of the inflation-linked bond due in 2046 | 1.323 | 1.3217 | % | 2026-04-30 | worked out from the bond's price (Bundesbank) | 3 | ok |
