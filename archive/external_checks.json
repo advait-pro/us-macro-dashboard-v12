@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-31T04:01+00:00",
+"generated": "2026-12-31T05:19+00:00",
 "counts": {
 "checked": 718,
 "independent": 331,
@@ -2544,9 +2544,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 101.0382,
+"ours": 101.0386,
 "theirs": 100.0,
-"gap": 1.0382,
+"gap": 1.0386,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2558,9 +2558,9 @@
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1252,
+"ours": 0.1258,
 "theirs": 0,
-"gap": 0.1252,
+"gap": 0.1258,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
@@ -2665,7 +2665,7 @@
 "status": "ok",
 "asof": "2026-09-30",
 "unit": "points",
-"note": "FRED has data to 2026-12-29"
+"note": "FRED has data to 2026-12-30"
 },
 {
 "area": "Global markets",
@@ -2679,7 +2679,7 @@
 "status": "ok",
 "asof": "2026-07-01",
 "unit": "points",
-"note": "FRED has data to 2026-12-29"
+"note": "FRED has data to 2026-12-30"
 },
 {
 "area": "Global markets",
@@ -2693,7 +2693,7 @@
 "status": "ok",
 "asof": "2025-12-30",
 "unit": "points",
-"note": "FRED has data to 2026-12-29"
+"note": "FRED has data to 2026-12-30"
 },
 {
 "area": "Global markets",
@@ -3412,9 +3412,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 57.9489,
+"ours": 57.9495,
 "theirs": 57.79,
-"gap": 0.1589,
+"gap": 0.1595,
 "tol": 6.9348,
 "source": "EIA spot price",
 "level": 1,
@@ -3426,9 +3426,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 61.918,
+"ours": 61.921,
 "theirs": 62.3,
-"gap": -0.382,
+"gap": -0.379,
 "tol": 7.476,
 "source": "EIA spot price",
 "level": 1,
@@ -3454,9 +3454,9 @@
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 6016.9589,
+"ours": 6017.1887,
 "theirs": 5814.8569,
-"gap": 202.1019,
+"gap": 202.3318,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,

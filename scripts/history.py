@@ -66,6 +66,17 @@ def local_extras(states):
         if len(a) > 12:
             out[sid] = ([[a[i][0][:7] + '-01', round(sum(v for _, v in a[i - 11:i + 1]) / 1000, 1)] for i in range(11, len(a))],
                         {'t': f'US electricity sold to {nm}, 12 months (calculated)', 'u': 'TWh', 's': 'EIA Monthly Energy Review, Table 7.6; 12-month sums calculated here'})
+    made = (pw.get('hist') or {}).get('T07.02A') or {}
+    for sid, ks, nm in (('PWR_COAL', ('CLETPUS',), 'from coal'), ('PWR_GASGEN', ('NGETPUS',), 'from natural gas'), ('PWR_GREEN', ('WYETPUS', 'SOETPUS'), 'from wind and large solar plants'), ('PWR_ALL', ('ELETPUS',), 'from all sources')):
+        p = [dict(made.get(k) or []) for k in ks]
+        days = sorted(d for d in p[0] if all(d in q for q in p))
+        if len(days) > 12:
+            out[sid] = ([[days[i][:7] + '-01', round(sum(q[d] for q in p for d in days[i - 11:i + 1]) / 1000, 1)] for i in range(11, len(days))],
+                        {'t': f'US electricity made {nm}, 12 months (calculated)', 'u': 'TWh', 's': 'EIA Monthly Energy Review, Table 7.2a; 12-month sums calculated here'})
+    gone, run = [(y, v.get('coal') or 0) for y, v in sorted((pw.get('retired') or {}).items()) if y < str(pw.get('asof', ''))[:4]], 0
+    if gone:
+        out['PWR_COALOUT'] = ([[f'{y}-01-01', round(v / 1000, 2)] for y, v in gone], {'t': 'US coal power plants closed in the year', 'u': 'GW', 's': 'EIA, Form EIA-860M, by the size on the nameplate; added up here'})
+        out['PWR_COALGONE'] = ([[f'{y}-01-01', round((run := run + v) / 1000, 2)] for y, v in gone], {'t': f'US coal power plants closed since {gone[0][0]}, running total', 'u': 'GW', 's': 'EIA, Form EIA-860M, by the size on the nameplate; added up here'})
     for sid, fs, nm in (('PWR_PJM_GAS', ('gas',), 'gas'), ('PWR_PJM_SUN', ('solar', 'wind'), 'solar and wind'), ('PWR_PJM_BATT', ('storage',), 'batteries and other storage'),
                         ('PWR_PJM_REST', ('coal', 'nuclear', 'hydro', 'oil', 'other'), 'other fuels')):
         p = pw.get('planned_pjm') or {}
