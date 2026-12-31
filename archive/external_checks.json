@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-30T22:55+00:00",
+"generated": "2026-12-30T23:42+00:00",
 "counts": {
 "checked": 697,
 "independent": 324,
@@ -2558,9 +2558,9 @@
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1076,
+"ours": 0.1082,
 "theirs": 0,
-"gap": 0.1076,
+"gap": 0.1082,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
@@ -3412,9 +3412,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 57.9479,
+"ours": 57.9491,
 "theirs": 57.79,
-"gap": 0.1579,
+"gap": 0.1591,
 "tol": 6.9348,
 "source": "EIA spot price",
 "level": 1,
@@ -3426,9 +3426,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 61.922,
+"ours": 61.9186,
 "theirs": 62.3,
-"gap": -0.378,
+"gap": -0.3814,
 "tol": 7.476,
 "source": "EIA spot price",
 "level": 1,
