@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-31T03:16+00:00",
+"generated": "2026-12-31T04:01+00:00",
 "counts": {
 "checked": 718,
 "independent": 331,
@@ -2544,9 +2544,9 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 101.0475,
+"ours": 101.0382,
 "theirs": 100.0,
-"gap": 1.0475,
+"gap": 1.0382,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
@@ -2558,9 +2558,9 @@
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1257,
+"ours": 0.1252,
 "theirs": 0,
-"gap": 0.1257,
+"gap": 0.1252,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
@@ -3412,9 +3412,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 57.9519,
+"ours": 57.9489,
 "theirs": 57.79,
-"gap": 0.1619,
+"gap": 0.1589,
 "tol": 6.9348,
 "source": "EIA spot price",
 "level": 1,
@@ -3426,9 +3426,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 61.9184,
+"ours": 61.918,
 "theirs": 62.3,
-"gap": -0.3816,
+"gap": -0.382,
 "tol": 7.476,
 "source": "EIA spot price",
 "level": 1,
