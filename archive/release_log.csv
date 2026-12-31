@@ -118,3 +118,7 @@ saved,release,released,minutes_after,files,series
 2026-12-31T21:47Z,"Debt to the penny",2026-12-31T20:30Z,77,banking.json fiscal.json,
 2026-12-31T21:47Z,"The Fed's balance sheet and bank reserves",2026-12-31T21:30Z,17,banking.json fiscal.json,
 2026-12-31T21:47Z,"Treasury yields",2026-12-31T21:15Z,32,banking.json fiscal.json,
+2026-12-31T22:05Z,"Bank loans and deposits",2026-12-31T21:15Z,50,history.json macro.json,T5YIFR
+2026-12-31T22:05Z,"Debt to the penny",2026-12-31T20:30Z,95,history.json macro.json,T5YIFR
+2026-12-31T22:05Z,"Mortgage rates",2026-12-31T17:00Z,305,history.json macro.json,T5YIFR
+2026-12-31T22:05Z,"Treasury yields",2026-12-31T21:15Z,50,history.json macro.json,T5YIFR
