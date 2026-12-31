@@ -19342,3 +19342,30 @@ time,kind,name,status,note
 2026-12-31T03:57:50+00:00,Build,futures-ng,ok,2845 dates
 2026-12-31T03:57:57+00:00,Timetable,releases.json,ok,"104 releases; 56 from official calendars; no date yet: Existing home sales, Consumer sentiment, Factory survey: Dallas"
 2026-12-31T04:01:28+00:00,Checks,external_checks,ok,"  [review ] Checks    external_checks        718 compared, 1 outside tolerance, 0 not run"
+2026-12-31T04:14:06+00:00,Markets,spx,ok,"2512 closes, latest 2026-12-30"
+2026-12-31T04:14:06+00:00,Markets,ndx,ok,"2512 closes, latest 2026-12-30"
+2026-12-31T04:14:07+00:00,Markets,n225,ok,"2442 closes, latest 2026-12-30"
+2026-12-31T04:14:07+00:00,Markets,kospi,ok,"2446 closes, latest 2026-12-30"
+2026-12-31T04:14:08+00:00,Markets,vix,ok,"2516 closes, latest 2026-12-30"
+2026-12-31T04:14:08+00:00,Markets,gold,ok,"2515 closes, latest 2026-12-30"
+2026-12-31T04:14:09+00:00,Markets,dxy,ok,"2515 closes, latest 2026-12-30"
+2026-12-31T04:14:09+00:00,Markets,usdinr,ok,"2600 closes, latest 2026-12-31"
+2026-12-31T04:14:10+00:00,Markets,silver,ok,"2514 closes, latest 2026-12-30"
+2026-12-31T04:14:10+00:00,Markets,copper,ok,"2515 closes, latest 2026-12-30"
+2026-12-31T04:14:11+00:00,Markets,aluminium,ok,"2510 closes, latest 2026-12-30"
+2026-12-31T04:14:12+00:00,Markets,ironore,ok,"2514 closes, latest 2026-12-30"
+2026-12-31T04:14:12+00:00,Markets,crude,ok,"2515 closes, latest 2026-12-30"
+2026-12-31T04:14:13+00:00,Markets,brent,ok,"2516 closes, latest 2026-12-30"
+2026-12-31T04:14:13+00:00,Markets,natgas,ok,"2516 closes, latest 2026-12-30"
+2026-12-31T04:14:14+00:00,Markets,wheat,ok,"2514 closes, latest 2026-12-30"
+2026-12-31T04:14:14+00:00,Markets,corn,ok,"2512 closes, latest 2026-12-30"
+2026-12-31T04:15:01+00:00,Heatmap,FX turnover,ok,"North American FX Committee turnover survey, April 2026"
+2026-12-31T04:15:49+00:00,Futures,wti,ok,32 contracts read
+2026-12-31T04:16:04+00:00,Futures,brent,ok,19 contracts read
+2026-12-31T04:16:18+00:00,Futures,ng,ok,35 contracts read
+2026-12-31T04:21:18+00:00,EIA,wti front contracts,ok,9348 daily points
+2026-12-31T04:23:45+00:00,EIA,ng front contracts,ok,9340 daily points
+2026-12-31T04:23:45+00:00,Build,futures-wti,ok,2847 dates
+2026-12-31T04:23:45+00:00,Build,futures-brent,ok,510 dates
+2026-12-31T04:23:45+00:00,Build,futures-ng,ok,2845 dates
+2026-12-31T04:24:47+00:00,EIA,energy flows,ok,528 values
