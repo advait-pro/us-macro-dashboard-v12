@@ -17,11 +17,10 @@ Not yet read: five German, eight UK, all Indian, nine US stories outside the rew
 
 Start the next reads here. Check each on the original document where the host is open. List the ones that can't be reached. Send corrections as one small batch.
 
-- texas-freeze: 246 deaths; $9,000 price and how long it lasted; $95 million, $20,000 to $50,000 a well and $80 to $130 billion (dallasfed.org is blocked here); $30.72 gas price, January 2026
-- svb-safe-bonds: $42 billion, $100 billion, $175 billion of deposits; $21 billion sold at a $1.8 billion loss; share of deposits uninsured
-- opec-price-war: export revenue $753, $509 and $433 billion (different editions); rig counts 1,609 and 332; 114 bankruptcies; Saudi deficit and reserves
-- ltcm-1998: capital and borrowing (sources differ); 44% loss in August; $3.6 billion; how much of the loss was on contracts outside the balance sheet
-- promise-of-750-billion: $14 billion bought; dates of first purchases; daily Baa gap
+- texas-freeze: $95 million, $20,000 to $50,000 a well and $80 to $130 billion (dallasfed.org is blocked here); $30.72 gas price, January 2026
+- opec-price-war: rig counts 1,609 and 332; 114 bankruptcies; Saudi deficit and reserves
+- ltcm-1998: capital, 44% loss, $1.25 trillion of contracts and $3.6 billion, on an official document (search extracts only so far)
+- promise-of-750-billion: $14 billion bought, on the original page (search extract of a New York Fed staff report)
 - great-resignation: Pew survey; Klotz interview
 - oil-below-zero: June contract $20.43; tank space at Cushing
 - gulf-war-oil-1991: $32 on January 16 and $21.44 on January 17, 1991; 4.3 million barrels a day
@@ -38,3 +37,16 @@ Start the next reads here. Check each on the original document where the host is
 - everyone-in-one-asset: 87% held by the richest tenth. subprime-four-year-fuse: Adelino, Schoar and Severino
 - death-of-equities: 7 million people. bond-massacre-1994: Orange County figures
 - Lesson citations kept from the earlier versions, all stories
+
+## 2026-12-31 00:14 UTC: six US stories, facts checked against the originals
+
+| Story | Result |
+|---|---|
+| opec-price-war | WRONG, fixed. $564 billion mixed two EIA editions, one after inflation. Rebuilt on the 2016 edition: $753 to $404 billion |
+| svb-safe-bonds | Fixed. The Fed's review: about 85% of deposits (not 81%), 94% uninsured (not "nearly 90%"), loss after tax. Washington Mutual added |
+| ltcm-1998 | Fixed. The 44% was of the capital at the start of August (about $4.1 billion): 1.4%, not 1.6%; more than 50 to 1, not nearly 50. Unsupported "much of it" replaced |
+| texas-freeze | Fixed. $9,000 lasted more than three days, not about four, and was held by order of the regulators. 246 deaths confirmed (press reports of the state's final report) |
+| promise-of-750-billion | Passed. First purchases May 12 and June 16 (New York Fed); net gains on sale (audited accounts) |
+| great-resignation | Passed. Pew: 55% full time, 23% part time, retired people left out (search extract) |
+
+Not reachable from here: pewresearch.org, ferc.gov, dshs.texas.gov, interchange.puc.texas.gov, congress.gov, federalreservehistory.org, dallasfed.org.
