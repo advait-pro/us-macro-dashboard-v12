@@ -19712,3 +19712,15 @@ time,kind,name,status,note
 2026-12-31T05:16:01+00:00,Build,futures-ng,ok,2845 dates
 2026-12-31T05:16:08+00:00,Timetable,releases.json,ok,"104 releases; 56 from official calendars; no date yet: Existing home sales, Consumer sentiment, Factory survey: Dallas"
 2026-12-31T05:19:24+00:00,Checks,external_checks,ok,"  [review ] Checks    external_checks        718 compared, 1 outside tolerance, 0 not run"
+2026-12-31T09:33:50+00:00,UK,series,ok,164 downloaded
+2026-12-31T09:33:51+00:00,UK,curve,ok,
+2026-12-31T09:33:51+00:00,UK,files,ok,160 series
+2026-12-31T09:34:33+00:00,UK,banking,ok,64 of 64 series
+2026-12-31T09:34:42+00:00,UK,oilgas,ok,
+2026-12-31T09:34:42+00:00,UK,oil and gas,ok,45 series to 2026-10-01
+2026-12-31T09:34:44+00:00,UK,wealth,ok,
+2026-12-31T09:34:47+00:00,UK,energyflows,ok,
+2026-12-31T09:35:03+00:00,UK,power,ok,
+2026-12-31T09:35:03+00:00,UK,power,ok,"105 series, 1364 stations, 1984 plans"
+2026-12-31T09:36:20+00:00,UK,uk_fx.json,ok,"25 currencies to 2026-12-30, 755 months of the real rate"
+2026-12-31T09:36:20+00:00,UK,uk_history.json,ok,179 series
