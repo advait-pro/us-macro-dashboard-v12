@@ -134,6 +134,7 @@ export const COVERSET = {
     lending: { title: ['Who owes what ', 'in Germany'], scene: 'suburb', seed: 156, sub: 'Home loans, consumer credit, and which industries and banks are behind them.' },
     deposits: { title: ['Where Germany ', 'keeps its money'], scene: 'vault', seed: 157, sub: 'Household and company deposits, by type.' },
     rates: { title: ['What banks charge, ', 'and what they pay'], scene: 'bondladder', seed: 158, sub: 'Loan and savings rates against the European Central Bank\'s rate.' },
+    mortgages: { title: ['A nation of tenants, ', 'and its home loans'], scene: 'terraces', seed: 233, sub: 'New loans, long fixed rates, buying against renting, and who owns a home.' },
     quality: { title: ['Loans that ', 'may not come back'], scene: 'ledger', seed: 159, sub: 'Troubled loans, bankruptcies and the cushion against losses.' },
     profit: { title: ['What banks in Germany ', 'earn'], scene: 'banks', seed: 160, sub: 'Interest, fees, costs and profit, and savings banks against the big banks.' },
     households: { title: ['What German households ', 'own and owe'], scene: 'skyline', seed: 161, sub: 'Homes, savings and debts, and how they are shared out.' },

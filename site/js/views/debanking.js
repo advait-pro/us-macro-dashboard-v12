@@ -8,6 +8,7 @@ import { rangeControl, controls, C } from './common.js';
 import { chartGrid, combinePanel } from './grid.js';
 import { tileRow } from './ukeconomy.js';
 import { sg } from './regions.js';
+import { mortgagePage } from './demortgages.js';
 
 const BB = 'Bundesbank', EZB = 'European Central Bank', ES = 'Eurostat', Y = 365 * 864e5;
 const neg = (v) => (v < 0 ? '−' : ''), pct = (d) => (v) => `${neg(+v.toFixed(d))}${Math.abs(v).toFixed(d)}%`, P0 = pct(0), P1 = pct(1), P2 = pct(2);
@@ -17,11 +18,12 @@ const chart = (title, src, freq, yFmt, series, more = {}) => ({ title, src, freq
 const share = (a, b) => combine(a, [b], (x, y) => (x / y) * 100, 3), minus = (a, b) => combine(a, [b], (x, y) => x - y, 3), flip = (p) => p.map(([t, v]) => [t, -v]);
 const months = (p) => { const by = new Map(); for (const [t, v] of p) { const d = new Date(t), k = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1); (by.get(k) || by.set(k, []).get(k)).push(v); } return [...by].map(([t, v]) => [t, v.reduce((a, b) => a + b, 0) / v.length]); };
 
-export const SUBS = [['lending', 'Lending'], ['deposits', 'Deposits'], ['rates', 'What banks charge and pay'], ['quality', 'Bad loans'], ['profit', 'Profit'], ['households', 'Household wealth']];
+export const SUBS = [['lending', 'Lending'], ['deposits', 'Deposits'], ['rates', 'What banks charge and pay'], ['mortgages', 'Mortgages'], ['quality', 'Bad loans'], ['profit', 'Profit'], ['households', 'Household wealth']];
 const INTRO = {
   lending: 'What people and companies in Germany owe to banks, which industries borrow, which banks lend for homes, and how strict banks say they are.',
   deposits: 'Where households and companies keep their money, how long it is tied up, and how it is growing.',
   rates: 'What German banks charge borrowers and pay savers, and how much of each change in the European Central Bank\'s rate reaches them.',
+  mortgages: 'How many home loans are agreed, how long the rate is fixed and what it costs, how buying compares with renting, and who owns a home.',
   quality: 'Loans that are unlikely to be repaid in full, companies going bankrupt, and what banks set aside.',
   profit: 'What banks in Germany earn from interest and fees, what they spend, and how savings banks, cooperative banks and the big banks compare.',
   households: 'What households in Germany own and owe, and how that wealth is spread between them.',
@@ -32,6 +34,7 @@ const KIND = [['SAVINGS', 'Savings banks (Sparkassen)', 'Savings banks'], ['COOP
 
 // [tiles, groups of [title, about, charts, extra nodes], note]
 const PAGES = {
+  mortgages: mortgagePage,
   lending(s) {
     const B = (k) => s(k, 1e-3), homes = B('HOMES'), people = B('PEOPLE'), firms = B('FIRMS'), all = s('IALL'), t1 = last(all)[0], ten = at(all, t1 - 10 * Y)[0], q = fmt.quarter;
     const rows = BRANCH.map(([k, n]) => { const p = s('I' + k), a = last(p)[1], y = last(s('G1' + k))[1], d = last(s('G10' + k))[1]; return { n, v: a, sh: (a / last(all)[1]) * 100, y, d }; }).sort((a, b) => b.v - a.v);
@@ -199,12 +202,12 @@ function wealth(root, params, setParam, D) {
 }
 
 export async function render(root, params, { setParam, sub, isCurrent }) {
-  let D, R;
-  try { [D, R] = await Promise.all(sub === 'households' ? [load('de_wealth.json')] : [load('de_banks.json'), sub === 'rates' ? load('de_rates.json') : null]); } catch (e) { root.append(viewHead('Banking', INTRO[sub]), failed('German banking', e)); return; }
+  let D, R, H, M;
+  try { [D, R, H, M] = await Promise.all(sub === 'households' ? [load('de_wealth.json')] : [load('de_banks.json'), sub === 'rates' || sub === 'mortgages' ? load('de_rates.json') : null, ...(sub === 'mortgages' ? [load('de.json'), load('de_mortgages.json')] : [])]); } catch (e) { root.append(viewHead('Banking', INTRO[sub]), failed('German banking', e)); return; }
   if (!isCurrent()) return;
   root.append(viewHead('Banking', INTRO[sub]));
   if (sub === 'households') { wealth(root, params, setParam, D); return; }
-  const s = (id, k = 1) => S(D, id, k), dep = R && months(S(R, 'DEPOSIT')).filter(([t]) => t <= last(s('RHOMES'))[0]), page = PAGES[sub](s, dep), grids = [];
+  const s = (id, k = 1) => S(D, id, k), dep = R && months(S(R, 'DEPOSIT')).filter(([t]) => t <= last(s('RHOMES'))[0]), page = PAGES[sub](s, dep, { rates: R, main: H, M }), grids = [];
   root.append(tileRow(page.tiles));
   const rc = rangeControl(params, setParam, (x0) => grids.forEach((g) => g.draw(x0)));
   root.append(controls(rc.node));
@@ -213,7 +216,7 @@ export async function render(root, params, { setParam, sub, isCurrent }) {
     if (g) grids.push(g);
     root.append(...section(title, about, ...[g?.node, ...(extra || [])].filter(Boolean).flatMap((n, i) => (i ? [h('div', { style: 'height:var(--space-md)' }), n] : [n]))));
   }
-  const cp = combinePanel(page.groups.flatMap((g) => g[2]), rc.x0, { pick: [0, 1] });
+  const cp = combinePanel(page.groups.flatMap((g) => g[2]), rc.x0, { pick: page.pick || [0, 1] });
   if (cp) { grids.push(cp); root.append(...section('Put them together', 'Any of the series on this page on one chart.', cp.node)); }
   root.append(note(page.note));
 }

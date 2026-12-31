@@ -1155,6 +1155,31 @@ def german_power():
     yield others
 
 
+def german_mortgages():
+    import de
+    D = J('de_mortgages.json')
+    if not D:
+        return
+    s, B = {k: dict(map(tuple, v)) for k, v in D['series'].items()}, {k: dict(map(tuple, v)) for k, v in J('de_banks.json')['series'].items() if k in ('VHOMES', 'RHOMESNEW')}
+
+    def adds_up():
+        parts = lambda *ks: {d: sum(s[k][d] for k in ks) / 1000 for d in s[ks[0]] if all(d in s[k] for k in ks)}  # noqa: E731
+        whole = {d: v / 1000 for d, v in B['VHOMES'].items()}
+        series('Germany', 'Home loans agreed: the lengths of fixed term added up', parts('VFLOAT', 'VTO5', 'VTO10', 'VOVER10'), whole, 'European Central Bank, published total', 1, 0.002, '€bn', True, n=60)
+        series('Germany', 'Home loans agreed: new ones plus old ones on new terms', parts('VNEW', 'VCHANGED'), whole, 'European Central Bank, published total', 1, 0.002, '€bn', True, n=60)
+        mix = {d: (s['VNEW'][d] * s['RNEW'][d] + s['VCHANGED'][d] * s['RCHANGED'][d]) / (s['VNEW'][d] + s['VCHANGED'][d]) for d in s['RNEW'] if d in s['RCHANGED']}
+        series('Germany', 'Rate on new home loans, from its two parts', mix, B['RHOMESNEW'], 'European Central Bank, its own average', 1, 0.02, n=60)
+        own = D['tenure']
+        y = max(own['OWN']['DE'])
+        series('Germany', f'People who own and people who rent, by country, {y[:4]}', {c: own['OWN'][c][y] + own['RENT'][c][y] for c in own['OWN'] if y in own['OWN'][c]}, {c: 100 for c in own['OWN']}, 'everybody', 3, 0.15)
+        series('Germany', 'Owners with and without a loan, added up', {d: own['OWN_L']['DE'][d] + own['OWN_NL']['DE'][d] for d in own['OWN']['DE']}, own['OWN']['DE'], 'Eurostat, its own total', 1, 0.15, n=20)
+    yield adds_up
+
+    def rents():
+        series('Germany', 'Rents, change over a year', {d: (v / s['RENT'][f'{int(d[:4]) - 1}{d[4:]}'] - 1) * 100 for d, v in s['RENT'].items() if f'{int(d[:4]) - 1}{d[4:]}' in s['RENT']}, next(iter(de.euro('prc_hicp_minr', since='2020', unit='RCH_A', coicop18='CP041').values())), 'Eurostat, its own rate', 1, 0.06, n=24)
+    yield rents
+
+
 def german_forecasts():
     import re
     import subprocess
@@ -2428,7 +2453,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (uk_power, ()), (germany, ()), (japan, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_forecasts, ()), (german_overview, ()), (india, ()), (india_power, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (uk_power, ()), (germany, ()), (japan, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_forecasts, ()), (german_mortgages, ()), (german_overview, ()), (india, ()), (india_power, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

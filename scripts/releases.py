@@ -108,6 +108,7 @@ R = [
     ('Balance of payments', 'Germany', 'Balance of payments and trade', 'Eurostat', BER, '11:00', ('eu', r'^Balance of payments$'), 'germany'),
     ('Monthly current account, goods trade by country and product, energy suppliers', 'Germany', 'Balance of payments and trade', 'Bundesbank, Federal Statistical Office through DBnomics, Eurostat', BER, None, ('free', 'monthly, without a published hour for these files; the site looks every evening'), 'germany'),
     ('Bundesbank forecasts of growth, inflation and unemployment', 'Germany', 'Economy: Bundesbank forecasts', 'European Central Bank', BER, None, ('free', 'June and December; the figures for single countries follow the euro area forecast by about two weeks, without a published hour; the site looks every evening'), 'germany'),
+    ('Bank lending, deposits and what banks charge and pay', 'Germany', 'Banking; Rates and credit', 'European Central Bank and Bundesbank', BER, None, ('free', 'monthly, about five weeks after the month ends; the site looks every evening'), 'germany'),
     ('House prices', 'Germany', 'Economy: Housing', 'Eurostat', BER, '11:00', ('eu', r'^House price index'), 'germany'),
     ('Business and consumer confidence', 'Germany', 'Economy: Business, Consumer', 'European Commission', BER, '11:00', ('eu', r'^Economic Sentiment Indicator'), 'germany'),
     ('Government debt and deficit', 'Germany', 'Public finances and debt; Economy: Growth', 'Eurostat', BER, '11:00', ('eu', r'^Government (debt|deficit)'), 'germany'),

@@ -338,6 +338,20 @@ def oilgas(at):
     return {'generated': at, 'read': raw['at'], 'partners': by, 'series': {k: [[x, round(v, 4)] for x, v in sorted(s.items())] for k, s in S.items()}}
 
 
+def mortgages(at):
+    """New home loans, their rates, and who owns and rents. Money in millions of euros"""
+    with open(os.path.join(SRC, 'mortgages.json')) as f:
+        d = json.load(f)['data']
+    two = lambda k: {a: v for a, v in d.get(k, {}).items()}  # noqa: E731
+    split = {}
+    for k, v in two('tenure').items():  # country and kind, in the order Eurostat lists them
+        a, b = k.split('|')
+        geo, kind = (a, b) if not a.startswith(('OWN', 'RENT')) else (b, a)
+        split.setdefault(kind, {})[geo] = v
+    return {'generated': at, 'series': {**{k: sorted(d[k].items()) for k in d if k[0] in 'VR'}, **({'RENT': sorted(d['rent'][''].items())} if '' in d.get('rent', {}) else {})},
+            'tenure': split, 'heavy': two('heavy'), 'behind': two('behind'), 'toincome': two('toincome')}
+
+
 def forecast(at):
     """What the central banks said in every June and December, for Germany and its neighbours, and how each year turned out"""
     with open(os.path.join(SRC, 'forecast.json')) as f:

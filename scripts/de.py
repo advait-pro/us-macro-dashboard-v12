@@ -664,6 +664,34 @@ def f_power():
     return out
 
 
+# Home loans: agreed each month by how long the rate is fixed, new against renegotiated, and who owns, rents and struggles to pay
+LIVING = ['DE', 'FR', 'IT', 'ES', 'NL', 'AT', 'PL', 'EU27_2020']
+
+
+def f_mortgages():
+    out = {}
+    head = 'MIR/M.DE.B.A2C.'
+    asks = {'VNEW': 'A.B.A.2250.EUR.P', 'VCHANGED': 'A.B.A.2250.EUR.R', 'RNEW': 'A.R.A.2250.EUR.P', 'RCHANGED': 'A.R.A.2250.EUR.R', 'RALLIN': 'A.C.A.2250.EUR.N'}
+
+    def ecb(code):
+        rows = csv.DictReader(io.StringIO(C.http_get(f'{ECB}{head}{code}?format=csvdata&detail=dataonly', headers=PLAIN, timeout=90).decode('utf-8-sig')))
+        return {r['TIME_PERIOD'] + '-01': float(r['OBS_VALUE']) for r in rows if r['OBS_VALUE']}
+    jobs = {**{k: (lambda c=c: ecb(c)) for k, c in asks.items()},
+            **{f'V{n}': (lambda c=c: bundesbank(f'BBIM1/M.DE.B.A2C.{c}.B.A.2250.EUR.N')) for n, c in (('FLOAT', 'F'), ('TO5', 'I'), ('TO10', 'O'), ('OVER10', 'P'))},
+            'tenure': lambda: euro('ilc_lvho02', geo=LIVING, since='2005', rskpovth='TOTAL', hhcomp='TOTAL', tenure=['OWN', 'OWN_L', 'OWN_NL', 'RENT']),
+            'heavy': lambda: euro('ilc_lvho07c', since='2005', unit='PC'), 'behind': lambda: euro('ilc_mdes06', geo=LIVING, since='2005', rskpovth='TOTAL', hhcomp='TOTAL'),
+            'toincome': lambda: euro('tipsho60', geo=LIVING[:-1], since='2000', unit='PTIR_LT_AVG'), 'rent': lambda: euro('prc_hicp_minr', since='2000', unit='I25', coicop18='CP041')}
+    with cf.ThreadPoolExecutor(5) as ex:
+        for k, job in {k: ex.submit(f) for k, f in jobs.items()}.items():
+            try:
+                v = job.result()
+                out[k] = v if k[0] in 'VR' else {'|'.join(c): x for c, x in v.items()}
+            except Exception as e:
+                FAILED.append(k)
+                print(f'FAILED mortgages {k}: {type(e).__name__}: {str(e)[:110]}')
+    return out
+
+
 # Forecasts: every June and December since 2001 the euro area's central banks publish where they see each country going; the Bundesbank makes Germany's
 FORECAST = {'YER': 'gdp', 'HIC': 'cpi', 'URX': 'jobless', 'STN': 'rate'}
 
@@ -696,7 +724,7 @@ def f_forecast():
 
 
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money', 'energy', 'oilgas', 'power', 'forecast']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money', 'energy', 'oilgas', 'power', 'forecast', 'mortgages']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')
