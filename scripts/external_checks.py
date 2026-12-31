@@ -34,6 +34,8 @@ BUDGET = 600  # seconds; checks not started by then are listed as not run
 
 # numbers with no outside equivalent, and why
 UNCOVERED = [
+    ('Japan', 'Draft budget, first budgets by purpose since 1975, interest bill and average rate on the debt', 'copied from the Finance Ministry; nobody else publishes them. Revenue and spending must add up in every year'),
+    ('Japan', 'Who holds government bonds, and what government owns and owes', 'one source, the Bank of Japan\'s flow of funds; the holders are checked against its total'),
     ('Japan', 'Projection of people, births and deaths to 2070', 'copied from the national population institute; other projections, such as the United Nations one, make their own assumptions'),
     ('Japan', 'Income per person, minimum wage, jobs open, degrees and studying on, by prefecture', 'copied as published; no second source breaks them down by prefecture'),
     ('India', 'Listed companies: revenue, net profit and each sector\'s share', 'one yearly source; the exchanges and the Reserve Bank publish totals only for samples of companies. The sectors must add up to the source\'s own totals or the update stops, and total market value is checked against the World Bank'),
@@ -1619,6 +1621,39 @@ def japan():
         jobs = {y: sum(v[c][y][i] for c in v if c != 'JP') for i in (4,) for v in (R['jobs'],) for y in R['jobs']['JP']}
         series('Japan', 'People working in factories: 47 prefectures added up', yr(jobs), yr({y: v[4] for y, v in R['jobs']['JP'].items()}), 'the national figure', 3, 0.005, 'k', True, n=3)
     yield ages
+
+    G = J('jp_public.json')
+    if not G:
+        return
+    M, L = {k: dict(v) for k, v in G['month'].items()}, G['levels']
+
+    def treasury():
+        total = {d: M['DEBT'].get(f'{d[:5]}{int(d[5:7]) + 2:02d}-01') for d, _ in G['owed']['TOTAL']}
+        series('Japan', 'Central government debt', total, dict(G['owed']['TOTAL']), 'Ministry of Finance', 2, 0.001, '¥T', True, n=20)
+        cash = {y: [v for d, v in M['TAXIN'].items() if f'{y}-04' <= d < f'{int(y) + 1}-04'] for y in G['actual']}
+        series('Japan', 'Tax paid to the treasury over a fiscal year, against the settled budget', yr({y: sum(v) for y, v in cash.items() if len(v) == 12}), yr({y: o['tax'] for y, o in G['actual'].items()}), 'Ministry of Finance, budget results', 2, 0.05, '¥T', True, n=10, note='cash arrives into May of the next year, so the two never match exactly')
+        fy = {y: o['spending'] / o['gdppct'] * 100 for y, o in G['book']['budgets'].items() if o.get('gdppct')}
+        series('Japan', 'GDP over a fiscal year', yr(G['gdp']), yr(fy), 'Ministry of Finance, from its budget and its share of GDP', 2, 0.006, '¥T', True, n=10)
+    yield treasury
+
+    def government():
+        f = {y: sum(v[y] for k, v in G['functions'].items() if k not in ('TOTAL', 'oldage')) for y in G['functions']['TOTAL']}
+        series('Japan', 'Government spending by purpose adds up', yr(f), yr(G['functions']['TOTAL']), 'Cabinet Office, published total', 3, 0.001, '¥T', True)
+        whole = {y: L['EXPENSE']['all'][y] + L['INVEST']['all'][y] for y in L['EXPENSE']['all']}
+        series('Japan', 'Government spending, two tables of the accounts', yr(whole), yr(G['functions']['TOTAL']), 'Cabinet Office, spending by purpose', 2, 0.05, '¥T', True, n=8, note='the tables treat interest and sales by government differently')
+        series('Japan', 'Deficit of all levels is the sum of the levels', yr({y: sum(L['BALANCE'][k][y] for k in ('central', 'local', 'social')) for y in L['BALANCE']['all']}), yr(L['BALANCE']['all']), 'Cabinet Office, published total', 3, 0.01, '¥T')
+        H = {k: dict(v) for k, v in G['holders'].items()}
+        series('Japan', 'Seven kinds of holder own nearly all government bonds', {d: sum(H[k][d] for k in H if k != 'TOTAL') / v * 100 for d, v in H['TOTAL'].items()}, {d: 100 for d in H['TOTAL']}, 'Bank of Japan, published total', 3, 6, n=20, note='the rest is state lenders, investment funds, brokers and companies')
+    yield government
+
+    def against_imf():
+        ours = {}
+        for d, v in G['bis']['JP_G_N']:
+            if d[5:7] == '10':
+                ours[f'{d[:4]}-01-01'] = v
+        series('Japan', 'Government debt, % of GDP', ours, fred('GGGDTAJPA188N'), 'International Monetary Fund via FRED (GGGDTAJPA188N)', 1, 40, 'pts', n=6, note='the IMF counts more: debt between parts of government, and other liabilities')
+        series('Japan', 'Deficit of all levels, % of GDP', yr({y: v / G['gdp'][y] * 100 for y, v in L['BALANCE']['all'].items()}), fred('GGNLBAJPA188N'), 'International Monetary Fund via FRED (GGNLBAJPA188N)', 1, 1.5, 'pts', n=6, note='calendar years there, fiscal years here')
+    yield against_imf
 
 
 def energy():
