@@ -24,16 +24,16 @@ Start the next reads here. Check each on the original document where the host is
 - great-resignation: Pew survey; Klotz interview
 - oil-below-zero: June contract $20.43; tank space at Cushing
 - gulf-war-oil-1991: $32 on January 16 and $21.44 on January 17, 1991; 4.3 million barrels a day
-- oil-147: $96 billion of rebates; $147.27; General Motors sales
+- oil-147: $147.27; General Motors sales; Parker et al. (2013) on the paper itself (nber.org is blocked)
 - katrina-louisiana: $125 billion; 270,000 fewer people
 - alaska-oil-cheque: dividends of 2022, 2025 and 2026; size of the fund; end of the income tax in 1980; effect on poverty
 - debt-ceiling-plumbing: GAO's $107 to $161 million. downgrade-2011: GAO's $1.3 billion; other news around the 2023 and 2025 downgrades
 - surplus-of-the-nineties: CBO's 28% and $5.6 trillion. quiet-austerity: CBO's 1.5 points
 - taper-tantrum: San Francisco Fed rule of 0.03 to 0.04 points for each $100 billion
-- few-jobs-low-unemployment: breakeven job growth. april-2000: mothers and remote work
+- few-jobs-low-unemployment: the St. Louis Fed's range only. april-2000: mothers and remote work
 - nevada-house-of-cards: Las Vegas prices down more than 60%; largest fall of any state
-- repo-spike-2019: $54 billion, $120 billion and rates up to 10%. dash-for-cash-2020: $500 billion and $1 trillion of purchases
-- credit-crunch-1990: capital rules for Treasuries and agency bonds; bank failures; $124 billion. paid-on-time-2020: use of the first checks; card balances
+- dash-for-cash-2020: $1 trillion of Treasuries bought by the end of March
+- credit-crunch-1990: capital rules for Treasuries and agency bonds; $124 billion. paid-on-time-2020: use of the first checks (libertystreeteconomics.newyorkfed.org is blocked); card balances
 - everyone-in-one-asset: 87% held by the richest tenth. subprime-four-year-fuse: Adelino, Schoar and Severino
 - death-of-equities: 7 million people. bond-massacre-1994: Orange County figures
 - Lesson citations kept from the earlier versions, all stories
@@ -50,3 +50,16 @@ Start the next reads here. Check each on the original document where the host is
 | great-resignation | Passed. Pew: 55% full time, 23% part time, retired people left out (search extract) |
 
 Not reachable from here: pewresearch.org, ferc.gov, dshs.texas.gov, interchange.puc.texas.gov, congress.gov, federalreservehistory.org, dallasfed.org.
+
+## 2026-12-31 04:14 UTC: six US stories, facts checked against the originals
+
+| Story | Result |
+|---|---|
+| oil-147 | WRONG, fixed. About 120 million people got a rebate, not 130 million households (Fed staff paper). "They did [spend]" was too strong: studies range from about a third to about half. Unsupported "a good deal of it went into the tank" replaced |
+| dash-for-cash-2020 | WRONG, fixed. After March 15 yields did not rise for three days: they fell on Monday (0.94% to 0.73%), then jumped to 1.02% and 1.18%. Eleven years of interest, not ten |
+| few-jobs-low-unemployment | Fixed. The ending said the total number of jobs shrinks, but jobs rose by 760,000; it is the share at work. Breakeven of 155,000 and under 10,000 confirmed (Fed note) |
+| credit-crunch-1990 | Fixed. "What the Fed's cuts were for" claimed an aim; now says how they worked. 16 and 52 failed banks confirmed (FDIC) |
+| paid-on-time-2020 | Fixed. The record saving rate came from the checks as well as from having nowhere to spend |
+| repo-spike-2019 | Passed. $54 billion and $120 billion confirmed (Fed note) |
+
+Also not reachable: cbo.gov, nhc.noaa.gov, pfd.alaska.gov, cftc.gov, frbsf.org, gao.gov, webarchive.library.unt.edu, nber.org, libertystreeteconomics.newyorkfed.org.
