@@ -98,3 +98,4 @@ saved,release,released,minutes_after,files,series
 2026-12-31T12:45Z,"Gilt yields",2026-12-31T12:30Z,15,uk.json uk_history.json,FTSE100 FTSE250
 2026-12-31T12:58Z,"Gilt yields",2026-12-31T12:30Z,28,uk.json uk_history.json,FTSE100 FTSE250
 2026-12-31T13:36Z,"Jobless claims",2026-12-31T13:30Z,7,history.json macro.json,CCSA DFEDTARL DFEDTARU SOFR
+2026-12-31T13:43Z,"Jobless claims",2026-12-31T13:30Z,14,history.json macro.json,ICSA
