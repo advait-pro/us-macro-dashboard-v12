@@ -1543,6 +1543,8 @@ def main():
             india_wealth.build(a.offline)
             import india_energy
             india_energy.build(a.offline)
+            import india_power
+            india_power.build(a.offline)
             import india_oilgas
             india_oilgas.build(a.offline)
             import india_options

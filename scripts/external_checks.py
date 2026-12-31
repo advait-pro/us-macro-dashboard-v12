@@ -1209,6 +1209,71 @@ def uk_power():
     yield germany_in_pence
 
 
+def india_power():
+    D = J('in_power.json')
+    if not D:
+        return
+    s, G = {k: dict(v) for k, v in D['series'].items()}, (J('in_gov.json') or {}).get('series', {})
+
+    def total(*ks):  # whole financial years, dated as the government's yearly file is
+        by = {}
+        for k in ks:
+            for d, v in s[k].items():
+                by.setdefault(f"{int(d[:4]) - (d[5:7] < '04')}-10-01", []).append(v)
+        return {d: sum(v) for d, v in by.items() if len(v) == 12 * len(ks)}
+
+    def adds_up():
+        for nm, ks, k, tol in (('coal and lignite', ('MCOAL',), 'P:Coal', 0.02), ('nuclear', ('MNUC',), 'P:Nuclear', 0.02), ('rivers and dams', ('MHYDRO',), 'P:Hydro', 0.03)):
+            series('India', f'Electricity from {nm}: daily reports added up', total(*ks), dict(G.get(k, [])), 'Ministry of Power, yearly by source, via data.gov.in', 2, tol, 'TWh', True, n=4, note='the daily reports are not revised')
+        # the daily reports miss roofs and small farms, so sun and wind are compared by how fast they grow
+        up = lambda x: {d: (v / x[p] - 1) * 100 for d, v in x.items() if (p := f'{int(d[:4]) - 1}{d[4:]}') in x}  # noqa: E731
+        series('India', 'Growth of sun and wind power on the year before', up(total('MSUN', 'MWIND')), up({d: v + dict(G['P:Wind'])[d] for d, v in G.get('P:Solar', [])}), 'Ministry of Power, yearly by source, via data.gov.in', 2, 2, '%', n=3, note='from 2022-23: in their first year the daily reports covered less, so growth in 2021-22 comes out 2 points too high')
+        c = {d: s['CSOLID'][d] + s['CGAS'][d] + s['COIL'][d] + s['CHYDRO'][d] + s['CNUC'][d] + s['CGREEN'][d] for d in s['CALL']}
+        series('India', 'Capacity: the sources added up', c, s['CALL'], 'Central Electricity Authority, its own total', 1, 0.001, 'GW', True, n=60)
+        last = max(s['CALL'])
+        add('India', 'Capacity: the states added up', sum(o[last][4] for o in D['states']['cap'].values() if last in o), s['CALL'][last], 'Central Electricity Authority, its own total', 1, 0.001, 'GW', last, True)
+        need = {}
+        for o in D['states']['need'].values():
+            for y, v in o.items():
+                need[y] = need.get(y, 0) + v[0]
+        nat = total('NEED')
+        series('India', 'Electricity needed: the states added up', {f'{y[:4]}-10-01': v for y, v in need.items()}, nat, 'Central Electricity Authority, its own total', 1, 0.03, 'TWh', True, n=5, note='the Damodar Valley Corporation is not a state and is left out')
+        coal = sum(r[4] for r in D['stations']['list'] if r[3] == 'COAL') / 1000
+        add('India', 'Coal stations in the list, added up', coal, s['CSOLID'][last], 'Central Electricity Authority, capacity by source', 1, 0.02, 'GW', D['stations']['to'], True)
+        peak = {}
+        for d, v in s['PEAK'].items():
+            y = f"{int(d[:4]) - (d[5:7] < '04')}-10-01"
+            peak[y] = max(peak.get(y, 0), v)
+        series('India', 'Highest demand in the year', {y: v for y, v in peak.items() if y in nat}, dict(G.get('PEAK', [])), 'Ministry of Power, yearly peak demand, via data.gov.in', 2, 0.01, 'GW', True, n=5)
+    yield adds_up
+
+    def others():
+        rows = [r for r in csv.DictReader(io.StringIO(get('https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv', timeout=120).decode('utf-8-sig'))) if r['country'] == 'India']
+        their = lambda c: {r['year'] + '-01-01': float(r[c]) for r in rows if r[c]}  # noqa: E731
+
+        def cal(k):
+            by = {}
+            for d, v in s[k].items():
+                by.setdefault(d[:4] + '-01-01', []).append(v)
+            return {d: sum(v) for d, v in by.items() if len(v) == 12}
+        series('India', 'Electricity from nuclear plants in the calendar year', cal('MNUC'), their('nuclear_electricity'), 'Ember and the Energy Institute, via Our World in Data', 2, 0.05, 'TWh', True, n=4, note='their coal, sun and wind take in factories and roofs, so only nuclear is alike')
+    yield others
+
+    def each():
+        t = (J('in_states.json') or {}).get('t', {})
+        y = max(set(t['power']['MH']) & set(t['pop']['MH']) & set(D['states']['need']['MH']))
+        ours = {c: o[y][1] * 1000 / t['pop'][c][y] for c, o in D['states']['need'].items() if y in o and t['pop'].get(c, {}).get(y, 0) > 10}
+        series('India', f'Electricity supplied per person, large states, {y}', ours, {c: o[y] for c, o in t['power'].items() if o.get(y)}, 'Reserve Bank of India, Handbook of Statistics on Indian States', 2, 0.08, 'units', True, n=40, note='the two use slightly different counts of people')
+    yield each
+
+    def prices():  # the old index against the new one
+        P = D['prices']
+        both = {d: v for d, v in P['wpi'].items() if d in P['wpiold']}
+        up = lambda x: {d: (v / x[p] - 1) * 100 for d, v in x.items() if (p := f'{int(d[:4]) - 1}{d[4:]}') in x}  # noqa: E731
+        series('India', 'Wholesale price of electricity, change on the year, on the two indexes', up(both), up(P['wpiold']), 'Ministry of Statistics, 2011-12 index', 1, 5, '%', n=6, note='the new index weighs sun and wind, which the old one did not')
+    yield prices
+
+
 def german_overview():
     """The figures the two German overview pages work out for themselves"""
     import de
@@ -2271,7 +2336,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (uk_power, ()), (germany, ()), (japan, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_overview, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (uk_power, ()), (germany, ()), (japan, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_overview, ()), (india, ()), (india_power, ())]
     for g, a in groups:
         try:
             for fn in g(*a):
