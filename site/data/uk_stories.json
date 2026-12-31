@@ -129,7 +129,7 @@
      "title": "Speed",
      "body": [
       "In the week that everyone remembers, the government could borrow for thirty years at less than 5%. By {maxd:SPOT30@2023-01..2026-12} it was paying {max:SPOT30@2023-01..2026-12|pct1} on average, and no pension fund had to be rescued.",
-      "One reason is that regulators made the funds hold much more cash. The other is that it took three years. A higher rate reached slowly is a burden on the Treasury and on every household with a mortgage, and it can be planned for. The same rise in three days breaks whoever has promised to pay by the evening.",
+      "One reason is that regulators made the funds hold much more cash. The other is that it took four years. A higher rate reached slowly is a burden on the Treasury and on every household with a mortgage, and it can be planned for. The same rise in three days breaks whoever has promised to pay by the evening.",
       "The funds had been bought to make pensions safer, and on their own terms they did. They had been tested against the danger that rates would fall too low. Nobody had thought to ask what would happen if good news came too fast. It is worth asking of anything that is described as insurance: what does it need from us on the day that it isn't needed?"
      ],
      "chart": {
@@ -176,7 +176,7 @@
      "cite": "Chen and Kemp (2023), *Putting Out the NBFire: Lessons from the UK's Liability-Driven Investment (LDI) Crisis*, IMF Working Paper 2023/210."
     }
    ],
-   "sources": "Gilt yields, Bank Rate, the pound and mortgage rates: Bank of England; inflation: Office for National Statistics. Yields are end-of-day figures from the Bank's fitted curve, so they differ a little from the prices quoted in the news at the time. The size and dates of the Bank's purchases and sales, and the quotation from the governor, are from the Bank's own statements and press reports from October 2022 and January 2023. The funding of pension schemes is from the Pension Protection Fund's PPF 7800 index, which measures schemes against the cost of the compensation the Fund would pay: 125.1% at the end of August 2022 and 134.8% at the end of September. The share of the price fall put down to forced sales is from Pinter and others, Fire sales of safe assets, Bank of England Staff Working Paper, 2024. The fund with £100 is an example."
+   "sources": "Gilt yields, Bank Rate, the pound and mortgage rates: Bank of England; inflation: Office for National Statistics. Yields are end-of-day figures from the Bank's fitted curve, so they differ a little from the prices quoted in the news at the time. The size and dates of the Bank's purchases and sales are from the Bank's own statements and press reports from October 2022 and January 2023. The funding of pension schemes is from the Pension Protection Fund's PPF 7800 index, which measures schemes against the cost of the compensation the Fund would pay: 125.1% at the end of August 2022 and 134.8% at the end of September. The share of the price fall put down to forced sales is from Pinter and others, Fire sales of safe assets, Bank of England Staff Working Paper, 2024. The fund with £100 is an example."
   },
   {
    "kind": "case",
@@ -779,7 +779,8 @@
      "title": "What a missing increase looks like",
      "body": [
       "By the summer of 2026 output per hour was {v:OPHGAP@2026-07|pct0a} below the old path. Had the path held, each hour of work would now produce {s:MISSED|pct0} more. Of course, the years before 2008 may have been too good to last, and then the true loss is smaller.",
-      "In November 2025 the official forecaster stopped expecting the old speed to come back, and settled on 1% a year. At 1.8% a year output per hour doubles in about forty years. At 1% it takes seventy. That is the difference between something that happens in a working life and something that happens in a whole one.",
+      "There is one hopeful sign. In the first nine months of 2026 output per hour was about 4% higher than in 2024, which is a little faster than the old pace (calculated). It is too soon to build on it. It rose by 3% in 2017 as well, and then slowed again. The hours are counted by a survey that has had trouble getting people to answer. A second measure, based on tax records, agrees that growth since the pandemic has been weak.",
+      "In November 2025 the official forecaster stopped expecting the old speed to come back, and settled on 1% a year. Its outlook of October 2026 has 0.7% in 2027, mostly because energy got dearer, and 1.1% by 2031. At 1.8% a year output per hour doubles in about forty years. At 1% it takes seventy. That is the difference between something that happens in a working life and something that happens in a whole one.",
       "So much of what Britain has argued about since, from tuition fees to waiting lists to who should pay for care, has been about how to share. Such arguments were always there. When there was a little more every year they could be settled by giving most of the increase to one side and some to the other. It is much harder to be generous out of a total that doesn't grow, and it would be a mistake to think that people have simply become less so."
      ]
     }
@@ -801,7 +802,7 @@
      "cite": "Pessoa and Van Reenen (2014), *The UK Productivity and Jobs Puzzle: Does the Answer Lie in Wage Flexibility?*, Economic Journal."
     }
    ],
-   "sources": "Everything here is from the Office for National Statistics. The old path is calculated: output per hour is carried forward from its 2007 average at the yearly rate between the averages of 2000 and 2007. A different choice of years gives a different line and a different gap. Pay is regular pay without bonuses, less the change in consumer prices. The split of growth into hours and output per hour is calculated here from GDP and output per hour, comparing the averages of 2000 and 2007. The official forecaster is the Office for Budget Responsibility; its forecast of 1% a year is from November 2025."
+   "sources": "Everything here is from the Office for National Statistics. The old path is calculated: output per hour is carried forward from its 2007 average at the yearly rate between the averages of 2000 and 2007. A different choice of years gives a different line and a different gap. Pay is regular pay without bonuses, less the change in consumer prices. The split of growth into hours and output per hour is calculated here from GDP and output per hour, comparing the averages of 2000 and 2007. The official forecaster is the Office for Budget Responsibility; its forecast of 1% a year is from November 2025, and the later one, with the comparison to tax records made by the Resolution Foundation, is from October 2026."
   },
   {
    "kind": "case",
@@ -1091,7 +1092,7 @@
      "title": "Counting in a shorter ruler",
      "body": [
       "But a good part of that rise was the pound itself. A car sold in Germany for the same number of euros brings in more pounds than it used to. The company earns more, and no more cars have been sold. If you measure a table with a ruler that has shrunk, the table gets longer.",
-      "Imports went from £{v:GDSM@2016-01|num1} billion to £{v:GDSM@2018-01|num1} billion for the same reason. The gap between the two is the better measure, and set against the size of the economy it was {v:GOODSY@2015-01|pct1a} in 2015 and {v:GOODSY@2018-01|pct1a} in 2018. The pound had fallen by a tenth or more, and the balance in goods had hardly moved."
+      "Imports went from £{v:GDSM@2016-01|num1} billion to £{v:GDSM@2018-01|num1} billion for the same reason. The gap between the two is the better measure, and set against the size of the economy it was {v:GOODSY@2015-01|pct1a} in 2015 and {v:GOODSY@2018-01|pct1a} in 2018. The pound had fallen by a tenth or more, and the balance in goods had hardly moved. Nor had the one in services, where Britain sells more than it buys: {v:SERVY@2015-01|pct1} of GDP in 2015 and {v:SERVY@2018-01|pct1} in 2018."
      ],
      "chart": {
       "title": "Trade in goods and services",
@@ -2721,8 +2722,8 @@
      "label": "public spending per Londoner, 2024-25 (calculated)"
     },
     {
-     "value": "£{v:SPENDHEAD_EM@2024-10|num1} thousand",
-     "label": "per person in the East Midlands, the lowest"
+     "value": "70p in the pound",
+     "label": "of what the other ten parts of the country drew out was borrowed (calculated)"
     }
    ],
    "sections": [
@@ -2777,6 +2778,7 @@
      "title": "Take out the deficit",
      "body": [
       "There is a second thing in the table that is easily missed. In 2024-25 the whole United Kingdom spent £{v:PAYS_UK@2024-10|num0a} billion more than it raised in tax. The government borrowed the rest. That borrowing has to be put somewhere, and it is shared among the regions.",
+      "Add up the table and it looks different. London and the South East together paid in £65 billion. The other ten parts of the country drew out £216 billion. The £152 billion between the two came from lenders and not from London. So of every pound that the rest drew out, about 30p came from the two regions that pay in and 70p was borrowed (calculated). The debt will have to be paid for one day, and London will probably pay more than its share of that as well.",
       "Per person it comes to £{v:TAXHEAD_UK@2024-10|num1} thousand of tax against £{v:SPENDHEAD_UK@2024-10|num1} thousand of spending. So a region can draw out more than £2,000 a head and be exactly average. When it is said that only two of the twelve parts of the country pay their way, some of that is about the regions, and some is about a country that wasn't paying its way as a whole. In 1999-2000 the country as a whole raised £{v:PAYS_UK@1999-10|num0} billion more than it spent. London's surplus that year was £{v:PAYS_LON@1999-10|num0} billion and the South East's £{v:PAYS_SE@1999-10|num0} billion."
      ],
      "quote": "A region can draw out more than £2,000 a head and be exactly average."
@@ -2841,7 +2843,7 @@
      "title": "The wrong quarrel",
      "body": [
       "Most of what goes from richer places to poorer ones is pensions, benefits and health care. It goes to people because of their age or need and not because of their address, as it would in any country with one state pension. Without it, life in many towns would be much harder. It also isn't designed to change what those towns can earn.",
-      "Researchers who have looked for what would change that point to poor transport in the big cities outside London, too few people trained in science and engineering, and research money that goes where research already is. Those are slow and expensive to put right, and some earlier attempts have disappointed.",
+      "Researchers who have looked for what would change that point to transport, skills and research, as the second lesson below describes. Those are slow and expensive to put right, and some earlier attempts have disappointed.",
       "London would gain as well. A country with several places that can pay in depends less on the fortunes of one, and in 2009-10, after the banking crisis, London's surplus vanished altogether. The question that both sides usually ask is who is paying for whom. The more useful one is why there are so few places that can."
      ]
     }
@@ -2863,7 +2865,7 @@
      "cite": "Faggio and Overman (2014), *The Effect of Public Sector Employment on Local Labour Markets*, Journal of Urban Economics."
     }
    ],
-   "sources": "Office for National Statistics, country and regional public sector finances, by financial year. Money per person is calculated here with its population estimates. Tax is counted where the person or firm that pays it is, and spending where the people are who benefit from it, which for things like defence means dividing by population. Oil and gas revenue is given to regions by where the fields lie. The comparison of borrowing with London's surplus is a sum and not a forecast. The national figures per person are calculated here in the same way."
+   "sources": "Office for National Statistics, country and regional public sector finances, by financial year. Money per person is calculated here with its population estimates. Tax is counted where the person or firm that pays it is, and spending where the people are who benefit from it, which for things like defence means dividing by population. Oil and gas revenue is given to regions by where the fields lie. The 70p is the national shortfall divided by the sum of what the ten other parts drew out; the amounts are rounded, so they don't add up exactly. The national figures per person are calculated here in the same way."
   },
   {
    "kind": "case",
