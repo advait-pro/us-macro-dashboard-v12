@@ -1119,7 +1119,7 @@
     {
      "title": "It is mostly cars",
      "body": [
-      "Sales of machinery slipped by {pch:MACHCHINA@2022-01..2025-01|pct0a} from 2022 to 2025. Electrical goods fell by {pch:ELECCHINA@2022-01..2025-01|pct0a}. Vehicles and their parts fell by {pch:VEHCHINA@2022-01..2025-01|pct0a}, and make up well over half of everything that was lost.",
+      "Sales of machinery slipped by {pch:MACHCHINA@2022-01..2025-01|pct0a} from 2022 to 2025. Electrical goods fell by {pch:ELECCHINA@2022-01..2025-01|pct0a}. Vehicles and their parts fell by {pch:VEHCHINA@2022-01..2025-01|pct0a}, and make up more than three-fifths of everything that was lost (calculated).",
       "What Chinese drivers wanted had changed. They wanted electric cars, with a good screen, at a lower price, and there were dozens of local firms glad to oblige. German firms had spent a century getting very good at the petrol engine. New cars worth €{v:CARSTOCHINA@2022-01|num1} billion went to China in 2022, and €{v:CARSTOCHINA@2025-01|num1} billion in 2025."
      ],
      "chart": {
@@ -1163,7 +1163,7 @@
      "title": "The fee",
      "body": [
       "To make cars in China, foreign firms had to do it in partnership with a Chinese one. Everybody knew what the partner was there to learn. The German firms looked at the size of the market and signed. For decades it paid them handsomely.",
-      "It would be neat to say they sold the rope. The evidence is less neat. Researchers find that the partners did pick up quality from the foreign firms, but that this was a modest part of how Chinese cars got better. Suppliers, engineers who changed jobs, public money and a very large home market did the rest. China might well have got there without them. It would have taken longer."
+      "It would be neat to say they sold the rope. The evidence is less neat. Researchers find that the partners did pick up quality from the foreign firms, but that this was a modest part of how Chinese cars got better. Suppliers, engineers who changed jobs, public money and a very large home market did the rest. China might well have got there without them, if perhaps more slowly."
      ],
      "quote": "If you sell somebody the machines, you should expect one day to meet what they make with them."
     },
@@ -1200,7 +1200,7 @@
    "tab": "de-banking",
    "kicker": "Germany · Banking",
    "title": "For eight years German banks were too kind to savers. Then rates rose and it was the other way round",
-   "dek": "Germans keep nearly two trillion euros in accounts they can empty at any time. For eight years banks lost a little on that money even though they paid nothing on it. When interest rates jumped in 2022 they went on paying almost nothing, and it became one of the best businesses in the country. The savers had barely moved.",
+   "dek": "Germans keep nearly two trillion euros in accounts they can empty at any time. For eight years banks lost a little on that money even though they paid nothing on it. When interest rates jumped in 2022 they went on paying almost nothing, and it became one of the best businesses in the country. Most of the money had stayed where it was.",
    "from": "2008-01",
    "to": "2026-10",
    "stats": [
@@ -1347,7 +1347,7 @@
      "title": "The case for the banks",
      "body": [
       "The banks have a fair answer. They had made ten-year home loans at one per cent, and were stuck with them when rates rose. A bank that had paid savers the full rate at once would have lost money on every old mortgage. Germany also has {v:BANKCOUNT@2025-01|num0} banks, most of them small, owned by towns or by their own members, and their profits go into reserves and not to a man with a yacht. Many years were thin: in 2019 all of them together made €{v:BANKPROFIT@2019-01|num0} billion.",
-      "And a customer can always leave. That is true, and in a way it is the whole point. When a price stays put while everything round it moves, somebody is gaining, and it may be you or may be them. In the eight years it was the savers, and they complained. When it was the banks, hardly anybody rang."
+      "And a customer can always leave. That is true, and in a way it is the whole point. When a price stays put while everything round it moves, somebody is gaining, and it may be you or may be them. In the eight years it was the savers, and they complained. When it was the banks, most of them never rang."
      ]
     }
    ],
@@ -1409,7 +1409,7 @@
      "title": "The first answer: more coal",
      "body": [
       "For two years the pessimists were right. Nuclear output fell by {d:NUCLEAR@2010-01..2013-01|num0a} terawatt-hours between 2010 and 2013. Coal rose from {v:COAL@2010-01|num0} to {v:COAL@2013-01|num0}. Wind and sun were growing quickly but they had started from very little.",
-      "Coal was cheap in those years and so was the permit to burn it. A country that had just closed clean power stations out of fear was making up part of the gap with brown coal, the dirtiest fuel there is. This didn't escape the neighbours."
+      "Coal was cheap in those years and so was the permit to burn it. A country that had just closed power stations that give off almost no carbon was making up part of the gap with brown coal, the dirtiest fuel there is. This didn't escape the neighbours."
      ],
      "chart": {
       "title": "Three ways to make electricity",
@@ -1496,7 +1496,7 @@
     {
      "title": "The question the chart can not answer",
      "body": [
-      "Coal fell although the reactors closed. That is a fact. It doesn't mean that closing them cost nothing. With the reactors still running, all that new wind and sun would have pushed out coal instead, and coal might have been nearly gone by now.",
+      "Coal fell although the reactors closed. That is a fact. It doesn't mean that closing them cost nothing. The reactors made {v:NUCLEAR@2010-01|num0} terawatt-hours in 2010, and in 2025 coal made {v:COAL@2025-01|num0}. Had they gone on running, the new wind and sun could have pushed out coal instead, and on paper there was enough to push out all of it (calculated). In practice some coal would have been kept for dark, still days.",
       "To know what a decision did you have to compare what happened with what would have happened, and nobody has a chart of that. People have worked it out as well as they can. One careful study of the first years found that coal and imports filled most of the gap, and that the largest cost was dirtier air and the deaths that come from it, spread thinly over a great many people who never knew."
      ],
      "quote": "A thing can go well and still have gone worse than it might."
@@ -1526,7 +1526,7 @@
      "cite": "Cludius, Hermann, Matthes and Graichen (2014), *The Merit Order Effect of Wind and Photovoltaic Electricity Generation in Germany 2008–2016: Estimation and Distributional Implications*, Energy Economics."
     }
    ],
-   "sources": "Electricity by source is from Eurostat, by calendar year, and counts what the power stations made before their own use. Coal is brown and hard coal together, and wind and sun are added up here. Small amounts from oil, water, waste and plants are not drawn. The dates are from the record of parliament and the plant operators."
+   "sources": "Electricity by source is from Eurostat, by calendar year, and counts what the power stations made before their own use. Coal is brown and hard coal together, and wind and sun are added up here. The sum in section 4 sets the reactors' output of 2010 against the coal power of 2025; it supposes that the reactors would have been kept in repair and that everything else had happened as it did. Small amounts from oil, water, waste and plants are not drawn. The dates are from the record of parliament and the plant operators."
   },
   {
    "kind": "case",
@@ -1654,7 +1654,7 @@
      "title": "The number that moved more",
      "body": [
       "There is something else, and it gets less attention. In 2000 about {v:WORKRATE@2000-01|pct0} of people between 20 and 64 had a job. In 2025 it was {v:WORKRATE@2025-01|pct0}. Many of them were women and people in their early sixties, who a generation before would not have been counted in or would have been sent home with a clock.",
-      "So Germany got older and at the same time had more people at work: {v:ALLJOBS@2000-01|num1} million in early 2000 and {v:ALLJOBS@2026-07|num1} million in the summer of 2026. For a pension system that is what counts. It isn't paid for by the young. It is paid for by whoever is working."
+      "So Germany got older and at the same time had more people at work: {v:ALLJOBS@2000-01|num1} million in early 2000 and {v:ALLJOBS@2026-07|num1} million in the summer of 2026. For a pension system that is what counts."
      ],
      "quote": "Pensions are not paid by the young. They are paid by whoever is at work.",
      "chart": {
@@ -1725,8 +1725,8 @@
    "id": "east-catching-up",
    "tab": "de-states",
    "kicker": "Germany · States",
-   "title": "Eastern Germany has been catching up with the west. Nearly all of it came from having fewer people",
-   "dek": "In 2000, ten years after reunification, output per person in the east of Germany was about three-fifths of what it was in the west. Now it is over seven-tenths. That is real progress, and it is usually put down to investment. Look at the two halves of the fraction one at a time and something else appears.",
+   "title": "Eastern Germany lost a ninth of its people and hardly any jobs. That is how it caught up",
+   "dek": "In 2000, ten years after reunification, output per person in the east of Germany was about three-fifths of what it was in the west. Now it is over seven-tenths. You can put that down to people leaving, or to each worker making more. The figures are the same, and both sums are right.",
    "from": "2000-01",
    "to": "2024-12",
    "stats": [
@@ -1739,12 +1739,12 @@
      "label": "growth of the whole economy in the east and in the west over those years"
     },
     {
-     "value": "{pch:POPEAST@2000-01..2024-01|pct0a}",
-     "label": "fall in the number of people in the east"
+     "value": "−{pch:POPEAST@2000-01..2024-01|pct0a} and −1%",
+     "label": "people and jobs in the east, change from 2000 to 2024"
     },
     {
-     "value": "{max:JOBLESSEAST@2000-01..2025-01|pct1} to {v:JOBLESSEAST@2025-01|pct1}",
-     "label": "unemployment in the east, from its worst year to 2025"
+     "value": "70% to 83%",
+     "label": "output per worker in the east as a share of the west, 2000 and 2024 (calculated)"
     }
    ],
    "sections": [
@@ -1793,10 +1793,10 @@
      }
     },
     {
-     "title": "The fraction",
+     "title": "The fraction, read from below",
      "body": [
       "Output per person is one number divided by another. The top is everything the east makes. The bottom is everyone who lives there. When the result goes up, it is natural to look at the top.",
-      "The top has done nothing special. From 2000 to 2024 the whole economy of the east grew by {d:GDPEAST@2000-01..2024-01|num0}%, in the euros of the day. The west grew by {d:GDPWEST@2000-01..2024-01|num0}%. That is almost the same. But the east lost {pch:POPEAST@2000-01..2024-01|pct0a} of its people while the west gained {pch:POPWEST@2000-01..2024-01|pct0a}. Nearly all of the catching up was done by the bottom."
+      "The top seems to have done nothing special. From 2000 to 2024 the whole economy of the east grew by {d:GDPEAST@2000-01..2024-01|num0}%, in the euros of the day. The west grew by {d:GDPWEST@2000-01..2024-01|num0}%. That is almost the same. But the east lost {pch:POPEAST@2000-01..2024-01|pct0a} of its people while the west gained {pch:POPWEST@2000-01..2024-01|pct0a}. On this reading nearly all of the catching up was done by people leaving."
      ],
      "quote": "A cake that grows at the same speed as next door's gives bigger slices when people leave the table.",
      "chart": {
@@ -1843,10 +1843,57 @@
      }
     },
     {
-     "title": "Who left",
+     "title": "The same fraction, read from above",
      "body": [
-      "The people who went were mostly young, and more of them were women. It was a sensible thing to do. The jobs were in Stuttgart and Munich. Each move made somebody better off, and the average in the east looked better for it as well.",
-      "What it doesn't show is the village they left, with a school that closed and a doctor who retired. In 2025 {v:PEOPLEEAST@2025-01|num1} million people lived in the eastern states without Berlin, against {v:PEOPLEEAST@2000-01|num1} million in 2000. The leaving stopped some time ago. Since about 2012 more people have moved in than out. But the children who would have been born there grew up somewhere else."
+      "There is something wrong with that, or at least unfinished. When people go they take their work with them, and a place with fewer people should make less. The east didn't.",
+      "The reason is in the jobs. About 6.0 million people worked in the eastern states in 2000, and about 6.0 million in 2024. The west went from 32.3 million to 37.8 million. So the west needed five and a half million more workers to get the same growth. Output for each worker went up by 106% in the east and by 72% in the west (calculated).",
+      "Seen this way, all of the catching up came from what each worker makes. In 2000 that was 70% of the western level, and in 2024 it was 83%. Divide by hours and the east began lower and gained more, since people there used to work longer for it."
+     ],
+     "chart": {
+      "kind": "bars",
+      "title": "The east as a share of the west, measured three ways, %",
+      "from": "2000-01",
+      "to": "2023-12",
+      "cats": [
+       "Per person",
+       "Per worker",
+       "Per hour"
+      ],
+      "series": [
+       {
+        "name": "2000",
+        "color": "var(--color-cool)",
+        "fmt": "pct0",
+        "values": [
+         60.5,
+         69.8,
+         63.6
+        ]
+       },
+       {
+        "name": "2023",
+        "color": "var(--color-accent)",
+        "fmt": "pct0",
+        "values": [
+         71.2,
+         83.1,
+         80.9
+        ]
+       }
+      ],
+      "src": "Eurostat regional accounts, east without Berlin (calculated)",
+      "caption": "All three have risen. The gap in what a worker makes is now much smaller than the gap per person, because the east has fewer jobs for every hundred people.",
+      "link": [
+       "#de-states?s=eastwest",
+       "Germany states: east and west"
+      ]
+     }
+    },
+    {
+     "title": "How both can be true",
+     "body": [
+      "The people who went were mostly young, and more of them were women. The jobs were in Stuttgart and Munich. Those who stayed had been short of work, and in time there was work for nearly all of them. That is why {v:PEOPLEEAST@2025-01|num1} million people can fill as many jobs as {v:PEOPLEEAST@2000-01|num1} million did, and why unemployment fell so far.",
+      "Some of the rise is less than it looks. The figures are in euros of the day, so when a teacher in Leipzig gets the pay of a teacher in Cologne, output per worker goes up although the lesson is the same. And no average shows the village with a school that closed and a doctor who retired. Since about 2012 more people have moved in than out, but the children who would have been born there grew up somewhere else."
      ],
      "chart": {
       "title": "The number that everyone quotes",
@@ -1866,7 +1913,7 @@
         "label": "More arrive than leave"
        }
       ],
-      "caption": "It climbs quickly until about 2010, while people were leaving, and slowly since they stopped. The slowing down is usually called a disappointment. It is partly good news.",
+      "caption": "It climbs quickly until about 2010, while people were leaving and the jobless were finding work, and slowly since.",
       "link": [
        "#de-states?s=eastwest",
        "Germany states: east and west"
@@ -1876,8 +1923,9 @@
     {
      "title": "Will it close?",
      "body": [
-      "The case for hope is that new factories for chips and batteries have gone to Saxony and Brandenburg, land is cheap, and Leipzig and Dresden are places that people now move to. The case for patience is that few big companies have their head office in the east, so the best paid work is done elsewhere. A region of small towns and branch plants may simply settle at a lower level, as parts of the west have.",
-      "It is also fair to ask whether the average of the west is the right thing to measure by. It contains Hamburg and Munich. Much of the countryside in the west would fall short of it too. When a gap closes, look at how. A fraction can rise because there is more to share or because there are fewer to share it, and the people in the two stories have led quite different lives."
+      "The case for hope is that new factories for chips and batteries have gone to Saxony and Brandenburg, land is cheap, and Leipzig and Dresden are places that people now move to. The case for patience is that few big companies have their head office in the east, so the best paid work is done elsewhere. There is also a new limit. In 2024 there were about 48 jobs for every 100 people in the east, against 56 in the west, partly because the east is older. With unemployment at {v:JOBLESSEAST@2025-01|pct1} there are few left to call on.",
+      "It is also fair to ask whether the average of the west is the right thing to measure by. It contains Hamburg and Munich, and much of the western countryside would fall short of it too.",
+      "A critic can say that the east caught up by emptying out, and a friend that it caught up by getting better at its work. They are using the same numbers and dividing by different ones. When two people disagree about an average, it helps to ask first what each of them put underneath."
      ]
     }
    ],
@@ -1898,7 +1946,7 @@
      "cite": "Heise and Porzio (2022), *Labor Misallocation across Firms and Regions*, NBER Working Paper 30298."
     }
    ],
-   "sources": "Everything in figures is from Eurostat's regional accounts and labour force survey. East means the five eastern states without Berlin, and west the ten western ones; the totals, shares and lines set to 100 are calculated here. GDP is in the euros of each year and not corrected for prices, which are lower in the east. The census of 2011 corrected the population downwards in both parts, by about 2%, which accounts for some of the step in that year. Income by region begins in 2012."
+   "sources": "Everything in figures is from Eurostat's regional accounts and labour force survey. East means the five eastern states without Berlin, and west the ten western ones; the totals, shares and lines set to 100 are calculated here. Jobs are counted where the work is done, so people who live in the east and travel to Berlin or the west are not in the eastern figure. Output per worker is GDP divided by all people in work, and per hour by the hours they worked, which are published up to 2023. GDP is in the euros of each year and not corrected for prices, which are lower in the east. The census of 2011 corrected the population downwards in both parts, by about 2%, which accounts for some of the step in that year. Income by region begins in 2012."
   }
  ]
 }
