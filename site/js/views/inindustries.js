@@ -1,5 +1,6 @@
 // India, Industry overview: every sector side by side, then a closer read of banking and of energy.
 // Data: in.json (output and weight of each sector, who produces it), in_banks.json, in_profit.json and in_energy.json.
+import { inPower, inPowerSub } from './powerread.js';
 import { h } from '../charts.js';
 import { load, S, T, yoy, at, last, fmt } from '../data.js';
 import { viewHead, section, table, note, failed } from '../ui.js';
@@ -57,6 +58,7 @@ function energy([E, u]) {
 const DEEP = [
   { id: 'banking', name: 'Banking', view: 'in-banking', scene: 'banks', seed: 108, head: ['Indian banks, ', 'in one read'], files: ['in.json', 'in_banks.json', 'in_profit.json'], about: 'Banks, profit, who borrows, non-bank lenders, mutual funds, household wealth and every state', sub: ([u]) => `Banks in India have ${rupee(last(S(u, 'BKLOAN'))[1])} of loans outstanding.`, write: banking },
   { id: 'energy', name: 'Energy', view: 'in-energyflows', scene: 'power', seed: 109, head: ['Indian energy, ', 'in one read'], files: ['in_energy.json', 'in.json'], about: 'Where India\'s energy comes from, what makes its power and who uses it', sub: ([E]) => { const D = fyPts(E.indicators.depend.Overall); return `India buys ${P0(last(D)[1])} of its energy from abroad, after exports.`; }, write: energy },
+  { id: 'power', name: 'Power and utilities', view: 'in-power', scene: 'windsolar', seed: 110, head: ['Indian electricity, ', 'in one read'], files: ['in_power.json'], about: 'How power is made, every large station, need and supply, coal stocks, the grid and every state', sub: inPowerSub, write: inPower },
 ];
 const SHORT = { AGR: 'Farming', MIN: 'Mining', MFG: 'Manufacturing', UTL: 'Power, gas, water', CON: 'Construction', TRD: 'Trade and transport', FIN: 'Finance and property', PUB: 'Government, other' }; // chart labels
 // the survey of work counts by the 21 standard industries: the same eight sectors, as the national accounts group them

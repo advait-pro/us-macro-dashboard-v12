@@ -92,7 +92,7 @@ R = [
     ('The Bank of England\'s decision', 'UK', 'Rates and credit; Economy: Bank of England', 'Bank of England', LON, '12:00', ('mpc',), 'uk,worldrates'),
     ('Mortgages, lending, deposits and money', 'UK', 'Banking; Liquidity', 'Bank of England, Money and Credit', LON, '09:30', ('monthend',), 'uk'),
     ('Gilt yields', 'UK', 'Rates and credit', 'Bank of England', LON, '12:30', ('work',), 'uk'),
-    ('Energy, fuel use, vehicles, benefits and tax statistics', 'UK', 'Energy flows; Oil and gas; Economy: Autos, Health', 'UK government departments', LON, '09:30', ('week', THU), 'uk'),
+    ('Energy, fuel use, vehicles, benefits and tax statistics', 'UK', 'Energy flows; Oil and gas; Power and utilities; Economy: Autos, Health', 'UK government departments', LON, '09:30', ('week', THU), 'uk'),
     # Germany
     ('First estimate of inflation', 'Germany', 'Economy: Inflation', 'Eurostat', BER, '11:00', ('eu', r'^Flash estimate inflation'), 'germany'),
     ('Inflation, all items', 'Germany', 'Economy: Inflation', 'Eurostat', BER, '11:00', ('eu', r'^Inflation \(HICP\)'), 'germany'),
@@ -108,6 +108,7 @@ R = [
     ('House prices', 'Germany', 'Economy: Housing', 'Eurostat', BER, '11:00', ('eu', r'^House price index'), 'germany'),
     ('Business and consumer confidence', 'Germany', 'Economy: Business, Consumer', 'European Commission', BER, '11:00', ('eu', r'^Economic Sentiment Indicator'), 'germany'),
     ('Government debt and deficit', 'Germany', 'Public finances and debt; Economy: Growth', 'Eurostat', BER, '11:00', ('eu', r'^Government (debt|deficit)'), 'germany'),
+    ('Electricity, gas, oil and energy balances', 'Germany', 'Power and utilities; Oil and gas; Energy flows', 'Eurostat', BER, None, ('free', 'monthly to yearly, without a published hour; the site looks every evening'), 'germany'),
     ('State budgets, population, income and jobs by state', 'Germany', 'Demographics; States', 'Eurostat, the Bundesbank and the Federal Statistical Office', BER, None, ('free', 'quarterly or once a year, without a published hour; the site looks every evening'), 'germany'),
     ('Federal budget results and the debt brake', 'Germany', 'Public finances and debt: Budgeted vs actual, Debt brake', 'Federal Court of Audit and the Bundestag', BER, None, ('free', 'once a year: the budget in November or December, the audited result in December; added by hand from the documents'), 'germany'),
     # India
@@ -122,6 +123,7 @@ R = [
     ('The Reserve Bank\'s decision', 'India', 'Rates and credit', 'Reserve Bank of India', IND, None, ('free', 'at 10:00 in India on decision days, about six a year; the site looks every evening'), 'india:policy'),
     ('Government bond auctions', 'India', 'Rates and credit', 'Reserve Bank of India', IND, '16:00', ('week', FRI), 'india:auctions'),
     ('Vehicles, state accounts, bank tables and surveys', 'India', 'Economy: Autos; States; Banking', 'Ministries, the Reserve Bank and the audit office', IND, None, ('free', 'monthly to yearly, without a published hour; the site looks every one to thirty days'), 'india'),
+    ('Power station output, need and supply, coal stocks and capacity', 'India', 'Power and utilities', 'Central Electricity Authority and Grid India, through the India Data Portal', IND, None, ('free', 'daily and monthly reports, passed on in batches a few weeks later; the site looks every day'), 'india'),
     ('Farm, power, travel and firm statistics', 'India', 'Economy: Farms, Energy, Travel, Business', 'data.gov.in', IND, None, ('free', 'monthly or later, without a published hour; the site looks every day'), ''),
     # Japan
     ('Consumer prices', 'Japan', 'Economy: Inflation', 'Statistics Bureau of Japan', TOK, None, ('free', 'at 8:30 in Tokyo on a Friday around the 20th of the month; the site looks every evening'), 'japan'),

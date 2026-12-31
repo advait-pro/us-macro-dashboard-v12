@@ -1,5 +1,5 @@
-// United Kingdom, Industry overview: every industry side by side, then a closer read of banking and of oil and gas.
-// Data: uk.json (output and weight of each industry, employees), uk_banking.json and uk_oilgas.json.
+// United Kingdom, Industry overview: every industry side by side, then a closer read of banking, oil and gas, and power.
+// Data: uk.json (output and weight of each industry, employees), uk_banking.json, uk_oilgas.json and uk_power.json.
 import { h } from '../charts.js';
 import { load, S, T, yoy, rolling, combine, at, last, fmt } from '../data.js';
 import { viewHead, section, table, note, failed } from '../ui.js';
@@ -8,6 +8,7 @@ import { page, write } from './groups.js';
 import { pct, gbn } from './ukeconomy.js';
 import { sg } from './regions.js';
 import { C } from './common.js';
+import { ukPower, ukPowerSub } from './powerread.js';
 
 const Y = 365 * 864e5, P0 = pct(0), P1 = pct(1), P2 = pct(2);
 const line = (name, points, color = C.s1, more = {}) => ({ name, color, points, ...more });
@@ -18,7 +19,7 @@ const move = (v, d = 1) => (Math.abs(v) < 0.5 * 10 ** -d ? 'unchanged' : `${v > 
 const onYear = (p) => { const a = last(p), b = at(p, a[0] - Y + 5 * 864e5); return (a[1] / b[1] - 1) * 100; };
 const sum = (...p) => p.slice(1).reduce((a, b) => combine(a, [b], (x, y) => x + y, 3), p[0]), minus = (a, b) => combine(a, [b], (x, y) => x - y, 3), share = (a, b) => combine(a, [b], (x, y) => (x / y) * 100, 3);
 const link = (sub, name, view) => [`#${view}?s=${sub}`, name];
-const HREF = { K: 'banking', B: 'oilgas' };
+const HREF = { K: 'banking', B: 'oilgas', D: 'power' };
 
 function banking(D, u) {
   const s = (k, m = 1) => S(D, k, m), B = (k) => s(k, 1e-3), mort = B('LMORT'), people = sum(mort, B('LCARD'), B('LOTHER')), biz = B('LBIZ'), gm = onYear(people), gb = onYear(biz);
@@ -60,6 +61,7 @@ function oilgas(D) {
 const DEEP = [
   { id: 'banking', name: 'Banking', view: 'uk-banking', scene: 'banks', seed: 105, head: ['UK banks, ', 'in one read'], file: 'uk_banking.json', about: 'Loans, deposits, what banks charge and pay, bad debts, profit and household wealth', sub: (D) => { const p = last(S(D, 'YPRE', 1e-3)); return `Banks in the UK made ${gbn(p[1], 1)} before tax in ${new Date(p[0]).getUTCFullYear()}.`; }, write: banking },
   { id: 'oilgas', name: 'Oil and gas', view: 'uk-oilgas', scene: 'lighthouse', seed: 106, head: ['UK oil and gas, ', 'in one read'], file: 'uk_oilgas.json', about: 'North Sea output, trade, refining, fuel, and who uses the gas', sub: (D) => `The North Sea gave up ${last(rolling(S(D, 'CRUDE', 1e-3), 12))[1].toFixed(0)} million tonnes of oil in the last 12 months.`, write: oilgas },
+  { id: 'power', name: 'Power and utilities', view: 'uk-power', scene: 'power', seed: 108, head: ['UK electricity, ', 'in one read'], file: 'uk_power.json', about: 'How power is made, every large station on a map, what is planned, trade, use and prices', sub: ukPowerSub, write: ukPower },
 ];
 
 // one row for each industry: its weight in the economy, its real growth and its employees
