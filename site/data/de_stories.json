@@ -2028,7 +2028,7 @@
      "title": "June goes to the card",
      "body": [
       "Now ask six months earlier. The forecast for the next year that comes out in June has been off by {s:FCJUNMISS|num1} points on average, and the card by {s:FCJUNFLAT|num1}. The experts were closer in only {s:FCJUNWON|num0} years of {s:FCJUNALL|num0}.",
-      "Perhaps one and a half was a lucky pick. Try others. A card that says one per cent every year misses by {s:FCJUNFLAT1|num1} points, and a card that says two misses by {s:FCJUNFLAT2|num1}. Perhaps the crises spoiled it. Leave out 2009, 2010, 2020 and 2021, and the June forecast misses by {s:FCJUNCALM|num1} against {s:FCJUNCALMFLAT|num1} for the card. The card wins by more in the quiet years."
+      "Perhaps one and a half was a lucky pick. Try others. A card that says one per cent every year misses by {s:FCJUNFLAT1|num1} points, and a card that says two misses by {s:FCJUNFLAT2|num1}. Perhaps the crises spoiled it. Leave out 2009, 2010, 2020 and 2021, and the June forecast misses by {s:FCJUNCALM|num1} against {s:FCJUNCALMFLAT|num1} for the card. The card wins by more in the quiet years. The margin is small, and over {s:FCJUNALL|num0} years it could be luck. But an expert forecast ought to win clearly, and in June it doesn't."
      ],
      "chart": {
       "title": "What June said, and what happened",

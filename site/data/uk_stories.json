@@ -3295,7 +3295,7 @@
    "tab": "uk-demographics",
    "kicker": "UK · Demographics",
    "title": "Lives in Britain had been getting longer every year. Around 2011 that nearly stopped",
-   "dek": "For most of a century each generation of babies could expect to live longer than the last. In the North East of England a boy born in 2021 to 2023 can expect {v:LIFEM_NE@2022-07|num1} years. One born eleven years earlier could expect {v:LIFEM_NE@2011-07|num1}. Nothing visibly happened to cause it. A slow improvement had ended, and an improvement that ends is one of the hardest losses to notice.",
+   "dek": "For most of a century each generation of babies could expect to live longer than the last. In the North East of England a boy born in 2021 to 2023 can expect {v:LIFEM_NE@2022-07|num1} years. One born eleven years earlier could expect {v:LIFEM_NE@2011-07|num1}. The pandemic is part of the reason, but the gains had nearly stopped well before it, and nothing visible had happened to cause that. A slow improvement had ended, and an improvement that ends is one of the hardest losses to notice.",
    "from": "2002-01",
    "to": "2022-12",
    "stats": [
@@ -3470,7 +3470,7 @@
      "title": "The loss that leaves no mark",
      "body": [
       "Pension funds and the Treasury had to do their sums again, since pensions paid for fewer years cost less. In 2023 the government put off a decision on raising the state pension age to 68, and one reason it gave was that lives were no longer getting longer as expected.",
-      "The newest figures for the whole country, for 2022 to 2024, show women back at their level of before the pandemic and men slightly below it. That is a recovery to a line that was already almost flat.",
+      "The newest figures for the whole country, for 2023 to 2025, are the highest ever: 83.3 years for women and 79.4 for men. That sounds like the old story again. It isn't. In the six years since 2017 to 2019 women have gained 13 weeks and men three. At the pace of the start of the century, men would have gained about two years.",
       "A disaster has a date, and people ask who was responsible. An improvement that fails to arrive has neither. No family can know that it lost the two years that the old trend had promised. They exist only as the distance between a line that was drawn and a line that might have been, and somebody has to go to the trouble of drawing the second one."
      ],
      "quote": "An improvement that ends is one of the hardest losses to notice."
@@ -3493,7 +3493,7 @@
      "cite": "Broadbent, Walsh, Katikireddi, Gallagher, Dundas and McCartney (2024), *Is Austerity Responsible for the Stalled Mortality Trends Across Many High-Income Countries? A Systematic Review*, International Journal of Social Determinants of Health and Health Services."
     }
    ],
-   "sources": "Life expectancy at birth: Office for National Statistics, averages of three years, drawn at the middle one. This table covers Great Britain by region and ends in 2021 to 2023. The remarks about 2022 to 2024 are from its newer bulletin for the whole country. London's lead is calculated here. The gap between the poorest and the richest areas of England is the Office for National Statistics' figure for men in 2022 to 2024. What the old pace would have given is calculated here from the nine years to 2010 to 2012."
+   "sources": "Life expectancy at birth: Office for National Statistics, averages of three years, drawn at the middle one. This table covers Great Britain by region and ends in 2021 to 2023. The figures for 2023 to 2025 are from its bulletin for the whole country of 10 December 2026. London's lead is calculated here. The gap between the poorest and the richest areas of England is the Office for National Statistics' figure for men in 2022 to 2024. What the old pace would have given is calculated here from the nine years to 2010 to 2012."
   },
   {
    "kind": "case",
@@ -3960,7 +3960,7 @@
      "title": "The third fall: a tax",
      "body": [
       "In April 2013 the government put a tax on the carbon in fuel burned to make electricity, on top of the price of the European permits. It rose for two years. European rules on dirty air were closing the oldest stations at the same time.",
-      "The arithmetic of a power station is unkind. It runs when it can sell for more than its fuel costs. Once the tax had made gas the cheaper of the two, coal stations went from running nearly always to running on cold evenings, and then hardly at all. Coal use fell by {pch:COALUSED@2012-01..2020-01|pct0a} in eight years. In 2012 it had seemed that nothing could shift it."
+      "The arithmetic of a power station is unkind. It runs when it can sell for more than its fuel costs. The tax pushed coal's cost up. Then gas itself got cheaper: what the power companies paid for it fell by 45% from 2013 to 2016. Once gas was the cheaper of the two, coal stations went from running nearly always to running on cold evenings, and then hardly at all. Coal use fell by {pch:COALUSED@2012-01..2020-01|pct0a} in eight years. In 2012 it had seemed that nothing could shift it."
      ],
      "quote": "A fuel can last for a century on habit and be gone in a few years on price.",
      "chart": {
@@ -4036,7 +4036,7 @@
      "cite": "Clark and Jacks (2007), *Coal and the Industrial Revolution, 1700–1869*, European Review of Economic History."
     }
    ],
-   "sources": "Everything in figures is from the Department for Energy Security and Net Zero, Digest of UK Energy Statistics, turned into terawatt-hours. Coal includes coke and other fuels made from it, for homes and industry as well as power stations. Coal's share is calculated here. The dates of the first and last stations, the strike and the tax are from the public record."
+   "sources": "Everything in figures is from the Department for Energy Security and Net Zero, Digest of UK Energy Statistics, turned into terawatt-hours. Coal includes coke and other fuels made from it, for homes and industry as well as power stations. Coal's share is calculated here. What power companies paid for gas, 2.30p a kilowatt-hour in 2013 and 1.28p in 2016, is from the department's table 3.2.1. The dates of the first and last stations, the strike and the tax are from the public record."
   }
  ]
 }

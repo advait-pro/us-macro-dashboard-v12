@@ -422,7 +422,8 @@
      "title": "The count",
      "body": [
       "In 2015 the Reserve Bank, then under Raghuram Rajan, sent its inspectors through the banks' large loans and told them which to call bad. The share went from {v:NPA@2015-03-31|pct1} in March 2015 to {v:NPA@2016-03-31|pct1} a year later and {v:NPA@2018-03-31|pct1} in March 2018. At the government's banks it reached {v:NPAPUB@2018-03-31|pct1}, about one rupee in seven, and at private ones {v:NPAPRIV@2018-03-31|pct1}.",
-      "Critics said that counting so strictly made things worse, because frightened banks stopped lending to anybody. There is something in it. Supporters said that the loans were just as bad before they were counted. That is true as well, and it is why the figure for 2014 should be read as a measure of what was being said and not of what was there."
+      "Critics said that counting so strictly made things worse, because frightened banks stopped lending to anybody. There is something in it. Supporters said that the loans were just as bad before they were counted. That is true as well, and it is why the figure for 2014 should be read as a measure of what was being said and not of what was there.",
+      "There is a way to test it. The Reserve Bank also published a wider figure, which adds the loans that had been given more time. In March 2015, when banks admitted to less than 5%, the wider figure was already 11.1%. From then to September 2017 the admitted bad loans rose by 5.6 points and the wider figure by 1.1. So about four-fifths of the rise was old trouble under its proper name (calculated)."
      ],
      "chart": {
       "title": "Bad loans come out of hiding",
@@ -501,7 +502,7 @@
      "body": [
       "It is natural to suppose that the borrowers paid in the end. Some did. But in the five years to March 2025 the government's banks wrote off ₹{s:OFF5|num1} trillion and recovered ₹{s:BACK5|num1} trillion of loans written off. A loan that is written off is still owed, but it leaves the count.",
       "There is a quieter reason. The figure is a share, and a share falls when the total grows. Between March 2018 and March 2025 bank loans went from ₹{v:BKLOANY@2018-03-31|num0} trillion to ₹{v:BKLOANY@2025-03-31|num0} trillion. If not one rupee of bad loans had been repaid or written off, and no new ones had been made, their share would still have dropped from {v:NPA@2018-03-31|pct1} to about 5.3%. Roughly two-thirds of the improvement would have come from lending more.",
-      "The banks are sound now by most measures, earning {v:ROA@2025-03-31|pct1} on their assets. But new loans are always good, because they haven't had time to be anything else. The figure looked best, last time, just after a long run of fast lending. In the year to March 2026 loans grew by {v:BKLOANY:yoy@2026-03-31|pct0}. That proves nothing. It is only the point in the story at which nobody asked before."
+      "The banks are sound now by most measures, earning {v:ROA@2025-03-31|pct1} on their assets. But new loans are always good, because they haven't had time to be anything else. The figure looked best, last time, just after a long run of fast lending. By March 2026 the share was down to 1.8%, the lowest in decades, and in the year to that month loans grew by {v:BKLOANY:yoy@2026-03-31|pct0}. That proves nothing. It is only the point in the story at which nobody asked before."
      ],
      "quote": "New loans are always good, because they haven't had time to be anything else."
     }
@@ -523,7 +524,7 @@
      "cite": "Caballero, Hoshi and Kashyap (2008), *Zombie Lending and Depressed Restructuring in Japan*, American Economic Review."
     }
    ],
-   "sources": "Bad loans, profits and lending: Reserve Bank of India, at the end of March each year. Bad loans are what the Reserve Bank calls gross non-performing assets. The new capital for government-owned banks, ₹3.19 trillion in the five years to March 2019, is from the Finance Ministry; loans written off and recovered are from its answers to parliament, added up here. One trillion rupees is one lakh crore. The share that would have remained if nothing had been repaid is calculated here: the bad loans of March 2018 divided by the total loans of March 2025. It is approximate, because the two tables cover slightly different loans and a merger added a large home lender's loans in 2023-24."
+   "sources": "Bad loans, profits and lending: Reserve Bank of India, at the end of March each year. Bad loans are what the Reserve Bank calls gross non-performing assets. The new capital for government-owned banks, ₹3.19 trillion in the five years to March 2019, is from the Finance Ministry; loans written off and recovered are from its answers to parliament, added up here. The wider figure is what the Reserve Bank calls stressed advances: 11.1% in March 2015 and 12.2% in September 2017, against bad loans of 4.6% and 10.2% in the same reports (Financial Stability Reports of June 2015 and December 2017; their count of bad loans differs a little from the table used elsewhere here). Loans written off in between are in neither figure. The share for March 2026 is from the report of June 2026. One trillion rupees is one lakh crore. The share that would have remained if nothing had been repaid is calculated here: the bad loans of March 2018 divided by the total loans of March 2025. It is approximate, because the two tables cover slightly different loans and a merger added a large home lender's loans in 2023-24."
   },
   {
    "kind": "case",
