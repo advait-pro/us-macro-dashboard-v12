@@ -11,7 +11,7 @@ A regular read of the published stories, six at a time, oldest read first. Stori
 | 2026-12-30 21:50 | de | factories-less-worth-more | Passed. Sums redone |
 | 2026-12-30 21:50 | de | debt-brake-2009 | Fixed: a remark on the words for debt and guilt removed (inexact, and a generalisation about Germans); the states' new room to borrow since March 2025 added |
 
-Not yet read: eight UK, all Indian, nine US stories outside the rewrite list (the German ones are done, see 2026-12-31 08:14).
+Not yet read: two UK (life-stopped-growing, coal-last-day-2024), all Indian, nine US stories outside the rewrite list (the German ones are done, see 2026-12-31 08:14).
 
 ## Queue: outside facts in the US rewrites not yet checked on the original page (added 2026-12-30)
 
@@ -76,3 +76,16 @@ Also not reachable: cbo.gov, nhc.noaa.gov, pfd.alaska.gov, cftc.gov, frbsf.org, 
 | births-and-deaths | Fixed. The quote repeated the two sentences before it |
 
 Also not reachable: energy.gov, michigan.gov, destatis.de, statistikportal.de.
+
+## 2026-12-31 12:14 UTC: six UK stories
+
+| Story | Result |
+|---|---|
+| productivity-stopped-2008 | OVERTAKEN, fixed. Output per hour is up about 4% since 2024, faster than the old pace; the OBR's October 2026 outlook (0.7% in 2027, 1.1% by 2031) replaces November 2025 as the latest. Both added, with the reasons for care |
+| london-pays | Sharpened. New sum: of the 216 billion pounds the ten other parts drew out, 152 billion (70p in the pound) was borrowed. A sentence printed twice (text and lesson) cut to one |
+| gilt-crisis-2022 | Fixed. The rise to 5.9% took four years, not three. The sources named a quotation that isn't in the story |
+| pound-brexit-2016 | Gap closed. Only goods were shown; services did not move either (5.1% and 5.2% of GDP) |
+| bank-lends-it-back | Passed. All sums redone |
+| tens-of-thousands | Passed. All figures match the ONS release of November 26, 2026 |
+
+To check later: is there a newer ONS release of the regional finances (the ONS page gave an error)? IFS figure of 19 billion pounds for 2026-27; PPF index figures; Bank of England proceeds of 23.1 billion; the lifetime figure of the Migration Advisory Committee.
