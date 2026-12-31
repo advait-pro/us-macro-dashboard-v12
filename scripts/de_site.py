@@ -338,6 +338,48 @@ def oilgas(at):
     return {'generated': at, 'read': raw['at'], 'partners': by, 'series': {k: [[x, round(v, 4)] for x, v in sorted(s.items())] for k, s in S.items()}}
 
 
+def mortgages(at):
+    """New home loans, their rates, and who owns and rents. Money in millions of euros"""
+    with open(os.path.join(SRC, 'mortgages.json')) as f:
+        d = json.load(f)['data']
+    two = lambda k: {a: v for a, v in d.get(k, {}).items()}  # noqa: E731
+    split = {}
+    for k, v in two('tenure').items():  # country and kind, in the order Eurostat lists them
+        a, b = k.split('|')
+        geo, kind = (a, b) if not a.startswith(('OWN', 'RENT')) else (b, a)
+        split.setdefault(kind, {})[geo] = v
+    return {'generated': at, 'series': {**{k: sorted(d[k].items()) for k in d if k[0] in 'VR'}, **({'RENT': sorted(d['rent'][''].items())} if '' in d.get('rent', {}) else {})},
+            'tenure': split, 'heavy': two('heavy'), 'behind': two('behind'), 'toincome': two('toincome')}
+
+
+def forecast(at):
+    """What the central banks said in every June and December, for Germany and its neighbours, and how each year turned out"""
+    with open(os.path.join(SRC, 'forecast.json')) as f:
+        d = json.load(f)['data']
+    with open(os.path.join(SRC, 'eu.json')) as f:
+        eu = json.load(f)['data']
+    said = lambda r: {k: {y: v for y, (v, s) in m.items() if s != 'A'} for k, m in r.items()}  # noqa: E731
+    new = max(d['DE'])
+
+    def whole(s, n):  # years with every month or quarter
+        by = {}
+        for t, v in s.items():
+            by.setdefault(t[:4], []).append(v)
+        return {y: v for y, v in sorted(by.items()) if len(v) == n}
+    mean = lambda s, n: {y: round(sum(v) / n, 2) for y, v in whole(s, n).items()}  # noqa: E731
+    gdp = {y: sum(v) for y, v in whole(eu['GDP'], 4).items()}
+    e = d['euro']
+    known = e[max(e)]['rate']  # the interest rate as it turned out, from the newest round
+    return {
+        'generated': at,
+        'rounds': {r: {**said(v), 'rate': said(e[r]).get('rate', {}) if r in e else {}} for r, v in sorted(d['DE'].items())},
+        'actual': {'gdp': {y: round((v / gdp[str(int(y) - 1)] - 1) * 100, 2) for y, v in gdp.items() if str(int(y) - 1) in gdp},
+                   'cpi': mean(eu['CPI'], 12), 'jobless': mean(eu['UNEMP'], 12), 'rate': {y: v for y, (v, s) in known.items() if s == 'A' and y >= '2000'}},
+        'peers': {'DE': said(d['DE'][new]), **{c: said(v[new]) for c, v in d['peers'].items() if new in v}, 'EA': said(e[new])},
+        'euro': max(e),
+    }
+
+
 def power(at):
     """Electricity in terawatt hours, capacity in gigawatts, prices in cents a kilowatt hour"""
     raw = json.load(open(os.path.join(SRC, 'power.json')))

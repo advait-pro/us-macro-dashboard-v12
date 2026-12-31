@@ -1155,6 +1155,71 @@ def german_power():
     yield others
 
 
+def german_mortgages():
+    import de
+    D = J('de_mortgages.json')
+    if not D:
+        return
+    s, B = {k: dict(map(tuple, v)) for k, v in D['series'].items()}, {k: dict(map(tuple, v)) for k, v in J('de_banks.json')['series'].items() if k in ('VHOMES', 'RHOMESNEW')}
+
+    def adds_up():
+        parts = lambda *ks: {d: sum(s[k][d] for k in ks) / 1000 for d in s[ks[0]] if all(d in s[k] for k in ks)}  # noqa: E731
+        whole = {d: v / 1000 for d, v in B['VHOMES'].items()}
+        series('Germany', 'Home loans agreed: the lengths of fixed term added up', parts('VFLOAT', 'VTO5', 'VTO10', 'VOVER10'), whole, 'European Central Bank, published total', 1, 0.002, '€bn', True, n=60)
+        series('Germany', 'Home loans agreed: new ones plus old ones on new terms', parts('VNEW', 'VCHANGED'), whole, 'European Central Bank, published total', 1, 0.002, '€bn', True, n=60)
+        mix = {d: (s['VNEW'][d] * s['RNEW'][d] + s['VCHANGED'][d] * s['RCHANGED'][d]) / (s['VNEW'][d] + s['VCHANGED'][d]) for d in s['RNEW'] if d in s['RCHANGED']}
+        series('Germany', 'Rate on new home loans, from its two parts', mix, B['RHOMESNEW'], 'European Central Bank, its own average', 1, 0.02, n=60)
+        own = D['tenure']
+        y = max(own['OWN']['DE'])
+        series('Germany', f'People who own and people who rent, by country, {y[:4]}', {c: own['OWN'][c][y] + own['RENT'][c][y] for c in own['OWN'] if y in own['OWN'][c]}, {c: 100 for c in own['OWN']}, 'everybody', 3, 0.15)
+        series('Germany', 'Owners with and without a loan, added up', {d: own['OWN_L']['DE'][d] + own['OWN_NL']['DE'][d] for d in own['OWN']['DE']}, own['OWN']['DE'], 'Eurostat, its own total', 1, 0.15, n=20)
+    yield adds_up
+
+    def rents():
+        series('Germany', 'Rents, change over a year', {d: (v / s['RENT'][f'{int(d[:4]) - 1}{d[4:]}'] - 1) * 100 for d, v in s['RENT'].items() if f'{int(d[:4]) - 1}{d[4:]}' in s['RENT']}, next(iter(de.euro('prc_hicp_minr', since='2020', unit='RCH_A', coicop18='CP041').values())), 'Eurostat, its own rate', 1, 0.06, n=24)
+    yield rents
+
+
+def german_forecasts():
+    import re
+    import subprocess
+    import tempfile
+    import de
+    D = J('de_forecast.json')
+    if not D:
+        return
+    R, A = D['rounds'], D['actual']
+    W = 'https://www.ecb.europa.eu'
+
+    def printed():  # the table the ECB publishes as a PDF, for the newest round with single countries
+        made = max(R)[:7].replace('-', '')
+        page = get(f'{W}/press/projections/html/index.en.html').decode('utf-8', 'replace')
+        page = get(W + re.search(rf'"(/press/projections/html/ecb\.projections{made}_[^"#]+)"', page)[1]).decode('utf-8', 'replace')
+        with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
+            f.write(get(W + re.search(rf'"(/pub/pdf/other/[^"]*breakdown{made}[^"]*\.pdf)"', page)[1]))
+            f.flush()
+            text = subprocess.run(['pdftotext', '-layout', f.name, '-'], capture_output=True, timeout=40).stdout.decode('utf-8', 'replace')
+        head = re.search(r'^\s*((?:20\d\d\s+)+)$', text, re.M)[1].split()
+        n = len(head) // 3
+        for c, nm in (('DE', 'Germany'), ('EA', 'euro area'), ('FR', 'France'), ('IT', 'Italy'), ('ES', 'Spain'), ('NL', 'The Netherlands'), ('AT', 'Austria')):
+            v = [float(x) for x in re.search(rf'^\s*{nm}((?:\s+-?\d+\.\d)+)\s*$', text, re.M)[1].split()]
+            theirs = {f'{k} {y}': v[i * n + j] for i, k in enumerate(('gdp', 'cpi', 'jobless')) for j, y in enumerate(head[:n])}
+            series('Germany', f'Forecasts of the central banks: {"the euro area" if c == "EA" else nm.replace("The ", "the ")}', {f'{k} {y}': x for k in ('gdp', 'cpi', 'jobless') for y, x in D['peers'][c][k].items()}, theirs, 'European Central Bank, the table it prints', 1, 0.001)
+    yield printed
+
+    def outcomes():
+        eu = lambda ds, **f: next(iter(de.euro(ds, since='2000', **f).values()))  # noqa: E731
+        yr = lambda s: {y + '-01-01': v for y, v in s.items()}  # noqa: E731
+        q = {}
+        for d, v in eu('namq_10_gdp', s_adj='SCA', unit='CLV_PCH_SM', na_item='B1GQ').items():
+            q.setdefault(d[:4] + '-01-01', []).append(v)
+        series('Germany', 'Growth in the calendar year', yr(A['gdp']), {d: sum(v) / 4 for d, v in q.items() if len(v) == 4}, 'Eurostat, the average of its growth on a year before', 1, 0.15, n=20)
+        rows = csv.DictReader(io.StringIO(get(f'{de.ECB}MPD/A.DE.URX.F.G{max(R)[2:4]}+A{max(R)[2:4]}.?format=csvdata').decode('utf-8-sig')))
+        series('Germany', 'Unemployment in the calendar year', yr(A['jobless']), {r['TIME_PERIOD'] + '-01-01': float(r['OBS_VALUE']) for r in rows if r['OBS_STATUS'] == 'A' and r['OBS_VALUE']}, 'European Central Bank, past years in the newest forecast', 1, 0.11, n=20)
+        series('Germany', 'Inflation in the calendar year', yr(A['cpi']), eu('prc_hicp_ainr', unit='RCH_A_AVG', coicop18='TOTAL'), 'Eurostat, its own yearly rate', 1, 0.11, n=20)
+    yield outcomes
+
+
 def uk_power():
     D, M = J('uk_power.json'), J('uk_power_map.json')
     if not D:
@@ -2254,6 +2319,23 @@ def united_kingdom():
         series('UK', 'Bank costs, staff plus other costs', total('YSTAFF', 'YOTHER'), total('YCOST'), boe, 1, 0.005, '£bn', n=5, rel=True)
     yield banking
 
+    def mortgages():
+        import uk
+        D = J('uk_mortgages.json')
+        s, K, A = {k: dict(map(tuple, v)) for k, v in D['series'].items()}, D['courts'], D['afford']
+        pub_ = {c: {d.replace(day=1).isoformat(): v for d, v in x.items()} for c, x in uk.boe_csv(['LPMB3C8', 'LPMB4B5']).items()}
+        series('UK', 'Mortgages agreed: the purposes added up', {d: sum(s[k][d] for k in ('NBUY', 'NREMO', 'NOTHER')) for d in s['NREMO']}, pub_['LPMB3C8'], 'Bank of England, published total', 1, 0.002, 'loans', n=24, rel=True)
+        for k, nm in (('claims', 'Court cases by mortgage lenders'), ('taken', 'Homes taken back by bailiffs')):
+            q = K['quarter'][k]
+            four = {y: [v for d, v in q.items() if d[:4] == y] for y in K['year'][k]}
+            series('UK', f'{nm}: four quarters added up', {y: sum(v) for y, v in four.items() if len(v) == 4}, K['year'][k], 'Ministry of Justice, its own yearly table', 1, 0.005, 'cases', n=26, rel=True)
+            add('UK', f'{nm}: the regions added up', sum(a[k] for a in K['area'].values()), sum(list(q.values())[-4:]), 'Ministry of Justice, England and Wales', 1, 0.04, 'cases', K['areafrom'], rel=True, note='a few cases have no address to place them by')
+        y = max(A['ratio']['EW'])
+        series('UK', f'House price over yearly pay by region, {y}', {a: A['price'][a][y] / A['pay'][a][y] for a in A['price']}, {a: v[y] for a, v in A['ratio'].items()}, 'Office for National Statistics, its own ratio', 1, 0.006, 'x', n=12)
+        H = J('uk_regions.json')['house']
+        series('UK', 'Middle house price by region, against the average price', {a: A['price'][a][y] for a in H if a in A['price']}, H, 'HM Land Registry, UK House Price Index', 2, 0.15, '£', n=12, rel=True, note='an average of all homes a year later, not the middle sale')
+    yield mortgages
+
     def wealth():
         W = {k: dict(map(tuple, v)) for k, v in J('uk_wealth.json')['series'].items()}
         B = dict(map(tuple, J('uk_banking.json')['series']['LMORT']))
@@ -2371,7 +2453,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (uk_power, ()), (germany, ()), (japan, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_overview, ()), (india, ()), (india_power, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (uk_power, ()), (germany, ()), (japan, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_forecasts, ()), (german_mortgages, ()), (german_overview, ()), (india, ()), (india_power, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

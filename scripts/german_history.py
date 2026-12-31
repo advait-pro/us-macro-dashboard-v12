@@ -188,11 +188,53 @@ def build(offline=False):
         rows = [dict(map(tuple, power[k])) for k in ks]
         add(sid, [[d, round(sum(r[d] for r in rows), 3)] for d in sorted(rows[0]) if all(d in r for r in rows)], f'{title}, by year', 'TWh a year', EURO)
 
+    # the central bank's growth forecasts, by the year they were made for, against how the year turned out and against a fixed guess
+    fc = C.read_json('de_forecast.json')
+    grew, said = fc['actual']['gdp'], {}
+    for sid, month, title in (('FCDEC', '12', 'December'), ('FCJUN', '06', 'June')):
+        said[sid] = {str(int(r[:4]) + 1): v['gdp'][str(int(r[:4]) + 1)] for r, v in fc['rounds'].items() if r[5:7] == month and str(int(r[:4]) + 1) in v['gdp']}
+        add(sid, line(said[sid]), f'Growth of German GDP as forecast in the {title} before', '%', f'{BUBA}, via the European Central Bank')
+    add('GREW', line({y: v for y, v in grew.items() if y > '2001'}), 'Growth of German GDP as it turned out', '%', EURO)
+    for y in ('2009', '2010', '2020'):
+        add(f'FOR{y}', [[r, v['gdp'][y]] for r, v in fc['rounds'].items() if y in v['gdp']], f'Growth forecast for {y}, by the month it was made', '%', f'{BUBA}, via the European Central Bank')
+    miss = lambda s, f, skip=(): (lambda ys: sum(abs(f(y) - grew[y]) for y in ys) / len(ys))([y for y in s if y in grew and y not in skip])  # noqa: E731
+    odd = ('2009', '2010', '2020', '2021')
+    contest = {}
+    for sid, s in said.items():
+        contest[f'{sid}MISS'], contest[f'{sid}FLAT'] = miss(s, lambda y: s[y]), miss(s, lambda y: 1.5)
+        contest[f'{sid}FLAT1'], contest[f'{sid}FLAT2'] = miss(s, lambda y: 1), miss(s, lambda y: 2)
+        contest[f'{sid}CALM'], contest[f'{sid}CALMFLAT'] = miss(s, lambda y: s[y], odd), miss(s, lambda y: 1.5, odd)
+        contest[f'{sid}WON'], contest[f'{sid}ALL'] = sum(abs(s[y] - grew[y]) < abs(1.5 - grew[y]) for y in s if y in grew), sum(y in grew for y in s)
+
+    # electricity bought from and sold to the neighbours, by season, and how much of the time gas and coal stations ran
+    pw = C.read_json('de_power.json')
+    W = {k: dict(map(tuple, pw['series'][k])) for k in ('MIN', 'MOUT', 'YGAS', 'YCOAL', 'CGAS', 'CCOAL')}
+    net = {d: W['MIN'][d] - W['MOUT'][d] for d in W['MIN'] if d in W['MOUT']}
+    add('POWERNET', [[d, round(v, 3)] for d, v in sorted(net.items())], 'Electricity bought from neighbours less sold to them (calculated)', 'TWh a month', EURO)
+    for sid, months, title in (('POWERSUMMER', range(4, 10), 'April to September'), ('POWERWINTER', (1, 2, 3, 10, 11, 12), 'January to March and October to December'), ('POWERNET_Y', range(1, 13), 'the whole year')):
+        by = {}
+        for d, v in net.items():
+            if int(d[5:7]) in months:
+                by.setdefault(d[:4], []).append(v)
+        add(sid, line({y: sum(v) for y, v in by.items() if len(v) == len(months)}), f'Electricity bought from neighbours less sold to them, {title} (calculated)', 'TWh', EURO)
+    for sid, k, title in (('POWERIN_Y', 'MIN', 'bought from'), ('POWEROUT_Y', 'MOUT', 'sold to')):
+        by = {}
+        for d, v in W[k].items():
+            by.setdefault(d[:4], []).append(v)
+        add(sid, line({y: sum(v) for y, v in by.items() if len(v) == 12}), f'Electricity {title} neighbours, by year', 'TWh', EURO)
+    add('POWERFRANCE', line({y: v['FR'] - pw['trade']['out'][y]['FR'] for y, v in pw['trade']['in'].items() if 'FR' in v and 'FR' in pw['trade']['out'].get(y, {})}), 'Electricity from France less electricity to France, by year (calculated)', 'TWh', EURO)
+    for sid, k, title in (('GASRAN', 'GAS', 'gas'), ('COALRAN', 'COAL', 'coal')):
+        add(sid, line({d[:4]: W[f'Y{k}'][d] / (v * 8.76) * 100 for d, v in W[f'C{k}'].items() if d in W[f'Y{k}']}), f'Electricity from {title} stations as a share of what they could make running all year (calculated)', '%', EURO)
+
+    three = ('2023-01-01', '2024-01-01', '2025-01-01')
+    for k, sid in (('NETTHREE', 'POWERNET_Y'), ('SUMMERTHREE', 'POWERSUMMER'), ('WINTERTHREE', 'POWERWINTER')):
+        contest[k] = sum(v for d, v in series[sid] if d in three)
+
     last = '2026-11-01'  # the last full month when the story was written
     a, b = dict(map(tuple, series['DAX13'])), dict(map(tuple, series['PRICE13']))
     stats = {'DIVSHARE': round((a[last] - b[last]) / (a[last] - 100) * 100, 2),
              'DIVPACE': round(((ratio[last] / ratio[base]) ** (1 / ((int(last[:4]) - 2013) + (int(last[5:7]) - 3) / 12)) - 1) * 100, 3),
-             'ZEROSOLD': round(zero[ISSUED], 2)}
+             'ZEROSOLD': round(zero[ISSUED], 2), **{k: round(v, 2) for k, v in contest.items()}}
     C.write_json('de_history.json', {'series': series, 'meta': meta, 'stats': stats})
     C.log('Germany', 'de_history.json', 'ok', f'{len(series)} series')
 
