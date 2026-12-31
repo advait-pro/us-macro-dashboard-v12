@@ -123,3 +123,4 @@ saved,release,released,minutes_after,files,series
 2026-12-31T22:05Z,"Mortgage rates",2026-12-31T17:00Z,305,history.json macro.json,T5YIFR
 2026-12-31T22:05Z,"Treasury yields",2026-12-31T21:15Z,50,history.json macro.json,T5YIFR
 2026-12-31T22:17Z,"The Fed's balance sheet and bank reserves",2026-12-31T21:30Z,47,history.json macro.json,T10YIE
+2026-12-31T23:08Z,"Futures curves for oil and gas",2026-12-31T23:00Z,8,futures-brent.json futures-ng.json futures-wti.json markets.json,brent copper corn crude dxy gold natgas ndx silver spx vix wheat
