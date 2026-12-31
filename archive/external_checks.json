@@ -1,9 +1,9 @@
 {
-"generated": "2026-12-30T23:42+00:00",
+"generated": "2026-12-31T03:04+00:00",
 "counts": {
-"checked": 697,
-"independent": 324,
-"published": 281,
+"checked": 709,
+"independent": 329,
+"published": 288,
 "recalculated": 92,
 "review": 0,
 "not_run": 0
@@ -2544,23 +2544,23 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 101.2958,
+"ours": 101.039,
 "theirs": 100.0,
-"gap": 1.2958,
+"gap": 1.039,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
 "status": "ok",
-"asof": "BRL 2025-12-30",
+"asof": "ZAR 2026-07-02",
 "unit": "% of Fed rate",
-"note": "close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it; worst of 51 dates to ZAR 2026-09-30"
+"note": "close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it; worst of 51 dates to ZAR 2026-10-01"
 },
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1082,
+"ours": 0.1245,
 "theirs": 0,
-"gap": 0.1082,
+"gap": 0.1245,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
@@ -2581,7 +2581,7 @@
 "status": "ok",
 "asof": "2026-09-30",
 "unit": "points",
-"note": "FRED has data to 2026-12-29"
+"note": "FRED has data to 2026-12-30"
 },
 {
 "area": "Global markets",
@@ -2595,7 +2595,7 @@
 "status": "ok",
 "asof": "2026-07-01",
 "unit": "points",
-"note": "FRED has data to 2026-12-29"
+"note": "FRED has data to 2026-12-30"
 },
 {
 "area": "Global markets",
@@ -2609,7 +2609,7 @@
 "status": "ok",
 "asof": "2025-12-30",
 "unit": "points",
-"note": "FRED has data to 2026-12-29"
+"note": "FRED has data to 2026-12-30"
 },
 {
 "area": "Global markets",
@@ -3412,30 +3412,30 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 57.9491,
+"ours": 57.9519,
 "theirs": 57.79,
-"gap": 0.1591,
+"gap": 0.1619,
 "tol": 6.9348,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
 "asof": "2025-12-30",
 "unit": "$",
-"note": "futures against spot; 2026-12-30"
+"note": "futures against spot; 2026-12-31"
 },
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 61.9186,
+"ours": 61.9184,
 "theirs": 62.3,
-"gap": -0.3814,
+"gap": -0.3816,
 "tol": 7.476,
 "source": "EIA spot price",
 "level": 1,
 "status": "ok",
 "asof": "2025-12-30",
 "unit": "$",
-"note": "futures against spot; 2026-12-30"
+"note": "futures against spot; 2026-12-31"
 },
 {
 "area": "Global markets",
@@ -9778,6 +9778,174 @@
 "asof": "2025-12-01",
 "unit": "pts",
 "note": "an auction is one day, the OECD figure a month; worst of 12 dates to 2026-11-01"
+},
+{
+"area": "India",
+"name": "Electricity from coal and lignite: daily reports added up",
+"ours": 1292.7117,
+"theirs": 1294.8524,
+"gap": -2.1407,
+"tol": 25.897,
+"source": "Ministry of Power, yearly by source, via data.gov.in",
+"level": 2,
+"status": "ok",
+"asof": "2023-10-01",
+"unit": "TWh",
+"note": "the daily reports are not revised; worst of 4 dates to 2024-10-01"
+},
+{
+"area": "India",
+"name": "Electricity from nuclear: daily reports added up",
+"ours": 46.1851,
+"theirs": 47.1121,
+"gap": -0.927,
+"tol": 0.9422,
+"source": "Ministry of Power, yearly by source, via data.gov.in",
+"level": 2,
+"status": "ok",
+"asof": "2021-10-01",
+"unit": "TWh",
+"note": "the daily reports are not revised; worst of 4 dates to 2024-10-01"
+},
+{
+"area": "India",
+"name": "Electricity from rivers and dams: daily reports added up",
+"ours": 146.9294,
+"theirs": 148.634,
+"gap": -1.7046,
+"tol": 4.459,
+"source": "Ministry of Power, yearly by source, via data.gov.in",
+"level": 2,
+"status": "ok",
+"asof": "2024-10-01",
+"unit": "TWh",
+"note": "the daily reports are not revised; worst of 4 dates to 2024-10-01"
+},
+{
+"area": "India",
+"name": "Growth of sun and wind power on the year before",
+"ours": 23.6638,
+"theirs": 22.3076,
+"gap": 1.3562,
+"tol": 2,
+"source": "Ministry of Power, yearly by source, via data.gov.in",
+"level": 2,
+"status": "ok",
+"asof": "2022-10-01",
+"unit": "%",
+"note": "from 2022-23: in their first year the daily reports covered less, so growth in 2021-22 comes out 2 points too high; worst of 3 dates to 2024-10-01"
+},
+{
+"area": "India",
+"name": "Capacity: the sources added up",
+"ours": 393.3894,
+"theirs": 393.3895,
+"gap": -0.0001,
+"tol": 0.3934,
+"source": "Central Electricity Authority, its own total",
+"level": 1,
+"status": "ok",
+"asof": "2021-12-01",
+"unit": "GW",
+"note": "worst of 60 dates to 2026-10-01"
+},
+{
+"area": "India",
+"name": "Capacity: the states added up",
+"ours": 563.1132,
+"theirs": 563.1133,
+"gap": -0.0001,
+"tol": 0.5631,
+"source": "Central Electricity Authority, its own total",
+"level": 1,
+"status": "ok",
+"asof": "2026-10-01",
+"unit": "GW",
+"note": ""
+},
+{
+"area": "India",
+"name": "Electricity needed: the states added up",
+"ours": 1667.699,
+"theirs": 1707.494,
+"gap": -39.795,
+"tol": 51.2248,
+"source": "Central Electricity Authority, its own total",
+"level": 1,
+"status": "ok",
+"asof": "2025-10-01",
+"unit": "TWh",
+"note": "the Damodar Valley Corporation is not a state and is left out; worst of 5 dates to 2025-10-01"
+},
+{
+"area": "India",
+"name": "Coal stations in the list, added up",
+"ours": 231.438,
+"theirs": 231.4375,
+"gap": 0.0005,
+"tol": 4.6288,
+"source": "Central Electricity Authority, capacity by source",
+"level": 1,
+"status": "ok",
+"asof": "2026-11-25",
+"unit": "GW",
+"note": ""
+},
+{
+"area": "India",
+"name": "Highest demand in the year",
+"ours": 190.198,
+"theirs": 190.198,
+"gap": 0.0,
+"tol": 1.902,
+"source": "Ministry of Power, yearly peak demand, via data.gov.in",
+"level": 2,
+"status": "ok",
+"asof": "2020-10-01",
+"unit": "GW",
+"note": "worst of 5 dates to 2024-10-01"
+},
+{
+"area": "India",
+"name": "Electricity from nuclear plants in the calendar year",
+"ours": 54.0483,
+"theirs": 54.7,
+"gap": -0.6517,
+"tol": 2.735,
+"source": "Ember and the Energy Institute, via Our World in Data",
+"level": 2,
+"status": "ok",
+"asof": "2024-01-01",
+"unit": "TWh",
+"note": "their coal, sun and wind take in factories and roofs, so only nuclear is alike; worst of 4 dates to 2025-01-01"
+},
+{
+"area": "India",
+"name": "Electricity supplied per person, large states, 2024-25",
+"ours": 2338.6484,
+"theirs": 2503.4,
+"gap": -164.7516,
+"tol": 200.272,
+"source": "Reserve Bank of India, Handbook of Statistics on Indian States",
+"level": 2,
+"status": "ok",
+"asof": "PB",
+"unit": "units",
+"note": "the two use slightly different counts of people; worst of 21 dates to WB"
+},
+{
+"area": "India",
+"name": "Wholesale price of electricity, change on the year, on the two indexes",
+"ours": -2.0408,
+"theirs": -6.0145,
+"gap": 3.9737,
+"tol": 5,
+"source": "Ministry of Statistics, 2011-12 index",
+"level": 1,
+"status": "ok",
+"asof": "2026-03-01",
+"unit": "%",
+"note": "the new index weighs sun and wind, which the old one did not; worst of 6 dates to 2026-04-01"
 }
 ],
 "not_run": [],

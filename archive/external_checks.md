@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-30T23:42+00:00 UTC. 697 numbers compared: 324 with an independent source, 281 with the publisher's own figure, 92 recalculated. 0 outside tolerance, 0 not run.
+Run 2026-12-31T03:04+00:00 UTC. 709 numbers compared: 329 with an independent source, 288 with the publisher's own figure, 92 recalculated. 0 outside tolerance, 0 not run.
 
 ## Outside tolerance
 
@@ -268,8 +268,8 @@ None.
 | US sector mix | Listed companies' net income as % of all US corporate profits, two years together | 49.8284 | 62.0 | % | 2019-2020 | BEA corporate profits after tax (CPATAX) | 1 | ok |
 | India sector mix | Market value of all listed companies, since 2018 | 4.3875 | 4.3401 | $T | 2023 | World Bank (World Federation of Exchanges) | 1 | ok |
 | India sector mix | Market value of all listed companies, before 2018 | 1.5177 | 1.7452 | $T | 2015 | World Bank (World Federation of Exchanges) | 1 | ok |
-| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.2958 | 100.0 | % of Fed rate | BRL 2025-12-30 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1082 | 0 | % | 2026-12-30 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
+| Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.039 | 100.0 | % of Fed rate | ZAR 2026-07-02 | Federal Reserve H.10 noon rates | 1 | ok |
+| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1245 | 0 | % | 2026-12-30 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7651.2628 | 7651.54 | points | 2026-09-30 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7483.352 | 7483.23 | points | 2026-07-01 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6896.2845 | 6896.24 | points | 2025-12-30 | SP500 via FRED (index owner) | 2 | ok |
@@ -330,8 +330,8 @@ None.
 | Global markets | Uber: market value against its reported public float | 119.0 | 187.6 | $bn | 2026-12-30 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 109.2 | 187.4 | $bn | 2026-12-30 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 74.0 | 145.3 | $bn | 2026-12-30 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 57.9491 | 57.79 | $ | 2025-12-30 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 61.9186 | 62.3 | $ | 2025-12-30 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 57.9519 | 57.79 | $ | 2025-12-30 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 61.9184 | 62.3 | $ | 2025-12-30 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
 | Global markets | Cocoa: price a year ago | 6016.9589 | 5814.8569 | $/tonne | 2025-12-30 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
@@ -785,3 +785,15 @@ None.
 | India | Rural jobs scheme: homes with 100 days | 7.178 | 7.197 | million | 2020 | reply to the Rajya Sabha | 2 | ok |
 | India | 91-day bill yield at auction, monthly average | 5.7455 | 5.69 | pts | 2026-10-01 | OECD three-month rate | 2 | ok |
 | India | About ten-year bond yield at auction, monthly average | 6.4881 | 6.633 | pts | 2025-12-01 | OECD ten-year yield | 1 | ok |
+| India | Electricity from coal and lignite: daily reports added up | 1292.7117 | 1294.8524 | TWh | 2023-10-01 | Ministry of Power, yearly by source, via data.gov.in | 2 | ok |
+| India | Electricity from nuclear: daily reports added up | 46.1851 | 47.1121 | TWh | 2021-10-01 | Ministry of Power, yearly by source, via data.gov.in | 2 | ok |
+| India | Electricity from rivers and dams: daily reports added up | 146.9294 | 148.634 | TWh | 2024-10-01 | Ministry of Power, yearly by source, via data.gov.in | 2 | ok |
+| India | Growth of sun and wind power on the year before | 23.6638 | 22.3076 | % | 2022-10-01 | Ministry of Power, yearly by source, via data.gov.in | 2 | ok |
+| India | Capacity: the sources added up | 393.3894 | 393.3895 | GW | 2021-12-01 | Central Electricity Authority, its own total | 1 | ok |
+| India | Capacity: the states added up | 563.1132 | 563.1133 | GW | 2026-10-01 | Central Electricity Authority, its own total | 1 | ok |
+| India | Electricity needed: the states added up | 1667.699 | 1707.494 | TWh | 2025-10-01 | Central Electricity Authority, its own total | 1 | ok |
+| India | Coal stations in the list, added up | 231.438 | 231.4375 | GW | 2026-11-25 | Central Electricity Authority, capacity by source | 1 | ok |
+| India | Highest demand in the year | 190.198 | 190.198 | GW | 2020-10-01 | Ministry of Power, yearly peak demand, via data.gov.in | 2 | ok |
+| India | Electricity from nuclear plants in the calendar year | 54.0483 | 54.7 | TWh | 2024-01-01 | Ember and the Energy Institute, via Our World in Data | 2 | ok |
+| India | Electricity supplied per person, large states, 2024-25 | 2338.6484 | 2503.4 | units | PB | Reserve Bank of India, Handbook of Statistics on Indian States | 2 | ok |
+| India | Wholesale price of electricity, change on the year, on the two indexes | -2.0408 | -6.0145 | % | 2026-03-01 | Ministry of Statistics, 2011-12 index | 1 | ok |
