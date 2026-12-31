@@ -5781,14 +5781,14 @@
    "id": "svb-safe-bonds",
    "tab": "banking",
    "kicker": "Banking",
-   "title": "Silicon Valley Bank's customers asked for 81% of its deposits in two days. Its bonds were perfectly safe",
+   "title": "Silicon Valley Bank's customers asked for 85% of its deposits in two days. Its bonds were perfectly safe",
    "dek": "Silicon Valley Bank didn't lend to people who couldn't pay. It took in deposits and bought bonds that were backed, almost all of them, by the American government or its agencies. In March 2023 it collapsed in two days. The bonds are still being repaid on time. What went wrong was the word safe, which had been used for two different things.",
    "from": "2020-01",
    "to": "2024-12",
    "stats": [
     {
-     "value": "$142 billion",
-     "label": "withdrawn on March 9 or due to leave on March 10, 2023, out of $175 billion (calculated)"
+     "value": "85%",
+     "label": "of its deposits, withdrawn on March 9 or due to leave on March 10, 2023"
     },
     {
      "value": "−18%",
@@ -5861,15 +5861,15 @@
     {
      "title": "Two days",
      "body": [
-      "On Wednesday, March 8 the bank said that it had sold $21 billion of bonds at a loss of $1.8 billion and needed capital. On Thursday customers took out $42 billion. On Friday morning another $100 billion was due to go. That is 81% of what it had held at the end of the year (calculated). Regulators closed it before lunch.",
-      "Most bank customers wouldn't have cared, because deposits are insured up to $250,000. Nearly 90% of this bank's money was above that limit. Its customers were companies with millions in one account, advised by the same few investors."
+      "On Wednesday, March 8 the bank said that it had sold $21 billion of bonds at a loss of $1.8 billion after tax and needed capital. On Thursday customers took out $42 billion. On Friday morning another $100 billion was due to go. Together that was about 85% of its deposits. When Washington Mutual failed in 2008, customers had taken out $19 billion in 16 days. Regulators closed Silicon Valley Bank that Friday.",
+      "Most bank customers wouldn't have cared, because deposits are insured up to $250,000. By the Fed's count 94% of this bank's deposits weren't covered. Its customers were companies with millions in one account, advised by the same few investors."
      ]
     },
     {
      "title": "Was it badly run?",
      "body": [
       "Yes, by most accounts, including the Fed's own review, which also blamed the Fed's supervisors. It had hardly protected itself against higher rates.",
-      "But no bank in the world keeps 81% of its deposits where it can hand them over by Friday. Holding long bonds against deposits is what banks have always done, and usually it works, because most customers don't bother to move. The researchers found that many banks had lost as much on their bonds. What set this one apart was who its customers were."
+      "But no bank in the world keeps 85% of its deposits where it can hand them over by Friday. Holding long bonds against deposits is what banks have always done, and usually it works, because most customers don't bother to move. The researchers found that many banks had lost as much on their bonds. What set this one apart was who its customers were."
      ],
      "quote": "Holding long bonds against deposits is what banks have always done, and usually it works, because most customers don't bother to move."
     },
@@ -5969,7 +5969,7 @@
      "cite": "Cipriani, Eisenbach and Kovner (2024), *Tracing Bank Runs in Real Time*, Federal Reserve Bank of New York Staff Report."
     }
    ],
-   "sources": "Federal Reserve (policy rate, balance sheet, senior loan officer survey), US Treasury (yields), testimony of the Fed's Vice Chair for Supervision, March 28, 2023, and the Fed's review of April 2023 (the bank's deposits, bond sale and withdrawals), Jiang and others (2024) on losses at all banks. Monthly averages unless stated. Calculated here: $42 billion that left on March 9 and $100 billion scheduled for March 10, against deposits of about $175 billion at the end of 2022; and the price of a bond with a coupon of 1.32% and 8.4 years to run at a yield of 3.75%. The bank's own bonds were mostly backed by mortgages, whose prices fell by a similar amount."
+   "sources": "Federal Reserve (policy rate, balance sheet, senior loan officer survey), US Treasury (yields), testimony of the Fed's Vice Chair for Supervision, March 28, 2023, and the Fed's review of April 2023 (the bank's deposits, bond sale and withdrawals), Jiang and others (2024) on losses at all banks. Monthly averages unless stated. The 85%, the 94% and the figures for Washington Mutual are from the Fed's review, which gives the first day's withdrawals as over $40 billion; other official accounts give $42 billion. Against deposits at the end of 2022, about $175 billion, the two days come to 81%. Calculated here: the price of a bond with a coupon of 1.32% and 8.4 years to run at a yield of 3.75%. The bank's own bonds were mostly backed by mortgages, whose prices fell by a similar amount."
   },
   {
    "kind": "case",
@@ -6894,7 +6894,7 @@
     {
      "title": "The prize for staying on",
      "body": [
-      "Texas pays power plants only for what they sell. In return the price is free to go very high when power is short, so that owners have a reason to be ready. In that week it was $9,000 a megawatt-hour for about four days.",
+      "Texas pays power plants only for what they sell. In return the price is free to go very high when power is short, so that owners have a reason to be ready. In that week it was $9,000 a megawatt-hour for more than three days, held there by order of the state's regulators while homes were being cut off.",
       "A gas plant of ordinary size, 500 megawatts, running for three of them would have sold $324 million of electricity (calculated). Economists at the Dallas Fed estimated that fitting all 162 gas-fired plants in the state against frost would cost $95 million at most, once. The sales of one were more than three times the cost for all."
      ],
      "quote": "The sales of one were more than three times the cost for all."
@@ -7327,14 +7327,14 @@
    "id": "opec-price-war",
    "tab": "oilgas",
    "kicker": "Oil & Gas",
-   "title": "OPEC earned $560 billion less while it waited for shale to stop. Output was back in thirteen months",
+   "title": "OPEC's oil income nearly halved in a year while it waited for shale to stop. Shale was back in thirteen months",
    "dek": "In November 2014 the price of oil was falling and everyone expected the big exporters to cut production. They refused. Most people read it as a bet: if low prices drove out the expensive newcomers, the old producers could have their customers back. The bet can now be priced, though not everyone agrees that it was one.",
    "from": "2013-01",
    "to": "2019-12",
    "stats": [
     {
-     "value": "$564 billion",
-     "label": "how much less OPEC earned from oil exports in 2015 and 2016 than at the rate of 2014 (calculated)"
+     "value": "$349 billion",
+     "label": "how much less OPEC earned from oil exports in 2015 than in 2014, a fall of 46% (calculated)"
     },
     {
      "value": "−{pch:EIA_CRUDE_PROD@2015-04..2016-09|pct0a}",
@@ -7435,7 +7435,7 @@
     {
      "title": "The bill",
      "body": [
-      "OPEC's members earned $753 billion from oil exports in 2014. In 2015 they earned $509 billion and in 2016 $433 billion. Against two more years like 2014 that is $564 billion less (calculated). Saudi Arabia ran a deficit of about 16% of GDP and its foreign assets fell by nearly $200 billion.",
+      "OPEC's members earned $753 billion from oil exports in 2014. In 2015 they earned $404 billion. That is $349 billion less, or almost a billion dollars a day (calculated). In 2016 they earned less again. Saudi Arabia ran a deficit of about 16% of GDP and its foreign assets fell by nearly $200 billion.",
       "In November 2016 OPEC agreed to cut, and then brought in Russia and ten others. By October 2017 American output was above its old peak. By the end of 2018 it was {v:EIA_CRUDE_PROD@2018-12|mb1} barrels a day."
      ],
      "quote": "By October 2017 American output was above its old peak.",
@@ -7447,22 +7447,22 @@
       "cats": [
        "2014",
        "2015",
-       "2016"
+       "2016 (forecast)"
       ],
       "series": [
        {
         "name": "$ billion",
         "values": [
          753,
-         509,
-         433
+         404,
+         341
         ],
         "color": "var(--color-cool)",
         "fmt": "num0"
        }
       ],
-      "src": "Energy Information Administration estimates, as published in 2016 and 2017",
-      "caption": "The gap between the first bar and the two others adds up to $564 billion.",
+      "src": "Energy Information Administration, estimates and forecast of August 2016",
+      "caption": "Nearly half of the first bar is gone a year later. The third is what was expected at the time.",
       "link": [
        "#oilgas?s=markets",
        "Oil & Gas: markets"
@@ -7473,7 +7473,7 @@
      "title": "Was it a choice?",
      "body": [
       "It is easy to call this a blunder, and it may not be fair. The price had begun to fall before the meeting, because the world had too much oil. A cut would have held it up for the shale drillers as well. Two economists who modeled the decision found that refusing made sense at the time.",
-      "On that view most of the $564 billion was lost already, and the question was only who else would lose with them. The opposite view points to what they did two years later, which was to cut after all. If it was right in 2016 it might have been right in 2014, and cheaper."
+      "On that view most of the money was lost already, and the question was only who else would lose with them. The opposite view points to what they did two years later, which was to cut after all. If it was right in 2016 it might have been right in 2014, and cheaper."
      ]
     },
     {
@@ -7536,7 +7536,7 @@
      "cite": "Kilian (2017), *The Impact of the Fracking Boom on Arab Oil Producers*, The Energy Journal."
     }
    ],
-   "sources": "Energy Information Administration (Brent and WTI spot prices, US crude output; OPEC net oil export revenues, $753 billion for 2014 as published in 2016, and $509 billion for 2015 and $433 billion for 2016 as published in May 2017; well costs from its 2016 study with IHS), Bureau of Economic Analysis (state GDP shares, calculated), Baker Hughes rig counts and OPEC statements as reported at the time, International Monetary Fund (Saudi budget and foreign assets), Haynes and Boone (bankruptcies). Calculated here: twice the revenue of 2014 less that of 2015 and 2016. An earlier estimate for 2015 was lower, $404 billion, which would make the loss larger. The sum isn't the cost of the decision by itself, since prices would have fallen to some extent in any case."
+   "sources": "Energy Information Administration (Brent and WTI spot prices, US crude output; OPEC net oil export revenues of $753 billion in 2014 and $404 billion in 2015, and the forecast of $341 billion for 2016, all in the dollars of the day and all as published in 2016; well costs from its 2016 study with IHS), Bureau of Economic Analysis (state GDP shares, calculated), Baker Hughes rig counts and OPEC statements as reported at the time, International Monetary Fund (Saudi budget and foreign assets), Haynes and Boone (bankruptcies). Calculated here: the revenue of 2014 less that of 2015, and the same divided by 365. A later edition gives much higher figures ($433 billion for 2016), so the two can't be combined; it found the revenue of 2016 to be 15% below that of 2015 after inflation. The sum isn't the cost of the decision by itself, since prices would have fallen to some extent in any case."
   },
   {
    "kind": "case",
@@ -7936,8 +7936,8 @@
      "title": "What borrowing does to a small number",
      "body": [
       "Suppose that you have $1 of your own and borrow $25. You own $26 of bonds. If they rise by 1%, you make 26 cents, a return of 26%. If they fall by 4%, you have lost more than your dollar.",
-      "In August 1998 the fund lost 44% of its capital. Set that against everything that it owned, and the loss is about 1.6% (calculated). Much of it was made on contracts that don't appear among those assets, so the true bets were larger still. A saver whose bonds slipped by that much in a month might not notice.",
-      "It gets worse by itself. The debt stays the same while the capital shrinks, so 25 to 1 becomes nearly 50 to 1 without anyone borrowing another cent (calculated). The next small loss counts double."
+      "In August 1998 the fund lost 44% of its capital. Set that against everything that it owned, and the loss is about 1.4% (calculated). The fund also held contracts that don't appear among those assets, worth about $1.25 trillion on paper, so the true bets were larger still. A saver whose bonds slipped by that much in a month might not notice.",
+      "It gets worse by itself. The debt stays the same while the capital shrinks, so 25 to 1 becomes more than 50 to 1 without anyone borrowing another cent (calculated). The next small loss counts double."
      ],
      "quote": "A saver whose bonds slipped by that much in a month might not notice."
     },
@@ -8079,7 +8079,7 @@
      "cite": "MacKenzie (2003), *Long-Term Capital Management and the Sociology of Arbitrage*, Economy and Society."
     }
    ],
-   "sources": "Federal Reserve (policy rate), US Treasury (10-year yield), Moody's (yields on Baa company bonds, less the Treasury), S&P 500 at month-end, Federal Reserve History and the Congressional Research Service on the rescue, President's Working Group on Financial Markets (April 1999), press reports of the fund's losses. Accounts differ on the size of the fund, from $4 billion to $5 billion, and of its borrowing, from about 25 to about 30 times. Calculated here: 44% of $4.7 billion divided by $130 billion of assets, and the ratio of $125 billion to the capital that was left. The sums use the balance sheet only. The fund also held contracts on a far larger scale, so its true exposure was greater."
+   "sources": "Federal Reserve (policy rate), US Treasury (10-year yield), Moody's (yields on Baa company bonds, less the Treasury), S&P 500 at month-end, Federal Reserve History and the Congressional Research Service on the rescue, President's Working Group on Financial Markets (April 1999), press reports of the fund's losses. Accounts differ on the size of the fund, from $4 billion to $5 billion, and of its borrowing, from about 25 to about 30 times. Calculated here: 44% of about $4.1 billion, the capital at the start of August, divided by about $130 billion of assets; and the ratio of $125 billion to the $2.3 billion that was left at the end of it. The fund had $4.7 billion at the start of the year. The sums use the balance sheet only. The fund also held contracts on a far larger scale, so its true exposure was greater."
   },
   {
    "kind": "case",
