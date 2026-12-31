@@ -11,7 +11,7 @@ A regular read of the published stories, six at a time, oldest read first. Stori
 | 2026-12-30 21:50 | de | factories-less-worth-more | Passed. Sums redone |
 | 2026-12-30 21:50 | de | debt-brake-2009 | Fixed: a remark on the words for debt and guilt removed (inexact, and a generalisation about Germans); the states' new room to borrow since March 2025 added |
 
-Not yet read: two UK (life-stopped-growing, coal-last-day-2024), all Indian, nine US stories outside the rewrite list (the German ones are done, see 2026-12-31 08:14).
+Not yet read: 17 Indian (from capex-after-covid on, in the order of the file), nine US stories outside the rewrite list (the German ones are done, see 2026-12-31 08:14).
 
 ## Queue: outside facts in the US rewrites not yet checked on the original page (added 2026-12-30)
 
@@ -89,3 +89,16 @@ Also not reachable: energy.gov, michigan.gov, destatis.de, statistikportal.de.
 | tens-of-thousands | Passed. All figures match the ONS release of November 26, 2026 |
 
 To check later: is there a newer ONS release of the regional finances (the ONS page gave an error)? IFS figure of 19 billion pounds for 2026-27; PPF index figures; Bank of England proceeds of 23.1 billion; the lifetime figure of the Migration Advisory Committee.
+
+## 2026-12-31 16:14 UTC: two new German stories, the last two UK ones, the first four Indian ones
+
+| Story | Result |
+|---|---|
+| forecast-horizon (new on main) | One sentence added. The fixed guess wins by 0.2 points over 23 years; tested here, that could be chance (about 1 in 5) |
+| summer-imports (new on main) | Passed |
+| life-stopped-growing | OVERTAKEN, fixed. The ONS bulletin of December 10, 2026 (2023 to 2025): 83.3 and 79.4 years, both the highest ever. The introduction said nothing visible caused a fall that includes the pandemic |
+| coal-last-day-2024 | Gap closed. Gas for power companies got 45% cheaper from 2013 to 2016 (government table 3.2.1); the story gave the tax alone |
+| bad-loans-2018 | OVERTAKEN, and its title now has proof. Reserve Bank reports: all troubled loans 11.1% (March 2015) and 12.2% (September 2017), admitted bad loans 4.6% and 10.2%. Bad loans 1.8% in March 2026 |
+| demonetisation-2016, taper-tantrum-2013, lockdown-2020 | Passed |
+
+To check later: Indian bad loans of 1.5% in September 2026 (press only so far; the Reserve Bank's report of December 30, 2026 did not load in full).
