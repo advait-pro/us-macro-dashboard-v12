@@ -109,3 +109,4 @@ saved,release,released,minutes_after,files,series
 2026-12-31T17:36Z,"Gilt yields",2026-12-31T12:30Z,307,history.json uk.json uk_history.json,FTSE100 FTSE250
 2026-12-31T17:36Z,"Natural gas in storage",2026-12-31T15:30Z,127,history.json uk.json uk_history.json,FTSE100 FTSE250
 2026-12-31T19:32Z,"Credit spreads",2026-12-31T14:30Z,302,history.json macro.json,RRPONTSYD
+2026-12-31T20:03Z,"Mortgage rates",2026-12-31T17:00Z,183,history.json macro.json,DFII10 DGS1 DGS10 DGS1MO DGS2 DGS20 DGS3 DGS30 DGS3MO DGS5 DGS6MO DGS7
