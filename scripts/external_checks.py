@@ -34,6 +34,8 @@ BUDGET = 600  # seconds; checks not started by then are listed as not run
 
 # numbers with no outside equivalent, and why
 UNCOVERED = [
+    ('Japan', 'Draft budget, first budgets by purpose since 1975, interest bill and average rate on the debt', 'copied from the Finance Ministry; nobody else publishes them. Revenue and spending must add up in every year'),
+    ('Japan', 'Who holds government bonds, and what government owns and owes', 'one source, the Bank of Japan\'s flow of funds; the holders are checked against its total'),
     ('Japan', 'Projection of people, births and deaths to 2070', 'copied from the national population institute; other projections, such as the United Nations one, make their own assumptions'),
     ('Japan', 'Income per person, minimum wage, jobs open, degrees and studying on, by prefecture', 'copied as published; no second source breaks them down by prefecture'),
     ('India', 'Listed companies: revenue, net profit and each sector\'s share', 'one yearly source; the exchanges and the Reserve Bank publish totals only for samples of companies. The sectors must add up to the source\'s own totals or the update stops, and total market value is checked against the World Bank'),
@@ -1209,6 +1211,71 @@ def uk_power():
     yield germany_in_pence
 
 
+def india_power():
+    D = J('in_power.json')
+    if not D:
+        return
+    s, G = {k: dict(v) for k, v in D['series'].items()}, (J('in_gov.json') or {}).get('series', {})
+
+    def total(*ks):  # whole financial years, dated as the government's yearly file is
+        by = {}
+        for k in ks:
+            for d, v in s[k].items():
+                by.setdefault(f"{int(d[:4]) - (d[5:7] < '04')}-10-01", []).append(v)
+        return {d: sum(v) for d, v in by.items() if len(v) == 12 * len(ks)}
+
+    def adds_up():
+        for nm, ks, k, tol in (('coal and lignite', ('MCOAL',), 'P:Coal', 0.02), ('nuclear', ('MNUC',), 'P:Nuclear', 0.02), ('rivers and dams', ('MHYDRO',), 'P:Hydro', 0.03)):
+            series('India', f'Electricity from {nm}: daily reports added up', total(*ks), dict(G.get(k, [])), 'Ministry of Power, yearly by source, via data.gov.in', 2, tol, 'TWh', True, n=4, note='the daily reports are not revised')
+        # the daily reports miss roofs and small farms, so sun and wind are compared by how fast they grow
+        up = lambda x: {d: (v / x[p] - 1) * 100 for d, v in x.items() if (p := f'{int(d[:4]) - 1}{d[4:]}') in x}  # noqa: E731
+        series('India', 'Growth of sun and wind power on the year before', up(total('MSUN', 'MWIND')), up({d: v + dict(G['P:Wind'])[d] for d, v in G.get('P:Solar', [])}), 'Ministry of Power, yearly by source, via data.gov.in', 2, 2, '%', n=3, note='from 2022-23: in their first year the daily reports covered less, so growth in 2021-22 comes out 2 points too high')
+        c = {d: s['CSOLID'][d] + s['CGAS'][d] + s['COIL'][d] + s['CHYDRO'][d] + s['CNUC'][d] + s['CGREEN'][d] for d in s['CALL']}
+        series('India', 'Capacity: the sources added up', c, s['CALL'], 'Central Electricity Authority, its own total', 1, 0.001, 'GW', True, n=60)
+        last = max(s['CALL'])
+        add('India', 'Capacity: the states added up', sum(o[last][4] for o in D['states']['cap'].values() if last in o), s['CALL'][last], 'Central Electricity Authority, its own total', 1, 0.001, 'GW', last, True)
+        need = {}
+        for o in D['states']['need'].values():
+            for y, v in o.items():
+                need[y] = need.get(y, 0) + v[0]
+        nat = total('NEED')
+        series('India', 'Electricity needed: the states added up', {f'{y[:4]}-10-01': v for y, v in need.items()}, nat, 'Central Electricity Authority, its own total', 1, 0.03, 'TWh', True, n=5, note='the Damodar Valley Corporation is not a state and is left out')
+        coal = sum(r[4] for r in D['stations']['list'] if r[3] == 'COAL') / 1000
+        add('India', 'Coal stations in the list, added up', coal, s['CSOLID'][last], 'Central Electricity Authority, capacity by source', 1, 0.02, 'GW', D['stations']['to'], True)
+        peak = {}
+        for d, v in s['PEAK'].items():
+            y = f"{int(d[:4]) - (d[5:7] < '04')}-10-01"
+            peak[y] = max(peak.get(y, 0), v)
+        series('India', 'Highest demand in the year', {y: v for y, v in peak.items() if y in nat}, dict(G.get('PEAK', [])), 'Ministry of Power, yearly peak demand, via data.gov.in', 2, 0.01, 'GW', True, n=5)
+    yield adds_up
+
+    def others():
+        rows = [r for r in csv.DictReader(io.StringIO(get('https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv', timeout=120).decode('utf-8-sig'))) if r['country'] == 'India']
+        their = lambda c: {r['year'] + '-01-01': float(r[c]) for r in rows if r[c]}  # noqa: E731
+
+        def cal(k):
+            by = {}
+            for d, v in s[k].items():
+                by.setdefault(d[:4] + '-01-01', []).append(v)
+            return {d: sum(v) for d, v in by.items() if len(v) == 12}
+        series('India', 'Electricity from nuclear plants in the calendar year', cal('MNUC'), their('nuclear_electricity'), 'Ember and the Energy Institute, via Our World in Data', 2, 0.05, 'TWh', True, n=4, note='their coal, sun and wind take in factories and roofs, so only nuclear is alike')
+    yield others
+
+    def each():
+        t = (J('in_states.json') or {}).get('t', {})
+        y = max(set(t['power']['MH']) & set(t['pop']['MH']) & set(D['states']['need']['MH']))
+        ours = {c: o[y][1] * 1000 / t['pop'][c][y] for c, o in D['states']['need'].items() if y in o and t['pop'].get(c, {}).get(y, 0) > 10}
+        series('India', f'Electricity supplied per person, large states, {y}', ours, {c: o[y] for c, o in t['power'].items() if o.get(y)}, 'Reserve Bank of India, Handbook of Statistics on Indian States', 2, 0.08, 'units', True, n=40, note='the two use slightly different counts of people')
+    yield each
+
+    def prices():  # the old index against the new one
+        P = D['prices']
+        both = {d: v for d, v in P['wpi'].items() if d in P['wpiold']}
+        up = lambda x: {d: (v / x[p] - 1) * 100 for d, v in x.items() if (p := f'{int(d[:4]) - 1}{d[4:]}') in x}  # noqa: E731
+        series('India', 'Wholesale price of electricity, change on the year, on the two indexes', up(both), up(P['wpiold']), 'Ministry of Statistics, 2011-12 index', 1, 5, '%', n=6, note='the new index weighs sun and wind, which the old one did not')
+    yield prices
+
+
 def german_overview():
     """The figures the two German overview pages work out for themselves"""
     import de
@@ -1554,6 +1621,39 @@ def japan():
         jobs = {y: sum(v[c][y][i] for c in v if c != 'JP') for i in (4,) for v in (R['jobs'],) for y in R['jobs']['JP']}
         series('Japan', 'People working in factories: 47 prefectures added up', yr(jobs), yr({y: v[4] for y, v in R['jobs']['JP'].items()}), 'the national figure', 3, 0.005, 'k', True, n=3)
     yield ages
+
+    G = J('jp_public.json')
+    if not G:
+        return
+    M, L = {k: dict(v) for k, v in G['month'].items()}, G['levels']
+
+    def treasury():
+        total = {d: M['DEBT'].get(f'{d[:5]}{int(d[5:7]) + 2:02d}-01') for d, _ in G['owed']['TOTAL']}
+        series('Japan', 'Central government debt', total, dict(G['owed']['TOTAL']), 'Ministry of Finance', 2, 0.001, '¥T', True, n=20)
+        cash = {y: [v for d, v in M['TAXIN'].items() if f'{y}-04' <= d < f'{int(y) + 1}-04'] for y in G['actual']}
+        series('Japan', 'Tax paid to the treasury over a fiscal year, against the settled budget', yr({y: sum(v) for y, v in cash.items() if len(v) == 12}), yr({y: o['tax'] for y, o in G['actual'].items()}), 'Ministry of Finance, budget results', 2, 0.05, '¥T', True, n=10, note='cash arrives into May of the next year, so the two never match exactly')
+        fy = {y: o['spending'] / o['gdppct'] * 100 for y, o in G['book']['budgets'].items() if o.get('gdppct')}
+        series('Japan', 'GDP over a fiscal year', yr(G['gdp']), yr(fy), 'Ministry of Finance, from its budget and its share of GDP', 2, 0.006, '¥T', True, n=10)
+    yield treasury
+
+    def government():
+        f = {y: sum(v[y] for k, v in G['functions'].items() if k not in ('TOTAL', 'oldage')) for y in G['functions']['TOTAL']}
+        series('Japan', 'Government spending by purpose adds up', yr(f), yr(G['functions']['TOTAL']), 'Cabinet Office, published total', 3, 0.001, '¥T', True)
+        whole = {y: L['EXPENSE']['all'][y] + L['INVEST']['all'][y] for y in L['EXPENSE']['all']}
+        series('Japan', 'Government spending, two tables of the accounts', yr(whole), yr(G['functions']['TOTAL']), 'Cabinet Office, spending by purpose', 2, 0.05, '¥T', True, n=8, note='the tables treat interest and sales by government differently')
+        series('Japan', 'Deficit of all levels is the sum of the levels', yr({y: sum(L['BALANCE'][k][y] for k in ('central', 'local', 'social')) for y in L['BALANCE']['all']}), yr(L['BALANCE']['all']), 'Cabinet Office, published total', 3, 0.01, '¥T')
+        H = {k: dict(v) for k, v in G['holders'].items()}
+        series('Japan', 'Seven kinds of holder own nearly all government bonds', {d: sum(H[k][d] for k in H if k != 'TOTAL') / v * 100 for d, v in H['TOTAL'].items()}, {d: 100 for d in H['TOTAL']}, 'Bank of Japan, published total', 3, 6, n=20, note='the rest is state lenders, investment funds, brokers and companies')
+    yield government
+
+    def against_imf():
+        ours = {}
+        for d, v in G['bis']['JP_G_N']:
+            if d[5:7] == '10':
+                ours[f'{d[:4]}-01-01'] = v
+        series('Japan', 'Government debt, % of GDP', ours, fred('GGGDTAJPA188N'), 'International Monetary Fund via FRED (GGGDTAJPA188N)', 1, 40, 'pts', n=6, note='the IMF counts more: debt between parts of government, and other liabilities')
+        series('Japan', 'Deficit of all levels, % of GDP', yr({y: v / G['gdp'][y] * 100 for y, v in L['BALANCE']['all'].items()}), fred('GGNLBAJPA188N'), 'International Monetary Fund via FRED (GGNLBAJPA188N)', 1, 1.5, 'pts', n=6, note='calendar years there, fiscal years here')
+    yield against_imf
 
 
 def energy():
@@ -2271,7 +2371,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (uk_power, ()), (germany, ()), (japan, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_overview, ()), (india, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (uk_power, ()), (germany, ()), (japan, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_overview, ()), (india, ()), (india_power, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

@@ -81,6 +81,34 @@ def places(at):
     return out
 
 
+def public(at):
+    """Government money: budgets, the accounts of every level of government, and debt. Trillions of yen; years are fiscal years from April"""
+    raw = {n: data(n) for n in ('budget', 'govt', 'debt', 'gdp')}
+    B, G, D = (raw[n]['data'] for n in ('budget', 'govt', 'debt'))
+    with open(os.path.join(SRC, 'budget_book.json'), encoding='utf-8') as f:
+        K = json.load(f)
+    q, gdp = raw['gdp']['data']['cash']['GDP'], {}
+    for y in range(1994, 2100):  # the four quarters from April, each published at a yearly rate
+        four = [q.get(t) for t in (f'{y}-04-01', f'{y}-07-01', f'{y}-10-01', f'{y + 1}-01-01')]
+        if None not in four:
+            gdp[str(y)] = round(sum(four) / 4000, 2)
+    past = max(B['settled'])
+    plans = {y: {'tax': o['tax'], 'spending': o['spending'], 'bonds': o['bonds']} for y, o in K['budgets'].items()}
+    now = {y: {'tax': o['tax'], 'spending': o['total'], 'bonds': o['bonds']} for y, o in B['revised'].items()}
+    x = K['extra']
+    # the ministry's own table lists a budget once parliament has passed it; until then it is the cabinet's proposal
+    waiting = {'extra': now.get(x['year'], {}).get('spending', 0) < x['spending'] - 0.01, 'draft': K['draft']['year'] not in now}
+    if waiting['extra']:
+        now[x['year']] = {k: x[k] for k in ('tax', 'spending', 'bonds')}
+    done = {y: {'tax': o['tax'], 'spending': B['spent'][y]['TOTAL'], 'bonds': o['bonds']} for y, o in B['settled'].items() if y in B['spent']}
+    tr = lambda o, k=1e-4, n=3: r({t: v * k for t, v in o.items()}, n)
+    hold = {k[2:]: tr(v) for k, v in D.items() if k.startswith('H_')}
+    return {'generated': at, 'read': min(v['at'] for n, v in raw.items() if n != 'gdp'), 'last': past, 'waiting': waiting, 'gdp': gdp, 'plan': plans, 'revised': now, 'actual': done, 'spent': B['spent'], 'book': K, 'levels': G['levels'], 'functions': G['functions'],
+            'owed': {k: r(v, 3) for k, v in B['owed'].items()}, 'holders': hold, 'bills': {k[2:]: tr(v) for k, v in D.items() if k.startswith('T_')},
+            'net': {'ASSETS': tr(D['GOVASSETS']), 'NET': tr(D['GOVNET']), 'FUND': tr(D['PENSIONFUND'])}, 'month': {k: tr(D[k], n=4) for k in ('DEBT', 'BYBOJ', 'TAXIN', 'SOCIALOUT', 'DEFENCEOUT', 'WORKSOUT', 'LOCALOUT')}, 'bis': {k: r(v, 1) for k, v in D['bis'].items()}}
+
+
 if __name__ == '__main__':
+    C.write_json('jp_public.json', public(C.now_utc().isoformat(timespec='minutes')))
     C.write_json('jp_places.json', places(C.now_utc().isoformat(timespec='minutes')))
     C.write_json('jp.json', build(C.now_utc().isoformat(timespec='minutes')))

@@ -60,6 +60,9 @@ function inspect(phone) {
       const s = getComputedStyle(a);
       if (/(auto|scroll|hidden|clip)/.test(s.overflowX + s.overflowY)) { const q = a.getBoundingClientRect(); r = { left: Math.max(r.left, q.left), top: Math.max(r.top, q.top), right: Math.min(r.right, q.right), bottom: Math.min(r.bottom, q.bottom) }; }
     }
+    // a first column that stays put covers the cells that slide under it
+    const pin = e.closest('tr')?.firstElementChild;
+    if (pin && !pin.contains(e)) { const s = getComputedStyle(pin); if (s.position === 'sticky' && !/^(transparent|rgba\(.*, 0\))$/.test(s.backgroundColor)) r.left = Math.max(r.left, pin.getBoundingClientRect().right); }
     r.width = r.right - r.left; r.height = r.bottom - r.top;
     if (r.width > 1 && r.height > 1) leaves.push({ e, r, t: own.slice(0, 40) });
     if (phone && r.right > innerWidth + 2 && !e.closest('.table-wrap, .seg, .subtabs, .controls, .chart, svg, [style*="overflow"]')) {

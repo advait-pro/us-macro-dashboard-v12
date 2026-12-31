@@ -383,6 +383,175 @@ def f_future():
     return out
 
 
+BUDGET = 'https://www.mof.go.jp/policy/budget/reference/statistics/'  # the Finance Ministry's tables of every budget and its result
+ERA = {'昭和': 1925, '平成': 1988, '令和': 2018}
+PURPOSE = {'社会保障関係費': 'social', '文教及び科学振興費': 'education', '国債費': 'debt', '地方交付税交付金': 'local', '地方特例交付金': 'local', '地方財政関係費': 'local', '防衛関係費': 'defence', '公共事業関係費': 'works', '合計': 'TOTAL'}
+
+
+def era(s):
+    """The western year of a Japanese one such as 平成元 or 令和7"""
+    m = re.search(r'(昭和|平成|令和)\s*(元|\d+)', str(s))
+    return ERA[m.group(1)] + (1 if m.group(2) == '元' else int(m.group(2))) if m else None
+
+
+def plain(c):
+    return re.sub(r'[\s\u3000（）()]', '', str(c or ''))
+
+
+def purposes(ws, col):
+    """One year's general account by purpose, trillions of yen. A heading in brackets is followed by its parts and then 計, their sum"""
+    out, head = {}, None
+    for r in ws.iter_rows(values_only=True):
+        n = next((plain(c) for c in r[:3] if plain(c) and not re.match(r'^\d+\.$', plain(c))), '')
+        v = num(r[col]) if len(r) > col else None
+        if n in PURPOSE and v is None:
+            head = PURPOSE[n]
+        elif v is not None and (n in PURPOSE or (n == '計' and head)):
+            k = PURPOSE.get(n) or head
+            out[k] = out.get(k, 0) + v / 1e9
+            head = None if n == '計' else head
+    return out
+
+
+def f_budget():
+    """The central government's general account since 1967: results by purpose, and revenue after the year's extra budgets and as it turned out"""
+    def result():
+        wb, out = book(BUDGET + '20.xlsx'), {}
+        for ws in wb.worksheets:
+            y = era(ws.title)
+            if y and y >= 1975:
+                out[str(y)] = {k: round(v, 4) for k, v in purposes(ws, 4).items()}
+        bad = [y for y, o in out.items() if not {'social', 'debt', 'local', 'defence', 'works', 'education', 'TOTAL'} <= set(o) or sum(v for k, v in o.items() if k != 'TOTAL') > o['TOTAL']]
+        if bad or len(out) < 50:
+            raise ValueError(f'spending by purpose: {len(out)} years, trouble in {bad}')
+        return out
+
+    def revenue(f):
+        out, base = {}, None
+        for r in book(BUDGET + f).worksheets[0].iter_rows(values_only=True):
+            base = next((ERA[k] for k in ERA if plain(r[0]) == k), base)
+            n = plain(r[1])
+            if base and (n == '元' or n.isdigit()) and num(r[15]):
+                out[str(base + (1 if n == '元' else int(n)))] = {'tax': num(r[6]) / 1e6, 'bonds': num(r[13]) / 1e6, 'carried': (num(r[14]) or 0) / 1e6, 'total': num(r[15]) / 1e6}
+        if len(out) < 40:
+            raise ValueError(f'{f}: {len(out)} years')
+        return out
+
+    def owed():
+        """Bonds and borrowing of the central government by kind, end of each quarter, trillions of yen"""
+        import xlrd
+        ws = xlrd.open_workbook(file_contents=get('https://www.mof.go.jp/english/policy/jgbs/reference/gbb/suii.xls')).sheet_by_index(0)
+        rows = [ws.row_values(i) for i in range(ws.nrows)]
+        i = next(i for i, r in enumerate(rows) if sum('December' in str(c) or 'March' in str(c) for c in r) > 3)
+        when = {j: re.search(r'(\d{4})\s+(March|June|September|December)', str(c)) for j, c in enumerate(rows[i])}
+        when = {j: f"{m.group(1)}-{ {'March': '01', 'June': '04', 'September': '07', 'December': '10'}[m.group(2)] }-01" for j, m in when.items() if m}
+        out, top = {}, ''
+        for r in rows[i + 1:]:
+            n = ' '.join(str(c) for c in r[:3])
+            top = 'GEN' if 'General Bonds' in n else 'FILP' if 'Fiscal In' in n else 'OTHER' if str(r[1]).strip() else top
+            k = 'GOVBONDS' if n.startswith('内') else 'GEN' if 'General Bonds' in n else 'FILP' if 'Fiscal In' in n else 'LOANS' if 'Borrowing' in n else 'BILLS' if 'Financing' in n else 'TOTAL' if 'Total' in n else \
+                top + '_LONG' if '10年以上' in n else top + '_MEDIUM' if '2年から5年' in n else top + '_SHORT' if '1年以下' in n and top == 'GEN' and 'GEN_SHORT' not in out else None
+            if k and k not in out:
+                out[k] = {when[j]: num(r[j]) / 1e4 for j in when if num(r[j]) is not None}
+            if k == 'TOTAL':
+                break
+        if not {'GOVBONDS', 'GEN', 'FILP', 'LOANS', 'BILLS', 'TOTAL', 'GEN_LONG', 'GEN_MEDIUM', 'GEN_SHORT'} <= {k for k, v in out.items() if len(v) > 10}:
+            raise ValueError(f'central government debt: {sorted(out)}')
+        return out
+    return each('budget', {'spent': result, 'revised': lambda: revenue('03.xlsx'), 'settled': lambda: revenue('04.xlsx'), 'owed': owed}, 2)
+
+
+LEVELS = {'Central': 'central', 'Local': 'local', 'Social security': 'social', 'Consolidations': 'between', 'General': 'all'}
+GFS = {'1 Revenue': 'REV', '11 Taxes': 'TAX', '111 Taxes on income, profits, and capital gains': 'INCOME', '1111 Payable by individuals': 'PEOPLE', '113 Taxes on property': 'PROPERTY', '114 Taxes on goods and services': 'GOODS', '11411 Value-added taxes': 'VAT', '12 Social contributions': 'CONTRIB',
+       '2 Expense': 'EXPENSE', '21 Compensation of employees': 'PAY', '22 Use of goods and services': 'USE', '24 Interest': 'INTEREST', '27 Social benefits': 'BENEFITS', '31 Net acquisition of nonfinancial assets': 'INVEST', 'Net lending/borrowing': 'BALANCE'}
+FUNCTIONS = {'1.': 'general', '2.': 'defence', '3.': 'safety', '4.': 'economy', '5.': 'environment', '6.': 'housing', '7.': 'health', '8.': 'culture', '9.': 'education', '10.': 'social'}
+
+
+def f_govt():
+    """All levels of government in the annual accounts, fiscal years from April, trillions of yen"""
+    base = link(ESRI + '/en/sna/kakuhou/kakuhou_top.html', 'annual_report_e')
+
+    def levels():
+        rows = list(book(link(base, 's6_2_en')).worksheets[0].iter_rows(values_only=True))
+        i = next(i for i, r in enumerate(rows) if sum(1900 < (num(c) or 0) < 2100 for c in r) > 10)
+        cols, y = {}, None
+        for j in range(1, len(rows[i])):
+            y = int(num(rows[i][j]) or 0) or y
+            # the first year stands one column in, above the first of its five sectors or the one beside it
+            cols[j] = LEVELS.get(re.sub(r'\s+', ' ', str(rows[i + 1][j] or '')).strip())
+        first = int(next(num(c) for c in rows[i] if 1900 < (num(c) or 0) < 2100))
+        order = [j for j in cols if cols[j]]
+        if [cols[j] for j in order[:5]] != list(LEVELS.values()) or len(order) % 5:
+            raise ValueError('government sectors moved')
+        out = {}
+        for r in rows[i + 2:]:
+            n = re.sub(r'\s+', ' ', str(r[0] or '')).strip()
+            k = next((k for t, k in GFS.items() if n == t or n.startswith(t) and len(t) > 30), None)
+            if k and k not in out:
+                out[k] = {}
+                for q, j in enumerate(order):
+                    if num(r[j]) is not None:
+                        out[k].setdefault(cols[j], {})[str(first + q // 5)] = round(num(r[j]) / 1000, 4)
+        if set(out) != set(GFS.values()):
+            raise ValueError(f'government accounts without {set(GFS.values()) - set(out)}')
+        return out
+
+    def functions():
+        """Spending by purpose. The newest release may list this table before its file is up, so the one before it is asked for too"""
+        year = int(re.search(r'(\d{4})annual', base).group(1))
+        for u in (base, base.replace(str(year), str(year - 1))):
+            try:
+                wb = book(link(u, r's7n?_en'))
+                break
+            except Exception as e:
+                err = e
+        else:
+            raise err
+        out = {}
+        for ws in wb.worksheets:
+            if not ws.title.strip().isdigit():
+                continue
+            for r in ws.iter_rows(values_only=True):
+                n = re.sub(r'\s+', ' ', str(r[0] or '')).strip()
+                k = 'TOTAL' if n == 'Total' else 'oldage' if re.match(r'10\. 2 ', n) else FUNCTIONS.get(n.split(' ')[0]) if re.match(r'^\d+\. [A-Z]', n) else None
+                if k:
+                    out.setdefault(k, {})[ws.title.strip()] = round(sum(num(r[j]) or 0 for j in (1, 4, 5, 6, 7, 8, 9)) / 1000, 4)  # columns 2 and 3 are parts of 1
+        last = max(out['TOTAL'])
+        if abs(sum(out[k][last] for k in FUNCTIONS.values()) - out['TOTAL'][last]) > 0.01:
+            raise ValueError('spending by purpose does not add up')
+        return out
+    return {**each('government accounts', {'levels': levels, 'functions': functions}, 2), 'release': {'page': base}}
+
+
+# everyone who holds government bonds in the Bank of Japan's accounts of money flows
+HOLDERS = {'boj': 110, 'banks': 120, 'insurers': 131, 'pensions': 140, 'public': 420, 'households': 430, 'abroad': 500, 'TOTAL': 700}
+TREASURY = {'DEBT': 'PFGD1', 'BYBOJ': 'PFGD220', 'TAXIN': 'PFRP2113@', 'SOCIALOUT': 'PFRP2123', 'DEFENCEOUT': 'PFRP@01', 'WORKSOUT': 'PFRP2143', 'LOCALOUT': 'PFRP2153'}
+
+
+def f_debt():
+    """Who the government owes, the treasury's money in and out each month, and debt against other countries"""
+    jobs = {f'H_{k}': (lambda c=c: boj('FF', f'FOF_FFAS{c}A311', '1997')) for k, c in HOLDERS.items()}
+    jobs |= {f'T_{k}': (lambda c=c: boj('FF', f'FOF_FFAS{c}A310', '1997')) for k, c in HOLDERS.items() if k in ('boj', 'banks', 'abroad', 'TOTAL')}
+    jobs |= {'GOVASSETS': lambda: boj('FF', 'FOF_FFAS420A900', '1997'), 'GOVNET': lambda: boj('FF', 'FOF_FFAS420L700', '1997'), 'PENSIONFUND': lambda: boj('FF', 'FOF_FFAS423A900', '1997')}
+    jobs |= {k: (lambda c=c, d='PF02' if c.startswith('PFGD') else 'PF01': boj(d, c, '1982')) for k, c in TREASURY.items()}
+
+    def bis():
+        want = ('JP', 'US', 'GB', 'DE', 'FR', 'IT')
+        try:
+            t = get('https://stats.bis.org/api/v1/data/WS_TC/Q.' + '+'.join(want) + '.H+N+G.A.M+N.770.A/all?format=csv&startPeriod=1980', tries=1).decode('utf-8-sig')
+            got = [(x['BORROWERS_CTY'], x['TC_BORROWERS'], x['VALUATION'], x['TIME_PERIOD'], float(x['OBS_VALUE'])) for x in csv.DictReader(io.StringIO(t)) if x['OBS_VALUE']]
+        except Exception:
+            got = [(c['BORROWERS_CTY'], c['TC_BORROWERS'], c['VALUATION'], q, v) for c, ser in C.bis_bulk('WS_TC', FREQ='Q', BORROWERS_CTY=want, TC_BORROWERS=['H', 'N', 'G'], TC_LENDERS='A', VALUATION=('M', 'N'), UNIT_TYPE='770', TC_ADJUST='A') for q, v in ser.items() if q >= '1980' and v is not None]
+        out = {}
+        for c, who, kind, q, v in got:
+            if who == 'G' or c == 'JP':
+                out.setdefault(f'{c}_{who}_{kind}', {})[day(q)] = v
+        if len({k[:2] for k in out if '_G_' in k}) < len(want):
+            raise ValueError(f'BIS: {sorted(out)}')
+        return out
+    return each('government debt', {**jobs, 'bis': bis}, 3)
+
+
 def part(name):
     try:
         d = globals()['f_' + name]()
@@ -399,7 +568,7 @@ def part(name):
         print(f'FAILED {name}: {type(e).__name__}: {str(e)[:160]}')
 
 
-PARTS = ('estat', 'boj', 'gdp', 'output', 'accounts', 'cpi', 'mood', 'customs', 'yields', 'energy', 'homes', 'places', 'placejobs', 'ages', 'future')
+PARTS = ('estat', 'boj', 'gdp', 'output', 'accounts', 'cpi', 'mood', 'customs', 'yields', 'energy', 'homes', 'places', 'placejobs', 'ages', 'future', 'budget', 'govt', 'debt')
 
 if __name__ == '__main__':
     for n in sys.argv[1].split(',') if len(sys.argv) > 1 else PARTS:

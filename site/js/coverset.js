@@ -260,6 +260,16 @@ export const COVERSET = {
     refining: { title: ['Every refinery ', 'in the country'], scene: 'refinery', seed: 133, sub: 'What goes in, what comes out and what gets burned.' },
     gas: { title: ['Gas from home, ', 'gas by ship'], scene: 'harbor', seed: 134, sub: 'What India produces, what it buys, and from whom.' },
   },
+  'in-power': {
+    made: { title: ['Coal by day and night, ', 'sun by day'], scene: 'power', seed: 191, sub: 'Where India\'s electricity comes from, month by month.' },
+    stations: { title: ['The plants that ', 'light India'], scene: 'factory', seed: 192, sub: 'Every large station: its size, its output and how hard it ran.' },
+    capacity: { title: ['What India ', 'has built'], scene: 'windsolar', seed: 193, sub: 'Coal, sun, wind, water and atoms, and what is added each year.' },
+    states: { title: ['Power, ', 'state by state'], scene: 'terraces', seed: 194, sub: 'Who makes it, who needs it and how much is lost on the way.' },
+    need: { title: ['How much is asked for, ', 'how much arrives'], scene: 'skyline', seed: 195, sub: 'Demand, shortages and the hottest hours of the year.' },
+    coal: { title: ['The coal in ', 'the yard'], scene: 'tankfarm', seed: 196, sub: 'Stocks at the power stations, who is running short, and plants out of order.' },
+    grid: { title: ['Lines out of ', 'the desert'], scene: 'pipeline', seed: 197, sub: 'New high-voltage lines, power lost on the way, and trade with neighbours.' },
+    use: { title: ['Factories, homes ', 'and water pumps'], scene: 'industries', seed: 198, sub: 'Who uses the power, and how its price has moved.' },
+  },
   'in-liquidity': { _: { title: ['Money at the ', 'Reserve Bank'], scene: 'reservoir', seed: 79, sub: 'Cash parked by banks, what adds to it or drains it, reserves and the rupee.' } },
   'jp-demographics': {
     population: { title: ['A country with ', 'fewer people each year'], scene: 'patchwork', seed: 194, sub: 'All 47 prefectures, who moves where, and the official projection to 2070.' },
@@ -267,6 +277,13 @@ export const COVERSET = {
     income: { title: ['What each prefecture ', 'earns'], scene: 'market', seed: 196, sub: 'Income and output per person, the minimum wage and jobs open.' },
     education: { title: ['Leaving home ', 'to study'], scene: 'skyline', seed: 197, sub: 'Who goes on after high school, who stays close to home and who holds a degree.' },
     industries: { title: ['What people do ', 'for work'], scene: 'industries', seed: 198, sub: 'Nineteen industries in every prefecture, and how the mix has moved.' },
+  },
+  'jp-fiscal': {
+    budget: { title: ['What Japan ', 'collects and spends'], scene: 'capitol', seed: 200, sub: 'Every level of government since 1994, and the treasury\'s money month by month.' },
+    mix: { title: ['What people pay in, ', 'and what it buys'], scene: 'ledger', seed: 201, sub: 'Taxes, contributions and spending by purpose, with the draft budget for 2027.' },
+    plan: { title: ['The plan ', 'and what happened'], scene: 'blueprint', seed: 202, sub: 'First budgets, extra budgets and results since 1975.' },
+    debt: { title: ['Who lends ', 'to Japan'], scene: 'reservoir', seed: 203, sub: 'The debt, the central bank\'s share, and what the government owns in return.' },
+    interest: { title: ['When rates ', 'rise again'], scene: 'commute', seed: 204, sub: 'The interest bill, the average rate, and the cost of an ageing population.' },
   },
   'jp-economy': {
     growth: { title: ['How fast Japan ', 'grows'], scene: 'skyline', seed: 182, sub: 'Real GDP, output a person, and the spending and investment behind it.' },
@@ -285,5 +302,5 @@ export const COVERSET = {
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
   'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-power': 'UK · Power and utilities', 'uk-liquidity': 'UK · Liquidity',
   'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States', 'de-fiscal': 'Germany · Public finances and debt', 'de-external': 'Germany · Balance of payments and trade', 'de-rates': 'Germany · Rates and credit', 'de-liquidity': 'Germany · Liquidity', 'de-banking': 'Germany · Banking', 'de-energyflows': 'Germany · Energy flows', 'de-oilgas': 'Germany · Oil and gas', 'de-power': 'Germany · Power and utilities',
-  'jp-economy': 'Japan · Economy', 'jp-demographics': 'Japan · Demographics',
-  'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-energyflows': 'India · Energy flows', 'in-oilgas': 'India · Oil and gas', 'in-liquidity': 'India · Liquidity' };
+  'jp-economy': 'Japan · Economy', 'jp-demographics': 'Japan · Demographics', 'jp-fiscal': 'Japan · Public finances and debt',
+  'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-energyflows': 'India · Energy flows', 'in-oilgas': 'India · Oil and gas', 'in-power': 'India · Power and utilities', 'in-liquidity': 'India · Liquidity' };
