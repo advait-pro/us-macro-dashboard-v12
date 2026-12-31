@@ -5204,7 +5204,7 @@
      "body": [
       "The number of new jobs has lost most of its meaning. If the breakeven is close to zero, a month in which employment falls is almost as likely as one in which it rises, with nothing wrong in either.",
       "The share of 25 to 54-year-olds with a job is a better guide, since it has no trap about who is looking and little trouble with retirement. By that measure not much happened last year, good or bad.",
-      "That may be the plainest account of 2026. A market in which few people are hired, few are fired, and the total slowly shrinks at the edges can look healthy in one figure and sick in the next, and be neither."
+      "That may be the plainest account of 2026. A market in which hiring is slow, layoffs are rare and the share of people at work slips a little can look healthy in one figure and sick in the next, and be neither."
      ]
     }
    ],
@@ -8412,7 +8412,7 @@
    "tab": "banking",
    "kicker": "Banking",
    "title": "After 1990 America's banks bought $286 billion more of government-backed bonds and lent $58 billion less to business",
-   "dek": "Between the summer of 1990 and the end of 1992 the Federal Reserve cut its rate by five points, and lending to companies shrank. It became known as the credit crunch, a time when banks wouldn't lend. They were lending a great deal. They had found bonds that the government stood behind, and in a roundabout way that is what the Fed's cuts were for.",
+   "dek": "Between the summer of 1990 and the end of 1992 the Federal Reserve cut its rate by five points, and lending to companies shrank. It became known as the credit crunch, a time when banks wouldn't lend. They were lending a great deal. They had found bonds that the government stood behind, and in a roundabout way that is how the Fed's cuts did their work.",
    "from": "1990-01",
    "to": "1995-12",
    "stats": [
@@ -8579,7 +8579,7 @@
      "title": "A cure or a gift?",
      "body": [
       "The profits from the gap rebuilt the banks' capital, and by 1994 they were eager to lend again. It cost the budget nothing that anyone had to vote for. Some admire it as a quiet rescue that needed no bailout.",
-      "Others say that savers paid, through low interest on their deposits, and small firms paid by going without loans for three years, and that it would have been quicker and more honest to put money into the banks. Unemployment reached {max:UNRATE@1991-01..1993-12|pct1} in {maxd:UNRATE@1991-01..1993-12}, more than a year after the recession ended. After 2008 the government did put in capital, within weeks, and was attacked for that."
+      "Others say that savers paid, through low interest on their deposits, and small firms paid by going without loans for three years, and that it would have been quicker and more honest to put money into the banks. Unemployment reached {max:UNRATE@1991-01..1993-12|pct1} in June 1992, more than a year after the recession ended. After 2008 the government did put in capital, within weeks, and was attacked for that."
      ],
      "chart": {
       "title": "The gap that healed the banks",
@@ -8649,7 +8649,7 @@
    "tab": "energy",
    "kicker": "Energy",
    "title": "In 2008 Washington mailed out $96 billion to revive spending. Dearer foreign oil took $137 billion",
-   "dek": "Ask what caused the recession of 2008 and people will say houses and banks. For most of that year, before Lehman Brothers fell, Americans talked about gasoline. In the spring the government sent checks to 130 million households so that they would spend. They did. A good deal of it went into the tank and out of the country.",
+   "dek": "Ask what caused the recession of 2008 and people will say houses and banks. For most of that year, before Lehman Brothers fell, Americans talked about gasoline. In the spring the government sent payments to about 120 million people so that they would spend. Over the year to July the bill for foreign oil rose by more than all of those payments together.",
    "from": "2006-01",
    "to": "2009-12",
    "stats": [
@@ -8674,7 +8674,7 @@
     {
      "title": "Nobody turned off a tap",
      "body": [
-      "The oil shocks of the 1970s had an embargo, a revolution and a war. In 2007 nobody stopped selling. China and other growing countries wanted more every year, and the world wasn't producing any more. When supply is stuck the price has to rise until somebody goes without. On July 11, 2008 it touched $147.27 for part of a day.",
+      "The oil shocks of the 1970s had an embargo, a revolution and a war. In 2007 nobody stopped selling. China and other growing countries wanted more every year, and world output had stopped growing. When supply is stuck the price has to rise until somebody goes without. On July 11, 2008 it touched $147.27 for part of a day.",
       "Congress held hearings about speculators. Economists who looked for them later checked whether oil had been piling up in tanks, as it would if traders were hoarding. It hadn't."
      ],
      "chart": {
@@ -8714,7 +8714,7 @@
      "body": [
       "In February 2008 Congress passed rebates with large majorities of both parties, and President Bush signed them. Most were paid between late April and July, about $96 billion to households.",
       "Over the same time the country was buying ten million barrels of foreign crude a day. In the year to July 2007 that cost $232 billion. In the year to July 2008 it cost $369 billion, for slightly less oil. The extra $137 billion was more than the rebates (calculated). In effect the checks were passed on to oil producers abroad, with something added.",
-      "Studies found that people did spend a large part of the money within a few months. Total spending after inflation still slipped between May and August."
+      "How much of the money people spent is disputed. One study, which asked them, puts it at about a third. Another, which followed what they bought, finds that about half went within the same quarter. Either way, total spending after inflation slipped between May and August."
      ],
      "quote": "In effect the checks were passed on to oil producers abroad, with something added.",
      "chart": {
@@ -8832,7 +8832,7 @@
     {
      "title": "A leak in the bucket",
      "body": [
-      "Rebates are judged by whether people spend them. In 2008 they did, and the economy shrank. That was taken by some as proof that such checks don't work, and by others as proof that they were too small.",
+      "Rebates are judged by whether people spend them. In 2008 they spent some of the money, and the economy still shrank. That was taken by some as proof that such checks don't work, and by others as proof that they were too small.",
       "The oil bill suggests a different question, about where the money goes next. A dollar spent at a diner is somebody's wage. A dollar that pays for a dearer barrel from abroad has done its work in this country as soon as the pump clicks off."
      ]
     }
@@ -8854,7 +8854,7 @@
      "cite": "Busse, Knittel and Zettelmeyer (2013), *Are Consumers Myopic? Evidence from New and Used Car Purchases*, American Economic Review."
     }
    ],
-   "sources": "Energy Information Administration (oil and gasoline prices, crude imports and exports), Bureau of Economic Analysis (car sales, household spending), Bureau of Labor Statistics (prices), University of Michigan (expected inflation), press reports of 2008 (daily oil prices, General Motors), and research on the rebates of 2008 ($96 billion; other counts, which include tax reductions, run up to about $117 billion). Calculated here: net imports of crude, a yearly average in barrels a day, times 365 and the average price of WTI over the same twelve months. Importers paid somewhat less than WTI for heavier oil, so the bill is a little overstated. Some of the money came back, since oil producers buy American goods and bonds. Oil and gasoline are monthly averages."
+   "sources": "Energy Information Administration (oil and gasoline prices, crude imports and exports), Bureau of Economic Analysis (car sales, household spending), Bureau of Labor Statistics (prices), University of Michigan (expected inflation), press reports of 2008 (daily oil prices, General Motors), and research on the rebates of 2008 ($96 billion; other counts, which include tax reductions, run up to about $117 billion; a third spent, Sahm, Shapiro and Slemrod, 2009; about half, Parker, Souleles, Johnson and McClelland, 2013). Calculated here: net imports of crude, a yearly average in barrels a day, times 365 and the average price of WTI over the same twelve months. Importers paid somewhat less than WTI for heavier oil, so the bill is a little overstated. Some of the money came back, since oil producers buy American goods and bonds. Oil and gasoline are monthly averages."
   },
   {
    "kind": "case",
@@ -8888,7 +8888,7 @@
      "title": "Until Monday it was normal",
      "body": [
       "Shares had been falling since late February and Treasuries rising, as they are supposed to. On Monday, March 9 the ten-year yield closed at 0.54%, the lowest on record until then. Someone who owned both was losing on one and earning on the other.",
-      "Then both fell together. By the Wednesday of the next week the yield was 1.18%. That sounds tiny. For a ten-year bond that pays so little it is a loss of 6% (calculated), or about ten years of its interest."
+      "Then both fell together. By the Wednesday of the next week the yield was 1.18%. That sounds tiny. For a ten-year bond that pays so little it is a loss of 6% (calculated), or about eleven years of its interest."
      ]
     },
     {
@@ -8940,7 +8940,7 @@
     {
      "title": "Only one buyer",
      "body": [
-      "On Sunday, March 15 the Fed promised to buy at least $500 billion of Treasuries. Yields went on rising for three days. On the 19th it began to buy far more, and by the end of the month it had bought about $1 trillion. By March 27 the yield was 0.72%.",
+      "On Sunday, March 15 the Fed promised to buy at least $500 billion of Treasuries. Yields fell on the Monday, then shot up on the Tuesday and the Wednesday. On the 19th it began to buy far more, and by the end of the month it had bought about $1 trillion. By March 27 the yield was 0.72%.",
       "The promise hadn't worked, because the sellers weren't frightened by the future. They needed cash. The Fed pays with reserves that it creates, and it was the only institution able to make as much as was wanted. Its balance sheet went from {v:WALCL@2020-02|tm1} to {v:WALCL@2020-06|tm1}."
      ],
      "chart": {
@@ -9007,7 +9007,7 @@
      "cite": "Barth and Kahn (2021), *Hedge Funds and the Treasury Cash-Futures Disconnect*, Office of Financial Research Working Paper 21-01."
     }
    ],
-   "sources": "US Treasury (daily 10-year yields of March 9, 18 and 27, 2020), Federal Reserve (balance sheet, reserves, the Treasury's account, dollar index), Federal Reserve Bank of Chicago (financial conditions index), S&P 500 at month-end, Vissing-Jorgensen (2021) on the sellers and the Fed's purchases. Calculated here: the price on March 18 of a 10-year bond sold at par on March 9. At 0.54% a year, 6% is about eleven years of interest. Federal debt includes what the government owes its own trust funds. The charts use monthly averages, in which the jump in yields can't be seen."
+   "sources": "US Treasury (daily 10-year yields, March 9 to 27, 2020), Federal Reserve (balance sheet, reserves, the Treasury's account, dollar index), Federal Reserve Bank of Chicago (financial conditions index), S&P 500 at month-end, Vissing-Jorgensen (2021) on the sellers and the Fed's purchases. Calculated here: the price on March 18 of a 10-year bond sold at par on March 9. At 0.54% a year, 6% is about eleven years of interest. Federal debt includes what the government owes its own trust funds. The charts use monthly averages, in which the jump in yields can't be seen."
   },
   {
    "kind": "case",
@@ -10764,7 +10764,7 @@
     {
      "title": "The first exception",
      "body": [
-      "Late payments fell to {v:DRCCLACBS@2020-04|pct1} and went on falling. Congress sent out three rounds of checks and for a time added $600 a week to unemployment benefits. Lenders let people skip payments without marking them as late. The saving rate reached {v:PSAVERT@2020-04|pct0}, the highest ever recorded, because there was nowhere to spend.",
+      "Late payments fell to {v:DRCCLACBS@2020-04|pct1} and went on falling. Congress sent out three rounds of checks and for a time added $600 a week to unemployment benefits. Lenders let people skip payments without marking them as late. The saving rate reached {v:PSAVERT@2020-04|pct0}, the highest ever recorded, because the money came when there was hardly anywhere to spend it.",
       "The New York Fed asked what people had done with the first check. They spent 29% of it, saved 36% and used 35% to pay off debt. Card balances fell from $927 billion at the end of 2019 to $770 billion in early 2021."
      ],
      "chart": {
