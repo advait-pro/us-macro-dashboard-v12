@@ -1899,6 +1899,379 @@
     }
    ],
    "sources": "Everything in figures is from Eurostat's regional accounts and labour force survey. East means the five eastern states without Berlin, and west the ten western ones; the totals, shares and lines set to 100 are calculated here. GDP is in the euros of each year and not corrected for prices, which are lower in the east. The census of 2011 corrected the population downwards in both parts, by about 2%, which accounts for some of the step in that year. Income by region begins in 2012."
+  },
+  {
+   "kind": "case",
+   "id": "forecast-horizon",
+   "tab": "de-economy",
+   "kicker": "Germany · Economy",
+   "title": "Six months before a year begins, a guess that never changes has beaten the Bundesbank's forecast of growth",
+   "dek": "Twice a year the Bundesbank says how fast the German economy will grow. Suppose a rival with no staff and no model wrote down the same number every time: one and a half per cent. Over more than twenty years the rival would have lost to the forecasts made in December and beaten the ones made in June. The reason is more interesting than the score.",
+   "from": "2002-01",
+   "to": "2027-06",
+   "stats": [
+    {
+     "value": "{s:FCDECMISS|pp1a}",
+     "label": "average miss of the growth forecast made in the December before"
+    },
+    {
+     "value": "{s:FCJUNMISS|pp1a}",
+     "label": "average miss of the one made in the June before"
+    },
+    {
+     "value": "{s:FCJUNFLAT|pp1a}",
+     "label": "average miss of saying 1.5% every year, over the same years"
+    },
+    {
+     "value": "{s:FCJUNWON|num0} of {s:FCJUNALL|num0}",
+     "label": "years in which the June forecast was closer than the fixed guess"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The rival",
+     "body": [
+      "It is easy to laugh at a forecast that went wrong. It is also unfair, because everybody's went wrong. A better question is whether the forecast knew anything. To answer that you need somebody to beat, and the cheapest opponent is a person who doesn't look out of the window at all.",
+      "So here is the contest. In one corner is the Bundesbank, with its models, its surveys and its experts. In the other is a card on which somebody has written *one and a half per cent*. Both are asked what growth will be next year. The card gives the same answer in a boom, a bust and a pandemic."
+     ]
+    },
+    {
+     "title": "December goes to the experts",
+     "body": [
+      "The forecast published each December, a few weeks before the year begins, has been off by {s:FCDECMISS|num1} points on average since 2001. The card, for the same years, was off by {s:FCDECFLAT|num1}. The experts were closer in {s:FCDECWON|num0} years out of {s:FCDECALL|num0}.",
+      "They earned it, too. In December 2008 they said that output would fall in 2009, by {v:FCDEC@2009-01|pct1a}. It fell by {v:GREW@2009-01|pct1a}, so the size was badly wrong, but the direction was right and the card would have gone on smiling. In December 2022 they saw a small fall coming and got one. They missed the falls of 2002, 2003 and 2020."
+     ],
+     "chart": {
+      "title": "What December said, and what happened",
+      "from": "2002-01",
+      "to": "2026-06",
+      "series": [
+       {
+        "id": "GREW",
+        "name": "Growth as it turned out",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "FCDEC",
+        "name": "Forecast made in the December before",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2009-01",
+        "label": "Financial crisis"
+       },
+       {
+        "at": "2020-01",
+        "label": "Pandemic"
+       }
+      ],
+      "caption": "The orange line bends the same way as the blue one in most years, only less. A forecaster who isn't sure should do exactly that.",
+      "link": [
+       "#de-economy?s=fc",
+       "Germany economy: Bundesbank forecasts"
+      ]
+     }
+    },
+    {
+     "title": "June goes to the card",
+     "body": [
+      "Now ask six months earlier. The forecast for the next year that comes out in June has been off by {s:FCJUNMISS|num1} points on average, and the card by {s:FCJUNFLAT|num1}. The experts were closer in only {s:FCJUNWON|num0} years of {s:FCJUNALL|num0}.",
+      "Perhaps one and a half was a lucky pick. Try others. A card that says one per cent every year misses by {s:FCJUNFLAT1|num1} points, and a card that says two misses by {s:FCJUNFLAT2|num1}. Perhaps the crises spoiled it. Leave out 2009, 2010, 2020 and 2021, and the June forecast misses by {s:FCJUNCALM|num1} against {s:FCJUNCALMFLAT|num1} for the card. The card wins by more in the quiet years."
+     ],
+     "chart": {
+      "title": "What June said, and what happened",
+      "from": "2003-01",
+      "to": "2027-06",
+      "series": [
+       {
+        "id": "GREW",
+        "name": "Growth as it turned out",
+        "fmt": "pct1",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "FCJUN",
+        "name": "Forecast made in the June before",
+        "fmt": "pct1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2010-01",
+        "label": "Said fall, got boom"
+       }
+      ],
+      "caption": "The one fall that a June forecast ever announced was for 2010, and that year the economy grew by {v:GREW@2010-01|pct1}. The falls that came were not announced.",
+      "link": [
+       "#de-economy?s=fc",
+       "Germany economy: Bundesbank forecasts"
+      ]
+     },
+     "quote": "A forecast doesn't fade evenly with distance. It works, and then quite soon it doesn't."
+    },
+    {
+     "title": "Where the knowledge comes from",
+     "body": [
+      "Six months can't make experts forget their trade. What changes is how much of the answer already exists. A year's growth compares the average of its four quarters with the average of the four before. If output climbed all through the autumn, the next year starts high up the hill, and its average will be above the last one's even if nothing grows at all.",
+      "In December most of that starting height can be measured. In June it can't, because the autumn hasn't happened. A good part of what looks like seeing the future in December is a careful measurement of the recent past. That is no insult. It is most of what can be known."
+     ],
+     "chart": {
+      "title": "One year, seen from closer and closer",
+      "from": "2007-06",
+      "to": "2009-12",
+      "series": [
+       {
+        "id": "FOR2009",
+        "name": "Growth forecast for 2009, by the month it was made",
+        "fmt": "pct1",
+        "color": "var(--color-bad)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2008-12",
+        "label": "Three months after Lehman"
+       }
+      ],
+      "caption": "For a year the number barely moves. Between June 2008 and June 2009 it falls by {d:FOR2009@2008-06..2009-06|num1a} points. By then the worst had happened, and it was even a little too gloomy.",
+      "link": [
+       "#de-economy?s=fc",
+       "Germany economy: Bundesbank forecasts"
+      ]
+     }
+    },
+    {
+     "title": "What the forecasters would say",
+     "body": [
+      "They'd say that the card is a cheat. It can't tell you why, and a central bank has to know why. A forecast is a story in which wages, exports and prices have to fit together. When it turns out wrong you can go back and find which part broke. When the card turns out wrong there is nothing to find.",
+      "They'd also say that the card has been lucky in its times. German growth since 2019 has been nearer to nothing than to one and a half per cent, and if that goes on the card will start to lose. Somebody will then have to change the number on it, and on that day it becomes a forecast. The outcomes used here have been revised as well, though judging each forecast by the figure known a year or so later gives the same winner both times."
+     ]
+    },
+    {
+     "title": "How to read the next one",
+     "body": [
+      "None of this says that forecasts are worthless. It says that they have a range, as a lamp does. For growth in a rich country the lamp reaches about a year. Beyond that the honest forecast is the average, and the honest part of the publication is how wide the misses have been.",
+      "In June 2026 the Bundesbank said that Germany would grow by {v:FCJUN@2027-01|pct1} in 2027. The usual miss at that distance is more than twice as large as the number itself. Read that way it says that growth will probably be low, and that a fall or a fair year would both be ordinary."
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Growth can be forecast about a year ahead, and hardly beyond",
+     "body": "The authors study monthly forecasts of GDP for eighteen rich countries. Forecasts made more than a year and a half before the end of the year they are about were of little value. Most of the useful news arrives later than that.",
+     "cite": "Isiklar and Lahiri (2007), *How Far Ahead Can We Forecast? Evidence from Cross-Country Surveys*, International Journal of Forecasting."
+    },
+    {
+     "title": "Recessions are nearly always a surprise",
+     "body": "Across 63 countries between 1992 and 2014, forecasts were cut in recession years, but too slowly to avoid large errors. Private and official forecasters were about equally late, so it isn't a fault of one kind of institution.",
+     "cite": "An, Jalles and Loungani (2018), *How Well Do Economists Forecast Recessions?*, International Finance."
+    },
+    {
+     "title": "A forecast is only as good as what it assumes",
+     "body": "Central bank staff take the future prices of oil, gas and power from the markets. When they went back over their recent errors on euro area inflation, wrong assumptions, above all about energy, explained about three quarters of them.",
+     "cite": "Chahad, Hofmann-Drahonsky, Meunier, Page and Tirpák (2022), *What Explains Recent Errors in the Inflation Projections of Eurosystem and ECB Staff?*, ECB Economic Bulletin, Issue 3."
+    }
+   ],
+   "sources": "Forecasts are the figures for Germany in the European Central Bank's Macroeconomic Projection Database, made by the Bundesbank in the joint June and December rounds since December 2001. Growth is adjusted for working days and worked out here from Eurostat's quarterly GDP. A miss is the distance between forecast and outcome, whichever way it went, averaged over the years for which both exist. The fixed guess is this site's own yardstick and nobody's forecast."
+  },
+  {
+   "kind": "case",
+   "id": "summer-imports",
+   "tab": "de-power",
+   "kicker": "Germany · Power and utilities",
+   "title": "Germany bought more power than it sold for three years. All of the difference came in the summer half of the year",
+   "dek": "In 2023 one of Europe's great sellers of electricity turned into a buyer, in the year that it closed its last reactors. It looked like a country that could no longer keep its own lights on. A country that is short of power runs short in winter. Germany did its extra buying between April and September.",
+   "from": "2008-01",
+   "to": "2026-10",
+   "stats": [
+    {
+     "value": "{v:POWERNET_Y@2017-01|num0a} TWh",
+     "label": "sold to neighbours beyond what was bought, 2017"
+    },
+    {
+     "value": "{v:POWERNET_Y@2024-01|num0a} TWh",
+     "label": "bought beyond what was sold, 2024"
+    },
+    {
+     "value": "{s:SUMMERTHREE|num0} of {s:NETTHREE|num0} TWh",
+     "label": "of the net buying of 2023 to 2025 fell between April and September"
+    },
+    {
+     "value": "{v:GASRAN@2024-01|pct0}",
+     "label": "of what gas stations could make in a year was made in 2024"
+    }
+   ],
+   "sections": [
+    {
+     "title": "The seller becomes a buyer",
+     "body": [
+      "For years Germany sold electricity to nearly everybody around it. In 2017 it sent out {v:POWEROUT_Y@2017-01|num0} terawatt-hours and took in {v:POWERIN_Y@2017-01|num0}. In 2024 it sent out {v:POWEROUT_Y@2024-01|num0} and took in {v:POWERIN_Y@2024-01|num0}.",
+      "The change came in 2023, and on 15 April that year the last three reactors were switched off. The two facts were soon joined with a *because*. There is something in it. Those reactors would have made power every hour of the day, and without them some had to come from elsewhere. But *elsewhere* could have been a German gas station. The question is why it was so often a foreign one."
+     ],
+     "chart": {
+      "title": "In and out",
+      "from": "2008-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "POWEROUT_Y",
+        "name": "Sold to neighbours, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       },
+       {
+        "id": "POWERIN_Y",
+        "name": "Bought from neighbours, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-01",
+        "label": "Last reactors close"
+       }
+      ],
+      "caption": "The lines cross in 2023. Selling had already been drifting down since 2015, and buying had been rising since 2017, well before the last reactors went.",
+      "link": [
+       "#de-power?s=trade",
+       "Germany power: trade with neighbours"
+      ]
+     }
+    },
+    {
+     "title": "Look at the calendar",
+     "body": [
+      "If a country can't make enough, it shows on the coldest, darkest evenings. That is when heaters, lamps and ovens are all on and the sun is no use. So a shortage has a season, and in Germany it is winter.",
+      "Now split the three buying years in two. From April to September, over 2023, 2024 and 2025, Germany bought {s:SUMMERTHREE|num0} terawatt-hours more than it sold. In the other months, winter included, buying and selling came out almost exactly even. The whole of the net buying happened in the half of the year when people need the least power."
+     ],
+     "chart": {
+      "title": "Summer half and winter half",
+      "kind": "bars",
+      "from": "2015-01",
+      "to": "2025-12",
+      "series": [
+       {
+        "id": "POWERSUMMER",
+        "name": "April to September, TWh",
+        "fmt": "num0",
+        "color": "var(--color-accent)"
+       },
+       {
+        "id": "POWERWINTER",
+        "name": "The other six months, TWh",
+        "fmt": "num0",
+        "color": "var(--color-cool)"
+       }
+      ],
+      "caption": "Above the line Germany bought more than it sold. The summer bars jump in 2023. The winter bars climb too, but only as far as nothing much.",
+      "link": [
+       "#de-power?s=trade",
+       "Germany power: trade with neighbours"
+      ]
+     },
+     "quote": "A shortage has a season. This one came at the wrong time of year."
+    },
+    {
+     "title": "The stations that stayed off",
+     "body": [
+      "Germany had stations that could have run instead. In 2024 its gas stations made {v:GASRAN@2024-01|pct0} of what they could have made by running all year, and its coal stations {v:COALRAN@2024-01|pct0}. An average hides the tight hours, and there were some. Over a summer there was plenty of room.",
+      "They stayed off because of what they cost. A gas station has to buy its gas and a coal station its coal, and both have to buy a permit for the carbon. A French reactor or a Norwegian dam has hardly any cost for one more hour. The European market is built to notice this. Every day a computer matches the bids of the whole region, and where the cables have room, the cheapest station runs, whichever flag it stands under. The German regulator said the same about 2024: it often paid to buy abroad instead of making power at home for more."
+     ]
+    },
+    {
+     "title": "The year it ran the other way",
+     "body": [
+      "The test of an explanation is whether it also works backwards. In 2022 it was France that was in trouble. Cracks caused by corrosion had been found in pipes at its reactors, and many were shut for checks. French power became scarce and very dear.",
+      "So the old direction turned round. Through every year since 2003 more electricity had crossed the border from France than to it. In 2022 Germany sent {v:POWERFRANCE@2022-01|num0a} terawatt-hours more than it received, some of it made from coal. Two years later the reactors were back and {v:POWERFRANCE@2024-01|num0} came the other way. In 2022 the cables covered a real shortage. In 2024 they carried a bargain. On the meter the two look the same."
+     ],
+     "chart": {
+      "title": "Across the Rhine",
+      "from": "2003-01",
+      "to": "2024-12",
+      "series": [
+       {
+        "id": "POWERFRANCE",
+        "name": "From France less to France, TWh a year",
+        "fmt": "num0",
+        "color": "var(--color-ok)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2022-01",
+        "label": "French reactors shut"
+       }
+      ],
+      "caption": "Above zero, power flows to Germany. The one dip below is the year of the French repairs.",
+      "link": [
+       "#de-power?s=trade",
+       "Germany power: trade with neighbours"
+      ]
+     }
+    },
+    {
+     "title": "What still worries people",
+     "body": [
+      "It would be too neat to stop there. Winter used to be when Germany had power to spare: {v:POWERWINTER@2016-01|num0a} terawatt-hours in the winter months of 2016. By 2024 that cushion was gone. Being even over six months leaves plenty of evenings when you are not, and on windless ones in November and December 2024 prices shot up. They shot up in southern Scandinavia too, where people asked why they should pay for a German decision.",
+      "They have a point. A cable shares out cheap power, and it shares out scarcity as well. Whoever sells to a neighbour with a problem has some of the problem. And a station that hardly runs earns little, and its owner may prefer to close it. Whether Germany will have enough on the worst evening of a bad winter is a serious question. The yearly trade balance just isn't the place where the answer is written."
+     ]
+    },
+    {
+     "title": "And then it changed again",
+     "body": [
+      "In the first ten months of 2026 Germany was close to even once more. From April to September it bought only {v:POWERSUMMER@2026-01|num0} terawatt-hours more than it sold, against {v:POWERSUMMER@2024-01|num0} two years before. No reactor had come back.",
+      "That is how you would expect a price to behave, and not how you would expect a shortage to. An import can mean *we can't* or *we needn't*. The figure at the border is the same for both. To tell them apart, ask when it was bought, and what was standing idle at the time."
+     ],
+     "chart": {
+      "title": "Month by month",
+      "from": "2019-01",
+      "to": "2026-10",
+      "series": [
+       {
+        "id": "POWERNET",
+        "name": "Bought less sold, TWh a month",
+        "fmt": "num1",
+        "color": "var(--color-accent)"
+       }
+      ],
+      "notes": [
+       {
+        "at": "2023-04",
+        "label": "Last reactors close"
+       }
+      ],
+      "caption": "The humps are summers. They are tall in 2023 and 2024, lower in 2025 and lower again in 2026.",
+      "link": [
+       "#de-power?s=trade",
+       "Germany power: trade with neighbours"
+      ]
+     }
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Joining markets saves money on both sides of the cable",
+     "body": "The authors add up what Europe gains when its electricity markets are cleared together and not one by one. They find billions of euros a year still to be won, more than the trade was already worth. The gain comes from letting the cheaper station run.",
+     "cite": "Newbery, Strbac and Viehoff (2016), *The Benefits of Integrating European Electricity Markets*, Energy Policy."
+    },
+    {
+     "title": "Prices part when the cable is full",
+     "body": "More German wind and sun pushed French and German prices apart, because the power comes in a few hours and the cables can carry only so much. Clearing the two markets together pulled prices closer again.",
+     "cite": "Keppler, Phan and Le Pen (2016), *The Impacts of Variable Renewable Production and Market Coupling on the Convergence of French and German Electricity Prices*, The Energy Journal."
+    },
+    {
+     "title": "When power is made matters as much as what it costs",
+     "body": "Comparing power stations by their average cost for a unit is misleading, because a unit at noon in June and one on a winter evening are worth different amounts. The paper argues for counting the value of the hours as well. The same goes for a trade balance.",
+     "cite": "Joskow (2011), *Comparing the Costs of Intermittent and Dispatchable Electricity Generating Technologies*, American Economic Review."
+    }
+   ],
+   "sources": "Electricity made, traded and the size of power stations are from Eurostat. Trade counts what flowed through the cables, including power on its way to a third country, so it is larger than the figures for trades agreed that the German regulator publishes, though the balance is similar. The halves of the year, the balances and the share of possible output are worked out here; for the last of these, output before the stations' own use is set against net size, which makes the share slightly too high. The regulator's view of 2024 is in its yearly review of the electricity market."
   }
  ]
 }
