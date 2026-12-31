@@ -6,9 +6,10 @@ import { viewHead, section, failed, panels, panel, readingCell, note, table } fr
 import { rangeControl, controls, C } from './common.js';
 import { chartGrid, combinePanel } from './grid.js';
 import { barChart } from '../bars.js';
+import { forecasts } from './deforecast.js';
 
 export const SUBS = [
-  ['growth', 'Growth'], ['industries', 'GDP by industry'], ['factories', 'Factories and exports'], ['labour', 'Labour'], ['inflation', 'Inflation'], ['energy', 'Energy'],
+  ['growth', 'Growth'], ['industries', 'GDP by industry'], ['factories', 'Factories and exports'], ['labour', 'Labour'], ['inflation', 'Inflation'], ['energy', 'Energy'], ['fc', 'Bundesbank forecasts'],
   ['housing', 'Housing'], ['autos', 'Autos'], ['consumer', 'Consumer'], ['business', 'Business'], ['travel', 'Travel'],
 ];
 
@@ -284,6 +285,7 @@ function industries(root, D, params, setParam) {
 }
 
 export async function render(root, params, { setParam, sub, isCurrent }) {
+  if (sub === 'fc') { await forecasts(root, params, { setParam, isCurrent }); return; }
   let D;
   try { D = await load('de.json'); } catch (e) { root.append(viewHead('Economy'), failed('German data', e)); return; }
   if (!isCurrent()) return;

@@ -664,8 +664,39 @@ def f_power():
     return out
 
 
+# Forecasts: every June and December since 2001 the euro area's central banks publish where they see each country going; the Bundesbank makes Germany's
+FORECAST = {'YER': 'gdp', 'HIC': 'cpi', 'URX': 'jobless', 'STN': 'rate'}
+
+
+def f_forecast():
+    def ask(key, since=''):
+        rows = csv.DictReader(io.StringIO(C.http_get(f'{ECB}MPD/{key}?format=csvdata{since}', headers=PLAIN, timeout=120).decode('utf-8-sig')))
+        return [r for r in rows if r['OBS_VALUE'] and r['PD_ITEM'] in FORECAST and r['PD_ORIGIN'] == '0000']
+    out = {'DE': {}, 'peers': {}, 'euro': {}}
+    this = C.now_utc().year % 100
+
+    def when(code):  # A: December, G: June, W: March, S: September, then the year
+        y = int(code[1:])
+        return f"{(1900 if y > this else 2000) + y}-{dict(A='12', G='06', W='03', S='09')[code[0]]}-01"
+
+    def put(to, r):
+        # F marks a forecast, A a figure already known when it was made
+        to.setdefault(when(r['PD_SEAS_EX']), {}).setdefault(FORECAST[r['PD_ITEM']], {})[r['TIME_PERIOD']] = [float(r['OBS_VALUE']), r['OBS_STATUS']]
+    with cf.ThreadPoolExecutor(3) as ex:
+        a, b, c = [ex.submit(ask, *k) for k in (('A.DE....',), ('A.FR+IT+ES+NL+AT....', '&startPeriod=2020'), ('A.U2.YER+HIC+URX+STN.A+F+I..',))]
+        for r in a.result():
+            put(out['DE'], r)
+        for r in b.result():
+            put(out['peers'].setdefault(r['REF_AREA'], {}), r)
+        for r in c.result():
+            put(out['euro'], r)
+    if len(out['DE']) < 40:
+        raise ValueError(f"{len(out['DE'])} rounds for Germany, expected about 50")
+    return out
+
+
 if __name__ == '__main__':
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money', 'energy', 'oilgas', 'power']
+    want = sys.argv[1].split(',') if len(sys.argv) > 1 else ['eu', 'buba', 'states', 'statebooks', 'statemoney', 'tables', 'public', 'trade', 'rates', 'stocks', 'banks', 'money', 'energy', 'oilgas', 'power', 'forecast']
     for n in want:
         d = part(n, globals()['f_' + n])
         print(n, len(d or {}), 'parts')

@@ -1155,6 +1155,46 @@ def german_power():
     yield others
 
 
+def german_forecasts():
+    import re
+    import subprocess
+    import tempfile
+    import de
+    D = J('de_forecast.json')
+    if not D:
+        return
+    R, A = D['rounds'], D['actual']
+    W = 'https://www.ecb.europa.eu'
+
+    def printed():  # the table the ECB publishes as a PDF, for the newest round with single countries
+        made = max(R)[:7].replace('-', '')
+        page = get(f'{W}/press/projections/html/index.en.html').decode('utf-8', 'replace')
+        page = get(W + re.search(rf'"(/press/projections/html/ecb\.projections{made}_[^"#]+)"', page)[1]).decode('utf-8', 'replace')
+        with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
+            f.write(get(W + re.search(rf'"(/pub/pdf/other/[^"]*breakdown{made}[^"]*\.pdf)"', page)[1]))
+            f.flush()
+            text = subprocess.run(['pdftotext', '-layout', f.name, '-'], capture_output=True, timeout=40).stdout.decode('utf-8', 'replace')
+        head = re.search(r'^\s*((?:20\d\d\s+)+)$', text, re.M)[1].split()
+        n = len(head) // 3
+        for c, nm in (('DE', 'Germany'), ('EA', 'euro area'), ('FR', 'France'), ('IT', 'Italy'), ('ES', 'Spain'), ('NL', 'The Netherlands'), ('AT', 'Austria')):
+            v = [float(x) for x in re.search(rf'^\s*{nm}((?:\s+-?\d+\.\d)+)\s*$', text, re.M)[1].split()]
+            theirs = {f'{k} {y}': v[i * n + j] for i, k in enumerate(('gdp', 'cpi', 'jobless')) for j, y in enumerate(head[:n])}
+            series('Germany', f'Forecasts of the central banks: {"the euro area" if c == "EA" else nm.replace("The ", "the ")}', {f'{k} {y}': x for k in ('gdp', 'cpi', 'jobless') for y, x in D['peers'][c][k].items()}, theirs, 'European Central Bank, the table it prints', 1, 0.001)
+    yield printed
+
+    def outcomes():
+        eu = lambda ds, **f: next(iter(de.euro(ds, since='2000', **f).values()))  # noqa: E731
+        yr = lambda s: {y + '-01-01': v for y, v in s.items()}  # noqa: E731
+        q = {}
+        for d, v in eu('namq_10_gdp', s_adj='SCA', unit='CLV_PCH_SM', na_item='B1GQ').items():
+            q.setdefault(d[:4] + '-01-01', []).append(v)
+        series('Germany', 'Growth in the calendar year', yr(A['gdp']), {d: sum(v) / 4 for d, v in q.items() if len(v) == 4}, 'Eurostat, the average of its growth on a year before', 1, 0.15, n=20)
+        rows = csv.DictReader(io.StringIO(get(f'{de.ECB}MPD/A.DE.URX.F.G{max(R)[2:4]}+A{max(R)[2:4]}.?format=csvdata').decode('utf-8-sig')))
+        series('Germany', 'Unemployment in the calendar year', yr(A['jobless']), {r['TIME_PERIOD'] + '-01-01': float(r['OBS_VALUE']) for r in rows if r['OBS_STATUS'] == 'A' and r['OBS_VALUE']}, 'European Central Bank, past years in the newest forecast', 1, 0.11, n=20)
+        series('Germany', 'Inflation in the calendar year', yr(A['cpi']), eu('prc_hicp_ainr', unit='RCH_A_AVG', coicop18='TOTAL'), 'Eurostat, its own yearly rate', 1, 0.11, n=20)
+    yield outcomes
+
+
 def uk_power():
     D, M = J('uk_power.json'), J('uk_power_map.json')
     if not D:
@@ -2371,7 +2411,7 @@ def run():
         P = {}
         C.log('Checks', 'page numbers', 'FAILED', f'{type(e).__name__}: {e}')
     skipped = []
-    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (uk_power, ()), (germany, ()), (japan, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_overview, ()), (india, ()), (india_power, ())]
+    groups = [(growth_rates, (P,)), (rates, (P,)), (fiscal, (P,)), (external, (P,)), (states, ()), (people, ()), (banking, ()), (households, ()), (transport, ()), (inventories, ()), (lessons, ()), (industry, ()), (sector_mix, ()), (india_mix, ()), (markets, ()), (world_rates, ()), (neutral_rate, ()), (energy, ()), (power, ()), (world_trade, ()), (united_kingdom, ()), (uk_power, ()), (germany, ()), (japan, ()), (german_rates, ()), (german_banks, ()), (german_money, ()), (german_energy, ()), (german_oilgas, ()), (german_power, ()), (german_forecasts, ()), (german_overview, ()), (india, ()), (india_power, ())]
     for g, a in groups:
         try:
             for fn in g(*a):

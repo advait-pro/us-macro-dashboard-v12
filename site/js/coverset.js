@@ -145,6 +145,7 @@ export const COVERSET = {
     labour: { title: ['Who is working ', 'in Germany'], scene: 'commute', seed: 95, sub: 'Jobs, unemployment, open positions, hours, pay and output per hour.' },
     inflation: { title: ['What things cost ', 'in Germany'], scene: 'groceries', seed: 96, sub: 'Consumer prices, services, food and energy, and prices at the factory gate.' },
     energy: { title: ['From coal and atoms ', 'to wind and sun'], scene: 'windsolar', seed: 97, sub: 'Where the power comes from, where the gas comes from, and what homes and firms pay.' },
+    fc: { title: ['Where the Bundesbank ', 'sees things going'], scene: 'lighthouse', seed: 231, sub: 'Its forecasts for growth, inflation and unemployment since 2001, and how they turned out.' },
     housing: { title: ['Homes, permits ', 'and loan rates'], scene: 'framing', seed: 98, sub: 'House prices, building permits, construction and the cost of a new home loan.' },
     autos: { title: ['New cars and ', 'what powers them'], scene: 'cars', seed: 99, sub: 'Registrations by engine, and output of the country\'s largest factory industry.' },
     consumer: { title: ['How German households ', 'are doing'], scene: 'market', seed: 100, sub: 'Spending, saving, confidence, debt, and where the money goes.' },
