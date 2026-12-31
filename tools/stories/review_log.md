@@ -11,7 +11,7 @@ A regular read of the published stories, six at a time, oldest read first. Stori
 | 2026-12-30 21:50 | de | factories-less-worth-more | Passed. Sums redone |
 | 2026-12-30 21:50 | de | debt-brake-2009 | Fixed: a remark on the words for debt and guilt removed (inexact, and a generalisation about Germans); the states' new room to borrow since March 2025 added |
 
-Not yet read: five German, eight UK, all Indian, nine US stories outside the rewrite list.
+Not yet read: eight UK, all Indian, nine US stories outside the rewrite list (the German ones are done, see 2026-12-31 08:14).
 
 ## Queue: outside facts in the US rewrites not yet checked on the original page (added 2026-12-30)
 
@@ -63,3 +63,16 @@ Not reachable from here: pewresearch.org, ferc.gov, dshs.texas.gov, interchange.
 | repo-spike-2019 | Passed. $54 billion and $120 billion confirmed (Fed note) |
 
 Also not reachable: cbo.gov, nhc.noaa.gov, pfd.alaska.gov, cftc.gov, frbsf.org, gao.gov, webarchive.library.unt.edu, nber.org, libertystreeteconomics.newyorkfed.org.
+
+## 2026-12-31 08:14 UTC: the new US story on main and the last five German ones
+
+| Story | Result |
+|---|---|
+| coal-ratchet (new on main) | OVERTAKEN, fixed. A federal appeals court struck down the first Campbell order on September 11, 2026 and refused a rehearing in December (search summaries of several law firms and news sites). Owner's cost about $300 million, not "tens of millions" (press, search summary). "Then came 2022" followed 2025; garbled sentence on total output |
+| east-catching-up | REWRITTEN in part. An arithmetic split was told as a cause. Eurostat: jobs in the east flat at 6.0 million, west up 5.5 million; output per worker 70% to 83% of the west. Both readings now shown, new bar chart |
+| nuclear-exit | Fixed. "Out of fear" was not neutral. The what-if now has a sum: 141 TWh of nuclear against 117 of coal |
+| savers-both-ways | Fixed. "Barely moved" and "hardly anybody rang" clashed with the rise of 423 billion euros in fixed savings |
+| china-customer | Fixed. "It would have taken longer" stated as fact; share of vehicles in the loss now given (63%) |
+| births-and-deaths | Fixed. The quote repeated the two sentences before it |
+
+Also not reachable: energy.gov, michigan.gov, destatis.de, statistikportal.de.
