@@ -104,3 +104,4 @@ saved,release,released,minutes_after,files,series
 2026-12-31T15:55Z,"Natural gas in storage",2026-12-31T15:30Z,25,oilgas.json,
 2026-12-31T17:04Z,"Natural gas in storage",2026-12-31T15:30Z,94,history.json oilgas.json,
 2026-12-31T17:04Z,"Overnight rates (SOFR and the Fed funds rate)",2026-12-31T14:00Z,184,history.json oilgas.json,
+2026-12-31T17:07Z,"Mortgage rates",2026-12-31T17:00Z,7,history.json macro.json,MORTGAGE30US
