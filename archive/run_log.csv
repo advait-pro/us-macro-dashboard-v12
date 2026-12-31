@@ -19134,3 +19134,14 @@ time,kind,name,status,note
 2026-12-31T20:03:02+00:00,History,"Household wealth, prices and debt",ok,10 series
 2026-12-31T20:03:02+00:00,History,S&P 500 monthly,ok,444 months
 2026-12-31T20:03:02+00:00,History,history.json,ok,215 series
+2026-12-31T20:30:02+00:00,Oil & gas,prod,ok,
+2026-12-31T20:30:02+00:00,Oil & gas,steo,ok,
+2026-12-31T20:30:03+00:00,Oil & gas,reserves,ok,
+2026-12-31T20:30:04+00:00,Oil & gas,refineries,ok,
+2026-12-31T20:30:07+00:00,Oil & gas,refining,ok,
+2026-12-31T20:30:08+00:00,Oil & gas,lng,ok,
+2026-12-31T20:30:10+00:00,Oil & gas,trade,ok,
+2026-12-31T20:30:14+00:00,Oil & gas,market,ok,
+2026-12-31T20:30:18+00:00,Oil & gas,padd_moves,ok,
+2026-12-31T20:31:19+00:00,Oil & gas,PA wells,STALE,URLError: <urlopen error timed out>
+2026-12-31T20:31:22+00:00,Oil & gas,crude imports by origin,ok,"2 months read, 130 held"
