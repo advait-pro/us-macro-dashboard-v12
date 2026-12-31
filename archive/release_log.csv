@@ -112,3 +112,4 @@ saved,release,released,minutes_after,files,series
 2026-12-31T20:03Z,"Mortgage rates",2026-12-31T17:00Z,183,history.json macro.json,DFII10 DGS1 DGS10 DGS1MO DGS2 DGS20 DGS3 DGS30 DGS3MO DGS5 DGS6MO DGS7
 2026-12-31T20:31Z,"Natural gas in storage",2026-12-31T15:30Z,301,oilgas-imports.json oilgas.json,
 2026-12-31T21:15Z,"Debt to the penny",2026-12-31T20:30Z,45,fiscal.json,
+2026-12-31T21:18Z,"Treasury yields",2026-12-31T21:15Z,3,history.json,
