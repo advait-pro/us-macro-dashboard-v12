@@ -19754,3 +19754,24 @@ time,kind,name,status,note
 2026-12-31T10:36:26+00:00,India,in_history.json,ok,158 series
 2026-12-31T10:36:28+00:00,India,in_fx.json,ok,"16 currencies to 2026-12-30, 395 months of the real rate"
 2026-12-31T10:36:28+00:00,India,in.json,ok,265 series; refreshed cga
+2026-12-31T12:31:48+00:00,UK,series,ok,164 downloaded
+2026-12-31T12:31:48+00:00,UK,curve,ok,
+2026-12-31T12:31:49+00:00,UK,files,ok,160 series
+2026-12-31T12:32:11+00:00,UK,banking,ok,64 of 64 series
+2026-12-31T12:32:28+00:00,UK,oilgas,ok,
+2026-12-31T12:32:28+00:00,UK,oil and gas,ok,45 series to 2026-10-01
+2026-12-31T12:32:31+00:00,UK,wealth,ok,
+2026-12-31T12:32:38+00:00,UK,energyflows,ok,
+2026-12-31T12:33:07+00:00,UK,power,ok,
+2026-12-31T12:33:07+00:00,UK,power,ok,"105 series, 1364 stations, 1984 plans"
+2026-12-31T12:33:25+00:00,UK,uk_fx.json,ok,"25 currencies to 2026-12-30, 755 months of the real rate"
+2026-12-31T12:33:25+00:00,UK,uk_history.json,ok,179 series
+2026-12-31T12:34:36+00:00,India,bank profit,ok,"15 reports, to 2025-03-31"
+2026-12-31T12:34:36+00:00,India,household wealth,ok,16 quarters to 2026-03-01
+2026-12-31T12:34:36+00:00,India,energy flows,ok,"13 years to 2024-25, asked 2026-12-24"
+2026-12-31T12:34:36+00:00,India,power,ok,"33 series, 477 stations to 2026-11-25"
+2026-12-31T12:34:36+00:00,India,in_oilgas.json,ok,23 refineries to 2026-11; trade by country 2013-2024
+2026-12-31T12:34:38+00:00,India,share options,ok,20 months to 2026-11
+2026-12-31T12:34:38+00:00,India,in_history.json,ok,158 series
+2026-12-31T12:34:40+00:00,India,in_fx.json,ok,"16 currencies to 2026-12-30, 395 months of the real rate"
+2026-12-31T12:34:40+00:00,India,in.json,ok,265 series; refreshed cga
