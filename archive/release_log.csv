@@ -114,3 +114,7 @@ saved,release,released,minutes_after,files,series
 2026-12-31T21:15Z,"Debt to the penny",2026-12-31T20:30Z,45,fiscal.json,
 2026-12-31T21:18Z,"Treasury yields",2026-12-31T21:15Z,3,history.json,
 2026-12-31T21:33Z,"The Fed's balance sheet and bank reserves",2026-12-31T21:30Z,3,history.json macro.json,WALCL WRESBAL WTREGEN
+2026-12-31T21:47Z,"Bank loans and deposits",2026-12-31T21:15Z,32,banking.json fiscal.json,
+2026-12-31T21:47Z,"Debt to the penny",2026-12-31T20:30Z,77,banking.json fiscal.json,
+2026-12-31T21:47Z,"The Fed's balance sheet and bank reserves",2026-12-31T21:30Z,17,banking.json fiscal.json,
+2026-12-31T21:47Z,"Treasury yields",2026-12-31T21:15Z,32,banking.json fiscal.json,
