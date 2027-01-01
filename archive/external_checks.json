@@ -1,11 +1,11 @@
 {
-"generated": "2027-01-01T04:08+00:00",
+"generated": "2027-01-01T16:49+00:00",
 "counts": {
-"checked": 739,
-"independent": 352,
-"published": 291,
-"recalculated": 96,
-"review": 1,
+"checked": 754,
+"independent": 358,
+"published": 297,
+"recalculated": 99,
+"review": 0,
 "not_run": 1
 },
 "checks": [
@@ -2525,14 +2525,14 @@
 "status": "ok",
 "asof": "KRW 2026-10-02",
 "unit": "% of Fed rate",
-"note": "close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it; worst of 36 dates to ZAR 2026-10-01"
+"note": "close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it; worst of 35 dates to ZAR 2026-10-01"
 },
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1923,
+"ours": 0.1576,
 "theirs": 0,
-"gap": 0.1923,
+"gap": 0.1576,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
@@ -2637,7 +2637,7 @@
 "status": "ok",
 "asof": "2026-10-01",
 "unit": "points",
-"note": "FRED has data to 2026-12-30"
+"note": "FRED has data to 2026-12-31"
 },
 {
 "area": "Global markets",
@@ -2651,7 +2651,7 @@
 "status": "ok",
 "asof": "2026-07-02",
 "unit": "points",
-"note": "FRED has data to 2026-12-30"
+"note": "FRED has data to 2026-12-31"
 },
 {
 "area": "Global markets",
@@ -2665,7 +2665,7 @@
 "status": "ok",
 "asof": "2025-12-31",
 "unit": "points",
-"note": "FRED has data to 2026-12-30"
+"note": "FRED has data to 2026-12-31"
 },
 {
 "area": "Global markets",
@@ -3384,9 +3384,9 @@
 {
 "area": "Global markets",
 "name": "WTI crude: price a year ago",
-"ours": 57.4195,
+"ours": 57.4198,
 "theirs": 57.26,
-"gap": 0.1595,
+"gap": 0.1598,
 "tol": 6.8712,
 "source": "EIA spot price",
 "level": 1,
@@ -3398,9 +3398,9 @@
 {
 "area": "Global markets",
 "name": "Brent crude: price a year ago",
-"ours": 60.8508,
+"ours": 60.8488,
 "theirs": 61.35,
-"gap": -0.4992,
+"gap": -0.5012,
 "tol": 7.362,
 "source": "EIA spot price",
 "level": 1,
@@ -3426,9 +3426,9 @@
 {
 "area": "Global markets",
 "name": "Cocoa: price a year ago",
-"ours": 6036.9202,
+"ours": 6011.7606,
 "theirs": 5814.8569,
-"gap": 222.0633,
+"gap": 196.9037,
 "tol": 697.7828,
 "source": "IMF monthly average cocoa price (PCOCOUSDM)",
 "level": 1,
@@ -7038,16 +7038,16 @@
 {
 "area": "Japan",
 "name": "Government debt, % of GDP",
-"ours": 212.7,
-"theirs": 253.652,
-"gap": -40.952,
-"tol": 40,
-"source": "International Monetary Fund via FRED (GGGDTAJPA188N)",
-"level": 1,
-"status": "REVIEW",
-"asof": "2021-01-01",
+"ours": 220.3,
+"theirs": 220.3,
+"gap": 0.0,
+"tol": 1,
+"source": "Bank for International Settlements via FRED (QJPGAN770A)",
+"level": 2,
+"status": "ok",
+"asof": "2020-01-01",
 "unit": "pts",
-"note": "the IMF counts more: debt between parts of government, and other liabilities; worst of 6 dates to 2023-01-01"
+"note": "worst of 6 dates to 2025-01-01"
 },
 {
 "area": "Japan",
@@ -7062,6 +7062,216 @@
 "asof": "2020-01-01",
 "unit": "pts",
 "note": "calendar years there, fiscal years here; worst of 6 dates to 2023-01-01"
+},
+{
+"area": "Japan",
+"name": "Exports: kinds of goods added up",
+"ours": 7.8649,
+"theirs": 7.8648,
+"gap": 0.0001,
+"tol": 0.0157,
+"source": "Japan Customs, monthly totals",
+"level": 2,
+"status": "ok",
+"asof": "2025-01-01",
+"unit": "¥T",
+"note": "the newest month of either table can be a provisional figure; worst of 36 dates to 2026-11-01"
+},
+{
+"area": "Japan",
+"name": "Exports: regions added up",
+"ours": 75.244,
+"theirs": 75.2463,
+"gap": -0.0023,
+"tol": 0.1505,
+"source": "Japan Customs, total by kind of goods",
+"level": 2,
+"status": "ok",
+"asof": "2006-01-01",
+"unit": "¥T",
+"note": "worst of 20 dates to 2025-01-01"
+},
+{
+"area": "Japan",
+"name": "Imports: kinds of goods added up",
+"ours": 8.803,
+"theirs": 8.803,
+"gap": 0.0,
+"tol": 0.0176,
+"source": "Japan Customs, monthly totals",
+"level": 2,
+"status": "ok",
+"asof": "2025-05-01",
+"unit": "¥T",
+"note": "the newest month of either table can be a provisional figure; worst of 36 dates to 2026-11-01"
+},
+{
+"area": "Japan",
+"name": "Imports: regions added up",
+"ours": 73.1317,
+"theirs": 73.136,
+"gap": -0.0043,
+"tol": 0.1463,
+"source": "Japan Customs, total by kind of goods",
+"level": 2,
+"status": "ok",
+"asof": "2007-01-01",
+"unit": "¥T",
+"note": "worst of 20 dates to 2025-01-01"
+},
+{
+"area": "Japan",
+"name": "Current account is the sum of its four parts",
+"ours": 2260.2,
+"theirs": 2260.3,
+"gap": -0.1,
+"tol": 1,
+"source": "Ministry of Finance, published total",
+"level": 3,
+"status": "ok",
+"asof": "2022-02-01",
+"unit": "¥bn",
+"note": "worst of 60 dates to 2026-10-01"
+},
+{
+"area": "Japan",
+"name": "Current account, capital account and errors add up to the financial account",
+"ours": 2338.8,
+"theirs": 2338.7,
+"gap": 0.1,
+"tol": 1,
+"source": "Ministry of Finance, published total",
+"level": 3,
+"status": "ok",
+"asof": "2024-07-01",
+"unit": "¥bn",
+"note": "worst of 60 dates to 2026-10-01"
+},
+{
+"area": "Japan",
+"name": "Net wealth abroad at the end of the year: yearly and quarterly tables",
+"ours": 341.45,
+"theirs": 341.4497,
+"gap": 0.0003,
+"tol": 3.4145,
+"source": "Ministry of Finance, quarterly table",
+"level": 3,
+"status": "ok",
+"asof": "2018-10-01",
+"unit": "¥T",
+"note": "worst of 8 dates to 2025-10-01"
+},
+{
+"area": "Japan",
+"name": "Goods sold abroad, a year",
+"ours": 106.6227,
+"theirs": 106.7393,
+"gap": -0.1166,
+"tol": 3.2022,
+"source": "IMF, via the World Bank, in dollars times the average rate",
+"level": 1,
+"status": "ok",
+"asof": "2024-01-01",
+"unit": "¥T",
+"note": "worst of 8 dates to 2025-01-01"
+},
+{
+"area": "Japan",
+"name": "Goods bought from abroad, a year",
+"ours": 114.369,
+"theirs": 114.043,
+"gap": 0.326,
+"tol": 3.4213,
+"source": "IMF, via the World Bank, in dollars times the average rate",
+"level": 1,
+"status": "ok",
+"asof": "2022-01-01",
+"unit": "¥T",
+"note": "worst of 8 dates to 2025-01-01"
+},
+{
+"area": "Japan",
+"name": "Income from abroad, net, a year",
+"ours": 41.0935,
+"theirs": 41.8958,
+"gap": -0.8023,
+"tol": 2.0948,
+"source": "IMF, via the World Bank, in dollars times the average rate",
+"level": 1,
+"status": "ok",
+"asof": "2025-01-01",
+"unit": "¥T",
+"note": "worst of 8 dates to 2025-01-01"
+},
+{
+"area": "Japan",
+"name": "Exports to the United States, a year",
+"ours": 136.1466,
+"theirs": 145.84,
+"gap": -9.6934,
+"tol": 23.3344,
+"source": "US Census Bureau, the other side of the same trade",
+"level": 1,
+"status": "ok",
+"asof": "2025-01-01",
+"unit": "$bn",
+"note": "each side counts freight, timing and goods passing through third countries its own way; worst of 8 dates to 2025-01-01"
+},
+{
+"area": "Japan",
+"name": "Imports from the United States, a year",
+"ours": 89.5092,
+"theirs": 80.15,
+"gap": 9.3592,
+"tol": 12.824,
+"source": "US Census Bureau, the other side of the same trade",
+"level": 1,
+"status": "ok",
+"asof": "2022-01-01",
+"unit": "$bn",
+"note": "each side counts freight, timing and goods passing through third countries its own way; worst of 8 dates to 2025-01-01"
+},
+{
+"area": "Japan",
+"name": "Yen to the dollar, monthly",
+"ours": 152.03,
+"theirs": 151.5716,
+"gap": 0.4584,
+"tol": 1.5157,
+"source": "Federal Reserve via FRED (EXJPUS)",
+"level": 1,
+"status": "ok",
+"asof": "2025-02-01",
+"unit": "",
+"note": "worst of 36 dates to 2026-11-01"
+},
+{
+"area": "Japan",
+"name": "Real value of the yen",
+"ours": 74.01,
+"theirs": 74.01,
+"gap": 0.0,
+"tol": 1,
+"source": "Bank for International Settlements via FRED (RBJPBIS)",
+"level": 2,
+"status": "ok",
+"asof": "2023-12-01",
+"unit": "",
+"note": "worst of 36 dates to 2026-11-01"
+},
+{
+"area": "Japan",
+"name": "Price of a barrel of imported crude, a year",
+"ours": 45.8083,
+"theirs": 42.6072,
+"gap": 3.2011,
+"tol": 4.2607,
+"source": "Dubai crude, IMF via FRED (POILDUBUSDM)",
+"level": 1,
+"status": "ok",
+"asof": "2020-01-01",
+"unit": "$",
+"note": "ours has freight in it and follows a month or two later; worst of 8 dates to 2025-01-01"
 },
 {
 "area": "Germany",
@@ -10555,6 +10765,21 @@
 "Japan",
 "Tankan survey, consumer confidence, retail sales, homes started, machinery orders, services index and bankruptcies",
 "one publisher each; no other free source measures the same thing. Latest values are read against press reports when a page is changed"
+],
+[
+"Japan",
+"Government debt against the International Monetary Fund's figure",
+"not the same thing: the site shows bonds and loans at face value (BIS), while the IMF also counts debt between parts of government and other liabilities, about 40 points of GDP more"
+],
+[
+"Japan",
+"Digital services, currency interventions, reserves, income by country and companies owned abroad",
+"published by the Finance Ministry and the Bank of Japan only. The days of each intervention must add up to the ministry's quarterly total or the update stops"
+],
+[
+"Japan",
+"Fuel bill at the 2019 exchange rate, and value per car",
+"worked out by this site from customs values, customs volumes and the average rate; each of those is checked"
 ],
 [
 "Japan",

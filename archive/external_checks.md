@@ -1,10 +1,10 @@
 # External checks
 
-Run 2027-01-01T04:08+00:00 UTC. 739 numbers compared: 352 with an independent source, 291 with the publisher's own figure, 96 recalculated. 1 outside tolerance, 1 not run.
+Run 2027-01-01T16:49+00:00 UTC. 754 numbers compared: 358 with an independent source, 297 with the publisher's own figure, 99 recalculated. 0 outside tolerance, 1 not run.
 
 ## Outside tolerance
 
-- **Japan: Government debt, % of GDP**: ours 212.7, theirs 253.652 pts (2021-01-01; International Monetary Fund via FRED (GGGDTAJPA188N); allowed gap 40). the IMF counts more: debt between parts of government, and other liabilities; worst of 6 dates to 2023-01-01
+None.
 
 ## Not run
 
@@ -48,6 +48,9 @@ Run 2027-01-01T04:08+00:00 UTC. 739 numbers compared: 352 with an independent so
 - Banking: Typical (median) noninterest share by bank size, and any single bank's mix. calculated by this site from each bank's FDIC call report as published
 - Banking: Big-ten and big-five fee shares. shares of banks chosen by this site; each bank's fee total is checked
 - Japan: Tankan survey, consumer confidence, retail sales, homes started, machinery orders, services index and bankruptcies. one publisher each; no other free source measures the same thing. Latest values are read against press reports when a page is changed
+- Japan: Government debt against the International Monetary Fund's figure. not the same thing: the site shows bonds and loans at face value (BIS), while the IMF also counts debt between parts of government and other liabilities, about 40 points of GDP more
+- Japan: Digital services, currency interventions, reserves, income by country and companies owned abroad. published by the Finance Ministry and the Bank of Japan only. The days of each intervention must add up to the ministry's quarterly total or the update stops
+- Japan: Fuel bill at the 2019 exchange rate, and value per car. worked out by this site from customs values, customs volumes and the average rate; each of those is checked
 - Japan: Real pay as an index. joined up by this site from the labour ministry's published yearly rates, because its index jumps when the workplaces surveyed change
 - Japan: Foreign nationals entering, and nights in hotels and inns. counted by the immigration and tourism agencies only; the tourist board counts visitors without returning residents
 - Japan: Household spending by kind, shares of factory value added, and share of nights by guests from abroad. published amounts divided by their published total by this site
@@ -269,7 +272,7 @@ Run 2027-01-01T04:08+00:00 UTC. 739 numbers compared: 352 with an independent so
 | India sector mix | Market value of all listed companies, since 2018 | 4.3875 | 4.3401 | $T | 2023 | World Bank (World Federation of Exchanges) | 1 | ok |
 | India sector mix | Market value of all listed companies, before 2018 | 1.5177 | 1.7452 | $T | 2015 | World Bank (World Federation of Exchanges) | 1 | ok |
 | Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.106 | 100.0 | % of Fed rate | KRW 2026-10-02 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1923 | 0 | % | 2026-12-31 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
+| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1576 | 0 | % | 2026-12-31 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7666.5717 | 7666.45 | points | 2026-10-01 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7483.3762 | 7483.24 | points | 2026-07-02 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6845.3081 | 6845.5 | points | 2025-12-31 | SP500 via FRED (index owner) | 2 | ok |
@@ -330,10 +333,10 @@ Run 2027-01-01T04:08+00:00 UTC. 739 numbers compared: 352 with an independent so
 | Global markets | Uber: market value against its reported public float | 119.2 | 187.6 | $bn | 2026-12-31 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Booking: market value against its reported public float | 108.1 | 187.4 | $bn | 2026-12-31 | The company's 10-K, 2025 | 1 | ok |
 | Global markets | Honeywell: market value against its reported public float | 72.1 | 145.3 | $bn | 2026-12-31 | The company's 10-K, 2025 | 1 | ok |
-| Global markets | WTI crude: price a year ago | 57.4195 | 57.26 | $ | 2025-12-31 | EIA spot price | 1 | ok |
-| Global markets | Brent crude: price a year ago | 60.8508 | 61.35 | $ | 2025-12-31 | EIA spot price | 1 | ok |
+| Global markets | WTI crude: price a year ago | 57.4198 | 57.26 | $ | 2025-12-31 | EIA spot price | 1 | ok |
+| Global markets | Brent crude: price a year ago | 60.8488 | 61.35 | $ | 2025-12-31 | EIA spot price | 1 | ok |
 | Global markets | Natural gas: price a year ago, average of that month | 4.3942 | 4.4314 | $ | 2025-12 | IMF monthly average US gas price (PNGASUSUSDM) | 1 | ok |
-| Global markets | Cocoa: price a year ago | 6036.9202 | 5814.8569 | $/tonne | 2025-12-31 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
+| Global markets | Cocoa: price a year ago | 6011.7606 | 5814.8569 | $/tonne | 2025-12-31 | IMF monthly average cocoa price (PCOCOUSDM) | 1 | ok |
 | World rates | United States: 10-year yield, average of the month | 1.465 | 1.47 | % | 2021-12-01 | OECD via FRED (IRLTLT01USM156N) | 1 | ok |
 | World rates | Germany: 10-year yield, average of the month | -0.3445 | -0.4514 | % | 2021-07-01 | OECD via FRED (IRLTLT01DEM156N) | 1 | ok |
 | World rates | United Kingdom: 10-year yield, average of the month | 1.5109 | 1.5108 | % | 2018-04-01 | OECD via FRED (IRLTLT01GBM156N) | 1 | ok |
@@ -591,8 +594,23 @@ Run 2027-01-01T04:08+00:00 UTC. 739 numbers compared: 352 with an independent so
 | Japan | Government spending, two tables of the accounts | 236.6894 | 244.4424 | ¥T | 2023-01-01 | Cabinet Office, spending by purpose | 2 | ok |
 | Japan | Deficit of all levels is the sum of the levels | -17.5129 | -17.5128 | ¥T | 2019-01-01 | Cabinet Office, published total | 3 | ok |
 | Japan | Seven kinds of holder own nearly all government bonds | 96.5793 | 100 | % | 2026-07-01 | Bank of Japan, published total | 3 | ok |
-| Japan | Government debt, % of GDP | 212.7 | 253.652 | pts | 2021-01-01 | International Monetary Fund via FRED (GGGDTAJPA188N) | 1 | REVIEW |
+| Japan | Government debt, % of GDP | 220.3 | 220.3 | pts | 2020-01-01 | Bank for International Settlements via FRED (QJPGAN770A) | 2 | ok |
 | Japan | Deficit of all levels, % of GDP | -10.0324 | -9.075 | pts | 2020-01-01 | International Monetary Fund via FRED (GGNLBAJPA188N) | 1 | ok |
+| Japan | Exports: kinds of goods added up | 7.8649 | 7.8648 | ¥T | 2025-01-01 | Japan Customs, monthly totals | 2 | ok |
+| Japan | Exports: regions added up | 75.244 | 75.2463 | ¥T | 2006-01-01 | Japan Customs, total by kind of goods | 2 | ok |
+| Japan | Imports: kinds of goods added up | 8.803 | 8.803 | ¥T | 2025-05-01 | Japan Customs, monthly totals | 2 | ok |
+| Japan | Imports: regions added up | 73.1317 | 73.136 | ¥T | 2007-01-01 | Japan Customs, total by kind of goods | 2 | ok |
+| Japan | Current account is the sum of its four parts | 2260.2 | 2260.3 | ¥bn | 2022-02-01 | Ministry of Finance, published total | 3 | ok |
+| Japan | Current account, capital account and errors add up to the financial account | 2338.8 | 2338.7 | ¥bn | 2024-07-01 | Ministry of Finance, published total | 3 | ok |
+| Japan | Net wealth abroad at the end of the year: yearly and quarterly tables | 341.45 | 341.4497 | ¥T | 2018-10-01 | Ministry of Finance, quarterly table | 3 | ok |
+| Japan | Goods sold abroad, a year | 106.6227 | 106.7393 | ¥T | 2024-01-01 | IMF, via the World Bank, in dollars times the average rate | 1 | ok |
+| Japan | Goods bought from abroad, a year | 114.369 | 114.043 | ¥T | 2022-01-01 | IMF, via the World Bank, in dollars times the average rate | 1 | ok |
+| Japan | Income from abroad, net, a year | 41.0935 | 41.8958 | ¥T | 2025-01-01 | IMF, via the World Bank, in dollars times the average rate | 1 | ok |
+| Japan | Exports to the United States, a year | 136.1466 | 145.84 | $bn | 2025-01-01 | US Census Bureau, the other side of the same trade | 1 | ok |
+| Japan | Imports from the United States, a year | 89.5092 | 80.15 | $bn | 2022-01-01 | US Census Bureau, the other side of the same trade | 1 | ok |
+| Japan | Yen to the dollar, monthly | 152.03 | 151.5716 |  | 2025-02-01 | Federal Reserve via FRED (EXJPUS) | 1 | ok |
+| Japan | Real value of the yen | 74.01 | 74.01 |  | 2023-12-01 | Bank for International Settlements via FRED (RBJPBIS) | 2 | ok |
+| Japan | Price of a barrel of imported crude, a year | 45.8083 | 42.6072 | $ | 2020-01-01 | Dubai crude, IMF via FRED (POILDUBUSDM) | 1 | ok |
 | Germany | Real yield of the inflation-linked bond due in 2030 | 1.192 | 1.1886 | % | 2026-12-30 | worked out from the bond's price (Bundesbank) | 3 | ok |
 | Germany | Real yield of the inflation-linked bond due in 2033 | 1.179 | 1.1764 | % | 2026-12-23 | worked out from the bond's price (Bundesbank) | 3 | ok |
 | Germany | Real yield of the inflation-linked bond due in 2046 | 1.323 | 1.3217 | % | 2026-04-30 | worked out from the bond's price (Bundesbank) | 3 | ok |
