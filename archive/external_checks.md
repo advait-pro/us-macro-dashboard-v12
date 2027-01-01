@@ -1,6 +1,6 @@
 # External checks
 
-Run 2026-12-31T23:45+00:00 UTC. 741 numbers compared: 352 with an independent source, 293 with the publisher's own figure, 96 recalculated. 1 outside tolerance, 0 not run.
+Run 2027-01-01T01:38+00:00 UTC. 739 numbers compared: 352 with an independent source, 291 with the publisher's own figure, 96 recalculated. 1 outside tolerance, 1 not run.
 
 ## Outside tolerance
 
@@ -8,7 +8,7 @@ Run 2026-12-31T23:45+00:00 UTC. 741 numbers compared: 352 with an independent so
 
 ## Not run
 
-None.
+- rates, treasury: HTTPError: HTTP Error 404: Not Found <!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-
 
 ## No outside figure exists
 
@@ -115,8 +115,6 @@ None.
 | Economy | CPI inflation against the headline (unadjusted) rate | 4.1666 | 4.2487 | % | 2026-05-01 | BLS public API, unadjusted CPI | 2 | ok |
 | Rates | 10-year minus 2-year spread | -0.71 | -0.71 | pts | 2023-09-12 | St. Louis Fed, published spread (T10Y2Y) | 2 | ok |
 | Rates | 10-year minus 3-month spread | -1.37 | -1.37 | pts | 2023-08-14 | St. Louis Fed, published spread (T10Y3M) | 2 | ok |
-| Rates | 10-year minus 2-year spread, from the Treasury | 0.51 | 0.51 | pts | 2025-05-27 | US Treasury daily par yields | 2 | ok |
-| Rates | 10-year minus 3-month spread, from the Treasury | 0.08 | 0.08 | pts | 2025-05-27 | US Treasury daily par yields | 2 | ok |
 | Economy | Median Fed funds dot, 2026 | 4.125 | 4.1 | % | 20261209 | Federal Reserve, published median in the projections table | 2 | ok |
 | Economy | Median Fed funds dot, 2027 | 4.625 | 4.6 | % | 20261209 | Federal Reserve, published median in the projections table | 2 | ok |
 | Economy | Median Fed funds dot, 2028 | 4.125 | 4.1 | % | 20261209 | Federal Reserve, published median in the projections table | 2 | ok |
@@ -271,7 +269,7 @@ None.
 | India sector mix | Market value of all listed companies, since 2018 | 4.3875 | 4.3401 | $T | 2023 | World Bank (World Federation of Exchanges) | 1 | ok |
 | India sector mix | Market value of all listed companies, before 2018 | 1.5177 | 1.7452 | $T | 2015 | World Bank (World Federation of Exchanges) | 1 | ok |
 | Global markets | Exchange rates behind the 3, 6 and 12-month changes | 101.0391 | 100.0 | % of Fed rate | ZAR 2026-07-02 | Federal Reserve H.10 noon rates | 1 | ok |
-| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1238 | 0 | % | 2026-12-31 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
+| Global markets | Previous close behind the one-day currency moves, average gap of 17 | 0.1806 | 0 | % | 2026-12-31 | European Central Bank, 2.15 p.m. in Frankfurt | 1 | ok |
 | Global markets | S&P 500: level at the start of the 3 months change | 7666.5717 | 7666.45 | points | 2026-10-01 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 6 months change | 7483.3762 | 7483.24 | points | 2026-07-02 | SP500 via FRED (index owner) | 2 | ok |
 | Global markets | S&P 500: level at the start of the 12 months change | 6845.3081 | 6845.5 | points | 2025-12-31 | SP500 via FRED (index owner) | 2 | ok |
@@ -346,9 +344,9 @@ None.
 | World rates | Sweden: 10-year yield, average of the month | 0.6357 | 0.62 | % | 2017-09-01 | OECD via FRED (IRLTLT01SEM156N) | 1 | ok |
 | World rates | Fed policy rate (middle of the target range) | 0.375 | 0.375 | % | 2015-12-28 | Federal Reserve via FRED (DFEDTARU, DFEDTARL) | 2 | ok |
 | World rates | ECB deposit facility rate | -0.2 | -0.2 | % | 2015-12-01 | ECB via FRED (ECBDFR) | 2 | ok |
-| Neutral rate | Fed longer-run rate, median | 2.5 | 2.5 | % | 2022-06-15 | Federal Reserve, the projections page of each meeting | 2 | ok |
-| Neutral rate | Fed longer-run rate, bottom of the central range | 2.3 | 2.3 | % | 2022-06-15 | Federal Reserve, the projections page of each meeting | 2 | ok |
-| Neutral rate | Fed longer-run rate, top of the central range | 2.5 | 2.5 | % | 2022-06-15 | Federal Reserve, the projections page of each meeting | 2 | ok |
+| Neutral rate | Fed longer-run rate, median | 2.5 | 2.5 | % | 2023-03-22 | Federal Reserve, the projections page of each meeting | 2 | ok |
+| Neutral rate | Fed longer-run rate, bottom of the central range | 2.4 | 2.4 | % | 2023-03-22 | Federal Reserve, the projections page of each meeting | 2 | ok |
+| Neutral rate | Fed longer-run rate, top of the central range | 2.6 | 2.6 | % | 2023-03-22 | Federal Reserve, the projections page of each meeting | 2 | ok |
 | Neutral rate | Inflation used for the US | 4.98 | 4.985 | % | 2023-03-01 | BLS via FRED (CPIAUCNS) | 2 | ok |
 | Neutral rate | Inflation used for the euro area | 1.68 | 1.6357 | % | 2026-01-01 | Eurostat via FRED (CP0000EZ19M086NEST) | 2 | ok |
 | Neutral rate | Inflation used for the UK | 2.1 | 1.9849 | % | 2019-07-01 | worked out from the ONS index | 2 | ok |

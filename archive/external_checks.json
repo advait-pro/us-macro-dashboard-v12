@@ -1,12 +1,12 @@
 {
-"generated": "2026-12-31T23:45+00:00",
+"generated": "2027-01-01T01:38+00:00",
 "counts": {
-"checked": 741,
+"checked": 739,
 "independent": 352,
-"published": 293,
+"published": 291,
 "recalculated": 96,
 "review": 1,
-"not_run": 0
+"not_run": 1
 },
 "checks": [
 {
@@ -357,7 +357,7 @@
 "status": "ok",
 "asof": "2023-09-12",
 "unit": "pts",
-"note": "worst of 1000 dates to 2026-12-31"
+"note": "worst of 1000 dates to 2026-12-30"
 },
 {
 "area": "Rates",
@@ -371,35 +371,7 @@
 "status": "ok",
 "asof": "2023-08-14",
 "unit": "pts",
-"note": "worst of 1000 dates to 2026-12-31"
-},
-{
-"area": "Rates",
-"name": "10-year minus 2-year spread, from the Treasury",
-"ours": 0.51,
-"theirs": 0.51,
-"gap": 0.0,
-"tol": 0.011,
-"source": "US Treasury daily par yields",
-"level": 2,
-"status": "ok",
-"asof": "2025-05-27",
-"unit": "pts",
-"note": "worst of 400 dates to 2026-12-31"
-},
-{
-"area": "Rates",
-"name": "10-year minus 3-month spread, from the Treasury",
-"ours": 0.08,
-"theirs": 0.08,
-"gap": 0.0,
-"tol": 0.011,
-"source": "US Treasury daily par yields",
-"level": 2,
-"status": "ok",
-"asof": "2025-05-27",
-"unit": "pts",
-"note": "worst of 400 dates to 2026-12-31"
+"note": "worst of 1000 dates to 2026-12-30"
 },
 {
 "area": "Economy",
@@ -525,7 +497,7 @@
 "status": "ok",
 "asof": "2020",
 "unit": "%",
-"note": "the site divides by the latest quarter's GDP, OMB by the fiscal year's; worst of 11 dates to 2025"
+"note": "the site divides by the latest quarter's GDP, OMB by the fiscal year's; worst of 10 dates to 2025"
 },
 {
 "area": "Fiscal",
@@ -2553,14 +2525,14 @@
 "status": "ok",
 "asof": "ZAR 2026-07-02",
 "unit": "% of Fed rate",
-"note": "close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it; worst of 51 dates to ZAR 2026-10-01"
+"note": "close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it; worst of 44 dates to ZAR 2026-10-01"
 },
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1238,
+"ours": 0.1806,
 "theirs": 0,
-"gap": 0.1238,
+"gap": 0.1806,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
@@ -3421,7 +3393,7 @@
 "status": "ok",
 "asof": "2025-12-31",
 "unit": "$",
-"note": "futures against spot; 2026-12-31"
+"note": "futures against spot; 2027-01-01"
 },
 {
 "area": "Global markets",
@@ -3435,7 +3407,7 @@
 "status": "ok",
 "asof": "2025-12-31",
 "unit": "$",
-"note": "futures against spot; 2026-12-31"
+"note": "futures against spot; 2027-01-01"
 },
 {
 "area": "Global markets",
@@ -3615,37 +3587,37 @@
 "source": "Federal Reserve, the projections page of each meeting",
 "level": 2,
 "status": "ok",
-"asof": "2022-06-15",
+"asof": "2023-03-22",
 "unit": "%",
-"note": "worst of 19 dates to 2026-12-09"
+"note": "worst of 16 dates to 2026-12-09"
 },
 {
 "area": "Neutral rate",
 "name": "Fed longer-run rate, bottom of the central range",
-"ours": 2.3,
-"theirs": 2.3,
+"ours": 2.4,
+"theirs": 2.4,
 "gap": 0.0,
 "tol": 0.001,
 "source": "Federal Reserve, the projections page of each meeting",
 "level": 2,
 "status": "ok",
-"asof": "2022-06-15",
+"asof": "2023-03-22",
 "unit": "%",
-"note": "worst of 19 dates to 2026-12-09"
+"note": "worst of 16 dates to 2026-12-09"
 },
 {
 "area": "Neutral rate",
 "name": "Fed longer-run rate, top of the central range",
-"ours": 2.5,
-"theirs": 2.5,
+"ours": 2.6,
+"theirs": 2.6,
 "gap": 0.0,
 "tol": 0.001,
 "source": "Federal Reserve, the projections page of each meeting",
 "level": 2,
 "status": "ok",
-"asof": "2022-06-15",
+"asof": "2023-03-22",
 "unit": "%",
-"note": "worst of 19 dates to 2026-12-09"
+"note": "worst of 16 dates to 2026-12-09"
 },
 {
 "area": "Neutral rate",
@@ -9945,7 +9917,7 @@
 "status": "ok",
 "asof": "2013-08-01",
 "unit": "₹",
-"note": "worst of 260 dates to 2026-11-01"
+"note": "worst of 261 dates to 2026-12-01"
 },
 {
 "area": "India",
@@ -10396,7 +10368,13 @@
 "note": "the new index weighs sun and wind, which the old one did not; worst of 6 dates to 2026-04-01"
 }
 ],
-"not_run": [],
+"not_run": [
+[
+"rates",
+"treasury",
+"HTTPError: HTTP Error 404: Not Found <!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><meta http-"
+]
+],
 "uncovered": [
 [
 "Japan",
