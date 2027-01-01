@@ -70,6 +70,9 @@ UNCOVERED = [
     ('Banking', 'Typical (median) noninterest share by bank size, and any single bank\'s mix', 'calculated by this site from each bank\'s FDIC call report as published'),
     ('Banking', 'Big-ten and big-five fee shares', 'shares of banks chosen by this site; each bank\'s fee total is checked'),
     ('Japan', 'Tankan survey, consumer confidence, retail sales, homes started, machinery orders, services index and bankruptcies', 'one publisher each; no other free source measures the same thing. Latest values are read against press reports when a page is changed'),
+    ('Japan', 'Government debt against the International Monetary Fund\'s figure', 'not the same thing: the site shows bonds and loans at face value (BIS), while the IMF also counts debt between parts of government and other liabilities, about 40 points of GDP more'),
+    ('Japan', 'Digital services, currency interventions, reserves, income by country and companies owned abroad', 'published by the Finance Ministry and the Bank of Japan only. The days of each intervention must add up to the ministry\'s quarterly total or the update stops'),
+    ('Japan', 'Fuel bill at the 2019 exchange rate, and value per car', 'worked out by this site from customs values, customs volumes and the average rate; each of those is checked'),
     ('Japan', 'Real pay as an index', 'joined up by this site from the labour ministry\'s published yearly rates, because its index jumps when the workplaces surveyed change'),
     ('Japan', 'Foreign nationals entering, and nights in hotels and inns', 'counted by the immigration and tourism agencies only; the tourist board counts visitors without returning residents'),
     ('Japan', 'Household spending by kind, shares of factory value added, and share of nights by guests from abroad', 'published amounts divided by their published total by this site'),
@@ -1716,9 +1719,56 @@ def japan():
         for d, v in G['bis']['JP_G_N']:
             if d[5:7] == '10':
                 ours[f'{d[:4]}-01-01'] = v
-        series('Japan', 'Government debt, % of GDP', ours, fred('GGGDTAJPA188N'), 'International Monetary Fund via FRED (GGGDTAJPA188N)', 1, 40, 'pts', n=6, note='the IMF counts more: debt between parts of government, and other liabilities')
+        series('Japan', 'Government debt, % of GDP', ours, {d[:4] + '-01-01': v for d, v in fred('QJPGAN770A').items() if d[5:7] == '10'}, 'Bank for International Settlements via FRED (QJPGAN770A)', 2, 1, 'pts', n=6)
         series('Japan', 'Deficit of all levels, % of GDP', yr({y: v / G['gdp'][y] * 100 for y, v in L['BALANCE']['all'].items()}), fred('GGNLBAJPA188N'), 'International Monetary Fund via FRED (GGNLBAJPA188N)', 1, 1.5, 'pts', n=6, note='calendar years there, fiscal years here')
     yield against_imf
+
+    X = J('jp_trade.json')
+    F = {k: dict(v) for k, v in X['flows'].items()}
+
+    def sums(o):
+        by = {}
+        for d, v in o.items():
+            by.setdefault(d[:4], []).append(v)
+        return {f'{y}-01-01': sum(v) for y, v in by.items() if len(v) == 12}
+
+    def trade_adds_up():
+        m = [d + '-01' for d in X['months']]
+        for side, k, nm in (('X', 'CUSTEXP', 'Exports'), ('M', 'CUSTIMP', 'Imports')):
+            g = [sum(a[i] for a in X['goods'][side].values()) / 1000 if all(a[i] is not None for a in X['goods'][side].values()) else None for i in range(len(m))]
+            series('Japan', f'{nm}: kinds of goods added up', dict(zip(m, g)), dict(J('jp.json')['series'][k]), 'Japan Customs, monthly totals', 2, 0.002, '¥T', True, n=36, note='the newest month of either table can be a provisional figure')
+            i = 'XM'.index(side)
+            w = {y: [v[y][i] for v in (X['years'][c] for c in ('ASIA', 'OCEANIA', 'NAMERICA', 'LATAM', 'WEUROPE', 'EEUROPE', 'MIDEAST', 'AFRICA')) if y in v] for y in X['years']['US']}
+            t = {y: sum(o[y] for o in X['goodsyear'][side].values()) for y in X['goodsyear'][side]['food']}
+            series('Japan', f'{nm}: regions added up', {f'{y}-01-01': sum(v) / 1000 for y, v in w.items()}, {f'{y}-01-01': v / 1000 for y, v in t.items()}, 'Japan Customs, total by kind of goods', 2, 0.002, '¥T', True, n=20)
+        series('Japan', 'Current account is the sum of its four parts', {d: sum(F[k][d] for k in ('GOODS', 'SERV', 'PRIM', 'SEC')) for d in F['CA']}, F['CA'], 'Ministry of Finance, published total', 3, 1, '¥bn', n=60)
+        series('Japan', 'Current account, capital account and errors add up to the financial account', {d: F['CA'][d] + F['CAP'][d] + F['ERR'][d] for d in F['CA']}, F['FIN'], 'Ministry of Finance, published total', 3, 1, '¥bn', n=60)
+        series('Japan', 'Net wealth abroad at the end of the year: yearly and quarterly tables', {f'{y}-10-01': o['NET'] / 1000 for y, o in X['wealth'].items()}, {d: (o['A'] - o['L']) / 1000 for d, o in X['quarter'].items()}, 'Ministry of Finance, quarterly table', 3, 0.01, '¥T', True, n=8)
+    yield trade_adds_up
+
+    def trade_world_bank():
+        s = J('jp.json')['series']
+        fx = {d: v / 12 for d, v in sums(dict(X['usd'])).items()}
+        for k, c, nm, tol in (('GOODSX', 'BX.GSR.MRCH.CD', 'Goods sold abroad', 0.03), ('GOODSM', 'BM.GSR.MRCH.CD', 'Goods bought from abroad', 0.03), ('PRIM', 'BN.GSR.FCTY.CD', 'Income from abroad, net', 0.05)):
+            their = yr({y: v / 1e9 for y, v in wb(c, 'JPN').items()})
+            series('Japan', f'{nm}, a year', {d: v / 1000 for d, v in sums(F[k]).items()}, {d: v * fx[d] / 1000 for d, v in their.items() if d in fx}, 'IMF, via the World Bank, in dollars times the average rate', 1, tol, '¥T', True, n=8)
+    yield trade_world_bank
+
+    def trade_mirror():
+        h, fx = J('trade.json')['history'], {d: v / 12 for d, v in sums(dict(X['usd'])).items()}
+        for i, nm in ((0, 'Exports to'), (1, 'Imports from')):
+            series('Japan', f'{nm} the United States, a year', {f'{y}-01-01': v[i] / fx[f'{y}-01-01'] for y, v in X['years']['US'].items() if f'{y}-01-01' in fx}, yr({y: h[y]['5880'][1 - i] for y in h if '5880' in h[y]}), 'US Census Bureau, the other side of the same trade', 1, 0.16, '$bn', True, n=8, note='each side counts freight, timing and goods passing through third countries its own way')
+    yield trade_mirror
+
+    def yen_and_oil():
+        series('Japan', 'Yen to the dollar, monthly', dict(X['usd']), fred('EXJPUS'), 'Federal Reserve via FRED (EXJPUS)', 1, 0.01, '', True, n=36)
+        series('Japan', 'Real value of the yen', dict(X['real']), fred('RBJPBIS'), 'Bank for International Settlements via FRED (RBJPBIS)', 2, 1, '', n=36)
+        oil, m = X['bymonth']['M']['crude']['ALL'], X['months']
+        m, usd = m[len(m) - len(oil):], dict(X['usd'])
+        ours = {f'{d}-01': v * 1e9 / (q * 6.2898) / usd[f'{d}-01'] for d, (v, q) in zip(m, oil) if q and f'{d}-01' in usd}
+        year = lambda o: {d: v / 12 for d, v in sums(o).items()}
+        series('Japan', 'Price of a barrel of imported crude, a year', year(ours), year(fred('POILDUBUSDM')), 'Dubai crude, IMF via FRED (POILDUBUSDM)', 1, 0.1, '$', True, n=8, note='ours has freight in it and follows a month or two later')
+    yield yen_and_oil
 
 
 def energy():

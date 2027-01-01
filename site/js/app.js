@@ -36,6 +36,7 @@ import { jp_home } from './views/jphome.js';
 import * as jpeconomy from './views/jpeconomy.js';
 import { jpdemographics } from './views/jppages.js';
 import { jpfiscal } from './views/jpfiscal.js';
+import { jptrade } from './views/jptrade.js';
 import * as deoilgas from './views/deoilgas.js';
 import * as depower from './views/depower.js';
 import * as deenergy from './views/deenergy.js';
@@ -64,7 +65,7 @@ const VIEWS = { overview, power, outlook, econhome, usmarkets, globalmarkets, in
   'uk-home': uk_home, 'uk-economy': ukeconomy, 'uk-demographics': ukdemographics, 'uk-regions': ukregions, 'uk-fiscal': ukfiscal, 'uk-external': ukexternal, 'uk-markets': uk_markets, 'uk-rates': ukrates, 'uk-industries': ukindustries, 'uk-banking': ukbanking, 'uk-energyflows': ukenergy, 'uk-oilgas': ukoilgas, 'uk-power': ukpower, 'uk-liquidity': ukliquidity,
   'de-home': de_home, 'de-industries': deindustries, 'de-economy': deeconomy, 'de-demographics': dedemographics, 'de-states': destates, 'de-fiscal': defiscal, 'de-external': detrade, 'de-markets': demarkets, 'de-rates': derates, 'de-liquidity': deliquidity, 'de-banking': debanking, 'de-energyflows': deenergy, 'de-oilgas': deoilgas, 'de-power': depower,
   'in-home': in_home, 'in-economy': ineconomy, 'in-demographics': indemographics, 'in-states': instates, 'in-fiscal': infiscal, 'in-external': inexternal, 'in-markets': in_markets, 'in-rates': inrates, 'in-sectormix': insectormix, 'in-industries': inindustries, 'in-banking': inbanking, 'in-energyflows': inenergy, 'in-oilgas': inoilgas, 'in-power': inpower, 'in-liquidity': inliquidity,
-  'jp-home': jp_home, 'jp-economy': jpeconomy, 'jp-demographics': jpdemographics, 'jp-fiscal': jpfiscal };
+  'jp-home': jp_home, 'jp-economy': jpeconomy, 'jp-demographics': jpdemographics, 'jp-fiscal': jpfiscal, 'jp-external': jptrade };
 const main = document.getElementById('main');
 
 // ---- URL state: #view?key=value&key=value ----

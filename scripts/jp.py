@@ -552,6 +552,40 @@ def f_debt():
     return each('government debt', {**jobs, 'bis': bis}, 3)
 
 
+def before(name):
+    """What an earlier run stored"""
+    path = os.path.join(OUT, name + '.json')
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)['data']
+
+
+def f_flows():
+    import jp_trade
+    return jp_trade.flows(sys.modules[__name__])
+
+
+def f_wealth():
+    import jp_trade
+    return jp_trade.wealth(sys.modules[__name__])
+
+
+def f_partners():
+    import jp_trade
+    return jp_trade.partners(sys.modules[__name__])
+
+
+def f_products():
+    import jp_trade
+    return jp_trade.products(sys.modules[__name__], before('products'))
+
+
+def f_yen():
+    import jp_trade
+    return jp_trade.yen(sys.modules[__name__], before('yen'))
+
+
 def part(name):
     try:
         d = globals()['f_' + name]()
@@ -568,7 +602,7 @@ def part(name):
         print(f'FAILED {name}: {type(e).__name__}: {str(e)[:160]}')
 
 
-PARTS = ('estat', 'boj', 'gdp', 'output', 'accounts', 'cpi', 'mood', 'customs', 'yields', 'energy', 'homes', 'places', 'placejobs', 'ages', 'future', 'budget', 'govt', 'debt')
+PARTS = ('estat', 'boj', 'gdp', 'output', 'accounts', 'cpi', 'mood', 'customs', 'yields', 'energy', 'homes', 'places', 'placejobs', 'ages', 'future', 'budget', 'govt', 'debt', 'flows', 'wealth', 'partners', 'products', 'yen')
 
 if __name__ == '__main__':
     for n in sys.argv[1].split(',') if len(sys.argv) > 1 else PARTS:

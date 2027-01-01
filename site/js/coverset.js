@@ -288,6 +288,15 @@ export const COVERSET = {
     debt: { title: ['Who lends ', 'to Japan'], scene: 'reservoir', seed: 203, sub: 'The debt, the central bank\'s share, and what the government owns in return.' },
     interest: { title: ['When rates ', 'rise again'], scene: 'commute', seed: 204, sub: 'The interest bill, the average rate, and the cost of an ageing population.' },
   },
+  'jp-external': {
+    bop: { title: ['Living on ', 'what it owns'], scene: 'globe', seed: 205, sub: 'The surplus no longer comes from goods. It comes from companies and bonds abroad.' },
+    trade: { title: ['What Japan ', 'sells and buys'], scene: 'port', seed: 206, sub: 'Every large partner since 1979, and the goods in each direction.' },
+    cars: { title: ['Cars, chips ', 'and tariffs'], scene: 'cars', seed: 207, sub: 'Where the cars go, what each one sells for, and who buys the machines that make chips.' },
+    uschina: { title: ['Two partners, ', 'two balances'], scene: 'harbor', seed: 208, sub: 'A surplus with the United States, a deficit with China, and the goods behind both.' },
+    energy: { title: ['Fuel from ', 'far away'], scene: 'tankfarm', seed: 209, sub: 'The bill for oil, gas and coal, who supplies them, and what the weak yen adds.' },
+    abroad: { title: ['Wealth ', 'in other countries'], scene: 'vault', seed: 210, sub: 'What Japan owns abroad, what it earns, and visitors against the digital bill.' },
+    yen: { title: ['What a yen ', 'still buys'], scene: 'exchange', seed: 211, sub: 'Its value since 1970, and each time the government has stepped in.' },
+  },
   'jp-economy': {
     growth: { title: ['How fast Japan ', 'grows'], scene: 'skyline', seed: 182, sub: 'Real GDP, output a person, and the spending and investment behind it.' },
     industries: { title: ['What Japan ', 'makes and does'], scene: 'industries', seed: 183, sub: 'Every industry\'s share of the economy, how it has grown and how the mix has shifted.' },
@@ -305,5 +314,5 @@ export const COVERSET = {
 export const COVER_KICKER = { economy: 'Economy', demographics: 'Demographics', energy: 'Energy', energyflows: 'US', rates: 'Rates and credit', liquidity: 'Liquidity', markets: 'Global markets', fiscal: 'Federal fiscal and debt', states: 'States', external: 'Balance of payments and trade', outlook: '2027 outlook',
   'uk-economy': 'UK · Economy', 'uk-demographics': 'UK · Demographics', 'uk-regions': 'UK · Nations and regions', 'uk-fiscal': 'UK · Public finances and debt', 'uk-external': 'UK · Balance of payments and trade', 'uk-rates': 'UK · Rates and credit', 'uk-banking': 'UK · Banking', 'uk-energyflows': 'UK · Energy flows', 'uk-oilgas': 'UK · Oil and gas', 'uk-power': 'UK · Power and utilities', 'uk-liquidity': 'UK · Liquidity',
   'de-economy': 'Germany · Economy', 'de-demographics': 'Germany · Demographics', 'de-states': 'Germany · States', 'de-fiscal': 'Germany · Public finances and debt', 'de-external': 'Germany · Balance of payments and trade', 'de-rates': 'Germany · Rates and credit', 'de-liquidity': 'Germany · Liquidity', 'de-banking': 'Germany · Banking', 'de-energyflows': 'Germany · Energy flows', 'de-oilgas': 'Germany · Oil and gas', 'de-power': 'Germany · Power and utilities',
-  'jp-economy': 'Japan · Economy', 'jp-demographics': 'Japan · Demographics', 'jp-fiscal': 'Japan · Public finances and debt',
+  'jp-economy': 'Japan · Economy', 'jp-demographics': 'Japan · Demographics', 'jp-fiscal': 'Japan · Public finances and debt', 'jp-external': 'Japan · Balance of payments and trade',
   'in-economy': 'India · Economy', 'in-demographics': 'India · Demographics', 'in-states': 'India · States', 'in-fiscal': 'India · Public finances and debt', 'in-external': 'India · Balance of payments and trade', 'in-rates': 'India · Rates and credit', 'in-banking': 'India · Banking', 'in-energyflows': 'India · Energy flows', 'in-oilgas': 'India · Oil and gas', 'in-power': 'India · Power and utilities', 'in-liquidity': 'India · Liquidity' };
