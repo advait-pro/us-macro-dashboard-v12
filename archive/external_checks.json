@@ -1,5 +1,5 @@
 {
-"generated": "2027-01-01T23:46+00:00",
+"generated": "2027-01-02T03:51+00:00",
 "counts": {
 "checked": 754,
 "independent": 358,
@@ -2516,23 +2516,23 @@
 {
 "area": "Global markets",
 "name": "Exchange rates behind the 3, 6 and 12-month changes",
-"ours": 101.106,
+"ours": 101.0391,
 "theirs": 100.0,
-"gap": 1.106,
+"gap": 1.0391,
 "tol": 1.6,
 "source": "Federal Reserve H.10 noon rates",
 "level": 1,
 "status": "ok",
-"asof": "KRW 2026-10-02",
+"asof": "ZAR 2026-07-02",
 "unit": "% of Fed rate",
-"note": "close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it; worst of 34 dates to ZAR 2026-10-02"
+"note": "close against noon rate; the site already puts the noon rate in place of closes more than 1.5% from it; worst of 51 dates to ZAR 2026-10-01"
 },
 {
 "area": "Global markets",
 "name": "Previous close behind the one-day currency moves, average gap of 17",
-"ours": 0.1633,
+"ours": 0.1238,
 "theirs": 0,
-"gap": 0.1633,
+"gap": 0.1238,
 "tol": 0.4,
 "source": "European Central Bank, 2.15 p.m. in Frankfurt",
 "level": 1,
@@ -3393,7 +3393,7 @@
 "status": "ok",
 "asof": "2025-12-31",
 "unit": "$",
-"note": "futures against spot; 2027-01-01"
+"note": "futures against spot; 2027-01-02"
 },
 {
 "area": "Global markets",
@@ -3407,7 +3407,7 @@
 "status": "ok",
 "asof": "2025-12-31",
 "unit": "$",
-"note": "futures against spot; 2027-01-01"
+"note": "futures against spot; 2027-01-02"
 },
 {
 "area": "Global markets",
